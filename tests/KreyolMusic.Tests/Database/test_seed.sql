@@ -1,4 +1,4 @@
-truncate public.tlabel, public.ttrackartist, public.ttrack, public.trelease, public.tartistrolelink,
+truncate public.tshow, public.tlabel, public.ttrackartist, public.ttrack, public.trelease, public.tartistrolelink,
   public.tartistrole_localized, public.tartistrole, public.tartist_localized, public.tartist,
   public.tevent_localized, public.tevent, public.tnews_localized, public.tnews, public.tarticlesubcategory_localized,
   public.tarticlesubcategory, public.tarticlecategory_localized, public.tarticlecategory,
@@ -103,3 +103,10 @@ insert into public.ttrack (track_id, release_id, site_id, track_title, track_dur
   (1003, 90, 1, 'Unreleased song', null, null, 'ac'), (1004, 100, 1, 'Removed song', null, null, 're');
 insert into public.ttrackartist (track_id, artist_id, is_featured) values (1161, 5, false), (1001, 5, false), (1002, 5, false), (1003, 5, false),
   (1004, 5, false), (1160, 5, false), (1160, 8, true), (1161, 6, true);
+
+-- Radio shows: one live, one podcast (not radio), one inactive. Host 5 (DUG G) is public; 40 is not.
+insert into public.tshow (show_id, site_id, show_status, show_type, show_title, show_desc, show_cover_url, host_artist_id, show_language) values
+  (1, 1, 'ac', 'Radio Show', 'Kilti Lakay', 'Kilti Lakay celebrates the culture of Haiti.', 'kreyolmusic/img/kiltilakay.png', 5, ' English'),
+  (2, 1, 'ac', 'Podcast', 'Pale Pale', 'A podcast.', null, 5, 'Kreyol'),
+  (3, 1, 'in', 'Radio Show', 'Old Show', 'Retired.', null, null, null),
+  (4, 2, 'ac', 'radio show', 'Zouk Nights', null, null, 40, null);

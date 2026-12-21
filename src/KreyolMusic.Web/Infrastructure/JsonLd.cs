@@ -1,6 +1,7 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Routing;
 
 namespace KreyolMusic.Web.Infrastructure;
 
@@ -24,6 +25,17 @@ public static class JsonLd
         ["url"] = "https://kreyolmusic.com",
         ["sameAs"] = new[] { "https://www.youtube.com/c/KreyolMusic" },
     }, Options);
+
+    public static string RadioStation(string siteBaseUrl, string path, string name, string description) =>
+        JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "RadioStation",
+            ["name"] = name,
+            ["description"] = description,
+            ["url"] = SiteUrls.Absolute(siteBaseUrl, path),
+            ["parentOrganization"] = new Dictionary<string, object?> { ["@id"] = OrgId },
+        }, Options);
 
     public static string NewsArticle(Article a, string canonicalUrl, string? imageUrl, string? description) =>
         JsonSerializer.Serialize(new Dictionary<string, object?>

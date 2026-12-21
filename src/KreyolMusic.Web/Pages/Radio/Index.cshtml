@@ -1,0 +1,56 @@
+@page "/{lang:lang}/radio"
+@model KreyolMusic.Web.Pages.Radio.IndexModel
+@inject StorageOptions Storage
+@{
+    var lang = Model.Lang;
+}
+@section Scripts {
+    <script src="~/js/radio.js" asp-append-version="true" defer></script>
+}
+<section class="radio-page">
+    <div class="radio-hero">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>@Model.T("radio.live")</p>
+        <h1 class="page-title">@Model.T("radio.title")</h1>
+        <p class="lead">@Model.T("radio.lead")</p>
+        <partial name="_RadioPlayer" model="(Model.Radio, lang, true)" />
+    </div>
+
+    @if (Model.Shows.Count > 0)
+    {
+        <section aria-labelledby="radio-shows">
+            <h2 id="radio-shows">@Model.T("radio.shows")</h2>
+            <ul class="radio-shows">
+                @foreach (var s in Model.Shows)
+                {
+                    var cover = MediaUrls.Resolve(Storage, s.CoverPath);
+                    var site = Model.Sites.FirstOrDefault(x => x.SiteId == s.SiteId);
+                    <li>
+                        @if (cover is not null) { <img src="@cover" alt="" loading="lazy" width="160" height="160" /> }
+                        else { <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(s.Title)</span> }
+                        <div>
+                            <h3>@s.Title</h3>
+                            <p class="meta">
+                                @if (s.HostName is not null) { <span>@Model.T("radio.host", s.HostName)</span> }
+                                @if (site is not null) { <span class="culture">@site.Name.Trim()</span> }
+                                @if (s.Language is not null) { <span>@s.Language</span> }
+                            </p>
+                            @if (s.Description is not null) { <p>@s.Description</p> }
+                        </div>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
+    @if (Model.Radio.AppleAppUrl is not null || Model.Radio.GooglePlayUrl is not null)
+    {
+        <section aria-labelledby="radio-apps" class="radio-apps">
+            <h2 id="radio-apps">@Model.T("radio.apps")</h2>
+            <p>@Model.T("radio.appsLead")</p>
+            <p class="app-links">
+                @if (Model.Radio.AppleAppUrl is not null) { <a class="button secondary" href="@Model.Radio.AppleAppUrl" rel="noopener" target="_blank">App Store</a> }
+                @if (Model.Radio.GooglePlayUrl is not null) { <a class="button secondary" href="@Model.Radio.GooglePlayUrl" rel="noopener" target="_blank">Google Play</a> }
+            </p>
+        </section>
+    }
+</section>

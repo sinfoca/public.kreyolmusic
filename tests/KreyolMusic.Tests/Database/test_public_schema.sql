@@ -57,3 +57,6 @@ create table if not exists public.ttrackartist (ta_id bigserial primary key, tra
   ta_desc text, created_at timestamptz default now(), is_featured boolean);
 create table if not exists public.tlabel (label_id integer primary key, site_id integer, label_status varchar,
   label_name varchar, label_desc text, label_logo_url varchar, label_order integer);
+create table if not exists public.tshow (show_id integer primary key, site_id integer, show_status varchar,
+  show_type varchar, show_title varchar, show_desc text, show_cover_url text, host_artist_id integer,
+  show_language varchar, created_at timestamp default now(), show_url text, show_url_is_internal boolean);

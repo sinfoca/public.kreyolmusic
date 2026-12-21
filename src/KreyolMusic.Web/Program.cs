@@ -5,9 +5,11 @@ using Ganss.Xss;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Email;
 using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Radio;
 using KreyolMusic.Core.Social;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Options;
 using Npgsql;
@@ -23,6 +25,8 @@ builder.Services.Configure<SocialOptions>(config.GetSection(SocialOptions.Sectio
 builder.Services.Configure<ResendOptions>(config.GetSection(ResendOptions.Section));
 var storage = config.GetSection(StorageOptions.Section).Get<StorageOptions>() ?? new StorageOptions();
 builder.Services.AddSingleton(storage);
+var radio = config.GetSection(RadioOptions.Section).Get<RadioOptions>() ?? new RadioOptions();
+builder.Services.AddSingleton(radio);
 builder.Services.AddSingleton(TimeProvider.System);
 
 // ---- Data ---------------------------------------------------------------------------------
@@ -48,6 +52,8 @@ builder.Services.AddScoped<SocialBlockLoader>();
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<SiteRegistry>();
 builder.Services.AddSingleton<NewsCategories>();
+builder.Services.AddSingleton<IRadioShowRepository, NpgsqlRadioShowRepository>();
+builder.Services.AddHttpClient<IRadioStatusSource, ShoutcastStatusSource>(c => c.Timeout = TimeSpan.FromSeconds(4));
 
 // ---- Email --------------------------------------------------------------------------------
 if (!string.IsNullOrWhiteSpace(config["Resend:ApiKey"]))
@@ -125,6 +131,7 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AddPageRoute("/Artists/Index", "{siteId:int:min(1)}/{lang:lang}/artists/type/{roleId:int}");
     // /search?q= without a language (the live site's old search link).
     o.Conventions.AddPageRoute("/Search/Index", "search");
+    o.Conventions.AddPageRoute("/Radio/Index", "radio");
     // (/{lang}/news itself is the page's own @page route.)
     o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
     foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })
@@ -203,6 +210,19 @@ app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialS
         counts = reactions.Counts,
         mine = reactions.Mine,
     });
+}).RequireRateLimiting("feed");
+// What the radio is playing, polled by the radio page and player. Cached so the stream host sees
+// at most one request every 15 seconds however many people are listening.
+app.MapGet("/api/radio/now-playing", async (IRadioStatusSource source, IMemoryCache cache, HttpContext ctx,
+    CancellationToken ct) =>
+{
+    var status = await cache.GetOrCreateAsync("radio-status", e =>
+    {
+        e.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(15);
+        return source.GetAsync(CancellationToken.None);
+    }) ?? RadioStatus.Unknown;
+    ctx.Response.Headers.CacheControl = "public, max-age=15";
+    return Results.Json(new { onAir = status.OnAir, nowPlaying = status.NowPlaying, listeners = status.Listeners });
 }).RequireRateLimiting("feed");
 app.MapRazorPages();
 

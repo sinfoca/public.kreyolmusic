@@ -50,6 +50,10 @@ public static class SiteUrls
     public static string Release(string lang, long releaseId, string slug, int? track = null) =>
         $"/{lang}/music/releases/{releaseId}/{slug}" + (track is null ? "" : $"?track={track}");
 
+    public static string Radio(string lang) => $"/{lang}/radio";
+    /// <summary>The small pop-out player window, which keeps playing while the visitor browses.</summary>
+    public static string RadioPlayer(string lang) => $"/{lang}/radio/player";
+
     /// <summary>Site search: /{lang}/search?q=…</summary>
     public static string Search(string lang, string? query = null) =>
         string.IsNullOrWhiteSpace(query) ? $"/{lang}/search" : $"/{lang}/search?q={Uri.EscapeDataString(query)}";
