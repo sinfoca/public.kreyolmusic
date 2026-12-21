@@ -9,6 +9,11 @@
     var image = meta?.ImageUrl ?? MediaUrls.Resolve(Storage, Storage.DefaultShareImage);
     var signedIn = User.Identity?.IsAuthenticated == true;
     var sites = await Sites.AllAsync();
+    var logo = MediaUrls.Resolve(Storage, Storage.DefaultShareImage);
+    // Which main section this page belongs to, for aria-current in the nav.
+    var pathSegs = (Context.Request.Path.Value ?? "/").Split('/', StringSplitOptions.RemoveEmptyEntries);
+    var section = pathSegs.SkipWhile(x => !Languages.IsSupported(x)).Skip(1).FirstOrDefault() ?? "";
+    string? Current(string s) => section == s ? "page" : null;
     // Language switcher: the page's own alternates when it has them, else swap the language segment.
     string SwitchTo(string l)
     {
@@ -93,9 +98,12 @@
     <a class="skip" href="#main">@T("skip")</a>
     <header class="site-header">
         <div class="wrap header-row">
-            <a class="brand" href="@SiteUrls.Home(lang)">KREYOL <span>MUSIC</span></a>
+            <a class="brand" href="@SiteUrls.Home(lang)">
+                @if (logo is not null) { <img src="@logo" alt="" width="52" height="40" /> }
+                <span class="wordmark">KREYOL <span>MUSIC</span></span>
+            </a>
             <nav aria-label="Main">
-                <a href="@SiteUrls.Home(lang)">@T("nav.home")</a>
+                <a href="@SiteUrls.Home(lang)" aria-current="@(section == "" && pathSegs.Length <= 1 ? "page" : null)">@T("nav.home")</a>
                 <details class="menu">
                     <summary>@T("nav.cultures")</summary>
                     <ul>
@@ -105,15 +113,15 @@
                         }
                     </ul>
                 </details>
-                <a href="@SiteUrls.Events(lang)">@T("nav.events")</a>
-                <a href="@SiteUrls.Community(lang)">@T("nav.community")</a>
+                <a href="@SiteUrls.Events(lang)" aria-current="@Current("events")">@T("nav.events")</a>
+                <a href="@SiteUrls.Community(lang)" aria-current="@Current("community")">@T("nav.community")</a>
                 @if (User.IsInRole("moderator") || User.IsInRole("admin"))
                 {
-                    <a href="@SiteUrls.Moderation(lang)">@T("nav.moderation")</a>
+                    <a href="@SiteUrls.Moderation(lang)" aria-current="@Current("moderation")">@T("nav.moderation")</a>
                 }
                 @if (signedIn)
                 {
-                    <a href="@SiteUrls.Account(lang)">@T("nav.account")</a>
+                    <a href="@SiteUrls.Account(lang)" aria-current="@Current("account")">@T("nav.account")</a>
                 }
                 else
                 {
@@ -131,11 +139,16 @@
             </details>
         </div>
     </header>
-    <main id="main" class="wrap">
-        @RenderBody()
+    <main id="main">
+        <div class="wrap">
+            @RenderBody()
+        </div>
     </main>
     <footer class="site-footer">
-        <div class="wrap">© @DateTime.UtcNow.Year Kreyol Music</div>
+        <div class="wrap">
+            <p><strong>KREYOL MUSIC</strong> · @T("footer.tagline")</p>
+            <p>© @DateTime.UtcNow.Year Kreyol Music</p>
+        </div>
     </footer>
 </body>
 </html>

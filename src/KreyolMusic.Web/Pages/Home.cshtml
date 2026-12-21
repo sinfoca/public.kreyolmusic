@@ -1,6 +1,60 @@
 @page "/{lang:lang}"
 @model HomeModel
+@inject StorageOptions Storage
+@{
+    var lang = Model.Lang;
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
+    var featured = Model.Latest.FirstOrDefault();
+    var more = Model.Latest.Skip(1).ToList();
+}
 <h1 class="page-title">Kreyol Music</h1>
 <p class="lead">@Model.T("home.description")</p>
-<h2>@Model.T("latest")</h2>
-<partial name="_ArticleList" model="(Model.Latest, Model.Lang, Model.Sites)" />
+
+@if (featured is not null)
+{
+    var img = MediaUrls.Resolve(Storage, featured.HeroImagePath);
+    var site = Model.Sites.FirstOrDefault(s => s.SiteId == featured.SiteId);
+    var url = SiteUrls.Article(lang, featured.NewsId, featured.Slug);
+    <section class="feature" aria-label="@Model.T("home.featured")">
+        <span class="num" aria-hidden="true">01</span>
+        <div>@if (img is not null) { <img src="@img" alt="" width="600" height="450" fetchpriority="high" /> }</div>
+        <div>
+            <p>
+                <span class="label">@Model.T("home.featured")</span>
+                @if (site is not null) { <span class="label">@site.Name</span> }
+                @if (featured.PublishedAt is not null) { <time datetime="@featured.PublishedAt.Value.ToString("yyyy-MM-dd")">@featured.PublishedAt.Value.ToString("d MMM yyyy", culture)</time> }
+            </p>
+            <h2 lang="@featured.Lang"><a href="@url">@featured.Title</a></h2>
+            @if (!string.IsNullOrWhiteSpace(featured.Summary))
+            {
+                <p lang="@featured.Lang">@TextSummary.Describe(featured.Summary, null)</p>
+            }
+            <a class="button" href="@url">@Model.T("home.read") →</a>
+        </div>
+    </section>
+}
+
+@if (more.Count > 0)
+{
+    <h2>@Model.T("home.more")</h2>
+    <ol class="story-list">
+        @for (var i = 0; i < more.Count; i++)
+        {
+            var a = more[i];
+            var img = MediaUrls.Resolve(Storage, a.HeroImagePath);
+            var site = Model.Sites.FirstOrDefault(s => s.SiteId == a.SiteId);
+            var flag = site is null ? null : MediaUrls.Resolve(Storage, site.FlagPath);
+            <li>
+                <a href="@SiteUrls.Article(lang, a.NewsId, a.Slug)">
+                    <span class="n">@((i + 2).ToString("00"))</span>
+                    @if (img is not null) { <img src="@img" alt="" loading="lazy" width="88" height="55" /> } else { <span class="ph"></span> }
+                    <span>
+                        @if (a.PublishedAt is not null) { <time datetime="@a.PublishedAt.Value.ToString("yyyy-MM-dd")">@a.PublishedAt.Value.ToString("d MMM yyyy", culture)</time> }
+                        @if (site is not null) { <span class="culture">@if (flag is not null) { <img src="@flag" alt="" width="14" height="10" /> }@site.Name</span> }
+                        <strong lang="@a.Lang">@a.Title</strong>
+                    </span>
+                </a>
+            </li>
+        }
+    </ol>
+}

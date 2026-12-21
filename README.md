@@ -13,6 +13,13 @@ This first slice contains:
   page where admins activate or deactivate every post
 - Security headers, rate limiting, and automated tests
 
+## Look and feel
+
+The styles in `src/KreyolMusic.Web/wwwroot/css/site.css` use the same tokens as the live
+kreyolmusic.com (`--color-primary`, `--space-4`, …), documented in the Kreyol Music design system.
+Fonts (Familjen Grotesk, Noto Sans) are self-hosted in `wwwroot/fonts` under the SIL Open Font License,
+so pages make no third-party requests.
+
 ## Layout
 
 ```
