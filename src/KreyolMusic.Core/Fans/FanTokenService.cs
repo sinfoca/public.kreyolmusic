@@ -11,6 +11,9 @@ public sealed class FanTokenService
     public const string ClaimLang = "lang";
     public const string ClaimStatus = "status";
 
+    /// <summary>For display only (e.g. the Moderation link). Permission checks read the role from the database.</summary>
+    public const string ClaimRole = "role";
+
     private readonly FanOptions _options;
     private readonly TimeProvider _time;
     private readonly SymmetricSecurityKey _key;
@@ -36,6 +39,7 @@ public sealed class FanTokenService
             [JwtRegisteredClaimNames.Email] = member.Email,
             [ClaimLang] = member.Lang,
             [ClaimStatus] = member.Status,
+            [ClaimRole] = member.Role,
         };
         if (!string.IsNullOrWhiteSpace(member.DisplayName)) claims[JwtRegisteredClaimNames.Name] = member.DisplayName;
 
@@ -72,6 +76,6 @@ public sealed class FanTokenService
             NameClaimType = JwtRegisteredClaimNames.Name,
         });
         return result.IsValid ? new ClaimsPrincipal(new ClaimsIdentity(result.ClaimsIdentity.Claims, authenticationType,
-            JwtRegisteredClaimNames.Name, ClaimTypes.Role)) : null;
+            JwtRegisteredClaimNames.Name, ClaimRole)) : null;
     }
 }

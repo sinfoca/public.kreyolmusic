@@ -1,0 +1,30 @@
+@* The live player. Works without JavaScript (the audio element has its own controls); radio.js swaps in
+   the big play button, shows what's playing, and offers the pop-out window. *@
+@model (RadioOptions Radio, string Lang, bool OfferPopOut)
+@{
+    string T(string key) => UiText.Get(Model.Lang, key);
+}
+<div class="radio-player" data-radio data-status-url="/api/radio/now-playing"
+     data-label-play="@T("radio.play")" data-label-pause="@T("radio.pause")"
+     data-label-on-air="@T("radio.onAir")" data-label-off-air="@T("radio.offAir")"
+     data-label-error="@T("radio.error")">
+    <button type="button" class="radio-toggle" aria-pressed="false" hidden>
+        <svg class="icon-play" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z" /></svg>
+        <svg class="icon-pause" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z" /></svg>
+        <span class="label">@T("radio.play")</span>
+    </button>
+    <div class="radio-now">
+        <p class="radio-state" aria-live="polite">@T("radio.onAir")</p>
+        <p class="radio-song" aria-live="polite"></p>
+    </div>
+    <audio controls preload="none" src="@Model.Radio.StreamUrl">
+        <a href="@Model.Radio.StreamUrl">@T("radio.listen")</a>
+    </audio>
+    @if (Model.OfferPopOut)
+    {
+        <p class="radio-popout" hidden>
+            <a href="@SiteUrls.RadioPlayer(Model.Lang)" target="kreyolradio" data-popout>@T("radio.popOut")</a>
+            <span>@T("radio.popOutHint")</span>
+        </p>
+    }
+</div>

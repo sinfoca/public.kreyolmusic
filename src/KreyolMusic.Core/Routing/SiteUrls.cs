@@ -12,8 +12,16 @@ public static class SiteUrls
     public static string CultureHome(int siteId, string lang) =>
         siteId == GlobalSiteId ? Home(lang) : $"/{siteId}/{lang}";
 
-    public static string NewsList(string lang, int siteId = GlobalSiteId) =>
-        siteId == GlobalSiteId ? $"/{lang}/news" : $"/{siteId}/{lang}/news";
+    /// <summary>/{lang}/news, optionally for one culture, category and subcategory:
+    /// /{siteId}/{lang}/news/category/{categoryId}/subcategory/{subcategoryId}.
+    /// A subcategory needs its category; paging and search stay in the query string.</summary>
+    public static string NewsList(string lang, int siteId = GlobalSiteId, int? categoryId = null, int? subcategoryId = null)
+    {
+        var path = siteId == GlobalSiteId ? $"/{lang}/news" : $"/{siteId}/{lang}/news";
+        if (categoryId is null) return path;
+        path += $"/category/{categoryId}";
+        return subcategoryId is null ? path : path + $"/subcategory/{subcategoryId}";
+    }
 
     public static string Article(string lang, long newsId, string slug) => $"/{lang}/news/{newsId}/{slug}";
 
@@ -22,6 +30,52 @@ public static class SiteUrls
     public static string Join(string lang) => $"/{lang}/join";
     public static string Account(string lang) => $"/{lang}/account";
     public static string SignOut(string lang) => $"/{lang}/sign-out";
+
+    public static string Events(string lang, int siteId = GlobalSiteId) =>
+        siteId == GlobalSiteId ? $"/{lang}/events" : $"/{siteId}/{lang}/events";
+    public static string Event(string lang, long eventId, string slug) => $"/{lang}/events/{eventId}/{slug}";
+
+    /// <summary>/{lang}/artists or /{siteId}/{lang}/artists, optionally /type/{roleId}.</summary>
+    public static string Artists(string lang, int siteId = GlobalSiteId, int? roleId = null)
+    {
+        var path = siteId == GlobalSiteId ? $"/{lang}/artists" : $"/{siteId}/{lang}/artists";
+        return roleId is null ? path : path + $"/type/{roleId}";
+    }
+    public static string Artist(string lang, int artistId, string slug) => $"/{lang}/artists/{artistId}/{slug}";
+
+    public static string Music(string lang) => $"/{lang}/music";
+    public static string Label(string lang, int labelId, string slug) => $"/{lang}/music/labels/{labelId}/{slug}";
+
+    /// <summary>A release; with a track number the page opens on that track and plays it.</summary>
+    public static string Release(string lang, long releaseId, string slug, int? track = null) =>
+        $"/{lang}/music/releases/{releaseId}/{slug}" + (track is null ? "" : $"?track={track}");
+
+    /// <summary>/{lang}/shows, or one culture's: /{siteId}/{lang}/shows.</summary>
+    public static string Shows(string lang, int siteId = GlobalSiteId) =>
+        siteId == GlobalSiteId ? $"/{lang}/shows" : $"/{siteId}/{lang}/shows";
+    public static string Show(string lang, int showId, string slug) => $"/{lang}/shows/{showId}/{slug}";
+
+    public static string About(string lang) => $"/{lang}/about";
+
+    public static string Radio(string lang) => $"/{lang}/radio";
+    /// <summary>The small pop-out player window, which keeps playing while the visitor browses.</summary>
+    public static string RadioPlayer(string lang) => $"/{lang}/radio/player";
+
+    /// <summary>Site search: /{lang}/search?q=…</summary>
+    public static string Search(string lang, string? query = null) =>
+        string.IsNullOrWhiteSpace(query) ? $"/{lang}/search" : $"/{lang}/search?q={Uri.EscapeDataString(query)}";
+
+    public static string Community(string lang) => $"/{lang}/community";
+    public static string Thread(string lang, long threadId, string slug) => $"/{lang}/community/{threadId}/{slug}";
+
+    /// <summary>Where comment and reaction forms post to (a news article, event or thread).</summary>
+    public static string SocialAction(string lang, string targetType, long targetId, string action) =>
+        $"/{lang}/social/{targetType}/{targetId}/{action}";
+
+    /// <summary>JSON feed of approved comments and reaction counts, polled for live updates.</summary>
+    public static string SocialFeed(string targetType, long targetId) => $"/api/social/{targetType}/{targetId}";
+
+    public static string Moderation(string lang) => $"/{lang}/moderation";
 
     /// <summary>Absolute URL for canonical, og:url and sitemaps.</summary>
     public static string Absolute(string baseUrl, string path) => baseUrl.TrimEnd('/') + path;

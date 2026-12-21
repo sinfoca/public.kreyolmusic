@@ -1,0 +1,25 @@
+@* Artist cards. Pass the culture list to show each artist's culture, or an empty list to hide it. *@
+@model (IReadOnlyList<ArtistSummary> Items, string Lang, IReadOnlyList<Site> Sites)
+@inject StorageOptions Storage
+<ul class="artist-grid">
+    @foreach (var a in Model.Items)
+    {
+        var img = MediaUrls.Resolve(Storage, a.ImagePath);
+        var site = Model.Sites.FirstOrDefault(s => s.SiteId == a.SiteId);
+        <li>
+            <a href="@SiteUrls.Artist(Model.Lang, a.ArtistId, a.Slug)">
+                @if (img is not null)
+                {
+                    <img src="@img" alt="" loading="lazy" width="240" height="240" />
+                }
+                else
+                {
+                    <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(a.Name)</span>
+                }
+                <strong>@a.Name</strong>
+                <span class="role">@(a.RoleTitle ?? UiText.Get(Model.Lang, "artists.artist"))</span>
+                @if (site is not null) { <span class="culture">@site.Name.Trim()</span> }
+            </a>
+        </li>
+    }
+</ul>

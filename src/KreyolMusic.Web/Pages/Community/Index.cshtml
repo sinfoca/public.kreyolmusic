@@ -1,0 +1,76 @@
+@page "/{lang:lang}/community"
+@model KreyolMusic.Web.Pages.Community.IndexModel
+@using KreyolMusic.Core.Fans
+@{
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(Model.Lang);
+    var siteNames = Model.Sites.ToDictionary(s => s.SiteId, s => s.Name);
+}
+<section class="community">
+    <h1 class="page-title">@Model.T("community.title")</h1>
+    <p class="lead">@Model.T("community.lead")</p>
+    @if (Model.Flash is not null)
+    {
+        <p class="notice" role="status">@Model.Flash</p>
+    }
+
+    @if (Model.Me?.Status == MemberStatus.Active)
+    {
+        <details class="start-thread" open="@(Model.Error is not null ? "open" : null)">
+            <summary>@Model.T("community.start")</summary>
+            <form method="post" asp-antiforgery="true">
+                @if (Model.Error is not null)
+                {
+                    <p class="error" role="alert">@Model.Error</p>
+                }
+                <label for="Title">@Model.T("community.threadTitle")</label>
+                <input id="Title" name="Title" value="@Model.Title" maxlength="140" required />
+                <label for="Body">@Model.T("community.threadBody")</label>
+                <textarea id="Body" name="Body" rows="6" maxlength="5000" required>@Model.Body</textarea>
+                <label for="SiteId">@Model.T("community.culture")</label>
+                <select id="SiteId" name="SiteId">
+                    <option value="">—</option>
+                    @foreach (var s in Model.Sites)
+                    {
+                        <option value="@s.SiteId" selected="@(Model.SiteId == s.SiteId ? "selected" : null)">@s.Name</option>
+                    }
+                </select>
+                <button type="submit">@Model.T("community.submit")</button>
+            </form>
+        </details>
+    }
+    else if (Model.Me is not null)
+    {
+        <p><a class="button" href="@SiteUrls.Join(Model.Lang)">@Model.T("social.completeProfile")</a></p>
+    }
+    else
+    {
+        <p><a class="button" href="@SiteUrls.SignIn(Model.Lang)?returnUrl=@Uri.EscapeDataString(SiteUrls.Community(Model.Lang))">@Model.T("social.signinToComment")</a></p>
+    }
+
+    @if (Model.Threads.Count == 0)
+    {
+        <p class="empty">@Model.T("community.empty")</p>
+    }
+    <ul class="threads">
+        @foreach (var t in Model.Threads)
+        {
+            <li class="thread@(t.IsActive ? "" : " pending")">
+                <a href="@SiteUrls.Thread(Model.Lang, t.ThreadId, Slug.From(t.Title, "thread"))" lang="@t.Lang">@t.Title</a>
+                <p class="meta">
+                    @Model.T("community.by", t.AuthorName)
+                    @if (t.SiteId is { } sid && siteNames.TryGetValue(sid, out var siteName)) { <span class="tag">@siteName</span> }
+                    · @Model.T("community.replies", t.ReplyCount)
+                    · <time datetime="@t.LastActivityAt.ToString("O")">@t.LastActivityAt.ToString("d MMM yyyy", culture)</time>
+                </p>
+                @if (!t.IsActive)
+                {
+                    <p class="pending-note">@Model.T("social.pending")</p>
+                }
+            </li>
+        }
+    </ul>
+    @if (Model.HasMore)
+    {
+        <p><a href="@SiteUrls.Community(Model.Lang)?page=@(Model.PageNumber + 1)">@Model.T("community.older") →</a></p>
+    }
+</section>

@@ -1,8 +1,7 @@
-using System.Net;
-using System.Text.RegularExpressions;
 using Ganss.Xss;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Routing;
+using KreyolMusic.Core.Social;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,11 +9,13 @@ namespace KreyolMusic.Web.Pages.News;
 
 /// <summary>/{lang}/news/{id}/{slug}. The id finds the article; a missing or outdated slug,
 /// or the legacy /news/{id} form, gets a 301 to the canonical address.</summary>
-public sealed partial class ArticleModel(
+public sealed class ArticleModel(
     IContentRepository content,
     SiteRegistry sites,
     HtmlSanitizer sanitizer,
-    StorageOptions storage) : SitePageModel
+    StorageOptions storage,
+    SocialBlockLoader socialLoader,
+    NewsCategories taxonomy) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
@@ -22,6 +23,11 @@ public sealed partial class ArticleModel(
     public Article Article { get; private set; } = null!;
     public Site? Site { get; private set; }
     public string SafeBody { get; private set; } = "";
+    public SocialBlock Social { get; private set; } = null!;
+
+    /// <summary>News lists for the article's category and subcategory, when those are active.</summary>
+    public string? CategoryUrl { get; private set; }
+    public string? SubcategoryUrl { get; private set; }
 
     /// <summary>The article has no text in the URL's language and is shown in its original one.</summary>
     public bool IsFallback { get; private set; }
@@ -45,6 +51,13 @@ public sealed partial class ArticleModel(
         IsFallback = !article.HasLanguage(urlLang);
         Site = article.SiteId > 0 ? await sites.FindAsync(article.SiteId, ct) : null;
         SafeBody = sanitizer.Sanitize(article.BodyHtml ?? "");
+        var listSite = Site?.SiteId ?? SiteUrls.GlobalSiteId;
+        var categories = await taxonomy.ForAsync(listSite, urlLang, ct);
+        if (article.SubcategoryId is { } subId && NewsTaxonomy.FindSubcategory(categories, subId) is { } sub)
+        {
+            CategoryUrl = SiteUrls.NewsList(urlLang, listSite, sub.CategoryId);
+            SubcategoryUrl = SiteUrls.NewsList(urlLang, listSite, sub.CategoryId, sub.Id);
+        }
 
         // A fallback page is a copy of the original: point search engines at the original.
         var originalPath = SiteUrls.Article(article.OriginalLang, article.NewsId, article.SlugFor(article.OriginalLang));
@@ -67,23 +80,11 @@ public sealed partial class ArticleModel(
         foreach (var l in Languages.All.Where(article.HasLanguage))
             meta.Alternates[l] = SiteUrls.Article(l, article.NewsId, article.SlugFor(l));
         Meta = meta;
+        Social = await socialLoader.LoadAsync(urlLang, TargetType.News, article.NewsId, canonicalPath, "social.comments",
+            TempData[SocialBlock.FlashKey] as string, ct);
         return Page();
     }
 
     /// <summary>The summary, or the start of the body as plain text, at most 160 characters.</summary>
-    internal static string? Describe(Article a)
-    {
-        var text = !string.IsNullOrWhiteSpace(a.Summary) ? a.Summary : StripTags(a.BodyHtml);
-        if (string.IsNullOrWhiteSpace(text)) return null;
-        text = Whitespace().Replace(text, " ").Trim();
-        if (text.Length <= 160) return text;
-        var cut = text.LastIndexOf(' ', 157);
-        return text[..(cut > 100 ? cut : 157)].TrimEnd(',', ';', ':', ' ') + "…";
-    }
-
-    private static string StripTags(string? html) =>
-        html is null ? "" : WebUtility.HtmlDecode(Tags().Replace(html, " "));
-
-    [GeneratedRegex("<[^>]+>")] private static partial Regex Tags();
-    [GeneratedRegex(@"\s+")] private static partial Regex Whitespace();
+    internal static string? Describe(Article a) => TextSummary.Describe(a.Summary, a.BodyHtml);
 }

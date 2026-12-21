@@ -10,6 +10,15 @@ public static class MemberStatus
     public const string Suspended = "suspended";
 }
 
+public static class MemberRole
+{
+    public const string Fan = "fan";
+    public const string Moderator = "moderator";
+    public const string Admin = "admin";
+
+    public static bool CanModerate(string? role) => role is Moderator or Admin;
+}
+
 public sealed record Member
 {
     public required Guid MemberId { get; init; }
@@ -21,6 +30,8 @@ public sealed record Member
     public DateTimeOffset CreatedAt { get; init; }
     public DateTimeOffset? LastLoginAt { get; init; }
     public DateTimeOffset? TermsAcceptedAt { get; init; }
+    public string Role { get; init; } = MemberRole.Fan;
+    public bool CanModerate => MemberRole.CanModerate(Role);
 }
 
 public sealed record LoginCode
