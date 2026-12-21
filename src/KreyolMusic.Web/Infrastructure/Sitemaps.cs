@@ -14,6 +14,7 @@ public sealed class Sitemaps(
     ISitemapSource source,
     IContentRepository content,
     IArtistRepository artists,
+    IMusicRepository music,
     SiteRegistry sites,
     StorageOptions storage,
     IMemoryCache cache,
@@ -26,7 +27,7 @@ public sealed class Sitemaps(
     public static readonly TimeSpan NewsWindow = TimeSpan.FromDays(2);
     public const int NewsMax = 1000;
 
-    public static readonly string[] Sections = ["pages", "articles", "events", "artists"];
+    public static readonly string[] Sections = ["pages", "articles", "events", "artists", "music"];
 
     private static readonly TimeSpan CacheFor = TimeSpan.FromHours(1);
 
@@ -128,6 +129,7 @@ public sealed class Sitemaps(
             "articles" => TranslatedAsync(source.GetArticlesAsync(ct), SiteUrls.Article),
             "events" => TranslatedAsync(source.GetEventsAsync(ct), SiteUrls.Event),
             "artists" => TranslatedAsync(source.GetArtistsAsync(ct), (l, id, slug) => SiteUrls.Artist(l, (int)id, slug)),
+            "music" => MusicAsync(ct),
             _ => Task.FromResult<IReadOnlyList<Entry>>([]),
         });
 
@@ -147,13 +149,38 @@ public sealed class Sitemaps(
         return list;
     }
 
+    /// <summary>Labels with releases, and every public release, in every language.</summary>
+    private async Task<IReadOnlyList<Entry>> MusicAsync(CancellationToken ct)
+    {
+        var pages = new List<(Func<string, string> Url, DateTimeOffset? At)>();
+        foreach (var l in (await music.GetLabelsAsync(ct)).Where(l => l.ReleaseCount > 0))
+            pages.Add((lang => SiteUrls.Label(lang, l.LabelId, l.Slug), null));
+        foreach (var r in await music.GetReleasesAsync(limit: 100_000, ct: ct))
+            pages.Add((lang => SiteUrls.Release(lang, r.ReleaseId, r.Slug),
+                r.ReleaseDate is { } d ? new DateTimeOffset(d.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero) : null));
+        return Everywhere(pages);
+    }
+
+    private static List<Entry> Everywhere(IEnumerable<(Func<string, string> Url, DateTimeOffset? At)> pages)
+    {
+        var list = new List<Entry>();
+        foreach (var (url, at) in pages)
+        {
+            var alternates = Languages.All.ToDictionary(l => l, url);
+            foreach (var path in alternates.Values)
+                list.Add(new Entry(path, alternates, alternates[Languages.Default], at));
+        }
+        return list;
+    }
+
     /// <summary>Home, section lists, culture pages, and every category, subcategory and artist type that
     /// has content, in every language.</summary>
     private async Task<IReadOnlyList<Entry>> PagesAsync(CancellationToken ct)
     {
         var pages = new List<Func<string, string>>
         {
-            SiteUrls.Home, l => SiteUrls.NewsList(l), l => SiteUrls.Events(l), l => SiteUrls.Artists(l), SiteUrls.Community,
+            SiteUrls.Home, l => SiteUrls.NewsList(l), SiteUrls.Music, l => SiteUrls.Events(l), l => SiteUrls.Artists(l),
+            SiteUrls.Community,
         };
         var siteIds = new List<int> { SiteUrls.GlobalSiteId };
         foreach (var s in await sites.AllAsync(ct))
@@ -181,14 +208,7 @@ public sealed class Sitemaps(
                 pages.Add(l => SiteUrls.Artists(l, siteId, role.RoleId));
         }
 
-        var list = new List<Entry>();
-        foreach (var page in pages)
-        {
-            var alternates = Languages.All.ToDictionary(l => l, page);
-            foreach (var path in alternates.Values)
-                list.Add(new Entry(path, alternates, alternates[Languages.Default], null));
-        }
-        return list;
+        return Everywhere(pages.Select(p => (p, (DateTimeOffset?)null)));
     }
 
     private async Task<T> CachedAsync<T>(string key, Func<Task<T>> load) =>

@@ -36,6 +36,7 @@ builder.Services.AddSingleton(_ =>
 builder.Services.AddSingleton<IContentRepository, NpgsqlContentRepository>();
 builder.Services.AddSingleton<IEventRepository, NpgsqlEventRepository>();
 builder.Services.AddSingleton<IArtistRepository, NpgsqlArtistRepository>();
+builder.Services.AddSingleton<IMusicRepository, NpgsqlMusicRepository>();
 builder.Services.AddSingleton<ISitemapSource, NpgsqlSitemapSource>();
 builder.Services.AddSingleton<Sitemaps>();
 builder.Services.AddSingleton<IFanStore, NpgsqlFanStore>();
@@ -114,6 +115,8 @@ builder.Services.AddRazorPages(o =>
     // A culture's events: /{siteId}/{lang}/events
     o.Conventions.AddPageRoute("/Events/Index", "{siteId:int:min(1)}/{lang:lang}/events");
     // News lists: every culture, or one; narrowed by category, then subcategory.
+    // Old /music?label=&release=&track= links.
+    o.Conventions.AddPageRoute("/Music/Index", "music");
     // Artists: legacy /artists and /artists/{id}, one culture, and by type.
     o.Conventions.AddPageRoute("/Artists/Index", "artists");
     o.Conventions.AddPageRoute("/Artists/Profile", "artists/{id:int}");

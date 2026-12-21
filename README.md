@@ -45,6 +45,9 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | News by subcategory | `…/news/category/{categoryId}/subcategory/{subcategoryId}` e.g. `/1/fr/news/category/3/subcategory/4` |
 | Artists | `/{lang}/artists`, one culture: `/{siteId}/{lang}/artists`, by type: `…/artists/type/{roleId}` |
 | Artist | `/{lang}/artists/{id}/{slug}` e.g. `/en/artists/5/dug-g` |
+| Music | `/{lang}/music` |
+| Label | `/{lang}/music/labels/{id}/{slug}` e.g. `/en/music/labels/1/kreyol-music` |
+| Release | `/{lang}/music/releases/{id}/{slug}`, a track: `?track={n}` (opens the release and plays track n) |
 | Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
 | Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
@@ -61,6 +64,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - News lists page with `?page=2` and search with `?q=`. A subcategory under the wrong category redirects (301) to the right one; unknown or inactive cultures, categories and subcategories are a 404. Query filters such as `/en/news?culture=1&category=3` redirect to the path form.
 - The artist directory shows public artists only: active, marked as collaborating, and without a staff role. Platform links show only when they point at a real page on that platform, so placeholder links stay hidden. `/artists?type=band&site=6` and `/artists/{id}` redirect to the new addresses.
 - `/sitemap.xml` is an index of `/sitemaps/{pages|articles|events|artists}-{n}.xml` (10,000 URLs per file) and `/news-sitemap.xml` (Google News: the last two days). Every URL lists its translations with `xhtml:link`; only translated languages are listed for articles and events. Built from the database and cached for an hour. robots.txt points at it.
+- Music shows active releases on active labels, and active tracks numbered in order. "Now featuring" uses each release's featuring dates. Old `/music?label=&release=&track=` links (track ids) redirect to the new addresses (track numbers).
 - Old URLs `/news/{id}`, `/events/{id}` and `/cultures/{key}` redirect (301) to the new ones.
 - `zh` and `ja` article URLs use the English slug.
 - A missing translation shows the original text with a notice; its canonical URL points to the original language.

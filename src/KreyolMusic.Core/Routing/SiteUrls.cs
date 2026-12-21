@@ -43,6 +43,13 @@ public static class SiteUrls
     }
     public static string Artist(string lang, int artistId, string slug) => $"/{lang}/artists/{artistId}/{slug}";
 
+    public static string Music(string lang) => $"/{lang}/music";
+    public static string Label(string lang, int labelId, string slug) => $"/{lang}/music/labels/{labelId}/{slug}";
+
+    /// <summary>A release; with a track number the page opens on that track and plays it.</summary>
+    public static string Release(string lang, long releaseId, string slug, int? track = null) =>
+        $"/{lang}/music/releases/{releaseId}/{slug}" + (track is null ? "" : $"?track={track}");
+
     public static string Community(string lang) => $"/{lang}/community";
     public static string Thread(string lang, long threadId, string slug) => $"/{lang}/community/{threadId}/{slug}";
 

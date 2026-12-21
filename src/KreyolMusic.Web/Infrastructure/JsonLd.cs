@@ -56,4 +56,31 @@ public static class JsonLd
             ["jobTitle"] = a.IsGroup || a.Roles.Count == 0 ? null : a.Roles[0],
             ["sameAs"] = a.Links.Count == 0 ? null : a.Links.Values.ToArray(),
         }, Options);
+
+    public static string Album(KreyolMusic.Core.Content.Release r, string canonicalUrl, string? imageUrl, string? description,
+        Func<KreyolMusic.Core.Content.TrackArtist, string> artistUrl) =>
+        JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "MusicAlbum",
+            ["name"] = r.Title,
+            ["url"] = canonicalUrl,
+            ["image"] = imageUrl,
+            ["description"] = description,
+            ["datePublished"] = r.ReleaseDate?.ToString("yyyy-MM-dd"),
+            ["recordLabel"] = new Dictionary<string, object?> { ["@type"] = "Organization", ["name"] = r.Label.Name },
+            ["numTracks"] = r.Tracks.Count,
+            ["track"] = r.Tracks.Select(t => new Dictionary<string, object?>
+            {
+                ["@type"] = "MusicRecording",
+                ["position"] = t.Number,
+                ["name"] = t.Title,
+                ["duration"] = KreyolMusic.Core.Content.Music.IsoDuration(t.DurationSeconds),
+                ["url"] = canonicalUrl + "?track=" + t.Number,
+                ["byArtist"] = t.Artists.Count == 0 ? null : t.Artists.Select(a => new Dictionary<string, object?>
+                {
+                    ["@type"] = "Person", ["name"] = a.Name, ["url"] = artistUrl(a),
+                }).ToArray(),
+            }).ToArray(),
+        }, Options);
 }

@@ -55,3 +55,5 @@ create table if not exists public.ttrack (track_id integer primary key, release_
   track_status text);
 create table if not exists public.ttrackartist (ta_id bigserial primary key, track_id integer, artist_id integer,
   ta_desc text, created_at timestamptz default now(), is_featured boolean);
+create table if not exists public.tlabel (label_id integer primary key, site_id integer, label_status varchar,
+  label_name varchar, label_desc text, label_logo_url varchar, label_order integer);

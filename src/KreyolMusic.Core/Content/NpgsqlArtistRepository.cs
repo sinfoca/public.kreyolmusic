@@ -150,12 +150,16 @@ public sealed class NpgsqlArtistRepository(NpgsqlDataSource db) : IArtistReposit
             };
         }
 
-        const string songsSql = """
-            select t.track_id, btrim(t.track_title), rel.release_id, btrim(rel.release_title), rel.release_date
-            from public.ttrackartist ta
-            join public.ttrack t on t.track_id = ta.track_id and t.track_status = 'ac'
-            join public.trelease rel on rel.release_id = t.release_id and rel.release_status = 'ac'
-            where ta.artist_id = @id and btrim(coalesce(t.track_title, '')) <> ''
+        // Numbered as on the release page: its active, titled tracks in track_id order.
+        const string songsSql = $"""
+            select t.track_id, t.title, t.release_id, btrim(rel.release_title), rel.release_date, t.n::int
+            from (select t.track_id, btrim(t.track_title) as title, t.release_id::bigint as release_id,
+                         row_number() over (partition by t.release_id order by t.track_id) as n
+                  from public.ttrack t
+                  where t.track_status = 'ac' and btrim(coalesce(t.track_title, '')) <> '') t
+            join public.ttrackartist ta on ta.track_id = t.track_id
+            join public.trelease rel on rel.release_id = t.release_id
+            where ta.artist_id = @id and {NpgsqlMusicRepository.PublicRelease}
             """;
         await using var songs = db.CreateCommand(songsSql);
         songs.Parameters.AddWithValue("id", artistId);
@@ -163,7 +167,7 @@ public sealed class NpgsqlArtistRepository(NpgsqlDataSource db) : IArtistReposit
         var tracks = new List<ArtistTrack>();
         while (await s.ReadAsync(ct))
             tracks.Add(new ArtistTrack(s.GetInt32(0), s.GetString(1), s.GetInt64(2), s.IsDBNull(3) ? "" : s.GetString(3),
-                s.IsDBNull(4) ? null : s.GetFieldValue<DateOnly>(4)));
+                Music.CleanDate(s.IsDBNull(4) ? null : s.GetFieldValue<DateOnly>(4)), s.GetInt32(5)));
         return artist with { Songs = Artists.GroupSongs(tracks) };
     }
 
