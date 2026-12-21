@@ -44,13 +44,13 @@ public sealed class SitemapTests : IAsyncLifetime
     {
         var locs = Locs(await Xml("/sitemap.xml")).Select(l => l[Host.Length..]).ToList();
         Assert.Equal(["/sitemaps/pages-1.xml", "/sitemaps/articles-1.xml", "/sitemaps/events-1.xml",
-            "/sitemaps/artists-1.xml", "/news-sitemap.xml"], locs);
+            "/sitemaps/artists-1.xml", "/sitemaps/music-1.xml", "/news-sitemap.xml"], locs);
     }
 
     [DbFact]
     public async Task Every_listed_url_opens_without_a_redirect()
     {
-        foreach (var file in new[] { "pages", "articles", "events", "artists" })
+        foreach (var file in new[] { "pages", "articles", "events", "artists", "music" })
         {
             var locs = Locs(await Xml($"/sitemaps/{file}-1.xml"));
             Assert.NotEmpty(locs);

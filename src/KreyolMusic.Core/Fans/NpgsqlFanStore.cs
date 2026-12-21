@@ -1,56 +1,38 @@
 using System.Net;
+using KreyolMusic.Core.Data;
 using Npgsql;
 using NpgsqlTypes;
+using static KreyolMusic.Core.Data.DbFunction;
 
 namespace KreyolMusic.Core.Fans;
 
-/// <summary>IFanStore over the "fans" schema (database/fans/001_fans_schema.sql).</summary>
+/// <summary>IFanStore over the fans.fn_public_fan_* functions (database/fans/003_functions.sql).</summary>
 public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
 {
     public async Task<int> CountCodesForEmailSinceAsync(string email, DateTimeOffset since, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand(
-            "select count(*) from fans.login_code where email = @e and created_at >= @since");
-        cmd.Parameters.AddWithValue("e", email);
-        cmd.Parameters.AddWithValue("since", since);
+        await using var cmd = Call(db, "fans.fn_public_fan_code_count_email", P("p_email", email), P("p_since", since));
         return Convert.ToInt32(await cmd.ExecuteScalarAsync(ct));
     }
 
     public async Task<int> CountCodesForIpSinceAsync(IPAddress ip, DateTimeOffset since, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand(
-            "select count(*) from fans.login_code where ip = @ip and created_at >= @since");
-        cmd.Parameters.AddWithValue("ip", NpgsqlDbType.Inet, ip);
-        cmd.Parameters.AddWithValue("since", since);
+        await using var cmd = Call(db, "fans.fn_public_fan_code_count_ip", P("p_ip", NpgsqlDbType.Inet, ip), P("p_since", since));
         return Convert.ToInt32(await cmd.ExecuteScalarAsync(ct));
     }
 
     public async Task InsertLoginCodeAsync(LoginCode code, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand("""
-            insert into fans.login_code (email, code_hash, created_at, expires_at, ip, user_agent)
-            values (@e, @h, @c, @x, @ip, @ua)
-            """);
-        cmd.Parameters.AddWithValue("e", code.Email);
-        cmd.Parameters.AddWithValue("h", code.CodeHash);
-        cmd.Parameters.AddWithValue("c", code.CreatedAt);
-        cmd.Parameters.AddWithValue("x", code.ExpiresAt);
-        cmd.Parameters.AddWithValue("ip", NpgsqlDbType.Inet, (object?)code.Ip ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("ua", (object?)Truncate(code.UserAgent) ?? DBNull.Value);
+        await using var cmd = Call(db, "fans.fn_public_fan_code_insert",
+            P("p_email", code.Email), P("p_code_hash", code.CodeHash), P("p_created_at", code.CreatedAt),
+            P("p_expires_at", code.ExpiresAt), P("p_ip", NpgsqlDbType.Inet, code.Ip),
+            P("p_user_agent", NpgsqlDbType.Text, code.UserAgent));
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
     public async Task<LoginCode?> GetActiveCodeAsync(string email, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand("""
-            select code_id, email, code_hash, created_at, expires_at, attempts
-            from fans.login_code
-            where email = @e and consumed_at is null and expires_at > @now
-            order by created_at desc
-            limit 1
-            """);
-        cmd.Parameters.AddWithValue("e", email);
-        cmd.Parameters.AddWithValue("now", now);
+        await using var cmd = Call(db, "fans.fn_public_fan_code_active_item", P("p_email", email), P("p_now", now));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         if (!await r.ReadAsync(ct)) return null;
         return new LoginCode
@@ -66,51 +48,31 @@ public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
 
     public async Task<int> AddAttemptAsync(long codeId, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand(
-            "update fans.login_code set attempts = attempts + 1 where code_id = @id returning attempts");
-        cmd.Parameters.AddWithValue("id", codeId);
+        await using var cmd = Call(db, "fans.fn_public_fan_code_attempt_add", P("p_code_id", codeId));
         return Convert.ToInt32(await cmd.ExecuteScalarAsync(ct));
     }
 
     public async Task<bool> ConsumeCodeAsync(long codeId, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand(
-            "update fans.login_code set consumed_at = @now where code_id = @id and consumed_at is null");
-        cmd.Parameters.AddWithValue("id", codeId);
-        cmd.Parameters.AddWithValue("now", now);
-        return await cmd.ExecuteNonQueryAsync(ct) == 1;
+        await using var cmd = Call(db, "fans.fn_public_fan_code_consume", P("p_code_id", codeId), P("p_now", now));
+        return (bool)(await cmd.ExecuteScalarAsync(ct))!;
     }
 
     public async Task ConsumeAllCodesAsync(string email, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand(
-            "update fans.login_code set consumed_at = @now where email = @e and consumed_at is null");
-        cmd.Parameters.AddWithValue("e", email);
-        cmd.Parameters.AddWithValue("now", now);
+        await using var cmd = Call(db, "fans.fn_public_fan_code_consume_all", P("p_email", email), P("p_now", now));
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
-    private const string MemberColumns =
-        "member_id, email, display_name, lang, site_id, status, created_at, last_login_at, terms_accepted_at, role";
-
     public Task<Member?> GetMemberByEmailAsync(string email, CancellationToken ct = default) =>
-        ReadMemberAsync($"select {MemberColumns} from fans.member where email = @v", email, ct);
+        ReadMemberAsync(null, email, ct);
 
     public Task<Member?> GetMemberByIdAsync(Guid memberId, CancellationToken ct = default) =>
-        ReadMemberAsync($"select {MemberColumns} from fans.member where member_id = @v", memberId, ct);
+        ReadMemberAsync(memberId, null, ct);
 
     public async Task<Member> CreateMemberAsync(string email, string lang, DateTimeOffset now, CancellationToken ct = default)
     {
-        // "on conflict do update" makes a double submit return the existing row instead of failing.
-        await using var cmd = db.CreateCommand($"""
-            insert into fans.member (email, lang, status, created_at, updated_at, verified_at)
-            values (@e, @l, '{MemberStatus.Pending}', @now, @now, @now)
-            on conflict (email) do update set updated_at = excluded.updated_at
-            returning {MemberColumns}
-            """);
-        cmd.Parameters.AddWithValue("e", email);
-        cmd.Parameters.AddWithValue("l", lang);
-        cmd.Parameters.AddWithValue("now", now);
+        await using var cmd = Call(db, "fans.fn_public_fan_member_create", P("p_email", email), P("p_lang", lang), P("p_now", now));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         await r.ReadAsync(ct);
         return ReadMember(r);
@@ -118,55 +80,31 @@ public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
 
     public async Task RecordLoginAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand(
-            "update fans.member set last_login_at = @now, updated_at = @now where member_id = @id");
-        cmd.Parameters.AddWithValue("id", memberId);
-        cmd.Parameters.AddWithValue("now", now);
+        await using var cmd = Call(db, "fans.fn_public_fan_member_login_record", P("p_member_id", memberId), P("p_now", now));
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
     public async Task CompleteProfileAsync(Guid memberId, string displayName, string lang, int? siteId,
         DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand($"""
-            update fans.member
-            set display_name = @n, lang = @l, site_id = @s,
-                status = case when status = '{MemberStatus.Pending}' then '{MemberStatus.Active}' else status end,
-                terms_accepted_at = coalesce(terms_accepted_at, @now),
-                updated_at = @now
-            where member_id = @id
-            """);
-        cmd.Parameters.AddWithValue("id", memberId);
-        cmd.Parameters.AddWithValue("n", displayName);
-        cmd.Parameters.AddWithValue("l", lang);
-        cmd.Parameters.AddWithValue("s", NpgsqlDbType.Integer, (object?)siteId ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("now", now);
+        await using var cmd = Call(db, "fans.fn_public_fan_member_profile_save",
+            P("p_member_id", memberId), P("p_display_name", displayName), P("p_lang", lang),
+            P("p_site_id", NpgsqlDbType.Integer, siteId), P("p_now", now));
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
     public async Task InsertRefreshTokenAsync(RefreshTokenRecord t, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand("""
-            insert into fans.refresh_token (member_id, token_hash, family_id, created_at, expires_at, ip, user_agent)
-            values (@m, @h, @f, @c, @x, @ip, @ua)
-            """);
-        cmd.Parameters.AddWithValue("m", t.MemberId);
-        cmd.Parameters.AddWithValue("h", t.TokenHash);
-        cmd.Parameters.AddWithValue("f", t.FamilyId);
-        cmd.Parameters.AddWithValue("c", t.CreatedAt);
-        cmd.Parameters.AddWithValue("x", t.ExpiresAt);
-        cmd.Parameters.AddWithValue("ip", NpgsqlDbType.Inet, (object?)t.Ip ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("ua", (object?)Truncate(t.UserAgent) ?? DBNull.Value);
+        await using var cmd = Call(db, "fans.fn_public_fan_token_insert",
+            P("p_member_id", t.MemberId), P("p_token_hash", t.TokenHash), P("p_family_id", t.FamilyId),
+            P("p_created_at", t.CreatedAt), P("p_expires_at", t.ExpiresAt), P("p_ip", NpgsqlDbType.Inet, t.Ip),
+            P("p_user_agent", NpgsqlDbType.Text, t.UserAgent));
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
     public async Task<RefreshTokenRecord?> GetRefreshTokenAsync(byte[] tokenHash, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand("""
-            select token_id, member_id, token_hash, family_id, created_at, expires_at, revoked_at
-            from fans.refresh_token where token_hash = @h
-            """);
-        cmd.Parameters.AddWithValue("h", tokenHash);
+        await using var cmd = Call(db, "fans.fn_public_fan_token_item", P("p_token_hash", tokenHash));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         if (!await r.ReadAsync(ct)) return null;
         return new RefreshTokenRecord
@@ -183,51 +121,36 @@ public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
 
     public async Task<bool> RevokeRefreshTokenAsync(long tokenId, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand(
-            "update fans.refresh_token set revoked_at = @now where token_id = @id and revoked_at is null");
-        cmd.Parameters.AddWithValue("id", tokenId);
-        cmd.Parameters.AddWithValue("now", now);
-        return await cmd.ExecuteNonQueryAsync(ct) == 1;
+        await using var cmd = Call(db, "fans.fn_public_fan_token_revoke", P("p_token_id", tokenId), P("p_now", now));
+        return (bool)(await cmd.ExecuteScalarAsync(ct))!;
     }
 
-    public async Task RevokeFamilyAsync(Guid familyId, DateTimeOffset now, CancellationToken ct = default)
-    {
-        await using var cmd = db.CreateCommand(
-            "update fans.refresh_token set revoked_at = @now where family_id = @f and revoked_at is null");
-        cmd.Parameters.AddWithValue("f", familyId);
-        cmd.Parameters.AddWithValue("now", now);
-        await cmd.ExecuteNonQueryAsync(ct);
-    }
+    public Task RevokeFamilyAsync(Guid familyId, DateTimeOffset now, CancellationToken ct = default) =>
+        RevokeAllAsync(familyId, null, now, ct);
 
-    public async Task RevokeAllForMemberAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default)
+    public Task RevokeAllForMemberAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default) =>
+        RevokeAllAsync(null, memberId, now, ct);
+
+    private async Task RevokeAllAsync(Guid? familyId, Guid? memberId, DateTimeOffset now, CancellationToken ct)
     {
-        await using var cmd = db.CreateCommand(
-            "update fans.refresh_token set revoked_at = @now where member_id = @m and revoked_at is null");
-        cmd.Parameters.AddWithValue("m", memberId);
-        cmd.Parameters.AddWithValue("now", now);
+        await using var cmd = Call(db, "fans.fn_public_fan_token_revoke_all",
+            P("p_family_id", NpgsqlDbType.Uuid, familyId), P("p_member_id", NpgsqlDbType.Uuid, memberId), P("p_now", now));
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
     public async Task AuditAsync(AuditEntry e, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand("""
-            insert into fans.audit_log (member_id, email, event, ip, user_agent, detail, created_at)
-            values (@m, @e, @ev, @ip, @ua, @d, @now)
-            """);
-        cmd.Parameters.AddWithValue("m", NpgsqlDbType.Uuid, (object?)e.MemberId ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("e", (object?)e.Email ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("ev", e.Event);
-        cmd.Parameters.AddWithValue("ip", NpgsqlDbType.Inet, (object?)e.Ip ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("ua", (object?)Truncate(e.UserAgent) ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("d", (object?)e.Detail ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("now", now);
+        await using var cmd = Call(db, "fans.fn_public_fan_audit_insert",
+            P("p_member_id", NpgsqlDbType.Uuid, e.MemberId), P("p_email", NpgsqlDbType.Text, e.Email),
+            P("p_event", e.Event), P("p_ip", NpgsqlDbType.Inet, e.Ip), P("p_user_agent", NpgsqlDbType.Text, e.UserAgent),
+            P("p_detail", NpgsqlDbType.Text, e.Detail), P("p_now", now));
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
-    private async Task<Member?> ReadMemberAsync(string sql, object value, CancellationToken ct)
+    private async Task<Member?> ReadMemberAsync(Guid? memberId, string? email, CancellationToken ct)
     {
-        await using var cmd = db.CreateCommand(sql);
-        cmd.Parameters.AddWithValue("v", value);
+        await using var cmd = Call(db, "fans.fn_public_fan_member_item",
+            P("p_member_id", NpgsqlDbType.Uuid, memberId), P("p_email", NpgsqlDbType.Text, email));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         return await r.ReadAsync(ct) ? ReadMember(r) : null;
     }
@@ -245,6 +168,4 @@ public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
         TermsAcceptedAt = r.IsDBNull(8) ? null : r.GetFieldValue<DateTimeOffset>(8),
         Role = r.GetString(9),
     };
-
-    private static string? Truncate(string? s) => s is { Length: > 400 } ? s[..400] : s;
 }
