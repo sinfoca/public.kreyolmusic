@@ -55,6 +55,7 @@ builder.Services.AddSingleton<SiteRegistry>();
 builder.Services.AddSingleton<NewsCategories>();
 builder.Services.AddSingleton<IRadioShowRepository, NpgsqlRadioShowRepository>();
 builder.Services.AddSingleton<IAboutRepository, NpgsqlAboutRepository>();
+builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();
 builder.Services.AddHttpClient<IRadioStatusSource, ShoutcastStatusSource>(c => c.Timeout = TimeSpan.FromSeconds(4));
 
 // ---- Email --------------------------------------------------------------------------------
@@ -134,6 +135,11 @@ builder.Services.AddRazorPages(o =>
     // /search?q= without a language (the live site's old search link).
     o.Conventions.AddPageRoute("/Search/Index", "search");
     o.Conventions.AddPageRoute("/Radio/Index", "radio");
+    // Shows: one culture's list, and the live site's /show, /show/{id} and /podcasters.
+    o.Conventions.AddPageRoute("/Shows/Index", "{siteId:int:min(1)}/{lang:lang}/shows");
+    o.Conventions.AddPageRoute("/Shows/Index", "show");
+    o.Conventions.AddPageRoute("/Shows/Index", "podcasters");
+    o.Conventions.AddPageRoute("/Shows/Show", "show/{id:int}");
     // The live site's About page is /connect.
     o.Conventions.AddPageRoute("/About/Index", "about");
     o.Conventions.AddPageRoute("/About/Index", "connect");

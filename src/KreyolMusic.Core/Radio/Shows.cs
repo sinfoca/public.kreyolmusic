@@ -7,7 +7,7 @@ namespace KreyolMusic.Core.Radio;
 public sealed record RadioShow(int ShowId, int SiteId, string Title, string? Description, string? CoverPath,
     string? HostName, string? Language)
 {
-    public string Slug => KreyolMusic.Core.Routing.Slug.From(Title, "show");
+    public string Slug => KreyolMusic.Core.Content.Shows.SlugFor(Title);
 }
 
 public interface IRadioShowRepository

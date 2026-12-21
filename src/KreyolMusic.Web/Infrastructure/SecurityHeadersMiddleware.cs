@@ -1,9 +1,7 @@
-using KreyolMusic.Core.Radio;
-
 namespace KreyolMusic.Web.Infrastructure;
 
 /// <summary>Security headers on every response (the live Next.js site sends none).</summary>
-public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptions storage, RadioOptions radio)
+public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptions storage)
 {
     private readonly string _csp = string.Join("; ",
         "default-src 'self'",
@@ -12,7 +10,8 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
         "script-src 'self'",
         "font-src 'self'",
         "connect-src 'self'",
-        $"media-src 'self' {radio.StreamOrigin}",
+        // The radio stream and show episodes are hosted elsewhere (Fastcast4u, podcast hosts).
+        "media-src 'self' https:",
         "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
         "object-src 'none'",
         "base-uri 'self'",

@@ -59,6 +59,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
 | Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
 | About | `/{lang}/about` (old `/connect`) |
+| Shows | `/{lang}/shows`, culture: `/{siteId}/{lang}/shows`, one show: `/{lang}/shows/{id}/{slug}` (old `/show`, `/podcasters`, `/show/{id}`) |
 
 `lang` is one of `en ht fr es pt zh ja`. Rules applied to every request:
 
@@ -80,6 +81,9 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - About: the team is every active artist with a staff role (in role order); the live-productions photo archive is
   the published articles of news subcategory 31 (`About:ArchiveSubcategoryId`) that have an image, each photo
   opening its article. The first 12 show, the rest behind "Show all". `/connect` and `/about` redirect (302).
+- Shows: active `tshow` rows (radio shows and podcasts). A show page lists its published `tshow_episode` rows
+  (YouTube embed or audio player), its host (linked only when the profile is public) and its events
+  (`tevent.object_category = 'show'`). Episode audio can come from any https host, so the CSP has `media-src 'self' https:`.
 - `zh` and `ja` article URLs use the English slug.
 - A missing translation shows the original text with a notice; its canonical URL points to the original language.
 
@@ -198,7 +202,8 @@ with an empty `search_path`, so the web role needs no rights on the tables thems
    grant usage on schema public, fans to kreyol_web;
    ```
 3. Apply `database/public/001_public_functions.sql`, `database/public/002_search_functions.sql`,
-   `database/public/003_radio_functions.sql`, `database/public/004_about_functions.sql` and
+   `database/public/003_radio_functions.sql`, `database/public/004_about_functions.sql`,
+   `database/public/005_show_functions.sql` and
    `database/fans/003_functions.sql`. Each ends by
    revoking the functions from `public`, `anon` and `authenticated` (so they are not reachable through
    the Supabase REST API) and granting `execute` to `kreyol_web`. Safe to run again after any change.

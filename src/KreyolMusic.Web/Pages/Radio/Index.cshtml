@@ -28,7 +28,7 @@
                         @if (cover is not null) { <img src="@cover" alt="" loading="lazy" width="160" height="160" /> }
                         else { <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(s.Title)</span> }
                         <div>
-                            <h3>@s.Title</h3>
+                            <h3><a href="@SiteUrls.Show(lang, s.ShowId, s.Slug)">@s.Title</a></h3>
                             <p class="meta">
                                 @if (s.HostName is not null) { <span>@Model.T("radio.host", s.HostName)</span> }
                                 @if (site is not null) { <span class="culture">@site.Name.Trim()</span> }

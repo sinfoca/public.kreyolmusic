@@ -43,9 +43,9 @@ public sealed class RadioPageTests : IAsyncLifetime
     public async Task Lists_active_radio_shows_only()
     {
         var html = await Html("/en/radio");
-        Assert.Contains("<h3>Kilti Lakay</h3>", html);
+        Assert.Contains("<h3><a href=\"/en/shows/1/kilti-lakay\">Kilti Lakay</a></h3>", html);
         Assert.Contains("Hosted by DUG G", html);
-        Assert.Contains("<h3>Zouk Nights</h3>", html);
+        Assert.Contains("<h3><a href=\"/en/shows/4/zouk-nights\">Zouk Nights</a></h3>", html);
         Assert.DoesNotContain("Pale Pale", html); // a podcast
         Assert.DoesNotContain("Old Show", html);  // inactive
     }
@@ -81,7 +81,7 @@ public sealed class RadioPageTests : IAsyncLifetime
     {
         var r = await _client.GetAsync("/en/radio");
         var csp = string.Join(";", r.Headers.GetValues("Content-Security-Policy"));
-        Assert.Contains("media-src 'self' https://usa20.fastcast4u.com:2080", csp);
+        Assert.Contains("media-src 'self' https:", csp);
     }
 
     [DbFact]
