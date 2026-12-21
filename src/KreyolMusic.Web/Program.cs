@@ -27,6 +27,7 @@ var storage = config.GetSection(StorageOptions.Section).Get<StorageOptions>() ??
 builder.Services.AddSingleton(storage);
 var radio = config.GetSection(RadioOptions.Section).Get<RadioOptions>() ?? new RadioOptions();
 builder.Services.AddSingleton(radio);
+builder.Services.AddSingleton(config.GetSection(AboutOptions.Section).Get<AboutOptions>() ?? new AboutOptions());
 builder.Services.AddSingleton(TimeProvider.System);
 
 // ---- Data ---------------------------------------------------------------------------------
@@ -53,6 +54,8 @@ builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<SiteRegistry>();
 builder.Services.AddSingleton<NewsCategories>();
 builder.Services.AddSingleton<IRadioShowRepository, NpgsqlRadioShowRepository>();
+builder.Services.AddSingleton<IAboutRepository, NpgsqlAboutRepository>();
+builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();
 builder.Services.AddHttpClient<IRadioStatusSource, ShoutcastStatusSource>(c => c.Timeout = TimeSpan.FromSeconds(4));
 
 // ---- Email --------------------------------------------------------------------------------
@@ -100,7 +103,11 @@ builder.Services.AddRateLimiter(o =>
 });
 
 // Keys for antiforgery and TempData must survive restarts and be shared by every instance.
+// On Azure App Service, /home is persistent storage shared by every instance.
+var onAppService = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WEBSITE_SITE_NAME"));
 var keysPath = config["DataProtection:KeysPath"];
+if (string.IsNullOrWhiteSpace(keysPath) && onAppService)
+    keysPath = Path.Combine(Environment.GetEnvironmentVariable("HOME") ?? "/home", "data", "keys");
 var dataProtection = builder.Services.AddDataProtection().SetApplicationName("kreyolmusic-web");
 if (!string.IsNullOrWhiteSpace(keysPath)) dataProtection.PersistKeysToFileSystem(new DirectoryInfo(keysPath));
 
@@ -132,6 +139,14 @@ builder.Services.AddRazorPages(o =>
     // /search?q= without a language (the live site's old search link).
     o.Conventions.AddPageRoute("/Search/Index", "search");
     o.Conventions.AddPageRoute("/Radio/Index", "radio");
+    // Shows: one culture's list, and the live site's /show, /show/{id} and /podcasters.
+    o.Conventions.AddPageRoute("/Shows/Index", "{siteId:int:min(1)}/{lang:lang}/shows");
+    o.Conventions.AddPageRoute("/Shows/Index", "show");
+    o.Conventions.AddPageRoute("/Shows/Index", "podcasters");
+    o.Conventions.AddPageRoute("/Shows/Show", "show/{id:int}");
+    // The live site's About page is /connect.
+    o.Conventions.AddPageRoute("/About/Index", "about");
+    o.Conventions.AddPageRoute("/About/Index", "connect");
     // (/{lang}/news itself is the page's own @page route.)
     o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
     foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })
@@ -157,9 +172,21 @@ builder.Services.AddSingleton(_ =>
 builder.Services.Configure<ForwardedHeadersOptions>(o =>
 {
     o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
-    // nginx runs on the same host. Add its address here if it moves.
-    o.KnownProxies.Add(System.Net.IPAddress.Loopback);
-    o.KnownProxies.Add(System.Net.IPAddress.IPv6Loopback);
+    if (onAppService)
+    {
+        // App Service's front end is the only way in and its addresses are not fixed. It appends the
+        // caller's address last, and ForwardLimit = 1 reads only that last entry, so a visitor cannot
+        // spoof their IP by sending their own X-Forwarded-For.
+        o.KnownIPNetworks.Clear();
+        o.KnownProxies.Clear();
+        o.ForwardLimit = 1;
+    }
+    else
+    {
+        // A reverse proxy (nginx) on the same host.
+        o.KnownProxies.Add(System.Net.IPAddress.Loopback);
+        o.KnownProxies.Add(System.Net.IPAddress.IPv6Loopback);
+    }
 });
 builder.Services.AddHealthChecks();
 

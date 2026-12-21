@@ -33,8 +33,4 @@ public class RadioTests
     [InlineData("<body>not a status</body>")]
     [InlineData("ICY 200 OK")]
     public void Anything_else_is_unknown(string? body) => Assert.Equal(RadioStatus.Unknown, RadioStatus.Parse(body));
-
-    [Fact]
-    public void Stream_origin_is_used_for_the_content_security_policy() =>
-        Assert.Equal("https://usa20.fastcast4u.com:2080", new RadioOptions().StreamOrigin);
 }

@@ -1,7 +1,7 @@
 # Kreyol Music — public site
 
 The public website for [kreyolmusic.com](https://kreyolmusic.com), rebuilt on ASP.NET Core 10 (Razor Pages)
-for Linux hosting. It reads content from the existing Kreyol Music PostgreSQL database (Supabase-hosted)
+hosted on Azure App Service (Linux). It reads content from the existing Kreyol Music PostgreSQL database (Supabase-hosted)
 and adds a fan portal with its own passwordless sign-in.
 
 This first slice contains:
@@ -28,7 +28,8 @@ src/KreyolMusic.Web      Razor Pages site, middleware, authentication handler
 tests/KreyolMusic.Tests  Unit tests and integration tests (integration tests need a throwaway Postgres)
 database/public          fn_public_ read functions for the public site (schema "public")
 database/fans            Fan portal tables and their fn_public_fan_ / fn_public_social_ functions (schema "fans")
-deploy                   systemd unit, nginx site, example secrets file
+deploy                   example Azure app settings (no real values)
+.github/workflows        tests every pull request; deploys main to Azure App Service
 docs                     Translation notes
 ```
 
@@ -58,6 +59,8 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Moderation (admins only) | `/{lang}/moderation` |
 | Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
 | Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
+| About | `/{lang}/about` (old `/connect`) |
+| Shows | `/{lang}/shows`, culture: `/{siteId}/{lang}/shows`, one show: `/{lang}/shows/{id}/{slug}` (old `/show`, `/podcasters`, `/show/{id}`) |
 
 `lang` is one of `en ht fr es pt zh ja`. Rules applied to every request:
 
@@ -76,6 +79,12 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
   server's status page (`Radio:StatusUrl`), read by the app and cached for 15 seconds at
   `/api/radio/now-playing`. Pages are server-rendered, so leaving a page stops the sound; the pop-out
   player window keeps playing while the visitor browses. Radio shows are active `tshow` rows of type "Radio Show".
+- About: the team is every active artist with a staff role (in role order); the live-productions photo archive is
+  the published articles of news subcategory 31 (`About:ArchiveSubcategoryId`) that have an image, each photo
+  opening its article. The first 12 show, the rest behind "Show all". `/connect` and `/about` redirect (302).
+- Shows: active `tshow` rows (radio shows and podcasts). A show page lists its published `tshow_episode` rows
+  (YouTube embed or audio player), its host (linked only when the profile is public) and its events
+  (`tevent.object_category = 'show'`). Episode audio can come from any https host, so the CSP has `media-src 'self' https:`.
 - `zh` and `ja` article URLs use the English slug.
 - A missing translation shows the original text with a notice; its canonical URL points to the original language.
 
@@ -168,16 +177,36 @@ KREYOL_TEST_DB="Host=localhost;Username=kreyol_test;Password=test;Database=kreyo
 `KREYOL_TEST_DB` must point to a **throwaway** database: the integration tests drop and recreate
 stub tables and the `fans` schema in it. Never point it at production.
 
-## Deploying on Linux
+## Deploying on Azure App Service
 
-1. Install the .NET 10 runtime (`aspnetcore-runtime-10.0`) and nginx.
-2. `dotnet publish src/KreyolMusic.Web -c Release -o /opt/kreyolmusic/web`
-3. Create a system user `kreyolmusic`.
-4. Copy `deploy/web.env.example` to `/etc/kreyolmusic/web.env`, fill it in, `chmod 600`, owned by root.
-5. Install `deploy/kreyolmusic-web.service` into `/etc/systemd/system/`, then
-   `systemctl enable --now kreyolmusic-web`.
-6. Install `deploy/nginx.conf` as a site, get certificates with certbot, reload nginx.
-7. Check `https://kreyolmusic.com/health`.
+The site runs on **Azure App Service for Linux** (.NET 10). GitHub Actions runs the tests on every pull
+request, and every push to `main` is tested, published and deployed. Supabase is in `us-east-1`, so put the
+app in **East US** to keep database calls short.
+
+One-time setup:
+
+1. Create a **Web App**: publish *Code*, runtime stack *.NET 10*, OS *Linux*, region *East US*, plan B1 or larger.
+   In *Configuration*: **HTTPS only** on, **Always on** on, minimum TLS 1.2, FTP off.
+2. Under *Monitoring > Health check*, set the path to `/health`.
+3. Under *Settings > Environment variables*, add the settings listed in `deploy/azure-app-settings.example.txt`.
+   Secrets live only there (or in Key Vault references), never in the repository.
+   - Use Supabase's **Session pooler** connection string. The direct `db.<ref>.supabase.co` address is
+     IPv6-only and App Service can't reach it. The user name is `kreyol_web.<project-ref>`.
+4. Link GitHub: in the Web App, *Deployment Center* > Source **GitHub** > `sinfoca` / `public.kreyolmusic` /
+   `main`, authentication **User-assigned identity**, Save. Azure creates an identity trusted for this
+   repository's `main` branch and stores its IDs as `AZUREAPPSERVICE_*` secrets in GitHub (no password).
+   Azure also commits its own workflow file; delete it, because `.github/workflows/ci-deploy.yml` uses
+   the same secrets and also runs the tests first. (Done for the `kreyolmusic` app.)
+5. Push to `main` (or run the workflow by hand) and check `/health` on the app's default domain (shown on its *Overview* page).
+6. Add `kreyolmusic.com` and `www.kreyolmusic.com` under *Custom domains* with a free managed
+   certificate, then point DNS at the app.
+
+What the app does differently on App Service (it detects `WEBSITE_SITE_NAME`):
+
+- It trusts App Service's front end for the visitor's IP address (used by the rate limits) and for HTTPS.
+  Only the last `X-Forwarded-For` entry, the one App Service adds, is read.
+- Antiforgery and sign-in protection keys are stored in `/home/data/keys`, which every instance shares and
+  which survives restarts, so scaling out or redeploying does not break forms.
 
 ### Database setup (one time, needs the owner's approval)
 
@@ -194,7 +223,8 @@ with an empty `search_path`, so the web role needs no rights on the tables thems
    grant usage on schema public, fans to kreyol_web;
    ```
 3. Apply `database/public/001_public_functions.sql`, `database/public/002_search_functions.sql`,
-   `database/public/003_radio_functions.sql` and
+   `database/public/003_radio_functions.sql`, `database/public/004_about_functions.sql`,
+   `database/public/005_show_functions.sql` and
    `database/fans/003_functions.sql`. Each ends by
    revoking the functions from `public`, `anon` and `authenticated` (so they are not reachable through
    the Supabase REST API) and granting `execute` to `kreyol_web`. Safe to run again after any change.

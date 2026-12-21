@@ -60,3 +60,7 @@ create table if not exists public.tlabel (label_id integer primary key, site_id 
 create table if not exists public.tshow (show_id integer primary key, site_id integer, show_status varchar,
   show_type varchar, show_title varchar, show_desc text, show_cover_url text, host_artist_id integer,
   show_language varchar, created_at timestamp default now(), show_url text, show_url_is_internal boolean);
+create table if not exists public.tshow_episode (episode_id integer primary key, show_id integer, site_id integer,
+  episode_status varchar, episode_title varchar, episode_desc text, episode_number integer, season_number integer,
+  audio_url text, video_url text, cover_url text, published_at timestamp, duration_seconds integer,
+  created_at timestamp default now());
