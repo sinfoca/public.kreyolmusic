@@ -367,3 +367,11 @@ a.button.secondary:hover { background: #e2e7f8; color: var(--color-primary); }
   .release-head .release-cover { max-width: 260px; }
   .release-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 }
+
+/* Site search */
+.nav-search { display: inline-flex; align-items: center; gap: 6px; }
+.nav-search svg { flex: none; }
+@media (min-width: 900px) { .nav-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+.search-page h2 .count { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-text-muted); letter-spacing: 0; margin-left: var(--space-2); }
+.search-page .more { margin: var(--space-3) 0 var(--space-6); font-weight: 600; }
+.search-browse { display: flex; flex-wrap: wrap; gap: var(--space-4); }

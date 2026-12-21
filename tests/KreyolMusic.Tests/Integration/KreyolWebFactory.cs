@@ -68,6 +68,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
         var sql = string.Join("\n",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_public_schema.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "001_public_functions.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "002_search_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "001_fans_schema.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "002_social.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "003_functions.sql")),

@@ -121,6 +121,9 @@ public interface IMusicRepository
         CancellationToken ct = default);
 
     Task<Release?> GetReleaseAsync(long releaseId, CancellationToken ct = default);
+
+    /// <summary>Public releases whose title, a track title or a credited artist contains the search text.</summary>
+    Task<IReadOnlyList<ReleaseSummary>> SearchReleasesAsync(string search, int limit, CancellationToken ct = default);
 }
 
 /// <summary>A release is public when it and its label are active ('ac'); tracks likewise.</summary>
@@ -142,6 +145,18 @@ public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepositor
         // A null day means "not only featured releases".
         await using var cmd = Call(db, "public.fn_public_release_list", P("p_label_id", labelId),
             P("p_featured_on", NpgsqlDbType.Date, featuredOn), P("p_limit", limit));
+        return await ReadSummariesAsync(cmd, ct);
+    }
+
+    public async Task<IReadOnlyList<ReleaseSummary>> SearchReleasesAsync(string search, int limit, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "public.fn_public_release_search",
+            P("p_pattern", NewsTaxonomy.LikePattern(search)), P("p_limit", limit));
+        return await ReadSummariesAsync(cmd, ct);
+    }
+
+    private static async Task<IReadOnlyList<ReleaseSummary>> ReadSummariesAsync(NpgsqlCommand cmd, CancellationToken ct)
+    {
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<ReleaseSummary>();
         while (await r.ReadAsync(ct))

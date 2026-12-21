@@ -50,6 +50,10 @@ public static class SiteUrls
     public static string Release(string lang, long releaseId, string slug, int? track = null) =>
         $"/{lang}/music/releases/{releaseId}/{slug}" + (track is null ? "" : $"?track={track}");
 
+    /// <summary>Site search: /{lang}/search?q=…</summary>
+    public static string Search(string lang, string? query = null) =>
+        string.IsNullOrWhiteSpace(query) ? $"/{lang}/search" : $"/{lang}/search?q={Uri.EscapeDataString(query)}";
+
     public static string Community(string lang) => $"/{lang}/community";
     public static string Thread(string lang, long threadId, string slug) => $"/{lang}/community/{threadId}/{slug}";
 

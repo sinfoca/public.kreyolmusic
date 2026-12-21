@@ -123,6 +123,8 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AddPageRoute("/Artists/Index", "{siteId:int:min(1)}/{lang:lang}/artists");
     o.Conventions.AddPageRoute("/Artists/Index", "{lang:lang}/artists/type/{roleId:int}");
     o.Conventions.AddPageRoute("/Artists/Index", "{siteId:int:min(1)}/{lang:lang}/artists/type/{roleId:int}");
+    // /search?q= without a language (the live site's old search link).
+    o.Conventions.AddPageRoute("/Search/Index", "search");
     // (/{lang}/news itself is the page's own @page route.)
     o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
     foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })

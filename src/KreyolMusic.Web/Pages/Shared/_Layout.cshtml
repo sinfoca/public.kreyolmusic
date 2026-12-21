@@ -118,6 +118,10 @@
                 <a href="@SiteUrls.Artists(lang)" aria-current="@Current("artists")">@T("nav.artists")</a>
                 <a href="@SiteUrls.Events(lang)" aria-current="@Current("events")">@T("nav.events")</a>
                 <a href="@SiteUrls.Community(lang)" aria-current="@Current("community")">@T("nav.community")</a>
+                <a class="nav-search" href="@SiteUrls.Search(lang)" aria-current="@Current("search")" title="@T("nav.search")">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+                    <span class="nav-search-label">@T("nav.search")</span>
+                </a>
                 @if (User.IsInRole("moderator") || User.IsInRole("admin"))
                 {
                     <a href="@SiteUrls.Moderation(lang)" aria-current="@Current("moderation")">@T("nav.moderation")</a>

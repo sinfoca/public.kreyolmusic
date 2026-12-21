@@ -56,6 +56,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Event | `/{lang}/events/{id}/{slug}` e.g. `/en/events/67/kilti-lakay-show` |
 | Community (fan threads) | `/{lang}/community`, thread: `/{lang}/community/{id}/{slug}` |
 | Moderation (admins only) | `/{lang}/moderation` |
+| Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
 
 `lang` is one of `en ht fr es pt zh ja`. Rules applied to every request:
 
@@ -67,6 +68,9 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - `/sitemap.xml` is an index of `/sitemaps/{pages|articles|events|artists}-{n}.xml` (10,000 URLs per file) and `/news-sitemap.xml` (Google News: the last two days). Every URL lists its translations with `xhtml:link`; only translated languages are listed for articles and events. Built from the database and cached for an hour. robots.txt points at it.
 - Music shows active releases on active labels, and active tracks numbered in order. "Now featuring" uses each release's featuring dates. Old `/music?label=&release=&track=` links (track ids) redirect to the new addresses (track numbers).
 - Old URLs `/news/{id}`, `/events/{id}` and `/cultures/{key}` redirect (301) to the new ones.
+- Search looks through artists (name), music (release title, track titles, credited artists), events and
+  stories (title and summary in the page language, else the original), showing a few of each with a link to the
+  full list. It needs 2 letters, is never indexed, and `/search?q=` without a language redirects (302).
 - `zh` and `ja` article URLs use the English slug.
 - A missing translation shows the original text with a notice; its canonical URL points to the original language.
 
@@ -184,7 +188,8 @@ with an empty `search_path`, so the web role needs no rights on the tables thems
    create role kreyol_web login password '<long random password>';
    grant usage on schema public, fans to kreyol_web;
    ```
-3. Apply `database/public/001_public_functions.sql` and `database/fans/003_functions.sql`. Each ends by
+3. Apply `database/public/001_public_functions.sql`, `database/public/002_search_functions.sql` and
+   `database/fans/003_functions.sql`. Each ends by
    revoking the functions from `public`, `anon` and `authenticated` (so they are not reachable through
    the Supabase REST API) and granting `execute` to `kreyol_web`. Safe to run again after any change.
 4. Use `kreyol_web` in `ConnectionStrings__Kreyol`.

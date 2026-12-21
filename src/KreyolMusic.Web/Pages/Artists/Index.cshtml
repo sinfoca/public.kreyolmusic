@@ -44,28 +44,7 @@
     }
     else
     {
-        <ul class="artist-grid">
-            @foreach (var a in r.Items)
-            {
-                var img = MediaUrls.Resolve(Storage, a.ImagePath);
-                var site = Model.Site is null ? Model.Sites.FirstOrDefault(s => s.SiteId == a.SiteId) : null;
-                <li>
-                    <a href="@SiteUrls.Artist(lang, a.ArtistId, a.Slug)">
-                        @if (img is not null)
-                        {
-                            <img src="@img" alt="" loading="lazy" width="240" height="240" />
-                        }
-                        else
-                        {
-                            <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(a.Name)</span>
-                        }
-                        <strong>@a.Name</strong>
-                        <span class="role">@(a.RoleTitle ?? Model.T("artists.artist"))</span>
-                        @if (site is not null) { <span class="culture">@site.Name.Trim()</span> }
-                    </a>
-                </li>
-            }
-        </ul>
+        <partial name="_ArtistGrid" model="(r.Items, lang, Model.Site is null ? Model.Sites : (IReadOnlyList<Site>)[])" />
     }
 
     @if (r.PageCount > 1)
