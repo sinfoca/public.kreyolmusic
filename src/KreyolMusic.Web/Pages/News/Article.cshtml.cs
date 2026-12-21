@@ -1,0 +1,90 @@
+using Ganss.Xss;
+using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Routing;
+using KreyolMusic.Core.Social;
+using KreyolMusic.Web.Infrastructure;
+using Microsoft.AspNetCore.Mvc;
+
+namespace KreyolMusic.Web.Pages.News;
+
+/// <summary>/{lang}/news/{id}/{slug}. The id finds the article; a missing or outdated slug,
+/// or the legacy /news/{id} form, gets a 301 to the canonical address.</summary>
+public sealed class ArticleModel(
+    IContentRepository content,
+    SiteRegistry sites,
+    HtmlSanitizer sanitizer,
+    StorageOptions storage,
+    SocialBlockLoader socialLoader,
+    NewsCategories taxonomy) : SitePageModel
+{
+    [BindProperty(SupportsGet = true)] public long Id { get; set; }
+    [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
+
+    public Article Article { get; private set; } = null!;
+    public Site? Site { get; private set; }
+    public string SafeBody { get; private set; } = "";
+    public SocialBlock Social { get; private set; } = null!;
+
+    /// <summary>News lists for the article's category and subcategory, when those are active.</summary>
+    public string? CategoryUrl { get; private set; }
+    public string? SubcategoryUrl { get; private set; }
+
+    /// <summary>The article has no text in the URL's language and is shown in its original one.</summary>
+    public bool IsFallback { get; private set; }
+
+    public async Task<IActionResult> OnGetAsync(CancellationToken ct)
+    {
+        // Legacy /news/{id} has no language segment: it always resolves to English.
+        var urlLang = Languages.IsSupported(RouteLang) ? RouteLang! : Languages.Default;
+        RouteLang = urlLang;
+
+        var article = await content.GetArticleAsync(Id, urlLang, ct);
+        if (article is null) return NotFound();
+
+        var canonicalSlug = article.SlugFor(urlLang);
+        var requestedPath = Request.Path.Value ?? "";
+        var canonicalPath = SiteUrls.Article(urlLang, article.NewsId, canonicalSlug);
+        if (!string.Equals(requestedPath, canonicalPath, StringComparison.Ordinal))
+            return RedirectPermanent(canonicalPath + Request.QueryString);
+
+        Article = article;
+        IsFallback = !article.HasLanguage(urlLang);
+        Site = article.SiteId > 0 ? await sites.FindAsync(article.SiteId, ct) : null;
+        SafeBody = sanitizer.Sanitize(article.BodyHtml ?? "");
+        var listSite = Site?.SiteId ?? SiteUrls.GlobalSiteId;
+        var categories = await taxonomy.ForAsync(listSite, urlLang, ct);
+        if (article.SubcategoryId is { } subId && NewsTaxonomy.FindSubcategory(categories, subId) is { } sub)
+        {
+            CategoryUrl = SiteUrls.NewsList(urlLang, listSite, sub.CategoryId);
+            SubcategoryUrl = SiteUrls.NewsList(urlLang, listSite, sub.CategoryId, sub.Id);
+        }
+
+        // A fallback page is a copy of the original: point search engines at the original.
+        var originalPath = SiteUrls.Article(article.OriginalLang, article.NewsId, article.SlugFor(article.OriginalLang));
+        var description = Describe(article);
+        var image = MediaUrls.Resolve(storage, article.HeroImagePath);
+        var meta = new PageMeta
+        {
+            Title = $"{article.Title} | Kreyol Music",
+            Description = description,
+            CanonicalPath = IsFallback ? originalPath : canonicalPath,
+            OgType = "article",
+            ImageUrl = image,
+            ImageAlt = article.Title,
+            PublishedAt = article.PublishedAt,
+            Section = article.SubcategoryTitle,
+            XDefaultPath = originalPath,
+            JsonLd = JsonLd.NewsArticle(article, SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath), image, description),
+        };
+        // hreflang only for languages that really have a translation.
+        foreach (var l in Languages.All.Where(article.HasLanguage))
+            meta.Alternates[l] = SiteUrls.Article(l, article.NewsId, article.SlugFor(l));
+        Meta = meta;
+        Social = await socialLoader.LoadAsync(urlLang, TargetType.News, article.NewsId, canonicalPath, "social.comments",
+            TempData[SocialBlock.FlashKey] as string, ct);
+        return Page();
+    }
+
+    /// <summary>The summary, or the start of the body as plain text, at most 160 characters.</summary>
+    internal static string? Describe(Article a) => TextSummary.Describe(a.Summary, a.BodyHtml);
+}

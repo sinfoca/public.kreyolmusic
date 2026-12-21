@@ -1,0 +1,85 @@
+namespace KreyolMusic.Core.Social;
+
+/// <summary>Visibility of a comment, thread or reply. Everything starts Inactive and only a
+/// moderator or admin can make it Active (and back again).</summary>
+public static class ContentStatus
+{
+    public const string Active = "active";
+    public const string Inactive = "inactive";
+
+    public static bool IsValid(string? s) => s is Active or Inactive;
+}
+
+/// <summary>What a comment or reaction is attached to.</summary>
+public static class TargetType
+{
+    public const string News = "news";
+    public const string Event = "event";
+    public const string Thread = "thread";
+
+    public static bool IsValid(string? t) => t is News or Event or Thread;
+}
+
+/// <summary>The emoji fans can react with. Stored by key so the database never holds raw emoji.</summary>
+public static class Reactions
+{
+    public static readonly IReadOnlyList<(string Key, string Emoji)> All =
+    [
+        ("like", "👍"), ("love", "❤️"), ("fire", "🔥"), ("clap", "👏"), ("laugh", "😂"),
+    ];
+
+    public static bool IsValid(string? key) => All.Any(r => r.Key == key);
+}
+
+public sealed record Comment
+{
+    public long CommentId { get; init; }
+    public required string TargetType { get; init; }
+    public long TargetId { get; init; }
+    public Guid MemberId { get; init; }
+    public required string AuthorName { get; init; }
+    public required string Body { get; init; }
+    public required string Status { get; init; }
+    public DateTimeOffset CreatedAt { get; init; }
+    public bool IsActive => Status == ContentStatus.Active;
+}
+
+public sealed record CommunityThread
+{
+    public long ThreadId { get; init; }
+    public Guid MemberId { get; init; }
+    public required string AuthorName { get; init; }
+    public int? SiteId { get; init; }
+    public required string Lang { get; init; }
+    public required string Title { get; init; }
+    public required string Body { get; init; }
+    public required string Status { get; init; }
+    public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>Active replies only.</summary>
+    public int ReplyCount { get; init; }
+    public DateTimeOffset LastActivityAt { get; init; }
+    public bool IsActive => Status == ContentStatus.Active;
+}
+
+/// <summary>Reaction counts on one target, and which ones the current fan has added.</summary>
+public sealed record ReactionSummary(IReadOnlyDictionary<string, int> Counts, IReadOnlySet<string> Mine)
+{
+    public static readonly ReactionSummary Empty = new(new Dictionary<string, int>(), new HashSet<string>());
+    public int CountOf(string key) => Counts.TryGetValue(key, out var n) ? n : 0;
+}
+
+/// <summary>A row on the moderation page: a comment, reply or thread.</summary>
+public sealed record ModerationItem
+{
+    public required string Kind { get; init; } // "comment" or "thread"
+    public long Id { get; init; }
+    public required string TargetType { get; init; }
+    public long TargetId { get; init; }
+    public required string AuthorName { get; init; }
+    public required string AuthorEmail { get; init; }
+    public string? Title { get; init; }
+    public required string Body { get; init; }
+    public required string Status { get; init; }
+    public DateTimeOffset CreatedAt { get; init; }
+}

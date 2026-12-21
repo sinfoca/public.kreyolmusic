@@ -1,0 +1,149 @@
+using System.Net;
+using System.Text;
+using System.Text.RegularExpressions;
+using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Fans;
+using Microsoft.Extensions.Options;
+
+namespace KreyolMusic.Core.Social;
+
+public enum SocialOutcome { Ok, NotAllowed, Suspended, NotFound, Invalid, TooMany }
+
+public sealed record SocialResult<T>(SocialOutcome Outcome, T? Value = default)
+{
+    public bool Ok => Outcome == SocialOutcome.Ok;
+}
+
+public sealed class SocialOptions
+{
+    public const string Section = "Social";
+
+    /// <summary>Comments plus threads one fan may post per <see cref="PostWindow"/>.</summary>
+    public int MaxPostsPerWindow { get; set; } = 10;
+    public TimeSpan PostWindow { get; set; } = TimeSpan.FromMinutes(10);
+    public int CommentMaxLength { get; set; } = 2000;
+    public int ThreadTitleMaxLength { get; set; } = 140;
+    public int ThreadBodyMaxLength { get; set; } = 5000;
+}
+
+/// <summary>The rules for fan comments, reactions and threads. Everything a fan writes is stored
+/// Inactive; only a moderator or admin can make it Active, and can switch it back at any time.</summary>
+public sealed partial class SocialService(
+    ISocialStore social,
+    IFanStore fans,
+    IContentRepository content,
+    IEventRepository events,
+    IOptions<SocialOptions> options,
+    TimeProvider time)
+{
+    private readonly SocialOptions _o = options.Value;
+
+    public async Task<SocialResult<Comment>> AddCommentAsync(Guid memberId, string targetType, long targetId,
+        string? body, CancellationToken ct = default)
+    {
+        var (author, problem) = await AuthorAsync(memberId, ct);
+        if (author is null) return new(problem);
+        if (!await TargetIsOpenAsync(targetType, targetId, author, ct)) return new(SocialOutcome.NotFound);
+
+        var text = CleanText(body, _o.CommentMaxLength);
+        if (text is null) return new(SocialOutcome.Invalid);
+        if (await OverPostLimitAsync(memberId, ct)) return new(SocialOutcome.TooMany);
+
+        return new(SocialOutcome.Ok, await social.AddCommentAsync(targetType, targetId, memberId, text, time.GetUtcNow(), ct));
+    }
+
+    public async Task<SocialResult<bool>> ToggleReactionAsync(Guid memberId, string targetType, long targetId,
+        string? emoji, CancellationToken ct = default)
+    {
+        if (!Reactions.IsValid(emoji)) return new(SocialOutcome.Invalid);
+        var (author, problem) = await AuthorAsync(memberId, ct);
+        if (author is null) return new(problem);
+        if (!await TargetIsOpenAsync(targetType, targetId, author, ct)) return new(SocialOutcome.NotFound);
+        return new(SocialOutcome.Ok,
+            await social.ToggleReactionAsync(targetType, targetId, memberId, emoji!, time.GetUtcNow(), ct));
+    }
+
+    public async Task<SocialResult<CommunityThread>> StartThreadAsync(Guid memberId, string? title, string? body,
+        string lang, int? siteId, CancellationToken ct = default)
+    {
+        var (author, problem) = await AuthorAsync(memberId, ct);
+        if (author is null) return new(problem);
+
+        var cleanTitle = CleanText(title, _o.ThreadTitleMaxLength, singleLine: true);
+        var cleanBody = CleanText(body, _o.ThreadBodyMaxLength);
+        if (cleanTitle is null || cleanTitle.Length < 3 || cleanBody is null) return new(SocialOutcome.Invalid);
+        if (await OverPostLimitAsync(memberId, ct)) return new(SocialOutcome.TooMany);
+
+        return new(SocialOutcome.Ok,
+            await social.AddThreadAsync(memberId, siteId, lang, cleanTitle, cleanBody, time.GetUtcNow(), ct));
+    }
+
+    /// <summary>A thread page is visible when the thread is active, or to its author and moderators.</summary>
+    public async Task<CommunityThread?> GetVisibleThreadAsync(long threadId, Member? viewer, CancellationToken ct = default)
+    {
+        var t = await social.GetThreadAsync(threadId, ct);
+        if (t is null) return null;
+        if (t.IsActive || viewer is not null && (viewer.MemberId == t.MemberId || viewer.CanModerate)) return t;
+        return null;
+    }
+
+    public async Task<SocialOutcome> SetStatusAsync(Guid moderatorId, string kind, long id, string status,
+        IPAddress? ip, string? userAgent, CancellationToken ct = default)
+    {
+        var moderator = await fans.GetMemberByIdAsync(moderatorId, ct);
+        if (moderator is null || !moderator.CanModerate || moderator.Status != MemberStatus.Active)
+            return SocialOutcome.NotAllowed;
+        if (kind is not ("comment" or "thread") || !ContentStatus.IsValid(status)) return SocialOutcome.Invalid;
+
+        var now = time.GetUtcNow();
+        if (!await social.SetStatusAsync(kind, id, status, moderatorId, now, ct)) return SocialOutcome.NotFound;
+        await fans.AuditAsync(new AuditEntry($"moderation.{status}", moderatorId, moderator.Email, ip, userAgent,
+            $"{kind}:{id}"), now, ct);
+        return SocialOutcome.Ok;
+    }
+
+    private async Task<(Member? Member, SocialOutcome Problem)> AuthorAsync(Guid memberId, CancellationToken ct)
+    {
+        var m = await fans.GetMemberByIdAsync(memberId, ct);
+        return m?.Status switch
+        {
+            MemberStatus.Active => (m, SocialOutcome.Ok),
+            MemberStatus.Suspended => (null, SocialOutcome.Suspended),
+            _ => (null, SocialOutcome.NotAllowed), // unknown member, or profile not completed
+        };
+    }
+
+    private async Task<bool> TargetIsOpenAsync(string targetType, long targetId, Member viewer, CancellationToken ct) =>
+        targetType switch
+        {
+            TargetType.News => await content.GetArticleAsync(targetId, "en", ct) is not null,
+            TargetType.Event => await events.GetEventAsync(targetId, "en", ct) is not null,
+            TargetType.Thread => await GetVisibleThreadAsync(targetId, viewer, ct) is not null,
+            _ => false,
+        };
+
+    private async Task<bool> OverPostLimitAsync(Guid memberId, CancellationToken ct) =>
+        await social.CountRecentPostsAsync(memberId, time.GetUtcNow() - _o.PostWindow, ct) >= _o.MaxPostsPerWindow;
+
+    /// <summary>Plain text only: trims, normalizes line endings, drops control characters, and allows
+    /// at most one blank line in a row. Null when empty or too long.</summary>
+    internal static string? CleanText(string? input, int maxLength, bool singleLine = false)
+    {
+        if (string.IsNullOrWhiteSpace(input)) return null;
+        var s = input.Replace("\r\n", "\n").Replace('\r', '\n').Normalize(NormalizationForm.FormC);
+        var sb = new StringBuilder(s.Length);
+        foreach (var ch in s)
+        {
+            if (ch == '\n') sb.Append(singleLine ? ' ' : '\n');
+            else if (ch == '\t') sb.Append(' ');
+            else if (!char.IsControl(ch) && ch is not ('\u200B' or '\u202E' or '\u202D')) sb.Append(ch);
+        }
+        s = ManyBlankLines().Replace(sb.ToString(), "\n\n");
+        s = singleLine ? Spaces().Replace(s, " ").Trim() : s.Trim();
+        if (s.Length == 0 || s.Length > maxLength) return null;
+        return s;
+    }
+
+    [GeneratedRegex(@"\n[ \t]*\n(?:[ \t]*\n)+")] private static partial Regex ManyBlankLines();
+    [GeneratedRegex(@"\s{2,}")] private static partial Regex Spaces();
+}

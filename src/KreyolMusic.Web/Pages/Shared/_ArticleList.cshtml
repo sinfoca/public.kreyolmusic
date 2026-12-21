@@ -1,0 +1,26 @@
+@model (IReadOnlyList<ArticleSummary> Items, string Lang, IReadOnlyList<Site> Sites)
+@inject StorageOptions Storage
+<ul class="cards">
+    @foreach (var a in Model.Items)
+    {
+        var img = MediaUrls.Resolve(Storage, a.HeroImagePath);
+        var site = Model.Sites.FirstOrDefault(s => s.SiteId == a.SiteId);
+        <li class="card">
+            <a href="@SiteUrls.Article(Model.Lang, a.NewsId, a.Slug)">
+                @if (img is not null)
+                {
+                    <img src="@img" alt="" loading="lazy" width="400" height="225" />
+                }
+                <span class="card-meta">
+                    @if (site is not null)
+                    {
+                        var flag = MediaUrls.Resolve(Storage, site.FlagPath);
+                        <span class="culture">@if (flag is not null) { <img src="@flag" alt="" width="14" height="10" /> }@site.Name</span>
+                    }
+                    @if (a.PublishedAt is not null) { <time datetime="@a.PublishedAt.Value.ToString("yyyy-MM-dd")">@a.PublishedAt.Value.ToString("d MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(Model.Lang))</time> }
+                </span>
+                <strong lang="@a.Lang">@a.Title</strong>
+            </a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KreyolMusic.Core/KreyolMusic.Core.csproj" />
+    <Project Path="src/KreyolMusic.Web/KreyolMusic.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/KreyolMusic.Tests/KreyolMusic.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,27 @@
+@page "/{lang:lang}/radio/player"
+@model KreyolMusic.Web.Pages.Radio.PlayerModel
+@inject StorageOptions Storage
+@{
+    Layout = null;
+    var lang = Model.Lang;
+}
+<!DOCTYPE html>
+<html lang="@lang">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>@Model.T("radio.title") | Kreyol Music</title>
+    <link rel="canonical" href="@SiteUrls.Absolute(Storage.SiteBaseUrl, SiteUrls.Radio(lang))" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/radio.js" asp-append-version="true" defer></script>
+</head>
+<body class="radio-popup">
+    <main id="main">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>@Model.T("radio.live")</p>
+        <h1>@Model.T("radio.title")</h1>
+        <partial name="_RadioPlayer" model="(Model.Radio, lang, false)" />
+        <p class="radio-back"><a href="@SiteUrls.Home(lang)" target="_blank" rel="opener">kreyolmusic.com</a></p>
+    </main>
+</body>
+</html>

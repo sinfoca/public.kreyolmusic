@@ -1,0 +1,17 @@
+@page "/{siteId:int:min(1)}/{lang:lang}"
+@model KreyolMusic.Web.Pages.Cultures.CultureHomeModel
+@inject StorageOptions Storage
+@{
+    var flag = MediaUrls.Resolve(Storage, Model.Site.FlagPath);
+}
+<h1 class="page-title">
+    @if (flag is not null) { <img class="flag" src="@flag" alt="" width="32" height="32" /> }
+    @Model.Site.Name
+</h1>
+<h2>@Model.T("latest")</h2>
+<partial name="_ArticleList" model="(Model.Latest, Model.Lang, (IReadOnlyList<Site>)new[] { Model.Site })" />
+<p class="actions">
+    <a class="button" href="@SiteUrls.NewsList(Model.Lang, Model.Site.SiteId)">@Model.T("news.allNews") →</a>
+    <a class="button secondary" href="@SiteUrls.Artists(Model.Lang, Model.Site.SiteId)">@Model.T("nav.artists") →</a>
+    <a class="button secondary" href="@SiteUrls.Events(Model.Lang, Model.Site.SiteId)">@Model.T("nav.events") →</a>
+</p>

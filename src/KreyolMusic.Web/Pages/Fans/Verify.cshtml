@@ -1,0 +1,19 @@
+@page "/{lang:lang}/sign-in/verify"
+@model KreyolMusic.Web.Pages.Fans.VerifyModel
+<section class="auth">
+    <h1 class="page-title">@Model.T("verify.title")</h1>
+    <p>@Model.T("verify.lead", Model.Email ?? "")</p>
+    @if (Model.Error is not null)
+    {
+        <p class="error" role="alert">@Model.Error</p>
+    }
+    @if (!Model.MustRestart)
+    {
+        <form method="post">
+            <label for="code">@Model.T("verify.code")</label>
+            <input id="code" name="Code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required autofocus />
+            <button type="submit">@Model.T("verify.submit")</button>
+        </form>
+    }
+    <p><a href="@SiteUrls.SignIn(Model.Lang)">@Model.T("verify.resend")</a></p>
+</section>

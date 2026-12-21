@@ -1,0 +1,108 @@
+using System.Security.Cryptography;
+using KreyolMusic.Core.Email;
+using KreyolMusic.Core.Radio;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Time.Testing;
+using Npgsql;
+
+namespace KreyolMusic.Tests.Integration;
+
+/// <summary>Runs integration tests only when KREYOL_TEST_DB points at a disposable Postgres
+/// database (see README). They never touch production.</summary>
+public sealed class DbFactAttribute : FactAttribute
+{
+    public DbFactAttribute()
+    {
+        if (string.IsNullOrWhiteSpace(KreyolWebFactory.ConnectionString))
+            Skip = "Set KREYOL_TEST_DB to a disposable Postgres database to run integration tests.";
+    }
+}
+
+public sealed class CapturingEmailSender : IEmailSender
+{
+    public List<EmailMessage> Sent { get; } = [];
+
+    public Task SendAsync(EmailMessage message, CancellationToken ct = default)
+    {
+        lock (Sent) Sent.Add(message);
+        return Task.CompletedTask;
+    }
+
+    public string LastCodeFor(string email)
+    {
+        lock (Sent)
+        {
+            var msg = Sent.Last(m => m.To == email);
+            return System.Text.RegularExpressions.Regex.Match(msg.Text, @"\b\d{6}\b").Value;
+        }
+    }
+}
+
+public sealed class KreyolWebFactory : WebApplicationFactory<Program>
+{
+    public static string? ConnectionString => Environment.GetEnvironmentVariable("KREYOL_TEST_DB");
+
+    public CapturingEmailSender Email { get; } = new();
+    public FakeRadioStatus Radio { get; } = new();
+    public FakeTimeProvider Time { get; } = new(new DateTimeOffset(2026, 12, 21, 12, 0, 0, TimeSpan.Zero));
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.UseEnvironment("Development");
+        builder.UseSetting("ConnectionStrings:Kreyol", ConnectionString);
+        builder.UseSetting("Fans:SigningKey", Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)));
+        builder.UseSetting("Fans:CodePepper", Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)));
+        builder.UseSetting("Fans:AuthRequestsPerMinute", "1000");
+        builder.ConfigureTestServices(s =>
+        {
+            s.AddSingleton<IEmailSender>(Email);
+            s.AddSingleton<TimeProvider>(Time);
+            s.AddSingleton<IRadioStatusSource>(Radio);
+        });
+    }
+
+    /// <summary>Recreates the test tables and seed rows.</summary>
+    public static async Task ResetDatabaseAsync()
+    {
+        var root = AppContext.BaseDirectory;
+        var sql = string.Join("\n",
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_public_schema.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "001_public_functions.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "002_search_functions.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "003_radio_functions.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "004_about_functions.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "005_show_functions.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "001_fans_schema.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "002_social.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "003_functions.sql")),
+            "truncate fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member restart identity;",
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")));
+        await using var conn = new NpgsqlConnection(ConnectionString);
+        await conn.OpenAsync();
+        await using var cmd = new NpgsqlCommand(sql, conn);
+        await cmd.ExecuteNonQueryAsync();
+    }
+
+    public HttpClient Browser() => CreateClient(new WebApplicationFactoryClientOptions
+    {
+        AllowAutoRedirect = false,
+        HandleCookies = true,
+        BaseAddress = new Uri("http://localhost"),
+    });
+}
+
+/// <summary>Stands in for the Shoutcast status page (tests never reach the network).</summary>
+public sealed class FakeRadioStatus : IRadioStatusSource
+{
+    public RadioStatus Status { get; set; } = new(true, "Djet-X - Te Extrano", 3);
+    public int Calls { get; private set; }
+
+    public Task<RadioStatus> GetAsync(CancellationToken ct = default)
+    {
+        Calls++;
+        return Task.FromResult(Status);
+    }
+}

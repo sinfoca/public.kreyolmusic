@@ -1,0 +1,26 @@
+-- Removes the fan portal functions (003_functions.sql). Tables are untouched.
+drop function if exists fans.fn_public_fan_audit_insert(uuid,text,text,inet,text,text,timestamp with time zone);
+drop function if exists fans.fn_public_fan_code_active_item(text,timestamp with time zone);
+drop function if exists fans.fn_public_fan_code_attempt_add(bigint);
+drop function if exists fans.fn_public_fan_code_consume(bigint,timestamp with time zone);
+drop function if exists fans.fn_public_fan_code_consume_all(text,timestamp with time zone);
+drop function if exists fans.fn_public_fan_code_count_email(text,timestamp with time zone);
+drop function if exists fans.fn_public_fan_code_count_ip(inet,timestamp with time zone);
+drop function if exists fans.fn_public_fan_code_insert(text,bytea,timestamp with time zone,timestamp with time zone,inet,text);
+drop function if exists fans.fn_public_fan_member_create(text,text,timestamp with time zone);
+drop function if exists fans.fn_public_fan_member_item(uuid,text);
+drop function if exists fans.fn_public_fan_member_login_record(uuid,timestamp with time zone);
+drop function if exists fans.fn_public_fan_member_profile_save(uuid,text,text,integer,timestamp with time zone);
+drop function if exists fans.fn_public_fan_token_insert(uuid,bytea,uuid,timestamp with time zone,timestamp with time zone,inet,text);
+drop function if exists fans.fn_public_fan_token_item(bytea);
+drop function if exists fans.fn_public_fan_token_revoke(bigint,timestamp with time zone);
+drop function if exists fans.fn_public_fan_token_revoke_all(uuid,uuid,timestamp with time zone);
+drop function if exists fans.fn_public_social_comment_insert(text,bigint,uuid,text,timestamp with time zone);
+drop function if exists fans.fn_public_social_comment_list(text,bigint,uuid,bigint,integer);
+drop function if exists fans.fn_public_social_moderation_list(text,integer);
+drop function if exists fans.fn_public_social_post_count(uuid,timestamp with time zone);
+drop function if exists fans.fn_public_social_reaction_list(text,bigint,uuid);
+drop function if exists fans.fn_public_social_reaction_toggle(text,bigint,uuid,text,timestamp with time zone);
+drop function if exists fans.fn_public_social_status_set(text,bigint,text,uuid,timestamp with time zone);
+drop function if exists fans.fn_public_social_thread_insert(uuid,integer,text,text,text,timestamp with time zone);
+drop function if exists fans.fn_public_social_thread_list(bigint,uuid,integer,integer,integer);

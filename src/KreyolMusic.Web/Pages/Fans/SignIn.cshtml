@@ -1,0 +1,16 @@
+@page "/{lang:lang}/sign-in"
+@model KreyolMusic.Web.Pages.Fans.SignInModel
+<section class="auth">
+    <h1 class="page-title">@Model.T("signin.title")</h1>
+    <p>@Model.T("signin.lead")</p>
+    @if (Model.Error is not null)
+    {
+        <p class="error" role="alert">@Model.Error</p>
+    }
+    <form method="post">
+        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+        <label for="email">@Model.T("signin.email")</label>
+        <input id="email" name="Email" type="email" autocomplete="email" inputmode="email" required maxlength="254" value="@Model.Email" autofocus />
+        <button type="submit">@Model.T("signin.submit")</button>
+    </form>
+</section>

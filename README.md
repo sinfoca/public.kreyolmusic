@@ -1,0 +1,234 @@
+# Kreyol Music — public site
+
+The public website for [kreyolmusic.com](https://kreyolmusic.com), rebuilt on ASP.NET Core 10 (Razor Pages)
+hosted on Azure App Service (Linux). It reads content from the existing Kreyol Music PostgreSQL database (Supabase-hosted)
+and adds a fan portal with its own passwordless sign-in.
+
+This first slice contains:
+
+- Language and culture routing, with one precise, shareable URL per page
+- Home, culture home and article pages, with full social previews (Open Graph, Twitter cards, JSON-LD, hreflang)
+- The fan portal: sign in with an emailed 6-digit code, join, account page, sign out
+- Fan comments and emoji reactions on articles, a community page for fan threads, and a moderation
+  page where admins activate or deactivate every post
+- Security headers, rate limiting, and automated tests
+
+## Look and feel
+
+The styles in `src/KreyolMusic.Web/wwwroot/css/site.css` use the same tokens as the live
+kreyolmusic.com (`--color-primary`, `--space-4`, …), documented in the Kreyol Music design system.
+Fonts (Familjen Grotesk, Noto Sans) are self-hosted in `wwwroot/fonts` under the SIL Open Font License,
+so pages make no third-party requests.
+
+## Layout
+
+```
+src/KreyolMusic.Core     Routing rules, content queries, fan sign-in logic, email sending
+src/KreyolMusic.Web      Razor Pages site, middleware, authentication handler
+tests/KreyolMusic.Tests  Unit tests and integration tests (integration tests need a throwaway Postgres)
+database/public          fn_public_ read functions for the public site (schema "public")
+database/fans            Fan portal tables and their fn_public_fan_ / fn_public_social_ functions (schema "fans")
+deploy                   example Azure app settings (no real values)
+.github/workflows        tests every pull request; deploys main to Azure App Service
+docs                     Translation notes
+```
+
+## URL scheme
+
+The main site is the global site (site_id 0) and has no number in its URLs. Each culture
+(site_id 1 and up) lives under its own number.
+
+| Page | URL |
+|---|---|
+| Global home | `/{lang}` e.g. `/fr` |
+| Culture home | `/{siteId}/{lang}` e.g. `/16/en` |
+| All news | `/{lang}/news`, one culture: `/{siteId}/{lang}/news` |
+| News by category | `/{lang}/news/category/{categoryId}` or `/{siteId}/{lang}/news/category/{categoryId}` |
+| News by subcategory | `…/news/category/{categoryId}/subcategory/{subcategoryId}` e.g. `/1/fr/news/category/3/subcategory/4` |
+| Artists | `/{lang}/artists`, one culture: `/{siteId}/{lang}/artists`, by type: `…/artists/type/{roleId}` |
+| Artist | `/{lang}/artists/{id}/{slug}` e.g. `/en/artists/5/dug-g` |
+| Music | `/{lang}/music` |
+| Label | `/{lang}/music/labels/{id}/{slug}` e.g. `/en/music/labels/1/kreyol-music` |
+| Release | `/{lang}/music/releases/{id}/{slug}`, a track: `?track={n}` (opens the release and plays track n) |
+| Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
+| Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
+| Fan join / account | `/{lang}/join`, `/{lang}/account` |
+| Events | `/{lang}/events`, culture: `/{siteId}/{lang}/events` |
+| Event | `/{lang}/events/{id}/{slug}` e.g. `/en/events/67/kilti-lakay-show` |
+| Community (fan threads) | `/{lang}/community`, thread: `/{lang}/community/{id}/{slug}` |
+| Moderation (admins only) | `/{lang}/moderation` |
+| Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
+| Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
+| About | `/{lang}/about` (old `/connect`) |
+| Shows | `/{lang}/shows`, culture: `/{siteId}/{lang}/shows`, one show: `/{lang}/shows/{id}/{slug}` (old `/show`, `/podcasters`, `/show/{id}`) |
+
+`lang` is one of `en ht fr es pt zh ja`. Rules applied to every request:
+
+- `/` redirects (302) to the visitor's language, from the `lang_current` cookie or the browser's Accept-Language.
+- `/0/{lang}/…` redirects (301) to `/{lang}/…`. Upper-case paths and trailing slashes redirect to the clean form.
+- An article URL with a wrong or missing slug redirects (301) to the canonical one, so `/en/news/1538` always works.
+- News lists page with `?page=2` and search with `?q=`. A subcategory under the wrong category redirects (301) to the right one; unknown or inactive cultures, categories and subcategories are a 404. Query filters such as `/en/news?culture=1&category=3` redirect to the path form.
+- The artist directory shows public artists only: active, marked as collaborating, and without a staff role. Platform links show only when they point at a real page on that platform, so placeholder links stay hidden. `/artists?type=band&site=6` and `/artists/{id}` redirect to the new addresses.
+- `/sitemap.xml` is an index of `/sitemaps/{pages|articles|events|artists}-{n}.xml` (10,000 URLs per file) and `/news-sitemap.xml` (Google News: the last two days). Every URL lists its translations with `xhtml:link`; only translated languages are listed for articles and events. Built from the database and cached for an hour. robots.txt points at it.
+- Music shows active releases on active labels, and active tracks numbered in order. "Now featuring" uses each release's featuring dates. Old `/music?label=&release=&track=` links (track ids) redirect to the new addresses (track numbers).
+- Old URLs `/news/{id}`, `/events/{id}` and `/cultures/{key}` redirect (301) to the new ones.
+- Search looks through artists (name), music (release title, track titles, credited artists), events and
+  stories (title and summary in the page language, else the original), showing a few of each with a link to the
+  full list. It needs 2 letters, is never indexed, and `/search?q=` without a language redirects (302).
+- Radio plays the station's Shoutcast stream (`Radio:StreamUrl`). "Now playing" comes from the stream
+  server's status page (`Radio:StatusUrl`), read by the app and cached for 15 seconds at
+  `/api/radio/now-playing`. Pages are server-rendered, so leaving a page stops the sound; the pop-out
+  player window keeps playing while the visitor browses. Radio shows are active `tshow` rows of type "Radio Show".
+- About: the team is every active artist with a staff role (in role order); the live-productions photo archive is
+  the published articles of news subcategory 31 (`About:ArchiveSubcategoryId`) that have an image, each photo
+  opening its article. The first 12 show, the rest behind "Show all". `/connect` and `/about` redirect (302).
+- Shows: active `tshow` rows (radio shows and podcasts). A show page lists its published `tshow_episode` rows
+  (YouTube embed or audio player), its host (linked only when the profile is public) and its events
+  (`tevent.object_category = 'show'`). Episode audio can come from any https host, so the CSP has `media-src 'self' https:`.
+- `zh` and `ja` article URLs use the English slug.
+- A missing translation shows the original text with a notice; its canonical URL points to the original language.
+
+## Running locally
+
+Requires the .NET 10 SDK and PostgreSQL.
+
+```bash
+export ConnectionStrings__Kreyol="Host=localhost;Database=kreyol;Username=...;Password=..."
+export Fans__SigningKey="$(openssl rand -base64 32)"
+export Fans__CodePepper="$(openssl rand -base64 32)"
+dotnet run --project src/KreyolMusic.Web
+```
+
+In Development, if `Resend__ApiKey` is not set, sign-in emails are written to the console log
+instead of being sent, so you can read the code there.
+
+## Configuration and secrets
+
+**Never put secrets in `appsettings.json` or anywhere in this repository. It is public.**
+Set them as environment variables (double underscore = section separator):
+
+| Variable | What it is |
+|---|---|
+| `ConnectionStrings__Kreyol` | PostgreSQL connection string (use the restricted `kreyol_web` role in production) |
+| `Fans__SigningKey` | Base64, at least 32 bytes. Signs the fans' access tokens. `openssl rand -base64 32` |
+| `Fans__CodePepper` | Base64, at least 32 bytes. Mixed into login-code hashes. `openssl rand -base64 32` |
+| `Resend__ApiKey` | Resend API key (send-only is enough) for the sign-in emails |
+| `DataProtection__KeysPath` | Folder where ASP.NET keeps its anti-forgery keys, so they survive restarts |
+
+Changing `Fans__SigningKey` signs every fan out of their current 15-minute token (they are silently
+renewed from their refresh token). Changing `Fans__CodePepper` only invalidates codes in flight.
+
+## Fan sign-in, how it works
+
+No Supabase Auth is used. Everything lives in the `fans` schema (`database/fans/001_fans_schema.sql`).
+
+1. The fan enters an email. A random 6-digit code is emailed through Resend. Only an HMAC of the code
+   is stored. A code lasts 10 minutes, allows 5 tries, and asking for a new one cancels the old one.
+   Limits: 3 codes per email and 20 per IP address per 15 minutes.
+2. A correct code signs the fan in. New fans pick a display name, language and home culture on `/join`.
+3. The session is two HttpOnly cookies: a 15-minute signed access token (`km_at`, JWT HS256) and a
+   30-day refresh token (`km_rt`, stored only as a SHA-256 hash). Refresh tokens rotate on every use;
+   replaying an old one revokes that whole session family (theft detection).
+4. "Sign out everywhere" revokes every refresh token of the fan.
+
+`database/fans/maintenance.sql` deletes expired codes and tokens; run it daily as the database owner.
+
+## Events
+
+Read from `tevent` / `tevent_localized`. An event is public when `review_status = 'published'` and
+`event_status` is `ac` or `published` (any case). The events page shows four groups:
+
+1. **Upcoming and happening now**: shows and events whose last day is today or later.
+2. **Coming up in history**: `historical` events whose anniversary falls in the next 60 days.
+3. **Recent events**: the last 20 past shows and events.
+4. **More from history**: the other historical events, by next anniversary.
+
+Event links (`event_action_url`, social URLs) are shown only if they are http(s).
+
+## Comments, reactions and the community page
+
+Tables: `fans.comment`, `fans.reaction`, `fans.thread` (`database/fans/002_social.sql`).
+
+- Signed-in fans can comment on articles and events and react with 👍 ❤️ 🔥 👏 😂.
+- **Every comment, thread and reply is stored as `inactive`.** The public sees only `active` ones.
+  The author sees their own inactive posts, marked "waiting for approval".
+- Admins and moderators open `/{lang}/moderation`, which lists inactive (or active) items with an
+  Activate / Deactivate button. They can switch an item either way at any time. Each change is logged
+  in `fans.audit_log`.
+- Reactions have no text, so they count immediately and need no approval.
+- Comments are plain text (no HTML). A fan can post 10 comments or threads per 10 minutes.
+- Live updates: `wwwroot/js/social.js` polls `/api/social/{type}/{id}` every 20 seconds while the
+  tab is visible, adds newly approved comments, removes deactivated ones and refreshes reaction counts.
+  Everything also works without JavaScript.
+
+To make someone a moderator or admin (they must have signed in once):
+
+```sql
+update fans.member set role = 'admin' where email = 'someone@example.com';
+```
+
+## Tests
+
+```bash
+dotnet test                       # unit tests only; integration tests are skipped
+KREYOL_TEST_DB="Host=localhost;Username=kreyol_test;Password=test;Database=kreyol_test" dotnet test
+```
+
+`KREYOL_TEST_DB` must point to a **throwaway** database: the integration tests drop and recreate
+stub tables and the `fans` schema in it. Never point it at production.
+
+## Deploying on Azure App Service
+
+The site runs on **Azure App Service for Linux** (.NET 10). GitHub Actions runs the tests on every pull
+request, and every push to `main` is tested, published and deployed. Supabase is in `us-east-1`, so put the
+app in **East US** to keep database calls short.
+
+One-time setup:
+
+1. Create a **Web App**: publish *Code*, runtime stack *.NET 10*, OS *Linux*, region *East US*, plan B1 or larger.
+   In *Configuration*: **HTTPS only** on, **Always on** on, minimum TLS 1.2, FTP off.
+2. Under *Monitoring > Health check*, set the path to `/health`.
+3. Under *Settings > Environment variables*, add the settings listed in `deploy/azure-app-settings.example.txt`.
+   Secrets live only there (or in Key Vault references), never in the repository.
+   - Use Supabase's **Session pooler** connection string. The direct `db.<ref>.supabase.co` address is
+     IPv6-only and App Service can't reach it. The user name is `kreyol_web.<project-ref>`.
+4. Link GitHub: in the Web App, *Deployment Center* > Source **GitHub** > `sinfoca` / `public.kreyolmusic` /
+   `main`, authentication **User-assigned identity**, Save. Azure creates an identity trusted for this
+   repository's `main` branch and stores its IDs as `AZUREAPPSERVICE_*` secrets in GitHub (no password).
+   Azure also commits its own workflow file; delete it, because `.github/workflows/ci-deploy.yml` uses
+   the same secrets and also runs the tests first. (Done for the `kreyolmusic` app.)
+5. Push to `main` (or run the workflow by hand) and check `/health` on the app's default domain (shown on its *Overview* page).
+6. Add `kreyolmusic.com` and `www.kreyolmusic.com` under *Custom domains* with a free managed
+   certificate, then point DNS at the app.
+
+What the app does differently on App Service (it detects `WEBSITE_SITE_NAME`):
+
+- It trusts App Service's front end for the visitor's IP address (used by the rate limits) and for HTTPS.
+  Only the last `X-Forwarded-For` entry, the one App Service adds, is read.
+- Antiforgery and sign-in protection keys are stored in `/home/data/keys`, which every instance shares and
+  which survives restarts, so scaling out or redeploying does not break forms.
+
+### Database setup (one time, needs the owner's approval)
+
+The app contains **no inline SQL**. Every read and write is a call to a database function whose name
+starts with `fn_public_` (`DbFunction.Call` in `src/KreyolMusic.Core/Data` refuses any other name, and a
+test fails the build if SQL text appears anywhere else in `src`). The functions are `security definer`
+with an empty `search_path`, so the web role needs no rights on the tables themselves.
+
+1. Apply `database/fans/001_fans_schema.sql`, then `database/fans/002_social.sql` (additive: they only
+   create the `fans` schema and its tables; each is safe to run twice).
+2. Create the web role:
+   ```sql
+   create role kreyol_web login password '<long random password>';
+   grant usage on schema public, fans to kreyol_web;
+   ```
+3. Apply `database/public/001_public_functions.sql`, `database/public/002_search_functions.sql`,
+   `database/public/003_radio_functions.sql`, `database/public/004_about_functions.sql`,
+   `database/public/005_show_functions.sql` and
+   `database/fans/003_functions.sql`. Each ends by
+   revoking the functions from `public`, `anon` and `authenticated` (so they are not reachable through
+   the Supabase REST API) and granting `execute` to `kreyol_web`. Safe to run again after any change.
+4. Use `kreyol_web` in `ConnectionStrings__Kreyol`.
+
+The `.down.sql` files next to each function file drop those functions only.
+`database/fans/001_fans_schema.down.sql` removes the fan schema and **all fan accounts**.

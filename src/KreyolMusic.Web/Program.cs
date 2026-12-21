@@ -1,0 +1,259 @@
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
+using System.Threading.RateLimiting;
+using Ganss.Xss;
+using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Email;
+using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Radio;
+using KreyolMusic.Core.Social;
+using KreyolMusic.Web.Infrastructure;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.Extensions.Options;
+using Npgsql;
+
+var builder = WebApplication.CreateBuilder(args);
+var config = builder.Configuration;
+
+builder.WebHost.ConfigureKestrel(k => k.AddServerHeader = false);
+
+// ---- Configuration ----------------------------------------------------------------------
+builder.Services.Configure<FanOptions>(config.GetSection(FanOptions.Section));
+builder.Services.Configure<SocialOptions>(config.GetSection(SocialOptions.Section));
+builder.Services.Configure<ResendOptions>(config.GetSection(ResendOptions.Section));
+var storage = config.GetSection(StorageOptions.Section).Get<StorageOptions>() ?? new StorageOptions();
+builder.Services.AddSingleton(storage);
+var radio = config.GetSection(RadioOptions.Section).Get<RadioOptions>() ?? new RadioOptions();
+builder.Services.AddSingleton(radio);
+builder.Services.AddSingleton(config.GetSection(AboutOptions.Section).Get<AboutOptions>() ?? new AboutOptions());
+builder.Services.AddSingleton(TimeProvider.System);
+
+// ---- Data ---------------------------------------------------------------------------------
+// One pooled data source. Use a dedicated, least-privilege database role (database/README.md).
+builder.Services.AddSingleton(_ =>
+{
+    var cs = config.GetConnectionString("Kreyol")
+             ?? throw new InvalidOperationException("ConnectionStrings:Kreyol is not set.");
+    return new NpgsqlDataSourceBuilder(cs) { Name = "kreyolmusic-web" }.Build();
+});
+builder.Services.AddSingleton<IContentRepository, NpgsqlContentRepository>();
+builder.Services.AddSingleton<IEventRepository, NpgsqlEventRepository>();
+builder.Services.AddSingleton<IArtistRepository, NpgsqlArtistRepository>();
+builder.Services.AddSingleton<IMusicRepository, NpgsqlMusicRepository>();
+builder.Services.AddSingleton<ISitemapSource, NpgsqlSitemapSource>();
+builder.Services.AddSingleton<Sitemaps>();
+builder.Services.AddSingleton<IFanStore, NpgsqlFanStore>();
+builder.Services.AddSingleton<ISocialStore, NpgsqlSocialStore>();
+builder.Services.AddScoped<SocialService>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<CurrentFan>();
+builder.Services.AddScoped<SocialBlockLoader>();
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<SiteRegistry>();
+builder.Services.AddSingleton<NewsCategories>();
+builder.Services.AddSingleton<IRadioShowRepository, NpgsqlRadioShowRepository>();
+builder.Services.AddSingleton<IAboutRepository, NpgsqlAboutRepository>();
+builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();
+builder.Services.AddHttpClient<IRadioStatusSource, ShoutcastStatusSource>(c => c.Timeout = TimeSpan.FromSeconds(4));
+
+// ---- Email --------------------------------------------------------------------------------
+if (!string.IsNullOrWhiteSpace(config["Resend:ApiKey"]))
+{
+    builder.Services.AddHttpClient<IEmailSender, ResendEmailSender>(c =>
+    {
+        c.BaseAddress = new Uri("https://api.resend.com/");
+        c.Timeout = TimeSpan.FromSeconds(15);
+    });
+}
+else if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddSingleton<IEmailSender, LogEmailSender>();
+}
+else
+{
+    throw new InvalidOperationException("Resend:ApiKey is required outside Development.");
+}
+
+// ---- Fan login ----------------------------------------------------------------------------
+builder.Services.AddSingleton<FanTokenService>();
+builder.Services.AddScoped<FanAuthService>();
+builder.Services.AddSingleton<FanCookies>();
+builder.Services.AddAuthentication(FanAuthenticationHandler.SchemeName)
+    .AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions, FanAuthenticationHandler>(
+        FanAuthenticationHandler.SchemeName, null);
+builder.Services.AddAuthorization();
+
+var authRequestsPerMinute = config.GetValue("Fans:AuthRequestsPerMinute", 20);
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.AddPolicy("fan-auth", ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = authRequestsPerMinute, Window = TimeSpan.FromMinutes(1) }));
+    // Comment and reaction posts, per IP (the database also caps posts per fan).
+    o.AddPolicy("fan-write", ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = config.GetValue("Social:WritesPerMinute", 60), Window = TimeSpan.FromMinutes(1) }));
+    // The live feed is polled every 20 seconds per open page.
+    o.AddPolicy("feed", ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = config.GetValue("Social:FeedRequestsPerMinute", 120), Window = TimeSpan.FromMinutes(1) }));
+});
+
+// Keys for antiforgery and TempData must survive restarts and be shared by every instance.
+// On Azure App Service, /home is persistent storage shared by every instance.
+var onAppService = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WEBSITE_SITE_NAME"));
+var keysPath = config["DataProtection:KeysPath"];
+if (string.IsNullOrWhiteSpace(keysPath) && onAppService)
+    keysPath = Path.Combine(Environment.GetEnvironmentVariable("HOME") ?? "/home", "data", "keys");
+var dataProtection = builder.Services.AddDataProtection().SetApplicationName("kreyolmusic-web");
+if (!string.IsNullOrWhiteSpace(keysPath)) dataProtection.PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+
+// ---- Web ----------------------------------------------------------------------------------
+builder.Services.Configure<RouteOptions>(o =>
+{
+    o.LowercaseUrls = true;
+    o.ConstraintMap[LangRouteConstraint.Name] = typeof(LangRouteConstraint);
+});
+// Emit accented and non-Latin text as-is (é, ò, 中文) instead of &#xE9; entities.
+builder.Services.AddSingleton(HtmlEncoder.Create(UnicodeRanges.All));
+
+builder.Services.AddRazorPages(o =>
+{
+    // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
+    o.Conventions.AddPageRoute("/News/Article", "news/{id:long}");
+    o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");
+    // A culture's events: /{siteId}/{lang}/events
+    o.Conventions.AddPageRoute("/Events/Index", "{siteId:int:min(1)}/{lang:lang}/events");
+    // News lists: every culture, or one; narrowed by category, then subcategory.
+    // Old /music?label=&release=&track= links.
+    o.Conventions.AddPageRoute("/Music/Index", "music");
+    // Artists: legacy /artists and /artists/{id}, one culture, and by type.
+    o.Conventions.AddPageRoute("/Artists/Index", "artists");
+    o.Conventions.AddPageRoute("/Artists/Profile", "artists/{id:int}");
+    o.Conventions.AddPageRoute("/Artists/Index", "{siteId:int:min(1)}/{lang:lang}/artists");
+    o.Conventions.AddPageRoute("/Artists/Index", "{lang:lang}/artists/type/{roleId:int}");
+    o.Conventions.AddPageRoute("/Artists/Index", "{siteId:int:min(1)}/{lang:lang}/artists/type/{roleId:int}");
+    // /search?q= without a language (the live site's old search link).
+    o.Conventions.AddPageRoute("/Search/Index", "search");
+    o.Conventions.AddPageRoute("/Radio/Index", "radio");
+    // Shows: one culture's list, and the live site's /show, /show/{id} and /podcasters.
+    o.Conventions.AddPageRoute("/Shows/Index", "{siteId:int:min(1)}/{lang:lang}/shows");
+    o.Conventions.AddPageRoute("/Shows/Index", "show");
+    o.Conventions.AddPageRoute("/Shows/Index", "podcasters");
+    o.Conventions.AddPageRoute("/Shows/Show", "show/{id:int}");
+    // The live site's About page is /connect.
+    o.Conventions.AddPageRoute("/About/Index", "about");
+    o.Conventions.AddPageRoute("/About/Index", "connect");
+    // (/{lang}/news itself is the page's own @page route.)
+    o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
+    foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })
+    {
+        o.Conventions.AddPageRoute("/News/Index", prefix + "/category/{categoryId:int}");
+        o.Conventions.AddPageRoute("/News/Index", prefix + "/category/{categoryId:int}/subcategory/{subcategoryId:int}");
+    }
+});
+builder.Services.AddSingleton(_ =>
+{
+    var s = new HtmlSanitizer();
+    s.AllowedAttributes.Add("class");
+    s.PostProcessNode += (_, e) =>
+    {
+        if (e.Node is AngleSharp.Html.Dom.IHtmlAnchorElement a && a.GetAttribute("href")?.StartsWith("http") == true)
+        {
+            a.SetAttribute("rel", "noopener noreferrer");
+            a.SetAttribute("target", "_blank");
+        }
+    };
+    return s;
+});
+builder.Services.Configure<ForwardedHeadersOptions>(o =>
+{
+    o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    if (onAppService)
+    {
+        // App Service's front end is the only way in and its addresses are not fixed. It appends the
+        // caller's address last, and ForwardLimit = 1 reads only that last entry, so a visitor cannot
+        // spoof their IP by sending their own X-Forwarded-For.
+        o.KnownIPNetworks.Clear();
+        o.KnownProxies.Clear();
+        o.ForwardLimit = 1;
+    }
+    else
+    {
+        // A reverse proxy (nginx) on the same host.
+        o.KnownProxies.Add(System.Net.IPAddress.Loopback);
+        o.KnownProxies.Add(System.Net.IPAddress.IPv6Loopback);
+    }
+});
+builder.Services.AddHealthChecks();
+
+var app = builder.Build();
+
+app.UseForwardedHeaders();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/error");
+    app.UseHsts();
+}
+app.UseMiddleware<SecurityHeadersMiddleware>();
+app.UseStatusCodePagesWithReExecute("/not-found");
+app.UseStaticFiles();
+app.UseMiddleware<UrlNormalizationMiddleware>();
+app.UseRouting();
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapHealthChecks("/health");
+app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
+    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /api/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
+    "text/plain"));
+// Sitemaps: an index, section files (split every 10,000 URLs) and the Google News sitemap.
+const string XmlType = "application/xml; charset=utf-8";
+app.MapGet("/sitemap.xml", async (Sitemaps maps, CancellationToken ct) =>
+    Results.Text(await maps.IndexAsync(ct), XmlType));
+app.MapGet("/sitemaps/{section:regex(^[a-z]+$)}-{part:int}.xml", async (string section, int part, Sitemaps maps, CancellationToken ct) =>
+    await maps.SectionAsync(section, part, ct) is { } xml ? Results.Text(xml, XmlType) : Results.NotFound());
+app.MapGet("/news-sitemap.xml", async (Sitemaps maps, CancellationToken ct) =>
+    Results.Text(await maps.NewsAsync(ct), XmlType));
+app.MapGet("/error", () => Results.Problem(statusCode: 500));
+
+// Live updates: approved comments and reaction counts for one article, event or thread.
+app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialStore store, SocialService social,
+    CurrentFan current, HttpContext ctx, CancellationToken ct) =>
+{
+    if (!TargetType.IsValid(type)) return Results.NotFound();
+    var me = await current.GetAsync(ct);
+    if (type == TargetType.Thread && await social.GetVisibleThreadAsync(id, me, ct) is null) return Results.NotFound();
+    var comments = await store.GetCommentsAsync(type, id, viewer: null, ct: ct); // active only
+    var reactions = await store.GetReactionsAsync(type, id, me?.MemberId, ct);
+    ctx.Response.Headers.CacheControl = "no-store";
+    return Results.Json(new
+    {
+        comments = comments.Select(c => new { id = c.CommentId, author = c.AuthorName, body = c.Body, createdAt = c.CreatedAt }),
+        counts = reactions.Counts,
+        mine = reactions.Mine,
+    });
+}).RequireRateLimiting("feed");
+// What the radio is playing, polled by the radio page and player. Cached so the stream host sees
+// at most one request every 15 seconds however many people are listening.
+app.MapGet("/api/radio/now-playing", async (IRadioStatusSource source, IMemoryCache cache, HttpContext ctx,
+    CancellationToken ct) =>
+{
+    var status = await cache.GetOrCreateAsync("radio-status", e =>
+    {
+        e.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(15);
+        return source.GetAsync(CancellationToken.None);
+    }) ?? RadioStatus.Unknown;
+    ctx.Response.Headers.CacheControl = "public, max-age=15";
+    return Results.Json(new { onAir = status.OnAir, nowPlaying = status.NowPlaying, listeners = status.Listeners });
+}).RequireRateLimiting("feed");
+app.MapRazorPages();
+
+app.Run();
+
+/// <summary>Exposed for integration tests (WebApplicationFactory).</summary>
+public partial class Program;
