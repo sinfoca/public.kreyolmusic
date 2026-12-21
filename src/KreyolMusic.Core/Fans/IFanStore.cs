@@ -1,0 +1,41 @@
+using System.Net;
+
+namespace KreyolMusic.Core.Fans;
+
+/// <summary>Storage for the fans schema. Every method is a single statement so the
+/// implementation stays simple and race-free.</summary>
+public interface IFanStore
+{
+    Task<int> CountCodesForEmailSinceAsync(string email, DateTimeOffset since, CancellationToken ct = default);
+    Task<int> CountCodesForIpSinceAsync(IPAddress ip, DateTimeOffset since, CancellationToken ct = default);
+    Task InsertLoginCodeAsync(LoginCode code, CancellationToken ct = default);
+
+    /// <summary>Newest code for the email that is not consumed and not expired.</summary>
+    Task<LoginCode?> GetActiveCodeAsync(string email, DateTimeOffset now, CancellationToken ct = default);
+
+    /// <summary>Adds one failed attempt and returns the new count.</summary>
+    Task<int> AddAttemptAsync(long codeId, CancellationToken ct = default);
+
+    /// <summary>Marks the code used. False if it was already used (a concurrent request won).</summary>
+    Task<bool> ConsumeCodeAsync(long codeId, DateTimeOffset now, CancellationToken ct = default);
+
+    /// <summary>Marks every unused code for the email as used, so an older code can't be used later.</summary>
+    Task ConsumeAllCodesAsync(string email, DateTimeOffset now, CancellationToken ct = default);
+
+    Task<Member?> GetMemberByEmailAsync(string email, CancellationToken ct = default);
+    Task<Member?> GetMemberByIdAsync(Guid memberId, CancellationToken ct = default);
+    Task<Member> CreateMemberAsync(string email, string lang, DateTimeOffset now, CancellationToken ct = default);
+    Task RecordLoginAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default);
+    Task CompleteProfileAsync(Guid memberId, string displayName, string lang, int? siteId, DateTimeOffset now,
+        CancellationToken ct = default);
+
+    Task InsertRefreshTokenAsync(RefreshTokenRecord token, CancellationToken ct = default);
+    Task<RefreshTokenRecord?> GetRefreshTokenAsync(byte[] tokenHash, CancellationToken ct = default);
+
+    /// <summary>Revokes one token. False if it was already revoked.</summary>
+    Task<bool> RevokeRefreshTokenAsync(long tokenId, DateTimeOffset now, CancellationToken ct = default);
+    Task RevokeFamilyAsync(Guid familyId, DateTimeOffset now, CancellationToken ct = default);
+    Task RevokeAllForMemberAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default);
+
+    Task AuditAsync(AuditEntry entry, DateTimeOffset now, CancellationToken ct = default);
+}

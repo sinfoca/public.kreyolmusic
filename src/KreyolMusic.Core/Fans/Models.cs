@@ -1,0 +1,59 @@
+using System.Net;
+
+namespace KreyolMusic.Core.Fans;
+
+public static class MemberStatus
+{
+    /// <summary>Email verified, profile not completed yet.</summary>
+    public const string Pending = "pending";
+    public const string Active = "active";
+    public const string Suspended = "suspended";
+}
+
+public sealed record Member
+{
+    public required Guid MemberId { get; init; }
+    public required string Email { get; init; }
+    public string? DisplayName { get; init; }
+    public required string Lang { get; init; }
+    public int? SiteId { get; init; }
+    public required string Status { get; init; }
+    public DateTimeOffset CreatedAt { get; init; }
+    public DateTimeOffset? LastLoginAt { get; init; }
+    public DateTimeOffset? TermsAcceptedAt { get; init; }
+}
+
+public sealed record LoginCode
+{
+    public long CodeId { get; init; }
+    public required string Email { get; init; }
+    public required byte[] CodeHash { get; init; }
+    public required DateTimeOffset CreatedAt { get; init; }
+    public required DateTimeOffset ExpiresAt { get; init; }
+    public int Attempts { get; init; }
+    public DateTimeOffset? ConsumedAt { get; init; }
+    public IPAddress? Ip { get; init; }
+    public string? UserAgent { get; init; }
+}
+
+public sealed record RefreshTokenRecord
+{
+    public long TokenId { get; init; }
+    public required Guid MemberId { get; init; }
+    public required byte[] TokenHash { get; init; }
+
+    /// <summary>All tokens issued from one sign-in share a family; reusing a revoked token revokes the family.</summary>
+    public required Guid FamilyId { get; init; }
+    public required DateTimeOffset CreatedAt { get; init; }
+    public required DateTimeOffset ExpiresAt { get; init; }
+    public DateTimeOffset? RevokedAt { get; init; }
+    public IPAddress? Ip { get; init; }
+    public string? UserAgent { get; init; }
+}
+
+public sealed record AuditEntry(string Event, Guid? MemberId, string? Email, IPAddress? Ip, string? UserAgent,
+    string? Detail = null);
+
+/// <summary>The two cookies a signed-in fan carries.</summary>
+public sealed record FanTokens(string AccessToken, DateTimeOffset AccessExpiresAt, string RefreshToken,
+    DateTimeOffset RefreshExpiresAt);

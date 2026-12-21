@@ -1,0 +1,20 @@
+@page "/{lang:lang}/account"
+@model KreyolMusic.Web.Pages.Fans.AccountModel
+@{
+    var m = Model.Member;
+}
+<section class="auth">
+    <h1 class="page-title">@Model.T("account.welcome", m.DisplayName ?? m.Email)</h1>
+    <dl class="facts">
+        <dt>@Model.T("account.email")</dt><dd>@m.Email</dd>
+        <dt>@Model.T("account.lang")</dt><dd>@Languages.NativeName(m.Lang)</dd>
+        <dt>@Model.T("account.community")</dt><dd>@(Model.Site?.Name ?? "—")</dd>
+    </dl>
+    <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a></p>
+    <form method="post" action="@SiteUrls.SignOut(Model.Lang)" asp-antiforgery="true" class="inline">
+        <button type="submit">@Model.T("account.signout")</button>
+    </form>
+    <form method="post" action="@(SiteUrls.SignOut(Model.Lang))?everywhere=true" asp-antiforgery="true" class="inline">
+        <button type="submit" class="secondary">@Model.T("account.signoutAll")</button>
+    </form>
+</section>

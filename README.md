@@ -1,0 +1,119 @@
+# Kreyol Music — public site
+
+The public website for [kreyolmusic.com](https://kreyolmusic.com), rebuilt on ASP.NET Core 10 (Razor Pages)
+for Linux hosting. It reads content from the existing Kreyol Music PostgreSQL database (Supabase-hosted)
+and adds a fan portal with its own passwordless sign-in.
+
+This first slice contains:
+
+- Language and culture routing, with one precise, shareable URL per page
+- Home, culture home and article pages, with full social previews (Open Graph, Twitter cards, JSON-LD, hreflang)
+- The fan portal: sign in with an emailed 6-digit code, join, account page, sign out
+- Security headers, rate limiting, and 70 automated tests
+
+## Layout
+
+```
+src/KreyolMusic.Core     Routing rules, content queries, fan sign-in logic, email sending
+src/KreyolMusic.Web      Razor Pages site, middleware, authentication handler
+tests/KreyolMusic.Tests  Unit tests and integration tests (integration tests need a throwaway Postgres)
+database/fans            SQL for the fan portal tables (schema "fans")
+deploy                   systemd unit, nginx site, example secrets file
+docs                     Translation notes
+```
+
+## URL scheme
+
+The main site is the global site (site_id 0) and has no number in its URLs. Each culture
+(site_id 1 and up) lives under its own number.
+
+| Page | URL |
+|---|---|
+| Global home | `/{lang}` e.g. `/fr` |
+| Culture home | `/{siteId}/{lang}` e.g. `/16/en` |
+| Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
+| Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
+| Fan join / account | `/{lang}/join`, `/{lang}/account` |
+
+`lang` is one of `en ht fr es pt zh ja`. Rules applied to every request:
+
+- `/` redirects (302) to the visitor's language, from the `lang_current` cookie or the browser's Accept-Language.
+- `/0/{lang}/…` redirects (301) to `/{lang}/…`. Upper-case paths and trailing slashes redirect to the clean form.
+- An article URL with a wrong or missing slug redirects (301) to the canonical one, so `/en/news/1538` always works.
+- Old URLs `/news/{id}` and `/cultures/{key}` redirect (301) to the new ones.
+- `zh` and `ja` article URLs use the English slug.
+- A missing translation shows the original text with a notice; its canonical URL points to the original language.
+
+## Running locally
+
+Requires the .NET 10 SDK and PostgreSQL.
+
+```bash
+export ConnectionStrings__Kreyol="Host=localhost;Database=kreyol;Username=...;Password=..."
+export Fans__SigningKey="$(openssl rand -base64 32)"
+export Fans__CodePepper="$(openssl rand -base64 32)"
+dotnet run --project src/KreyolMusic.Web
+```
+
+In Development, if `Resend__ApiKey` is not set, sign-in emails are written to the console log
+instead of being sent, so you can read the code there.
+
+## Configuration and secrets
+
+**Never put secrets in `appsettings.json` or anywhere in this repository. It is public.**
+Set them as environment variables (double underscore = section separator):
+
+| Variable | What it is |
+|---|---|
+| `ConnectionStrings__Kreyol` | PostgreSQL connection string (use the restricted `kreyol_web` role in production) |
+| `Fans__SigningKey` | Base64, at least 32 bytes. Signs the fans' access tokens. `openssl rand -base64 32` |
+| `Fans__CodePepper` | Base64, at least 32 bytes. Mixed into login-code hashes. `openssl rand -base64 32` |
+| `Resend__ApiKey` | Resend API key (send-only is enough) for the sign-in emails |
+| `DataProtection__KeysPath` | Folder where ASP.NET keeps its anti-forgery keys, so they survive restarts |
+
+Changing `Fans__SigningKey` signs every fan out of their current 15-minute token (they are silently
+renewed from their refresh token). Changing `Fans__CodePepper` only invalidates codes in flight.
+
+## Fan sign-in, how it works
+
+No Supabase Auth is used. Everything lives in the `fans` schema (`database/fans/001_fans_schema.sql`).
+
+1. The fan enters an email. A random 6-digit code is emailed through Resend. Only an HMAC of the code
+   is stored. A code lasts 10 minutes, allows 5 tries, and asking for a new one cancels the old one.
+   Limits: 3 codes per email and 20 per IP address per 15 minutes.
+2. A correct code signs the fan in. New fans pick a display name, language and home culture on `/join`.
+3. The session is two HttpOnly cookies: a 15-minute signed access token (`km_at`, JWT HS256) and a
+   30-day refresh token (`km_rt`, stored only as a SHA-256 hash). Refresh tokens rotate on every use;
+   replaying an old one revokes that whole session family (theft detection).
+4. "Sign out everywhere" revokes every refresh token of the fan.
+
+`database/fans/maintenance.sql` deletes expired codes and tokens; run it daily as the database owner.
+
+## Tests
+
+```bash
+dotnet test                       # unit tests only; integration tests are skipped
+KREYOL_TEST_DB="Host=localhost;Username=kreyol_test;Password=test;Database=kreyol_test" dotnet test
+```
+
+`KREYOL_TEST_DB` must point to a **throwaway** database: the integration tests drop and recreate
+stub tables and the `fans` schema in it. Never point it at production.
+
+## Deploying on Linux
+
+1. Install the .NET 10 runtime (`aspnetcore-runtime-10.0`) and nginx.
+2. `dotnet publish src/KreyolMusic.Web -c Release -o /opt/kreyolmusic/web`
+3. Create a system user `kreyolmusic`.
+4. Copy `deploy/web.env.example` to `/etc/kreyolmusic/web.env`, fill it in, `chmod 600`, owned by root.
+5. Install `deploy/kreyolmusic-web.service` into `/etc/systemd/system/`, then
+   `systemctl enable --now kreyolmusic-web`.
+6. Install `deploy/nginx.conf` as a site, get certificates with certbot, reload nginx.
+7. Check `https://kreyolmusic.com/health`.
+
+### Database setup (one time, needs the owner's approval)
+
+1. Apply `database/fans/001_fans_schema.sql` (additive: it only creates the `fans` schema; it is safe to run twice).
+2. Create the `kreyol_web` role with the grants listed at the bottom of that file, and use it in the
+   connection string. It can read the public content tables and write only to the fan tables.
+
+`database/fans/001_fans_schema.down.sql` removes the fan schema and **all fan accounts**.

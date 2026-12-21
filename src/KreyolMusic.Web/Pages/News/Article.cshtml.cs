@@ -1,0 +1,89 @@
+using System.Net;
+using System.Text.RegularExpressions;
+using Ganss.Xss;
+using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Routing;
+using KreyolMusic.Web.Infrastructure;
+using Microsoft.AspNetCore.Mvc;
+
+namespace KreyolMusic.Web.Pages.News;
+
+/// <summary>/{lang}/news/{id}/{slug}. The id finds the article; a missing or outdated slug,
+/// or the legacy /news/{id} form, gets a 301 to the canonical address.</summary>
+public sealed partial class ArticleModel(
+    IContentRepository content,
+    SiteRegistry sites,
+    HtmlSanitizer sanitizer,
+    StorageOptions storage) : SitePageModel
+{
+    [BindProperty(SupportsGet = true)] public long Id { get; set; }
+    [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
+
+    public Article Article { get; private set; } = null!;
+    public Site? Site { get; private set; }
+    public string SafeBody { get; private set; } = "";
+
+    /// <summary>The article has no text in the URL's language and is shown in its original one.</summary>
+    public bool IsFallback { get; private set; }
+
+    public async Task<IActionResult> OnGetAsync(CancellationToken ct)
+    {
+        // Legacy /news/{id} has no language segment: it always resolves to English.
+        var urlLang = Languages.IsSupported(RouteLang) ? RouteLang! : Languages.Default;
+        RouteLang = urlLang;
+
+        var article = await content.GetArticleAsync(Id, urlLang, ct);
+        if (article is null) return NotFound();
+
+        var canonicalSlug = article.SlugFor(urlLang);
+        var requestedPath = Request.Path.Value ?? "";
+        var canonicalPath = SiteUrls.Article(urlLang, article.NewsId, canonicalSlug);
+        if (!string.Equals(requestedPath, canonicalPath, StringComparison.Ordinal))
+            return RedirectPermanent(canonicalPath + Request.QueryString);
+
+        Article = article;
+        IsFallback = !article.HasLanguage(urlLang);
+        Site = article.SiteId > 0 ? await sites.FindAsync(article.SiteId, ct) : null;
+        SafeBody = sanitizer.Sanitize(article.BodyHtml ?? "");
+
+        // A fallback page is a copy of the original: point search engines at the original.
+        var originalPath = SiteUrls.Article(article.OriginalLang, article.NewsId, article.SlugFor(article.OriginalLang));
+        var description = Describe(article);
+        var image = MediaUrls.Resolve(storage, article.HeroImagePath);
+        var meta = new PageMeta
+        {
+            Title = $"{article.Title} | Kreyol Music",
+            Description = description,
+            CanonicalPath = IsFallback ? originalPath : canonicalPath,
+            OgType = "article",
+            ImageUrl = image,
+            ImageAlt = article.Title,
+            PublishedAt = article.PublishedAt,
+            Section = article.SubcategoryTitle,
+            XDefaultPath = originalPath,
+            JsonLd = JsonLd.NewsArticle(article, SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath), image, description),
+        };
+        // hreflang only for languages that really have a translation.
+        foreach (var l in Languages.All.Where(article.HasLanguage))
+            meta.Alternates[l] = SiteUrls.Article(l, article.NewsId, article.SlugFor(l));
+        Meta = meta;
+        return Page();
+    }
+
+    /// <summary>The summary, or the start of the body as plain text, at most 160 characters.</summary>
+    internal static string? Describe(Article a)
+    {
+        var text = !string.IsNullOrWhiteSpace(a.Summary) ? a.Summary : StripTags(a.BodyHtml);
+        if (string.IsNullOrWhiteSpace(text)) return null;
+        text = Whitespace().Replace(text, " ").Trim();
+        if (text.Length <= 160) return text;
+        var cut = text.LastIndexOf(' ', 157);
+        return text[..(cut > 100 ? cut : 157)].TrimEnd(',', ';', ':', ' ') + "…";
+    }
+
+    private static string StripTags(string? html) =>
+        html is null ? "" : WebUtility.HtmlDecode(Tags().Replace(html, " "));
+
+    [GeneratedRegex("<[^>]+>")] private static partial Regex Tags();
+    [GeneratedRegex(@"\s+")] private static partial Regex Whitespace();
+}

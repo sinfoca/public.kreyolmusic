@@ -1,0 +1,28 @@
+namespace KreyolMusic.Core.Routing;
+
+/// <summary>The one place that builds public URLs. Pages, sitemaps, share buttons, canonical
+/// and hreflang tags all call this, so they can never disagree.
+/// Global site (site_id 0): /{lang}/...   Culture sites (site_id 1+): /{siteId}/{lang}/...</summary>
+public static class SiteUrls
+{
+    public const int GlobalSiteId = 0;
+
+    public static string Home(string lang) => $"/{lang}";
+
+    public static string CultureHome(int siteId, string lang) =>
+        siteId == GlobalSiteId ? Home(lang) : $"/{siteId}/{lang}";
+
+    public static string NewsList(string lang, int siteId = GlobalSiteId) =>
+        siteId == GlobalSiteId ? $"/{lang}/news" : $"/{siteId}/{lang}/news";
+
+    public static string Article(string lang, long newsId, string slug) => $"/{lang}/news/{newsId}/{slug}";
+
+    public static string SignIn(string lang) => $"/{lang}/sign-in";
+    public static string SignInVerify(string lang) => $"/{lang}/sign-in/verify";
+    public static string Join(string lang) => $"/{lang}/join";
+    public static string Account(string lang) => $"/{lang}/account";
+    public static string SignOut(string lang) => $"/{lang}/sign-out";
+
+    /// <summary>Absolute URL for canonical, og:url and sitemaps.</summary>
+    public static string Absolute(string baseUrl, string path) => baseUrl.TrimEnd('/') + path;
+}

@@ -1,0 +1,39 @@
+@page "/{lang:lang}/news/{id:long}/{slug?}"
+@model KreyolMusic.Web.Pages.News.ArticleModel
+@inject StorageOptions Storage
+@{
+    var a = Model.Article;
+    var hero = MediaUrls.Resolve(Storage, a.HeroImagePath);
+}
+<article class="article" lang="@a.Lang">
+    <p class="crumbs">
+        @if (Model.Site is not null)
+        {
+            <a href="@SiteUrls.CultureHome(Model.Site.SiteId, Model.Lang)">@Model.Site.Name</a>
+        }
+        @if (a.CategoryTitle is not null) { <span>@a.CategoryTitle</span> }
+        @if (a.SubcategoryTitle is not null) { <span>@a.SubcategoryTitle</span> }
+    </p>
+    @if (Model.IsFallback)
+    {
+        <p class="notice" lang="@Model.Lang">@Model.T("article.notTranslated", Languages.NativeName(Model.Lang), Languages.NativeName(a.Lang))</p>
+    }
+    <h1>@a.Title</h1>
+    @if (!string.IsNullOrWhiteSpace(a.Summary))
+    {
+        <p class="lead">@a.Summary</p>
+    }
+    <p class="byline">
+        @if (a.AuthorName is not null) { <span lang="@Model.Lang">@Model.T("article.by", a.AuthorName)</span> }
+        @if (a.PublishedAt is not null)
+        {
+            <time datetime="@a.PublishedAt.Value.ToString("O")">@a.PublishedAt.Value.ToString("d MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(Model.Lang))</time>
+        }
+    </p>
+    @if (hero is not null)
+    {
+        <img class="hero" src="@hero" alt="" width="1200" height="675" fetchpriority="high" />
+    }
+    <div class="body">@Html.Raw(Model.SafeBody)</div>
+</article>
+<p><a href="@SiteUrls.Home(Model.Lang)">← @Model.T("article.back")</a></p>

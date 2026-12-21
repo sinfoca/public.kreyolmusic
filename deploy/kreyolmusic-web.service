@@ -1,0 +1,34 @@
+# /etc/systemd/system/kreyolmusic-web.service
+[Unit]
+Description=Kreyol Music public site (ASP.NET Core)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kreyolmusic
+Group=kreyolmusic
+WorkingDirectory=/opt/kreyolmusic/web
+ExecStart=/usr/bin/dotnet /opt/kreyolmusic/web/KreyolMusic.Web.dll
+Restart=always
+RestartSec=5
+KillSignal=SIGINT
+SyslogIdentifier=kreyolmusic-web
+
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5000
+Environment=DOTNET_NOLOGO=1
+Environment=DataProtection__KeysPath=/var/lib/kreyolmusic/keys
+# Secrets live in a root-owned file (chmod 600), never in this unit or the repo:
+#   ConnectionStrings__Kreyol, Fans__SigningKey, Fans__CodePepper, Resend__ApiKey
+EnvironmentFile=/etc/kreyolmusic/web.env
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/kreyolmusic
+StateDirectory=kreyolmusic
+
+[Install]
+WantedBy=multi-user.target

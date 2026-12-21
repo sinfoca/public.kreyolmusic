@@ -1,0 +1,36 @@
+@page "/{lang:lang}/join"
+@model KreyolMusic.Web.Pages.Fans.JoinModel
+<section class="auth">
+    <h1 class="page-title">@Model.T("join.title")</h1>
+    @if (Model.Error is not null)
+    {
+        <p class="error" role="alert">@Model.Error</p>
+    }
+    <form method="post">
+        <label for="name">@Model.T("join.displayName")</label>
+        <input id="name" name="DisplayName" type="text" autocomplete="nickname" required minlength="2" maxlength="60" value="@Model.DisplayName" />
+
+        <label for="pref-lang">@Model.T("join.lang")</label>
+        <select id="pref-lang" name="PreferredLang">
+            @foreach (var l in Languages.All)
+            {
+                <option value="@l" selected="@(l == (Model.PreferredLang ?? Model.Lang))">@Languages.NativeName(l)</option>
+            }
+        </select>
+
+        <label for="community">@Model.T("join.community")</label>
+        <select id="community" name="SiteId">
+            <option value="">@Model.T("join.none")</option>
+            @foreach (var s in Model.Sites)
+            {
+                <option value="@s.SiteId" selected="@(s.SiteId == Model.SiteId)">@s.Name</option>
+            }
+        </select>
+
+        <label class="check">
+            <input type="checkbox" name="AcceptTerms" value="true" required />
+            <span>@Model.T("join.terms")</span>
+        </label>
+        <button type="submit">@Model.T("join.submit")</button>
+    </form>
+</section>

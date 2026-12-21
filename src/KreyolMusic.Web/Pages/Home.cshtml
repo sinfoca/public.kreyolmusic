@@ -1,0 +1,6 @@
+@page "/{lang:lang}"
+@model HomeModel
+<h1 class="page-title">Kreyol Music</h1>
+<p class="lead">@Model.T("home.description")</p>
+<h2>@Model.T("latest")</h2>
+<partial name="_ArticleList" model="(Model.Latest, Model.Lang, Model.Sites)" />

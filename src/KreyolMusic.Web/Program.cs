@@ -1,0 +1,144 @@
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
+using System.Threading.RateLimiting;
+using Ganss.Xss;
+using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Email;
+using KreyolMusic.Core.Fans;
+using KreyolMusic.Web.Infrastructure;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.Extensions.Options;
+using Npgsql;
+
+var builder = WebApplication.CreateBuilder(args);
+var config = builder.Configuration;
+
+builder.WebHost.ConfigureKestrel(k => k.AddServerHeader = false);
+
+// ---- Configuration ----------------------------------------------------------------------
+builder.Services.Configure<FanOptions>(config.GetSection(FanOptions.Section));
+builder.Services.Configure<ResendOptions>(config.GetSection(ResendOptions.Section));
+var storage = config.GetSection(StorageOptions.Section).Get<StorageOptions>() ?? new StorageOptions();
+builder.Services.AddSingleton(storage);
+builder.Services.AddSingleton(TimeProvider.System);
+
+// ---- Data ---------------------------------------------------------------------------------
+// One pooled data source. Use a dedicated, least-privilege database role (database/README.md).
+builder.Services.AddSingleton(_ =>
+{
+    var cs = config.GetConnectionString("Kreyol")
+             ?? throw new InvalidOperationException("ConnectionStrings:Kreyol is not set.");
+    return new NpgsqlDataSourceBuilder(cs) { Name = "kreyolmusic-web" }.Build();
+});
+builder.Services.AddSingleton<IContentRepository, NpgsqlContentRepository>();
+builder.Services.AddSingleton<IFanStore, NpgsqlFanStore>();
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<SiteRegistry>();
+
+// ---- Email --------------------------------------------------------------------------------
+if (!string.IsNullOrWhiteSpace(config["Resend:ApiKey"]))
+{
+    builder.Services.AddHttpClient<IEmailSender, ResendEmailSender>(c =>
+    {
+        c.BaseAddress = new Uri("https://api.resend.com/");
+        c.Timeout = TimeSpan.FromSeconds(15);
+    });
+}
+else if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddSingleton<IEmailSender, LogEmailSender>();
+}
+else
+{
+    throw new InvalidOperationException("Resend:ApiKey is required outside Development.");
+}
+
+// ---- Fan login ----------------------------------------------------------------------------
+builder.Services.AddSingleton<FanTokenService>();
+builder.Services.AddScoped<FanAuthService>();
+builder.Services.AddSingleton<FanCookies>();
+builder.Services.AddAuthentication(FanAuthenticationHandler.SchemeName)
+    .AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions, FanAuthenticationHandler>(
+        FanAuthenticationHandler.SchemeName, null);
+builder.Services.AddAuthorization();
+
+var authRequestsPerMinute = config.GetValue("Fans:AuthRequestsPerMinute", 20);
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.AddPolicy("fan-auth", ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = authRequestsPerMinute, Window = TimeSpan.FromMinutes(1) }));
+});
+
+// Keys for antiforgery and TempData must survive restarts and be shared by every instance.
+var keysPath = config["DataProtection:KeysPath"];
+var dataProtection = builder.Services.AddDataProtection().SetApplicationName("kreyolmusic-web");
+if (!string.IsNullOrWhiteSpace(keysPath)) dataProtection.PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+
+// ---- Web ----------------------------------------------------------------------------------
+builder.Services.Configure<RouteOptions>(o =>
+{
+    o.LowercaseUrls = true;
+    o.ConstraintMap[LangRouteConstraint.Name] = typeof(LangRouteConstraint);
+});
+// Emit accented and non-Latin text as-is (é, ò, 中文) instead of &#xE9; entities.
+builder.Services.AddSingleton(HtmlEncoder.Create(UnicodeRanges.All));
+
+builder.Services.AddRazorPages(o =>
+{
+    // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
+    o.Conventions.AddPageRoute("/News/Article", "news/{id:long}");
+});
+builder.Services.AddSingleton(_ =>
+{
+    var s = new HtmlSanitizer();
+    s.AllowedAttributes.Add("class");
+    s.PostProcessNode += (_, e) =>
+    {
+        if (e.Node is AngleSharp.Html.Dom.IHtmlAnchorElement a && a.GetAttribute("href")?.StartsWith("http") == true)
+        {
+            a.SetAttribute("rel", "noopener noreferrer");
+            a.SetAttribute("target", "_blank");
+        }
+    };
+    return s;
+});
+builder.Services.Configure<ForwardedHeadersOptions>(o =>
+{
+    o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    // nginx runs on the same host. Add its address here if it moves.
+    o.KnownProxies.Add(System.Net.IPAddress.Loopback);
+    o.KnownProxies.Add(System.Net.IPAddress.IPv6Loopback);
+});
+builder.Services.AddHealthChecks();
+
+var app = builder.Build();
+
+app.UseForwardedHeaders();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/error");
+    app.UseHsts();
+}
+app.UseMiddleware<SecurityHeadersMiddleware>();
+app.UseStatusCodePagesWithReExecute("/not-found");
+app.UseStaticFiles();
+app.UseMiddleware<UrlNormalizationMiddleware>();
+app.UseRouting();
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapHealthChecks("/health");
+app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
+    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\n",
+    "text/plain"));
+app.MapGet("/error", () => Results.Problem(statusCode: 500));
+app.MapRazorPages();
+
+app.Run();
+
+/// <summary>Exposed for integration tests (WebApplicationFactory).</summary>
+public partial class Program;

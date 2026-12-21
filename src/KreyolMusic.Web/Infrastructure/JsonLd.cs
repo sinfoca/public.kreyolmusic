@@ -1,0 +1,45 @@
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using KreyolMusic.Core.Content;
+
+namespace KreyolMusic.Web.Infrastructure;
+
+public static class JsonLd
+{
+    private static readonly JsonSerializerOptions Options = new()
+    {
+        // Escapes "<" so the JSON can't close the surrounding <script> tag.
+        Encoder = JavaScriptEncoder.Default,
+        DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
+    };
+
+    private const string OrgId = "https://kreyolmusic.com/#organization";
+
+    public static string Organization() => JsonSerializer.Serialize(new Dictionary<string, object?>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "Organization",
+        ["@id"] = OrgId,
+        ["name"] = "Kreyol Music",
+        ["url"] = "https://kreyolmusic.com",
+        ["sameAs"] = new[] { "https://www.youtube.com/c/KreyolMusic" },
+    }, Options);
+
+    public static string NewsArticle(Article a, string canonicalUrl, string? imageUrl, string? description) =>
+        JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "NewsArticle",
+            ["headline"] = a.Title.Length > 110 ? a.Title[..110] : a.Title,
+            ["description"] = description,
+            ["image"] = imageUrl is null ? null : new[] { imageUrl },
+            ["datePublished"] = a.PublishedAt?.ToString("O"),
+            ["inLanguage"] = a.Lang,
+            ["articleSection"] = a.SubcategoryTitle,
+            ["author"] = a.AuthorName is null
+                ? new Dictionary<string, object?> { ["@id"] = OrgId }
+                : new Dictionary<string, object?> { ["@type"] = "Person", ["name"] = a.AuthorName },
+            ["publisher"] = new Dictionary<string, object?> { ["@id"] = OrgId },
+            ["mainEntityOfPage"] = canonicalUrl,
+        }, Options);
+}

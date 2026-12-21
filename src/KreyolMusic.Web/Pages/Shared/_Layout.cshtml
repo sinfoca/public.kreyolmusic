@@ -1,0 +1,134 @@
+@inject StorageOptions Storage
+@inject SiteRegistry Sites
+@{
+    var meta = ViewData[PageMeta.ViewDataKey] as PageMeta;
+    var lang = Context.CurrentLang();
+    string T(string key) => UiText.Get(lang, key);
+    string Abs(string path) => SiteUrls.Absolute(Storage.SiteBaseUrl, path);
+    var title = meta?.Title ?? "Kreyol Music";
+    var image = meta?.ImageUrl ?? MediaUrls.Resolve(Storage, Storage.DefaultShareImage);
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var sites = await Sites.AllAsync();
+    // Language switcher: the page's own alternates when it has them, else swap the language segment.
+    string SwitchTo(string l)
+    {
+        if (meta is not null && meta.Alternates.TryGetValue(l, out var alt)) return alt;
+        var segments = (Context.Request.Path.Value ?? "/").Split('/', StringSplitOptions.RemoveEmptyEntries).ToList();
+        var i = segments.FindIndex(Languages.IsSupported);
+        if (i < 0) return SiteUrls.Home(l);
+        segments[i] = l;
+        return "/" + string.Join('/', segments);
+    }
+}
+<!DOCTYPE html>
+<html lang="@lang">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+    @if (!string.IsNullOrWhiteSpace(meta?.Description))
+    {
+        <meta name="description" content="@meta.Description" />
+    }
+    @if (meta is not null)
+    {
+        <link rel="canonical" href="@Abs(meta.CanonicalPath)" />
+        @foreach (var (l, path) in meta.Alternates)
+        {
+            <link rel="alternate" hreflang="@l" href="@Abs(path)" />
+        }
+        @if (meta.XDefaultPath is not null)
+        {
+            <link rel="alternate" hreflang="x-default" href="@Abs(meta.XDefaultPath)" />
+        }
+        @if (meta.NoIndex)
+        {
+            <meta name="robots" content="noindex" />
+        }
+        <meta property="og:site_name" content="Kreyol Music" />
+        <meta property="og:type" content="@meta.OgType" />
+        <meta property="og:title" content="@meta.Title" />
+        <meta property="og:url" content="@Abs(meta.CanonicalPath)" />
+        <meta property="og:locale" content="@Languages.OgLocale(lang)" />
+        @foreach (var l in meta.Alternates.Keys.Where(l => l != lang))
+        {
+            <meta property="og:locale:alternate" content="@Languages.OgLocale(l)" />
+        }
+        @if (!string.IsNullOrWhiteSpace(meta.Description))
+        {
+            <meta property="og:description" content="@meta.Description" />
+        }
+        @if (image is not null)
+        {
+            <meta property="og:image" content="@image" />
+            <meta property="og:image:alt" content="@(meta.ImageAlt ?? meta.Title)" />
+        }
+        @if (meta.PublishedAt is not null)
+        {
+            <meta property="article:published_time" content="@meta.PublishedAt.Value.ToString("O")" />
+        }
+        @if (meta.Section is not null)
+        {
+            <meta property="article:section" content="@meta.Section" />
+        }
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="@meta.Title" />
+        @if (!string.IsNullOrWhiteSpace(meta.Description))
+        {
+            <meta name="twitter:description" content="@meta.Description" />
+        }
+        @if (image is not null)
+        {
+            <meta name="twitter:image" content="@image" />
+        }
+        @if (meta.JsonLd is not null)
+        {
+            <script type="application/ld+json">@Html.Raw(meta.JsonLd)</script>
+        }
+    }
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip" href="#main">@T("skip")</a>
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a class="brand" href="@SiteUrls.Home(lang)">KREYOL <span>MUSIC</span></a>
+            <nav aria-label="Main">
+                <a href="@SiteUrls.Home(lang)">@T("nav.home")</a>
+                <details class="menu">
+                    <summary>@T("nav.cultures")</summary>
+                    <ul>
+                        @foreach (var s in sites)
+                        {
+                            <li><a href="@SiteUrls.CultureHome(s.SiteId, lang)">@s.Name</a></li>
+                        }
+                    </ul>
+                </details>
+                @if (signedIn)
+                {
+                    <a href="@SiteUrls.Account(lang)">@T("nav.account")</a>
+                }
+                else
+                {
+                    <a href="@SiteUrls.SignIn(lang)">@T("nav.signin")</a>
+                }
+            </nav>
+            <details class="menu lang-menu">
+                <summary aria-label="Language">@Languages.NativeName(lang)</summary>
+                <ul>
+                    @foreach (var l in Languages.All)
+                    {
+                        <li><a href="@SwitchTo(l)" hreflang="@l" lang="@l" aria-current="@(l == lang ? "true" : null)">@Languages.NativeName(l)</a></li>
+                    }
+                </ul>
+            </details>
+        </div>
+    </header>
+    <main id="main" class="wrap">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <div class="wrap">© @DateTime.UtcNow.Year Kreyol Music</div>
+    </footer>
+</body>
+</html>

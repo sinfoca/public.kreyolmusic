@@ -1,0 +1,32 @@
+using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Routing;
+using KreyolMusic.Web.Infrastructure;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace KreyolMusic.Web.Pages.Fans;
+
+/// <summary>The fan's portal home. More sections (followed artists, saved stories) come later.</summary>
+[Authorize]
+public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies cookies) : SitePageModel
+{
+    public Member Member { get; private set; } = null!;
+    public Site? Site { get; private set; }
+
+    public async Task<IActionResult> OnGetAsync(CancellationToken ct)
+    {
+        var member = User.MemberId() is { } id ? await store.GetMemberByIdAsync(id, ct) : null;
+        if (member is null)
+        {
+            cookies.Clear(HttpContext);
+            return Redirect(SiteUrls.SignIn(Lang));
+        }
+        if (member.Status == MemberStatus.Pending) return Redirect(SiteUrls.Join(Lang));
+
+        Member = member;
+        Site = member.SiteId is { } s ? await sites.FindAsync(s, ct) : null;
+        Meta = new PageMeta { Title = T("account.title") + " | Kreyol Music", CanonicalPath = SiteUrls.Account(Lang), NoIndex = true };
+        return Page();
+    }
+}

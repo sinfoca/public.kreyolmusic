@@ -1,0 +1,35 @@
+namespace KreyolMusic.Web.Infrastructure;
+
+/// <summary>Security headers on every response (the live Next.js site sends none).</summary>
+public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptions storage)
+{
+    private readonly string _csp = string.Join("; ",
+        "default-src 'self'",
+        $"img-src 'self' data: {new Uri(storage.PublicBaseUrl).GetLeftPart(UriPartial.Authority)}",
+        "style-src 'self'",
+        "script-src 'self'",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'");
+
+    public Task InvokeAsync(HttpContext ctx)
+    {
+        ctx.Response.OnStarting(() =>
+        {
+            var h = ctx.Response.Headers;
+            h.ContentSecurityPolicy = _csp;
+            h.XContentTypeOptions = "nosniff";
+            h.XFrameOptions = "DENY";
+            h["Referrer-Policy"] = "strict-origin-when-cross-origin";
+            h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=()";
+            h["Cross-Origin-Opener-Policy"] = "same-origin";
+            h.Remove("X-Powered-By");
+            return Task.CompletedTask;
+        });
+        return next(ctx);
+    }
+}
