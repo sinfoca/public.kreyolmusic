@@ -42,7 +42,7 @@ public sealed class FanLoginTests : IAsyncLifetime
         r.Headers.TryGetValues("Set-Cookie", out var values)
             ? values.Where(c => c.StartsWith(FanCookies.Refresh + "=", StringComparison.Ordinal))
                     .Select(c => c[(FanCookies.Refresh.Length + 1)..].Split(';')[0])
-                    .FirstOrDefault(v => v.Length > 0)
+                    .LastOrDefault(v => v.Length > 0)
             : null;
 
     [DbFact]
@@ -153,6 +153,23 @@ public sealed class FanLoginTests : IAsyncLifetime
         // And the real fan's session was revoked too, once their access token expires.
         _factory.Time.Advance(TimeSpan.FromMinutes(20));
         Assert.Equal(HttpStatusCode.Redirect, (await _client.GetAsync("/fr/account")).StatusCode);
+    }
+
+    [DbFact]
+    public async Task Joining_after_the_access_token_expired_leaves_one_live_token()
+    {
+        await RequestCode();
+        Assert.Equal("/en/join", (await EnterCode(_factory.Email.LastCodeFor(Email))).Location());
+        _factory.Time.Advance(TimeSpan.FromMinutes(20)); // the join form submit refreshes first, then re-issues
+        var join = await _client.SubmitFormAsync("/en/join", new()
+        {
+            ["DisplayName"] = "Ti Fan", ["PreferredLang"] = "fr", ["SiteId"] = "1", ["AcceptTerms"] = "true",
+        });
+        Assert.Equal("/fr/account", join.Location());
+        await using var conn = new NpgsqlConnection(KreyolWebFactory.ConnectionString);
+        await conn.OpenAsync();
+        await using var cmd = new NpgsqlCommand("select count(*) from fans.refresh_token where revoked_at is null", conn);
+        Assert.Equal(1L, await cmd.ExecuteScalarAsync());
     }
 
     [DbFact]

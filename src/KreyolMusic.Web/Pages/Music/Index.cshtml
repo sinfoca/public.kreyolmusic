@@ -1,0 +1,37 @@
+@page "/{lang:lang}/music"
+@model KreyolMusic.Web.Pages.Music.IndexModel
+@inject StorageOptions Storage
+@{
+    var lang = Model.Lang;
+}
+<section class="music">
+    <h1 class="page-title">@Model.T("music.title")</h1>
+    <p class="lead">@Model.T("music.lead")</p>
+
+    @if (Model.Featured.Count > 0)
+    {
+        <h2>@Model.T("music.featured")</h2>
+        <partial name="_ReleaseGrid" model="(Model.Featured, lang)" />
+    }
+
+    @if (Model.Labels.Count > 0)
+    {
+        <h2>@Model.T("music.labels")</h2>
+        <ul class="label-list">
+            @foreach (var l in Model.Labels)
+            {
+                var logo = MediaUrls.Resolve(Storage, l.LogoPath);
+                <li>
+                    <a href="@SiteUrls.Label(lang, l.LabelId, l.Slug)">
+                        @if (logo is not null) { <img src="@logo" alt="" loading="lazy" width="72" height="72" /> }
+                        else { <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(l.Name)</span> }
+                        <span><strong>@l.Name</strong><span class="count">@Model.T("music.releaseCount", l.ReleaseCount)</span></span>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+
+    <h2>@Model.T("music.latest")</h2>
+    <partial name="_ReleaseGrid" model="(Model.Latest, lang)" />
+</section>

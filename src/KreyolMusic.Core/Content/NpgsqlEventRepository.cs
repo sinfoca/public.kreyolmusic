@@ -1,5 +1,6 @@
 using Npgsql;
 using KreyolMusic.Core.Routing;
+using static KreyolMusic.Core.Data.DbFunction;
 
 namespace KreyolMusic.Core.Content;
 
@@ -9,30 +10,22 @@ public interface IEventRepository
 
     /// <summary>All published events of a culture (siteId &gt; 0) or of every culture (0).</summary>
     Task<IReadOnlyList<EventSummary>> GetEventsAsync(int siteId, string lang, int limit = 500, CancellationToken ct = default);
+
+    /// <summary>A show's published events (object_category 'show', object_category_id = the show), newest first.</summary>
+    Task<IReadOnlyList<EventSummary>> GetShowEventsAsync(int showId, string lang, CancellationToken ct = default);
+
+    /// <summary>Published events whose title or summary contains the search text: upcoming first, then the most recent.</summary>
+    Task<IReadOnlyList<EventSummary>> SearchEventsAsync(string lang, string search, DateOnly today, int limit,
+        CancellationToken ct = default);
 }
 
 /// <summary>Reads tevent / tevent_localized. An event is public when review_status is 'published'
 /// and event_status is 'ac' or 'published' (any case); 'deleted' and pending rows never show.</summary>
 public sealed class NpgsqlEventRepository(NpgsqlDataSource db) : IEventRepository
 {
-    internal const string Visible =
-        "e.review_status = 'published' and lower(e.event_status) in ('ac', 'published')";
-
     public async Task<Event?> GetEventAsync(long eventId, string lang, CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand($"""
-            select e.event_id, e.site_id, e.event_date_start, e.event_date_end, coalesce(lower(e.object_category), 'event'),
-                   e.event_media, e.event_media_content, e.event_action_url,
-                   e.event_x_url, e.event_instagram_url, e.event_facebook_url, e.event_tiktok_url,
-                   l.el_lang, l.el_title, l.el_short_description, l.el_description, l.el_action_text,
-                   coalesce(l.is_original_version, false)
-            from public.tevent e
-            join public.tevent_localized l on l.event_id = e.event_id
-            where e.event_id = @id and {Visible} and e.event_date_start is not null
-              and nullif(btrim(l.el_title), '') is not null
-            order by l.el_id
-            """);
-        cmd.Parameters.AddWithValue("id", eventId);
+        await using var cmd = Call(db, "public.fn_public_event_item", P("p_event_id", eventId));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var rows = new List<(string Lang, string Title, string? Summary, string? Body, string? Action, bool Original)>();
         Event? head = null;
@@ -82,30 +75,28 @@ public sealed class NpgsqlEventRepository(NpgsqlDataSource db) : IEventRepositor
     public async Task<IReadOnlyList<EventSummary>> GetEventsAsync(int siteId, string lang, int limit = 500,
         CancellationToken ct = default)
     {
-        await using var cmd = db.CreateCommand($"""
-            select e.event_id, e.site_id, e.event_date_start, e.event_date_end, coalesce(lower(e.object_category), 'event'),
-                   e.event_media, e.event_media_content,
-                   coalesce(l.el_lang, o.el_lang), coalesce(l.el_title, o.el_title),
-                   coalesce(l.el_short_description, o.el_short_description), en.el_title
-            from public.tevent e
-            left join public.tevent_localized l
-                   on l.event_id = e.event_id and l.el_lang = @lang and nullif(btrim(l.el_title), '') is not null
-            left join lateral (
-                select x.el_lang, x.el_title, x.el_short_description
-                from public.tevent_localized x
-                where x.event_id = e.event_id and nullif(btrim(x.el_title), '') is not null
-                order by coalesce(x.is_original_version, false) desc, (x.el_lang = 'en') desc, x.el_id
-                limit 1) o on true
-            left join public.tevent_localized en on en.event_id = e.event_id and en.el_lang = 'en'
-            where {Visible} and e.event_date_start is not null
-              and (@site = 0 or e.site_id = @site)
-              and coalesce(l.el_title, o.el_title) is not null
-            order by e.event_date_start desc, e.event_id desc
-            limit @limit
-            """);
-        cmd.Parameters.AddWithValue("lang", lang);
-        cmd.Parameters.AddWithValue("site", siteId);
-        cmd.Parameters.AddWithValue("limit", limit);
+        await using var cmd = Call(db, "public.fn_public_event_list",
+            P("p_site_id", siteId), P("p_lang", lang), P("p_limit", limit));
+        return await ReadSummariesAsync(cmd, lang, ct);
+    }
+
+    public async Task<IReadOnlyList<EventSummary>> GetShowEventsAsync(int showId, string lang, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "public.fn_public_show_event_list", P("p_show_id", showId), P("p_lang", lang));
+        return await ReadSummariesAsync(cmd, lang, ct);
+    }
+
+    public async Task<IReadOnlyList<EventSummary>> SearchEventsAsync(string lang, string search, DateOnly today, int limit,
+        CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "public.fn_public_event_search", P("p_lang", lang),
+            P("p_pattern", NewsTaxonomy.LikePattern(search)), P("p_today", today), P("p_limit", limit));
+        return await ReadSummariesAsync(cmd, lang, ct);
+    }
+
+    private static async Task<IReadOnlyList<EventSummary>> ReadSummariesAsync(NpgsqlCommand cmd, string lang,
+        CancellationToken ct)
+    {
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<EventSummary>();
         while (await r.ReadAsync(ct))

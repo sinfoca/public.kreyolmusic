@@ -12,7 +12,11 @@
                     <img src="@img" alt="" loading="lazy" width="400" height="225" />
                 }
                 <span class="card-meta">
-                    @if (site is not null) { <span class="culture">@site.Name</span> }
+                    @if (site is not null)
+                    {
+                        var flag = MediaUrls.Resolve(Storage, site.FlagPath);
+                        <span class="culture">@if (flag is not null) { <img src="@flag" alt="" width="14" height="10" /> }@site.Name</span>
+                    }
                     @if (a.PublishedAt is not null) { <time datetime="@a.PublishedAt.Value.ToString("yyyy-MM-dd")">@a.PublishedAt.Value.ToString("d MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(Model.Lang))</time> }
                 </span>
                 <strong lang="@a.Lang">@a.Title</strong>
