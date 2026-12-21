@@ -1,5 +1,6 @@
 using KreyolMusic.Core.Routing;
 using Npgsql;
+using static KreyolMusic.Core.Data.DbFunction;
 
 namespace KreyolMusic.Core.Content;
 
@@ -9,13 +10,7 @@ public sealed class NpgsqlContentRepository(NpgsqlDataSource db) : IContentRepos
 {
     public async Task<IReadOnlyList<Site>> GetSitesAsync(CancellationToken ct = default)
     {
-        const string sql = """
-            select site_id, site_key, btrim(site_name), site_logo_url
-            from public.tsite
-            where site_status = 'ac'
-            order by site_id
-            """;
-        await using var cmd = db.CreateCommand(sql);
+        await using var cmd = Call(db, "public.fn_public_site_list");
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<Site>();
         while (await r.ReadAsync(ct))
@@ -26,36 +21,7 @@ public sealed class NpgsqlContentRepository(NpgsqlDataSource db) : IContentRepos
     public async Task<Article?> GetArticleAsync(long newsId, string lang, CancellationToken ct = default)
     {
         // All translations in one round trip; the requested language wins, then the original text.
-        const string sql = """
-            select n.news_id, n.site_id, n.news_media, n.news_media_content, n.published_at,
-                   n.article_subcategory_id, sc.articlecategory_id,
-                   l.nl_lang, l.nl_title, l.nl_short_description, l.nl_description,
-                   coalesce(l.is_original_text, false) as is_original,
-                   coalesce(scl.asc_title, scl_en.asc_title, sc.articlesubcategory_name) as sub_title,
-                   coalesce(cl.cl_title, cl_en.cl_title, c.articlecategory_name) as cat_title,
-                   p.display_name
-            from public.tnews n
-            join public.tnews_localized l on l.news_id = n.news_id
-            left join public.tarticlesubcategory sc on sc.articlesubcategory_id = n.article_subcategory_id
-            left join public.tarticlecategory c on c.articlecategory_id = sc.articlecategory_id
-            left join public.tarticlesubcategory_localized scl
-                   on scl.articlesubcategory_id = sc.articlesubcategory_id and scl.asc_lang = @tlang
-            left join public.tarticlesubcategory_localized scl_en
-                   on scl_en.articlesubcategory_id = sc.articlesubcategory_id and scl_en.asc_lang = 'en'
-            left join public.tarticlecategory_localized cl
-                   on cl.articlecategory_id = c.articlecategory_id and cl.cl_lang = @tlang
-            left join public.tarticlecategory_localized cl_en
-                   on cl_en.articlecategory_id = c.articlecategory_id and cl_en.cl_lang = 'en'
-            left join public.tprofile p on p.id = n.author_id
-            where n.news_id = @id
-              and n.news_status = 'published'
-              and n.review_status = 'published'
-            order by l.nl_id
-            """;
-        await using var cmd = db.CreateCommand(sql);
-        cmd.Parameters.AddWithValue("id", newsId);
-        cmd.Parameters.AddWithValue("lang", lang);
-        cmd.Parameters.AddWithValue("tlang", Languages.TaxonomyCode(lang));
+        await using var cmd = Call(db, "public.fn_public_news_item", P("p_news_id", newsId), P("p_lang", lang));
         await using var r = await cmd.ExecuteReaderAsync(ct);
 
         var rows = new List<Row>();
@@ -87,44 +53,14 @@ public sealed class NpgsqlContentRepository(NpgsqlDataSource db) : IContentRepos
 
     public async Task<NewsPage> GetNewsPageAsync(NewsListQuery q, CancellationToken ct = default)
     {
-        // 0 and '' mean "no filter" so every parameter keeps a fixed type.
-        const string sql = """
-            select n.news_id, n.site_id, n.news_media, n.news_media_content, n.published_at,
-                   coalesce(l.nl_lang, o.nl_lang), coalesce(l.nl_title, o.nl_title),
-                   coalesce(l.nl_short_description, o.nl_short_description),
-                   en.nl_title,
-                   count(*) over () as total
-            from public.tnews n
-            left join public.tarticlesubcategory sc on sc.articlesubcategory_id = n.article_subcategory_id
-            left join public.tnews_localized l on l.news_id = n.news_id and l.nl_lang = @lang
-            left join lateral (
-                select x.nl_lang, x.nl_title, x.nl_short_description
-                from public.tnews_localized x
-                where x.news_id = n.news_id
-                order by coalesce(x.is_original_text, false) desc, (x.nl_lang = 'en') desc, x.nl_id
-                limit 1) o on true
-            left join public.tnews_localized en on en.news_id = n.news_id and en.nl_lang = 'en'
-            where n.news_status = 'published'
-              and n.review_status = 'published'
-              and (@site = 0 or n.site_id = @site)
-              and (@cat = 0 or sc.articlecategory_id = @cat)
-              and (@sub = 0 or n.article_subcategory_id = @sub)
-              and coalesce(l.nl_title, o.nl_title) is not null
-              and (@pattern = '' or coalesce(l.nl_title, o.nl_title) ilike @pattern
-                   or coalesce(l.nl_short_description, o.nl_short_description) ilike @pattern)
-            order by n.published_at desc nulls last, n.news_id desc
-            limit @limit offset @offset
-            """;
         var page = Math.Max(1, q.Page);
         var size = Math.Clamp(q.PageSize, 1, 100);
-        await using var cmd = db.CreateCommand(sql);
-        cmd.Parameters.AddWithValue("lang", q.Lang);
-        cmd.Parameters.AddWithValue("site", q.SiteId);
-        cmd.Parameters.AddWithValue("cat", q.CategoryId ?? 0);
-        cmd.Parameters.AddWithValue("sub", q.SubcategoryId ?? 0);
-        cmd.Parameters.AddWithValue("pattern", NewsTaxonomy.LikePattern(q.Search));
-        cmd.Parameters.AddWithValue("limit", size);
-        cmd.Parameters.AddWithValue("offset", (page - 1) * size);
+        // 0 and '' mean "no filter" so every parameter keeps a fixed type.
+        await using var cmd = Call(db, "public.fn_public_news_page",
+            P("p_site_id", q.SiteId), P("p_lang", q.Lang),
+            P("p_category_id", q.CategoryId ?? 0), P("p_subcategory_id", q.SubcategoryId ?? 0),
+            P("p_pattern", NewsTaxonomy.LikePattern(q.Search)),
+            P("p_limit", size), P("p_offset", (page - 1) * size));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<ArticleSummary>();
         long total = 0;
@@ -146,36 +82,7 @@ public sealed class NpgsqlContentRepository(NpgsqlDataSource db) : IContentRepos
 
     public async Task<IReadOnlyList<NewsCategory>> GetCategoriesAsync(int siteId, string lang, CancellationToken ct = default)
     {
-        const string sql = """
-            with counts as (
-                select n.article_subcategory_id as sub_id, count(*) as n
-                from public.tnews n
-                where n.news_status = 'published' and n.review_status = 'published'
-                  and (@site = 0 or n.site_id = @site)
-                group by n.article_subcategory_id)
-            select c.articlecategory_id,
-                   coalesce(cl.cl_title, cl_en.cl_title, c.articlecategory_name),
-                   sc.articlesubcategory_id,
-                   coalesce(scl.asc_title, scl_en.asc_title, sc.articlesubcategory_name),
-                   coalesce(k.n, 0)
-            from public.tarticlecategory c
-            join public.tarticlesubcategory sc
-              on sc.articlecategory_id = c.articlecategory_id and sc.articlesubcategory_status = 'ac'
-            left join counts k on k.sub_id = sc.articlesubcategory_id
-            left join public.tarticlecategory_localized cl
-                   on cl.articlecategory_id = c.articlecategory_id and cl.cl_lang = @tlang
-            left join public.tarticlecategory_localized cl_en
-                   on cl_en.articlecategory_id = c.articlecategory_id and cl_en.cl_lang = 'en'
-            left join public.tarticlesubcategory_localized scl
-                   on scl.articlesubcategory_id = sc.articlesubcategory_id and scl.asc_lang = @tlang
-            left join public.tarticlesubcategory_localized scl_en
-                   on scl_en.articlesubcategory_id = sc.articlesubcategory_id and scl_en.asc_lang = 'en'
-            where c.articlecategory_status = 'ac'
-            order by c.articlecategory_id, sc.articlesubcategory_id
-            """;
-        await using var cmd = db.CreateCommand(sql);
-        cmd.Parameters.AddWithValue("site", siteId);
-        cmd.Parameters.AddWithValue("tlang", Languages.TaxonomyCode(lang));
+        await using var cmd = Call(db, "public.fn_public_news_category_list", P("p_site_id", siteId), P("p_lang", lang));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var rows = new List<(int CatId, string CatTitle, NewsSubcategory Sub)>();
         while (await r.ReadAsync(ct))
