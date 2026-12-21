@@ -1,0 +1,25 @@
+@page "/{lang:lang}/music/labels/{id:int}/{slug?}"
+@model KreyolMusic.Web.Pages.Music.LabelModel
+@inject StorageOptions Storage
+@{
+    var l = Model.Label;
+    var logo = MediaUrls.Resolve(Storage, l.LogoPath);
+}
+<section class="label-page">
+    <p class="crumbs"><a href="@SiteUrls.Music(Model.Lang)">@Model.T("music.title")</a></p>
+    <header class="label-head">
+        @if (logo is not null) { <img src="@logo" alt="@l.Name" width="120" height="120" /> }
+        <div>
+            <h1 class="page-title">@l.Name</h1>
+            <p class="count">@Model.T("music.releaseCount", l.ReleaseCount)</p>
+        </div>
+    </header>
+    @foreach (var p in KreyolMusic.Core.Content.Music.Paragraphs(l.Description))
+    {
+        <p class="label-desc">@for (var i = 0; i < p.Count; i++) { @p[i] if (i < p.Count - 1) { <br /> } }</p>
+    }
+    <h2>@Model.T("music.releases")</h2>
+    @if (Model.Releases.Count == 0) { <p class="empty">@Model.T("music.noReleases")</p> }
+    else { <partial name="_ReleaseGrid" model="(Model.Releases, Model.Lang)" /> }
+</section>
+<p><a href="@SiteUrls.Music(Model.Lang)">← @Model.T("music.back")</a></p>

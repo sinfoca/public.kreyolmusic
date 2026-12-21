@@ -57,11 +57,21 @@ public sealed class FanCookies(IWebHostEnvironment env)
     public const string Access = "km_at";
     public const string Refresh = "km_rt";
 
+    private const string IssuedRefreshKey = "km_rt_issued";
+
     public void Write(HttpContext ctx, FanTokens t)
     {
+        // Remember what this response hands out, so a second re-issue in the same request revokes
+        // this token instead of the one the browser sent (which a refresh has already replaced).
+        ctx.Items[IssuedRefreshKey] = t.RefreshToken;
         ctx.Response.Cookies.Append(Access, t.AccessToken, Options(ctx, t.AccessExpiresAt));
         ctx.Response.Cookies.Append(Refresh, t.RefreshToken, Options(ctx, t.RefreshExpiresAt));
     }
+
+    /// <summary>The refresh token the browser holds after this request: the one issued earlier in
+    /// this request, if any, otherwise the one it sent.</summary>
+    public string? CurrentRefreshToken(HttpContext ctx) =>
+        ctx.Items[IssuedRefreshKey] as string ?? ctx.Request.Cookies[Refresh];
 
     public void Clear(HttpContext ctx)
     {

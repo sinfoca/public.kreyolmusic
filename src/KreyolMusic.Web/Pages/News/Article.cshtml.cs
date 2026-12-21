@@ -14,7 +14,8 @@ public sealed class ArticleModel(
     SiteRegistry sites,
     HtmlSanitizer sanitizer,
     StorageOptions storage,
-    SocialBlockLoader socialLoader) : SitePageModel
+    SocialBlockLoader socialLoader,
+    NewsCategories taxonomy) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
@@ -23,6 +24,10 @@ public sealed class ArticleModel(
     public Site? Site { get; private set; }
     public string SafeBody { get; private set; } = "";
     public SocialBlock Social { get; private set; } = null!;
+
+    /// <summary>News lists for the article's category and subcategory, when those are active.</summary>
+    public string? CategoryUrl { get; private set; }
+    public string? SubcategoryUrl { get; private set; }
 
     /// <summary>The article has no text in the URL's language and is shown in its original one.</summary>
     public bool IsFallback { get; private set; }
@@ -46,6 +51,13 @@ public sealed class ArticleModel(
         IsFallback = !article.HasLanguage(urlLang);
         Site = article.SiteId > 0 ? await sites.FindAsync(article.SiteId, ct) : null;
         SafeBody = sanitizer.Sanitize(article.BodyHtml ?? "");
+        var listSite = Site?.SiteId ?? SiteUrls.GlobalSiteId;
+        var categories = await taxonomy.ForAsync(listSite, urlLang, ct);
+        if (article.SubcategoryId is { } subId && NewsTaxonomy.FindSubcategory(categories, subId) is { } sub)
+        {
+            CategoryUrl = SiteUrls.NewsList(urlLang, listSite, sub.CategoryId);
+            SubcategoryUrl = SiteUrls.NewsList(urlLang, listSite, sub.CategoryId, sub.Id);
+        }
 
         // A fallback page is a copy of the original: point search engines at the original.
         var originalPath = SiteUrls.Article(article.OriginalLang, article.NewsId, article.SlugFor(article.OriginalLang));

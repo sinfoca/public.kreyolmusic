@@ -1,0 +1,96 @@
+@page "/{lang:lang}/music/releases/{id:long}/{slug?}"
+@model KreyolMusic.Web.Pages.Music.ReleaseModel
+@inject StorageOptions Storage
+@{
+    var r = Model.Release;
+    var lang = Model.Lang;
+    var cover = MediaUrls.Resolve(Storage, r.CoverPath);
+    var first = Model.FirstPlayable;
+}
+<article class="release-page">
+    <p class="crumbs">
+        <a href="@SiteUrls.Music(lang)">@Model.T("music.title")</a>
+        <a href="@SiteUrls.Label(lang, r.Label.LabelId, r.Label.Slug)">@r.Label.Name</a>
+    </p>
+    <header class="release-head">
+        @if (cover is not null) { <img class="release-cover" src="@cover" alt="" width="320" height="320" fetchpriority="high" /> }
+        else { <span class="release-cover initials" aria-hidden="true">♪</span> }
+        <div>
+            <h1>@r.Title</h1>
+            <p class="byline">
+                <a href="@SiteUrls.Label(lang, r.Label.LabelId, r.Label.Slug)">@r.Label.Name</a>
+                @if (r.ReleaseDate is not null)
+                {
+                    <time datetime="@r.ReleaseDate.Value.ToString("yyyy-MM-dd")">@r.ReleaseDate.Value.ToString("d MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(lang))</time>
+                }
+                <span>@Model.T("music.trackCount", r.Tracks.Count)</span>
+            </p>
+            <p class="actions">
+                @if (first is not null && Model.Playing is null)
+                {
+                    <a class="button accent" href="@SiteUrls.Release(lang, r.ReleaseId, r.Slug, first.Number)#player">▶ @Model.T("music.play")</a>
+                }
+                @if (r.ListenUrl is not null)
+                {
+                    <a class="button secondary" href="@r.ListenUrl" rel="noopener noreferrer" target="_blank">@Model.T("music.youtube")</a>
+                }
+                @if (first is null && r.ListenUrl is null)
+                {
+                    <span class="tag">@Model.T("music.comingSoon")</span>
+                }
+            </p>
+        </div>
+    </header>
+
+    @if (Model.Playing is { } playing)
+    {
+        <section id="player" class="player" aria-label="@Model.T("music.nowPlaying")">
+            <p><span class="label">@Model.T("music.nowPlaying")</span> <strong>@playing.Number. @playing.Title</strong></p>
+            @if (playing.YouTubeId is not null)
+            {
+                <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/@(playing.YouTubeId)?autoplay=1&rel=0" title="@playing.Title"
+                    allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+            }
+            else
+            {
+                <p class="empty">@Model.T("music.notPlayable")</p>
+            }
+        </section>
+    }
+
+    @if (r.Tracks.Count > 0)
+    {
+        <h2>@Model.T("music.tracks")</h2>
+        <ol class="track-list">
+            @foreach (var t in r.Tracks)
+            {
+                <li aria-current="@(Model.Playing?.Number == t.Number ? "true" : null)">
+                    <span class="n">@t.Number</span>
+                    <span class="t">
+                        <strong>@t.Title</strong>
+                        @if (t.Artists.Count > 0)
+                        {
+                            <span class="credits">@for (var i = 0; i < t.Artists.Count; i++) { var a = t.Artists[i]; <a href="@SiteUrls.Artist(lang, a.ArtistId, a.Slug)">@a.Name</a>if (i < t.Artists.Count - 1) {<text>, </text>} }</span>
+                        }
+                    </span>
+                    <span class="d">@KreyolMusic.Core.Content.Music.Duration(t.DurationSeconds)</span>
+                    @if (t.YouTubeId is not null)
+                    {
+                        <a class="play" href="@SiteUrls.Release(lang, r.ReleaseId, r.Slug, t.Number)#player" aria-label="@Model.T("music.playTrack", t.Title)">▶</a>
+                    }
+                    else { <span class="play" aria-hidden="true"></span> }
+                </li>
+            }
+        </ol>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(r.Description))
+    {
+        <h2>@Model.T("music.about")</h2>
+        @foreach (var p in KreyolMusic.Core.Content.Music.Paragraphs(r.Description))
+        {
+            <p>@for (var i = 0; i < p.Count; i++) { @p[i] if (i < p.Count - 1) { <br /> } }</p>
+        }
+    }
+</article>
+<p><a href="@SiteUrls.Label(lang, r.Label.LabelId, r.Label.Slug)">← @r.Label.Name</a></p>

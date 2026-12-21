@@ -1,0 +1,17 @@
+# App settings for the Azure App Service web app (Settings > Environment variables).
+# Fill the values in Azure only. Do NOT put real values in this file.
+# For the secret ones you can use Key Vault references instead: @Microsoft.KeyVault(SecretUri=...)
+
+# Supabase "Session pooler" connection (IPv4). The direct db.<ref>.supabase.co host is IPv6-only
+# and App Service cannot reach it. Copy the host from Supabase > Connect > Session pooler.
+ConnectionStrings__Kreyol=Host=aws-0-us-east-1.pooler.supabase.com;Port=5432;Database=postgres;Username=kreyol_web.<project-ref>;Password=<password>;SSL Mode=Require
+
+# Generate each with: openssl rand -base64 32   (keep them; changing them signs every fan out)
+Fans__SigningKey=
+Fans__CodePepper=
+Resend__ApiKey=
+
+# Let the default *.azurewebsites.net address answer too (health checks, first test before DNS).
+AllowedHosts=kreyolmusic.com;www.kreyolmusic.com;<default domain from the app's Overview page>
+
+ASPNETCORE_ENVIRONMENT=Production

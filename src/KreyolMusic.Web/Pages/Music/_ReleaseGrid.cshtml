@@ -1,0 +1,16 @@
+@model (IReadOnlyList<ReleaseSummary> Items, string Lang)
+@inject StorageOptions Storage
+<ul class="release-grid">
+    @foreach (var r in Model.Items)
+    {
+        var cover = MediaUrls.Resolve(Storage, r.CoverPath);
+        <li>
+            <a href="@SiteUrls.Release(Model.Lang, r.ReleaseId, r.Slug)">
+                @if (cover is not null) { <img src="@cover" alt="" loading="lazy" width="240" height="240" /> }
+                else { <span class="initials" aria-hidden="true">♪</span> }
+                <strong>@r.Title</strong>
+                @if (r.ReleaseDate is not null) { <time datetime="@r.ReleaseDate.Value.ToString("yyyy-MM-dd")">@r.ReleaseDate.Value.Year</time> }
+            </a>
+        </li>
+    }
+</ul>
