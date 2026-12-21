@@ -103,7 +103,11 @@ builder.Services.AddRateLimiter(o =>
 });
 
 // Keys for antiforgery and TempData must survive restarts and be shared by every instance.
+// On Azure App Service, /home is persistent storage shared by every instance.
+var onAppService = !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WEBSITE_SITE_NAME"));
 var keysPath = config["DataProtection:KeysPath"];
+if (string.IsNullOrWhiteSpace(keysPath) && onAppService)
+    keysPath = Path.Combine(Environment.GetEnvironmentVariable("HOME") ?? "/home", "data", "keys");
 var dataProtection = builder.Services.AddDataProtection().SetApplicationName("kreyolmusic-web");
 if (!string.IsNullOrWhiteSpace(keysPath)) dataProtection.PersistKeysToFileSystem(new DirectoryInfo(keysPath));
 
@@ -168,9 +172,21 @@ builder.Services.AddSingleton(_ =>
 builder.Services.Configure<ForwardedHeadersOptions>(o =>
 {
     o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
-    // nginx runs on the same host. Add its address here if it moves.
-    o.KnownProxies.Add(System.Net.IPAddress.Loopback);
-    o.KnownProxies.Add(System.Net.IPAddress.IPv6Loopback);
+    if (onAppService)
+    {
+        // App Service's front end is the only way in and its addresses are not fixed. It appends the
+        // caller's address last, and ForwardLimit = 1 reads only that last entry, so a visitor cannot
+        // spoof their IP by sending their own X-Forwarded-For.
+        o.KnownIPNetworks.Clear();
+        o.KnownProxies.Clear();
+        o.ForwardLimit = 1;
+    }
+    else
+    {
+        // A reverse proxy (nginx) on the same host.
+        o.KnownProxies.Add(System.Net.IPAddress.Loopback);
+        o.KnownProxies.Add(System.Net.IPAddress.IPv6Loopback);
+    }
 });
 builder.Services.AddHealthChecks();
 
