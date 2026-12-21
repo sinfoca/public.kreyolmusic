@@ -1,4 +1,4 @@
-truncate public.tlabel, public.ttrackartist, public.ttrack, public.trelease, public.tartistrolelink,
+truncate public.tshow_episode, public.tshow, public.tlabel, public.ttrackartist, public.ttrack, public.trelease, public.tartistrolelink,
   public.tartistrole_localized, public.tartistrole, public.tartist_localized, public.tartist,
   public.tevent_localized, public.tevent, public.tnews_localized, public.tnews, public.tarticlesubcategory_localized,
   public.tarticlesubcategory, public.tarticlecategory_localized, public.tarticlecategory,
@@ -103,3 +103,17 @@ insert into public.ttrack (track_id, release_id, site_id, track_title, track_dur
   (1003, 90, 1, 'Unreleased song', null, null, 'ac'), (1004, 100, 1, 'Removed song', null, null, 're');
 insert into public.ttrackartist (track_id, artist_id, is_featured) values (1161, 5, false), (1001, 5, false), (1002, 5, false), (1003, 5, false),
   (1004, 5, false), (1160, 5, false), (1160, 8, true), (1161, 6, true);
+
+-- Radio shows: one live, one podcast (not radio), one inactive. Host 5 (DUG G) is public; 40 is not.
+insert into public.tshow (show_id, site_id, show_status, show_type, show_title, show_desc, show_cover_url, host_artist_id, show_language) values
+  (1, 1, 'ac', 'Radio Show', 'Kilti Lakay', 'Kilti Lakay celebrates the culture of Haiti.', 'kreyolmusic/img/kiltilakay.png', 5, ' English'),
+  (2, 1, 'ac', 'Podcast', 'Pale Pale', 'A podcast.', null, 5, 'Kreyol'),
+  (3, 1, 'in', 'Radio Show', 'Old Show', 'Retired.', null, null, null),
+  (4, 5, 'ac', 'radio show', 'Zouk Nights', null, null, 40, null);
+-- Events 70 and 65 belong to show 1 (Kilti Lakay). Episodes: two published, one draft.
+update public.tevent set object_category_id = 1 where event_id in (70, 65);
+insert into public.tshow_episode (episode_id, show_id, site_id, episode_status, episode_title, episode_desc, episode_number,
+  season_number, audio_url, video_url, published_at, duration_seconds) values
+  (1, 1, 1, 'ac', 'Haitian Flag Day special', 'Guests talk about May 18.', 1, 1, 'https://media.example.org/kilti-1.mp3', null, '2026-05-18 17:30', 3600),
+  (2, 1, 1, 'ac', 'With Jimmy Moise', null, 2, 1, null, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', '2026-12-16 17:30', 1800),
+  (3, 1, 1, 'draft', 'Unfinished episode', null, 3, 1, null, null, null, null);

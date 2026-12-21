@@ -1,6 +1,7 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Routing;
 
 namespace KreyolMusic.Web.Infrastructure;
 
@@ -24,6 +25,44 @@ public static class JsonLd
         ["url"] = "https://kreyolmusic.com",
         ["sameAs"] = new[] { "https://www.youtube.com/c/KreyolMusic" },
     }, Options);
+
+    public static string RadioStation(string siteBaseUrl, string path, string name, string description) =>
+        JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "RadioStation",
+            ["name"] = name,
+            ["description"] = description,
+            ["url"] = SiteUrls.Absolute(siteBaseUrl, path),
+            ["parentOrganization"] = new Dictionary<string, object?> { ["@id"] = OrgId },
+        }, Options);
+
+    /// <summary>A radio show (RadioSeries) or anything else (PodcastSeries), with its published episodes.</summary>
+    public static string Series(Show show, string canonicalUrl, string? imageUrl, string? description)
+    {
+        var radio = Shows.TypeKey(show.Summary.Type) == "radio-show";
+        return JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = radio ? "RadioSeries" : "PodcastSeries",
+            ["name"] = show.Summary.Title,
+            ["description"] = description,
+            ["url"] = canonicalUrl,
+            ["image"] = imageUrl,
+            ["inLanguage"] = show.Summary.Language,
+            ["actor"] = show.Host is null ? null : new Dictionary<string, object?> { ["@type"] = "Person", ["name"] = show.Host.Name },
+            ["publisher"] = new Dictionary<string, object?> { ["@id"] = OrgId },
+            ["episode"] = show.Episodes.Count == 0 ? null : show.Episodes.Take(20).Select(e => new Dictionary<string, object?>
+            {
+                ["@type"] = radio ? "RadioEpisode" : "PodcastEpisode",
+                ["name"] = e.Title,
+                ["url"] = canonicalUrl + "#episode-" + e.EpisodeId,
+                ["episodeNumber"] = e.Number,
+                ["datePublished"] = e.PublishedAt?.ToString("yyyy-MM-dd"),
+                ["duration"] = KreyolMusic.Core.Content.Music.IsoDuration(e.DurationSeconds),
+            }).ToList(),
+        }, Options);
+    }
 
     public static string NewsArticle(Article a, string canonicalUrl, string? imageUrl, string? description) =>
         JsonSerializer.Serialize(new Dictionary<string, object?>
