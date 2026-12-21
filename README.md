@@ -192,13 +192,11 @@ One-time setup:
    Secrets live only there (or in Key Vault references), never in the repository.
    - Use Supabase's **Session pooler** connection string. The direct `db.<ref>.supabase.co` address is
      IPv6-only and App Service can't reach it. The user name is `kreyol_web.<project-ref>`.
-4. Let GitHub deploy without a stored password (OpenID Connect):
-   - In Microsoft Entra ID, create an app registration. Under *Certificates & secrets > Federated
-     credentials*, add one for GitHub Actions: this repository, entity *Environment*, name `production`.
-   - Give that app registration the **Website Contributor** role on the Web App.
-   - In GitHub, *Settings > Environments*, create `production`, and under *Settings > Secrets and
-     variables > Actions > Variables* add `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`
-     and `AZURE_WEBAPP_NAME`. The deploy job stays off until `AZURE_WEBAPP_NAME` is set.
+4. Link GitHub: in the Web App, *Deployment Center* > Source **GitHub** > `sinfoca` / `public.kreyolmusic` /
+   `main`, authentication **User-assigned identity**, Save. Azure creates an identity trusted for this
+   repository's `main` branch and stores its IDs as `AZUREAPPSERVICE_*` secrets in GitHub (no password).
+   Azure also commits its own workflow file; delete it, because `.github/workflows/ci-deploy.yml` uses
+   the same secrets and also runs the tests first. (Done for the `kreyolmusic` app.)
 5. Push to `main` (or run the workflow by hand) and check `/health` on the app's default domain (shown on its *Overview* page).
 6. Add `kreyolmusic.com` and `www.kreyolmusic.com` under *Custom domains* with a free managed
    certificate, then point DNS at the app.
