@@ -23,3 +23,12 @@ create table if not exists public.tnews (news_id bigint primary key, site_id sma
 create table if not exists public.tnews_localized (nl_id bigserial primary key, nl_lang text,
   nl_short_description text, nl_description text, nl_title text not null, news_id smallint,
   is_original_text boolean, unique (news_id, nl_lang));
+create table if not exists public.tevent (event_id bigint primary key, site_id smallint, event_status text,
+  event_is_breaking boolean, event_date_start timestamp, event_date_end timestamp, object_category text,
+  object_category_id integer, event_media text, event_media_content text, event_action_url text,
+  event_attribute_1 text, created_at timestamptz default now(), event_date_day smallint, event_date_month smallint,
+  event_x_url text, event_instagram_url text, event_facebook_url text, event_tiktok_url text,
+  author_id uuid, review_status text, hero_date date);
+create table if not exists public.tevent_localized (el_id bigserial primary key, site_id smallint, event_id bigint,
+  el_lang text, el_title text, el_short_description text, el_description text, el_action_text text,
+  created_at timestamptz default now(), is_original_version boolean);

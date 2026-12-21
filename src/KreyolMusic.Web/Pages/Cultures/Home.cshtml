@@ -10,3 +10,4 @@
 </h1>
 <h2>@Model.T("latest")</h2>
 <partial name="_ArticleList" model="(Model.Latest, Model.Lang, (IReadOnlyList<Site>)new[] { Model.Site })" />
+<p><a class="button" href="@SiteUrls.Events(Model.Lang, Model.Site.SiteId)">@Model.T("nav.events") →</a></p>

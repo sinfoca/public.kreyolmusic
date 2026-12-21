@@ -32,6 +32,7 @@ public sealed partial class SocialService(
     ISocialStore social,
     IFanStore fans,
     IContentRepository content,
+    IEventRepository events,
     IOptions<SocialOptions> options,
     TimeProvider time)
 {
@@ -116,8 +117,8 @@ public sealed partial class SocialService(
         targetType switch
         {
             TargetType.News => await content.GetArticleAsync(targetId, "en", ct) is not null,
+            TargetType.Event => await events.GetEventAsync(targetId, "en", ct) is not null,
             TargetType.Thread => await GetVisibleThreadAsync(targetId, viewer, ct) is not null,
-            // Event pages don't exist in the new site yet; the database already accepts them.
             _ => false,
         };
 

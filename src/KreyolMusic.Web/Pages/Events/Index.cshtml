@@ -1,0 +1,35 @@
+@page "/{lang:lang}/events"
+@model KreyolMusic.Web.Pages.Events.IndexModel
+@{
+    var lang = Model.Lang;
+}
+<section class="events">
+    <h1 class="page-title">@(Model.Site is null ? Model.T("events.title") : Model.T("events.cultureTitle", Model.Site.Name))</h1>
+    <p class="lead">@Model.T("events.lead")</p>
+
+    <h2>@Model.T("events.upcoming")</h2>
+    @if (Model.Groups.Upcoming.Count == 0)
+    {
+        <p class="empty">@Model.T("events.noUpcoming")</p>
+    }
+    else
+    {
+        <partial name="_EventList" model="(Model.Groups.Upcoming.Select(e => (e, (DateOnly?)null)).ToList(), lang, Model.Sites)" />
+    }
+
+    @if (Model.Groups.Anniversaries.Count > 0)
+    {
+        <h2>@Model.T("events.anniversaries")</h2>
+        <partial name="_EventList" model="(Model.Groups.Anniversaries.Select(x => (x.Event, (DateOnly?)x.Anniversary)).ToList(), lang, Model.Sites)" />
+    }
+    @if (Model.Groups.Past.Count > 0)
+    {
+        <h2>@Model.T("events.past")</h2>
+        <partial name="_EventList" model="(Model.Groups.Past.Select(e => (e, (DateOnly?)null)).ToList(), lang, Model.Sites)" />
+    }
+    @if (Model.Groups.History.Count > 0)
+    {
+        <h2>@Model.T("events.history")</h2>
+        <partial name="_EventList" model="(Model.Groups.History.Select(e => (e, (DateOnly?)null)).ToList(), lang, Model.Sites)" />
+    }
+</section>

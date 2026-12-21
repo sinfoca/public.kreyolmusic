@@ -23,6 +23,10 @@ public static class SiteUrls
     public static string Account(string lang) => $"/{lang}/account";
     public static string SignOut(string lang) => $"/{lang}/sign-out";
 
+    public static string Events(string lang, int siteId = GlobalSiteId) =>
+        siteId == GlobalSiteId ? $"/{lang}/events" : $"/{siteId}/{lang}/events";
+    public static string Event(string lang, long eventId, string slug) => $"/{lang}/events/{eventId}/{slug}";
+
     public static string Community(string lang) => $"/{lang}/community";
     public static string Thread(string lang, long threadId, string slug) => $"/{lang}/community/{threadId}/{slug}";
 

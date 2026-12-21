@@ -105,6 +105,7 @@
                         }
                     </ul>
                 </details>
+                <a href="@SiteUrls.Events(lang)">@T("nav.events")</a>
                 <a href="@SiteUrls.Community(lang)">@T("nav.community")</a>
                 @if (User.IsInRole("moderator") || User.IsInRole("admin"))
                 {

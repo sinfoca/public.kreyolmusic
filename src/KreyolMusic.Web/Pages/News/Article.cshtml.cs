@@ -1,5 +1,3 @@
-using System.Net;
-using System.Text.RegularExpressions;
 using Ganss.Xss;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Routing;
@@ -11,7 +9,7 @@ namespace KreyolMusic.Web.Pages.News;
 
 /// <summary>/{lang}/news/{id}/{slug}. The id finds the article; a missing or outdated slug,
 /// or the legacy /news/{id} form, gets a 301 to the canonical address.</summary>
-public sealed partial class ArticleModel(
+public sealed class ArticleModel(
     IContentRepository content,
     SiteRegistry sites,
     HtmlSanitizer sanitizer,
@@ -76,19 +74,5 @@ public sealed partial class ArticleModel(
     }
 
     /// <summary>The summary, or the start of the body as plain text, at most 160 characters.</summary>
-    internal static string? Describe(Article a)
-    {
-        var text = !string.IsNullOrWhiteSpace(a.Summary) ? a.Summary : StripTags(a.BodyHtml);
-        if (string.IsNullOrWhiteSpace(text)) return null;
-        text = Whitespace().Replace(text, " ").Trim();
-        if (text.Length <= 160) return text;
-        var cut = text.LastIndexOf(' ', 157);
-        return text[..(cut > 100 ? cut : 157)].TrimEnd(',', ';', ':', ' ') + "…";
-    }
-
-    private static string StripTags(string? html) =>
-        html is null ? "" : WebUtility.HtmlDecode(Tags().Replace(html, " "));
-
-    [GeneratedRegex("<[^>]+>")] private static partial Regex Tags();
-    [GeneratedRegex(@"\s+")] private static partial Regex Whitespace();
+    internal static string? Describe(Article a) => TextSummary.Describe(a.Summary, a.BodyHtml);
 }

@@ -1,4 +1,4 @@
-truncate public.tnews_localized, public.tnews, public.tarticlesubcategory_localized,
+truncate public.tevent_localized, public.tevent, public.tnews_localized, public.tnews, public.tarticlesubcategory_localized,
   public.tarticlesubcategory, public.tarticlecategory_localized, public.tarticlecategory,
   public.tprofile, public.tsite cascade;
 
@@ -27,3 +27,27 @@ insert into public.tnews_localized (news_id, nl_lang, nl_title, nl_short_descrip
   (1538, 'fr', 'Makaya : Le pouvoir sacré des feuilles', 'Makaya célèbre le renouveau spirituel.', '<p>Texte français</p>', false),
   (1538, 'zh', 'Makaya：树叶的神圣力量', null, '<p>中文</p>', false),
   (1600, 'en', 'Draft article', null, '<p>draft</p>', true);
+
+-- Events (the tests' "today" is 2026-12-21)
+insert into public.tevent (event_id, site_id, event_status, review_status, event_date_start, event_date_end,
+  object_category, event_media, event_media_content, event_action_url, event_instagram_url, event_x_url) values
+  (70, 1, 'ac', 'published', '2026-12-28', null, 'show', 'image',
+   'https://fuspgzahuygrmwdrwrts.supabase.co/storage/v1/object/public/kreyolmusic/events/kilti.jpg',
+   'https://liveonlineradio.net/radio-kajou', 'https://instagram.com/kreyolmusic', 'javascript:alert(1)'),
+  (69, 0, 'ac', 'published', '2026-12-20', '2027-01-06', 'cultural', null, null, null, null, null),
+  (65, 1, 'ac', 'published', '2026-12-09', '2026-12-10', 'show', null, null, null, null, null),
+  (53, 1, 'ac', 'published', '1953-12-22', null, 'historical', null, null, null, null, null),
+  (57, 0, 'PUBLISHED', 'published', '1803-11-18', null, 'historical', null, null, null, null, null),
+  (3, 0, 'PUBLISHED', 'pending', '2026-12-30', null, 'historical', null, null, null, null, null),
+  (6, 1, 'deleted', 'deleted', '2026-12-25', null, 'show', null, null, null, null, null);
+insert into public.tevent_localized (event_id, el_lang, el_title, el_short_description, el_description, el_action_text, is_original_version) values
+  (70, 'en', 'Kilti Lakay Show', '<p>Guest:&nbsp;Jimmy Moise, curator.</p>', null, 'LISTEN', true),
+  (70, 'fr', 'Émission Kilti Lakay', '<p>Invité : Jimmy Moise, conservateur.</p>', null, 'ÉCOUTER', false),
+  (70, 'crs', 'Kilti Lakay', null, null, null, false),
+  (69, 'en', 'Makaya season', '<p>Makaya is the celebration of leaves.</p>', '<p>Makaya holds a meaningful place in Haitian Vodou.</p><script>x()</script>', null, true),
+  (65, 'en', 'Kilti Lakay Show', 'Earlier show', null, null, true),
+  (53, 'en', 'Haiti''s Military Academy at Frères — 1953', 'A school is founded.', null, null, true),
+  (57, 'en', 'Battle of Vertières', 'Haiti''s final victory for independence.', null, null, true),
+  (57, 'fr', 'Bataille de Vertières', 'La victoire finale.', null, null, false),
+  (3, 'en', 'Creole Heritage Month', 'Pending review', null, null, true),
+  (6, 'en', 'Deleted show', null, null, null, true);

@@ -1,0 +1,73 @@
+using Ganss.Xss;
+using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Routing;
+using KreyolMusic.Core.Social;
+using KreyolMusic.Web.Infrastructure;
+using Microsoft.AspNetCore.Mvc;
+
+namespace KreyolMusic.Web.Pages.Events;
+
+/// <summary>/{lang}/events/{id}/{slug}. Like articles: a wrong or missing slug, or the legacy
+/// /events/{id}, gets a 301 to the canonical address.</summary>
+public sealed class EventModel(
+    IEventRepository events,
+    SiteRegistry sites,
+    HtmlSanitizer sanitizer,
+    StorageOptions storage,
+    SocialBlockLoader socialLoader) : SitePageModel
+{
+    [BindProperty(SupportsGet = true)] public long Id { get; set; }
+    [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
+
+    public Event Event { get; private set; } = null!;
+    public Site? Site { get; private set; }
+    public string? SafeSummary { get; private set; }
+    public string SafeBody { get; private set; } = "";
+    public bool IsFallback { get; private set; }
+    public SocialBlock Social { get; private set; } = null!;
+
+    public async Task<IActionResult> OnGetAsync(CancellationToken ct)
+    {
+        var urlLang = Languages.IsSupported(RouteLang) ? RouteLang! : Languages.Default;
+        RouteLang = urlLang;
+
+        var ev = await events.GetEventAsync(Id, urlLang, ct);
+        if (ev is null) return NotFound();
+
+        var canonicalPath = SiteUrls.Event(urlLang, ev.EventId, ev.SlugFor(urlLang));
+        if (!string.Equals(Request.Path.Value, canonicalPath, StringComparison.Ordinal))
+            return RedirectPermanent(canonicalPath + Request.QueryString);
+
+        Event = ev;
+        IsFallback = !ev.HasLanguage(urlLang);
+        Site = ev.SiteId > 0 ? await sites.FindAsync(ev.SiteId, ct) : null;
+        var summary = Plain(ev.SummaryHtml);
+        var bodyText = Plain(ev.BodyHtml);
+        SafeBody = sanitizer.Sanitize((bodyText.Length > 0 ? ev.BodyHtml : ev.SummaryHtml) ?? "");
+        // Show the short description above the body only when the body doesn't already say it.
+        if (bodyText.Length > 0 && summary.Length > 0 && !bodyText.Contains(summary[..Math.Min(40, summary.Length)]))
+            SafeSummary = sanitizer.Sanitize(ev.SummaryHtml!);
+
+        var originalPath = SiteUrls.Event(ev.OriginalLang, ev.EventId, ev.SlugFor(ev.OriginalLang));
+        var meta = new PageMeta
+        {
+            Title = $"{ev.Title} | Kreyol Music",
+            Description = TextSummary.Describe(ev.SummaryHtml, ev.BodyHtml),
+            CanonicalPath = IsFallback ? originalPath : canonicalPath,
+            OgType = "article",
+            ImageUrl = MediaUrls.Resolve(storage, ev.ImagePath),
+            ImageAlt = ev.Title,
+            XDefaultPath = originalPath,
+        };
+        foreach (var l in Languages.All.Where(ev.HasLanguage))
+            meta.Alternates[l] = SiteUrls.Event(l, ev.EventId, ev.SlugFor(l));
+        Meta = meta;
+
+        Social = await socialLoader.LoadAsync(urlLang, TargetType.Event, ev.EventId, canonicalPath, "social.comments",
+            TempData[SocialBlock.FlashKey] as string, ct);
+        return Page();
+    }
+
+    private static string Plain(string? html) =>
+        string.Join(' ', TextSummary.StripTags(html).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+}

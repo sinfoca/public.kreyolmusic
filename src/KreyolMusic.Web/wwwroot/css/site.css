@@ -109,3 +109,11 @@ button.reaction[aria-pressed=true] { background: #fff7e6; border-color: var(--go
 .mod-items { list-style: none; padding: 0; }
 .mod-item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
 .mod-item button { margin-top: 12px; }
+
+/* Events */
+.event-card .kind { color: var(--navy); font-weight: 700; text-transform: uppercase; margin-right: 8px; }
+.event-card .when { display: block; padding: 0 16px 16px; color: var(--muted); font-size: 14px; }
+.event-card .year { margin-left: 4px; }
+.events h2 { color: var(--navy); margin-top: 32px; }
+.event-date { font-weight: 600; color: var(--red); }
+.social-links a { margin-left: 8px; }

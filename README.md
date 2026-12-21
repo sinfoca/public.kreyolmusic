@@ -36,6 +36,8 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
 | Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
+| Events | `/{lang}/events`, culture: `/{siteId}/{lang}/events` |
+| Event | `/{lang}/events/{id}/{slug}` e.g. `/en/events/67/kilti-lakay-show` |
 | Community (fan threads) | `/{lang}/community`, thread: `/{lang}/community/{id}/{slug}` |
 | Moderation (admins only) | `/{lang}/moderation` |
 
@@ -44,7 +46,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - `/` redirects (302) to the visitor's language, from the `lang_current` cookie or the browser's Accept-Language.
 - `/0/{lang}/…` redirects (301) to `/{lang}/…`. Upper-case paths and trailing slashes redirect to the clean form.
 - An article URL with a wrong or missing slug redirects (301) to the canonical one, so `/en/news/1538` always works.
-- Old URLs `/news/{id}` and `/cultures/{key}` redirect (301) to the new ones.
+- Old URLs `/news/{id}`, `/events/{id}` and `/cultures/{key}` redirect (301) to the new ones.
 - `zh` and `ja` article URLs use the English slug.
 - A missing translation shows the original text with a notice; its canonical URL points to the original language.
 
@@ -93,11 +95,23 @@ No Supabase Auth is used. Everything lives in the `fans` schema (`database/fans/
 
 `database/fans/maintenance.sql` deletes expired codes and tokens; run it daily as the database owner.
 
+## Events
+
+Read from `tevent` / `tevent_localized`. An event is public when `review_status = 'published'` and
+`event_status` is `ac` or `published` (any case). The events page shows four groups:
+
+1. **Upcoming and happening now**: shows and events whose last day is today or later.
+2. **Coming up in history**: `historical` events whose anniversary falls in the next 60 days.
+3. **Recent events**: the last 20 past shows and events.
+4. **More from history**: the other historical events, by next anniversary.
+
+Event links (`event_action_url`, social URLs) are shown only if they are http(s).
+
 ## Comments, reactions and the community page
 
 Tables: `fans.comment`, `fans.reaction`, `fans.thread` (`database/fans/002_social.sql`).
 
-- Signed-in fans can comment on articles (events once event pages exist) and react with 👍 ❤️ 🔥 👏 😂.
+- Signed-in fans can comment on articles and events and react with 👍 ❤️ 🔥 👏 😂.
 - **Every comment, thread and reply is stored as `inactive`.** The public sees only `active` ones.
   The author sees their own inactive posts, marked "waiting for approval".
 - Admins and moderators open `/{lang}/moderation`, which lists inactive (or active) items with an

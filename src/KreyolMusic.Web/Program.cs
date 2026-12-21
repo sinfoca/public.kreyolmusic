@@ -34,6 +34,7 @@ builder.Services.AddSingleton(_ =>
     return new NpgsqlDataSourceBuilder(cs) { Name = "kreyolmusic-web" }.Build();
 });
 builder.Services.AddSingleton<IContentRepository, NpgsqlContentRepository>();
+builder.Services.AddSingleton<IEventRepository, NpgsqlEventRepository>();
 builder.Services.AddSingleton<IFanStore, NpgsqlFanStore>();
 builder.Services.AddSingleton<ISocialStore, NpgsqlSocialStore>();
 builder.Services.AddScoped<SocialService>();
@@ -105,6 +106,9 @@ builder.Services.AddRazorPages(o =>
 {
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
     o.Conventions.AddPageRoute("/News/Article", "news/{id:long}");
+    o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");
+    // A culture's events: /{siteId}/{lang}/events
+    o.Conventions.AddPageRoute("/Events/Index", "{siteId:int:min(1)}/{lang:lang}/events");
 });
 builder.Services.AddSingleton(_ =>
 {
