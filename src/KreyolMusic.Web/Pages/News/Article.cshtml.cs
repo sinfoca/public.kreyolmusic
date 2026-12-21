@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using Ganss.Xss;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Routing;
+using KreyolMusic.Core.Social;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +15,8 @@ public sealed partial class ArticleModel(
     IContentRepository content,
     SiteRegistry sites,
     HtmlSanitizer sanitizer,
-    StorageOptions storage) : SitePageModel
+    StorageOptions storage,
+    SocialBlockLoader socialLoader) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
@@ -22,6 +24,7 @@ public sealed partial class ArticleModel(
     public Article Article { get; private set; } = null!;
     public Site? Site { get; private set; }
     public string SafeBody { get; private set; } = "";
+    public SocialBlock Social { get; private set; } = null!;
 
     /// <summary>The article has no text in the URL's language and is shown in its original one.</summary>
     public bool IsFallback { get; private set; }
@@ -67,6 +70,8 @@ public sealed partial class ArticleModel(
         foreach (var l in Languages.All.Where(article.HasLanguage))
             meta.Alternates[l] = SiteUrls.Article(l, article.NewsId, article.SlugFor(l));
         Meta = meta;
+        Social = await socialLoader.LoadAsync(urlLang, TargetType.News, article.NewsId, canonicalPath, "social.comments",
+            TempData[SocialBlock.FlashKey] as string, ct);
         return Page();
     }
 

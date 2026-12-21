@@ -9,7 +9,9 @@ This first slice contains:
 - Language and culture routing, with one precise, shareable URL per page
 - Home, culture home and article pages, with full social previews (Open Graph, Twitter cards, JSON-LD, hreflang)
 - The fan portal: sign in with an emailed 6-digit code, join, account page, sign out
-- Security headers, rate limiting, and 70 automated tests
+- Fan comments and emoji reactions on articles, a community page for fan threads, and a moderation
+  page where admins activate or deactivate every post
+- Security headers, rate limiting, and automated tests
 
 ## Layout
 
@@ -34,6 +36,8 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
 | Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
+| Community (fan threads) | `/{lang}/community`, thread: `/{lang}/community/{id}/{slug}` |
+| Moderation (admins only) | `/{lang}/moderation` |
 
 `lang` is one of `en ht fr es pt zh ja`. Rules applied to every request:
 
@@ -89,6 +93,28 @@ No Supabase Auth is used. Everything lives in the `fans` schema (`database/fans/
 
 `database/fans/maintenance.sql` deletes expired codes and tokens; run it daily as the database owner.
 
+## Comments, reactions and the community page
+
+Tables: `fans.comment`, `fans.reaction`, `fans.thread` (`database/fans/002_social.sql`).
+
+- Signed-in fans can comment on articles (events once event pages exist) and react with 👍 ❤️ 🔥 👏 😂.
+- **Every comment, thread and reply is stored as `inactive`.** The public sees only `active` ones.
+  The author sees their own inactive posts, marked "waiting for approval".
+- Admins and moderators open `/{lang}/moderation`, which lists inactive (or active) items with an
+  Activate / Deactivate button. They can switch an item either way at any time. Each change is logged
+  in `fans.audit_log`.
+- Reactions have no text, so they count immediately and need no approval.
+- Comments are plain text (no HTML). A fan can post 10 comments or threads per 10 minutes.
+- Live updates: `wwwroot/js/social.js` polls `/api/social/{type}/{id}` every 20 seconds while the
+  tab is visible, adds newly approved comments, removes deactivated ones and refreshes reaction counts.
+  Everything also works without JavaScript.
+
+To make someone a moderator or admin (they must have signed in once):
+
+```sql
+update fans.member set role = 'admin' where email = 'someone@example.com';
+```
+
 ## Tests
 
 ```bash
@@ -112,8 +138,9 @@ stub tables and the `fans` schema in it. Never point it at production.
 
 ### Database setup (one time, needs the owner's approval)
 
-1. Apply `database/fans/001_fans_schema.sql` (additive: it only creates the `fans` schema; it is safe to run twice).
-2. Create the `kreyol_web` role with the grants listed at the bottom of that file, and use it in the
+1. Apply `database/fans/001_fans_schema.sql`, then `database/fans/002_social.sql` (additive: they only
+   create the `fans` schema and its tables; each is safe to run twice).
+2. Create the `kreyol_web` role with the grants listed at the bottom of both files, and use it in the
    connection string. It can read the public content tables and write only to the fan tables.
 
 `database/fans/001_fans_schema.down.sql` removes the fan schema and **all fan accounts**.

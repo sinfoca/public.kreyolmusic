@@ -87,6 +87,7 @@
         }
     }
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/social.js" asp-append-version="true" defer></script>
 </head>
 <body>
     <a class="skip" href="#main">@T("skip")</a>
@@ -104,6 +105,11 @@
                         }
                     </ul>
                 </details>
+                <a href="@SiteUrls.Community(lang)">@T("nav.community")</a>
+                @if (User.IsInRole("moderator") || User.IsInRole("admin"))
+                {
+                    <a href="@SiteUrls.Moderation(lang)">@T("nav.moderation")</a>
+                }
                 @if (signedIn)
                 {
                     <a href="@SiteUrls.Account(lang)">@T("nav.account")</a>

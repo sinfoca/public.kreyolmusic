@@ -36,4 +36,5 @@
     }
     <div class="body">@Html.Raw(Model.SafeBody)</div>
 </article>
+<partial name="_Social" model="Model.Social" />
 <p><a href="@SiteUrls.Home(Model.Lang)">← @Model.T("article.back")</a></p>

@@ -1,0 +1,75 @@
+@model SocialBlock
+@using KreyolMusic.Core.Social
+@{
+    var lang = Model.Lang;
+    string T(string key) => UiText.Get(lang, key);
+    string Tf(string key, params object[] a) => UiText.Format(lang, key, a);
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
+    var signInUrl = $"{SiteUrls.SignIn(lang)}?returnUrl={Uri.EscapeDataString(Model.ReturnPath + "#comments")}";
+    var active = Model.Comments.Count(c => c.IsActive);
+}
+<section class="social" id="comments" data-feed="@SiteUrls.SocialFeed(Model.TargetType, Model.TargetId)"
+         data-lang="@lang" data-pending-text="@T("social.pending")">
+    <div class="reactions" role="group" aria-label="Reactions">
+        @foreach (var (key, emoji) in Reactions.All)
+        {
+            var n = Model.Reactions.CountOf(key);
+            var mine = Model.Reactions.Mine.Contains(key);
+            if (Model.Viewer == ViewerState.CanPost)
+            {
+                <form method="post" action="@SiteUrls.SocialAction(lang, Model.TargetType, Model.TargetId, "react")" asp-antiforgery="true" class="react-form">
+                    <input type="hidden" name="emoji" value="@key" />
+                    <input type="hidden" name="returnUrl" value="@Model.ReturnPath" />
+                    <button type="submit" class="reaction" aria-pressed="@(mine ? "true" : "false")" title="@Tf("social.react", emoji)">
+                        <span aria-hidden="true">@emoji</span> <span class="count" data-emoji="@key">@n</span>
+                    </button>
+                </form>
+            }
+            else
+            {
+                <span class="reaction" title="@T("social.signinToComment")"><span aria-hidden="true">@emoji</span> <span class="count" data-emoji="@key">@n</span></span>
+            }
+        }
+    </div>
+
+    <h2>@T(Model.HeadingKey) <span class="comment-count">(@active)</span></h2>
+    @if (Model.Flash is not null)
+    {
+        <p class="notice" role="status">@Model.Flash</p>
+    }
+    <ol class="comments">
+        @foreach (var c in Model.Comments)
+        {
+            <li id="comment-@c.CommentId" class="comment@(c.IsActive ? "" : " pending")" data-id="@c.CommentId">
+                <p class="who"><strong>@c.AuthorName</strong> <time datetime="@c.CreatedAt.ToString("O")">@c.CreatedAt.ToString("d MMM yyyy, HH:mm", culture)</time></p>
+                <p class="text">@c.Body</p>
+                @if (!c.IsActive)
+                {
+                    <p class="pending-note">@T("social.pending")</p>
+                }
+            </li>
+        }
+    </ol>
+    <p class="empty"@(Model.Comments.Count > 0 ? " hidden" : "")>@T(Model.TargetType == TargetType.Thread ? "community.noReplies" : "social.noComments")</p>
+
+    @switch (Model.Viewer)
+    {
+        case ViewerState.CanPost:
+            <form method="post" action="@SiteUrls.SocialAction(lang, Model.TargetType, Model.TargetId, "comment")" asp-antiforgery="true" class="comment-form">
+                <input type="hidden" name="returnUrl" value="@Model.ReturnPath" />
+                <label for="comment-body">@T(Model.TargetType == TargetType.Thread ? "community.reply" : "social.add")</label>
+                <textarea id="comment-body" name="body" rows="4" maxlength="2000" required></textarea>
+                <button type="submit">@T(Model.TargetType == TargetType.Thread ? "community.reply" : "social.post")</button>
+            </form>
+            break;
+        case ViewerState.ProfileIncomplete:
+            <p><a class="button" href="@SiteUrls.Join(lang)">@T("social.completeProfile")</a></p>
+            break;
+        case ViewerState.Suspended:
+            <p class="error">@T("social.suspended")</p>
+            break;
+        default:
+            <p><a class="button" href="@signInUrl">@T("social.signinToComment")</a></p>
+            break;
+    }
+</section>

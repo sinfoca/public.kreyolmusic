@@ -91,7 +91,7 @@ public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
     }
 
     private const string MemberColumns =
-        "member_id, email, display_name, lang, site_id, status, created_at, last_login_at, terms_accepted_at";
+        "member_id, email, display_name, lang, site_id, status, created_at, last_login_at, terms_accepted_at, role";
 
     public Task<Member?> GetMemberByEmailAsync(string email, CancellationToken ct = default) =>
         ReadMemberAsync($"select {MemberColumns} from fans.member where email = @v", email, ct);
@@ -243,6 +243,7 @@ public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
         CreatedAt = r.GetFieldValue<DateTimeOffset>(6),
         LastLoginAt = r.IsDBNull(7) ? null : r.GetFieldValue<DateTimeOffset>(7),
         TermsAcceptedAt = r.IsDBNull(8) ? null : r.GetFieldValue<DateTimeOffset>(8),
+        Role = r.GetString(9),
     };
 
     private static string? Truncate(string? s) => s is { Length: > 400 } ? s[..400] : s;

@@ -1,0 +1,46 @@
+@page "/{lang:lang}/moderation"
+@model KreyolMusic.Web.Pages.Moderation.IndexModel
+@using KreyolMusic.Core.Social
+@{
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(Model.Lang);
+    var showingInactive = Model.Status == ContentStatus.Inactive;
+}
+<section class="moderation">
+    <h1 class="page-title">@Model.T("moderation.title")</h1>
+    <nav class="tabs" aria-label="@Model.T("moderation.title")">
+        <a href="@SiteUrls.Moderation(Model.Lang)?status=inactive" aria-current="@(showingInactive ? "page" : null)">@Model.T("moderation.inactive")</a>
+        <a href="@SiteUrls.Moderation(Model.Lang)?status=active" aria-current="@(showingInactive ? null : "page")">@Model.T("moderation.active")</a>
+    </nav>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="empty">@Model.T("moderation.empty")</p>
+    }
+    <ul class="mod-items">
+        @foreach (var i in Model.Items)
+        {
+            <li class="mod-item" id="@i.Kind-@i.Id">
+                <p class="meta">
+                    <strong>@Model.T(i.Kind == "thread" ? "moderation.thread" : "moderation.comment")</strong>
+                    @if (i.Kind == "comment") { <span>@Model.T("moderation.on", $"{i.TargetType} #{i.TargetId}")</span> }
+                    · @i.AuthorName &lt;@i.AuthorEmail&gt;
+                    · <time datetime="@i.CreatedAt.ToString("O")">@i.CreatedAt.ToString("d MMM yyyy, HH:mm", culture)</time>
+                    · <a href="@Model.LinkFor(i)">@Model.T("moderation.view")</a>
+                </p>
+                @if (i.Title is not null) { <p class="title"><strong>@i.Title</strong></p> }
+                <p class="text">@i.Body</p>
+                <form method="post" action="@SiteUrls.Moderation(Model.Lang)?handler=set&amp;tab=@Model.Status" asp-antiforgery="true">
+                    <input type="hidden" name="kind" value="@i.Kind" />
+                    <input type="hidden" name="id" value="@i.Id" />
+                    @if (showingInactive)
+                    {
+                        <button type="submit" name="status" value="active">@Model.T("moderation.activate")</button>
+                    }
+                    else
+                    {
+                        <button type="submit" name="status" value="inactive" class="secondary">@Model.T("moderation.deactivate")</button>
+                    }
+                </form>
+            </li>
+        }
+    </ul>
+</section>

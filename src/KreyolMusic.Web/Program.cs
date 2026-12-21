@@ -5,6 +5,7 @@ using Ganss.Xss;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Email;
 using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Social;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -18,6 +19,7 @@ builder.WebHost.ConfigureKestrel(k => k.AddServerHeader = false);
 
 // ---- Configuration ----------------------------------------------------------------------
 builder.Services.Configure<FanOptions>(config.GetSection(FanOptions.Section));
+builder.Services.Configure<SocialOptions>(config.GetSection(SocialOptions.Section));
 builder.Services.Configure<ResendOptions>(config.GetSection(ResendOptions.Section));
 var storage = config.GetSection(StorageOptions.Section).Get<StorageOptions>() ?? new StorageOptions();
 builder.Services.AddSingleton(storage);
@@ -33,6 +35,11 @@ builder.Services.AddSingleton(_ =>
 });
 builder.Services.AddSingleton<IContentRepository, NpgsqlContentRepository>();
 builder.Services.AddSingleton<IFanStore, NpgsqlFanStore>();
+builder.Services.AddSingleton<ISocialStore, NpgsqlSocialStore>();
+builder.Services.AddScoped<SocialService>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<CurrentFan>();
+builder.Services.AddScoped<SocialBlockLoader>();
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<SiteRegistry>();
 
@@ -70,6 +77,14 @@ builder.Services.AddRateLimiter(o =>
     o.AddPolicy("fan-auth", ctx => RateLimitPartition.GetFixedWindowLimiter(
         ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = authRequestsPerMinute, Window = TimeSpan.FromMinutes(1) }));
+    // Comment and reaction posts, per IP (the database also caps posts per fan).
+    o.AddPolicy("fan-write", ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = config.GetValue("Social:WritesPerMinute", 60), Window = TimeSpan.FromMinutes(1) }));
+    // The live feed is polled every 20 seconds per open page.
+    o.AddPolicy("feed", ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = config.GetValue("Social:FeedRequestsPerMinute", 120), Window = TimeSpan.FromMinutes(1) }));
 });
 
 // Keys for antiforgery and TempData must survive restarts and be shared by every instance.
@@ -133,9 +148,27 @@ app.UseAuthorization();
 
 app.MapHealthChecks("/health");
 app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
-    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\n",
+    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /api/\n",
     "text/plain"));
 app.MapGet("/error", () => Results.Problem(statusCode: 500));
+
+// Live updates: approved comments and reaction counts for one article, event or thread.
+app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialStore store, SocialService social,
+    CurrentFan current, HttpContext ctx, CancellationToken ct) =>
+{
+    if (!TargetType.IsValid(type)) return Results.NotFound();
+    var me = await current.GetAsync(ct);
+    if (type == TargetType.Thread && await social.GetVisibleThreadAsync(id, me, ct) is null) return Results.NotFound();
+    var comments = await store.GetCommentsAsync(type, id, viewer: null, ct: ct); // active only
+    var reactions = await store.GetReactionsAsync(type, id, me?.MemberId, ct);
+    ctx.Response.Headers.CacheControl = "no-store";
+    return Results.Json(new
+    {
+        comments = comments.Select(c => new { id = c.CommentId, author = c.AuthorName, body = c.Body, createdAt = c.CreatedAt }),
+        counts = reactions.Counts,
+        mine = reactions.Mine,
+    });
+}).RequireRateLimiting("feed");
 app.MapRazorPages();
 
 app.Run();

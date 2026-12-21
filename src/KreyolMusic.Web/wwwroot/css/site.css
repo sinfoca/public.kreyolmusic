@@ -73,3 +73,39 @@ form.inline { display: inline-block; margin-right: 8px; }
 .facts dd { margin: 0; }
 .site-footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; background: #fff; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Comments, reactions, community, moderation */
+a.button { display: inline-block; background: var(--navy); color: #fff; border-radius: 8px; padding: 12px 20px;
+  font-weight: 700; text-decoration: none; min-height: 44px; }
+.social { max-width: 760px; margin: 40px auto 0; border-top: 1px solid var(--line); padding-top: 24px; }
+.social h2 { color: var(--navy); }
+.reactions { display: flex; flex-wrap: wrap; gap: 8px; }
+.reactions form { margin: 0; }
+.reaction { margin: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px;
+  background: #fff; color: var(--navy); border: 1px solid var(--line); border-radius: 999px; font-size: 16px; font-weight: 600; }
+button.reaction[aria-pressed=true] { background: #fff7e6; border-color: var(--gold); }
+.comments { list-style: none; padding: 0; margin: 16px 0; }
+.comment { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 10px; }
+.comment.new { border-color: var(--gold); }
+.comment .who { margin: 0 0 6px; display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.comment .who time { color: var(--muted); font-size: 14px; }
+.comment .text, .thread-page .text, .mod-item .text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.pending { opacity: .8; border-style: dashed; }
+.pending-note { color: #7a5a00; font-size: 14px; margin: 6px 0 0; }
+.comment-form label, .start-thread label { display: block; font-weight: 600; margin: 16px 0 6px; }
+.comment-form textarea, .start-thread textarea, .start-thread input, .start-thread select { width: 100%; padding: 12px;
+  font-size: 16px; border: 1px solid #c8ccd6; border-radius: 8px; font-family: inherit; }
+.community, .thread-page, .moderation { max-width: 860px; margin: 0 auto; }
+.start-thread { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin: 20px 0; }
+.start-thread summary { font-weight: 700; cursor: pointer; color: var(--navy); }
+.threads { list-style: none; padding: 0; }
+.thread { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
+.thread > a { font-size: 18px; font-weight: 700; color: var(--navy); }
+.thread .meta, .mod-item .meta { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.tag { background: #eef1f7; border-radius: 999px; padding: 2px 8px; margin-left: 6px; }
+.tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.tabs a { padding: 8px 0; }
+.tabs a[aria-current=page] { font-weight: 700; border-bottom: 3px solid var(--red); }
+.mod-items { list-style: none; padding: 0; }
+.mod-item { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
+.mod-item button { margin-top: 12px; }

@@ -23,6 +23,18 @@ public static class SiteUrls
     public static string Account(string lang) => $"/{lang}/account";
     public static string SignOut(string lang) => $"/{lang}/sign-out";
 
+    public static string Community(string lang) => $"/{lang}/community";
+    public static string Thread(string lang, long threadId, string slug) => $"/{lang}/community/{threadId}/{slug}";
+
+    /// <summary>Where comment and reaction forms post to (a news article, event or thread).</summary>
+    public static string SocialAction(string lang, string targetType, long targetId, string action) =>
+        $"/{lang}/social/{targetType}/{targetId}/{action}";
+
+    /// <summary>JSON feed of approved comments and reaction counts, polled for live updates.</summary>
+    public static string SocialFeed(string targetType, long targetId) => $"/api/social/{targetType}/{targetId}";
+
+    public static string Moderation(string lang) => $"/{lang}/moderation";
+
     /// <summary>Absolute URL for canonical, og:url and sitemaps.</summary>
     public static string Absolute(string baseUrl, string path) => baseUrl.TrimEnd('/') + path;
 }
