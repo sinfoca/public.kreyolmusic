@@ -412,3 +412,47 @@ body.radio-popup main { padding: var(--space-5); }
 body.radio-popup h1 { color: #fff; margin: 0 0 var(--space-3); }
 .radio-back { margin-top: var(--space-6); font-size: var(--text-sm); }
 .radio-back a { color: rgba(255, 255, 255, .8); }
+
+/* About */
+.about-hero { padding: var(--space-5) 0 var(--space-4); }
+.about-hero .eyebrow { color: var(--color-secondary); }
+.about-section { margin: var(--space-7) 0; scroll-margin-top: var(--space-6); }
+.about-mission { font-size: var(--text-lg); max-width: 48rem; }
+.team-grid { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.team-grid li { display: flex; flex-direction: column; gap: var(--space-1); }
+.team-grid img, .team-grid .initials { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-lg); background: var(--color-surface-soft); }
+.team-grid .initials { display: grid; place-items: center; background: var(--color-primary); color: #fff; font-size: 2.5rem; }
+.team-grid .role { margin-top: var(--space-2); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: .06em; color: var(--color-secondary); font-weight: 700; }
+.about-labels { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.about-labels a { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); text-decoration: none; color: inherit; height: 100%; }
+.about-labels a:hover { border-color: var(--color-border-strong); }
+.about-labels img { width: 72px; height: 72px; object-fit: contain; margin-bottom: var(--space-2); }
+.about-labels span { color: var(--color-text-muted); font-size: var(--text-sm); }
+.name-cloud { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.name-cloud li { padding: 6px 14px; border-radius: var(--radius-pill); background: var(--color-surface-soft); font-size: var(--text-sm); font-weight: 600; }
+.name-cloud a { color: var(--color-primary); }
+.photo-grid { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.photo-grid a { display: block; text-decoration: none; color: inherit; }
+.photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-md); background: var(--color-surface-soft); display: block; }
+.photo-grid span { display: block; margin-top: var(--space-1); font-size: var(--text-sm); line-height: 1.35; }
+.more-photos summary { display: inline-block; cursor: pointer; list-style: none; font-family: var(--font-display); font-weight: 700;
+  color: var(--color-primary); background: var(--color-surface-soft); padding: 10px 18px; border-radius: var(--radius-pill); }
+.more-photos summary:hover { background: #e2e7f8; }
+.more-photos summary::-webkit-details-marker { display: none; }
+.more-photos[open] summary { display: none; }
+.about-contact { background: var(--color-surface-strong); color: #fff; border-radius: var(--radius-lg); padding: clamp(var(--space-5), 5vw, var(--space-8)); }
+.about-contact h2 { color: #fff; }
+.about-contact .eyebrow { color: var(--color-accent); }
+.contact-email { color: #fff; font-size: var(--text-lg); font-weight: 700; }
+.social-links { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.social-links a { display: inline-block; padding: 8px 16px; border-radius: var(--radius-pill); border: 1px solid rgba(255, 255, 255, .35); color: #fff; text-decoration: none; font-weight: 600; }
+.social-links a:hover { background: rgba(255, 255, 255, .12); }
+.footer-links { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: var(--space-2) 0; }
+.footer-links a { color: rgba(255, 255, 255, .85); }
+@media (max-width: 560px) {
+  .photo-grid, .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+}

@@ -27,6 +27,7 @@ var storage = config.GetSection(StorageOptions.Section).Get<StorageOptions>() ??
 builder.Services.AddSingleton(storage);
 var radio = config.GetSection(RadioOptions.Section).Get<RadioOptions>() ?? new RadioOptions();
 builder.Services.AddSingleton(radio);
+builder.Services.AddSingleton(config.GetSection(AboutOptions.Section).Get<AboutOptions>() ?? new AboutOptions());
 builder.Services.AddSingleton(TimeProvider.System);
 
 // ---- Data ---------------------------------------------------------------------------------
@@ -53,6 +54,7 @@ builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<SiteRegistry>();
 builder.Services.AddSingleton<NewsCategories>();
 builder.Services.AddSingleton<IRadioShowRepository, NpgsqlRadioShowRepository>();
+builder.Services.AddSingleton<IAboutRepository, NpgsqlAboutRepository>();
 builder.Services.AddHttpClient<IRadioStatusSource, ShoutcastStatusSource>(c => c.Timeout = TimeSpan.FromSeconds(4));
 
 // ---- Email --------------------------------------------------------------------------------
@@ -132,6 +134,9 @@ builder.Services.AddRazorPages(o =>
     // /search?q= without a language (the live site's old search link).
     o.Conventions.AddPageRoute("/Search/Index", "search");
     o.Conventions.AddPageRoute("/Radio/Index", "radio");
+    // The live site's About page is /connect.
+    o.Conventions.AddPageRoute("/About/Index", "about");
+    o.Conventions.AddPageRoute("/About/Index", "connect");
     // (/{lang}/news itself is the page's own @page route.)
     o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
     foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })

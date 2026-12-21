@@ -33,6 +33,7 @@
     <None Include="..\..\database\public\001_public_functions.sql" Link="Database\001_public_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\002_search_functions.sql" Link="Database\002_search_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\003_radio_functions.sql" Link="Database\003_radio_functions.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\public\004_about_functions.sql" Link="Database\004_about_functions.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
