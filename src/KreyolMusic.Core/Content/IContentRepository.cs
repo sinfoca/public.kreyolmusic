@@ -13,4 +13,11 @@ public interface IContentRepository
     /// siteId 1+ = that culture only.</summary>
     Task<IReadOnlyList<ArticleSummary>> GetLatestArticlesAsync(int siteId, string lang, int limit,
         CancellationToken ct = default);
+
+    /// <summary>Active categories with their active subcategories, titled in <paramref name="lang"/>,
+    /// with published-article counts for one culture (siteId 0 = every culture).</summary>
+    Task<IReadOnlyList<NewsCategory>> GetCategoriesAsync(int siteId, string lang, CancellationToken ct = default);
+
+    /// <summary>One page of published articles, newest first.</summary>
+    Task<NewsPage> GetNewsPageAsync(NewsListQuery query, CancellationToken ct = default);
 }

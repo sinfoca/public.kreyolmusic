@@ -18,6 +18,15 @@ public static class Languages
 
     public static bool UsesEnglishSlug(string code) => NonLatin.Contains(code);
 
+    /// <summary>The category and subcategory translation tables use "cn" and "jp" for Chinese and
+    /// Japanese, while articles use "zh" and "ja".</summary>
+    public static string TaxonomyCode(string code) => code switch
+    {
+        "zh" => "cn",
+        "ja" => "jp",
+        _ => code,
+    };
+
     /// <summary>Open Graph locale for each language.</summary>
     public static string OgLocale(string code) => code switch
     {

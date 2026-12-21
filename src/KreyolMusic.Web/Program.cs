@@ -43,6 +43,7 @@ builder.Services.AddScoped<CurrentFan>();
 builder.Services.AddScoped<SocialBlockLoader>();
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<SiteRegistry>();
+builder.Services.AddSingleton<NewsCategories>();
 
 // ---- Email --------------------------------------------------------------------------------
 if (!string.IsNullOrWhiteSpace(config["Resend:ApiKey"]))
@@ -109,6 +110,14 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");
     // A culture's events: /{siteId}/{lang}/events
     o.Conventions.AddPageRoute("/Events/Index", "{siteId:int:min(1)}/{lang:lang}/events");
+    // News lists: every culture, or one; narrowed by category, then subcategory.
+    // (/{lang}/news itself is the page's own @page route.)
+    o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
+    foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })
+    {
+        o.Conventions.AddPageRoute("/News/Index", prefix + "/category/{categoryId:int}");
+        o.Conventions.AddPageRoute("/News/Index", prefix + "/category/{categoryId:int}/subcategory/{subcategoryId:int}");
+    }
 });
 builder.Services.AddSingleton(_ =>
 {

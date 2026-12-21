@@ -40,6 +40,9 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 |---|---|
 | Global home | `/{lang}` e.g. `/fr` |
 | Culture home | `/{siteId}/{lang}` e.g. `/16/en` |
+| All news | `/{lang}/news`, one culture: `/{siteId}/{lang}/news` |
+| News by category | `/{lang}/news/category/{categoryId}` or `/{siteId}/{lang}/news/category/{categoryId}` |
+| News by subcategory | `…/news/category/{categoryId}/subcategory/{subcategoryId}` e.g. `/1/fr/news/category/3/subcategory/4` |
 | Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
 | Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
@@ -53,6 +56,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - `/` redirects (302) to the visitor's language, from the `lang_current` cookie or the browser's Accept-Language.
 - `/0/{lang}/…` redirects (301) to `/{lang}/…`. Upper-case paths and trailing slashes redirect to the clean form.
 - An article URL with a wrong or missing slug redirects (301) to the canonical one, so `/en/news/1538` always works.
+- News lists page with `?page=2` and search with `?q=`. A subcategory under the wrong category redirects (301) to the right one; unknown or inactive cultures, categories and subcategories are a 404. Query filters such as `/en/news?culture=1&category=3` redirect to the path form.
 - Old URLs `/news/{id}`, `/events/{id}` and `/cultures/{key}` redirect (301) to the new ones.
 - `zh` and `ja` article URLs use the English slug.
 - A missing translation shows the original text with a notice; its canonical URL points to the original language.

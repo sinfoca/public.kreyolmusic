@@ -12,8 +12,16 @@ public static class SiteUrls
     public static string CultureHome(int siteId, string lang) =>
         siteId == GlobalSiteId ? Home(lang) : $"/{siteId}/{lang}";
 
-    public static string NewsList(string lang, int siteId = GlobalSiteId) =>
-        siteId == GlobalSiteId ? $"/{lang}/news" : $"/{siteId}/{lang}/news";
+    /// <summary>/{lang}/news, optionally for one culture, category and subcategory:
+    /// /{siteId}/{lang}/news/category/{categoryId}/subcategory/{subcategoryId}.
+    /// A subcategory needs its category; paging and search stay in the query string.</summary>
+    public static string NewsList(string lang, int siteId = GlobalSiteId, int? categoryId = null, int? subcategoryId = null)
+    {
+        var path = siteId == GlobalSiteId ? $"/{lang}/news" : $"/{siteId}/{lang}/news";
+        if (categoryId is null) return path;
+        path += $"/category/{categoryId}";
+        return subcategoryId is null ? path : path + $"/subcategory/{subcategoryId}";
+    }
 
     public static string Article(string lang, long newsId, string slug) => $"/{lang}/news/{newsId}/{slug}";
 

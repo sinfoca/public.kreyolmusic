@@ -259,3 +259,24 @@ button.reaction[aria-pressed=true] { background: var(--color-accent-soft); borde
 .brand .wordmark { display: block; }
 .site-footer p { margin: 0 0 var(--space-2); }
 .site-footer strong { color: #fff; font-family: var(--font-display); letter-spacing: .06em; }
+
+/* ---- News lists ----------------------------------------------------------------------------- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0 var(--space-3); }
+.chips a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; min-height: 40px; text-decoration: none;
+  font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--color-primary);
+  background: var(--color-surface); border: 1px solid var(--color-border-strong); }
+.chips a:hover { background: var(--color-surface-soft); }
+.chips a[aria-current="page"] { background: var(--color-surface-strong); border-color: var(--color-surface-strong); color: #fff; }
+.chips.sub a { font-size: 13px; min-height: 34px; padding: 6px 12px; }
+.chips .count { font-family: var(--font-body); font-weight: 400; font-size: 12px; opacity: .7; }
+.news-search { display: flex; gap: var(--space-2); align-items: center; margin: var(--space-4) 0; max-width: 34rem; }
+.news-search input { flex: 1; width: auto; padding: 10px 12px; font-size: 16px; background: var(--color-surface);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); }
+.news-search button { margin-top: 0; }
+.results-count { color: var(--color-text-muted); font-size: var(--text-sm); }
+.pager { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-6); flex-wrap: wrap; }
+.pager .button { margin-top: 0; }
+a.button.secondary { background: var(--color-surface-soft); color: var(--color-primary); }
+a.button.secondary:hover { background: #e2e7f8; color: var(--color-primary); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }

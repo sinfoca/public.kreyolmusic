@@ -9,24 +9,32 @@ insert into public.tsite (site_id, site_key, site_status, site_name, site_logo_u
   (17, 'stmartin', 'ac', 'Saint-Martin ', null),
   (12, 'retired', 'in', 'Retired', null);
 insert into public.tprofile values ('00000000-0000-0000-0000-000000000001', 'Steeve M2');
-insert into public.tarticlecategory values (3, 'Creole Culture', 'ac');
+insert into public.tarticlecategory values (3, 'Creole Culture', 'ac'), (6, 'Creole Cuisine', 'ac'), (2, 'Community', 'in');
 insert into public.tarticlecategory_localized (articlecategory_id, cl_lang, cl_title) values
-  (3, 'en', 'Creole Culture'), (3, 'fr', 'Culture créole');
-insert into public.tarticlesubcategory values (4, 3, 'Music & Dance', 'ac');
+  (3, 'en', 'Creole Culture'), (3, 'fr', 'Culture créole'), (3, 'cn', '克里奥尔文化'),
+  (6, 'en', 'Creole Cuisine'), (6, 'fr', 'Cuisine créole'), (2, 'en', 'Community');
+-- 46 is active but empty; 7 is inactive; 13 is active under an inactive category.
+insert into public.tarticlesubcategory values (4, 3, 'Music & Dance', 'ac'), (46, 3, 'Traditions & Customs', 'ac'),
+  (6, 6, 'Recipes', 'ac'), (7, 6, 'Drinks', 'in'), (13, 2, 'News', 'ac');
 insert into public.tarticlesubcategory_localized (articlecategory_id, asc_lang, asc_title, articlesubcategory_id) values
-  (3, 'en', 'Music & Dance', 4), (3, 'fr', 'Musique et danse', 4);
+  (3, 'en', 'Music & Dance', 4), (3, 'fr', 'Musique et danse', 4), (3, 'cn', '音乐与舞蹈', 4),
+  (3, 'en', 'Traditions & Customs', 46), (6, 'en', 'Recipes', 6), (6, 'fr', 'Recettes', 6);
 
 insert into public.tnews values
   (1372, 5, 'published', 'i', 'kreyolmusic/img/dominica-gordon-henderson.jpg', null, 'published', 4, '2026-12-18 06:19:48+00'),
   (1538, 1, 'published', 'i', 'kreyolmusic/img/makaya.jpg', '00000000-0000-0000-0000-000000000001', 'published', 4, '2026-12-20 19:09:48+00'),
-  (1600, 1, 'pending', 'i', null, null, 'pending', 4, null);
+  (1600, 1, 'pending', 'i', null, null, 'pending', 4, null),
+  (1700, 1, 'published', null, null, null, 'published', 6, '2026-11-01 12:00:00+00'),
+  (1701, 5, 'published', null, null, null, 'published', 13, '2026-10-01 12:00:00+00');
 insert into public.tnews_localized (news_id, nl_lang, nl_title, nl_short_description, nl_description, is_original_text) values
   (1372, 'en', 'Gordon Henderson: The Bandleader Who Helped Invent Cadence-Lypso',
    'Gordon Henderson helped transform Dominican music.', '<h2>Career</h2><p>After performing in Dominica…</p><script>alert(1)</script>', true),
   (1538, 'en', 'Makaya: The Sacred Power of Leaves', 'Makaya is a celebration of spiritual renewal.', '<p>English body</p>', true),
   (1538, 'fr', 'Makaya : Le pouvoir sacré des feuilles', 'Makaya célèbre le renouveau spirituel.', '<p>Texte français</p>', false),
   (1538, 'zh', 'Makaya：树叶的神圣力量', null, '<p>中文</p>', false),
-  (1600, 'en', 'Draft article', null, '<p>draft</p>', true);
+  (1600, 'en', 'Draft article', null, '<p>draft</p>', true),
+  (1700, 'fr', 'Poulet aux noix de cajou', 'Une recette haïtienne.', '<p>Recette</p>', true),
+  (1701, 'en', 'Community notice', null, '<p>Notice</p>', true);
 
 -- Events (the tests' "today" is 2026-12-21)
 insert into public.tevent (event_id, site_id, event_status, review_status, event_date_start, event_date_end,
