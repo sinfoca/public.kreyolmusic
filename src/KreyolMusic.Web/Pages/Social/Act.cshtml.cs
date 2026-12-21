@@ -51,5 +51,10 @@ public sealed class ActModel(SocialService social, ISocialStore store) : SitePag
         !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) && !returnUrl.StartsWith("//") ? returnUrl : TargetPath();
 
     // The article and thread pages redirect these short forms to their canonical address.
-    private string TargetPath() => Type == TargetType.Thread ? $"{SiteUrls.Community(Lang)}/{Id}" : $"/{Lang}/news/{Id}";
+    private string TargetPath() => Type switch
+    {
+        TargetType.Thread => $"{SiteUrls.Community(Lang)}/{Id}",
+        TargetType.Event => $"/{Lang}/events/{Id}",
+        _ => $"/{Lang}/news/{Id}",
+    };
 }

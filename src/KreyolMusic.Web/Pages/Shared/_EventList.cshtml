@@ -1,0 +1,33 @@
+@model (List<(EventSummary Event, DateOnly? Anniversary)> Items, string Lang, IReadOnlyList<Site> Sites)
+@inject StorageOptions Storage
+<ul class="cards">
+    @foreach (var (e, anniversary) in Model.Items)
+    {
+        var img = MediaUrls.Resolve(Storage, e.ImagePath);
+        var site = Model.Sites.FirstOrDefault(s => s.SiteId == e.SiteId);
+        <li class="card event-card">
+            <a href="@SiteUrls.Event(Model.Lang, e.EventId, e.Slug)">
+                @if (img is not null)
+                {
+                    <img src="@img" alt="" loading="lazy" width="400" height="225" />
+                }
+                <span class="card-meta">
+                    <span class="kind">@UiText.Get(Model.Lang, "kind." + e.Kind)</span>
+                    @if (site is not null) { <span class="culture">@site.Name</span> }
+                </span>
+                <strong lang="@e.Lang">@e.Title</strong>
+                <span class="when">
+                    @if (anniversary is { } a)
+                    {
+                        <time datetime="@a.ToString("yyyy-MM-dd")">@UiText.Format(Model.Lang, "events.anniversary", EventDates.DayMonth(a, Model.Lang))</time>
+                        <span class="year">(@e.StartsOn.Year)</span>
+                    }
+                    else
+                    {
+                        <time datetime="@e.StartsOn.ToString("yyyy-MM-dd")">@EventDates.Format(e.StartsOn, e.EndsOn, Model.Lang)</time>
+                    }
+                </span>
+            </a>
+        </li>
+    }
+</ul>

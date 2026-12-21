@@ -1,0 +1,12 @@
+@model (ArtistSong Song, System.Globalization.CultureInfo Culture, string AlsoOn, string Lang)
+@{
+    var first = Model.Song.Releases[0];
+}
+<li>
+    <a href="@SiteUrls.Release(Model.Lang, first.ReleaseId, first.Slug, first.TrackNumber)#player"><strong>@Model.Song.Title</strong></a>
+    <span class="release"><a href="@SiteUrls.Release(Model.Lang, first.ReleaseId, first.Slug)">@first.Title</a>@if (first.ReleaseDate is not null) {<text> · @first.ReleaseDate.Value.Year</text>}</span>
+    @if (Model.Song.Releases.Count > 1)
+    {
+        <span class="also">@Model.AlsoOn @for (var i = 1; i < Model.Song.Releases.Count; i++) { var r = Model.Song.Releases[i]; <a href="@SiteUrls.Release(Model.Lang, r.ReleaseId, r.Slug, r.TrackNumber)#player">@r.Title</a>if (i < Model.Song.Releases.Count - 1) {<text>, </text>} }</span>
+    }
+</li>

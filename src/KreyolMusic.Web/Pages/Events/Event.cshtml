@@ -1,0 +1,49 @@
+@page "/{lang:lang}/events/{id:long}/{slug?}"
+@model KreyolMusic.Web.Pages.Events.EventModel
+@inject StorageOptions Storage
+@{
+    var e = Model.Event;
+    var img = MediaUrls.Resolve(Storage, e.ImagePath);
+}
+<article class="article event" lang="@e.Lang">
+    <p class="crumbs" lang="@Model.Lang">
+        <a href="@SiteUrls.Events(Model.Lang)">@Model.T("events.title")</a>
+        @if (Model.Site is not null)
+        {
+            <a href="@SiteUrls.Events(Model.Lang, Model.Site.SiteId)">@Model.Site.Name</a>
+        }
+        <span>@Model.T("kind." + e.Kind)</span>
+    </p>
+    @if (Model.IsFallback)
+    {
+        <p class="notice" lang="@Model.Lang">@Model.T("events.notTranslated", Languages.NativeName(Model.Lang), Languages.NativeName(e.Lang))</p>
+    }
+    <h1>@e.Title</h1>
+    <p class="byline event-date" lang="@Model.Lang">
+        <time datetime="@e.StartsOn.ToString("yyyy-MM-dd")">@EventDates.Format(e.StartsOn, e.EndsOn, Model.Lang, longMonth: true)</time>
+    </p>
+    @if (img is not null)
+    {
+        <img class="hero" src="@img" alt="" width="1200" height="675" fetchpriority="high" />
+    }
+    @if (Model.SafeSummary is not null)
+    {
+        <div class="lead">@Html.Raw(Model.SafeSummary)</div>
+    }
+    <div class="body">@Html.Raw(Model.SafeBody)</div>
+    @if (e.ActionUrl is not null)
+    {
+        <p><a class="button" href="@e.ActionUrl" rel="noopener noreferrer" target="_blank">@(string.IsNullOrWhiteSpace(e.ActionText) ? Model.T("events.action") : e.ActionText)</a></p>
+    }
+    @if (e.SocialLinks.Count > 0)
+    {
+        <p class="social-links" lang="@Model.Lang">@Model.T("events.share"):
+            @foreach (var (name, url) in e.SocialLinks)
+            {
+                <a href="@url" rel="noopener noreferrer" target="_blank">@name</a>
+            }
+        </p>
+    }
+</article>
+<partial name="_Social" model="Model.Social" />
+<p><a href="@SiteUrls.Events(Model.Lang)">← @Model.T("events.back")</a></p>

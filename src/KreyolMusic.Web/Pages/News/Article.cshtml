@@ -11,8 +11,14 @@
         {
             <a href="@SiteUrls.CultureHome(Model.Site.SiteId, Model.Lang)">@Model.Site.Name</a>
         }
-        @if (a.CategoryTitle is not null) { <span>@a.CategoryTitle</span> }
-        @if (a.SubcategoryTitle is not null) { <span>@a.SubcategoryTitle</span> }
+        @if (a.CategoryTitle is not null)
+        {
+            if (Model.CategoryUrl is not null) { <a href="@Model.CategoryUrl">@a.CategoryTitle</a> } else { <span>@a.CategoryTitle</span> }
+        }
+        @if (a.SubcategoryTitle is not null)
+        {
+            if (Model.SubcategoryUrl is not null) { <a href="@Model.SubcategoryUrl">@a.SubcategoryTitle</a> } else { <span>@a.SubcategoryTitle</span> }
+        }
     </p>
     @if (Model.IsFallback)
     {
@@ -37,4 +43,4 @@
     <div class="body">@Html.Raw(Model.SafeBody)</div>
 </article>
 <partial name="_Social" model="Model.Social" />
-<p><a href="@SiteUrls.Home(Model.Lang)">← @Model.T("article.back")</a></p>
+<p><a href="@(Model.SubcategoryUrl ?? SiteUrls.NewsList(Model.Lang))">← @Model.T("article.back")</a></p>

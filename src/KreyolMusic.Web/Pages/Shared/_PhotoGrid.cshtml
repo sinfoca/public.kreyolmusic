@@ -1,0 +1,14 @@
+@* Photos from a news subcategory; each opens its article, where fans can react and comment. *@
+@model (IReadOnlyList<GalleryPhoto> Photos, string Lang)
+@inject StorageOptions Storage
+<ul class="photo-grid">
+    @foreach (var p in Model.Photos)
+    {
+        <li>
+            <a href="@SiteUrls.Article(Model.Lang, p.NewsId, p.Slug)">
+                <img src="@MediaUrls.Resolve(Storage, p.ImagePath)" alt="@p.Caption" loading="lazy" width="320" height="240" />
+                @if (!string.IsNullOrWhiteSpace(p.Caption)) { <span>@p.Caption</span> }
+            </a>
+        </li>
+    }
+</ul>

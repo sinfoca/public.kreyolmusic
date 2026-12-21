@@ -1,0 +1,21 @@
+-- Removes the public site functions (001_public_functions.sql). Tables are untouched.
+drop function if exists public.fn_public_taxonomy_lang(text);
+drop function if exists public.fn_public_sitemap_news_list();
+drop function if exists public.fn_public_sitemap_event_list();
+drop function if exists public.fn_public_sitemap_artist_list();
+drop function if exists public.fn_public_site_list();
+drop function if exists public.fn_public_release_track_list(bigint);
+drop function if exists public.fn_public_release_list(integer,date,integer);
+drop function if exists public.fn_public_release_item(bigint);
+drop function if exists public.fn_public_release_is_public(bigint);
+drop function if exists public.fn_public_news_page(integer,text,integer,integer,text,integer,integer);
+drop function if exists public.fn_public_news_item(bigint,text);
+drop function if exists public.fn_public_news_category_list(integer,text);
+drop function if exists public.fn_public_label_list();
+drop function if exists public.fn_public_event_list(integer,text,integer);
+drop function if exists public.fn_public_event_item(bigint);
+drop function if exists public.fn_public_artist_song_list(integer);
+drop function if exists public.fn_public_artist_role_list(integer,text);
+drop function if exists public.fn_public_artist_page(integer,text,integer,text,integer,integer);
+drop function if exists public.fn_public_artist_item(integer,text);
+drop function if exists public.fn_public_artist_is_public(bigint);
