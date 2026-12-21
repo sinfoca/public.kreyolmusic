@@ -15,6 +15,7 @@ public sealed class Sitemaps(
     IContentRepository content,
     IArtistRepository artists,
     IMusicRepository music,
+    IShowRepository shows,
     SiteRegistry sites,
     StorageOptions storage,
     IMemoryCache cache,
@@ -180,8 +181,13 @@ public sealed class Sitemaps(
         var pages = new List<Func<string, string>>
         {
             SiteUrls.Home, l => SiteUrls.NewsList(l), SiteUrls.Music, l => SiteUrls.Events(l), l => SiteUrls.Artists(l),
-            SiteUrls.Community,
+            SiteUrls.Community, SiteUrls.Radio, SiteUrls.About, l => SiteUrls.Shows(l),
         };
+        var allShows = await shows.GetShowsAsync(SiteUrls.GlobalSiteId, ct);
+        foreach (var show in allShows)
+            pages.Add(l => SiteUrls.Show(l, show.ShowId, show.Slug));
+        foreach (var showSite in allShows.Select(x => x.SiteId).Where(x => x != SiteUrls.GlobalSiteId).Distinct())
+            pages.Add(l => SiteUrls.Shows(l, showSite));
         var siteIds = new List<int> { SiteUrls.GlobalSiteId };
         foreach (var s in await sites.AllAsync(ct))
         {

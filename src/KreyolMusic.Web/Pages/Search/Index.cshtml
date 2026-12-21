@@ -1,0 +1,66 @@
+@page "/{lang:lang}/search"
+@model KreyolMusic.Web.Pages.Search.IndexModel
+@{
+    var lang = Model.Lang;
+}
+<section class="search-page">
+    <h1 class="page-title">@(Model.Query is null || Model.TooShort ? Model.T("search.title") : Model.T("search.resultsFor", Model.Query))</h1>
+    <p class="lead">@Model.T("search.lead")</p>
+
+    <form class="news-search" method="get" action="@SiteUrls.Search(lang)" role="search">
+        <label class="visually-hidden" for="site-q">@Model.T("search.label")</label>
+        <input id="site-q" type="search" name="q" value="@Model.Query" maxlength="@NewsListQuery.MaxSearchLength"
+               minlength="@KreyolMusic.Web.Pages.Search.IndexModel.MinLength" placeholder="@Model.T("search.label")"
+               autofocus="@(Model.Query is null ? "autofocus" : null)" />
+        <button type="submit" class="secondary">@Model.T("news.searchButton")</button>
+    </form>
+
+    @if (Model.TooShort)
+    {
+        <p class="empty">@Model.T("search.tooShort", KreyolMusic.Web.Pages.Search.IndexModel.MinLength)</p>
+    }
+    else if (Model.Query is not null && !Model.HasResults)
+    {
+        <p class="empty">@Model.T("search.none", Model.Query)</p>
+        <p class="search-browse">
+            <a href="@SiteUrls.NewsList(lang)">@Model.T("nav.news")</a>
+            <a href="@SiteUrls.Music(lang)">@Model.T("nav.music")</a>
+            <a href="@SiteUrls.Artists(lang)">@Model.T("nav.artists")</a>
+            <a href="@SiteUrls.Events(lang)">@Model.T("nav.events")</a>
+        </p>
+    }
+
+    @if (Model.Artists is { Items.Count: > 0 } a)
+    {
+        <section aria-labelledby="search-artists">
+            <h2 id="search-artists">@Model.T("nav.artists") <span class="count">@a.Total</span></h2>
+            <partial name="_ArtistGrid" model="(a.Items, lang, Model.Sites)" />
+            @if (a.Total > a.Items.Count) { <p class="more"><a href="@Model.MoreArtistsUrl">@Model.T("search.moreArtists", a.Total)</a></p> }
+        </section>
+    }
+
+    @if (Model.Releases.Count > 0)
+    {
+        <section aria-labelledby="search-music">
+            <h2 id="search-music">@Model.T("nav.music")</h2>
+            <partial name="/Pages/Music/_ReleaseGrid.cshtml" model="(Model.Releases, lang)" />
+        </section>
+    }
+
+    @if (Model.Events.Count > 0)
+    {
+        <section aria-labelledby="search-events">
+            <h2 id="search-events">@Model.T("nav.events")</h2>
+            <partial name="_EventList" model="(Model.Events.Select(e => (e, (DateOnly?)null)).ToList(), lang, Model.Sites)" />
+        </section>
+    }
+
+    @if (Model.News is { Items.Count: > 0 } n)
+    {
+        <section aria-labelledby="search-news">
+            <h2 id="search-news">@Model.T("nav.news") <span class="count">@n.Total</span></h2>
+            <partial name="_ArticleList" model="(n.Items, lang, Model.Sites)" />
+            @if (n.Total > n.Items.Count) { <p class="more"><a href="@Model.MoreNewsUrl">@Model.T("search.moreNews", n.Total)</a></p> }
+        </section>
+    }
+</section>

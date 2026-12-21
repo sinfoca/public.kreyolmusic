@@ -10,6 +10,13 @@ public interface IEventRepository
 
     /// <summary>All published events of a culture (siteId &gt; 0) or of every culture (0).</summary>
     Task<IReadOnlyList<EventSummary>> GetEventsAsync(int siteId, string lang, int limit = 500, CancellationToken ct = default);
+
+    /// <summary>A show's published events (object_category 'show', object_category_id = the show), newest first.</summary>
+    Task<IReadOnlyList<EventSummary>> GetShowEventsAsync(int showId, string lang, CancellationToken ct = default);
+
+    /// <summary>Published events whose title or summary contains the search text: upcoming first, then the most recent.</summary>
+    Task<IReadOnlyList<EventSummary>> SearchEventsAsync(string lang, string search, DateOnly today, int limit,
+        CancellationToken ct = default);
 }
 
 /// <summary>Reads tevent / tevent_localized. An event is public when review_status is 'published'
@@ -70,6 +77,26 @@ public sealed class NpgsqlEventRepository(NpgsqlDataSource db) : IEventRepositor
     {
         await using var cmd = Call(db, "public.fn_public_event_list",
             P("p_site_id", siteId), P("p_lang", lang), P("p_limit", limit));
+        return await ReadSummariesAsync(cmd, lang, ct);
+    }
+
+    public async Task<IReadOnlyList<EventSummary>> GetShowEventsAsync(int showId, string lang, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "public.fn_public_show_event_list", P("p_show_id", showId), P("p_lang", lang));
+        return await ReadSummariesAsync(cmd, lang, ct);
+    }
+
+    public async Task<IReadOnlyList<EventSummary>> SearchEventsAsync(string lang, string search, DateOnly today, int limit,
+        CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "public.fn_public_event_search", P("p_lang", lang),
+            P("p_pattern", NewsTaxonomy.LikePattern(search)), P("p_today", today), P("p_limit", limit));
+        return await ReadSummariesAsync(cmd, lang, ct);
+    }
+
+    private static async Task<IReadOnlyList<EventSummary>> ReadSummariesAsync(NpgsqlCommand cmd, string lang,
+        CancellationToken ct)
+    {
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<EventSummary>();
         while (await r.ReadAsync(ct))

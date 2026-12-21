@@ -1,0 +1,115 @@
+@page "/{lang:lang}/shows/{id:int}/{slug?}"
+@model KreyolMusic.Web.Pages.Shows.ShowModel
+@inject StorageOptions Storage
+@{
+    var lang = Model.Lang;
+    var s = Model.Show.Summary;
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
+    var cover = MediaUrls.Resolve(Storage, s.CoverPath);
+    var flag = Model.Site is null ? null : MediaUrls.Resolve(Storage, Model.Site.FlagPath);
+    var host = Model.Show.Host;
+}
+<article class="show-page">
+    <p class="crumbs"><a href="@SiteUrls.Shows(lang)">@Model.T("shows.title")</a></p>
+    <header class="show-hero">
+        @if (cover is not null) { <img class="show-hero-cover" src="@cover" alt="" width="280" height="280" /> }
+        <div>
+            <p class="meta">
+                @if (s.Type is not null) { <span class="kind">@s.Type</span> }
+                @if (s.Language is not null) { <span>@s.Language</span> }
+            </p>
+            <h1 class="page-title">@s.Title</h1>
+            @if (Model.Site is not null)
+            {
+                <p><a class="culture-chip" href="@SiteUrls.CultureHome(Model.Site.SiteId, lang)">
+                    @if (flag is not null) { <img src="@flag" alt="" width="20" height="20" /> }
+                    @Model.Site.Name.Trim()</a></p>
+            }
+            @if (Model.Show.ExternalUrl is not null)
+            {
+                <p><a class="button secondary" href="@Model.Show.ExternalUrl" rel="noopener" target="_blank">@Model.T("shows.listen")</a></p>
+            }
+        </div>
+    </header>
+
+    @if (s.Description is not null)
+    {
+        <section class="show-about">
+            @foreach (var p in KreyolMusic.Core.Content.Music.Paragraphs(s.Description))
+            {
+                <p>@for (var i = 0; i < p.Count; i++) { @if (i > 0) { <br /> } @p[i] }</p>
+            }
+        </section>
+    }
+
+    @if (Model.Upcoming.Count > 0)
+    {
+        <section aria-labelledby="show-next">
+            <h2 id="show-next">@Model.T("shows.upcoming")</h2>
+            <partial name="_EventList" model="(Model.Upcoming.Select(e => (e, (DateOnly?)null)).ToList(), lang, (IReadOnlyList<Site>)[])" />
+        </section>
+    }
+
+    @if (Model.Show.Episodes.Count > 0)
+    {
+        <section aria-labelledby="show-episodes">
+            <h2 id="show-episodes">@Model.T("shows.episodes") <span class="count">@Model.Show.Episodes.Count</span></h2>
+            <ol class="episodes" reversed>
+                @foreach (var e in Model.Show.Episodes)
+                {
+                    <li id="episode-@e.EpisodeId">
+                        <p class="meta">
+                            @if (e.Season is not null && e.Number is not null) { <span>@Model.T("shows.seasonEpisode", e.Season, e.Number)</span> }
+                            else if (e.Number is not null) { <span>@Model.T("shows.episodeNumber", e.Number)</span> }
+                            @if (e.PublishedAt is not null) { <time datetime="@e.PublishedAt.Value.ToString("yyyy-MM-dd")">@e.PublishedAt.Value.ToString("d MMMM yyyy", culture)</time> }
+                            @if (KreyolMusic.Core.Content.Music.Duration(e.DurationSeconds) is { } d) { <span>@d</span> }
+                        </p>
+                        <h3>@e.Title</h3>
+                        @if (e.Description is not null) { <p>@e.Description</p> }
+                        @if (e.YouTubeId is not null)
+                        {
+                            <div class="video">
+                                <iframe src="https://www.youtube-nocookie.com/embed/@e.YouTubeId" title="@e.Title" loading="lazy"
+                                        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        }
+                        else if (e.VideoUrl is not null)
+                        {
+                            <p><a href="@e.VideoUrl" rel="noopener" target="_blank">@Model.T("shows.watch")</a></p>
+                        }
+                        @if (e.AudioUrl is not null)
+                        {
+                            <audio controls preload="none" src="@e.AudioUrl"><a href="@e.AudioUrl">@Model.T("shows.listenEpisode")</a></audio>
+                        }
+                    </li>
+                }
+            </ol>
+        </section>
+    }
+
+    @if (host is not null)
+    {
+        <section aria-labelledby="show-host" class="show-host">
+            <h2 id="show-host">@Model.T("shows.host")</h2>
+            @{
+                var img = MediaUrls.Resolve(Storage, host.ImagePath);
+            }
+            <div class="host-card">
+                @if (img is not null) { <img src="@img" alt="" loading="lazy" width="96" height="96" /> }
+                else { <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(host.Name)</span> }
+                <div>
+                    <strong>@if (host.ProfileIsPublic) { <a href="@SiteUrls.Artist(lang, host.ArtistId, host.Slug)">@host.Name</a> } else { @host.Name }</strong>
+                    @if (host.Position is not null) { <p>@host.Position</p> }
+                </div>
+            </div>
+        </section>
+    }
+
+    @if (Model.Past.Count > 0)
+    {
+        <section aria-labelledby="show-past">
+            <h2 id="show-past">@Model.T("shows.past")</h2>
+            <partial name="_EventList" model="(Model.Past.Select(e => (e, (DateOnly?)null)).ToList(), lang, (IReadOnlyList<Site>)[])" />
+        </section>
+    }
+</article>

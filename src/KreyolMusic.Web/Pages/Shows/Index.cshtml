@@ -1,0 +1,50 @@
+@page "/{lang:lang}/shows"
+@model KreyolMusic.Web.Pages.Shows.IndexModel
+@inject StorageOptions Storage
+@{
+    var lang = Model.Lang;
+    var flag = Model.Site is null ? null : MediaUrls.Resolve(Storage, Model.Site.FlagPath);
+}
+<section class="shows">
+    @if (Model.Site is not null)
+    {
+        <p class="crumbs"><a href="@SiteUrls.Shows(lang)">@Model.T("shows.title")</a></p>
+    }
+    <h1 class="page-title">
+        @if (flag is not null) { <img class="flag" src="@flag" alt="" width="32" height="32" /> }
+        @(Model.Site is null ? Model.T("shows.title") : Model.T("shows.cultureTitle", Model.Site.Name.Trim()))
+    </h1>
+    <p class="lead">@Model.T("shows.lead")</p>
+
+    @if (Model.Items.Count == 0)
+    {
+        <p class="empty">@Model.T("shows.empty")</p>
+    }
+    else
+    {
+        <ul class="show-list">
+            @foreach (var s in Model.Items)
+            {
+                var cover = MediaUrls.Resolve(Storage, s.CoverPath);
+                var site = Model.Sites.FirstOrDefault(x => x.SiteId == s.SiteId);
+                var url = SiteUrls.Show(lang, s.ShowId, s.Slug);
+                <li>
+                    <a class="show-cover" href="@url" tabindex="-1" aria-hidden="true">
+                        @if (cover is not null) { <img src="@cover" alt="" loading="lazy" width="200" height="200" /> }
+                        else { <span class="initials">@KreyolMusic.Core.Content.Artists.Initials(s.Title)</span> }
+                    </a>
+                    <div>
+                        <p class="meta">
+                            @if (s.Type is not null) { <span class="kind">@s.Type</span> }
+                            @if (s.Language is not null) { <span>@s.Language</span> }
+                            @if (site is not null && Model.Site is null) { <span class="culture">@site.Name.Trim()</span> }
+                        </p>
+                        <h2><a href="@url">@s.Title</a></h2>
+                        @if (s.Description is not null) { <p class="summary">@TextSummary.Truncate(s.Description, 260)</p> }
+                        @if (s.EpisodeCount > 0) { <p class="count">@Model.T("shows.episodeCount", s.EpisodeCount)</p> }
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</section>
