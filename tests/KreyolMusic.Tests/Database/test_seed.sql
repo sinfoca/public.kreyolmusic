@@ -1,4 +1,4 @@
-truncate public.ttrackartist, public.ttrack, public.trelease, public.tartistrolelink,
+truncate public.tshow_episode, public.tshow, public.tlabel, public.ttrackartist, public.ttrack, public.trelease, public.tartistrolelink,
   public.tartistrole_localized, public.tartistrole, public.tartist_localized, public.tartist,
   public.tevent_localized, public.tevent, public.tnews_localized, public.tnews, public.tarticlesubcategory_localized,
   public.tarticlesubcategory, public.tarticlecategory_localized, public.tarticlecategory,
@@ -84,10 +84,36 @@ insert into public.tartistrolelink (artist_id, ar_id, arlink_status, arlink_is_p
 insert into public.tartist_localized (artist_id, al_lang, al_description, is_original_version) values
   (5, 'en', '<p>DUG&nbsp;G&nbsp;was&nbsp;born&nbsp;in&nbsp;Port-de-Paix.</p>', true),
   (5, 'fr', '<p>DUG&nbsp;G&nbsp;est&nbsp;né&nbsp;à&nbsp;Port-de-Paix.</p><script>alert(1)</script>', false);
-insert into public.trelease (release_id, site_id, release_status, release_title, release_date) values
-  (127, 1, 'ac', 'Kreyol Music 25th Year Vol 2', '2024-05-01'), (100, 1, 'ac', 'POU 2022', '2022-01-01'),
-  (90, 1, 'pe', 'Pending release', '2025-01-01');
-insert into public.ttrack (track_id, release_id, site_id, track_title, track_status) values
-  (1161, 127, 1, 'POU 2022', 'ac'), (1001, 100, 1, 'POU 2022 ', 'ac'), (1002, 100, 1, '2 LAWON', 'ac'),
-  (1003, 90, 1, 'Unreleased song', 'ac'), (1004, 100, 1, 'Removed song', 're');
-insert into public.ttrackartist (track_id, artist_id) values (1161, 5), (1001, 5), (1002, 5), (1003, 5), (1004, 5);
+insert into public.tlabel values
+  (1, 1, 'ac', 'Kreyol Music', E'Established in Florida since 1999.\n\nCertificate Of Appreciation 2014\nMiami-Dade County', 'kreyolmusic/img/kreyol_logo.jpeg', 1),
+  (3, 1, 'ac', 'Melodie Makers', 'No releases here yet.', null, 2),
+  (9, 1, 'in', 'Closed Label', null, null, 3);
+insert into public.trelease (release_id, site_id, release_status, release_title, release_date, label_id, release_desc,
+  release_cover_url, release_primary_url, release_featuring_start_date, release_featuring_end_date) values
+  (127, 1, 'ac', 'Kreyol Music 25th Year Vol 2', '2024-05-01', 1, E'Compilation - Various Artists\nKMCD-77432',
+   'kreyolmusic/covers/127.jpg', 'https://youtube.com/playlist?list=OLAK5uy_abc', '2026-11-11', '2027-02-11'),
+  (100, 1, 'ac', 'POU 2022', '2022-01-01', 1, null, null, null, '2018-12-15', '2019-03-15'),
+  (8, 1, 'ac', 'EDDY FRANCOIS "Koudjay Tribute"', '0007-02-17', 1, null, null, null, null, null),
+  (90, 1, 'pe', 'Pending release', '2025-01-01', 1, null, null, null, null, null),
+  (200, 1, 'ac', 'Release on a closed label', '2025-01-01', 9, null, null, null, null, null);
+insert into public.ttrack (track_id, release_id, site_id, track_title, track_duration_seconds, track_external_platform_url1, track_status) values
+  (1160, 127, 1, 'FLANM / Dug G', 235, 'https://youtu.be/nwZRQkga9vE?si=x', 'ac'),
+  (1161, 127, 1, 'POU 2022', 3727, 'https://www.youtube.com/watch?v=89ArHGMqHS0&t=3', 'ac'),
+  (1001, 100, 1, 'POU 2022 ', 200, null, 'ac'), (1002, 100, 1, '2 LAWON', null, 'https://example.com/x', 'ac'),
+  (1003, 90, 1, 'Unreleased song', null, null, 'ac'), (1004, 100, 1, 'Removed song', null, null, 're');
+insert into public.ttrackartist (track_id, artist_id, is_featured) values (1161, 5, false), (1001, 5, false), (1002, 5, false), (1003, 5, false),
+  (1004, 5, false), (1160, 5, false), (1160, 8, true), (1161, 6, true);
+
+-- Radio shows: one live, one podcast (not radio), one inactive. Host 5 (DUG G) is public; 40 is not.
+insert into public.tshow (show_id, site_id, show_status, show_type, show_title, show_desc, show_cover_url, host_artist_id, show_language) values
+  (1, 1, 'ac', 'Radio Show', 'Kilti Lakay', 'Kilti Lakay celebrates the culture of Haiti.', 'kreyolmusic/img/kiltilakay.png', 5, ' English'),
+  (2, 1, 'ac', 'Podcast', 'Pale Pale', 'A podcast.', null, 5, 'Kreyol'),
+  (3, 1, 'in', 'Radio Show', 'Old Show', 'Retired.', null, null, null),
+  (4, 5, 'ac', 'radio show', 'Zouk Nights', null, null, 40, null);
+-- Events 70 and 65 belong to show 1 (Kilti Lakay). Episodes: two published, one draft.
+update public.tevent set object_category_id = 1 where event_id in (70, 65);
+insert into public.tshow_episode (episode_id, show_id, site_id, episode_status, episode_title, episode_desc, episode_number,
+  season_number, audio_url, video_url, published_at, duration_seconds) values
+  (1, 1, 1, 'ac', 'Haitian Flag Day special', 'Guests talk about May 18.', 1, 1, 'https://media.example.org/kilti-1.mp3', null, '2026-05-18 17:30', 3600),
+  (2, 1, 1, 'ac', 'With Jimmy Moise', null, 2, 1, null, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', '2026-12-16 17:30', 1800),
+  (3, 1, 1, 'draft', 'Unfinished episode', null, 3, 1, null, null, null, null);

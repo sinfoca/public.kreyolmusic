@@ -44,3 +44,40 @@ public sealed class ArtistUnitTests
         Assert.Null(Artists.NormalizeBio("  "));
     }
 }
+
+public sealed class MusicUnitTests
+{
+    [Theory]
+    [InlineData("https://youtu.be/nwZRQkga9vE?si=gzw3", "nwZRQkga9vE")]
+    [InlineData("https://www.youtube.com/watch?v=89ArHGMqHS0&t=3", "89ArHGMqHS0")]
+    [InlineData("https://youtube.com/embed/89ArHGMqHS0", "89ArHGMqHS0")]
+    [InlineData("https://youtube.com/playlist?list=OLAK5uy", null)]
+    [InlineData("https://example.com/watch?v=89ArHGMqHS0", null)]
+    [InlineData("https://youtu.be/<script>", null)]
+    [InlineData("", null)]
+    public void YouTube_ids(string url, string? expected) =>
+        Assert.Equal(expected, KreyolMusic.Core.Content.Music.YouTubeId(url));
+
+    [Theory]
+    [InlineData(235, "3:55")]
+    [InlineData(3727, "1:02:07")]
+    [InlineData(0, null)]
+    public void Durations(int seconds, string? expected) =>
+        Assert.Equal(expected, KreyolMusic.Core.Content.Music.Duration(seconds));
+
+    [Fact]
+    public void Dates_before_1900_are_unknown()
+    {
+        Assert.Null(KreyolMusic.Core.Content.Music.CleanDate(new DateOnly(7, 2, 17)));
+        Assert.Equal(new DateOnly(1995, 1, 4), KreyolMusic.Core.Content.Music.CleanDate(new DateOnly(1995, 1, 4)));
+    }
+
+    [Fact]
+    public void Paragraphs_keep_line_breaks()
+    {
+        var p = KreyolMusic.Core.Content.Music.Paragraphs("A\nB\n\n  C  \n");
+        Assert.Equal(2, p.Count);
+        Assert.Equal(["A", "B"], p[0]);
+        Assert.Equal(["C"], p[1]);
+    }
+}

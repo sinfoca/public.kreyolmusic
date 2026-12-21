@@ -120,9 +120,9 @@ public sealed class ArtistPageTests : IAsyncLifetime
         Assert.DoesNotContain(">YouTube<", html);
         Assert.Contains(">Website<", html);
         // Songs: "POU 2022" is on two releases but listed once; pending and removed ones are hidden.
-        Assert.Contains("Songs <span class=\"count\">2</span>", html);
+        Assert.Contains("Songs <span class=\"count\">3</span>", html);
         Assert.Equal(1, html.Split("<strong>POU 2022</strong>").Length - 1);
-        Assert.Contains("Also on POU 2022", html);
+        Assert.Contains("Also on  <a href=\"/en/music/releases/100/pou-2022?track=1#player\">POU 2022</a>", html);
         Assert.DoesNotContain("Unreleased song", html);
         Assert.DoesNotContain("Removed song", html);
         // Person JSON-LD with sameAs links.

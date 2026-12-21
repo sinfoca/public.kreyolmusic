@@ -43,6 +43,28 @@ public static class SiteUrls
     }
     public static string Artist(string lang, int artistId, string slug) => $"/{lang}/artists/{artistId}/{slug}";
 
+    public static string Music(string lang) => $"/{lang}/music";
+    public static string Label(string lang, int labelId, string slug) => $"/{lang}/music/labels/{labelId}/{slug}";
+
+    /// <summary>A release; with a track number the page opens on that track and plays it.</summary>
+    public static string Release(string lang, long releaseId, string slug, int? track = null) =>
+        $"/{lang}/music/releases/{releaseId}/{slug}" + (track is null ? "" : $"?track={track}");
+
+    /// <summary>/{lang}/shows, or one culture's: /{siteId}/{lang}/shows.</summary>
+    public static string Shows(string lang, int siteId = GlobalSiteId) =>
+        siteId == GlobalSiteId ? $"/{lang}/shows" : $"/{siteId}/{lang}/shows";
+    public static string Show(string lang, int showId, string slug) => $"/{lang}/shows/{showId}/{slug}";
+
+    public static string About(string lang) => $"/{lang}/about";
+
+    public static string Radio(string lang) => $"/{lang}/radio";
+    /// <summary>The small pop-out player window, which keeps playing while the visitor browses.</summary>
+    public static string RadioPlayer(string lang) => $"/{lang}/radio/player";
+
+    /// <summary>Site search: /{lang}/search?q=…</summary>
+    public static string Search(string lang, string? query = null) =>
+        string.IsNullOrWhiteSpace(query) ? $"/{lang}/search" : $"/{lang}/search?q={Uri.EscapeDataString(query)}";
+
     public static string Community(string lang) => $"/{lang}/community";
     public static string Thread(string lang, long threadId, string slug) => $"/{lang}/community/{threadId}/{slug}";
 

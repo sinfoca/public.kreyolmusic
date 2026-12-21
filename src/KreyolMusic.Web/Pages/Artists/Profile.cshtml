@@ -67,7 +67,7 @@
             <ol class="song-list">
                 @foreach (var song in a.Songs.Take(ProfileModel.SongsShown))
                 {
-                    <partial name="_Song" model="(song, culture, alsoOn)" />
+                    <partial name="_Song" model="(song, culture, alsoOn, lang)" />
                 }
             </ol>
             @if (a.Songs.Count > ProfileModel.SongsShown)
@@ -77,7 +77,7 @@
                     <ol class="song-list" start="@(ProfileModel.SongsShown + 1)">
                         @foreach (var song in a.Songs.Skip(ProfileModel.SongsShown))
                         {
-                            <partial name="_Song" model="(song, culture, alsoOn)" />
+                            <partial name="_Song" model="(song, culture, alsoOn, lang)" />
                         }
                     </ol>
                 </details>

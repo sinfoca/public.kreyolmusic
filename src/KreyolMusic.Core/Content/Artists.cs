@@ -28,10 +28,14 @@ public sealed record ArtistPage(IReadOnlyList<ArtistSummary> Items, int Total, i
 /// <summary>One song on a profile, listed once even when it appears on several releases.</summary>
 public sealed record ArtistSong(string Title, IReadOnlyList<ArtistRelease> Releases);
 
-public sealed record ArtistRelease(long ReleaseId, string Title, DateOnly? ReleaseDate);
+public sealed record ArtistRelease(long ReleaseId, string Title, DateOnly? ReleaseDate, int TrackNumber)
+{
+    public string Slug => Music.SlugFor(Title, "release");
+}
 
 /// <summary>A track row as stored: one per release the song appears on.</summary>
-public sealed record ArtistTrack(int TrackId, string Title, long ReleaseId, string ReleaseTitle, DateOnly? ReleaseDate);
+public sealed record ArtistTrack(int TrackId, string Title, long ReleaseId, string ReleaseTitle, DateOnly? ReleaseDate,
+    int TrackNumber = 1);
 
 /// <summary>A public artist profile in one language.</summary>
 public sealed record Artist
@@ -79,7 +83,7 @@ public static partial class Artists
             {
                 var ordered = g.OrderByDescending(t => t.ReleaseDate ?? DateOnly.MinValue).ThenBy(t => t.ReleaseId).ToList();
                 var releases = ordered.DistinctBy(t => t.ReleaseId)
-                    .Select(t => new ArtistRelease(t.ReleaseId, t.ReleaseTitle, t.ReleaseDate)).ToList();
+                    .Select(t => new ArtistRelease(t.ReleaseId, t.ReleaseTitle, t.ReleaseDate, t.TrackNumber)).ToList();
                 return (Newest: ordered[0], Song: new ArtistSong(ordered[0].Title.Trim(), releases));
             })
             .OrderByDescending(x => x.Newest.ReleaseDate ?? DateOnly.MinValue)

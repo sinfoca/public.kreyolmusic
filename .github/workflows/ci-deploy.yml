@@ -1,0 +1,75 @@
+name: Test and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: kreyol_test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: kreyol_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kreyol_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # A throwaway database that exists only inside this job.
+      KREYOL_TEST_DB: Host=localhost;Username=kreyol_test;Password=test;Database=kreyol_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/KreyolMusic.Tests -c Release
+      - name: Publish
+        if: github.event_name != 'pull_request'
+        run: dotnet publish src/KreyolMusic.Web -c Release -o publish
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: web
+          path: publish
+
+  deploy:
+    # Runs on main only. Azure's Deployment Center created the sign-in (a user-assigned identity
+    # trusted for this repository's main branch) and stored its IDs as these GitHub secrets.
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # sign in to Azure with OpenID Connect: no password stored in GitHub
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: web
+          path: publish
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_9893CD13E54644479AD0B1A7860EA794 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_1C7C3177C7764B7CB7274D076B7F0D94 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_3E0F0026AF8744BF905A173464473212 }}
+      - uses: azure/webapps-deploy@v3
+        id: deploy
+        with:
+          app-name: kreyolmusic
+          slot-name: Production
+          package: publish
+      - name: Check the site answers
+        run: |
+          for i in 1 2 3 4 5 6; do
+            curl -fsS "${{ steps.deploy.outputs.webapp-url }}/health" && exit 0
+            sleep 10
+          done
+          exit 1

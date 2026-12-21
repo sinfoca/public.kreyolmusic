@@ -93,6 +93,7 @@
     }
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <script src="~/js/social.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </head>
 <body>
     <a class="skip" href="#main">@T("skip")</a>
@@ -114,9 +115,15 @@
                     </ul>
                 </details>
                 <a href="@SiteUrls.NewsList(lang)" aria-current="@Current("news")">@T("nav.news")</a>
+                <a href="@SiteUrls.Music(lang)" aria-current="@Current("music")">@T("nav.music")</a>
                 <a href="@SiteUrls.Artists(lang)" aria-current="@Current("artists")">@T("nav.artists")</a>
                 <a href="@SiteUrls.Events(lang)" aria-current="@Current("events")">@T("nav.events")</a>
+                <a class="nav-radio" href="@SiteUrls.Radio(lang)" aria-current="@Current("radio")"><span class="live-dot" aria-hidden="true"></span>@T("nav.radio")</a>
                 <a href="@SiteUrls.Community(lang)" aria-current="@Current("community")">@T("nav.community")</a>
+                <a class="nav-search" href="@SiteUrls.Search(lang)" aria-current="@Current("search")" title="@T("nav.search")">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+                    <span class="nav-search-label">@T("nav.search")</span>
+                </a>
                 @if (User.IsInRole("moderator") || User.IsInRole("admin"))
                 {
                     <a href="@SiteUrls.Moderation(lang)" aria-current="@Current("moderation")">@T("nav.moderation")</a>
@@ -149,6 +156,12 @@
     <footer class="site-footer">
         <div class="wrap">
             <p><strong>KREYOL MUSIC</strong> · @T("footer.tagline")</p>
+            <p class="footer-links">
+                <a href="@SiteUrls.About(lang)">@T("nav.about")</a>
+                <a href="@SiteUrls.Radio(lang)">@T("nav.radio")</a>
+                <a href="@SiteUrls.Shows(lang)">@T("nav.shows")</a>
+                <a href="@SiteUrls.Search(lang)">@T("nav.search")</a>
+            </p>
             <p>© @DateTime.UtcNow.Year Kreyol Music</p>
         </div>
     </footer>
