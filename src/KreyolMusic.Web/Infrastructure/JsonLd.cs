@@ -42,4 +42,18 @@ public static class JsonLd
             ["publisher"] = new Dictionary<string, object?> { ["@id"] = OrgId },
             ["mainEntityOfPage"] = canonicalUrl,
         }, Options);
+
+    /// <summary>Person for a solo artist, MusicGroup for a band or group.</summary>
+    public static string Artist(KreyolMusic.Core.Content.Artist a, string canonicalUrl, string? imageUrl, string? description) =>
+        JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = a.IsGroup ? "MusicGroup" : "Person",
+            ["name"] = a.Name,
+            ["url"] = canonicalUrl,
+            ["image"] = imageUrl,
+            ["description"] = description,
+            ["jobTitle"] = a.IsGroup || a.Roles.Count == 0 ? null : a.Roles[0],
+            ["sameAs"] = a.Links.Count == 0 ? null : a.Links.Values.ToArray(),
+        }, Options);
 }

@@ -1,0 +1,79 @@
+@page "/{lang:lang}/artists"
+@model KreyolMusic.Web.Pages.Artists.IndexModel
+@inject StorageOptions Storage
+@{
+    var lang = Model.Lang;
+    var r = Model.Results;
+    var flag = Model.Site is null ? null : MediaUrls.Resolve(Storage, Model.Site.FlagPath);
+}
+<section class="artists">
+    @if (Model.Site is not null || Model.Role is not null)
+    {
+        <p class="crumbs">
+            <a href="@SiteUrls.Artists(lang)">@Model.T("artists.title")</a>
+            @if (Model.Site is not null && Model.Role is not null) { <a href="@Model.ListUrl()">@Model.Site.Name.Trim()</a> }
+        </p>
+    }
+    <h1 class="page-title">
+        @if (flag is not null) { <img class="flag" src="@flag" alt="" width="32" height="32" /> }
+        @Model.Heading
+    </h1>
+    <p class="lead">@Model.T("artists.lead")</p>
+
+    @if (Model.Roles.Count > 0)
+    {
+        <nav class="chips" aria-label="@Model.T("artists.types")">
+            <a href="@Model.ListUrl()" aria-current="@(Model.Role is null ? "page" : null)">@Model.T("news.all")</a>
+            @foreach (var role in Model.Roles)
+            {
+                <a href="@Model.ListUrl(role.RoleId)" aria-current="@(Model.Role?.RoleId == role.RoleId ? "page" : null)">@role.Title <span class="count">@role.ArtistCount</span></a>
+            }
+        </nav>
+    }
+
+    <form class="news-search" method="get" action="@Model.ListUrl(Model.Role?.RoleId)" role="search">
+        <label class="visually-hidden" for="artist-q">@Model.T("artists.search")</label>
+        <input id="artist-q" type="search" name="q" value="@Model.Search" maxlength="@NewsListQuery.MaxSearchLength" placeholder="@Model.T("artists.search")" />
+        <button type="submit" class="secondary">@Model.T("news.searchButton")</button>
+    </form>
+
+    <p class="results-count">@Model.T("artists.results", r.Total)</p>
+    @if (r.Items.Count == 0)
+    {
+        <p class="empty">@Model.T("artists.empty")</p>
+    }
+    else
+    {
+        <ul class="artist-grid">
+            @foreach (var a in r.Items)
+            {
+                var img = MediaUrls.Resolve(Storage, a.ImagePath);
+                var site = Model.Site is null ? Model.Sites.FirstOrDefault(s => s.SiteId == a.SiteId) : null;
+                <li>
+                    <a href="@SiteUrls.Artist(lang, a.ArtistId, a.Slug)">
+                        @if (img is not null)
+                        {
+                            <img src="@img" alt="" loading="lazy" width="240" height="240" />
+                        }
+                        else
+                        {
+                            <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(a.Name)</span>
+                        }
+                        <strong>@a.Name</strong>
+                        <span class="role">@(a.RoleTitle ?? Model.T("artists.artist"))</span>
+                        @if (site is not null) { <span class="culture">@site.Name.Trim()</span> }
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+
+    @if (r.PageCount > 1)
+    {
+        <nav class="pager" aria-label="@Model.T("news.pages")">
+            @if (r.HasNewer) { <a class="button secondary" rel="prev" href="@Model.PageUrl(r.Page - 1)">← @Model.T("artists.previous")</a> }
+            <span>@Model.T("news.page", r.Page, r.PageCount)</span>
+            @if (r.HasOlder) { <a class="button secondary" rel="next" href="@Model.PageUrl(r.Page + 1)">@Model.T("artists.next") →</a> }
+        </nav>
+    }
+</section>

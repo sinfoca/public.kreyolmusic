@@ -32,3 +32,26 @@ create table if not exists public.tevent (event_id bigint primary key, site_id s
 create table if not exists public.tevent_localized (el_id bigserial primary key, site_id smallint, event_id bigint,
   el_lang text, el_title text, el_short_description text, el_description text, el_action_text text,
   created_at timestamptz default now(), is_original_version boolean);
+create table if not exists public.tartist (artist_id smallint primary key, site_id integer, artist_name varchar,
+  artist_created_at timestamptz, artist_is_solo boolean, artist_img_url text, artist_desc text, created_at timestamp,
+  artist_type varchar, artist_status text, artist_position text, artist_action_url text, artist_spotify_url text,
+  artist_youtube_url text, artist_applepodcast_url text, artist_instagram_url text, artist_facebook_url text,
+  artist_tiktok_url text, artist_x_url text, artist_website_url text, artist_subtype text,
+  artist_collaborating boolean, artist_linkedin text);
+create table if not exists public.tartist_localized (al_id smallserial primary key, artist_id smallint, al_lang text,
+  al_description text, created_at timestamptz default now(), is_original_version boolean);
+create table if not exists public.tartistrole (ar_id bigint primary key, ar_status text, ar_key text,
+  created_at timestamptz default now(), ar_is_staff boolean, ar_title text, ar_order smallint);
+create table if not exists public.tartistrole_localized (arl_id bigserial primary key, arl_lang text, arl_title text,
+  created_at timestamptz default now(), ar_id bigint);
+create table if not exists public.tartistrolelink (arlink_id bigserial primary key, artist_id bigint, ar_id bigint,
+  arlink_status text, created_at timestamptz default now(), arlink_is_primary boolean);
+create table if not exists public.trelease (release_id bigint primary key, site_id smallint, release_status varchar,
+  release_type varchar, release_title varchar, release_desc text, release_cover_url text, release_date date,
+  created_at timestamptz default now(), release_key text, label_id bigint, release_primary_url text, release_order integer,
+  release_featuring_start_date date, release_featuring_end_date date);
+create table if not exists public.ttrack (track_id integer primary key, release_id integer, site_id integer,
+  track_title varchar, track_duration_seconds integer, created_at timestamp, track_external_platform_url1 text,
+  track_status text);
+create table if not exists public.ttrackartist (ta_id bigserial primary key, track_id integer, artist_id integer,
+  ta_desc text, created_at timestamptz default now(), is_featured boolean);

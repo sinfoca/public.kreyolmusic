@@ -35,6 +35,7 @@ builder.Services.AddSingleton(_ =>
 });
 builder.Services.AddSingleton<IContentRepository, NpgsqlContentRepository>();
 builder.Services.AddSingleton<IEventRepository, NpgsqlEventRepository>();
+builder.Services.AddSingleton<IArtistRepository, NpgsqlArtistRepository>();
 builder.Services.AddSingleton<IFanStore, NpgsqlFanStore>();
 builder.Services.AddSingleton<ISocialStore, NpgsqlSocialStore>();
 builder.Services.AddScoped<SocialService>();
@@ -111,6 +112,12 @@ builder.Services.AddRazorPages(o =>
     // A culture's events: /{siteId}/{lang}/events
     o.Conventions.AddPageRoute("/Events/Index", "{siteId:int:min(1)}/{lang:lang}/events");
     // News lists: every culture, or one; narrowed by category, then subcategory.
+    // Artists: legacy /artists and /artists/{id}, one culture, and by type.
+    o.Conventions.AddPageRoute("/Artists/Index", "artists");
+    o.Conventions.AddPageRoute("/Artists/Profile", "artists/{id:int}");
+    o.Conventions.AddPageRoute("/Artists/Index", "{siteId:int:min(1)}/{lang:lang}/artists");
+    o.Conventions.AddPageRoute("/Artists/Index", "{lang:lang}/artists/type/{roleId:int}");
+    o.Conventions.AddPageRoute("/Artists/Index", "{siteId:int:min(1)}/{lang:lang}/artists/type/{roleId:int}");
     // (/{lang}/news itself is the page's own @page route.)
     o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
     foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })

@@ -1,0 +1,12 @@
+@model (ArtistSong Song, System.Globalization.CultureInfo Culture, string AlsoOn)
+@{
+    var first = Model.Song.Releases[0];
+}
+<li>
+    <strong>@Model.Song.Title</strong>
+    <span class="release">@first.Title@if (first.ReleaseDate is not null) {<text> · @first.ReleaseDate.Value.Year</text>}</span>
+    @if (Model.Song.Releases.Count > 1)
+    {
+        <span class="also">@Model.AlsoOn @string.Join(", ", Model.Song.Releases.Skip(1).Select(r => r.Title))</span>
+    }
+</li>

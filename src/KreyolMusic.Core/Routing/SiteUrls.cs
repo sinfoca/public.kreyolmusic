@@ -35,6 +35,14 @@ public static class SiteUrls
         siteId == GlobalSiteId ? $"/{lang}/events" : $"/{siteId}/{lang}/events";
     public static string Event(string lang, long eventId, string slug) => $"/{lang}/events/{eventId}/{slug}";
 
+    /// <summary>/{lang}/artists or /{siteId}/{lang}/artists, optionally /type/{roleId}.</summary>
+    public static string Artists(string lang, int siteId = GlobalSiteId, int? roleId = null)
+    {
+        var path = siteId == GlobalSiteId ? $"/{lang}/artists" : $"/{siteId}/{lang}/artists";
+        return roleId is null ? path : path + $"/type/{roleId}";
+    }
+    public static string Artist(string lang, int artistId, string slug) => $"/{lang}/artists/{artistId}/{slug}";
+
     public static string Community(string lang) => $"/{lang}/community";
     public static string Thread(string lang, long threadId, string slug) => $"/{lang}/community/{threadId}/{slug}";
 

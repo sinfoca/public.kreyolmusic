@@ -12,5 +12,6 @@
 <partial name="_ArticleList" model="(Model.Latest, Model.Lang, (IReadOnlyList<Site>)new[] { Model.Site })" />
 <p class="actions">
     <a class="button" href="@SiteUrls.NewsList(Model.Lang, Model.Site.SiteId)">@Model.T("news.allNews") →</a>
+    <a class="button secondary" href="@SiteUrls.Artists(Model.Lang, Model.Site.SiteId)">@Model.T("nav.artists") →</a>
     <a class="button secondary" href="@SiteUrls.Events(Model.Lang, Model.Site.SiteId)">@Model.T("nav.events") →</a>
 </p>

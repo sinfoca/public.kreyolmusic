@@ -1,4 +1,6 @@
-truncate public.tevent_localized, public.tevent, public.tnews_localized, public.tnews, public.tarticlesubcategory_localized,
+truncate public.ttrackartist, public.ttrack, public.trelease, public.tartistrolelink,
+  public.tartistrole_localized, public.tartistrole, public.tartist_localized, public.tartist,
+  public.tevent_localized, public.tevent, public.tnews_localized, public.tnews, public.tarticlesubcategory_localized,
   public.tarticlesubcategory, public.tarticlecategory_localized, public.tarticlecategory,
   public.tprofile, public.tsite cascade;
 
@@ -59,3 +61,33 @@ insert into public.tevent_localized (event_id, el_lang, el_title, el_short_descr
   (57, 'fr', 'Bataille de Vertières', 'La victoire finale.', null, null, false),
   (3, 'en', 'Creole Heritage Month', 'Pending review', null, null, true),
   (6, 'en', 'Deleted show', null, null, null, true);
+
+-- Artists. Public = active + collaborating + no staff role.
+insert into public.tartistrole (ar_id, ar_status, ar_key, ar_is_staff, ar_title, ar_order) values
+  (1, 'active', 'singer', false, 'Singer', 1), (5, 'active', 'band', false, 'Band', 2),
+  (6, 'active', E'rapper\n', false, 'Rapper', 3), (14, 'active', 'president ', true, 'Founder & President', 0);
+insert into public.tartistrole_localized (arl_lang, arl_title, ar_id) values
+  ('fr', 'Chanteur', 1), ('fr', 'Groupe musical', 5), ('zh', '歌手', 1);
+insert into public.tartist (artist_id, site_id, artist_name, artist_img_url, artist_type, artist_status, artist_position,
+  artist_collaborating, artist_is_solo, artist_spotify_url, artist_youtube_url, artist_instagram_url, artist_website_url, artist_desc) values
+  (5, 1, 'DUG G', 'kreyolmusic/artists/dug_g1x1.jpg', 'musician', 'ac', 'Lead Vocal - Rapper', true, true,
+   'https://www.lasiasf.ca', 'https://youtube.com', 'https://www.instagram.com/dugg', 'https://www.lasiasf.ca', null),
+  (6, 1, 'DIXIE BAND', null, 'band', 'ac', null, true, false, null, null, null, null, null),
+  (7, 5, 'Woklo', null, null, 'ac', null, true, true, null, null, null, null, 'Plain text bio.
+
+Second paragraph.'),
+  (8, 1, 'Hidden Artist', null, null, 'ac', null, false, true, null, null, null, null, null),
+  (3, 0, 'JEFF WAINWRIGHT', null, 'president', 'ac', 'owner', true, false, null, null, null, null, null),
+  (9, 1, 'Inactive Artist', null, null, 'in', null, true, true, null, null, null, null, null);
+insert into public.tartistrolelink (artist_id, ar_id, arlink_status, arlink_is_primary) values
+  (5, 1, 'active', true), (6, 5, 'active', true), (3, 14, 'active', true), (8, 1, 'active', true);
+insert into public.tartist_localized (artist_id, al_lang, al_description, is_original_version) values
+  (5, 'en', '<p>DUG&nbsp;G&nbsp;was&nbsp;born&nbsp;in&nbsp;Port-de-Paix.</p>', true),
+  (5, 'fr', '<p>DUG&nbsp;G&nbsp;est&nbsp;né&nbsp;à&nbsp;Port-de-Paix.</p><script>alert(1)</script>', false);
+insert into public.trelease (release_id, site_id, release_status, release_title, release_date) values
+  (127, 1, 'ac', 'Kreyol Music 25th Year Vol 2', '2024-05-01'), (100, 1, 'ac', 'POU 2022', '2022-01-01'),
+  (90, 1, 'pe', 'Pending release', '2025-01-01');
+insert into public.ttrack (track_id, release_id, site_id, track_title, track_status) values
+  (1161, 127, 1, 'POU 2022', 'ac'), (1001, 100, 1, 'POU 2022 ', 'ac'), (1002, 100, 1, '2 LAWON', 'ac'),
+  (1003, 90, 1, 'Unreleased song', 'ac'), (1004, 100, 1, 'Removed song', 're');
+insert into public.ttrackartist (track_id, artist_id) values (1161, 5), (1001, 5), (1002, 5), (1003, 5), (1004, 5);

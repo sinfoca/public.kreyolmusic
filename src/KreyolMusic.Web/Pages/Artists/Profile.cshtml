@@ -1,0 +1,88 @@
+@page "/{lang:lang}/artists/{id:int}/{slug?}"
+@model KreyolMusic.Web.Pages.Artists.ProfileModel
+@inject StorageOptions Storage
+@{
+    var a = Model.Artist;
+    var lang = Model.Lang;
+    var img = MediaUrls.Resolve(Storage, a.ImagePath);
+    var flag = Model.Site is null ? null : MediaUrls.Resolve(Storage, Model.Site.FlagPath);
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
+    var alsoOn = Model.T("artists.alsoOn");
+}
+<article class="artist-profile">
+    <p class="crumbs">
+        <a href="@SiteUrls.Artists(lang)">@Model.T("artists.title")</a>
+        @if (Model.Site is not null) { <a href="@SiteUrls.Artists(lang, Model.Site.SiteId)">@Model.Site.Name.Trim()</a> }
+    </p>
+    <header class="artist-head">
+        @if (img is not null)
+        {
+            <img class="artist-photo" src="@img" alt="@a.Name" width="320" height="320" fetchpriority="high" />
+        }
+        else
+        {
+            <span class="artist-photo initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(a.Name)</span>
+        }
+        <div>
+            <h1>@a.Name</h1>
+            <p class="roles">
+                @foreach (var role in (a.Roles.Count > 0 ? a.Roles : new[] { Model.T("artists.artist") }))
+                {
+                    <span class="tag">@role</span>
+                }
+                @if (Model.Site is not null)
+                {
+                    <a class="culture" href="@SiteUrls.CultureHome(Model.Site.SiteId, lang)">@if (flag is not null) { <img src="@flag" alt="" width="14" height="10" /> }@Model.Site.Name.Trim()</a>
+                }
+            </p>
+            @if (!string.IsNullOrWhiteSpace(a.Position)) { <p class="position">@a.Position</p> }
+            @if (a.Links.Count > 0)
+            {
+                <p class="artist-links" aria-label="@Model.T("artists.links")">
+                    @foreach (var (name, url) in a.Links)
+                    {
+                        <a href="@url" rel="noopener noreferrer" target="_blank">@name</a>
+                    }
+                </p>
+            }
+        </div>
+    </header>
+
+    @if (Model.SafeBio is not null)
+    {
+        <section class="bio">
+            <h2>@Model.T("artists.bio")</h2>
+            @if (Model.BioIsFallback)
+            {
+                <p class="notice">@Model.T("artists.bioNotTranslated", Languages.NativeName(lang), Languages.NativeName(a.BioLang!))</p>
+            }
+            <div class="body" lang="@(a.BioLang ?? "")">@Html.Raw(Model.SafeBio)</div>
+        </section>
+    }
+
+    @if (a.Songs.Count > 0)
+    {
+        <section class="songs">
+            <h2>@Model.T("artists.songs") <span class="count">@a.Songs.Count</span></h2>
+            <ol class="song-list">
+                @foreach (var song in a.Songs.Take(ProfileModel.SongsShown))
+                {
+                    <partial name="_Song" model="(song, culture, alsoOn)" />
+                }
+            </ol>
+            @if (a.Songs.Count > ProfileModel.SongsShown)
+            {
+                <details>
+                    <summary>@Model.T("artists.moreSongs", a.Songs.Count - ProfileModel.SongsShown)</summary>
+                    <ol class="song-list" start="@(ProfileModel.SongsShown + 1)">
+                        @foreach (var song in a.Songs.Skip(ProfileModel.SongsShown))
+                        {
+                            <partial name="_Song" model="(song, culture, alsoOn)" />
+                        }
+                    </ol>
+                </details>
+            }
+        </section>
+    }
+</article>
+<p><a href="@SiteUrls.Artists(lang, Model.Site?.SiteId ?? 0)">← @Model.T("artists.back")</a></p>
