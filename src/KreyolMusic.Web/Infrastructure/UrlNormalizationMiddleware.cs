@@ -9,7 +9,7 @@ namespace KreyolMusic.Web.Infrastructure;
 /// Also remembers the language of the URL in the lang_current cookie.</summary>
 public sealed partial class UrlNormalizationMiddleware(RequestDelegate next, SiteRegistry sites)
 {
-    private static readonly string[] SkipPrefixes = ["/css/", "/js/", "/img/", "/favicon", "/robots.txt", "/health"];
+    private static readonly string[] SkipPrefixes = ["/css/", "/js/", "/img/", "/favicon", "/robots.txt", "/health", "/sitemap", "/news-sitemap"];
 
     public async Task InvokeAsync(HttpContext ctx)
     {

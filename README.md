@@ -60,6 +60,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - An article URL with a wrong or missing slug redirects (301) to the canonical one, so `/en/news/1538` always works.
 - News lists page with `?page=2` and search with `?q=`. A subcategory under the wrong category redirects (301) to the right one; unknown or inactive cultures, categories and subcategories are a 404. Query filters such as `/en/news?culture=1&category=3` redirect to the path form.
 - The artist directory shows public artists only: active, marked as collaborating, and without a staff role. Platform links show only when they point at a real page on that platform, so placeholder links stay hidden. `/artists?type=band&site=6` and `/artists/{id}` redirect to the new addresses.
+- `/sitemap.xml` is an index of `/sitemaps/{pages|articles|events|artists}-{n}.xml` (10,000 URLs per file) and `/news-sitemap.xml` (Google News: the last two days). Every URL lists its translations with `xhtml:link`; only translated languages are listed for articles and events. Built from the database and cached for an hour. robots.txt points at it.
 - Old URLs `/news/{id}`, `/events/{id}` and `/cultures/{key}` redirect (301) to the new ones.
 - `zh` and `ja` article URLs use the English slug.
 - A missing translation shows the original text with a notice; its canonical URL points to the original language.

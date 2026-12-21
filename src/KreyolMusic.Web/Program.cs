@@ -36,6 +36,8 @@ builder.Services.AddSingleton(_ =>
 builder.Services.AddSingleton<IContentRepository, NpgsqlContentRepository>();
 builder.Services.AddSingleton<IEventRepository, NpgsqlEventRepository>();
 builder.Services.AddSingleton<IArtistRepository, NpgsqlArtistRepository>();
+builder.Services.AddSingleton<ISitemapSource, NpgsqlSitemapSource>();
+builder.Services.AddSingleton<Sitemaps>();
 builder.Services.AddSingleton<IFanStore, NpgsqlFanStore>();
 builder.Services.AddSingleton<ISocialStore, NpgsqlSocialStore>();
 builder.Services.AddScoped<SocialService>();
@@ -168,8 +170,16 @@ app.UseAuthorization();
 
 app.MapHealthChecks("/health");
 app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
-    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /api/\n",
+    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /api/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
     "text/plain"));
+// Sitemaps: an index, section files (split every 10,000 URLs) and the Google News sitemap.
+const string XmlType = "application/xml; charset=utf-8";
+app.MapGet("/sitemap.xml", async (Sitemaps maps, CancellationToken ct) =>
+    Results.Text(await maps.IndexAsync(ct), XmlType));
+app.MapGet("/sitemaps/{section:regex(^[a-z]+$)}-{part:int}.xml", async (string section, int part, Sitemaps maps, CancellationToken ct) =>
+    await maps.SectionAsync(section, part, ct) is { } xml ? Results.Text(xml, XmlType) : Results.NotFound());
+app.MapGet("/news-sitemap.xml", async (Sitemaps maps, CancellationToken ct) =>
+    Results.Text(await maps.NewsAsync(ct), XmlType));
 app.MapGet("/error", () => Results.Problem(statusCode: 500));
 
 // Live updates: approved comments and reaction counts for one article, event or thread.

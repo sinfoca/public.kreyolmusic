@@ -6,7 +6,7 @@ namespace KreyolMusic.Core.Content;
 /// a Kreyol Music staff profile (staff roles have ar_is_staff). That matches the live site's 116 artists.</summary>
 public sealed class NpgsqlArtistRepository(NpgsqlDataSource db) : IArtistRepository
 {
-    private const string PublicArtist = """
+    internal const string PublicArtist = """
         a.artist_status = 'ac' and coalesce(a.artist_collaborating, false)
         and not exists (select 1 from public.tartistrolelink sl join public.tartistrole sr on sr.ar_id = sl.ar_id
                         where sl.artist_id = a.artist_id and sl.arlink_status = 'active' and coalesce(sr.ar_is_staff, false))
