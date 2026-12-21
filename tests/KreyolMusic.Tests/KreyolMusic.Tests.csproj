@@ -29,6 +29,8 @@
     <None Include="Database\*.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\001_fans_schema.sql" Link="Database\001_fans_schema.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\002_social.sql" Link="Database\002_social.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\003_functions.sql" Link="Database\003_functions.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\public\001_public_functions.sql" Link="Database\001_public_functions.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

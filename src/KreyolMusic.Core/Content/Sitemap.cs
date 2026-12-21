@@ -1,5 +1,6 @@
 using KreyolMusic.Core.Routing;
 using Npgsql;
+using static KreyolMusic.Core.Data.DbFunction;
 
 namespace KreyolMusic.Core.Content;
 
@@ -19,31 +20,15 @@ public interface ISitemapSource
 
 public sealed class NpgsqlSitemapSource(NpgsqlDataSource db) : ISitemapSource
 {
-    public Task<IReadOnlyList<SitemapItem>> GetArticlesAsync(CancellationToken ct = default) => ReadTranslatedAsync("""
-        select n.news_id::bigint, n.published_at, l.nl_lang, btrim(l.nl_title), coalesce(l.is_original_text, false)
-        from public.tnews n
-        join public.tnews_localized l on l.news_id = n.news_id and nullif(btrim(l.nl_title), '') is not null
-        where n.news_status = 'published' and n.review_status = 'published'
-        order by n.published_at desc nulls last, n.news_id desc, l.nl_id
-        """, ArticleAssembler.SlugFor, ct);
+    public Task<IReadOnlyList<SitemapItem>> GetArticlesAsync(CancellationToken ct = default) =>
+        ReadTranslatedAsync("public.fn_public_sitemap_news_list", ArticleAssembler.SlugFor, ct);
 
-    public Task<IReadOnlyList<SitemapItem>> GetEventsAsync(CancellationToken ct = default) => ReadTranslatedAsync($"""
-        select e.event_id::bigint, null::timestamptz, l.el_lang, btrim(l.el_title), coalesce(l.is_original_version, false)
-        from public.tevent e
-        join public.tevent_localized l on l.event_id = e.event_id and nullif(btrim(l.el_title), '') is not null
-        where {NpgsqlEventRepository.Visible}
-        order by e.event_date_start desc nulls last, e.event_id desc, l.el_id
-        """, EventSlugs.For, ct);
+    public Task<IReadOnlyList<SitemapItem>> GetEventsAsync(CancellationToken ct = default) =>
+        ReadTranslatedAsync("public.fn_public_sitemap_event_list", EventSlugs.For, ct);
 
     public async Task<IReadOnlyList<SitemapItem>> GetArtistsAsync(CancellationToken ct = default)
     {
-        var sql = $"""
-            select a.artist_id::bigint, btrim(a.artist_name)
-            from public.tartist a
-            where {NpgsqlArtistRepository.PublicArtist}
-            order by a.artist_id
-            """;
-        await using var cmd = db.CreateCommand(sql);
+        await using var cmd = Call(db, "public.fn_public_sitemap_artist_list");
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<SitemapItem>();
         while (await r.ReadAsync(ct))
@@ -56,10 +41,10 @@ public sealed class NpgsqlSitemapSource(NpgsqlDataSource db) : ISitemapSource
         return list;
     }
 
-    private async Task<IReadOnlyList<SitemapItem>> ReadTranslatedAsync(string sql,
+    private async Task<IReadOnlyList<SitemapItem>> ReadTranslatedAsync(string function,
         Func<string, string, string?, string> slugFor, CancellationToken ct)
     {
-        await using var cmd = db.CreateCommand(sql);
+        await using var cmd = Call(db, function);
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var rows = new List<(long Id, DateTimeOffset? At, string Lang, string Title, bool Original)>();
         while (await r.ReadAsync(ct))

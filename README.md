@@ -26,7 +26,8 @@ so pages make no third-party requests.
 src/KreyolMusic.Core     Routing rules, content queries, fan sign-in logic, email sending
 src/KreyolMusic.Web      Razor Pages site, middleware, authentication handler
 tests/KreyolMusic.Tests  Unit tests and integration tests (integration tests need a throwaway Postgres)
-database/fans            SQL for the fan portal tables (schema "fans")
+database/public          fn_public_ read functions for the public site (schema "public")
+database/fans            Fan portal tables and their fn_public_fan_ / fn_public_social_ functions (schema "fans")
 deploy                   systemd unit, nginx site, example secrets file
 docs                     Translation notes
 ```
@@ -171,9 +172,22 @@ stub tables and the `fans` schema in it. Never point it at production.
 
 ### Database setup (one time, needs the owner's approval)
 
+The app contains **no inline SQL**. Every read and write is a call to a database function whose name
+starts with `fn_public_` (`DbFunction.Call` in `src/KreyolMusic.Core/Data` refuses any other name, and a
+test fails the build if SQL text appears anywhere else in `src`). The functions are `security definer`
+with an empty `search_path`, so the web role needs no rights on the tables themselves.
+
 1. Apply `database/fans/001_fans_schema.sql`, then `database/fans/002_social.sql` (additive: they only
    create the `fans` schema and its tables; each is safe to run twice).
-2. Create the `kreyol_web` role with the grants listed at the bottom of both files, and use it in the
-   connection string. It can read the public content tables and write only to the fan tables.
+2. Create the web role:
+   ```sql
+   create role kreyol_web login password '<long random password>';
+   grant usage on schema public, fans to kreyol_web;
+   ```
+3. Apply `database/public/001_public_functions.sql` and `database/fans/003_functions.sql`. Each ends by
+   revoking the functions from `public`, `anon` and `authenticated` (so they are not reachable through
+   the Supabase REST API) and granting `execute` to `kreyol_web`. Safe to run again after any change.
+4. Use `kreyol_web` in `ConnectionStrings__Kreyol`.
 
+The `.down.sql` files next to each function file drop those functions only.
 `database/fans/001_fans_schema.down.sql` removes the fan schema and **all fan accounts**.
