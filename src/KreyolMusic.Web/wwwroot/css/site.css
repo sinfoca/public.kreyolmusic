@@ -456,3 +456,37 @@ body.radio-popup h1 { color: #fff; margin: 0 0 var(--space-3); }
 @media (max-width: 560px) {
   .photo-grid, .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 }
+
+/* Shows */
+.show-list { list-style: none; padding: 0; margin: var(--space-5) 0 0; display: grid; gap: var(--space-5); }
+.show-list li { display: flex; gap: var(--space-5); align-items: flex-start; padding: var(--space-4); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.show-list h2 { margin: var(--space-2) 0; font-size: var(--text-lg); }
+.show-list h2 a { color: inherit; text-decoration: none; }
+.show-list h2 a:hover { text-decoration: underline; }
+.show-cover img, .show-cover .initials { width: 160px; height: 160px; border-radius: var(--radius-md); object-fit: cover; display: block; }
+.show-cover .initials, .host-card .initials { display: grid; place-items: center; background: var(--color-primary); color: #fff; font-size: 2rem; }
+.show-list .meta, .show-page .meta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.show-list .kind, .show-page .kind { color: var(--color-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.show-list .summary { margin: 0; }
+.show-list .count { margin: var(--space-2) 0 0; font-size: var(--text-sm); font-weight: 600; }
+.show-hero { display: flex; gap: var(--space-6); align-items: flex-end; margin: var(--space-4) 0 var(--space-6); }
+.show-hero-cover { width: 240px; height: 240px; object-fit: cover; border-radius: var(--radius-lg); flex: none; background: var(--color-surface-soft); }
+.culture-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--radius-pill);
+  background: var(--color-surface-soft); font-weight: 600; text-decoration: none; }
+.show-about { max-width: 48rem; font-size: var(--text-lg); }
+.episodes { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-5); }
+.episodes li { padding: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.episodes h3 { margin: var(--space-2) 0; }
+.episodes audio { width: 100%; max-width: 32rem; }
+.episodes .video { max-width: 40rem; border-radius: var(--radius-md); overflow: hidden; background: #000; }
+.show-page h2 .count, section[aria-labelledby="show-episodes"] h2 .count { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-text-muted); font-weight: 400; letter-spacing: 0; margin-left: var(--space-2); }
+.host-card { display: flex; gap: var(--space-4); align-items: center; }
+.host-card img, .host-card .initials { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+.host-card p { margin: var(--space-1) 0 0; color: var(--color-text-muted); }
+@media (max-width: 560px) {
+  .show-list li { flex-direction: column; }
+  .show-cover img, .show-cover .initials { width: 100%; height: auto; aspect-ratio: 1; }
+  .show-hero { flex-direction: column; align-items: flex-start; }
+  .show-hero-cover { width: 100%; height: auto; aspect-ratio: 1; }
+}

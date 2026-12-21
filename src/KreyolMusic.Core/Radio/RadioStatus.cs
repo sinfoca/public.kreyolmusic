@@ -16,9 +16,6 @@ public sealed class RadioOptions
 
     public string? AppleAppUrl { get; set; } = "https://apps.apple.com/ca/app/kreyol-music/id6754980291";
     public string? GooglePlayUrl { get; set; } = "https://play.google.com/store/apps/details?id=com.kreyolmusic.radio";
-
-    /// <summary>scheme://host:port of the stream, for the Content-Security-Policy media-src.</summary>
-    public string StreamOrigin => new Uri(StreamUrl).GetLeftPart(UriPartial.Authority);
 }
 
 /// <summary>What the station is doing now. Listeners is null when the server didn't say.</summary>

@@ -50,6 +50,11 @@ public static class SiteUrls
     public static string Release(string lang, long releaseId, string slug, int? track = null) =>
         $"/{lang}/music/releases/{releaseId}/{slug}" + (track is null ? "" : $"?track={track}");
 
+    /// <summary>/{lang}/shows, or one culture's: /{siteId}/{lang}/shows.</summary>
+    public static string Shows(string lang, int siteId = GlobalSiteId) =>
+        siteId == GlobalSiteId ? $"/{lang}/shows" : $"/{siteId}/{lang}/shows";
+    public static string Show(string lang, int showId, string slug) => $"/{lang}/shows/{showId}/{slug}";
+
     public static string About(string lang) => $"/{lang}/about";
 
     public static string Radio(string lang) => $"/{lang}/radio";
