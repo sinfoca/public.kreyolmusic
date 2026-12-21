@@ -76,9 +76,4 @@ revoke all on fans.thread, fans.comment, fans.reaction from public, anon, authen
 
 commit;
 
--- Grants for the web app role (run with the role setup in 001, once the role exists):
---   grant select, insert, update on fans.thread, fans.comment to kreyol_web;
---   grant select, insert, delete on fans.reaction to kreyol_web;
---
--- Make someone a moderator (they must have signed in once):
---   update fans.member set role = 'admin' where email = 'someone@example.com';
+-- The web app reaches these tables only through the fn_public_social_ functions in 003_functions.sql.

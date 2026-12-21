@@ -91,16 +91,10 @@ revoke all on all tables in schema fans from public, anon, authenticated;
 commit;
 
 -- Web app database role (run once, separately, replacing the password) ------------------------
--- The ASP.NET Core app should connect as this role, not as "postgres".
+-- The app connects as this role and only calls fn_public_ functions (database/public/001_public_functions.sql,
+-- database/fans/003_functions.sql); it has no rights on any table.
 --
 --   create role kreyol_web login password '<long random password>';
---   grant usage on schema public to kreyol_web;
---   grant select on public.tsite, public.tsite_localized, public.tnews, public.tnews_localized,
---         public.tarticlecategory, public.tarticlecategory_localized,
---         public.tarticlesubcategory, public.tarticlesubcategory_localized, public.tprofile
---         to kreyol_web;
---   grant usage on schema fans to kreyol_web;
---   grant select, insert, update on fans.member, fans.login_code, fans.refresh_token to kreyol_web;
---   grant insert on fans.audit_log to kreyol_web;
---   grant usage on all sequences in schema fans to kreyol_web;
---   alter role kreyol_web bypassrls;   -- or add explicit policies for kreyol_web instead
+--   grant usage on schema public, fans to kreyol_web;
+--
+-- Then apply the two function files; they grant execute to kreyol_web.

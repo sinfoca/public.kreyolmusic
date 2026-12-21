@@ -10,6 +10,8 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
         "script-src 'self'",
         "font-src 'self'",
         "connect-src 'self'",
+        // The radio stream and show episodes are hosted elsewhere (Fastcast4u, podcast hosts).
+        "media-src 'self' https:",
         "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
         "object-src 'none'",
         "base-uri 'self'",

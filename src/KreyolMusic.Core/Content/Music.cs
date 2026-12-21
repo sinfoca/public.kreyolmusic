@@ -1,6 +1,8 @@
 using System.Text.RegularExpressions;
 using KreyolMusic.Core.Routing;
 using Npgsql;
+using NpgsqlTypes;
+using static KreyolMusic.Core.Data.DbFunction;
 
 namespace KreyolMusic.Core.Content;
 
@@ -119,24 +121,17 @@ public interface IMusicRepository
         CancellationToken ct = default);
 
     Task<Release?> GetReleaseAsync(long releaseId, CancellationToken ct = default);
+
+    /// <summary>Public releases whose title, a track title or a credited artist contains the search text.</summary>
+    Task<IReadOnlyList<ReleaseSummary>> SearchReleasesAsync(string search, int limit, CancellationToken ct = default);
 }
 
 /// <summary>A release is public when it and its label are active ('ac'); tracks likewise.</summary>
 public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepository
 {
-    internal const string PublicRelease =
-        "rel.release_status = 'ac' and exists (select 1 from public.tlabel lb where lb.label_id = rel.label_id and lb.label_status = 'ac')";
-
     public async Task<IReadOnlyList<Label>> GetLabelsAsync(CancellationToken ct = default)
     {
-        const string sql = $"""
-            select l.label_id, btrim(l.label_name), l.label_desc, l.label_logo_url,
-                   (select count(*) from public.trelease rel where rel.label_id = l.label_id and {PublicRelease})
-            from public.tlabel l
-            where l.label_status = 'ac'
-            order by l.label_order nulls last, l.label_id
-            """;
-        await using var cmd = db.CreateCommand(sql);
+        await using var cmd = Call(db, "public.fn_public_label_list");
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<Label>();
         while (await r.ReadAsync(ct))
@@ -147,22 +142,21 @@ public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepositor
     public async Task<IReadOnlyList<ReleaseSummary>> GetReleasesAsync(int labelId = 0, DateOnly? featuredOn = null,
         int limit = 500, CancellationToken ct = default)
     {
-        const string sql = $"""
-            select rel.release_id, rel.label_id::int, btrim(rel.release_title), rel.release_cover_url, rel.release_date
-            from public.trelease rel
-            where {PublicRelease}
-              and (@label = 0 or rel.label_id = @label)
-              and (not @featured or (rel.release_featuring_start_date <= @day and rel.release_featuring_end_date >= @day))
-            order by case when @featured then rel.release_featuring_start_date end desc nulls last,
-                     case when rel.release_date >= date '1900-01-01' then rel.release_date end desc nulls last,
-                     rel.release_id desc
-            limit @limit
-            """;
-        await using var cmd = db.CreateCommand(sql);
-        cmd.Parameters.AddWithValue("label", labelId);
-        cmd.Parameters.AddWithValue("featured", featuredOn is not null);
-        cmd.Parameters.AddWithValue("day", featuredOn ?? DateOnly.MinValue);
-        cmd.Parameters.AddWithValue("limit", limit);
+        // A null day means "not only featured releases".
+        await using var cmd = Call(db, "public.fn_public_release_list", P("p_label_id", labelId),
+            P("p_featured_on", NpgsqlDbType.Date, featuredOn), P("p_limit", limit));
+        return await ReadSummariesAsync(cmd, ct);
+    }
+
+    public async Task<IReadOnlyList<ReleaseSummary>> SearchReleasesAsync(string search, int limit, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "public.fn_public_release_search",
+            P("p_pattern", NewsTaxonomy.LikePattern(search)), P("p_limit", limit));
+        return await ReadSummariesAsync(cmd, ct);
+    }
+
+    private static async Task<IReadOnlyList<ReleaseSummary>> ReadSummariesAsync(NpgsqlCommand cmd, CancellationToken ct)
+    {
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<ReleaseSummary>();
         while (await r.ReadAsync(ct))
@@ -173,17 +167,10 @@ public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepositor
 
     public async Task<Release?> GetReleaseAsync(long releaseId, CancellationToken ct = default)
     {
-        const string sql = $"""
-            select rel.release_id, btrim(rel.release_title), rel.release_desc, rel.release_cover_url, rel.release_date,
-                   rel.release_primary_url, rel.label_id::int
-            from public.trelease rel
-            where rel.release_id = @id and {PublicRelease}
-            """;
         Release release;
         int labelId;
-        await using (var cmd = db.CreateCommand(sql))
+        await using (var cmd = Call(db, "public.fn_public_release_item", P("p_release_id", releaseId)))
         {
-            cmd.Parameters.AddWithValue("id", releaseId);
             await using var r = await cmd.ExecuteReaderAsync(ct);
             if (!await r.ReadAsync(ct)) return null;
             labelId = r.GetInt32(6);
@@ -201,17 +188,7 @@ public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepositor
         var label = (await GetLabelsAsync(ct)).First(l => l.LabelId == labelId);
 
         // Tracks in order, numbered; credited artists only when their profile is public.
-        var tracksSql = $"""
-            select t.track_id, btrim(t.track_title), t.track_duration_seconds, t.track_external_platform_url1,
-                   a.artist_id::int, btrim(a.artist_name), coalesce(ta.is_featured, false)
-            from public.ttrack t
-            left join public.ttrackartist ta on ta.track_id = t.track_id
-            left join public.tartist a on a.artist_id = ta.artist_id and {NpgsqlArtistRepository.PublicArtist}
-            where t.release_id = @id and t.track_status = 'ac' and btrim(coalesce(t.track_title, '')) <> ''
-            order by t.track_id, coalesce(ta.is_featured, false), ta.ta_id
-            """;
-        await using var tc = db.CreateCommand(tracksSql);
-        tc.Parameters.AddWithValue("id", releaseId);
+        await using var tc = Call(db, "public.fn_public_release_track_list", P("p_release_id", releaseId));
         await using var tr = await tc.ExecuteReaderAsync(ct);
         var tracks = new List<Track>();
         while (await tr.ReadAsync(ct))

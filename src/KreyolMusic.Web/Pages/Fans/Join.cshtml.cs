@@ -49,7 +49,7 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         var lang = Languages.IsSupported(PreferredLang) ? PreferredLang! : Lang;
         await store.CompleteProfileAsync(member.MemberId, name!, lang, site?.SiteId, time.GetUtcNow(), ct);
         var updated = await store.GetMemberByIdAsync(member.MemberId, ct);
-        cookies.Write(HttpContext, await auth.ReissueAsync(updated!, Request.Cookies[FanCookies.Refresh],
+        cookies.Write(HttpContext, await auth.ReissueAsync(updated!, cookies.CurrentRefreshToken(HttpContext),
             HttpContext.ClientIp(), HttpContext.UserAgent(), ct));
         return Redirect(SiteUrls.Account(lang));
     }
