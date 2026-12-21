@@ -61,13 +61,14 @@ jobs:
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - uses: azure/webapps-deploy@v3
+        id: deploy
         with:
           app-name: ${{ vars.AZURE_WEBAPP_NAME }}
           package: publish
       - name: Check the site answers
         run: |
           for i in 1 2 3 4 5 6; do
-            curl -fsS "https://${{ vars.AZURE_WEBAPP_NAME }}.azurewebsites.net/health" && exit 0
+            curl -fsS "${{ steps.deploy.outputs.webapp-url }}/health" && exit 0
             sleep 10
           done
           exit 1

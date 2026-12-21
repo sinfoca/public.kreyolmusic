@@ -12,6 +12,6 @@ Fans__CodePepper=
 Resend__ApiKey=
 
 # Let the default *.azurewebsites.net address answer too (health checks, first test before DNS).
-AllowedHosts=kreyolmusic.com;www.kreyolmusic.com;<app-name>.azurewebsites.net
+AllowedHosts=kreyolmusic.com;www.kreyolmusic.com;<default domain from the app's Overview page>
 
 ASPNETCORE_ENVIRONMENT=Production

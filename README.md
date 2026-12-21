@@ -199,7 +199,7 @@ One-time setup:
    - In GitHub, *Settings > Environments*, create `production`, and under *Settings > Secrets and
      variables > Actions > Variables* add `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`
      and `AZURE_WEBAPP_NAME`. The deploy job stays off until `AZURE_WEBAPP_NAME` is set.
-5. Push to `main` (or run the workflow by hand) and check `https://<app-name>.azurewebsites.net/health`.
+5. Push to `main` (or run the workflow by hand) and check `/health` on the app's default domain (shown on its *Overview* page).
 6. Add `kreyolmusic.com` and `www.kreyolmusic.com` under *Custom domains* with a free managed
    certificate, then point DNS at the app.
 
