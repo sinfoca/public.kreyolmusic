@@ -99,7 +99,7 @@ public sealed class EventPageTests : IAsyncLifetime
     public async Task Missing_translation_shows_original_and_points_canonical_to_it()
     {
         var html = await Html("/es/events/57/battle-of-vertieres");
-        Assert.Contains("is not yet available", html); // es UI falls back to English text
+        Assert.Contains("aún no está disponible", html); // the es UI text now has its own translation
         Assert.Contains("<link rel=\"canonical\" href=\"http://localhost:5162/en/events/57/battle-of-vertieres\"", html);
     }
 

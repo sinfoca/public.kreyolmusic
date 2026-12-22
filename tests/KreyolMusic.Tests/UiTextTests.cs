@@ -26,6 +26,7 @@ public class UiTextTests
         Assert.Equal("Sign in", UiText.Get("en", "nav.signin"));
         Assert.NotEqual("Sign in", UiText.Get("fr", "nav.signin"));
         Assert.Equal("By Ana", UiText.Format("en", "article.by", "Ana"));
+        Assert.Equal("Iniciar sesión", UiText.Get("es", "nav.signin"));
     }
 
     [Fact]
