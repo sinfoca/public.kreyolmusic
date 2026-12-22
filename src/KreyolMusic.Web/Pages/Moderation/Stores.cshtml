@@ -1,0 +1,48 @@
+@page "/{lang:lang}/moderation/stores"
+@model KreyolMusic.Web.Pages.Moderation.StoresModel
+@using KreyolMusic.Core.Market
+@{
+    var lang = Model.Lang;
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
+    string[] tabs = [StoreStatus.Pending, StoreStatus.Active, StoreStatus.Suspended];
+}
+<section class="moderation">
+    <h1 class="page-title">@Model.T("market.moderation")</h1>
+    <nav class="tabs" aria-label="@Model.T("moderation.title")">
+        <a href="@SiteUrls.Moderation(lang)">@Model.T("moderation.title")</a>
+        @foreach (var t in tabs)
+        {
+            <a href="@SiteUrls.StoreModeration(lang)?status=@t" aria-current="@(Model.Status == t ? "page" : null)">@Model.T("market.status." + t)</a>
+        }
+    </nav>
+    @if (Model.Items.Count == 0) { <p class="empty">@Model.T("moderation.empty")</p> }
+    <ul class="mod-items">
+        @foreach (var s in Model.Items)
+        {
+            <li class="mod-item" id="store-@s.StoreId">
+                <p class="title"><strong>@s.Name</strong> · @Model.CultureName(s.SiteId)</p>
+                <p class="meta">
+                    @s.OwnerName &lt;@s.OwnerEmail&gt;
+                    · <time datetime="@s.CreatedAt.ToString("O")">@s.CreatedAt.ToString("d MMM yyyy", culture)</time>
+                    @if (s.TrialEndsAt is { } t) { <span>· @Model.T("market.freeUntil", t.ToString("d MMM yyyy", culture))</span> }
+                    @if (s.PaidUntil is { } p) { <span>· @Model.T("market.paidUntil", p.ToString("d MMM yyyy", culture))</span> }
+                    · @Model.T("market.visits", s.ClickCount)
+                    · <a href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">@Model.T("moderation.view")</a>
+                </p>
+                <p class="text">@s.ShopUrl</p>
+                @if (s.Tagline is not null) { <p class="text">@s.Tagline</p> }
+                <form method="post" action="@SiteUrls.StoreModeration(lang)?handler=set&amp;tab=@Model.Status" asp-antiforgery="true">
+                    <input type="hidden" name="id" value="@s.StoreId" />
+                    @if (s.Status != StoreStatus.Active)
+                    {
+                        <button type="submit" name="status" value="active">@Model.T("market.approve")</button>
+                    }
+                    @if (s.Status != StoreStatus.Suspended)
+                    {
+                        <button type="submit" name="status" value="suspended" class="secondary">@Model.T("market.suspend")</button>
+                    }
+                </form>
+            </li>
+        }
+    </ul>
+</section>

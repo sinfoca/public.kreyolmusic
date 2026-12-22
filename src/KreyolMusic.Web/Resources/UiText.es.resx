@@ -1061,4 +1061,188 @@
     <value>Pódcast</value>
     <comment>Podcast</comment>
   </data>
+  <data name="nav.marketplace" xml:space="preserve">
+    <value>Tiendas</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="market.title" xml:space="preserve">
+    <value>Tiendas aliadas</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="market.cultureTitle" xml:space="preserve">
+    <value>{0} — tiendas</value>
+    <comment>{0} — stores</comment>
+  </data>
+  <data name="market.lead" xml:space="preserve">
+    <value>Tiendas de todo el mundo kreyol: moda, arte, música y más.</value>
+    <comment>Shops from across the Kreyol world: fashion, art, music and more.</comment>
+  </data>
+  <data name="market.open" xml:space="preserve">
+    <value>Abre tu tienda</value>
+    <comment>Open your store</comment>
+  </data>
+  <data name="market.offer" xml:space="preserve">
+    <value>Gratis durante 6 meses, luego 30 $ al mes.</value>
+    <comment>Free for 6 months, then $30 a month.</comment>
+  </data>
+  <data name="market.cultures" xml:space="preserve">
+    <value>Culturas</value>
+    <comment>Cultures</comment>
+  </data>
+  <data name="market.empty" xml:space="preserve">
+    <value>Aún no hay tiendas aquí.</value>
+    <comment>No stores here yet.</comment>
+  </data>
+  <data name="market.allCultures" xml:space="preserve">
+    <value>Todas las culturas</value>
+    <comment>All cultures</comment>
+  </data>
+  <data name="market.back" xml:space="preserve">
+    <value>Todas las tiendas</value>
+    <comment>All stores</comment>
+  </data>
+  <data name="market.notListed.pending" xml:space="preserve">
+    <value>Esta tienda está pendiente de aprobación. Por ahora solo tú y el equipo de Kreyol Music pueden verla.</value>
+    <comment>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+  </data>
+  <data name="market.notListed.active" xml:space="preserve">
+    <value>El periodo gratuito o pagado de esta tienda terminó, por eso está oculta al público.</value>
+    <comment>This store's free period or paid time is over, so it is hidden from the public.</comment>
+  </data>
+  <data name="market.notListed.suspended" xml:space="preserve">
+    <value>Esta tienda está suspendida y oculta al público. Contáctanos.</value>
+    <comment>This store is suspended and hidden from the public. Please contact us.</comment>
+  </data>
+  <data name="market.partner" xml:space="preserve">
+    <value>Tienda aliada</value>
+    <comment>Partner store</comment>
+  </data>
+  <data name="market.visit" xml:space="preserve">
+    <value>Visitar la tienda</value>
+    <comment>Visit store</comment>
+  </data>
+  <data name="market.mine" xml:space="preserve">
+    <value>Mis tiendas</value>
+    <comment>My stores</comment>
+  </data>
+  <data name="market.status.pending" xml:space="preserve">
+    <value>Pendiente de aprobación</value>
+    <comment>Waiting for approval</comment>
+  </data>
+  <data name="market.status.active" xml:space="preserve">
+    <value>Publicada</value>
+    <comment>Listed</comment>
+  </data>
+  <data name="market.status.suspended" xml:space="preserve">
+    <value>Suspendida</value>
+    <comment>Suspended</comment>
+  </data>
+  <data name="market.status.expired" xml:space="preserve">
+    <value>Oculta (periodo terminado)</value>
+    <comment>Hidden (time is over)</comment>
+  </data>
+  <data name="market.listedUntil" xml:space="preserve">
+    <value>publicada hasta el {0}</value>
+    <comment>listed until {0}</comment>
+  </data>
+  <data name="market.endedOn" xml:space="preserve">
+    <value>terminó el {0}</value>
+    <comment>ended on {0}</comment>
+  </data>
+  <data name="market.visits" xml:space="preserve">
+    <value>{0} visitas enviadas</value>
+    <comment>{0} visits sent</comment>
+  </data>
+  <data name="market.edit" xml:space="preserve">
+    <value>Editar tienda</value>
+    <comment>Edit store</comment>
+  </data>
+  <data name="market.noneYet" xml:space="preserve">
+    <value>Aún no tienes una tienda.</value>
+    <comment>You don't have a store yet.</comment>
+  </data>
+  <data name="market.created" xml:space="preserve">
+    <value>¡Gracias! Tu tienda aparecerá cuando un administrador la apruebe. Tus 6 meses gratis empiezan entonces.</value>
+    <comment>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</comment>
+  </data>
+  <data name="market.saved" xml:space="preserve">
+    <value>Tu tienda se guardó.</value>
+    <comment>Your store was saved.</comment>
+  </data>
+  <data name="market.tooMany" xml:space="preserve">
+    <value>Puedes tener hasta {0} tiendas.</value>
+    <comment>You can have up to {0} stores.</comment>
+  </data>
+  <data name="market.badName" xml:space="preserve">
+    <value>Dale a tu tienda un nombre de 2 a 80 caracteres.</value>
+    <comment>Please give your store a name of 2 to 80 characters.</comment>
+  </data>
+  <data name="market.badUrl" xml:space="preserve">
+    <value>Escribe la dirección completa de tu tienda, empezando por https://</value>
+    <comment>Please enter your shop's full address, starting with https://</comment>
+  </data>
+  <data name="market.badLogo" xml:space="preserve">
+    <value>El logotipo debe ser una imagen PNG, JPEG o WebP de 500 KB o menos.</value>
+    <comment>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</comment>
+  </data>
+  <data name="market.name" xml:space="preserve">
+    <value>Nombre de la tienda</value>
+    <comment>Store name</comment>
+  </data>
+  <data name="market.url" xml:space="preserve">
+    <value>Enlace a tu tienda</value>
+    <comment>Link to your shop</comment>
+  </data>
+  <data name="market.culture" xml:space="preserve">
+    <value>Cultura (opcional)</value>
+    <comment>Culture (optional)</comment>
+  </data>
+  <data name="market.tagline" xml:space="preserve">
+    <value>Descripción corta (una línea)</value>
+    <comment>Short description (one line)</comment>
+  </data>
+  <data name="market.description" xml:space="preserve">
+    <value>Sobre tu tienda</value>
+    <comment>About your store</comment>
+  </data>
+  <data name="market.logo" xml:space="preserve">
+    <value>Logotipo</value>
+    <comment>Logo</comment>
+  </data>
+  <data name="market.logoHint" xml:space="preserve">
+    <value>PNG, JPEG o WebP, cuadrado, 500 KB o menos.</value>
+    <comment>PNG, JPEG or WebP, square, 500 KB or less.</comment>
+  </data>
+  <data name="market.removeLogo" xml:space="preserve">
+    <value>Quitar el logotipo</value>
+    <comment>Remove the logo</comment>
+  </data>
+  <data name="market.submit" xml:space="preserve">
+    <value>Enviar para aprobación</value>
+    <comment>Send for approval</comment>
+  </data>
+  <data name="market.save" xml:space="preserve">
+    <value>Guardar</value>
+    <comment>Save</comment>
+  </data>
+  <data name="market.moderation" xml:space="preserve">
+    <value>Tiendas</value>
+    <comment>Stores</comment>
+  </data>
+  <data name="market.freeUntil" xml:space="preserve">
+    <value>gratis hasta el {0}</value>
+    <comment>free until {0}</comment>
+  </data>
+  <data name="market.paidUntil" xml:space="preserve">
+    <value>pagado hasta el {0}</value>
+    <comment>paid until {0}</comment>
+  </data>
+  <data name="market.approve" xml:space="preserve">
+    <value>Aprobar</value>
+    <comment>Approve</comment>
+  </data>
+  <data name="market.suspend" xml:space="preserve">
+    <value>Suspender</value>
+    <comment>Suspend</comment>
+  </data>
 </root>

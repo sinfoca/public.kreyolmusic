@@ -1,3 +1,4 @@
+using KreyolMusic.Core.Market;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using System.Threading.RateLimiting;
@@ -58,6 +59,8 @@ builder.Services.AddSingleton<IAboutRepository, NpgsqlAboutRepository>();
 builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();
 builder.Services.AddSingleton<IContributorRepository, NpgsqlContributorRepository>();
 builder.Services.AddSingleton<ICultureRepository, NpgsqlCultureRepository>();
+builder.Services.AddSingleton<IStoreRepository, NpgsqlStoreRepository>();
+builder.Services.AddScoped<MarketService>();
 builder.Services.AddHttpClient<IRadioStatusSource, ShoutcastStatusSource>(c => c.Timeout = TimeSpan.FromSeconds(4));
 
 // ---- Email --------------------------------------------------------------------------------
@@ -216,7 +219,7 @@ app.UseAuthorization();
 
 app.MapHealthChecks("/health");
 app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
-    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /api/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
+    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
     "text/plain"));
 // Sitemaps: an index, section files (split every 10,000 URLs) and the Google News sitemap.
 const string XmlType = "application/xml; charset=utf-8";
@@ -258,6 +261,21 @@ app.MapGet("/api/radio/now-playing", async (IRadioStatusSource source, IMemoryCa
     ctx.Response.Headers.CacheControl = "public, max-age=15";
     return Results.Json(new { onAir = status.OnAir, nowPlaying = status.NowPlaying, listeners = status.Listeners });
 }).RequireRateLimiting("feed");
+// Marketplace: a store's logo (stored in the database), and the tracked "Visit store" link.
+app.MapGet("/market/logo/{id:long}", async (long id, IStoreRepository stores, HttpContext ctx, CancellationToken ct) =>
+{
+    if (await stores.LogoAsync(id, ct) is not { } logo) return Results.NotFound();
+    ctx.Response.Headers.CacheControl = "public, max-age=86400";
+    return Results.Bytes(logo.Bytes, logo.ContentType, lastModified: logo.UpdatedAt);
+});
+app.MapGet("/{lang:lang}/marketplace/{id:long}/visit", async (string lang, long id, IStoreRepository stores, TimeProvider time,
+    HttpContext ctx, CancellationToken ct) =>
+{
+    ctx.Response.Headers.CacheControl = "no-store";
+    ctx.Response.Headers["X-Robots-Tag"] = "noindex";
+    return await stores.VisitAsync(id, lang, time.GetUtcNow(), ct) is { } url ? Results.Redirect(url) : Results.NotFound();
+});
+
 app.MapRazorPages();
 
 app.Run();

@@ -10,6 +10,7 @@
     <nav class="tabs" aria-label="@Model.T("moderation.title")">
         <a href="@SiteUrls.Moderation(Model.Lang)?status=inactive" aria-current="@(showingInactive ? "page" : null)">@Model.T("moderation.inactive")</a>
         <a href="@SiteUrls.Moderation(Model.Lang)?status=active" aria-current="@(showingInactive ? null : "page")">@Model.T("moderation.active")</a>
+        <a href="@SiteUrls.StoreModeration(Model.Lang)">@Model.T("market.moderation")</a>
     </nav>
     @if (Model.Items.Count == 0)
     {

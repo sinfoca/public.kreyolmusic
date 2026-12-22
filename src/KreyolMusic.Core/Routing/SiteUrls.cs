@@ -85,6 +85,21 @@ public static class SiteUrls
     public static string SocialFeed(string targetType, long targetId) => $"/api/social/{targetType}/{targetId}";
 
     public static string Moderation(string lang) => $"/{lang}/moderation";
+    public static string StoreModeration(string lang) => $"/{lang}/moderation/stores";
+
+    /// <summary>The marketplace of partner stores, optionally for one culture.</summary>
+    public static string Marketplace(string lang, int? siteId = null) =>
+        $"/{lang}/marketplace" + (siteId is > 0 ? $"?culture={siteId}" : "");
+    public static string Store(string lang, long storeId, string slug) => $"/{lang}/marketplace/{storeId}/{slug}";
+
+    /// <summary>Counts the visit, then sends the shopper on to the store's own shop.</summary>
+    public static string StoreVisit(string lang, long storeId) => $"/{lang}/marketplace/{storeId}/visit";
+
+    /// <summary>A store's logo; the version busts caches when the owner changes it.</summary>
+    public static string StoreLogo(long storeId, DateTimeOffset version) => $"/market/logo/{storeId}?v={version.ToUnixTimeSeconds()}";
+    public static string MyStores(string lang) => $"/{lang}/account/stores";
+    public static string StoreEdit(string lang, long? storeId = null) =>
+        $"/{lang}/account/stores/edit" + (storeId is { } id ? $"/{id}" : "");
 
     /// <summary>Absolute URL for canonical, og:url and sitemaps.</summary>
     public static string Absolute(string baseUrl, string path) => baseUrl.TrimEnd('/') + path;

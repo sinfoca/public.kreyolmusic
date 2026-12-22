@@ -1,0 +1,26 @@
+@page "/{lang:lang}/marketplace/{id:long}/{slug?}"
+@model KreyolMusic.Web.Pages.Market.StoreModel
+@{
+    var s = Model.Store;
+    var lang = Model.Lang;
+}
+<article class="store-page">
+    <p class="crumbs"><a href="@SiteUrls.Marketplace(lang)">@Model.T("market.back")</a></p>
+    @if (Model.IsOwnerView)
+    {
+        <p class="notice" role="status">@Model.T("market.notListed." + s.Status)</p>
+    }
+    <header class="store-head">
+        <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 120)" />
+        <div>
+            <p class="eyebrow">@Model.T("market.partner") · @(Model.Culture?.Name ?? Model.T("market.allCultures"))</p>
+            <h1 class="page-title">@s.Name</h1>
+            @if (s.Tagline is not null) { <p class="lead">@s.Tagline</p> }
+        </div>
+    </header>
+    @foreach (var p in Model.Paragraphs)
+    {
+        <p>@p</p>
+    }
+    <p><a class="button" href="@SiteUrls.StoreVisit(lang, s.StoreId)" rel="nofollow noopener" target="_blank">@Model.T("market.visit") ↗</a></p>
+</article>

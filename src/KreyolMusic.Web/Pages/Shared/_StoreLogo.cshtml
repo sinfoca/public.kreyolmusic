@@ -1,0 +1,9 @@
+@model (long StoreId, string Name, bool HasLogo, DateTimeOffset Version, int Size)
+@if (Model.HasLogo)
+{
+    <img class="store-logo" src="@SiteUrls.StoreLogo(Model.StoreId, Model.Version)" alt="" width="@Model.Size" height="@Model.Size" loading="lazy" />
+}
+else
+{
+    <span class="store-logo store-logo-blank size-@Model.Size" aria-hidden="true">@(Model.Name.Length > 0 ? char.ToUpperInvariant(Model.Name[0]) : '?')</span>
+}

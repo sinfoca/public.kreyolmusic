@@ -10,7 +10,7 @@
         <dt>@Model.T("account.lang")</dt><dd>@Languages.NativeName(m.Lang)</dd>
         <dt>@Model.T("account.community")</dt><dd>@(Model.Site?.Name ?? "—")</dd>
     </dl>
-    <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a></p>
+    <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a></p>
     <form method="post" action="@SiteUrls.SignOut(Model.Lang)" asp-antiforgery="true" class="inline">
         <button type="submit">@Model.T("account.signout")</button>
     </form>
