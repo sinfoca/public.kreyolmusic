@@ -55,7 +55,7 @@ public sealed class CulturePageTests : IAsyncLifetime
     public async Task French_page_uses_french_text()
     {
         var html = await Html("/fr/cultures");
-        Assert.Contains("Les cultures kreyol du monde", html);
+        Assert.Contains("chaque culture kreyol", html);
         Assert.Contains("première république noire", html.Replace("&#xE8;", "è"));
         Assert.Contains("Créole haïtien", html.Replace("&#xE9;", "é").Replace("&#xEF;", "ï"));
         Assert.Contains("lang=\"fr\"", html);
