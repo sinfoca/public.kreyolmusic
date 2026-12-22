@@ -14,6 +14,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <!-- MSBuild's built-in culture list has no "ht" (Haitian Creole), so the culture is set by hand. -->
+    <RespectAlreadyAssignedItemCulture>true</RespectAlreadyAssignedItemCulture>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\UiText.ht.resx" Culture="ht" WithCulture="true" />
+  </ItemGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="KreyolMusic.Tests" />
   </ItemGroup>
