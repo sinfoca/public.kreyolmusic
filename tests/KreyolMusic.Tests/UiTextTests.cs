@@ -27,13 +27,17 @@ public class UiTextTests
         Assert.NotEqual("Sign in", UiText.Get("fr", "nav.signin"));
         Assert.Equal("By Ana", UiText.Format("en", "article.by", "Ana"));
         Assert.Equal("Iniciar sesión", UiText.Get("es", "nav.signin"));
+        Assert.Equal("Konekte", UiText.Get("ht", "nav.signin"));
+        Assert.Equal("Entrar", UiText.Get("pt", "nav.signin"));
+        Assert.Equal("登录", UiText.Get("zh", "nav.signin"));
+        Assert.Equal("ログイン", UiText.Get("ja", "nav.signin"));
     }
 
     [Fact]
     public void Empty_or_missing_labels_fall_back_to_english()
     {
-        Assert.Equal("Sign in", UiText.Get("ht", "nav.signin"));
-        Assert.Equal("Sign in", UiText.Get("ja", "nav.signin"));
+        Assert.Equal("Sign in", UiText.Get("de", "nav.signin")); // no file for this language
+        Assert.Equal("Sign in", UiText.Get("xx", "nav.signin")); // not a real language
         Assert.Equal("no.such.key", UiText.Get("fr", "no.such.key"));
     }
 

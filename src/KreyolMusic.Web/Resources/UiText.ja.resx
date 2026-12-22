@@ -1,1064 +1,1064 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- Japanese. To translate: fill in each <value>. The English text is in <comment>. Empty values show the English label. Keep {0}, {1} as they are. -->
+  <!-- Japanese (first draft, to be checked by a native speaker). Edit any <value>. The English text is in <comment>. Empty values show the English label. Keep {0}, {1} as they are. -->
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="skip" xml:space="preserve">
-    <value></value>
+    <value>本文へスキップ</value>
     <comment>Skip to content</comment>
   </data>
   <data name="nav.home" xml:space="preserve">
-    <value></value>
+    <value>ホーム</value>
     <comment>Home</comment>
   </data>
   <data name="nav.cultures" xml:space="preserve">
-    <value></value>
+    <value>カルチャー</value>
     <comment>Cultures</comment>
   </data>
   <data name="nav.signin" xml:space="preserve">
-    <value></value>
+    <value>ログイン</value>
     <comment>Sign in</comment>
   </data>
   <data name="nav.account" xml:space="preserve">
-    <value></value>
+    <value>マイアカウント</value>
     <comment>My account</comment>
   </data>
   <data name="latest" xml:space="preserve">
-    <value></value>
+    <value>最新ストーリー</value>
     <comment>Latest stories</comment>
   </data>
   <data name="home.title" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music — 躍動するクレオール文化</value>
     <comment>Kreyol Music — Creole culture in motion</comment>
   </data>
   <data name="home.description" xml:space="preserve">
-    <value></value>
+    <value>躍動するクレオール文化：クレオール世界各地の新しい音楽、オリジナルストーリー、ライブイベント、番組をお届けします。</value>
     <comment>Creole culture in motion: new music, original stories, live events, and shows from across the Kreyol world.</comment>
   </data>
   <data name="culture.title" xml:space="preserve">
-    <value></value>
+    <value>{0} — 文化とコミュニティ</value>
     <comment>{0} — culture and community</comment>
   </data>
   <data name="article.back" xml:space="preserve">
-    <value></value>
+    <value>すべてのストーリー</value>
     <comment>All stories</comment>
   </data>
   <data name="article.by" xml:space="preserve">
-    <value></value>
+    <value>文：{0}</value>
     <comment>By {0}</comment>
   </data>
   <data name="article.notTranslated" xml:space="preserve">
-    <value></value>
+    <value>この記事はまだ{0}で読めません。元の言語（{1}）で表示しています。</value>
     <comment>This article is not yet available in {0}. It is shown in its original language, {1}.</comment>
   </data>
   <data name="signin.title" xml:space="preserve">
-    <value></value>
+    <value>ログインまたは登録</value>
     <comment>Sign in or join</comment>
   </data>
   <data name="signin.lead" xml:space="preserve">
-    <value></value>
+    <value>メールアドレスを入力すると、6桁のコードをお送りします。パスワードは不要です。</value>
     <comment>Enter your email and we'll send you a 6-digit code. No password needed.</comment>
   </data>
   <data name="signin.email" xml:space="preserve">
-    <value></value>
+    <value>メールアドレス</value>
     <comment>Email address</comment>
   </data>
   <data name="signin.submit" xml:space="preserve">
-    <value></value>
+    <value>コードを送信</value>
     <comment>Send my code</comment>
   </data>
   <data name="signin.invalidEmail" xml:space="preserve">
-    <value></value>
+    <value>有効なメールアドレスを入力してください。</value>
     <comment>Please enter a valid email address.</comment>
   </data>
   <data name="signin.tooMany" xml:space="preserve">
-    <value></value>
+    <value>コードのリクエストが多すぎます。15分待ってからもう一度お試しください。</value>
     <comment>Too many codes were requested. Please wait 15 minutes and try again.</comment>
   </data>
   <data name="signin.suspended" xml:space="preserve">
-    <value></value>
+    <value>このアカウントは停止されています。お問い合わせください。</value>
     <comment>This account is suspended. Please contact us.</comment>
   </data>
   <data name="verify.title" xml:space="preserve">
-    <value></value>
+    <value>コードを入力</value>
     <comment>Enter your code</comment>
   </data>
   <data name="verify.lead" xml:space="preserve">
-    <value></value>
+    <value>{0} に6桁のコードを送信しました。有効期限は10分です。</value>
     <comment>We sent a 6-digit code to {0}. It expires in 10 minutes.</comment>
   </data>
   <data name="verify.code" xml:space="preserve">
-    <value></value>
+    <value>6桁のコード</value>
     <comment>6-digit code</comment>
   </data>
   <data name="verify.submit" xml:space="preserve">
-    <value></value>
+    <value>ログイン</value>
     <comment>Sign in</comment>
   </data>
   <data name="verify.invalid" xml:space="preserve">
-    <value></value>
+    <value>コードが正しくありません。確認してもう一度お試しください。</value>
     <comment>That code is not correct. Please check it and try again.</comment>
   </data>
   <data name="verify.noCode" xml:space="preserve">
-    <value></value>
+    <value>このコードは期限切れか、すでに使用されています。新しいコードをリクエストしてください。</value>
     <comment>This code has expired or was already used. Request a new one.</comment>
   </data>
   <data name="verify.tooMany" xml:space="preserve">
-    <value></value>
+    <value>間違いが多すぎます。新しいコードをリクエストしてください。</value>
     <comment>Too many wrong tries. Request a new code.</comment>
   </data>
   <data name="verify.resend" xml:space="preserve">
-    <value></value>
+    <value>新しいコードを送信</value>
     <comment>Send a new code</comment>
   </data>
   <data name="join.title" xml:space="preserve">
-    <value></value>
+    <value>プロフィールを完成させる</value>
     <comment>Complete your profile</comment>
   </data>
   <data name="join.displayName" xml:space="preserve">
-    <value></value>
+    <value>表示名</value>
     <comment>Display name</comment>
   </data>
   <data name="join.lang" xml:space="preserve">
-    <value></value>
+    <value>使用する言語</value>
     <comment>Preferred language</comment>
   </data>
   <data name="join.community" xml:space="preserve">
-    <value></value>
+    <value>あなたのコミュニティ（任意）</value>
     <comment>Your community (optional)</comment>
   </data>
   <data name="join.none" xml:space="preserve">
-    <value></value>
+    <value>指定なし</value>
     <comment>No preference</comment>
   </data>
   <data name="join.terms" xml:space="preserve">
-    <value></value>
+    <value>利用規約とユーザー同意事項に同意します。</value>
     <comment>I agree to the Terms of Use and the User Agreements.</comment>
   </data>
   <data name="join.termsRequired" xml:space="preserve">
-    <value></value>
+    <value>続行するには利用規約に同意する必要があります。</value>
     <comment>You need to accept the Terms of Use to continue.</comment>
   </data>
   <data name="join.nameRequired" xml:space="preserve">
-    <value></value>
+    <value>2〜60文字の表示名を入力してください。</value>
     <comment>Please enter a display name between 2 and 60 characters.</comment>
   </data>
   <data name="join.submit" xml:space="preserve">
-    <value></value>
+    <value>保存して続ける</value>
     <comment>Save and continue</comment>
   </data>
   <data name="account.title" xml:space="preserve">
-    <value></value>
+    <value>マイアカウント</value>
     <comment>My account</comment>
   </data>
   <data name="account.welcome" xml:space="preserve">
-    <value></value>
+    <value>ようこそ、{0}さん</value>
     <comment>Welcome, {0}</comment>
   </data>
   <data name="account.email" xml:space="preserve">
-    <value></value>
+    <value>メール</value>
     <comment>Email</comment>
   </data>
   <data name="account.lang" xml:space="preserve">
-    <value></value>
+    <value>言語</value>
     <comment>Language</comment>
   </data>
   <data name="account.community" xml:space="preserve">
-    <value></value>
+    <value>コミュニティ</value>
     <comment>Community</comment>
   </data>
   <data name="account.edit" xml:space="preserve">
-    <value></value>
+    <value>プロフィールを編集</value>
     <comment>Edit profile</comment>
   </data>
   <data name="account.signout" xml:space="preserve">
-    <value></value>
+    <value>ログアウト</value>
     <comment>Sign out</comment>
   </data>
   <data name="account.signoutAll" xml:space="preserve">
-    <value></value>
+    <value>すべてのデバイスからログアウト</value>
     <comment>Sign out on all devices</comment>
   </data>
   <data name="notfound.title" xml:space="preserve">
-    <value></value>
+    <value>ページが見つかりません</value>
     <comment>Page not found</comment>
   </data>
   <data name="notfound.lead" xml:space="preserve">
-    <value></value>
+    <value>このページは存在しないか、移動しました。</value>
     <comment>This page doesn't exist or has moved.</comment>
   </data>
   <data name="nav.community" xml:space="preserve">
-    <value></value>
+    <value>コミュニティ</value>
     <comment>Community</comment>
   </data>
   <data name="nav.moderation" xml:space="preserve">
-    <value></value>
+    <value>モデレーション</value>
     <comment>Moderation</comment>
   </data>
   <data name="social.comments" xml:space="preserve">
-    <value></value>
+    <value>コメント</value>
     <comment>Comments</comment>
   </data>
   <data name="social.noComments" xml:space="preserve">
-    <value></value>
+    <value>まだコメントはありません。最初のコメントを書きましょう！</value>
     <comment>No comments yet. Be the first!</comment>
   </data>
   <data name="social.add" xml:space="preserve">
-    <value></value>
+    <value>コメントを追加</value>
     <comment>Add a comment</comment>
   </data>
   <data name="social.post" xml:space="preserve">
-    <value></value>
+    <value>コメントを投稿</value>
     <comment>Post comment</comment>
   </data>
   <data name="social.signinToComment" xml:space="preserve">
-    <value></value>
+    <value>ログインしてコメントやリアクションをしましょう</value>
     <comment>Sign in to comment and react</comment>
   </data>
   <data name="social.completeProfile" xml:space="preserve">
-    <value></value>
+    <value>プロフィールを完成させるとコメントやリアクションができます</value>
     <comment>Complete your profile to comment and react</comment>
   </data>
   <data name="social.pending" xml:space="preserve">
-    <value></value>
+    <value>承認待ちです。今はあなただけに表示されています。</value>
     <comment>Waiting for approval. Only you can see this for now.</comment>
   </data>
   <data name="social.sentForReview" xml:space="preserve">
-    <value></value>
+    <value>ありがとうございます！モデレーターが承認すると投稿が表示されます。</value>
     <comment>Thanks! Your post will appear once a moderator approves it.</comment>
   </data>
   <data name="social.invalid" xml:space="preserve">
-    <value></value>
+    <value>1〜{0}文字で入力してください。</value>
     <comment>Please write between 1 and {0} characters.</comment>
   </data>
   <data name="social.tooMany" xml:space="preserve">
-    <value></value>
+    <value>投稿が多すぎます。数分待ってからもう一度お試しください。</value>
     <comment>You're posting a lot. Please wait a few minutes and try again.</comment>
   </data>
   <data name="social.suspended" xml:space="preserve">
-    <value></value>
+    <value>アカウントが停止されているため投稿できません。</value>
     <comment>Your account is suspended and can't post.</comment>
   </data>
   <data name="social.react" xml:space="preserve">
-    <value></value>
+    <value>{0} でリアクション</value>
     <comment>React with {0}</comment>
   </data>
   <data name="social.newComments" xml:space="preserve">
-    <value></value>
+    <value>新しいコメント</value>
     <comment>New comments</comment>
   </data>
   <data name="community.title" xml:space="preserve">
-    <value></value>
+    <value>コミュニティ</value>
     <comment>Community</comment>
   </data>
   <data name="community.lead" xml:space="preserve">
-    <value></value>
+    <value>ほかのファンと話を始めたり、会話に参加したりしましょう。</value>
     <comment>Start a conversation with other fans, or join one.</comment>
   </data>
   <data name="community.start" xml:space="preserve">
-    <value></value>
+    <value>スレッドを作成</value>
     <comment>Start a thread</comment>
   </data>
   <data name="community.threadTitle" xml:space="preserve">
-    <value></value>
+    <value>タイトル</value>
     <comment>Title</comment>
   </data>
   <data name="community.threadBody" xml:space="preserve">
-    <value></value>
+    <value>どんな話をしたいですか？</value>
     <comment>What do you want to talk about?</comment>
   </data>
   <data name="community.culture" xml:space="preserve">
-    <value></value>
+    <value>カルチャー（任意）</value>
     <comment>Culture (optional)</comment>
   </data>
   <data name="community.submit" xml:space="preserve">
-    <value></value>
+    <value>スレッドを投稿</value>
     <comment>Post thread</comment>
   </data>
   <data name="community.empty" xml:space="preserve">
-    <value></value>
+    <value>まだスレッドはありません。最初のスレッドを作りましょう！</value>
     <comment>No threads yet. Start the first one!</comment>
   </data>
   <data name="community.replies" xml:space="preserve">
-    <value></value>
+    <value>返信 {0} 件</value>
     <comment>{0} replies</comment>
   </data>
   <data name="community.reply" xml:space="preserve">
-    <value></value>
+    <value>返信</value>
     <comment>Reply</comment>
   </data>
   <data name="community.replies.title" xml:space="preserve">
-    <value></value>
+    <value>返信</value>
     <comment>Replies</comment>
   </data>
   <data name="community.noReplies" xml:space="preserve">
-    <value></value>
+    <value>まだ返信はありません。</value>
     <comment>No replies yet.</comment>
   </data>
   <data name="community.titleInvalid" xml:space="preserve">
-    <value></value>
+    <value>3〜140文字のタイトルと本文を入力してください。</value>
     <comment>Please give your thread a title of 3 to 140 characters and a message.</comment>
   </data>
   <data name="community.back" xml:space="preserve">
-    <value></value>
+    <value>すべてのスレッド</value>
     <comment>All threads</comment>
   </data>
   <data name="community.older" xml:space="preserve">
-    <value></value>
+    <value>以前のスレッド</value>
     <comment>Older threads</comment>
   </data>
   <data name="community.by" xml:space="preserve">
-    <value></value>
+    <value>投稿者：{0}</value>
     <comment>by {0}</comment>
   </data>
   <data name="moderation.title" xml:space="preserve">
-    <value></value>
+    <value>モデレーション</value>
     <comment>Moderation</comment>
   </data>
   <data name="moderation.inactive" xml:space="preserve">
-    <value></value>
+    <value>承認待ち（非公開）</value>
     <comment>Waiting (inactive)</comment>
   </data>
   <data name="moderation.active" xml:space="preserve">
-    <value></value>
+    <value>公開中</value>
     <comment>Published (active)</comment>
   </data>
   <data name="moderation.activate" xml:space="preserve">
-    <value></value>
+    <value>公開する</value>
     <comment>Activate</comment>
   </data>
   <data name="moderation.deactivate" xml:space="preserve">
-    <value></value>
+    <value>非公開にする</value>
     <comment>Deactivate</comment>
   </data>
   <data name="moderation.empty" xml:space="preserve">
-    <value></value>
+    <value>何もありません。</value>
     <comment>Nothing here.</comment>
   </data>
   <data name="moderation.comment" xml:space="preserve">
-    <value></value>
+    <value>コメント</value>
     <comment>Comment</comment>
   </data>
   <data name="moderation.thread" xml:space="preserve">
-    <value></value>
+    <value>スレッド</value>
     <comment>Thread</comment>
   </data>
   <data name="moderation.on" xml:space="preserve">
-    <value></value>
+    <value>{0} への投稿</value>
     <comment>on {0}</comment>
   </data>
   <data name="moderation.view" xml:space="preserve">
-    <value></value>
+    <value>表示</value>
     <comment>View</comment>
   </data>
   <data name="nav.events" xml:space="preserve">
-    <value></value>
+    <value>イベント</value>
     <comment>Events</comment>
   </data>
   <data name="nav.news" xml:space="preserve">
-    <value></value>
+    <value>ニュース</value>
     <comment>News</comment>
   </data>
   <data name="nav.music" xml:space="preserve">
-    <value></value>
+    <value>音楽</value>
     <comment>Music</comment>
   </data>
   <data name="music.title" xml:space="preserve">
-    <value></value>
+    <value>音楽</value>
     <comment>Music</comment>
   </data>
   <data name="music.lead" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music のレーベルから、コンパ、ズーク、ラシンなどをお届けします。</value>
     <comment>Konpa, zouk, rasin and more from the Kreyol Music labels.</comment>
   </data>
   <data name="music.featured" xml:space="preserve">
-    <value></value>
+    <value>注目の作品</value>
     <comment>Now featuring</comment>
   </data>
   <data name="music.labels" xml:space="preserve">
-    <value></value>
+    <value>レーベル</value>
     <comment>Labels</comment>
   </data>
   <data name="music.latest" xml:space="preserve">
-    <value></value>
+    <value>最新リリース</value>
     <comment>Latest releases</comment>
   </data>
   <data name="music.releases" xml:space="preserve">
-    <value></value>
+    <value>リリース</value>
     <comment>Releases</comment>
   </data>
   <data name="music.noReleases" xml:space="preserve">
-    <value></value>
+    <value>まだリリースはありません。</value>
     <comment>No releases yet.</comment>
   </data>
   <data name="music.releaseCount" xml:space="preserve">
-    <value></value>
+    <value>{0} 作品</value>
     <comment>{0} releases</comment>
   </data>
   <data name="music.trackCount" xml:space="preserve">
-    <value></value>
+    <value>{0} 曲</value>
     <comment>{0} tracks</comment>
   </data>
   <data name="music.tracks" xml:space="preserve">
-    <value></value>
+    <value>収録曲</value>
     <comment>Tracks</comment>
   </data>
   <data name="music.play" xml:space="preserve">
-    <value></value>
+    <value>再生</value>
     <comment>Play</comment>
   </data>
   <data name="music.playTrack" xml:space="preserve">
-    <value></value>
+    <value>{0} を再生</value>
     <comment>Play {0}</comment>
   </data>
   <data name="music.nowPlaying" xml:space="preserve">
-    <value></value>
+    <value>再生中</value>
     <comment>Now playing</comment>
   </data>
   <data name="music.notPlayable" xml:space="preserve">
-    <value></value>
+    <value>この曲はまだここでは再生できません。</value>
     <comment>This track can't be played here yet.</comment>
   </data>
   <data name="music.youtube" xml:space="preserve">
-    <value></value>
+    <value>YouTube で聴く</value>
     <comment>Listen on YouTube</comment>
   </data>
   <data name="music.comingSoon" xml:space="preserve">
-    <value></value>
+    <value>近日公開</value>
     <comment>Coming soon</comment>
   </data>
   <data name="music.about" xml:space="preserve">
-    <value></value>
+    <value>この作品について</value>
     <comment>About this release</comment>
   </data>
   <data name="music.back" xml:space="preserve">
-    <value></value>
+    <value>すべての音楽</value>
     <comment>All music</comment>
   </data>
   <data name="music.releaseDescription" xml:space="preserve">
-    <value></value>
+    <value>{0}（{1}、Kreyol Music よりリリース）</value>
     <comment>{0}, released by {1} on Kreyol Music.</comment>
   </data>
   <data name="nav.artists" xml:space="preserve">
-    <value></value>
+    <value>アーティスト</value>
     <comment>Artists</comment>
   </data>
   <data name="nav.search" xml:space="preserve">
-    <value></value>
+    <value>検索</value>
     <comment>Search</comment>
   </data>
   <data name="nav.radio" xml:space="preserve">
-    <value></value>
+    <value>ラジオ</value>
     <comment>Radio</comment>
   </data>
   <data name="nav.about" xml:space="preserve">
-    <value></value>
+    <value>私たちについて</value>
     <comment>About us</comment>
   </data>
   <data name="nav.shows" xml:space="preserve">
-    <value></value>
+    <value>番組</value>
     <comment>Shows</comment>
   </data>
   <data name="shows.title" xml:space="preserve">
-    <value></value>
+    <value>番組と放送</value>
     <comment>Shows &amp; broadcasts</comment>
   </data>
   <data name="shows.cultureTitle" xml:space="preserve">
-    <value></value>
+    <value>{0} — 番組</value>
     <comment>{0} — shows</comment>
   </data>
   <data name="shows.lead" xml:space="preserve">
-    <value></value>
+    <value>クレオール世界のホスト、ポッドキャスター、DJ、語り部たち。</value>
     <comment>Hosts, podcasters, DJs and storytellers from the Kreyol world.</comment>
   </data>
   <data name="shows.empty" xml:space="preserve">
-    <value></value>
+    <value>まだ番組はありません。</value>
     <comment>No shows here yet.</comment>
   </data>
   <data name="shows.episodeCount" xml:space="preserve">
-    <value></value>
+    <value>{0} エピソード</value>
     <comment>{0} episodes</comment>
   </data>
   <data name="shows.listen" xml:space="preserve">
-    <value></value>
+    <value>聴く</value>
     <comment>Listen</comment>
   </data>
   <data name="shows.upcoming" xml:space="preserve">
-    <value></value>
+    <value>今後の番組</value>
     <comment>Next shows</comment>
   </data>
   <data name="shows.past" xml:space="preserve">
-    <value></value>
+    <value>過去の番組</value>
     <comment>Past shows</comment>
   </data>
   <data name="shows.episodes" xml:space="preserve">
-    <value></value>
+    <value>エピソード</value>
     <comment>Episodes</comment>
   </data>
   <data name="shows.seasonEpisode" xml:space="preserve">
-    <value></value>
+    <value>シーズン {0}、エピソード {1}</value>
     <comment>Season {0}, episode {1}</comment>
   </data>
   <data name="shows.episodeNumber" xml:space="preserve">
-    <value></value>
+    <value>エピソード {0}</value>
     <comment>Episode {0}</comment>
   </data>
   <data name="shows.watch" xml:space="preserve">
-    <value></value>
+    <value>エピソードを見る</value>
     <comment>Watch the episode</comment>
   </data>
   <data name="shows.listenEpisode" xml:space="preserve">
-    <value></value>
+    <value>エピソードを聴く</value>
     <comment>Listen to the episode</comment>
   </data>
   <data name="shows.host" xml:space="preserve">
-    <value></value>
+    <value>ホスト</value>
     <comment>Host</comment>
   </data>
   <data name="nav.contributors" xml:space="preserve">
-    <value></value>
+    <value>コントリビューター</value>
     <comment>Contributors</comment>
   </data>
   <data name="nav.menu" xml:space="preserve">
-    <value></value>
+    <value>メニュー</value>
     <comment>Menu</comment>
   </data>
   <data name="cultures.all" xml:space="preserve">
-    <value></value>
+    <value>すべてのカルチャー</value>
     <comment>All cultures</comment>
   </data>
   <data name="cultures.title" xml:space="preserve">
-    <value></value>
+    <value>クレオールのカルチャー</value>
     <comment>Kreyol cultures</comment>
   </data>
   <data name="cultures.heading" xml:space="preserve">
-    <value></value>
+    <value>カルチャー</value>
     <comment>Cultures</comment>
   </data>
   <data name="cultures.lead" xml:space="preserve">
-    <value></value>
+    <value>カリブ海からインド洋まで：それぞれのクレオール文化の歴史、言語、音楽。</value>
     <comment>From the Caribbean to the Indian Ocean: the story, languages and music of each Kreyol culture.</comment>
   </data>
   <data name="cultures.totalCultures" xml:space="preserve">
-    <value></value>
+    <value>カルチャー</value>
     <comment>cultures</comment>
   </data>
   <data name="cultures.totalArticles" xml:space="preserve">
-    <value></value>
+    <value>記事</value>
     <comment>articles</comment>
   </data>
   <data name="cultures.totalArtists" xml:space="preserve">
-    <value></value>
+    <value>アーティスト</value>
     <comment>artists</comment>
   </data>
   <data name="cultures.totalLanguages" xml:space="preserve">
-    <value></value>
+    <value>言語</value>
     <comment>languages</comment>
   </data>
   <data name="cultures.jump" xml:space="preserve">
-    <value></value>
+    <value>カルチャーへ移動</value>
     <comment>Go to a culture</comment>
   </data>
   <data name="cultures.empty" xml:space="preserve">
-    <value></value>
+    <value>まだカルチャーはありません。</value>
     <comment>No cultures yet.</comment>
   </data>
   <data name="cultures.languages" xml:space="preserve">
-    <value></value>
+    <value>言語</value>
     <comment>Languages</comment>
   </data>
   <data name="cultures.articles" xml:space="preserve">
-    <value></value>
+    <value>記事</value>
     <comment>articles</comment>
   </data>
   <data name="cultures.artists" xml:space="preserve">
-    <value></value>
+    <value>アーティスト</value>
     <comment>artists</comment>
   </data>
   <data name="cultures.upcoming" xml:space="preserve">
-    <value></value>
+    <value>今後のイベント</value>
     <comment>upcoming events</comment>
   </data>
   <data name="cultures.explore" xml:space="preserve">
-    <value></value>
+    <value>{0}を探る</value>
     <comment>Explore {0}</comment>
   </data>
   <data name="article.byPrefix" xml:space="preserve">
-    <value></value>
+    <value>文：</value>
     <comment>By</comment>
   </data>
   <data name="contributors.title" xml:space="preserve">
-    <value></value>
+    <value>コントリビューター</value>
     <comment>Contributors</comment>
   </data>
   <data name="contributors.eyebrow" xml:space="preserve">
-    <value></value>
+    <value>コントリビューター</value>
     <comment>Contributors</comment>
   </data>
   <data name="contributors.heading" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music のコントリビューター</value>
     <comment>Kreyol Music contributors</comment>
   </data>
   <data name="contributors.lead" xml:space="preserve">
-    <value></value>
+    <value>クレオールの世界を伝えるジャーナリスト、DJ、ポッドキャスター、ミュージシャン。</value>
     <comment>Journalists, DJs, podcasters and musicians sharing the Kreyòl world.</comment>
   </data>
   <data name="contributors.types" xml:space="preserve">
-    <value></value>
+    <value>コントリビューターの種類</value>
     <comment>Contributor types</comment>
   </data>
   <data name="contributors.type.journalist" xml:space="preserve">
-    <value></value>
+    <value>編集者</value>
     <comment>Editor</comment>
   </data>
   <data name="contributors.type.dj" xml:space="preserve">
-    <value></value>
+    <value>DJ</value>
     <comment>DJ</comment>
   </data>
   <data name="contributors.type.podcaster" xml:space="preserve">
-    <value></value>
+    <value>ポッドキャスター</value>
     <comment>Podcaster</comment>
   </data>
   <data name="contributors.type.musician" xml:space="preserve">
-    <value></value>
+    <value>ミュージシャン</value>
     <comment>Musician</comment>
   </data>
   <data name="contributors.empty" xml:space="preserve">
-    <value></value>
+    <value>まだコントリビューターはいません。</value>
     <comment>No contributors here yet.</comment>
   </data>
   <data name="contributors.articleCount" xml:space="preserve">
-    <value></value>
+    <value>記事 {0} 件</value>
     <comment>{0} articles</comment>
   </data>
   <data name="contributors.oneArticle" xml:space="preserve">
-    <value></value>
+    <value>記事 1 件</value>
     <comment>1 article</comment>
   </data>
   <data name="contributors.voice" xml:space="preserve">
-    <value></value>
+    <value>コミュニティの声</value>
     <comment>Community voice</comment>
   </data>
   <data name="contributors.contributions" xml:space="preserve">
-    <value></value>
+    <value>投稿</value>
     <comment>Contributions</comment>
   </data>
   <data name="contributors.noContributions" xml:space="preserve">
-    <value></value>
+    <value>まだ投稿はありません。</value>
     <comment>No contributions yet.</comment>
   </data>
   <data name="about.title" xml:space="preserve">
-    <value></value>
+    <value>私たちについて</value>
     <comment>About us</comment>
   </data>
   <data name="about.eyebrow" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music · 私たちのストーリー</value>
     <comment>Kreyol Music · Our story</comment>
   </data>
   <data name="about.heading" xml:space="preserve">
-    <value></value>
+    <value>クレオール文化の拠り所。</value>
     <comment>A home for Creole culture.</comment>
   </data>
   <data name="about.lead" xml:space="preserve">
-    <value></value>
+    <value>ハイチとクレオールのディアスポラをつなぐ音楽、アート、ストーリー、コミュニティ。</value>
     <comment>Music, art, stories and community across the Haitian and Creole diaspora.</comment>
   </data>
   <data name="about.sections" xml:space="preserve">
-    <value></value>
+    <value>このページの内容</value>
     <comment>On this page</comment>
   </data>
   <data name="about.mission" xml:space="preserve">
-    <value></value>
+    <value>私たちの使命</value>
     <comment>Our mission</comment>
   </data>
   <data name="about.team" xml:space="preserve">
-    <value></value>
+    <value>チーム</value>
     <comment>Our team</comment>
   </data>
   <data name="about.labels" xml:space="preserve">
-    <value></value>
+    <value>レーベル</value>
     <comment>Our labels</comment>
   </data>
   <data name="about.archive" xml:space="preserve">
-    <value></value>
+    <value>ライブ制作</value>
     <comment>Live productions</comment>
   </data>
   <data name="about.contact" xml:space="preserve">
-    <value></value>
+    <value>お問い合わせ</value>
     <comment>Get in touch</comment>
   </data>
   <data name="about.missionTitle" xml:space="preserve">
-    <value></value>
+    <value>クレオール文化をリードするプラットフォーム</value>
     <comment>The leading Creole culture platform</comment>
   </data>
   <data name="about.missionText" xml:space="preserve">
-    <value></value>
+    <value>KREYOLMUSIC.COM は、ハイチとクレオールの文化を広めるための代表的なデジタルプラットフォームです。音楽、アート、文学、歴史、物語、料理、そして人々を通じて、世界中のハイチとクレオールのディアスポラをつなぎます。私たちの使命は、ライブラジオ番組、動画、文化イベント、ポッドキャストを通じてクレオール文化を称え、守り、広めること。そして世界中で発見、交流、表現、コミュニティ参加のための場をつくることです。</value>
     <comment>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</comment>
   </data>
   <data name="about.teamTitle" xml:space="preserve">
-    <value></value>
+    <value>チーム紹介</value>
     <comment>Meet our team</comment>
   </data>
   <data name="about.teamLead" xml:space="preserve">
-    <value></value>
+    <value>私たちの文化を守り、伝え、広める人々。</value>
     <comment>The people preserving, sharing and amplifying our culture.</comment>
   </data>
   <data name="about.labelsTitle" xml:space="preserve">
-    <value></value>
+    <value>サウンドをつくる</value>
     <comment>Building the sound</comment>
   </data>
   <data name="about.labelsLead" xml:space="preserve">
-    <value></value>
+    <value>ハイチとカリブの才能を世界中のリスナーに届けるインディーレーベル。</value>
     <comment>Independent labels carrying Haitian and Caribbean talent to audiences around the world.</comment>
   </data>
   <data name="about.founded" xml:space="preserve">
-    <value></value>
+    <value>{0}年設立</value>
     <comment>Founded {0}</comment>
   </data>
   <data name="about.artistsTitle" xml:space="preserve">
-    <value></value>
+    <value>それを実現した声</value>
     <comment>The voices that made it possible</comment>
   </data>
   <data name="about.artistsLead" xml:space="preserve">
-    <value></value>
+    <value>Jeff Wainwright は、国際的に知られる多くのハイチおよびカリブのアーティストやグループの作品を制作・プロモーションしてきました。その一部：</value>
     <comment>Jeff Wainwright produced and promoted the work of many Haitian and Caribbean artists and groups of international fame, including:</comment>
   </data>
   <data name="about.archiveTitle" xml:space="preserve">
-    <value></value>
+    <value>音楽が息づいた場所</value>
     <comment>Where the music came alive</comment>
   </data>
   <data name="about.archiveLead" xml:space="preserve">
-    <value></value>
+    <value>私たちは長年にわたり、音楽の夕べ、コンサート、フェスティバルなど数多くのショーを制作し、私たちの音楽をより多くの人に届け、クレオール語が話されるすべての国のアーティストを結びつけてきました。アーカイブからいくつかの瞬間をご紹介します。</value>
     <comment>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</comment>
   </data>
   <data name="about.archiveAll" xml:space="preserve">
-    <value></value>
+    <value>{0} 枚の写真をすべて見る</value>
     <comment>Show all {0} photos</comment>
   </data>
   <data name="about.stayConnected" xml:space="preserve">
-    <value></value>
+    <value>つながり続けよう</value>
     <comment>Stay connected</comment>
   </data>
   <data name="about.contactTitle" xml:space="preserve">
-    <value></value>
+    <value>文化を動かし続けよう</value>
     <comment>Let's keep the culture moving</comment>
   </data>
   <data name="about.findUs" xml:space="preserve">
-    <value></value>
+    <value>オンラインで見つける</value>
     <comment>Find us online</comment>
   </data>
   <data name="radio.title" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music Radio</value>
     <comment>Kreyol Music Radio</comment>
   </data>
   <data name="radio.lead" xml:space="preserve">
-    <value></value>
+    <value>コンパ、ズーク、ラシン、クレオールのヒット曲を24時間ライブ配信。</value>
     <comment>Konpa, zouk, rasin and Creole hits, live around the clock.</comment>
   </data>
   <data name="radio.live" xml:space="preserve">
-    <value></value>
+    <value>ライブ</value>
     <comment>Live</comment>
   </data>
   <data name="radio.play" xml:space="preserve">
-    <value></value>
+    <value>ライブで聴く</value>
     <comment>Listen live</comment>
   </data>
   <data name="radio.pause" xml:space="preserve">
-    <value></value>
+    <value>一時停止</value>
     <comment>Pause</comment>
   </data>
   <data name="radio.listen" xml:space="preserve">
-    <value></value>
+    <value>ストリームを開く</value>
     <comment>Open the stream</comment>
   </data>
   <data name="radio.onAir" xml:space="preserve">
-    <value></value>
+    <value>放送中</value>
     <comment>On air now</comment>
   </data>
   <data name="radio.offAir" xml:space="preserve">
-    <value></value>
+    <value>現在放送を休止しています。しばらくしてからもう一度お試しください。</value>
     <comment>The station is off the air right now. Please try again later.</comment>
   </data>
   <data name="radio.error" xml:space="preserve">
-    <value></value>
+    <value>ストリームを開始できませんでした。接続を確認してもう一度お試しください。</value>
     <comment>The stream couldn't start. Check your connection and try again.</comment>
   </data>
   <data name="radio.popOut" xml:space="preserve">
-    <value></value>
+    <value>プレーヤーを小さなウィンドウで開く</value>
     <comment>Open the player in a small window</comment>
   </data>
   <data name="radio.popOutHint" xml:space="preserve">
-    <value></value>
+    <value>サイトを見ている間も再生が続きます。</value>
     <comment>It keeps playing while you browse the site.</comment>
   </data>
   <data name="radio.shows" xml:space="preserve">
-    <value></value>
+    <value>ラジオ番組</value>
     <comment>Radio shows</comment>
   </data>
   <data name="radio.host" xml:space="preserve">
-    <value></value>
+    <value>ホスト：{0}</value>
     <comment>Hosted by {0}</comment>
   </data>
   <data name="radio.apps" xml:space="preserve">
-    <value></value>
+    <value>スマートフォンで聴く</value>
     <comment>Listen on your phone</comment>
   </data>
   <data name="radio.appsLead" xml:space="preserve">
-    <value></value>
+    <value>iPhone と Android 向けの Kreyol Music Radio アプリをダウンロード。</value>
     <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
   </data>
   <data name="search.title" xml:space="preserve">
-    <value></value>
+    <value>検索</value>
     <comment>Search</comment>
   </data>
   <data name="search.resultsFor" xml:space="preserve">
-    <value></value>
+    <value>「{0}」の検索結果</value>
     <comment>Results for “{0}”</comment>
   </data>
   <data name="search.lead" xml:space="preserve">
-    <value></value>
+    <value>クレオール世界のアーティスト、音楽、イベント、ストーリーを探す。</value>
     <comment>Find artists, music, events and stories from across the Kreyol world.</comment>
   </data>
   <data name="search.label" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music を検索</value>
     <comment>Search Kreyol Music</comment>
   </data>
   <data name="search.tooShort" xml:space="preserve">
-    <value></value>
+    <value>{0}文字以上入力してください。</value>
     <comment>Type at least {0} letters.</comment>
   </data>
   <data name="search.none" xml:space="preserve">
-    <value></value>
+    <value>「{0}」に一致するものは見つかりませんでした。別のつづりを試すか、こちらをご覧ください：</value>
     <comment>Nothing found for “{0}”. Try another spelling, or browse:</comment>
   </data>
   <data name="search.moreArtists" xml:space="preserve">
-    <value></value>
+    <value>{0} 人のアーティストをすべて見る</value>
     <comment>See all {0} artists</comment>
   </data>
   <data name="search.moreNews" xml:space="preserve">
-    <value></value>
+    <value>{0} 件のストーリーをすべて見る</value>
     <comment>See all {0} stories</comment>
   </data>
   <data name="artists.title" xml:space="preserve">
-    <value></value>
+    <value>アーティスト</value>
     <comment>Artists</comment>
   </data>
   <data name="artists.lead" xml:space="preserve">
-    <value></value>
+    <value>クレオールの音楽と文化を生み出す人々。</value>
     <comment>The people making Creole music and culture happen.</comment>
   </data>
   <data name="artists.types" xml:space="preserve">
-    <value></value>
+    <value>アーティストの種類</value>
     <comment>Artist types</comment>
   </data>
   <data name="artists.search" xml:space="preserve">
-    <value></value>
+    <value>アーティストを検索</value>
     <comment>Search artists</comment>
   </data>
   <data name="artists.results" xml:space="preserve">
-    <value></value>
+    <value>{0} 人のアーティスト</value>
     <comment>{0} artists</comment>
   </data>
   <data name="artists.empty" xml:space="preserve">
-    <value></value>
+    <value>まだアーティストはいません。</value>
     <comment>No artists here yet.</comment>
   </data>
   <data name="artists.artist" xml:space="preserve">
-    <value></value>
+    <value>アーティスト</value>
     <comment>Artist</comment>
   </data>
   <data name="artists.previous" xml:space="preserve">
-    <value></value>
+    <value>前へ</value>
     <comment>Previous</comment>
   </data>
   <data name="artists.next" xml:space="preserve">
-    <value></value>
+    <value>次へ</value>
     <comment>Next</comment>
   </data>
   <data name="artists.links" xml:space="preserve">
-    <value></value>
+    <value>リンク</value>
     <comment>Links</comment>
   </data>
   <data name="artists.bio" xml:space="preserve">
-    <value></value>
+    <value>プロフィール</value>
     <comment>Biography</comment>
   </data>
   <data name="artists.bioNotTranslated" xml:space="preserve">
-    <value></value>
+    <value>このプロフィールはまだ{0}で読めません。{1}で表示しています。</value>
     <comment>This biography is not yet available in {0}. It is shown in {1}.</comment>
   </data>
   <data name="artists.songs" xml:space="preserve">
-    <value></value>
+    <value>楽曲</value>
     <comment>Songs</comment>
   </data>
   <data name="artists.moreSongs" xml:space="preserve">
-    <value></value>
+    <value>さらに {0} 曲を表示</value>
     <comment>Show {0} more songs</comment>
   </data>
   <data name="artists.alsoOn" xml:space="preserve">
-    <value></value>
+    <value>ほかのサービス</value>
     <comment>Also on</comment>
   </data>
   <data name="artists.back" xml:space="preserve">
-    <value></value>
+    <value>すべてのアーティスト</value>
     <comment>All artists</comment>
   </data>
   <data name="artists.description" xml:space="preserve">
-    <value></value>
+    <value>{0}（{1}出身、Kreyol Music のアーティスト）</value>
     <comment>{0}, an artist from {1} on Kreyol Music.</comment>
   </data>
   <data name="news.title" xml:space="preserve">
-    <value></value>
+    <value>ニュース</value>
     <comment>News</comment>
   </data>
   <data name="news.lead" xml:space="preserve">
-    <value></value>
+    <value>クレオール世界のストーリー、音楽、歴史。</value>
     <comment>Stories, music and history from across the Kreyol world.</comment>
   </data>
   <data name="news.all" xml:space="preserve">
-    <value></value>
+    <value>すべて</value>
     <comment>All</comment>
   </data>
   <data name="news.allNews" xml:space="preserve">
-    <value></value>
+    <value>すべてのニュース</value>
     <comment>All news</comment>
   </data>
   <data name="news.categories" xml:space="preserve">
-    <value></value>
+    <value>カテゴリー</value>
     <comment>Categories</comment>
   </data>
   <data name="news.subcategories" xml:space="preserve">
-    <value></value>
+    <value>トピック</value>
     <comment>Topics</comment>
   </data>
   <data name="news.search" xml:space="preserve">
-    <value></value>
+    <value>ストーリーを検索</value>
     <comment>Search stories</comment>
   </data>
   <data name="news.searchButton" xml:space="preserve">
-    <value></value>
+    <value>検索</value>
     <comment>Search</comment>
   </data>
   <data name="news.results" xml:space="preserve">
-    <value></value>
+    <value>{0} 件のストーリー</value>
     <comment>{0} stories</comment>
   </data>
   <data name="news.empty" xml:space="preserve">
-    <value></value>
+    <value>まだストーリーはありません。</value>
     <comment>No stories here yet.</comment>
   </data>
   <data name="news.pages" xml:space="preserve">
-    <value></value>
+    <value>ページ</value>
     <comment>Pages</comment>
   </data>
   <data name="news.page" xml:space="preserve">
-    <value></value>
+    <value>{0} / {1} ページ</value>
     <comment>Page {0} of {1}</comment>
   </data>
   <data name="news.newer" xml:space="preserve">
-    <value></value>
+    <value>新しい記事</value>
     <comment>Newer</comment>
   </data>
   <data name="news.older" xml:space="preserve">
-    <value></value>
+    <value>以前の記事</value>
     <comment>Older</comment>
   </data>
   <data name="footer.tagline" xml:space="preserve">
-    <value></value>
+    <value>躍動するクレオール文化。</value>
     <comment>Creole culture in motion.</comment>
   </data>
   <data name="home.featured" xml:space="preserve">
-    <value></value>
+    <value>注目のストーリー</value>
     <comment>Featured Story</comment>
   </data>
   <data name="home.read" xml:space="preserve">
-    <value></value>
+    <value>記事を読む</value>
     <comment>Read Article</comment>
   </data>
   <data name="home.more" xml:space="preserve">
-    <value></value>
+    <value>その他のストーリー</value>
     <comment>More Stories</comment>
   </data>
   <data name="events.title" xml:space="preserve">
-    <value></value>
+    <value>イベント</value>
     <comment>Events</comment>
   </data>
   <data name="events.cultureTitle" xml:space="preserve">
-    <value></value>
+    <value>{0} — イベント</value>
     <comment>{0} — events</comment>
   </data>
   <data name="events.lead" xml:space="preserve">
-    <value></value>
+    <value>ショー、祝祭、そしてクレオールの歴史を形づくった日々。</value>
     <comment>Shows, celebrations and the dates that shaped Creole history.</comment>
   </data>
   <data name="events.upcoming" xml:space="preserve">
-    <value></value>
+    <value>開催予定・開催中</value>
     <comment>Upcoming and happening now</comment>
   </data>
   <data name="events.noUpcoming" xml:space="preserve">
-    <value></value>
+    <value>現在、予定されているイベントはありません。また後でご確認ください。</value>
     <comment>No upcoming events right now. Check back soon.</comment>
   </data>
   <data name="events.anniversaries" xml:space="preserve">
-    <value></value>
+    <value>もうすぐ迎える歴史の記念日</value>
     <comment>Coming up in history</comment>
   </data>
   <data name="events.past" xml:space="preserve">
-    <value></value>
+    <value>最近のイベント</value>
     <comment>Recent events</comment>
   </data>
   <data name="events.history" xml:space="preserve">
-    <value></value>
+    <value>歴史をもっと見る</value>
     <comment>More from history</comment>
   </data>
   <data name="events.back" xml:space="preserve">
-    <value></value>
+    <value>すべてのイベント</value>
     <comment>All events</comment>
   </data>
   <data name="events.on" xml:space="preserve">
-    <value></value>
+    <value>{0}</value>
     <comment>{0}</comment>
   </data>
   <data name="events.anniversary" xml:space="preserve">
-    <value></value>
+    <value>記念日：{0}</value>
     <comment>Anniversary on {0}</comment>
   </data>
   <data name="events.share" xml:space="preserve">
-    <value></value>
+    <value>フォロー</value>
     <comment>Follow</comment>
   </data>
   <data name="events.action" xml:space="preserve">
-    <value></value>
+    <value>詳細情報</value>
     <comment>More information</comment>
   </data>
   <data name="events.notTranslated" xml:space="preserve">
-    <value></value>
+    <value>このイベントはまだ{0}で読めません。元の言語（{1}）で表示しています。</value>
     <comment>This event is not yet available in {0}. It is shown in its original language, {1}.</comment>
   </data>
   <data name="kind.historical" xml:space="preserve">
-    <value></value>
+    <value>歴史</value>
     <comment>History</comment>
   </data>
   <data name="kind.show" xml:space="preserve">
-    <value></value>
+    <value>ショー</value>
     <comment>Show</comment>
   </data>
   <data name="kind.event" xml:space="preserve">
-    <value></value>
+    <value>イベント</value>
     <comment>Event</comment>
   </data>
   <data name="kind.cultural" xml:space="preserve">
-    <value></value>
+    <value>文化</value>
     <comment>Culture</comment>
   </data>
   <data name="kind.concert" xml:space="preserve">
-    <value></value>
+    <value>コンサート</value>
     <comment>Concert</comment>
   </data>
   <data name="kind.podcast" xml:space="preserve">
-    <value></value>
+    <value>ポッドキャスト</value>
     <comment>Podcast</comment>
   </data>
 </root>

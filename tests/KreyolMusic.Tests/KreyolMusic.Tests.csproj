@@ -39,4 +39,13 @@
     <None Include="..\..\database\public\007_culture_functions.sql" Link="Database\007_culture_functions.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- MSBuild doesn't treat "ht" (Haitian Creole) as a culture, so it doesn't copy the web project's
+       ht satellite assembly here on its own. -->
+  <Target Name="CopyHaitianSatellite" AfterTargets="Build">
+    <ItemGroup>
+      <HtSatellite Include="..\..\src\KreyolMusic.Web\bin\$(Configuration)\$(TargetFramework)\ht\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(HtSatellite)" DestinationFolder="$(OutDir)ht" SkipUnchangedFiles="true" />
+  </Target>
+
 </Project>

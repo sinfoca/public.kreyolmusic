@@ -19,7 +19,7 @@
     <RespectAlreadyAssignedItemCulture>true</RespectAlreadyAssignedItemCulture>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Update="Resources\UiText.ht.resx" Culture="ht" WithCulture="true" />
+    <EmbeddedResource Update="Resources\UiText.ht.resx" Culture="ht" WithCulture="true" LogicalName="KreyolMusic.Web.Resources.UiText.ht.resources" />
   </ItemGroup>
 
   <ItemGroup>

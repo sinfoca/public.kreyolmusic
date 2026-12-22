@@ -1,1064 +1,1064 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- Kreyòl (Haitian Creole). To translate: fill in each <value>. The English text is in <comment>. Empty values show the English label. Keep {0}, {1} as they are. -->
+  <!-- Kreyòl (Haitian Creole) (first draft, to be checked by a native speaker). Edit any <value>. The English text is in <comment>. Empty values show the English label. Keep {0}, {1} as they are. -->
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="skip" xml:space="preserve">
-    <value></value>
+    <value>Ale nan kontni an</value>
     <comment>Skip to content</comment>
   </data>
   <data name="nav.home" xml:space="preserve">
-    <value></value>
+    <value>Akèy</value>
     <comment>Home</comment>
   </data>
   <data name="nav.cultures" xml:space="preserve">
-    <value></value>
+    <value>Kilti</value>
     <comment>Cultures</comment>
   </data>
   <data name="nav.signin" xml:space="preserve">
-    <value></value>
+    <value>Konekte</value>
     <comment>Sign in</comment>
   </data>
   <data name="nav.account" xml:space="preserve">
-    <value></value>
+    <value>Kont mwen</value>
     <comment>My account</comment>
   </data>
   <data name="latest" xml:space="preserve">
-    <value></value>
+    <value>Dènye istwa yo</value>
     <comment>Latest stories</comment>
   </data>
   <data name="home.title" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music — Kilti kreyòl la ap bouje</value>
     <comment>Kreyol Music — Creole culture in motion</comment>
   </data>
   <data name="home.description" xml:space="preserve">
-    <value></value>
+    <value>Kilti kreyòl la ap bouje: nouvo mizik, istwa orijinal, evènman an dirèk ak emisyon ki soti toupatou nan mond kreyòl la.</value>
     <comment>Creole culture in motion: new music, original stories, live events, and shows from across the Kreyol world.</comment>
   </data>
   <data name="culture.title" xml:space="preserve">
-    <value></value>
+    <value>{0} — kilti ak kominote</value>
     <comment>{0} — culture and community</comment>
   </data>
   <data name="article.back" xml:space="preserve">
-    <value></value>
+    <value>Tout istwa yo</value>
     <comment>All stories</comment>
   </data>
   <data name="article.by" xml:space="preserve">
-    <value></value>
+    <value>Pa {0}</value>
     <comment>By {0}</comment>
   </data>
   <data name="article.notTranslated" xml:space="preserve">
-    <value></value>
+    <value>Atik sa a poko disponib an {0}. Li parèt nan lang orijinal li, {1}.</value>
     <comment>This article is not yet available in {0}. It is shown in its original language, {1}.</comment>
   </data>
   <data name="signin.title" xml:space="preserve">
-    <value></value>
+    <value>Konekte oswa enskri</value>
     <comment>Sign in or join</comment>
   </data>
   <data name="signin.lead" xml:space="preserve">
-    <value></value>
+    <value>Antre imèl ou epi n ap voye yon kòd 6 chif ba ou. Ou pa bezwen modpas.</value>
     <comment>Enter your email and we'll send you a 6-digit code. No password needed.</comment>
   </data>
   <data name="signin.email" xml:space="preserve">
-    <value></value>
+    <value>Adrès imèl</value>
     <comment>Email address</comment>
   </data>
   <data name="signin.submit" xml:space="preserve">
-    <value></value>
+    <value>Voye kòd mwen</value>
     <comment>Send my code</comment>
   </data>
   <data name="signin.invalidEmail" xml:space="preserve">
-    <value></value>
+    <value>Tanpri antre yon adrès imèl ki valab.</value>
     <comment>Please enter a valid email address.</comment>
   </data>
   <data name="signin.tooMany" xml:space="preserve">
-    <value></value>
+    <value>Ou mande twòp kòd. Tanpri tann 15 minit epi eseye ankò.</value>
     <comment>Too many codes were requested. Please wait 15 minutes and try again.</comment>
   </data>
   <data name="signin.suspended" xml:space="preserve">
-    <value></value>
+    <value>Kont sa a sispann. Tanpri kontakte nou.</value>
     <comment>This account is suspended. Please contact us.</comment>
   </data>
   <data name="verify.title" xml:space="preserve">
-    <value></value>
+    <value>Antre kòd ou</value>
     <comment>Enter your code</comment>
   </data>
   <data name="verify.lead" xml:space="preserve">
-    <value></value>
+    <value>Nou voye yon kòd 6 chif bay {0}. Li ekspire nan 10 minit.</value>
     <comment>We sent a 6-digit code to {0}. It expires in 10 minutes.</comment>
   </data>
   <data name="verify.code" xml:space="preserve">
-    <value></value>
+    <value>Kòd 6 chif</value>
     <comment>6-digit code</comment>
   </data>
   <data name="verify.submit" xml:space="preserve">
-    <value></value>
+    <value>Konekte</value>
     <comment>Sign in</comment>
   </data>
   <data name="verify.invalid" xml:space="preserve">
-    <value></value>
+    <value>Kòd sa a pa bon. Tanpri tcheke l epi eseye ankò.</value>
     <comment>That code is not correct. Please check it and try again.</comment>
   </data>
   <data name="verify.noCode" xml:space="preserve">
-    <value></value>
+    <value>Kòd sa a ekspire oswa yo te deja itilize l. Mande yon lòt.</value>
     <comment>This code has expired or was already used. Request a new one.</comment>
   </data>
   <data name="verify.tooMany" xml:space="preserve">
-    <value></value>
+    <value>Twòp erè. Mande yon nouvo kòd.</value>
     <comment>Too many wrong tries. Request a new code.</comment>
   </data>
   <data name="verify.resend" xml:space="preserve">
-    <value></value>
+    <value>Voye yon nouvo kòd</value>
     <comment>Send a new code</comment>
   </data>
   <data name="join.title" xml:space="preserve">
-    <value></value>
+    <value>Konplete pwofil ou</value>
     <comment>Complete your profile</comment>
   </data>
   <data name="join.displayName" xml:space="preserve">
-    <value></value>
+    <value>Non piblik</value>
     <comment>Display name</comment>
   </data>
   <data name="join.lang" xml:space="preserve">
-    <value></value>
+    <value>Lang ou prefere</value>
     <comment>Preferred language</comment>
   </data>
   <data name="join.community" xml:space="preserve">
-    <value></value>
+    <value>Kominote ou (si ou vle)</value>
     <comment>Your community (optional)</comment>
   </data>
   <data name="join.none" xml:space="preserve">
-    <value></value>
+    <value>Okenn preferans</value>
     <comment>No preference</comment>
   </data>
   <data name="join.terms" xml:space="preserve">
-    <value></value>
+    <value>Mwen dakò ak Kondisyon Itilizasyon yo ak Akò Itilizatè yo.</value>
     <comment>I agree to the Terms of Use and the User Agreements.</comment>
   </data>
   <data name="join.termsRequired" xml:space="preserve">
-    <value></value>
+    <value>Ou dwe aksepte Kondisyon Itilizasyon yo pou w kontinye.</value>
     <comment>You need to accept the Terms of Use to continue.</comment>
   </data>
   <data name="join.nameRequired" xml:space="preserve">
-    <value></value>
+    <value>Tanpri antre yon non piblik ki gen ant 2 ak 60 karaktè.</value>
     <comment>Please enter a display name between 2 and 60 characters.</comment>
   </data>
   <data name="join.submit" xml:space="preserve">
-    <value></value>
+    <value>Anrejistre epi kontinye</value>
     <comment>Save and continue</comment>
   </data>
   <data name="account.title" xml:space="preserve">
-    <value></value>
+    <value>Kont mwen</value>
     <comment>My account</comment>
   </data>
   <data name="account.welcome" xml:space="preserve">
-    <value></value>
+    <value>Byenvini, {0}</value>
     <comment>Welcome, {0}</comment>
   </data>
   <data name="account.email" xml:space="preserve">
-    <value></value>
+    <value>Imèl</value>
     <comment>Email</comment>
   </data>
   <data name="account.lang" xml:space="preserve">
-    <value></value>
+    <value>Lang</value>
     <comment>Language</comment>
   </data>
   <data name="account.community" xml:space="preserve">
-    <value></value>
+    <value>Kominote</value>
     <comment>Community</comment>
   </data>
   <data name="account.edit" xml:space="preserve">
-    <value></value>
+    <value>Modifye pwofil</value>
     <comment>Edit profile</comment>
   </data>
   <data name="account.signout" xml:space="preserve">
-    <value></value>
+    <value>Dekonekte</value>
     <comment>Sign out</comment>
   </data>
   <data name="account.signoutAll" xml:space="preserve">
-    <value></value>
+    <value>Dekonekte sou tout aparèy yo</value>
     <comment>Sign out on all devices</comment>
   </data>
   <data name="notfound.title" xml:space="preserve">
-    <value></value>
+    <value>Nou pa jwenn paj la</value>
     <comment>Page not found</comment>
   </data>
   <data name="notfound.lead" xml:space="preserve">
-    <value></value>
+    <value>Paj sa a pa egziste oswa li chanje plas.</value>
     <comment>This page doesn't exist or has moved.</comment>
   </data>
   <data name="nav.community" xml:space="preserve">
-    <value></value>
+    <value>Kominote</value>
     <comment>Community</comment>
   </data>
   <data name="nav.moderation" xml:space="preserve">
-    <value></value>
+    <value>Moderasyon</value>
     <comment>Moderation</comment>
   </data>
   <data name="social.comments" xml:space="preserve">
-    <value></value>
+    <value>Kòmantè</value>
     <comment>Comments</comment>
   </data>
   <data name="social.noComments" xml:space="preserve">
-    <value></value>
+    <value>Poko gen kòmantè. Se ou ki pou premye!</value>
     <comment>No comments yet. Be the first!</comment>
   </data>
   <data name="social.add" xml:space="preserve">
-    <value></value>
+    <value>Ajoute yon kòmantè</value>
     <comment>Add a comment</comment>
   </data>
   <data name="social.post" xml:space="preserve">
-    <value></value>
+    <value>Pibliye kòmantè a</value>
     <comment>Post comment</comment>
   </data>
   <data name="social.signinToComment" xml:space="preserve">
-    <value></value>
+    <value>Konekte pou w fè kòmantè ak reyaji</value>
     <comment>Sign in to comment and react</comment>
   </data>
   <data name="social.completeProfile" xml:space="preserve">
-    <value></value>
+    <value>Konplete pwofil ou pou w fè kòmantè ak reyaji</value>
     <comment>Complete your profile to comment and react</comment>
   </data>
   <data name="social.pending" xml:space="preserve">
-    <value></value>
+    <value>Ap tann apwobasyon. Pou kounye a, se ou sèl ki ka wè l.</value>
     <comment>Waiting for approval. Only you can see this for now.</comment>
   </data>
   <data name="social.sentForReview" xml:space="preserve">
-    <value></value>
+    <value>Mèsi! Piblikasyon ou ap parèt lè yon moderatè apwouve l.</value>
     <comment>Thanks! Your post will appear once a moderator approves it.</comment>
   </data>
   <data name="social.invalid" xml:space="preserve">
-    <value></value>
+    <value>Tanpri ekri ant 1 ak {0} karaktè.</value>
     <comment>Please write between 1 and {0} characters.</comment>
   </data>
   <data name="social.tooMany" xml:space="preserve">
-    <value></value>
+    <value>W ap pibliye anpil. Tanpri tann kèk minit epi eseye ankò.</value>
     <comment>You're posting a lot. Please wait a few minutes and try again.</comment>
   </data>
   <data name="social.suspended" xml:space="preserve">
-    <value></value>
+    <value>Kont ou sispann, li pa ka pibliye.</value>
     <comment>Your account is suspended and can't post.</comment>
   </data>
   <data name="social.react" xml:space="preserve">
-    <value></value>
+    <value>Reyaji ak {0}</value>
     <comment>React with {0}</comment>
   </data>
   <data name="social.newComments" xml:space="preserve">
-    <value></value>
+    <value>Nouvo kòmantè</value>
     <comment>New comments</comment>
   </data>
   <data name="community.title" xml:space="preserve">
-    <value></value>
+    <value>Kominote</value>
     <comment>Community</comment>
   </data>
   <data name="community.lead" xml:space="preserve">
-    <value></value>
+    <value>Kòmanse yon konvèsasyon ak lòt fanatik, oswa antre nan youn.</value>
     <comment>Start a conversation with other fans, or join one.</comment>
   </data>
   <data name="community.start" xml:space="preserve">
-    <value></value>
+    <value>Kòmanse yon diskisyon</value>
     <comment>Start a thread</comment>
   </data>
   <data name="community.threadTitle" xml:space="preserve">
-    <value></value>
+    <value>Tit</value>
     <comment>Title</comment>
   </data>
   <data name="community.threadBody" xml:space="preserve">
-    <value></value>
+    <value>Sou kisa ou vle pale?</value>
     <comment>What do you want to talk about?</comment>
   </data>
   <data name="community.culture" xml:space="preserve">
-    <value></value>
+    <value>Kilti (si ou vle)</value>
     <comment>Culture (optional)</comment>
   </data>
   <data name="community.submit" xml:space="preserve">
-    <value></value>
+    <value>Pibliye diskisyon an</value>
     <comment>Post thread</comment>
   </data>
   <data name="community.empty" xml:space="preserve">
-    <value></value>
+    <value>Poko gen diskisyon. Kòmanse premye a!</value>
     <comment>No threads yet. Start the first one!</comment>
   </data>
   <data name="community.replies" xml:space="preserve">
-    <value></value>
+    <value>{0} repons</value>
     <comment>{0} replies</comment>
   </data>
   <data name="community.reply" xml:space="preserve">
-    <value></value>
+    <value>Reponn</value>
     <comment>Reply</comment>
   </data>
   <data name="community.replies.title" xml:space="preserve">
-    <value></value>
+    <value>Repons</value>
     <comment>Replies</comment>
   </data>
   <data name="community.noReplies" xml:space="preserve">
-    <value></value>
+    <value>Poko gen repons.</value>
     <comment>No replies yet.</comment>
   </data>
   <data name="community.titleInvalid" xml:space="preserve">
-    <value></value>
+    <value>Tanpri bay diskisyon ou a yon tit ki gen 3 a 140 karaktè ak yon mesaj.</value>
     <comment>Please give your thread a title of 3 to 140 characters and a message.</comment>
   </data>
   <data name="community.back" xml:space="preserve">
-    <value></value>
+    <value>Tout diskisyon yo</value>
     <comment>All threads</comment>
   </data>
   <data name="community.older" xml:space="preserve">
-    <value></value>
+    <value>Ansyen diskisyon</value>
     <comment>Older threads</comment>
   </data>
   <data name="community.by" xml:space="preserve">
-    <value></value>
+    <value>pa {0}</value>
     <comment>by {0}</comment>
   </data>
   <data name="moderation.title" xml:space="preserve">
-    <value></value>
+    <value>Moderasyon</value>
     <comment>Moderation</comment>
   </data>
   <data name="moderation.inactive" xml:space="preserve">
-    <value></value>
+    <value>Ap tann (inaktif)</value>
     <comment>Waiting (inactive)</comment>
   </data>
   <data name="moderation.active" xml:space="preserve">
-    <value></value>
+    <value>Pibliye (aktif)</value>
     <comment>Published (active)</comment>
   </data>
   <data name="moderation.activate" xml:space="preserve">
-    <value></value>
+    <value>Aktive</value>
     <comment>Activate</comment>
   </data>
   <data name="moderation.deactivate" xml:space="preserve">
-    <value></value>
+    <value>Dezaktive</value>
     <comment>Deactivate</comment>
   </data>
   <data name="moderation.empty" xml:space="preserve">
-    <value></value>
+    <value>Pa gen anyen la a.</value>
     <comment>Nothing here.</comment>
   </data>
   <data name="moderation.comment" xml:space="preserve">
-    <value></value>
+    <value>Kòmantè</value>
     <comment>Comment</comment>
   </data>
   <data name="moderation.thread" xml:space="preserve">
-    <value></value>
+    <value>Diskisyon</value>
     <comment>Thread</comment>
   </data>
   <data name="moderation.on" xml:space="preserve">
-    <value></value>
+    <value>sou {0}</value>
     <comment>on {0}</comment>
   </data>
   <data name="moderation.view" xml:space="preserve">
-    <value></value>
+    <value>Gade</value>
     <comment>View</comment>
   </data>
   <data name="nav.events" xml:space="preserve">
-    <value></value>
+    <value>Evènman</value>
     <comment>Events</comment>
   </data>
   <data name="nav.news" xml:space="preserve">
-    <value></value>
+    <value>Nouvèl</value>
     <comment>News</comment>
   </data>
   <data name="nav.music" xml:space="preserve">
-    <value></value>
+    <value>Mizik</value>
     <comment>Music</comment>
   </data>
   <data name="music.title" xml:space="preserve">
-    <value></value>
+    <value>Mizik</value>
     <comment>Music</comment>
   </data>
   <data name="music.lead" xml:space="preserve">
-    <value></value>
+    <value>Konpa, zouk, rasin ak plis ankò nan etikèt Kreyol Music yo.</value>
     <comment>Konpa, zouk, rasin and more from the Kreyol Music labels.</comment>
   </data>
   <data name="music.featured" xml:space="preserve">
-    <value></value>
+    <value>An vedèt</value>
     <comment>Now featuring</comment>
   </data>
   <data name="music.labels" xml:space="preserve">
-    <value></value>
+    <value>Etikèt</value>
     <comment>Labels</comment>
   </data>
   <data name="music.latest" xml:space="preserve">
-    <value></value>
+    <value>Dènye sòti yo</value>
     <comment>Latest releases</comment>
   </data>
   <data name="music.releases" xml:space="preserve">
-    <value></value>
+    <value>Sòti</value>
     <comment>Releases</comment>
   </data>
   <data name="music.noReleases" xml:space="preserve">
-    <value></value>
+    <value>Poko gen sòti.</value>
     <comment>No releases yet.</comment>
   </data>
   <data name="music.releaseCount" xml:space="preserve">
-    <value></value>
+    <value>{0} sòti</value>
     <comment>{0} releases</comment>
   </data>
   <data name="music.trackCount" xml:space="preserve">
-    <value></value>
+    <value>{0} mòso</value>
     <comment>{0} tracks</comment>
   </data>
   <data name="music.tracks" xml:space="preserve">
-    <value></value>
+    <value>Mòso</value>
     <comment>Tracks</comment>
   </data>
   <data name="music.play" xml:space="preserve">
-    <value></value>
+    <value>Jwe</value>
     <comment>Play</comment>
   </data>
   <data name="music.playTrack" xml:space="preserve">
-    <value></value>
+    <value>Jwe {0}</value>
     <comment>Play {0}</comment>
   </data>
   <data name="music.nowPlaying" xml:space="preserve">
-    <value></value>
+    <value>K ap jwe kounye a</value>
     <comment>Now playing</comment>
   </data>
   <data name="music.notPlayable" xml:space="preserve">
-    <value></value>
+    <value>Mòso sa a poko ka jwe isit la.</value>
     <comment>This track can't be played here yet.</comment>
   </data>
   <data name="music.youtube" xml:space="preserve">
-    <value></value>
+    <value>Koute sou YouTube</value>
     <comment>Listen on YouTube</comment>
   </data>
   <data name="music.comingSoon" xml:space="preserve">
-    <value></value>
+    <value>Talè konsa</value>
     <comment>Coming soon</comment>
   </data>
   <data name="music.about" xml:space="preserve">
-    <value></value>
+    <value>Sou sòti sa a</value>
     <comment>About this release</comment>
   </data>
   <data name="music.back" xml:space="preserve">
-    <value></value>
+    <value>Tout mizik yo</value>
     <comment>All music</comment>
   </data>
   <data name="music.releaseDescription" xml:space="preserve">
-    <value></value>
+    <value>{0}, {1} sòti l sou Kreyol Music.</value>
     <comment>{0}, released by {1} on Kreyol Music.</comment>
   </data>
   <data name="nav.artists" xml:space="preserve">
-    <value></value>
+    <value>Atis</value>
     <comment>Artists</comment>
   </data>
   <data name="nav.search" xml:space="preserve">
-    <value></value>
+    <value>Chèche</value>
     <comment>Search</comment>
   </data>
   <data name="nav.radio" xml:space="preserve">
-    <value></value>
+    <value>Radyo</value>
     <comment>Radio</comment>
   </data>
   <data name="nav.about" xml:space="preserve">
-    <value></value>
+    <value>Kiyès nou ye</value>
     <comment>About us</comment>
   </data>
   <data name="nav.shows" xml:space="preserve">
-    <value></value>
+    <value>Emisyon</value>
     <comment>Shows</comment>
   </data>
   <data name="shows.title" xml:space="preserve">
-    <value></value>
+    <value>Emisyon ak difizyon</value>
     <comment>Shows &amp; broadcasts</comment>
   </data>
   <data name="shows.cultureTitle" xml:space="preserve">
-    <value></value>
+    <value>{0} — emisyon</value>
     <comment>{0} — shows</comment>
   </data>
   <data name="shows.lead" xml:space="preserve">
-    <value></value>
+    <value>Animatè, podkastè, DJ ak rakontè istwa nan mond kreyòl la.</value>
     <comment>Hosts, podcasters, DJs and storytellers from the Kreyol world.</comment>
   </data>
   <data name="shows.empty" xml:space="preserve">
-    <value></value>
+    <value>Poko gen emisyon isit la.</value>
     <comment>No shows here yet.</comment>
   </data>
   <data name="shows.episodeCount" xml:space="preserve">
-    <value></value>
+    <value>{0} epizòd</value>
     <comment>{0} episodes</comment>
   </data>
   <data name="shows.listen" xml:space="preserve">
-    <value></value>
+    <value>Koute</value>
     <comment>Listen</comment>
   </data>
   <data name="shows.upcoming" xml:space="preserve">
-    <value></value>
+    <value>Pwochen emisyon yo</value>
     <comment>Next shows</comment>
   </data>
   <data name="shows.past" xml:space="preserve">
-    <value></value>
+    <value>Ansyen emisyon</value>
     <comment>Past shows</comment>
   </data>
   <data name="shows.episodes" xml:space="preserve">
-    <value></value>
+    <value>Epizòd</value>
     <comment>Episodes</comment>
   </data>
   <data name="shows.seasonEpisode" xml:space="preserve">
-    <value></value>
+    <value>Sezon {0}, epizòd {1}</value>
     <comment>Season {0}, episode {1}</comment>
   </data>
   <data name="shows.episodeNumber" xml:space="preserve">
-    <value></value>
+    <value>Epizòd {0}</value>
     <comment>Episode {0}</comment>
   </data>
   <data name="shows.watch" xml:space="preserve">
-    <value></value>
+    <value>Gade epizòd la</value>
     <comment>Watch the episode</comment>
   </data>
   <data name="shows.listenEpisode" xml:space="preserve">
-    <value></value>
+    <value>Koute epizòd la</value>
     <comment>Listen to the episode</comment>
   </data>
   <data name="shows.host" xml:space="preserve">
-    <value></value>
+    <value>Animatè</value>
     <comment>Host</comment>
   </data>
   <data name="nav.contributors" xml:space="preserve">
-    <value></value>
+    <value>Kontribitè</value>
     <comment>Contributors</comment>
   </data>
   <data name="nav.menu" xml:space="preserve">
-    <value></value>
+    <value>Meni</value>
     <comment>Menu</comment>
   </data>
   <data name="cultures.all" xml:space="preserve">
-    <value></value>
+    <value>Tout kilti yo</value>
     <comment>All cultures</comment>
   </data>
   <data name="cultures.title" xml:space="preserve">
-    <value></value>
+    <value>Kilti kreyòl yo</value>
     <comment>Kreyol cultures</comment>
   </data>
   <data name="cultures.heading" xml:space="preserve">
-    <value></value>
+    <value>Kilti</value>
     <comment>Cultures</comment>
   </data>
   <data name="cultures.lead" xml:space="preserve">
-    <value></value>
+    <value>Depi nan Karayib la rive nan Oseyan Endyen an: istwa, lang ak mizik chak kilti kreyòl.</value>
     <comment>From the Caribbean to the Indian Ocean: the story, languages and music of each Kreyol culture.</comment>
   </data>
   <data name="cultures.totalCultures" xml:space="preserve">
-    <value></value>
+    <value>kilti</value>
     <comment>cultures</comment>
   </data>
   <data name="cultures.totalArticles" xml:space="preserve">
-    <value></value>
+    <value>atik</value>
     <comment>articles</comment>
   </data>
   <data name="cultures.totalArtists" xml:space="preserve">
-    <value></value>
+    <value>atis</value>
     <comment>artists</comment>
   </data>
   <data name="cultures.totalLanguages" xml:space="preserve">
-    <value></value>
+    <value>lang</value>
     <comment>languages</comment>
   </data>
   <data name="cultures.jump" xml:space="preserve">
-    <value></value>
+    <value>Ale nan yon kilti</value>
     <comment>Go to a culture</comment>
   </data>
   <data name="cultures.empty" xml:space="preserve">
-    <value></value>
+    <value>Poko gen kilti.</value>
     <comment>No cultures yet.</comment>
   </data>
   <data name="cultures.languages" xml:space="preserve">
-    <value></value>
+    <value>Lang</value>
     <comment>Languages</comment>
   </data>
   <data name="cultures.articles" xml:space="preserve">
-    <value></value>
+    <value>atik</value>
     <comment>articles</comment>
   </data>
   <data name="cultures.artists" xml:space="preserve">
-    <value></value>
+    <value>atis</value>
     <comment>artists</comment>
   </data>
   <data name="cultures.upcoming" xml:space="preserve">
-    <value></value>
+    <value>evènman k ap vini</value>
     <comment>upcoming events</comment>
   </data>
   <data name="cultures.explore" xml:space="preserve">
-    <value></value>
+    <value>Dekouvri {0}</value>
     <comment>Explore {0}</comment>
   </data>
   <data name="article.byPrefix" xml:space="preserve">
-    <value></value>
+    <value>Pa</value>
     <comment>By</comment>
   </data>
   <data name="contributors.title" xml:space="preserve">
-    <value></value>
+    <value>Kontribitè</value>
     <comment>Contributors</comment>
   </data>
   <data name="contributors.eyebrow" xml:space="preserve">
-    <value></value>
+    <value>Kontribitè</value>
     <comment>Contributors</comment>
   </data>
   <data name="contributors.heading" xml:space="preserve">
-    <value></value>
+    <value>Kontribitè Kreyol Music yo</value>
     <comment>Kreyol Music contributors</comment>
   </data>
   <data name="contributors.lead" xml:space="preserve">
-    <value></value>
+    <value>Jounalis, DJ, podkastè ak mizisyen k ap pataje mond kreyòl la.</value>
     <comment>Journalists, DJs, podcasters and musicians sharing the Kreyòl world.</comment>
   </data>
   <data name="contributors.types" xml:space="preserve">
-    <value></value>
+    <value>Kalite kontribitè</value>
     <comment>Contributor types</comment>
   </data>
   <data name="contributors.type.journalist" xml:space="preserve">
-    <value></value>
+    <value>Redaktè</value>
     <comment>Editor</comment>
   </data>
   <data name="contributors.type.dj" xml:space="preserve">
-    <value></value>
+    <value>DJ</value>
     <comment>DJ</comment>
   </data>
   <data name="contributors.type.podcaster" xml:space="preserve">
-    <value></value>
+    <value>Podkastè</value>
     <comment>Podcaster</comment>
   </data>
   <data name="contributors.type.musician" xml:space="preserve">
-    <value></value>
+    <value>Mizisyen</value>
     <comment>Musician</comment>
   </data>
   <data name="contributors.empty" xml:space="preserve">
-    <value></value>
+    <value>Poko gen kontribitè isit la.</value>
     <comment>No contributors here yet.</comment>
   </data>
   <data name="contributors.articleCount" xml:space="preserve">
-    <value></value>
+    <value>{0} atik</value>
     <comment>{0} articles</comment>
   </data>
   <data name="contributors.oneArticle" xml:space="preserve">
-    <value></value>
+    <value>1 atik</value>
     <comment>1 article</comment>
   </data>
   <data name="contributors.voice" xml:space="preserve">
-    <value></value>
+    <value>Vwa kominote a</value>
     <comment>Community voice</comment>
   </data>
   <data name="contributors.contributions" xml:space="preserve">
-    <value></value>
+    <value>Kontribisyon</value>
     <comment>Contributions</comment>
   </data>
   <data name="contributors.noContributions" xml:space="preserve">
-    <value></value>
+    <value>Poko gen kontribisyon.</value>
     <comment>No contributions yet.</comment>
   </data>
   <data name="about.title" xml:space="preserve">
-    <value></value>
+    <value>Kiyès nou ye</value>
     <comment>About us</comment>
   </data>
   <data name="about.eyebrow" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music · Istwa nou</value>
     <comment>Kreyol Music · Our story</comment>
   </data>
   <data name="about.heading" xml:space="preserve">
-    <value></value>
+    <value>Yon kay pou kilti kreyòl la.</value>
     <comment>A home for Creole culture.</comment>
   </data>
   <data name="about.lead" xml:space="preserve">
-    <value></value>
+    <value>Mizik, atizay, istwa ak kominote nan tout dyaspora ayisyen ak kreyòl la.</value>
     <comment>Music, art, stories and community across the Haitian and Creole diaspora.</comment>
   </data>
   <data name="about.sections" xml:space="preserve">
-    <value></value>
+    <value>Sou paj sa a</value>
     <comment>On this page</comment>
   </data>
   <data name="about.mission" xml:space="preserve">
-    <value></value>
+    <value>Misyon nou</value>
     <comment>Our mission</comment>
   </data>
   <data name="about.team" xml:space="preserve">
-    <value></value>
+    <value>Ekip nou</value>
     <comment>Our team</comment>
   </data>
   <data name="about.labels" xml:space="preserve">
-    <value></value>
+    <value>Etikèt nou yo</value>
     <comment>Our labels</comment>
   </data>
   <data name="about.archive" xml:space="preserve">
-    <value></value>
+    <value>Pwodiksyon an dirèk</value>
     <comment>Live productions</comment>
   </data>
   <data name="about.contact" xml:space="preserve">
-    <value></value>
+    <value>Kontakte nou</value>
     <comment>Get in touch</comment>
   </data>
   <data name="about.missionTitle" xml:space="preserve">
-    <value></value>
+    <value>Premye platfòm kilti kreyòl la</value>
     <comment>The leading Creole culture platform</comment>
   </data>
   <data name="about.missionText" xml:space="preserve">
-    <value></value>
+    <value>KREYOLMUSIC.COM se premye platfòm dijital pou fè pwomosyon kilti ayisyen ak kilti kreyòl. Li konekte dyaspora ayisyen ak kreyòl toupatou sou latè atravè mizik, atizay, literati, istwa, kont, manje ak moun yo. Misyon nou se selebre, prezève epi fè kilti kreyòl la sonnen pi fò ak emisyon radyo an dirèk, videyo, evènman kiltirèl ak podkas, pou nou kreye yon espas kote moun ka dekouvri, echanje, eksprime yo epi patisipe nan kominote a toupatou nan lemonn.</value>
     <comment>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</comment>
   </data>
   <data name="about.teamTitle" xml:space="preserve">
-    <value></value>
+    <value>Vin konnen ekip nou an</value>
     <comment>Meet our team</comment>
   </data>
   <data name="about.teamLead" xml:space="preserve">
-    <value></value>
+    <value>Moun k ap prezève, pataje epi fè kilti nou an sonnen pi fò.</value>
     <comment>The people preserving, sharing and amplifying our culture.</comment>
   </data>
   <data name="about.labelsTitle" xml:space="preserve">
-    <value></value>
+    <value>N ap bati son an</value>
     <comment>Building the sound</comment>
   </data>
   <data name="about.labelsLead" xml:space="preserve">
-    <value></value>
+    <value>Etikèt endepandan k ap mennen talan ayisyen ak karayibeyen bay piblik toupatou sou latè.</value>
     <comment>Independent labels carrying Haitian and Caribbean talent to audiences around the world.</comment>
   </data>
   <data name="about.founded" xml:space="preserve">
-    <value></value>
+    <value>Fonde an {0}</value>
     <comment>Founded {0}</comment>
   </data>
   <data name="about.artistsTitle" xml:space="preserve">
-    <value></value>
+    <value>Vwa ki te rann sa posib</value>
     <comment>The voices that made it possible</comment>
   </data>
   <data name="about.artistsLead" xml:space="preserve">
-    <value></value>
+    <value>Jeff Wainwright te pwodui epi fè pwomosyon travay anpil atis ak gwoup ayisyen ak karayibeyen ki gen renome entènasyonal, tankou:</value>
     <comment>Jeff Wainwright produced and promoted the work of many Haitian and Caribbean artists and groups of international fame, including:</comment>
   </data>
   <data name="about.archiveTitle" xml:space="preserve">
-    <value></value>
+    <value>Kote mizik la te pran lavi</value>
     <comment>Where the music came alive</comment>
   </data>
   <data name="about.archiveLead" xml:space="preserve">
-    <value></value>
+    <value>Pandan ane yo, nou te pwodui anpil espektak — sware mizikal, konsè ak festival — pou mennen mizik nou bay yon pi gwo piblik epi rasanble atis ki soti nan tout peyi kote yo pale kreyòl. Men kèk moman nan achiv yo.</value>
     <comment>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</comment>
   </data>
   <data name="about.archiveAll" xml:space="preserve">
-    <value></value>
+    <value>Gade tout {0} foto yo</value>
     <comment>Show all {0} photos</comment>
   </data>
   <data name="about.stayConnected" xml:space="preserve">
-    <value></value>
+    <value>Rete konekte</value>
     <comment>Stay connected</comment>
   </data>
   <data name="about.contactTitle" xml:space="preserve">
-    <value></value>
+    <value>Ann kenbe kilti a ap bouje</value>
     <comment>Let's keep the culture moving</comment>
   </data>
   <data name="about.findUs" xml:space="preserve">
-    <value></value>
+    <value>Jwenn nou sou entènèt</value>
     <comment>Find us online</comment>
   </data>
   <data name="radio.title" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music Radio</value>
     <comment>Kreyol Music Radio</comment>
   </data>
   <data name="radio.lead" xml:space="preserve">
-    <value></value>
+    <value>Konpa, zouk, rasin ak gwo tib kreyòl, an dirèk 24 sou 24.</value>
     <comment>Konpa, zouk, rasin and Creole hits, live around the clock.</comment>
   </data>
   <data name="radio.live" xml:space="preserve">
-    <value></value>
+    <value>An dirèk</value>
     <comment>Live</comment>
   </data>
   <data name="radio.play" xml:space="preserve">
-    <value></value>
+    <value>Koute an dirèk</value>
     <comment>Listen live</comment>
   </data>
   <data name="radio.pause" xml:space="preserve">
-    <value></value>
+    <value>Pran poz</value>
     <comment>Pause</comment>
   </data>
   <data name="radio.listen" xml:space="preserve">
-    <value></value>
+    <value>Louvri difizyon an</value>
     <comment>Open the stream</comment>
   </data>
   <data name="radio.onAir" xml:space="preserve">
-    <value></value>
+    <value>Sou lè a kounye a</value>
     <comment>On air now</comment>
   </data>
   <data name="radio.offAir" xml:space="preserve">
-    <value></value>
+    <value>Radyo a pa sou lè a kounye a. Tanpri eseye ankò pita.</value>
     <comment>The station is off the air right now. Please try again later.</comment>
   </data>
   <data name="radio.error" xml:space="preserve">
-    <value></value>
+    <value>Difizyon an pa t ka kòmanse. Tcheke koneksyon ou epi eseye ankò.</value>
     <comment>The stream couldn't start. Check your connection and try again.</comment>
   </data>
   <data name="radio.popOut" xml:space="preserve">
-    <value></value>
+    <value>Louvri pleyè a nan yon ti fenèt</value>
     <comment>Open the player in a small window</comment>
   </data>
   <data name="radio.popOutHint" xml:space="preserve">
-    <value></value>
+    <value>Li kontinye jwe pandan w ap navige sou sit la.</value>
     <comment>It keeps playing while you browse the site.</comment>
   </data>
   <data name="radio.shows" xml:space="preserve">
-    <value></value>
+    <value>Emisyon radyo</value>
     <comment>Radio shows</comment>
   </data>
   <data name="radio.host" xml:space="preserve">
-    <value></value>
+    <value>Animatè: {0}</value>
     <comment>Hosted by {0}</comment>
   </data>
   <data name="radio.apps" xml:space="preserve">
-    <value></value>
+    <value>Koute sou telefòn ou</value>
     <comment>Listen on your phone</comment>
   </data>
   <data name="radio.appsLead" xml:space="preserve">
-    <value></value>
+    <value>Telechaje aplikasyon Kreyol Music Radio pou iPhone ak Android.</value>
     <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
   </data>
   <data name="search.title" xml:space="preserve">
-    <value></value>
+    <value>Chèche</value>
     <comment>Search</comment>
   </data>
   <data name="search.resultsFor" xml:space="preserve">
-    <value></value>
+    <value>Rezilta pou “{0}”</value>
     <comment>Results for “{0}”</comment>
   </data>
   <data name="search.lead" xml:space="preserve">
-    <value></value>
+    <value>Jwenn atis, mizik, evènman ak istwa ki soti toupatou nan mond kreyòl la.</value>
     <comment>Find artists, music, events and stories from across the Kreyol world.</comment>
   </data>
   <data name="search.label" xml:space="preserve">
-    <value></value>
+    <value>Chèche sou Kreyol Music</value>
     <comment>Search Kreyol Music</comment>
   </data>
   <data name="search.tooShort" xml:space="preserve">
-    <value></value>
+    <value>Tape omwen {0} lèt.</value>
     <comment>Type at least {0} letters.</comment>
   </data>
   <data name="search.none" xml:space="preserve">
-    <value></value>
+    <value>Nou pa jwenn anyen pou “{0}”. Eseye yon lòt òtograf, oswa gade:</value>
     <comment>Nothing found for “{0}”. Try another spelling, or browse:</comment>
   </data>
   <data name="search.moreArtists" xml:space="preserve">
-    <value></value>
+    <value>Gade tout {0} atis yo</value>
     <comment>See all {0} artists</comment>
   </data>
   <data name="search.moreNews" xml:space="preserve">
-    <value></value>
+    <value>Gade tout {0} istwa yo</value>
     <comment>See all {0} stories</comment>
   </data>
   <data name="artists.title" xml:space="preserve">
-    <value></value>
+    <value>Atis</value>
     <comment>Artists</comment>
   </data>
   <data name="artists.lead" xml:space="preserve">
-    <value></value>
+    <value>Moun ki fè mizik ak kilti kreyòl la viv.</value>
     <comment>The people making Creole music and culture happen.</comment>
   </data>
   <data name="artists.types" xml:space="preserve">
-    <value></value>
+    <value>Kalite atis</value>
     <comment>Artist types</comment>
   </data>
   <data name="artists.search" xml:space="preserve">
-    <value></value>
+    <value>Chèche atis</value>
     <comment>Search artists</comment>
   </data>
   <data name="artists.results" xml:space="preserve">
-    <value></value>
+    <value>{0} atis</value>
     <comment>{0} artists</comment>
   </data>
   <data name="artists.empty" xml:space="preserve">
-    <value></value>
+    <value>Poko gen atis isit la.</value>
     <comment>No artists here yet.</comment>
   </data>
   <data name="artists.artist" xml:space="preserve">
-    <value></value>
+    <value>Atis</value>
     <comment>Artist</comment>
   </data>
   <data name="artists.previous" xml:space="preserve">
-    <value></value>
+    <value>Anvan</value>
     <comment>Previous</comment>
   </data>
   <data name="artists.next" xml:space="preserve">
-    <value></value>
+    <value>Apre</value>
     <comment>Next</comment>
   </data>
   <data name="artists.links" xml:space="preserve">
-    <value></value>
+    <value>Lyen</value>
     <comment>Links</comment>
   </data>
   <data name="artists.bio" xml:space="preserve">
-    <value></value>
+    <value>Biyografi</value>
     <comment>Biography</comment>
   </data>
   <data name="artists.bioNotTranslated" xml:space="preserve">
-    <value></value>
+    <value>Biyografi sa a poko disponib an {0}. Li parèt an {1}.</value>
     <comment>This biography is not yet available in {0}. It is shown in {1}.</comment>
   </data>
   <data name="artists.songs" xml:space="preserve">
-    <value></value>
+    <value>Chante</value>
     <comment>Songs</comment>
   </data>
   <data name="artists.moreSongs" xml:space="preserve">
-    <value></value>
+    <value>Gade {0} lòt chante</value>
     <comment>Show {0} more songs</comment>
   </data>
   <data name="artists.alsoOn" xml:space="preserve">
-    <value></value>
+    <value>Jwenn li tou sou</value>
     <comment>Also on</comment>
   </data>
   <data name="artists.back" xml:space="preserve">
-    <value></value>
+    <value>Tout atis yo</value>
     <comment>All artists</comment>
   </data>
   <data name="artists.description" xml:space="preserve">
-    <value></value>
+    <value>{0}, yon atis {1} sou Kreyol Music.</value>
     <comment>{0}, an artist from {1} on Kreyol Music.</comment>
   </data>
   <data name="news.title" xml:space="preserve">
-    <value></value>
+    <value>Nouvèl</value>
     <comment>News</comment>
   </data>
   <data name="news.lead" xml:space="preserve">
-    <value></value>
+    <value>Istwa, mizik ak listwa ki soti toupatou nan mond kreyòl la.</value>
     <comment>Stories, music and history from across the Kreyol world.</comment>
   </data>
   <data name="news.all" xml:space="preserve">
-    <value></value>
+    <value>Tout</value>
     <comment>All</comment>
   </data>
   <data name="news.allNews" xml:space="preserve">
-    <value></value>
+    <value>Tout nouvèl yo</value>
     <comment>All news</comment>
   </data>
   <data name="news.categories" xml:space="preserve">
-    <value></value>
+    <value>Kategori</value>
     <comment>Categories</comment>
   </data>
   <data name="news.subcategories" xml:space="preserve">
-    <value></value>
+    <value>Sijè</value>
     <comment>Topics</comment>
   </data>
   <data name="news.search" xml:space="preserve">
-    <value></value>
+    <value>Chèche istwa</value>
     <comment>Search stories</comment>
   </data>
   <data name="news.searchButton" xml:space="preserve">
-    <value></value>
+    <value>Chèche</value>
     <comment>Search</comment>
   </data>
   <data name="news.results" xml:space="preserve">
-    <value></value>
+    <value>{0} istwa</value>
     <comment>{0} stories</comment>
   </data>
   <data name="news.empty" xml:space="preserve">
-    <value></value>
+    <value>Poko gen istwa isit la.</value>
     <comment>No stories here yet.</comment>
   </data>
   <data name="news.pages" xml:space="preserve">
-    <value></value>
+    <value>Paj</value>
     <comment>Pages</comment>
   </data>
   <data name="news.page" xml:space="preserve">
-    <value></value>
+    <value>Paj {0} sou {1}</value>
     <comment>Page {0} of {1}</comment>
   </data>
   <data name="news.newer" xml:space="preserve">
-    <value></value>
+    <value>Pi resan</value>
     <comment>Newer</comment>
   </data>
   <data name="news.older" xml:space="preserve">
-    <value></value>
+    <value>Pi ansyen</value>
     <comment>Older</comment>
   </data>
   <data name="footer.tagline" xml:space="preserve">
-    <value></value>
+    <value>Kilti kreyòl la ap bouje.</value>
     <comment>Creole culture in motion.</comment>
   </data>
   <data name="home.featured" xml:space="preserve">
-    <value></value>
+    <value>Istwa an vedèt</value>
     <comment>Featured Story</comment>
   </data>
   <data name="home.read" xml:space="preserve">
-    <value></value>
+    <value>Li atik la</value>
     <comment>Read Article</comment>
   </data>
   <data name="home.more" xml:space="preserve">
-    <value></value>
+    <value>Plis istwa</value>
     <comment>More Stories</comment>
   </data>
   <data name="events.title" xml:space="preserve">
-    <value></value>
+    <value>Evènman</value>
     <comment>Events</comment>
   </data>
   <data name="events.cultureTitle" xml:space="preserve">
-    <value></value>
+    <value>{0} — evènman</value>
     <comment>{0} — events</comment>
   </data>
   <data name="events.lead" xml:space="preserve">
-    <value></value>
+    <value>Espektak, fèt ak dat ki make istwa kreyòl la.</value>
     <comment>Shows, celebrations and the dates that shaped Creole history.</comment>
   </data>
   <data name="events.upcoming" xml:space="preserve">
-    <value></value>
+    <value>K ap vini ak k ap fèt kounye a</value>
     <comment>Upcoming and happening now</comment>
   </data>
   <data name="events.noUpcoming" xml:space="preserve">
-    <value></value>
+    <value>Pa gen evènman k ap vini pou kounye a. Tounen pita.</value>
     <comment>No upcoming events right now. Check back soon.</comment>
   </data>
   <data name="events.anniversaries" xml:space="preserve">
-    <value></value>
+    <value>Talè konsa nan listwa</value>
     <comment>Coming up in history</comment>
   </data>
   <data name="events.past" xml:space="preserve">
-    <value></value>
+    <value>Dènye evènman yo</value>
     <comment>Recent events</comment>
   </data>
   <data name="events.history" xml:space="preserve">
-    <value></value>
+    <value>Plis nan listwa</value>
     <comment>More from history</comment>
   </data>
   <data name="events.back" xml:space="preserve">
-    <value></value>
+    <value>Tout evènman yo</value>
     <comment>All events</comment>
   </data>
   <data name="events.on" xml:space="preserve">
-    <value></value>
+    <value>{0}</value>
     <comment>{0}</comment>
   </data>
   <data name="events.anniversary" xml:space="preserve">
-    <value></value>
+    <value>Anivèsè {0}</value>
     <comment>Anniversary on {0}</comment>
   </data>
   <data name="events.share" xml:space="preserve">
-    <value></value>
+    <value>Swiv</value>
     <comment>Follow</comment>
   </data>
   <data name="events.action" xml:space="preserve">
-    <value></value>
+    <value>Plis enfòmasyon</value>
     <comment>More information</comment>
   </data>
   <data name="events.notTranslated" xml:space="preserve">
-    <value></value>
+    <value>Evènman sa a poko disponib an {0}. Li parèt nan lang orijinal li, {1}.</value>
     <comment>This event is not yet available in {0}. It is shown in its original language, {1}.</comment>
   </data>
   <data name="kind.historical" xml:space="preserve">
-    <value></value>
+    <value>Listwa</value>
     <comment>History</comment>
   </data>
   <data name="kind.show" xml:space="preserve">
-    <value></value>
+    <value>Espektak</value>
     <comment>Show</comment>
   </data>
   <data name="kind.event" xml:space="preserve">
-    <value></value>
+    <value>Evènman</value>
     <comment>Event</comment>
   </data>
   <data name="kind.cultural" xml:space="preserve">
-    <value></value>
+    <value>Kilti</value>
     <comment>Culture</comment>
   </data>
   <data name="kind.concert" xml:space="preserve">
-    <value></value>
+    <value>Konsè</value>
     <comment>Concert</comment>
   </data>
   <data name="kind.podcast" xml:space="preserve">
-    <value></value>
+    <value>Podkas</value>
     <comment>Podcast</comment>
   </data>
 </root>
