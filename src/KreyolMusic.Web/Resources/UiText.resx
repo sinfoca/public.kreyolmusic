@@ -935,4 +935,7 @@
   <data name="market.suspend" xml:space="preserve">
     <value>Suspend</value>
   </data>
+  <data name="signin.sendFailed" xml:space="preserve">
+    <value>We couldn't send your code right now. Please try again in a few minutes.</value>
+  </data>
 </root>

@@ -37,6 +37,7 @@ public sealed class SignInModel(FanAuthService auth) : SitePageModel
         {
             RequestCodeOutcome.InvalidEmail => T("signin.invalidEmail"),
             RequestCodeOutcome.TooManyRequests => T("signin.tooMany"),
+            RequestCodeOutcome.SendFailed => T("signin.sendFailed"),
             _ => T("signin.suspended"),
         };
         SetMeta();

@@ -5,7 +5,7 @@ using Microsoft.Extensions.Options;
 
 namespace KreyolMusic.Core.Fans;
 
-public enum RequestCodeOutcome { Sent, InvalidEmail, TooManyRequests, Suspended }
+public enum RequestCodeOutcome { Sent, InvalidEmail, TooManyRequests, Suspended, SendFailed }
 
 public enum VerifyCodeOutcome { SignedIn, Invalid, NoActiveCode, TooManyAttempts, Suspended }
 
@@ -63,7 +63,17 @@ public sealed class FanAuthService(
             UserAgent = userAgent,
         }, ct);
 
-        await email.SendAsync(LoginCodeEmail.Build(address, code, lang, _o.CodeLifetime), ct);
+        try
+        {
+            await email.SendAsync(LoginCodeEmail.Build(address, code, lang, _o.CodeLifetime), ct);
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
+        {
+            // The email service refused or is down: tell the person instead of showing an error page.
+            logger.LogError(ex, "Sign-in code email could not be sent");
+            await store.AuditAsync(new AuditEntry("code_send_failed", member?.MemberId, address, ip, userAgent), now, ct);
+            return RequestCodeOutcome.SendFailed;
+        }
         await store.AuditAsync(new AuditEntry("code_sent", member?.MemberId, address, ip, userAgent), now, ct);
         logger.LogInformation("Sign-in code sent to member {MemberId}", member?.MemberId);
         return RequestCodeOutcome.Sent;

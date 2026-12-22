@@ -1245,4 +1245,8 @@
     <value>Suspender</value>
     <comment>Suspend</comment>
   </data>
+  <data name="signin.sendFailed" xml:space="preserve">
+    <value>Não conseguimos enviar seu código agora. Tente novamente em alguns minutos.</value>
+    <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
+  </data>
 </root>
