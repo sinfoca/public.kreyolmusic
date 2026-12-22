@@ -92,6 +92,7 @@
         }
     }
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/nav.js" asp-append-version="true"></script>
     <script src="~/js/social.js" asp-append-version="true" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
 </head>
@@ -103,7 +104,10 @@
                 @if (logo is not null) { <img src="@logo" alt="" width="52" height="40" /> }
                 <span class="wordmark">KREYOL <span>MUSIC</span></span>
             </a>
-            <nav aria-label="Main">
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="@T("nav.menu")">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="bar1" d="M4 7h16" /><path class="bar2" d="M4 12h16" /><path class="bar3" d="M4 17h16" /></svg>
+            </button>
+            <nav id="main-nav" aria-label="Main">
                 <a href="@SiteUrls.Home(lang)" aria-current="@(section == "" && pathSegs.Length <= 1 ? "page" : null)">@T("nav.home")</a>
                 <details class="menu">
                     <summary>@T("nav.cultures")</summary>

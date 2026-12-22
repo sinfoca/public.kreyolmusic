@@ -6,26 +6,23 @@
     var items = Model.Items;
 }
 <section class="cultures-page">
-    <header class="cultures-hero">
-        <p class="eyebrow">@Model.T("cultures.eyebrow")</p>
-        <h1 class="page-title">@Model.T("cultures.heading")</h1>
-        <p class="lead">@Model.T("cultures.lead")</p>
-        @if (items.Count > 0)
-        {
-            <ul class="culture-totals">
-                <li><strong>@items.Count</strong> @Model.T("cultures.totalCultures")</li>
-                <li><strong>@items.Sum(c => c.ArticleCount).ToString("N0", System.Globalization.CultureInfo.GetCultureInfo(lang))</strong> @Model.T("cultures.totalArticles")</li>
-                <li><strong>@items.Sum(c => c.ArtistCount)</strong> @Model.T("cultures.totalArtists")</li>
-                <li><strong>@items.SelectMany(c => c.LanguageCodes).Distinct().Count()</strong> @Model.T("cultures.totalLanguages")</li>
-            </ul>
-            <nav class="chips culture-jump" aria-label="@Model.T("cultures.jump")">
-                @foreach (var c in items)
-                {
-                    <a href="#culture-@c.SiteId">@c.Name</a>
-                }
-            </nav>
-        }
-    </header>
+    <h1 class="page-title">@Model.T("cultures.heading")</h1>
+    <p class="lead">@Model.T("cultures.lead")</p>
+    @if (items.Count > 0)
+    {
+        <ul class="culture-totals">
+            <li><strong>@items.Count</strong> @Model.T("cultures.totalCultures")</li>
+            <li><strong>@items.Sum(c => c.ArticleCount).ToString("N0", System.Globalization.CultureInfo.GetCultureInfo(lang))</strong> @Model.T("cultures.totalArticles")</li>
+            <li><strong>@items.Sum(c => c.ArtistCount)</strong> @Model.T("cultures.totalArtists")</li>
+            <li><strong>@items.SelectMany(c => c.LanguageCodes).Distinct().Count()</strong> @Model.T("cultures.totalLanguages")</li>
+        </ul>
+        <nav class="chips" aria-label="@Model.T("cultures.jump")">
+            @foreach (var c in items)
+            {
+                <a href="#culture-@c.SiteId">@c.Name</a>
+            }
+        </nav>
+    }
 
     @if (items.Count == 0)
     {
