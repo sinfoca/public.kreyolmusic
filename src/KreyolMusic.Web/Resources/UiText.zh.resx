@@ -1,0 +1,1064 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Chinese. To translate: fill in each <value>. The English text is in <comment>. Empty values show the English label. Keep {0}, {1} as they are. -->
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="skip" xml:space="preserve">
+    <value></value>
+    <comment>Skip to content</comment>
+  </data>
+  <data name="nav.home" xml:space="preserve">
+    <value></value>
+    <comment>Home</comment>
+  </data>
+  <data name="nav.cultures" xml:space="preserve">
+    <value></value>
+    <comment>Cultures</comment>
+  </data>
+  <data name="nav.signin" xml:space="preserve">
+    <value></value>
+    <comment>Sign in</comment>
+  </data>
+  <data name="nav.account" xml:space="preserve">
+    <value></value>
+    <comment>My account</comment>
+  </data>
+  <data name="latest" xml:space="preserve">
+    <value></value>
+    <comment>Latest stories</comment>
+  </data>
+  <data name="home.title" xml:space="preserve">
+    <value></value>
+    <comment>Kreyol Music — Creole culture in motion</comment>
+  </data>
+  <data name="home.description" xml:space="preserve">
+    <value></value>
+    <comment>Creole culture in motion: new music, original stories, live events, and shows from across the Kreyol world.</comment>
+  </data>
+  <data name="culture.title" xml:space="preserve">
+    <value></value>
+    <comment>{0} — culture and community</comment>
+  </data>
+  <data name="article.back" xml:space="preserve">
+    <value></value>
+    <comment>All stories</comment>
+  </data>
+  <data name="article.by" xml:space="preserve">
+    <value></value>
+    <comment>By {0}</comment>
+  </data>
+  <data name="article.notTranslated" xml:space="preserve">
+    <value></value>
+    <comment>This article is not yet available in {0}. It is shown in its original language, {1}.</comment>
+  </data>
+  <data name="signin.title" xml:space="preserve">
+    <value></value>
+    <comment>Sign in or join</comment>
+  </data>
+  <data name="signin.lead" xml:space="preserve">
+    <value></value>
+    <comment>Enter your email and we'll send you a 6-digit code. No password needed.</comment>
+  </data>
+  <data name="signin.email" xml:space="preserve">
+    <value></value>
+    <comment>Email address</comment>
+  </data>
+  <data name="signin.submit" xml:space="preserve">
+    <value></value>
+    <comment>Send my code</comment>
+  </data>
+  <data name="signin.invalidEmail" xml:space="preserve">
+    <value></value>
+    <comment>Please enter a valid email address.</comment>
+  </data>
+  <data name="signin.tooMany" xml:space="preserve">
+    <value></value>
+    <comment>Too many codes were requested. Please wait 15 minutes and try again.</comment>
+  </data>
+  <data name="signin.suspended" xml:space="preserve">
+    <value></value>
+    <comment>This account is suspended. Please contact us.</comment>
+  </data>
+  <data name="verify.title" xml:space="preserve">
+    <value></value>
+    <comment>Enter your code</comment>
+  </data>
+  <data name="verify.lead" xml:space="preserve">
+    <value></value>
+    <comment>We sent a 6-digit code to {0}. It expires in 10 minutes.</comment>
+  </data>
+  <data name="verify.code" xml:space="preserve">
+    <value></value>
+    <comment>6-digit code</comment>
+  </data>
+  <data name="verify.submit" xml:space="preserve">
+    <value></value>
+    <comment>Sign in</comment>
+  </data>
+  <data name="verify.invalid" xml:space="preserve">
+    <value></value>
+    <comment>That code is not correct. Please check it and try again.</comment>
+  </data>
+  <data name="verify.noCode" xml:space="preserve">
+    <value></value>
+    <comment>This code has expired or was already used. Request a new one.</comment>
+  </data>
+  <data name="verify.tooMany" xml:space="preserve">
+    <value></value>
+    <comment>Too many wrong tries. Request a new code.</comment>
+  </data>
+  <data name="verify.resend" xml:space="preserve">
+    <value></value>
+    <comment>Send a new code</comment>
+  </data>
+  <data name="join.title" xml:space="preserve">
+    <value></value>
+    <comment>Complete your profile</comment>
+  </data>
+  <data name="join.displayName" xml:space="preserve">
+    <value></value>
+    <comment>Display name</comment>
+  </data>
+  <data name="join.lang" xml:space="preserve">
+    <value></value>
+    <comment>Preferred language</comment>
+  </data>
+  <data name="join.community" xml:space="preserve">
+    <value></value>
+    <comment>Your community (optional)</comment>
+  </data>
+  <data name="join.none" xml:space="preserve">
+    <value></value>
+    <comment>No preference</comment>
+  </data>
+  <data name="join.terms" xml:space="preserve">
+    <value></value>
+    <comment>I agree to the Terms of Use and the User Agreements.</comment>
+  </data>
+  <data name="join.termsRequired" xml:space="preserve">
+    <value></value>
+    <comment>You need to accept the Terms of Use to continue.</comment>
+  </data>
+  <data name="join.nameRequired" xml:space="preserve">
+    <value></value>
+    <comment>Please enter a display name between 2 and 60 characters.</comment>
+  </data>
+  <data name="join.submit" xml:space="preserve">
+    <value></value>
+    <comment>Save and continue</comment>
+  </data>
+  <data name="account.title" xml:space="preserve">
+    <value></value>
+    <comment>My account</comment>
+  </data>
+  <data name="account.welcome" xml:space="preserve">
+    <value></value>
+    <comment>Welcome, {0}</comment>
+  </data>
+  <data name="account.email" xml:space="preserve">
+    <value></value>
+    <comment>Email</comment>
+  </data>
+  <data name="account.lang" xml:space="preserve">
+    <value></value>
+    <comment>Language</comment>
+  </data>
+  <data name="account.community" xml:space="preserve">
+    <value></value>
+    <comment>Community</comment>
+  </data>
+  <data name="account.edit" xml:space="preserve">
+    <value></value>
+    <comment>Edit profile</comment>
+  </data>
+  <data name="account.signout" xml:space="preserve">
+    <value></value>
+    <comment>Sign out</comment>
+  </data>
+  <data name="account.signoutAll" xml:space="preserve">
+    <value></value>
+    <comment>Sign out on all devices</comment>
+  </data>
+  <data name="notfound.title" xml:space="preserve">
+    <value></value>
+    <comment>Page not found</comment>
+  </data>
+  <data name="notfound.lead" xml:space="preserve">
+    <value></value>
+    <comment>This page doesn't exist or has moved.</comment>
+  </data>
+  <data name="nav.community" xml:space="preserve">
+    <value></value>
+    <comment>Community</comment>
+  </data>
+  <data name="nav.moderation" xml:space="preserve">
+    <value></value>
+    <comment>Moderation</comment>
+  </data>
+  <data name="social.comments" xml:space="preserve">
+    <value></value>
+    <comment>Comments</comment>
+  </data>
+  <data name="social.noComments" xml:space="preserve">
+    <value></value>
+    <comment>No comments yet. Be the first!</comment>
+  </data>
+  <data name="social.add" xml:space="preserve">
+    <value></value>
+    <comment>Add a comment</comment>
+  </data>
+  <data name="social.post" xml:space="preserve">
+    <value></value>
+    <comment>Post comment</comment>
+  </data>
+  <data name="social.signinToComment" xml:space="preserve">
+    <value></value>
+    <comment>Sign in to comment and react</comment>
+  </data>
+  <data name="social.completeProfile" xml:space="preserve">
+    <value></value>
+    <comment>Complete your profile to comment and react</comment>
+  </data>
+  <data name="social.pending" xml:space="preserve">
+    <value></value>
+    <comment>Waiting for approval. Only you can see this for now.</comment>
+  </data>
+  <data name="social.sentForReview" xml:space="preserve">
+    <value></value>
+    <comment>Thanks! Your post will appear once a moderator approves it.</comment>
+  </data>
+  <data name="social.invalid" xml:space="preserve">
+    <value></value>
+    <comment>Please write between 1 and {0} characters.</comment>
+  </data>
+  <data name="social.tooMany" xml:space="preserve">
+    <value></value>
+    <comment>You're posting a lot. Please wait a few minutes and try again.</comment>
+  </data>
+  <data name="social.suspended" xml:space="preserve">
+    <value></value>
+    <comment>Your account is suspended and can't post.</comment>
+  </data>
+  <data name="social.react" xml:space="preserve">
+    <value></value>
+    <comment>React with {0}</comment>
+  </data>
+  <data name="social.newComments" xml:space="preserve">
+    <value></value>
+    <comment>New comments</comment>
+  </data>
+  <data name="community.title" xml:space="preserve">
+    <value></value>
+    <comment>Community</comment>
+  </data>
+  <data name="community.lead" xml:space="preserve">
+    <value></value>
+    <comment>Start a conversation with other fans, or join one.</comment>
+  </data>
+  <data name="community.start" xml:space="preserve">
+    <value></value>
+    <comment>Start a thread</comment>
+  </data>
+  <data name="community.threadTitle" xml:space="preserve">
+    <value></value>
+    <comment>Title</comment>
+  </data>
+  <data name="community.threadBody" xml:space="preserve">
+    <value></value>
+    <comment>What do you want to talk about?</comment>
+  </data>
+  <data name="community.culture" xml:space="preserve">
+    <value></value>
+    <comment>Culture (optional)</comment>
+  </data>
+  <data name="community.submit" xml:space="preserve">
+    <value></value>
+    <comment>Post thread</comment>
+  </data>
+  <data name="community.empty" xml:space="preserve">
+    <value></value>
+    <comment>No threads yet. Start the first one!</comment>
+  </data>
+  <data name="community.replies" xml:space="preserve">
+    <value></value>
+    <comment>{0} replies</comment>
+  </data>
+  <data name="community.reply" xml:space="preserve">
+    <value></value>
+    <comment>Reply</comment>
+  </data>
+  <data name="community.replies.title" xml:space="preserve">
+    <value></value>
+    <comment>Replies</comment>
+  </data>
+  <data name="community.noReplies" xml:space="preserve">
+    <value></value>
+    <comment>No replies yet.</comment>
+  </data>
+  <data name="community.titleInvalid" xml:space="preserve">
+    <value></value>
+    <comment>Please give your thread a title of 3 to 140 characters and a message.</comment>
+  </data>
+  <data name="community.back" xml:space="preserve">
+    <value></value>
+    <comment>All threads</comment>
+  </data>
+  <data name="community.older" xml:space="preserve">
+    <value></value>
+    <comment>Older threads</comment>
+  </data>
+  <data name="community.by" xml:space="preserve">
+    <value></value>
+    <comment>by {0}</comment>
+  </data>
+  <data name="moderation.title" xml:space="preserve">
+    <value></value>
+    <comment>Moderation</comment>
+  </data>
+  <data name="moderation.inactive" xml:space="preserve">
+    <value></value>
+    <comment>Waiting (inactive)</comment>
+  </data>
+  <data name="moderation.active" xml:space="preserve">
+    <value></value>
+    <comment>Published (active)</comment>
+  </data>
+  <data name="moderation.activate" xml:space="preserve">
+    <value></value>
+    <comment>Activate</comment>
+  </data>
+  <data name="moderation.deactivate" xml:space="preserve">
+    <value></value>
+    <comment>Deactivate</comment>
+  </data>
+  <data name="moderation.empty" xml:space="preserve">
+    <value></value>
+    <comment>Nothing here.</comment>
+  </data>
+  <data name="moderation.comment" xml:space="preserve">
+    <value></value>
+    <comment>Comment</comment>
+  </data>
+  <data name="moderation.thread" xml:space="preserve">
+    <value></value>
+    <comment>Thread</comment>
+  </data>
+  <data name="moderation.on" xml:space="preserve">
+    <value></value>
+    <comment>on {0}</comment>
+  </data>
+  <data name="moderation.view" xml:space="preserve">
+    <value></value>
+    <comment>View</comment>
+  </data>
+  <data name="nav.events" xml:space="preserve">
+    <value></value>
+    <comment>Events</comment>
+  </data>
+  <data name="nav.news" xml:space="preserve">
+    <value></value>
+    <comment>News</comment>
+  </data>
+  <data name="nav.music" xml:space="preserve">
+    <value></value>
+    <comment>Music</comment>
+  </data>
+  <data name="music.title" xml:space="preserve">
+    <value></value>
+    <comment>Music</comment>
+  </data>
+  <data name="music.lead" xml:space="preserve">
+    <value></value>
+    <comment>Konpa, zouk, rasin and more from the Kreyol Music labels.</comment>
+  </data>
+  <data name="music.featured" xml:space="preserve">
+    <value></value>
+    <comment>Now featuring</comment>
+  </data>
+  <data name="music.labels" xml:space="preserve">
+    <value></value>
+    <comment>Labels</comment>
+  </data>
+  <data name="music.latest" xml:space="preserve">
+    <value></value>
+    <comment>Latest releases</comment>
+  </data>
+  <data name="music.releases" xml:space="preserve">
+    <value></value>
+    <comment>Releases</comment>
+  </data>
+  <data name="music.noReleases" xml:space="preserve">
+    <value></value>
+    <comment>No releases yet.</comment>
+  </data>
+  <data name="music.releaseCount" xml:space="preserve">
+    <value></value>
+    <comment>{0} releases</comment>
+  </data>
+  <data name="music.trackCount" xml:space="preserve">
+    <value></value>
+    <comment>{0} tracks</comment>
+  </data>
+  <data name="music.tracks" xml:space="preserve">
+    <value></value>
+    <comment>Tracks</comment>
+  </data>
+  <data name="music.play" xml:space="preserve">
+    <value></value>
+    <comment>Play</comment>
+  </data>
+  <data name="music.playTrack" xml:space="preserve">
+    <value></value>
+    <comment>Play {0}</comment>
+  </data>
+  <data name="music.nowPlaying" xml:space="preserve">
+    <value></value>
+    <comment>Now playing</comment>
+  </data>
+  <data name="music.notPlayable" xml:space="preserve">
+    <value></value>
+    <comment>This track can't be played here yet.</comment>
+  </data>
+  <data name="music.youtube" xml:space="preserve">
+    <value></value>
+    <comment>Listen on YouTube</comment>
+  </data>
+  <data name="music.comingSoon" xml:space="preserve">
+    <value></value>
+    <comment>Coming soon</comment>
+  </data>
+  <data name="music.about" xml:space="preserve">
+    <value></value>
+    <comment>About this release</comment>
+  </data>
+  <data name="music.back" xml:space="preserve">
+    <value></value>
+    <comment>All music</comment>
+  </data>
+  <data name="music.releaseDescription" xml:space="preserve">
+    <value></value>
+    <comment>{0}, released by {1} on Kreyol Music.</comment>
+  </data>
+  <data name="nav.artists" xml:space="preserve">
+    <value></value>
+    <comment>Artists</comment>
+  </data>
+  <data name="nav.search" xml:space="preserve">
+    <value></value>
+    <comment>Search</comment>
+  </data>
+  <data name="nav.radio" xml:space="preserve">
+    <value></value>
+    <comment>Radio</comment>
+  </data>
+  <data name="nav.about" xml:space="preserve">
+    <value></value>
+    <comment>About us</comment>
+  </data>
+  <data name="nav.shows" xml:space="preserve">
+    <value></value>
+    <comment>Shows</comment>
+  </data>
+  <data name="shows.title" xml:space="preserve">
+    <value></value>
+    <comment>Shows &amp; broadcasts</comment>
+  </data>
+  <data name="shows.cultureTitle" xml:space="preserve">
+    <value></value>
+    <comment>{0} — shows</comment>
+  </data>
+  <data name="shows.lead" xml:space="preserve">
+    <value></value>
+    <comment>Hosts, podcasters, DJs and storytellers from the Kreyol world.</comment>
+  </data>
+  <data name="shows.empty" xml:space="preserve">
+    <value></value>
+    <comment>No shows here yet.</comment>
+  </data>
+  <data name="shows.episodeCount" xml:space="preserve">
+    <value></value>
+    <comment>{0} episodes</comment>
+  </data>
+  <data name="shows.listen" xml:space="preserve">
+    <value></value>
+    <comment>Listen</comment>
+  </data>
+  <data name="shows.upcoming" xml:space="preserve">
+    <value></value>
+    <comment>Next shows</comment>
+  </data>
+  <data name="shows.past" xml:space="preserve">
+    <value></value>
+    <comment>Past shows</comment>
+  </data>
+  <data name="shows.episodes" xml:space="preserve">
+    <value></value>
+    <comment>Episodes</comment>
+  </data>
+  <data name="shows.seasonEpisode" xml:space="preserve">
+    <value></value>
+    <comment>Season {0}, episode {1}</comment>
+  </data>
+  <data name="shows.episodeNumber" xml:space="preserve">
+    <value></value>
+    <comment>Episode {0}</comment>
+  </data>
+  <data name="shows.watch" xml:space="preserve">
+    <value></value>
+    <comment>Watch the episode</comment>
+  </data>
+  <data name="shows.listenEpisode" xml:space="preserve">
+    <value></value>
+    <comment>Listen to the episode</comment>
+  </data>
+  <data name="shows.host" xml:space="preserve">
+    <value></value>
+    <comment>Host</comment>
+  </data>
+  <data name="nav.contributors" xml:space="preserve">
+    <value></value>
+    <comment>Contributors</comment>
+  </data>
+  <data name="nav.menu" xml:space="preserve">
+    <value></value>
+    <comment>Menu</comment>
+  </data>
+  <data name="cultures.all" xml:space="preserve">
+    <value></value>
+    <comment>All cultures</comment>
+  </data>
+  <data name="cultures.title" xml:space="preserve">
+    <value></value>
+    <comment>Kreyol cultures</comment>
+  </data>
+  <data name="cultures.heading" xml:space="preserve">
+    <value></value>
+    <comment>Cultures</comment>
+  </data>
+  <data name="cultures.lead" xml:space="preserve">
+    <value></value>
+    <comment>From the Caribbean to the Indian Ocean: the story, languages and music of each Kreyol culture.</comment>
+  </data>
+  <data name="cultures.totalCultures" xml:space="preserve">
+    <value></value>
+    <comment>cultures</comment>
+  </data>
+  <data name="cultures.totalArticles" xml:space="preserve">
+    <value></value>
+    <comment>articles</comment>
+  </data>
+  <data name="cultures.totalArtists" xml:space="preserve">
+    <value></value>
+    <comment>artists</comment>
+  </data>
+  <data name="cultures.totalLanguages" xml:space="preserve">
+    <value></value>
+    <comment>languages</comment>
+  </data>
+  <data name="cultures.jump" xml:space="preserve">
+    <value></value>
+    <comment>Go to a culture</comment>
+  </data>
+  <data name="cultures.empty" xml:space="preserve">
+    <value></value>
+    <comment>No cultures yet.</comment>
+  </data>
+  <data name="cultures.languages" xml:space="preserve">
+    <value></value>
+    <comment>Languages</comment>
+  </data>
+  <data name="cultures.articles" xml:space="preserve">
+    <value></value>
+    <comment>articles</comment>
+  </data>
+  <data name="cultures.artists" xml:space="preserve">
+    <value></value>
+    <comment>artists</comment>
+  </data>
+  <data name="cultures.upcoming" xml:space="preserve">
+    <value></value>
+    <comment>upcoming events</comment>
+  </data>
+  <data name="cultures.explore" xml:space="preserve">
+    <value></value>
+    <comment>Explore {0}</comment>
+  </data>
+  <data name="article.byPrefix" xml:space="preserve">
+    <value></value>
+    <comment>By</comment>
+  </data>
+  <data name="contributors.title" xml:space="preserve">
+    <value></value>
+    <comment>Contributors</comment>
+  </data>
+  <data name="contributors.eyebrow" xml:space="preserve">
+    <value></value>
+    <comment>Contributors</comment>
+  </data>
+  <data name="contributors.heading" xml:space="preserve">
+    <value></value>
+    <comment>Kreyol Music contributors</comment>
+  </data>
+  <data name="contributors.lead" xml:space="preserve">
+    <value></value>
+    <comment>Journalists, DJs, podcasters and musicians sharing the Kreyòl world.</comment>
+  </data>
+  <data name="contributors.types" xml:space="preserve">
+    <value></value>
+    <comment>Contributor types</comment>
+  </data>
+  <data name="contributors.type.journalist" xml:space="preserve">
+    <value></value>
+    <comment>Editor</comment>
+  </data>
+  <data name="contributors.type.dj" xml:space="preserve">
+    <value></value>
+    <comment>DJ</comment>
+  </data>
+  <data name="contributors.type.podcaster" xml:space="preserve">
+    <value></value>
+    <comment>Podcaster</comment>
+  </data>
+  <data name="contributors.type.musician" xml:space="preserve">
+    <value></value>
+    <comment>Musician</comment>
+  </data>
+  <data name="contributors.empty" xml:space="preserve">
+    <value></value>
+    <comment>No contributors here yet.</comment>
+  </data>
+  <data name="contributors.articleCount" xml:space="preserve">
+    <value></value>
+    <comment>{0} articles</comment>
+  </data>
+  <data name="contributors.oneArticle" xml:space="preserve">
+    <value></value>
+    <comment>1 article</comment>
+  </data>
+  <data name="contributors.voice" xml:space="preserve">
+    <value></value>
+    <comment>Community voice</comment>
+  </data>
+  <data name="contributors.contributions" xml:space="preserve">
+    <value></value>
+    <comment>Contributions</comment>
+  </data>
+  <data name="contributors.noContributions" xml:space="preserve">
+    <value></value>
+    <comment>No contributions yet.</comment>
+  </data>
+  <data name="about.title" xml:space="preserve">
+    <value></value>
+    <comment>About us</comment>
+  </data>
+  <data name="about.eyebrow" xml:space="preserve">
+    <value></value>
+    <comment>Kreyol Music · Our story</comment>
+  </data>
+  <data name="about.heading" xml:space="preserve">
+    <value></value>
+    <comment>A home for Creole culture.</comment>
+  </data>
+  <data name="about.lead" xml:space="preserve">
+    <value></value>
+    <comment>Music, art, stories and community across the Haitian and Creole diaspora.</comment>
+  </data>
+  <data name="about.sections" xml:space="preserve">
+    <value></value>
+    <comment>On this page</comment>
+  </data>
+  <data name="about.mission" xml:space="preserve">
+    <value></value>
+    <comment>Our mission</comment>
+  </data>
+  <data name="about.team" xml:space="preserve">
+    <value></value>
+    <comment>Our team</comment>
+  </data>
+  <data name="about.labels" xml:space="preserve">
+    <value></value>
+    <comment>Our labels</comment>
+  </data>
+  <data name="about.archive" xml:space="preserve">
+    <value></value>
+    <comment>Live productions</comment>
+  </data>
+  <data name="about.contact" xml:space="preserve">
+    <value></value>
+    <comment>Get in touch</comment>
+  </data>
+  <data name="about.missionTitle" xml:space="preserve">
+    <value></value>
+    <comment>The leading Creole culture platform</comment>
+  </data>
+  <data name="about.missionText" xml:space="preserve">
+    <value></value>
+    <comment>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</comment>
+  </data>
+  <data name="about.teamTitle" xml:space="preserve">
+    <value></value>
+    <comment>Meet our team</comment>
+  </data>
+  <data name="about.teamLead" xml:space="preserve">
+    <value></value>
+    <comment>The people preserving, sharing and amplifying our culture.</comment>
+  </data>
+  <data name="about.labelsTitle" xml:space="preserve">
+    <value></value>
+    <comment>Building the sound</comment>
+  </data>
+  <data name="about.labelsLead" xml:space="preserve">
+    <value></value>
+    <comment>Independent labels carrying Haitian and Caribbean talent to audiences around the world.</comment>
+  </data>
+  <data name="about.founded" xml:space="preserve">
+    <value></value>
+    <comment>Founded {0}</comment>
+  </data>
+  <data name="about.artistsTitle" xml:space="preserve">
+    <value></value>
+    <comment>The voices that made it possible</comment>
+  </data>
+  <data name="about.artistsLead" xml:space="preserve">
+    <value></value>
+    <comment>Jeff Wainwright produced and promoted the work of many Haitian and Caribbean artists and groups of international fame, including:</comment>
+  </data>
+  <data name="about.archiveTitle" xml:space="preserve">
+    <value></value>
+    <comment>Where the music came alive</comment>
+  </data>
+  <data name="about.archiveLead" xml:space="preserve">
+    <value></value>
+    <comment>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</comment>
+  </data>
+  <data name="about.archiveAll" xml:space="preserve">
+    <value></value>
+    <comment>Show all {0} photos</comment>
+  </data>
+  <data name="about.stayConnected" xml:space="preserve">
+    <value></value>
+    <comment>Stay connected</comment>
+  </data>
+  <data name="about.contactTitle" xml:space="preserve">
+    <value></value>
+    <comment>Let's keep the culture moving</comment>
+  </data>
+  <data name="about.findUs" xml:space="preserve">
+    <value></value>
+    <comment>Find us online</comment>
+  </data>
+  <data name="radio.title" xml:space="preserve">
+    <value></value>
+    <comment>Kreyol Music Radio</comment>
+  </data>
+  <data name="radio.lead" xml:space="preserve">
+    <value></value>
+    <comment>Konpa, zouk, rasin and Creole hits, live around the clock.</comment>
+  </data>
+  <data name="radio.live" xml:space="preserve">
+    <value></value>
+    <comment>Live</comment>
+  </data>
+  <data name="radio.play" xml:space="preserve">
+    <value></value>
+    <comment>Listen live</comment>
+  </data>
+  <data name="radio.pause" xml:space="preserve">
+    <value></value>
+    <comment>Pause</comment>
+  </data>
+  <data name="radio.listen" xml:space="preserve">
+    <value></value>
+    <comment>Open the stream</comment>
+  </data>
+  <data name="radio.onAir" xml:space="preserve">
+    <value></value>
+    <comment>On air now</comment>
+  </data>
+  <data name="radio.offAir" xml:space="preserve">
+    <value></value>
+    <comment>The station is off the air right now. Please try again later.</comment>
+  </data>
+  <data name="radio.error" xml:space="preserve">
+    <value></value>
+    <comment>The stream couldn't start. Check your connection and try again.</comment>
+  </data>
+  <data name="radio.popOut" xml:space="preserve">
+    <value></value>
+    <comment>Open the player in a small window</comment>
+  </data>
+  <data name="radio.popOutHint" xml:space="preserve">
+    <value></value>
+    <comment>It keeps playing while you browse the site.</comment>
+  </data>
+  <data name="radio.shows" xml:space="preserve">
+    <value></value>
+    <comment>Radio shows</comment>
+  </data>
+  <data name="radio.host" xml:space="preserve">
+    <value></value>
+    <comment>Hosted by {0}</comment>
+  </data>
+  <data name="radio.apps" xml:space="preserve">
+    <value></value>
+    <comment>Listen on your phone</comment>
+  </data>
+  <data name="radio.appsLead" xml:space="preserve">
+    <value></value>
+    <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
+  </data>
+  <data name="search.title" xml:space="preserve">
+    <value></value>
+    <comment>Search</comment>
+  </data>
+  <data name="search.resultsFor" xml:space="preserve">
+    <value></value>
+    <comment>Results for “{0}”</comment>
+  </data>
+  <data name="search.lead" xml:space="preserve">
+    <value></value>
+    <comment>Find artists, music, events and stories from across the Kreyol world.</comment>
+  </data>
+  <data name="search.label" xml:space="preserve">
+    <value></value>
+    <comment>Search Kreyol Music</comment>
+  </data>
+  <data name="search.tooShort" xml:space="preserve">
+    <value></value>
+    <comment>Type at least {0} letters.</comment>
+  </data>
+  <data name="search.none" xml:space="preserve">
+    <value></value>
+    <comment>Nothing found for “{0}”. Try another spelling, or browse:</comment>
+  </data>
+  <data name="search.moreArtists" xml:space="preserve">
+    <value></value>
+    <comment>See all {0} artists</comment>
+  </data>
+  <data name="search.moreNews" xml:space="preserve">
+    <value></value>
+    <comment>See all {0} stories</comment>
+  </data>
+  <data name="artists.title" xml:space="preserve">
+    <value></value>
+    <comment>Artists</comment>
+  </data>
+  <data name="artists.lead" xml:space="preserve">
+    <value></value>
+    <comment>The people making Creole music and culture happen.</comment>
+  </data>
+  <data name="artists.types" xml:space="preserve">
+    <value></value>
+    <comment>Artist types</comment>
+  </data>
+  <data name="artists.search" xml:space="preserve">
+    <value></value>
+    <comment>Search artists</comment>
+  </data>
+  <data name="artists.results" xml:space="preserve">
+    <value></value>
+    <comment>{0} artists</comment>
+  </data>
+  <data name="artists.empty" xml:space="preserve">
+    <value></value>
+    <comment>No artists here yet.</comment>
+  </data>
+  <data name="artists.artist" xml:space="preserve">
+    <value></value>
+    <comment>Artist</comment>
+  </data>
+  <data name="artists.previous" xml:space="preserve">
+    <value></value>
+    <comment>Previous</comment>
+  </data>
+  <data name="artists.next" xml:space="preserve">
+    <value></value>
+    <comment>Next</comment>
+  </data>
+  <data name="artists.links" xml:space="preserve">
+    <value></value>
+    <comment>Links</comment>
+  </data>
+  <data name="artists.bio" xml:space="preserve">
+    <value></value>
+    <comment>Biography</comment>
+  </data>
+  <data name="artists.bioNotTranslated" xml:space="preserve">
+    <value></value>
+    <comment>This biography is not yet available in {0}. It is shown in {1}.</comment>
+  </data>
+  <data name="artists.songs" xml:space="preserve">
+    <value></value>
+    <comment>Songs</comment>
+  </data>
+  <data name="artists.moreSongs" xml:space="preserve">
+    <value></value>
+    <comment>Show {0} more songs</comment>
+  </data>
+  <data name="artists.alsoOn" xml:space="preserve">
+    <value></value>
+    <comment>Also on</comment>
+  </data>
+  <data name="artists.back" xml:space="preserve">
+    <value></value>
+    <comment>All artists</comment>
+  </data>
+  <data name="artists.description" xml:space="preserve">
+    <value></value>
+    <comment>{0}, an artist from {1} on Kreyol Music.</comment>
+  </data>
+  <data name="news.title" xml:space="preserve">
+    <value></value>
+    <comment>News</comment>
+  </data>
+  <data name="news.lead" xml:space="preserve">
+    <value></value>
+    <comment>Stories, music and history from across the Kreyol world.</comment>
+  </data>
+  <data name="news.all" xml:space="preserve">
+    <value></value>
+    <comment>All</comment>
+  </data>
+  <data name="news.allNews" xml:space="preserve">
+    <value></value>
+    <comment>All news</comment>
+  </data>
+  <data name="news.categories" xml:space="preserve">
+    <value></value>
+    <comment>Categories</comment>
+  </data>
+  <data name="news.subcategories" xml:space="preserve">
+    <value></value>
+    <comment>Topics</comment>
+  </data>
+  <data name="news.search" xml:space="preserve">
+    <value></value>
+    <comment>Search stories</comment>
+  </data>
+  <data name="news.searchButton" xml:space="preserve">
+    <value></value>
+    <comment>Search</comment>
+  </data>
+  <data name="news.results" xml:space="preserve">
+    <value></value>
+    <comment>{0} stories</comment>
+  </data>
+  <data name="news.empty" xml:space="preserve">
+    <value></value>
+    <comment>No stories here yet.</comment>
+  </data>
+  <data name="news.pages" xml:space="preserve">
+    <value></value>
+    <comment>Pages</comment>
+  </data>
+  <data name="news.page" xml:space="preserve">
+    <value></value>
+    <comment>Page {0} of {1}</comment>
+  </data>
+  <data name="news.newer" xml:space="preserve">
+    <value></value>
+    <comment>Newer</comment>
+  </data>
+  <data name="news.older" xml:space="preserve">
+    <value></value>
+    <comment>Older</comment>
+  </data>
+  <data name="footer.tagline" xml:space="preserve">
+    <value></value>
+    <comment>Creole culture in motion.</comment>
+  </data>
+  <data name="home.featured" xml:space="preserve">
+    <value></value>
+    <comment>Featured Story</comment>
+  </data>
+  <data name="home.read" xml:space="preserve">
+    <value></value>
+    <comment>Read Article</comment>
+  </data>
+  <data name="home.more" xml:space="preserve">
+    <value></value>
+    <comment>More Stories</comment>
+  </data>
+  <data name="events.title" xml:space="preserve">
+    <value></value>
+    <comment>Events</comment>
+  </data>
+  <data name="events.cultureTitle" xml:space="preserve">
+    <value></value>
+    <comment>{0} — events</comment>
+  </data>
+  <data name="events.lead" xml:space="preserve">
+    <value></value>
+    <comment>Shows, celebrations and the dates that shaped Creole history.</comment>
+  </data>
+  <data name="events.upcoming" xml:space="preserve">
+    <value></value>
+    <comment>Upcoming and happening now</comment>
+  </data>
+  <data name="events.noUpcoming" xml:space="preserve">
+    <value></value>
+    <comment>No upcoming events right now. Check back soon.</comment>
+  </data>
+  <data name="events.anniversaries" xml:space="preserve">
+    <value></value>
+    <comment>Coming up in history</comment>
+  </data>
+  <data name="events.past" xml:space="preserve">
+    <value></value>
+    <comment>Recent events</comment>
+  </data>
+  <data name="events.history" xml:space="preserve">
+    <value></value>
+    <comment>More from history</comment>
+  </data>
+  <data name="events.back" xml:space="preserve">
+    <value></value>
+    <comment>All events</comment>
+  </data>
+  <data name="events.on" xml:space="preserve">
+    <value></value>
+    <comment>{0}</comment>
+  </data>
+  <data name="events.anniversary" xml:space="preserve">
+    <value></value>
+    <comment>Anniversary on {0}</comment>
+  </data>
+  <data name="events.share" xml:space="preserve">
+    <value></value>
+    <comment>Follow</comment>
+  </data>
+  <data name="events.action" xml:space="preserve">
+    <value></value>
+    <comment>More information</comment>
+  </data>
+  <data name="events.notTranslated" xml:space="preserve">
+    <value></value>
+    <comment>This event is not yet available in {0}. It is shown in its original language, {1}.</comment>
+  </data>
+  <data name="kind.historical" xml:space="preserve">
+    <value></value>
+    <comment>History</comment>
+  </data>
+  <data name="kind.show" xml:space="preserve">
+    <value></value>
+    <comment>Show</comment>
+  </data>
+  <data name="kind.event" xml:space="preserve">
+    <value></value>
+    <comment>Event</comment>
+  </data>
+  <data name="kind.cultural" xml:space="preserve">
+    <value></value>
+    <comment>Culture</comment>
+  </data>
+  <data name="kind.concert" xml:space="preserve">
+    <value></value>
+    <comment>Concert</comment>
+  </data>
+  <data name="kind.podcast" xml:space="preserve">
+    <value></value>
+    <comment>Podcast</comment>
+  </data>
+</root>
