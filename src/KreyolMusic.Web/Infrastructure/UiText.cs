@@ -5,8 +5,8 @@ namespace KreyolMusic.Web.Infrastructure;
 
 /// <summary>Interface labels, read from the resource files in <c>Resources/</c>: <c>UiText.resx</c> is
 /// English (the default), and <c>UiText.{lang}.resx</c> holds each other language. A label that is
-/// missing or empty in a language shows the English one. Kreyòl wording must follow the project's
-/// orthography conventions, so it is written by people, not machine-generated.</summary>
+/// missing or empty in a language shows the English one. The non-English, non-French files are
+/// first drafts to be checked by native speakers.</summary>
 public static class UiText
 {
     private static readonly ResourceManager Resources =

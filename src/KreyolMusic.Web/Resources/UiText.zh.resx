@@ -1,1064 +1,1064 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- Chinese. To translate: fill in each <value>. The English text is in <comment>. Empty values show the English label. Keep {0}, {1} as they are. -->
+  <!-- Chinese (first draft, to be checked by a native speaker). Edit any <value>. The English text is in <comment>. Empty values show the English label. Keep {0}, {1} as they are. -->
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="skip" xml:space="preserve">
-    <value></value>
+    <value>跳到内容</value>
     <comment>Skip to content</comment>
   </data>
   <data name="nav.home" xml:space="preserve">
-    <value></value>
+    <value>首页</value>
     <comment>Home</comment>
   </data>
   <data name="nav.cultures" xml:space="preserve">
-    <value></value>
+    <value>文化</value>
     <comment>Cultures</comment>
   </data>
   <data name="nav.signin" xml:space="preserve">
-    <value></value>
+    <value>登录</value>
     <comment>Sign in</comment>
   </data>
   <data name="nav.account" xml:space="preserve">
-    <value></value>
+    <value>我的账户</value>
     <comment>My account</comment>
   </data>
   <data name="latest" xml:space="preserve">
-    <value></value>
+    <value>最新故事</value>
     <comment>Latest stories</comment>
   </data>
   <data name="home.title" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music — 流动的克里奥尔文化</value>
     <comment>Kreyol Music — Creole culture in motion</comment>
   </data>
   <data name="home.description" xml:space="preserve">
-    <value></value>
+    <value>流动的克里奥尔文化：来自克里奥尔世界各地的新音乐、原创故事、现场活动和节目。</value>
     <comment>Creole culture in motion: new music, original stories, live events, and shows from across the Kreyol world.</comment>
   </data>
   <data name="culture.title" xml:space="preserve">
-    <value></value>
+    <value>{0} — 文化与社区</value>
     <comment>{0} — culture and community</comment>
   </data>
   <data name="article.back" xml:space="preserve">
-    <value></value>
+    <value>全部故事</value>
     <comment>All stories</comment>
   </data>
   <data name="article.by" xml:space="preserve">
-    <value></value>
+    <value>作者：{0}</value>
     <comment>By {0}</comment>
   </data>
   <data name="article.notTranslated" xml:space="preserve">
-    <value></value>
+    <value>本文暂无{0}版本，以原文语言（{1}）显示。</value>
     <comment>This article is not yet available in {0}. It is shown in its original language, {1}.</comment>
   </data>
   <data name="signin.title" xml:space="preserve">
-    <value></value>
+    <value>登录或加入</value>
     <comment>Sign in or join</comment>
   </data>
   <data name="signin.lead" xml:space="preserve">
-    <value></value>
+    <value>输入你的邮箱，我们会发送一个 6 位数验证码。无需密码。</value>
     <comment>Enter your email and we'll send you a 6-digit code. No password needed.</comment>
   </data>
   <data name="signin.email" xml:space="preserve">
-    <value></value>
+    <value>邮箱地址</value>
     <comment>Email address</comment>
   </data>
   <data name="signin.submit" xml:space="preserve">
-    <value></value>
+    <value>发送验证码</value>
     <comment>Send my code</comment>
   </data>
   <data name="signin.invalidEmail" xml:space="preserve">
-    <value></value>
+    <value>请输入有效的邮箱地址。</value>
     <comment>Please enter a valid email address.</comment>
   </data>
   <data name="signin.tooMany" xml:space="preserve">
-    <value></value>
+    <value>请求验证码次数过多。请等待 15 分钟后再试。</value>
     <comment>Too many codes were requested. Please wait 15 minutes and try again.</comment>
   </data>
   <data name="signin.suspended" xml:space="preserve">
-    <value></value>
+    <value>此账户已被暂停。请联系我们。</value>
     <comment>This account is suspended. Please contact us.</comment>
   </data>
   <data name="verify.title" xml:space="preserve">
-    <value></value>
+    <value>输入验证码</value>
     <comment>Enter your code</comment>
   </data>
   <data name="verify.lead" xml:space="preserve">
-    <value></value>
+    <value>我们已向 {0} 发送了 6 位数验证码，10 分钟内有效。</value>
     <comment>We sent a 6-digit code to {0}. It expires in 10 minutes.</comment>
   </data>
   <data name="verify.code" xml:space="preserve">
-    <value></value>
+    <value>6 位数验证码</value>
     <comment>6-digit code</comment>
   </data>
   <data name="verify.submit" xml:space="preserve">
-    <value></value>
+    <value>登录</value>
     <comment>Sign in</comment>
   </data>
   <data name="verify.invalid" xml:space="preserve">
-    <value></value>
+    <value>验证码不正确。请检查后重试。</value>
     <comment>That code is not correct. Please check it and try again.</comment>
   </data>
   <data name="verify.noCode" xml:space="preserve">
-    <value></value>
+    <value>此验证码已过期或已被使用。请重新获取。</value>
     <comment>This code has expired or was already used. Request a new one.</comment>
   </data>
   <data name="verify.tooMany" xml:space="preserve">
-    <value></value>
+    <value>错误次数过多。请重新获取验证码。</value>
     <comment>Too many wrong tries. Request a new code.</comment>
   </data>
   <data name="verify.resend" xml:space="preserve">
-    <value></value>
+    <value>重新发送验证码</value>
     <comment>Send a new code</comment>
   </data>
   <data name="join.title" xml:space="preserve">
-    <value></value>
+    <value>完善个人资料</value>
     <comment>Complete your profile</comment>
   </data>
   <data name="join.displayName" xml:space="preserve">
-    <value></value>
+    <value>显示名称</value>
     <comment>Display name</comment>
   </data>
   <data name="join.lang" xml:space="preserve">
-    <value></value>
+    <value>首选语言</value>
     <comment>Preferred language</comment>
   </data>
   <data name="join.community" xml:space="preserve">
-    <value></value>
+    <value>你的社区（可选）</value>
     <comment>Your community (optional)</comment>
   </data>
   <data name="join.none" xml:space="preserve">
-    <value></value>
+    <value>无偏好</value>
     <comment>No preference</comment>
   </data>
   <data name="join.terms" xml:space="preserve">
-    <value></value>
+    <value>我同意《使用条款》和《用户协议》。</value>
     <comment>I agree to the Terms of Use and the User Agreements.</comment>
   </data>
   <data name="join.termsRequired" xml:space="preserve">
-    <value></value>
+    <value>你需要接受《使用条款》才能继续。</value>
     <comment>You need to accept the Terms of Use to continue.</comment>
   </data>
   <data name="join.nameRequired" xml:space="preserve">
-    <value></value>
+    <value>请输入 2 到 60 个字符的显示名称。</value>
     <comment>Please enter a display name between 2 and 60 characters.</comment>
   </data>
   <data name="join.submit" xml:space="preserve">
-    <value></value>
+    <value>保存并继续</value>
     <comment>Save and continue</comment>
   </data>
   <data name="account.title" xml:space="preserve">
-    <value></value>
+    <value>我的账户</value>
     <comment>My account</comment>
   </data>
   <data name="account.welcome" xml:space="preserve">
-    <value></value>
+    <value>欢迎，{0}</value>
     <comment>Welcome, {0}</comment>
   </data>
   <data name="account.email" xml:space="preserve">
-    <value></value>
+    <value>邮箱</value>
     <comment>Email</comment>
   </data>
   <data name="account.lang" xml:space="preserve">
-    <value></value>
+    <value>语言</value>
     <comment>Language</comment>
   </data>
   <data name="account.community" xml:space="preserve">
-    <value></value>
+    <value>社区</value>
     <comment>Community</comment>
   </data>
   <data name="account.edit" xml:space="preserve">
-    <value></value>
+    <value>编辑资料</value>
     <comment>Edit profile</comment>
   </data>
   <data name="account.signout" xml:space="preserve">
-    <value></value>
+    <value>退出登录</value>
     <comment>Sign out</comment>
   </data>
   <data name="account.signoutAll" xml:space="preserve">
-    <value></value>
+    <value>在所有设备上退出登录</value>
     <comment>Sign out on all devices</comment>
   </data>
   <data name="notfound.title" xml:space="preserve">
-    <value></value>
+    <value>页面未找到</value>
     <comment>Page not found</comment>
   </data>
   <data name="notfound.lead" xml:space="preserve">
-    <value></value>
+    <value>此页面不存在或已移动。</value>
     <comment>This page doesn't exist or has moved.</comment>
   </data>
   <data name="nav.community" xml:space="preserve">
-    <value></value>
+    <value>社区</value>
     <comment>Community</comment>
   </data>
   <data name="nav.moderation" xml:space="preserve">
-    <value></value>
+    <value>审核</value>
     <comment>Moderation</comment>
   </data>
   <data name="social.comments" xml:space="preserve">
-    <value></value>
+    <value>评论</value>
     <comment>Comments</comment>
   </data>
   <data name="social.noComments" xml:space="preserve">
-    <value></value>
+    <value>还没有评论。来发表第一条吧！</value>
     <comment>No comments yet. Be the first!</comment>
   </data>
   <data name="social.add" xml:space="preserve">
-    <value></value>
+    <value>发表评论</value>
     <comment>Add a comment</comment>
   </data>
   <data name="social.post" xml:space="preserve">
-    <value></value>
+    <value>发布评论</value>
     <comment>Post comment</comment>
   </data>
   <data name="social.signinToComment" xml:space="preserve">
-    <value></value>
+    <value>登录后即可评论和互动</value>
     <comment>Sign in to comment and react</comment>
   </data>
   <data name="social.completeProfile" xml:space="preserve">
-    <value></value>
+    <value>完善个人资料后即可评论和互动</value>
     <comment>Complete your profile to comment and react</comment>
   </data>
   <data name="social.pending" xml:space="preserve">
-    <value></value>
+    <value>等待审核。目前只有你能看到。</value>
     <comment>Waiting for approval. Only you can see this for now.</comment>
   </data>
   <data name="social.sentForReview" xml:space="preserve">
-    <value></value>
+    <value>谢谢！审核通过后，你的内容就会显示。</value>
     <comment>Thanks! Your post will appear once a moderator approves it.</comment>
   </data>
   <data name="social.invalid" xml:space="preserve">
-    <value></value>
+    <value>请输入 1 到 {0} 个字符。</value>
     <comment>Please write between 1 and {0} characters.</comment>
   </data>
   <data name="social.tooMany" xml:space="preserve">
-    <value></value>
+    <value>你发布得太频繁了。请等几分钟再试。</value>
     <comment>You're posting a lot. Please wait a few minutes and try again.</comment>
   </data>
   <data name="social.suspended" xml:space="preserve">
-    <value></value>
+    <value>你的账户已被暂停，无法发布。</value>
     <comment>Your account is suspended and can't post.</comment>
   </data>
   <data name="social.react" xml:space="preserve">
-    <value></value>
+    <value>用 {0} 回应</value>
     <comment>React with {0}</comment>
   </data>
   <data name="social.newComments" xml:space="preserve">
-    <value></value>
+    <value>新评论</value>
     <comment>New comments</comment>
   </data>
   <data name="community.title" xml:space="preserve">
-    <value></value>
+    <value>社区</value>
     <comment>Community</comment>
   </data>
   <data name="community.lead" xml:space="preserve">
-    <value></value>
+    <value>与其他乐迷开启话题，或加入讨论。</value>
     <comment>Start a conversation with other fans, or join one.</comment>
   </data>
   <data name="community.start" xml:space="preserve">
-    <value></value>
+    <value>发起话题</value>
     <comment>Start a thread</comment>
   </data>
   <data name="community.threadTitle" xml:space="preserve">
-    <value></value>
+    <value>标题</value>
     <comment>Title</comment>
   </data>
   <data name="community.threadBody" xml:space="preserve">
-    <value></value>
+    <value>你想聊些什么？</value>
     <comment>What do you want to talk about?</comment>
   </data>
   <data name="community.culture" xml:space="preserve">
-    <value></value>
+    <value>文化（可选）</value>
     <comment>Culture (optional)</comment>
   </data>
   <data name="community.submit" xml:space="preserve">
-    <value></value>
+    <value>发布话题</value>
     <comment>Post thread</comment>
   </data>
   <data name="community.empty" xml:space="preserve">
-    <value></value>
+    <value>还没有话题。来发起第一个吧！</value>
     <comment>No threads yet. Start the first one!</comment>
   </data>
   <data name="community.replies" xml:space="preserve">
-    <value></value>
+    <value>{0} 条回复</value>
     <comment>{0} replies</comment>
   </data>
   <data name="community.reply" xml:space="preserve">
-    <value></value>
+    <value>回复</value>
     <comment>Reply</comment>
   </data>
   <data name="community.replies.title" xml:space="preserve">
-    <value></value>
+    <value>回复</value>
     <comment>Replies</comment>
   </data>
   <data name="community.noReplies" xml:space="preserve">
-    <value></value>
+    <value>还没有回复。</value>
     <comment>No replies yet.</comment>
   </data>
   <data name="community.titleInvalid" xml:space="preserve">
-    <value></value>
+    <value>请为话题填写 3 到 140 个字符的标题和一条内容。</value>
     <comment>Please give your thread a title of 3 to 140 characters and a message.</comment>
   </data>
   <data name="community.back" xml:space="preserve">
-    <value></value>
+    <value>全部话题</value>
     <comment>All threads</comment>
   </data>
   <data name="community.older" xml:space="preserve">
-    <value></value>
+    <value>更早的话题</value>
     <comment>Older threads</comment>
   </data>
   <data name="community.by" xml:space="preserve">
-    <value></value>
+    <value>{0} 发布</value>
     <comment>by {0}</comment>
   </data>
   <data name="moderation.title" xml:space="preserve">
-    <value></value>
+    <value>审核</value>
     <comment>Moderation</comment>
   </data>
   <data name="moderation.inactive" xml:space="preserve">
-    <value></value>
+    <value>待审核（未启用）</value>
     <comment>Waiting (inactive)</comment>
   </data>
   <data name="moderation.active" xml:space="preserve">
-    <value></value>
+    <value>已发布（已启用）</value>
     <comment>Published (active)</comment>
   </data>
   <data name="moderation.activate" xml:space="preserve">
-    <value></value>
+    <value>启用</value>
     <comment>Activate</comment>
   </data>
   <data name="moderation.deactivate" xml:space="preserve">
-    <value></value>
+    <value>停用</value>
     <comment>Deactivate</comment>
   </data>
   <data name="moderation.empty" xml:space="preserve">
-    <value></value>
+    <value>这里什么也没有。</value>
     <comment>Nothing here.</comment>
   </data>
   <data name="moderation.comment" xml:space="preserve">
-    <value></value>
+    <value>评论</value>
     <comment>Comment</comment>
   </data>
   <data name="moderation.thread" xml:space="preserve">
-    <value></value>
+    <value>话题</value>
     <comment>Thread</comment>
   </data>
   <data name="moderation.on" xml:space="preserve">
-    <value></value>
+    <value>位于 {0}</value>
     <comment>on {0}</comment>
   </data>
   <data name="moderation.view" xml:space="preserve">
-    <value></value>
+    <value>查看</value>
     <comment>View</comment>
   </data>
   <data name="nav.events" xml:space="preserve">
-    <value></value>
+    <value>活动</value>
     <comment>Events</comment>
   </data>
   <data name="nav.news" xml:space="preserve">
-    <value></value>
+    <value>新闻</value>
     <comment>News</comment>
   </data>
   <data name="nav.music" xml:space="preserve">
-    <value></value>
+    <value>音乐</value>
     <comment>Music</comment>
   </data>
   <data name="music.title" xml:space="preserve">
-    <value></value>
+    <value>音乐</value>
     <comment>Music</comment>
   </data>
   <data name="music.lead" xml:space="preserve">
-    <value></value>
+    <value>来自 Kreyol Music 旗下厂牌的 Konpa、Zouk、Rasin 等音乐。</value>
     <comment>Konpa, zouk, rasin and more from the Kreyol Music labels.</comment>
   </data>
   <data name="music.featured" xml:space="preserve">
-    <value></value>
+    <value>精选推荐</value>
     <comment>Now featuring</comment>
   </data>
   <data name="music.labels" xml:space="preserve">
-    <value></value>
+    <value>厂牌</value>
     <comment>Labels</comment>
   </data>
   <data name="music.latest" xml:space="preserve">
-    <value></value>
+    <value>最新发行</value>
     <comment>Latest releases</comment>
   </data>
   <data name="music.releases" xml:space="preserve">
-    <value></value>
+    <value>发行作品</value>
     <comment>Releases</comment>
   </data>
   <data name="music.noReleases" xml:space="preserve">
-    <value></value>
+    <value>暂无发行作品。</value>
     <comment>No releases yet.</comment>
   </data>
   <data name="music.releaseCount" xml:space="preserve">
-    <value></value>
+    <value>{0} 张作品</value>
     <comment>{0} releases</comment>
   </data>
   <data name="music.trackCount" xml:space="preserve">
-    <value></value>
+    <value>{0} 首曲目</value>
     <comment>{0} tracks</comment>
   </data>
   <data name="music.tracks" xml:space="preserve">
-    <value></value>
+    <value>曲目</value>
     <comment>Tracks</comment>
   </data>
   <data name="music.play" xml:space="preserve">
-    <value></value>
+    <value>播放</value>
     <comment>Play</comment>
   </data>
   <data name="music.playTrack" xml:space="preserve">
-    <value></value>
+    <value>播放 {0}</value>
     <comment>Play {0}</comment>
   </data>
   <data name="music.nowPlaying" xml:space="preserve">
-    <value></value>
+    <value>正在播放</value>
     <comment>Now playing</comment>
   </data>
   <data name="music.notPlayable" xml:space="preserve">
-    <value></value>
+    <value>此曲目暂时无法在这里播放。</value>
     <comment>This track can't be played here yet.</comment>
   </data>
   <data name="music.youtube" xml:space="preserve">
-    <value></value>
+    <value>在 YouTube 上收听</value>
     <comment>Listen on YouTube</comment>
   </data>
   <data name="music.comingSoon" xml:space="preserve">
-    <value></value>
+    <value>即将推出</value>
     <comment>Coming soon</comment>
   </data>
   <data name="music.about" xml:space="preserve">
-    <value></value>
+    <value>关于此作品</value>
     <comment>About this release</comment>
   </data>
   <data name="music.back" xml:space="preserve">
-    <value></value>
+    <value>全部音乐</value>
     <comment>All music</comment>
   </data>
   <data name="music.releaseDescription" xml:space="preserve">
-    <value></value>
+    <value>{0}，由 {1} 在 Kreyol Music 发行。</value>
     <comment>{0}, released by {1} on Kreyol Music.</comment>
   </data>
   <data name="nav.artists" xml:space="preserve">
-    <value></value>
+    <value>艺人</value>
     <comment>Artists</comment>
   </data>
   <data name="nav.search" xml:space="preserve">
-    <value></value>
+    <value>搜索</value>
     <comment>Search</comment>
   </data>
   <data name="nav.radio" xml:space="preserve">
-    <value></value>
+    <value>电台</value>
     <comment>Radio</comment>
   </data>
   <data name="nav.about" xml:space="preserve">
-    <value></value>
+    <value>关于我们</value>
     <comment>About us</comment>
   </data>
   <data name="nav.shows" xml:space="preserve">
-    <value></value>
+    <value>节目</value>
     <comment>Shows</comment>
   </data>
   <data name="shows.title" xml:space="preserve">
-    <value></value>
+    <value>节目与广播</value>
     <comment>Shows &amp; broadcasts</comment>
   </data>
   <data name="shows.cultureTitle" xml:space="preserve">
-    <value></value>
+    <value>{0} — 节目</value>
     <comment>{0} — shows</comment>
   </data>
   <data name="shows.lead" xml:space="preserve">
-    <value></value>
+    <value>来自克里奥尔世界的主持人、播客主、DJ 和讲故事的人。</value>
     <comment>Hosts, podcasters, DJs and storytellers from the Kreyol world.</comment>
   </data>
   <data name="shows.empty" xml:space="preserve">
-    <value></value>
+    <value>这里暂无节目。</value>
     <comment>No shows here yet.</comment>
   </data>
   <data name="shows.episodeCount" xml:space="preserve">
-    <value></value>
+    <value>{0} 集</value>
     <comment>{0} episodes</comment>
   </data>
   <data name="shows.listen" xml:space="preserve">
-    <value></value>
+    <value>收听</value>
     <comment>Listen</comment>
   </data>
   <data name="shows.upcoming" xml:space="preserve">
-    <value></value>
+    <value>即将播出</value>
     <comment>Next shows</comment>
   </data>
   <data name="shows.past" xml:space="preserve">
-    <value></value>
+    <value>往期节目</value>
     <comment>Past shows</comment>
   </data>
   <data name="shows.episodes" xml:space="preserve">
-    <value></value>
+    <value>剧集</value>
     <comment>Episodes</comment>
   </data>
   <data name="shows.seasonEpisode" xml:space="preserve">
-    <value></value>
+    <value>第 {0} 季，第 {1} 集</value>
     <comment>Season {0}, episode {1}</comment>
   </data>
   <data name="shows.episodeNumber" xml:space="preserve">
-    <value></value>
+    <value>第 {0} 集</value>
     <comment>Episode {0}</comment>
   </data>
   <data name="shows.watch" xml:space="preserve">
-    <value></value>
+    <value>观看本集</value>
     <comment>Watch the episode</comment>
   </data>
   <data name="shows.listenEpisode" xml:space="preserve">
-    <value></value>
+    <value>收听本集</value>
     <comment>Listen to the episode</comment>
   </data>
   <data name="shows.host" xml:space="preserve">
-    <value></value>
+    <value>主持人</value>
     <comment>Host</comment>
   </data>
   <data name="nav.contributors" xml:space="preserve">
-    <value></value>
+    <value>贡献者</value>
     <comment>Contributors</comment>
   </data>
   <data name="nav.menu" xml:space="preserve">
-    <value></value>
+    <value>菜单</value>
     <comment>Menu</comment>
   </data>
   <data name="cultures.all" xml:space="preserve">
-    <value></value>
+    <value>全部文化</value>
     <comment>All cultures</comment>
   </data>
   <data name="cultures.title" xml:space="preserve">
-    <value></value>
+    <value>克里奥尔文化</value>
     <comment>Kreyol cultures</comment>
   </data>
   <data name="cultures.heading" xml:space="preserve">
-    <value></value>
+    <value>文化</value>
     <comment>Cultures</comment>
   </data>
   <data name="cultures.lead" xml:space="preserve">
-    <value></value>
+    <value>从加勒比海到印度洋：每一种克里奥尔文化的历史、语言与音乐。</value>
     <comment>From the Caribbean to the Indian Ocean: the story, languages and music of each Kreyol culture.</comment>
   </data>
   <data name="cultures.totalCultures" xml:space="preserve">
-    <value></value>
+    <value>种文化</value>
     <comment>cultures</comment>
   </data>
   <data name="cultures.totalArticles" xml:space="preserve">
-    <value></value>
+    <value>篇文章</value>
     <comment>articles</comment>
   </data>
   <data name="cultures.totalArtists" xml:space="preserve">
-    <value></value>
+    <value>位艺人</value>
     <comment>artists</comment>
   </data>
   <data name="cultures.totalLanguages" xml:space="preserve">
-    <value></value>
+    <value>种语言</value>
     <comment>languages</comment>
   </data>
   <data name="cultures.jump" xml:space="preserve">
-    <value></value>
+    <value>前往某一文化</value>
     <comment>Go to a culture</comment>
   </data>
   <data name="cultures.empty" xml:space="preserve">
-    <value></value>
+    <value>暂无文化。</value>
     <comment>No cultures yet.</comment>
   </data>
   <data name="cultures.languages" xml:space="preserve">
-    <value></value>
+    <value>语言</value>
     <comment>Languages</comment>
   </data>
   <data name="cultures.articles" xml:space="preserve">
-    <value></value>
+    <value>篇文章</value>
     <comment>articles</comment>
   </data>
   <data name="cultures.artists" xml:space="preserve">
-    <value></value>
+    <value>位艺人</value>
     <comment>artists</comment>
   </data>
   <data name="cultures.upcoming" xml:space="preserve">
-    <value></value>
+    <value>场即将举行的活动</value>
     <comment>upcoming events</comment>
   </data>
   <data name="cultures.explore" xml:space="preserve">
-    <value></value>
+    <value>探索{0}</value>
     <comment>Explore {0}</comment>
   </data>
   <data name="article.byPrefix" xml:space="preserve">
-    <value></value>
+    <value>作者</value>
     <comment>By</comment>
   </data>
   <data name="contributors.title" xml:space="preserve">
-    <value></value>
+    <value>贡献者</value>
     <comment>Contributors</comment>
   </data>
   <data name="contributors.eyebrow" xml:space="preserve">
-    <value></value>
+    <value>贡献者</value>
     <comment>Contributors</comment>
   </data>
   <data name="contributors.heading" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music 贡献者</value>
     <comment>Kreyol Music contributors</comment>
   </data>
   <data name="contributors.lead" xml:space="preserve">
-    <value></value>
+    <value>分享克里奥尔世界的记者、DJ、播客主和音乐人。</value>
     <comment>Journalists, DJs, podcasters and musicians sharing the Kreyòl world.</comment>
   </data>
   <data name="contributors.types" xml:space="preserve">
-    <value></value>
+    <value>贡献者类型</value>
     <comment>Contributor types</comment>
   </data>
   <data name="contributors.type.journalist" xml:space="preserve">
-    <value></value>
+    <value>编辑</value>
     <comment>Editor</comment>
   </data>
   <data name="contributors.type.dj" xml:space="preserve">
-    <value></value>
+    <value>DJ</value>
     <comment>DJ</comment>
   </data>
   <data name="contributors.type.podcaster" xml:space="preserve">
-    <value></value>
+    <value>播客主</value>
     <comment>Podcaster</comment>
   </data>
   <data name="contributors.type.musician" xml:space="preserve">
-    <value></value>
+    <value>音乐人</value>
     <comment>Musician</comment>
   </data>
   <data name="contributors.empty" xml:space="preserve">
-    <value></value>
+    <value>这里暂无贡献者。</value>
     <comment>No contributors here yet.</comment>
   </data>
   <data name="contributors.articleCount" xml:space="preserve">
-    <value></value>
+    <value>{0} 篇文章</value>
     <comment>{0} articles</comment>
   </data>
   <data name="contributors.oneArticle" xml:space="preserve">
-    <value></value>
+    <value>1 篇文章</value>
     <comment>1 article</comment>
   </data>
   <data name="contributors.voice" xml:space="preserve">
-    <value></value>
+    <value>社区之声</value>
     <comment>Community voice</comment>
   </data>
   <data name="contributors.contributions" xml:space="preserve">
-    <value></value>
+    <value>贡献</value>
     <comment>Contributions</comment>
   </data>
   <data name="contributors.noContributions" xml:space="preserve">
-    <value></value>
+    <value>暂无贡献。</value>
     <comment>No contributions yet.</comment>
   </data>
   <data name="about.title" xml:space="preserve">
-    <value></value>
+    <value>关于我们</value>
     <comment>About us</comment>
   </data>
   <data name="about.eyebrow" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music · 我们的故事</value>
     <comment>Kreyol Music · Our story</comment>
   </data>
   <data name="about.heading" xml:space="preserve">
-    <value></value>
+    <value>克里奥尔文化的家园。</value>
     <comment>A home for Creole culture.</comment>
   </data>
   <data name="about.lead" xml:space="preserve">
-    <value></value>
+    <value>连接海地与克里奥尔海外社群的音乐、艺术、故事与社区。</value>
     <comment>Music, art, stories and community across the Haitian and Creole diaspora.</comment>
   </data>
   <data name="about.sections" xml:space="preserve">
-    <value></value>
+    <value>本页内容</value>
     <comment>On this page</comment>
   </data>
   <data name="about.mission" xml:space="preserve">
-    <value></value>
+    <value>我们的使命</value>
     <comment>Our mission</comment>
   </data>
   <data name="about.team" xml:space="preserve">
-    <value></value>
+    <value>我们的团队</value>
     <comment>Our team</comment>
   </data>
   <data name="about.labels" xml:space="preserve">
-    <value></value>
+    <value>我们的厂牌</value>
     <comment>Our labels</comment>
   </data>
   <data name="about.archive" xml:space="preserve">
-    <value></value>
+    <value>现场制作</value>
     <comment>Live productions</comment>
   </data>
   <data name="about.contact" xml:space="preserve">
-    <value></value>
+    <value>联系我们</value>
     <comment>Get in touch</comment>
   </data>
   <data name="about.missionTitle" xml:space="preserve">
-    <value></value>
+    <value>领先的克里奥尔文化平台</value>
     <comment>The leading Creole culture platform</comment>
   </data>
   <data name="about.missionText" xml:space="preserve">
-    <value></value>
+    <value>KREYOLMUSIC.COM 是推广海地与克里奥尔文化的首要数字平台。它通过音乐、艺术、文学、历史、故事、美食和人，将世界各地的海地与克里奥尔海外社群联系在一起。我们的使命是通过电台直播节目、视频、文化活动和播客来庆祝、保护并传播克里奥尔文化，在全球打造一个集发现、交流、表达与社区参与于一体的空间。</value>
     <comment>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</comment>
   </data>
   <data name="about.teamTitle" xml:space="preserve">
-    <value></value>
+    <value>认识我们的团队</value>
     <comment>Meet our team</comment>
   </data>
   <data name="about.teamLead" xml:space="preserve">
-    <value></value>
+    <value>守护、分享并传播我们文化的人们。</value>
     <comment>The people preserving, sharing and amplifying our culture.</comment>
   </data>
   <data name="about.labelsTitle" xml:space="preserve">
-    <value></value>
+    <value>打造声音</value>
     <comment>Building the sound</comment>
   </data>
   <data name="about.labelsLead" xml:space="preserve">
-    <value></value>
+    <value>将海地和加勒比人才带给全球听众的独立厂牌。</value>
     <comment>Independent labels carrying Haitian and Caribbean talent to audiences around the world.</comment>
   </data>
   <data name="about.founded" xml:space="preserve">
-    <value></value>
+    <value>创立于 {0}</value>
     <comment>Founded {0}</comment>
   </data>
   <data name="about.artistsTitle" xml:space="preserve">
-    <value></value>
+    <value>成就这一切的声音</value>
     <comment>The voices that made it possible</comment>
   </data>
   <data name="about.artistsLead" xml:space="preserve">
-    <value></value>
+    <value>Jeff Wainwright 曾制作并推广众多享誉国际的海地及加勒比艺人和乐团的作品，包括：</value>
     <comment>Jeff Wainwright produced and promoted the work of many Haitian and Caribbean artists and groups of international fame, including:</comment>
   </data>
   <data name="about.archiveTitle" xml:space="preserve">
-    <value></value>
+    <value>音乐绽放的地方</value>
     <comment>Where the music came alive</comment>
   </data>
   <data name="about.archiveLead" xml:space="preserve">
-    <value></value>
+    <value>多年来，我们制作了许多演出——音乐晚会、音乐会和音乐节——让我们的音乐走向更广泛的听众，并汇聚来自所有讲克里奥尔语国家的艺人。以下是一些档案中的精彩瞬间。</value>
     <comment>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</comment>
   </data>
   <data name="about.archiveAll" xml:space="preserve">
-    <value></value>
+    <value>查看全部 {0} 张照片</value>
     <comment>Show all {0} photos</comment>
   </data>
   <data name="about.stayConnected" xml:space="preserve">
-    <value></value>
+    <value>保持联系</value>
     <comment>Stay connected</comment>
   </data>
   <data name="about.contactTitle" xml:space="preserve">
-    <value></value>
+    <value>让文化继续流动</value>
     <comment>Let's keep the culture moving</comment>
   </data>
   <data name="about.findUs" xml:space="preserve">
-    <value></value>
+    <value>在网上找到我们</value>
     <comment>Find us online</comment>
   </data>
   <data name="radio.title" xml:space="preserve">
-    <value></value>
+    <value>Kreyol Music Radio</value>
     <comment>Kreyol Music Radio</comment>
   </data>
   <data name="radio.lead" xml:space="preserve">
-    <value></value>
+    <value>Konpa、Zouk、Rasin 和克里奥尔热门歌曲，全天候直播。</value>
     <comment>Konpa, zouk, rasin and Creole hits, live around the clock.</comment>
   </data>
   <data name="radio.live" xml:space="preserve">
-    <value></value>
+    <value>直播</value>
     <comment>Live</comment>
   </data>
   <data name="radio.play" xml:space="preserve">
-    <value></value>
+    <value>收听直播</value>
     <comment>Listen live</comment>
   </data>
   <data name="radio.pause" xml:space="preserve">
-    <value></value>
+    <value>暂停</value>
     <comment>Pause</comment>
   </data>
   <data name="radio.listen" xml:space="preserve">
-    <value></value>
+    <value>打开直播流</value>
     <comment>Open the stream</comment>
   </data>
   <data name="radio.onAir" xml:space="preserve">
-    <value></value>
+    <value>正在播出</value>
     <comment>On air now</comment>
   </data>
   <data name="radio.offAir" xml:space="preserve">
-    <value></value>
+    <value>电台目前暂停播出。请稍后再试。</value>
     <comment>The station is off the air right now. Please try again later.</comment>
   </data>
   <data name="radio.error" xml:space="preserve">
-    <value></value>
+    <value>无法开始播放。请检查网络连接后重试。</value>
     <comment>The stream couldn't start. Check your connection and try again.</comment>
   </data>
   <data name="radio.popOut" xml:space="preserve">
-    <value></value>
+    <value>在小窗口中打开播放器</value>
     <comment>Open the player in a small window</comment>
   </data>
   <data name="radio.popOutHint" xml:space="preserve">
-    <value></value>
+    <value>浏览网站时也能继续播放。</value>
     <comment>It keeps playing while you browse the site.</comment>
   </data>
   <data name="radio.shows" xml:space="preserve">
-    <value></value>
+    <value>电台节目</value>
     <comment>Radio shows</comment>
   </data>
   <data name="radio.host" xml:space="preserve">
-    <value></value>
+    <value>主持：{0}</value>
     <comment>Hosted by {0}</comment>
   </data>
   <data name="radio.apps" xml:space="preserve">
-    <value></value>
+    <value>用手机收听</value>
     <comment>Listen on your phone</comment>
   </data>
   <data name="radio.appsLead" xml:space="preserve">
-    <value></value>
+    <value>下载适用于 iPhone 和 Android 的 Kreyol Music Radio 应用。</value>
     <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
   </data>
   <data name="search.title" xml:space="preserve">
-    <value></value>
+    <value>搜索</value>
     <comment>Search</comment>
   </data>
   <data name="search.resultsFor" xml:space="preserve">
-    <value></value>
+    <value>“{0}”的搜索结果</value>
     <comment>Results for “{0}”</comment>
   </data>
   <data name="search.lead" xml:space="preserve">
-    <value></value>
+    <value>查找来自克里奥尔世界的艺人、音乐、活动和故事。</value>
     <comment>Find artists, music, events and stories from across the Kreyol world.</comment>
   </data>
   <data name="search.label" xml:space="preserve">
-    <value></value>
+    <value>搜索 Kreyol Music</value>
     <comment>Search Kreyol Music</comment>
   </data>
   <data name="search.tooShort" xml:space="preserve">
-    <value></value>
+    <value>请至少输入 {0} 个字母。</value>
     <comment>Type at least {0} letters.</comment>
   </data>
   <data name="search.none" xml:space="preserve">
-    <value></value>
+    <value>未找到与“{0}”相关的内容。试试其他拼写，或浏览：</value>
     <comment>Nothing found for “{0}”. Try another spelling, or browse:</comment>
   </data>
   <data name="search.moreArtists" xml:space="preserve">
-    <value></value>
+    <value>查看全部 {0} 位艺人</value>
     <comment>See all {0} artists</comment>
   </data>
   <data name="search.moreNews" xml:space="preserve">
-    <value></value>
+    <value>查看全部 {0} 篇故事</value>
     <comment>See all {0} stories</comment>
   </data>
   <data name="artists.title" xml:space="preserve">
-    <value></value>
+    <value>艺人</value>
     <comment>Artists</comment>
   </data>
   <data name="artists.lead" xml:space="preserve">
-    <value></value>
+    <value>让克里奥尔音乐与文化生生不息的人们。</value>
     <comment>The people making Creole music and culture happen.</comment>
   </data>
   <data name="artists.types" xml:space="preserve">
-    <value></value>
+    <value>艺人类型</value>
     <comment>Artist types</comment>
   </data>
   <data name="artists.search" xml:space="preserve">
-    <value></value>
+    <value>搜索艺人</value>
     <comment>Search artists</comment>
   </data>
   <data name="artists.results" xml:space="preserve">
-    <value></value>
+    <value>{0} 位艺人</value>
     <comment>{0} artists</comment>
   </data>
   <data name="artists.empty" xml:space="preserve">
-    <value></value>
+    <value>这里暂无艺人。</value>
     <comment>No artists here yet.</comment>
   </data>
   <data name="artists.artist" xml:space="preserve">
-    <value></value>
+    <value>艺人</value>
     <comment>Artist</comment>
   </data>
   <data name="artists.previous" xml:space="preserve">
-    <value></value>
+    <value>上一页</value>
     <comment>Previous</comment>
   </data>
   <data name="artists.next" xml:space="preserve">
-    <value></value>
+    <value>下一页</value>
     <comment>Next</comment>
   </data>
   <data name="artists.links" xml:space="preserve">
-    <value></value>
+    <value>链接</value>
     <comment>Links</comment>
   </data>
   <data name="artists.bio" xml:space="preserve">
-    <value></value>
+    <value>简介</value>
     <comment>Biography</comment>
   </data>
   <data name="artists.bioNotTranslated" xml:space="preserve">
-    <value></value>
+    <value>此简介暂无{0}版本，以{1}显示。</value>
     <comment>This biography is not yet available in {0}. It is shown in {1}.</comment>
   </data>
   <data name="artists.songs" xml:space="preserve">
-    <value></value>
+    <value>歌曲</value>
     <comment>Songs</comment>
   </data>
   <data name="artists.moreSongs" xml:space="preserve">
-    <value></value>
+    <value>再显示 {0} 首歌曲</value>
     <comment>Show {0} more songs</comment>
   </data>
   <data name="artists.alsoOn" xml:space="preserve">
-    <value></value>
+    <value>其他平台</value>
     <comment>Also on</comment>
   </data>
   <data name="artists.back" xml:space="preserve">
-    <value></value>
+    <value>全部艺人</value>
     <comment>All artists</comment>
   </data>
   <data name="artists.description" xml:space="preserve">
-    <value></value>
+    <value>{0}，来自{1}的 Kreyol Music 艺人。</value>
     <comment>{0}, an artist from {1} on Kreyol Music.</comment>
   </data>
   <data name="news.title" xml:space="preserve">
-    <value></value>
+    <value>新闻</value>
     <comment>News</comment>
   </data>
   <data name="news.lead" xml:space="preserve">
-    <value></value>
+    <value>来自克里奥尔世界的故事、音乐与历史。</value>
     <comment>Stories, music and history from across the Kreyol world.</comment>
   </data>
   <data name="news.all" xml:space="preserve">
-    <value></value>
+    <value>全部</value>
     <comment>All</comment>
   </data>
   <data name="news.allNews" xml:space="preserve">
-    <value></value>
+    <value>全部新闻</value>
     <comment>All news</comment>
   </data>
   <data name="news.categories" xml:space="preserve">
-    <value></value>
+    <value>分类</value>
     <comment>Categories</comment>
   </data>
   <data name="news.subcategories" xml:space="preserve">
-    <value></value>
+    <value>主题</value>
     <comment>Topics</comment>
   </data>
   <data name="news.search" xml:space="preserve">
-    <value></value>
+    <value>搜索故事</value>
     <comment>Search stories</comment>
   </data>
   <data name="news.searchButton" xml:space="preserve">
-    <value></value>
+    <value>搜索</value>
     <comment>Search</comment>
   </data>
   <data name="news.results" xml:space="preserve">
-    <value></value>
+    <value>{0} 篇故事</value>
     <comment>{0} stories</comment>
   </data>
   <data name="news.empty" xml:space="preserve">
-    <value></value>
+    <value>这里暂无故事。</value>
     <comment>No stories here yet.</comment>
   </data>
   <data name="news.pages" xml:space="preserve">
-    <value></value>
+    <value>页码</value>
     <comment>Pages</comment>
   </data>
   <data name="news.page" xml:space="preserve">
-    <value></value>
+    <value>第 {0} 页，共 {1} 页</value>
     <comment>Page {0} of {1}</comment>
   </data>
   <data name="news.newer" xml:space="preserve">
-    <value></value>
+    <value>较新</value>
     <comment>Newer</comment>
   </data>
   <data name="news.older" xml:space="preserve">
-    <value></value>
+    <value>较早</value>
     <comment>Older</comment>
   </data>
   <data name="footer.tagline" xml:space="preserve">
-    <value></value>
+    <value>流动的克里奥尔文化。</value>
     <comment>Creole culture in motion.</comment>
   </data>
   <data name="home.featured" xml:space="preserve">
-    <value></value>
+    <value>精选故事</value>
     <comment>Featured Story</comment>
   </data>
   <data name="home.read" xml:space="preserve">
-    <value></value>
+    <value>阅读文章</value>
     <comment>Read Article</comment>
   </data>
   <data name="home.more" xml:space="preserve">
-    <value></value>
+    <value>更多故事</value>
     <comment>More Stories</comment>
   </data>
   <data name="events.title" xml:space="preserve">
-    <value></value>
+    <value>活动</value>
     <comment>Events</comment>
   </data>
   <data name="events.cultureTitle" xml:space="preserve">
-    <value></value>
+    <value>{0} — 活动</value>
     <comment>{0} — events</comment>
   </data>
   <data name="events.lead" xml:space="preserve">
-    <value></value>
+    <value>演出、庆典以及塑造克里奥尔历史的重要日子。</value>
     <comment>Shows, celebrations and the dates that shaped Creole history.</comment>
   </data>
   <data name="events.upcoming" xml:space="preserve">
-    <value></value>
+    <value>即将举行与正在进行</value>
     <comment>Upcoming and happening now</comment>
   </data>
   <data name="events.noUpcoming" xml:space="preserve">
-    <value></value>
+    <value>目前没有即将举行的活动。请稍后再来看看。</value>
     <comment>No upcoming events right now. Check back soon.</comment>
   </data>
   <data name="events.anniversaries" xml:space="preserve">
-    <value></value>
+    <value>即将到来的历史纪念日</value>
     <comment>Coming up in history</comment>
   </data>
   <data name="events.past" xml:space="preserve">
-    <value></value>
+    <value>近期活动</value>
     <comment>Recent events</comment>
   </data>
   <data name="events.history" xml:space="preserve">
-    <value></value>
+    <value>更多历史</value>
     <comment>More from history</comment>
   </data>
   <data name="events.back" xml:space="preserve">
-    <value></value>
+    <value>全部活动</value>
     <comment>All events</comment>
   </data>
   <data name="events.on" xml:space="preserve">
-    <value></value>
+    <value>{0}</value>
     <comment>{0}</comment>
   </data>
   <data name="events.anniversary" xml:space="preserve">
-    <value></value>
+    <value>纪念日：{0}</value>
     <comment>Anniversary on {0}</comment>
   </data>
   <data name="events.share" xml:space="preserve">
-    <value></value>
+    <value>关注</value>
     <comment>Follow</comment>
   </data>
   <data name="events.action" xml:space="preserve">
-    <value></value>
+    <value>更多信息</value>
     <comment>More information</comment>
   </data>
   <data name="events.notTranslated" xml:space="preserve">
-    <value></value>
+    <value>此活动暂无{0}版本，以原文语言（{1}）显示。</value>
     <comment>This event is not yet available in {0}. It is shown in its original language, {1}.</comment>
   </data>
   <data name="kind.historical" xml:space="preserve">
-    <value></value>
+    <value>历史</value>
     <comment>History</comment>
   </data>
   <data name="kind.show" xml:space="preserve">
-    <value></value>
+    <value>演出</value>
     <comment>Show</comment>
   </data>
   <data name="kind.event" xml:space="preserve">
-    <value></value>
+    <value>活动</value>
     <comment>Event</comment>
   </data>
   <data name="kind.cultural" xml:space="preserve">
-    <value></value>
+    <value>文化</value>
     <comment>Culture</comment>
   </data>
   <data name="kind.concert" xml:space="preserve">
-    <value></value>
+    <value>音乐会</value>
     <comment>Concert</comment>
   </data>
   <data name="kind.podcast" xml:space="preserve">
-    <value></value>
+    <value>播客</value>
     <comment>Podcast</comment>
   </data>
 </root>
