@@ -143,9 +143,17 @@ public sealed class MarketTests : IAsyncLifetime
     }
 
     [DbFact]
-    public async Task Signed_out_visitors_are_asked_to_sign_in_to_open_a_store()
+    public async Task A_new_member_who_signs_in_to_open_a_store_lands_on_the_store_form()
     {
-        var r = await _anon.GetAsync("/en/account/stores/edit");
-        Assert.Contains("/sign-in", r.Location());
+        var c = _factory.Browser();
+        var r = await c.GetAsync("/en/account/stores/edit");
+        Assert.Equal("/en/sign-in?returnUrl=%2Fen%2Faccount%2Fstores%2Fedit", r.Location());
+        await c.SubmitFormAsync(r.Location(), new() { ["Email"] = "newshop@example.com", ["ReturnUrl"] = "/en/account/stores/edit" });
+        r = await c.SubmitFormAsync("/en/sign-in/verify", new() { ["Code"] = _factory.Email.LastCodeFor("newshop@example.com") });
+        Assert.Equal("/en/join", r.Location());
+        r = await c.SubmitFormAsync("/en/join", new()
+            { ["DisplayName"] = "New Shop", ["PreferredLang"] = "en", ["SiteId"] = "", ["AcceptTerms"] = "true" });
+        Assert.Equal("/en/account/stores/edit", r.Location());
+        Assert.Contains("Send for approval", await Html(c, "/en/account/stores/edit"));
     }
 }
