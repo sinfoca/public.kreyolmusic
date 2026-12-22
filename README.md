@@ -61,6 +61,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
 | About | `/{lang}/about` (old `/connect`) |
 | Shows | `/{lang}/shows`, culture: `/{siteId}/{lang}/shows`, one show: `/{lang}/shows/{id}/{slug}` (old `/show`, `/podcasters`, `/show/{id}`) |
+| Cultures | `/{lang}/cultures`, every culture with its description, languages and counts (old `/cultures`) |
 | Contributors | `/{lang}/contributors`, by type: `?type=journalist`, `dj`, `podcaster` or `musician`, one profile: `/{lang}/contributors/{profile id}/{slug}` (old `/contributors`, `/contributors/{id}`) |
 
 `lang` is one of `en ht fr es pt zh ja`. Rules applied to every request:
@@ -226,7 +227,7 @@ with an empty `search_path`, so the web role needs no rights on the tables thems
    ```
 3. Apply `database/public/001_public_functions.sql`, `database/public/002_search_functions.sql`,
    `database/public/003_radio_functions.sql`, `database/public/004_about_functions.sql`,
-   `database/public/005_show_functions.sql`, `database/public/006_contributor_functions.sql` and
+   `database/public/005_show_functions.sql`, `database/public/006_contributor_functions.sql`, `database/public/007_culture_functions.sql` and
    `database/fans/003_functions.sql`. Each ends by
    revoking the functions from `public`, `anon` and `authenticated` (so they are not reachable through
    the Supabase REST API) and granting `execute` to `kreyol_web`. Safe to run again after any change.

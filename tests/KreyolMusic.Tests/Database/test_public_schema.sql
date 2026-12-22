@@ -66,3 +66,6 @@ create table if not exists public.tshow_episode (episode_id integer primary key,
   created_at timestamp default now());
 alter table public.tprofile add column if not exists avatar_url text, add column if not exists bio text,
   add column if not exists role text, add column if not exists category text[];
+create table if not exists public.tsite_localized (sl_id bigserial primary key, created_at timestamptz default now(),
+  sl_lang varchar, sl_title text, sl_description text, site_id integer, sl_food text, sl_music_type text,
+  sl_population_total text, sl_sports text, sl_short_description text);

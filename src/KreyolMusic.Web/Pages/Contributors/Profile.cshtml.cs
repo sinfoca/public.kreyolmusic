@@ -45,7 +45,7 @@ public sealed class ProfileModel(IContributorRepository contributors, SiteRegist
         if (PageNumber > 1 && Articles.Items.Count == 0) return NotFound();
         Sites = await sites.AllAsync(ct);
 
-        var image = Avatars.Safe(storage, contributor.AvatarUrl);
+        var image = MediaUrls.ResolveFromStorage(storage, contributor.AvatarUrl);
         var meta = new PageMeta
         {
             Title = $"{contributor.Name} | {T("contributors.title")} | Kreyol Music",

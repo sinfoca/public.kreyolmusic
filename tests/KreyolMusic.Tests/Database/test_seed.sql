@@ -1,4 +1,4 @@
-truncate public.tshow_episode, public.tshow, public.tlabel, public.ttrackartist, public.ttrack, public.trelease, public.tartistrolelink,
+truncate public.tsite_localized, public.tshow_episode, public.tshow, public.tlabel, public.ttrackartist, public.ttrack, public.trelease, public.tartistrolelink,
   public.tartistrole_localized, public.tartistrole, public.tartist_localized, public.tartist,
   public.tevent_localized, public.tevent, public.tnews_localized, public.tnews, public.tarticlesubcategory_localized,
   public.tarticlesubcategory, public.tarticlecategory_localized, public.tarticlecategory,
@@ -10,6 +10,16 @@ insert into public.tsite (site_id, site_key, site_status, site_name, site_logo_u
   (16, 'Louisianecreole', 'ac', 'Louisiana Creole', null),
   (17, 'stmartin', 'ac', 'Saint-Martin ', null),
   (12, 'retired', 'in', 'Retired', null);
+update public.tsite set site_languages = '{''ht'',''en'',''es'',''fr'',''pt''}',
+  site_logo_hero_url = 'https://fuspgzahuygrmwdrwrts.supabase.co/storage/v1/object/public/kreyolmusic/img/haiti-hero.jpg'
+  where site_id = 1;
+update public.tsite set site_languages = '{''acf'',''es'',''en''}', site_logo_hero_url = 'https://evil.example.com/x.jpg',
+  site_desc = 'Dominica fallback description.' where site_id = 5;
+insert into public.tsite_localized (site_id, sl_lang, sl_title, sl_description) values
+  (1, 'en', 'Haiti', 'Haiti is the world''s first independent Black republic.'),
+  (1, 'fr', 'Haïti', 'Haïti est la première république noire indépendante du monde.'),
+  (16, 'en', 'Louisiana Creole', 'Louisiana Creole culture blends French, African and Spanish roots.'),
+  (12, 'en', 'Retired', 'Should not show.');
 insert into public.tprofile values ('00000000-0000-0000-0000-000000000001', 'Steeve M2');
 -- Contributors: an admin who wrote article 1538, an editor whose only article is pending, a DJ/podcaster
 -- whose photo is on another host (shown as initials), and a member (not a contributor).
