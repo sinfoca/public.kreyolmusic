@@ -182,7 +182,7 @@ public sealed class Sitemaps(
         var pages = new List<Func<string, string>>
         {
             SiteUrls.Home, l => SiteUrls.NewsList(l), SiteUrls.Music, l => SiteUrls.Events(l), l => SiteUrls.Artists(l),
-            SiteUrls.Community, SiteUrls.Radio, SiteUrls.About, l => SiteUrls.Shows(l), l => SiteUrls.Contributors(l),
+            SiteUrls.Community, SiteUrls.Radio, SiteUrls.About, l => SiteUrls.Shows(l), l => SiteUrls.Contributors(l), SiteUrls.Cultures,
         };
         // Contributor profiles with published articles (empty profiles are thin pages).
         foreach (var c in (await contributors.GetContributorsAsync(ct)).Where(c => c.ArticleCount > 0))

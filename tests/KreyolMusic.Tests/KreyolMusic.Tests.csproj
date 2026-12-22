@@ -36,6 +36,7 @@
     <None Include="..\..\database\public\004_about_functions.sql" Link="Database\004_about_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\005_show_functions.sql" Link="Database\005_show_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\006_contributor_functions.sql" Link="Database\006_contributor_functions.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\public\007_culture_functions.sql" Link="Database\007_culture_functions.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

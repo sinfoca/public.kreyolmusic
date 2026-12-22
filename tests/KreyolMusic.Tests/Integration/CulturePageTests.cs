@@ -1,0 +1,75 @@
+using System.Net;
+
+namespace KreyolMusic.Tests.Integration;
+
+public sealed class CulturePageTests : IAsyncLifetime
+{
+    private readonly KreyolWebFactory _factory = new();
+    private HttpClient _client = null!;
+
+    public async Task InitializeAsync()
+    {
+        if (KreyolWebFactory.ConnectionString is null) return;
+        await KreyolWebFactory.ResetDatabaseAsync();
+        _client = _factory.Browser();
+    }
+
+    public async Task DisposeAsync() => await _factory.DisposeAsync();
+
+    private async Task<string> Html(string url)
+    {
+        var r = await _client.GetAsync(url);
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        return await r.Content.ReadAsStringAsync();
+    }
+
+    [DbFact]
+    public async Task Lists_every_active_culture_with_description_languages_and_counts()
+    {
+        var html = await Html("/en/cultures");
+        Assert.Contains("<title>Kreyol cultures | Kreyol Music</title>", html);
+        foreach (var id in new[] { 1, 5, 16, 17 }) Assert.Contains($"id=\"culture-{id}\"", html);
+        Assert.DoesNotContain("culture-12", html);
+        Assert.DoesNotContain("Should not show", html);
+        // Description in the page language, else English, else tsite.site_desc.
+        Assert.Contains("first independent Black republic", html);
+        Assert.Contains("Dominica fallback description.", html);
+        // Languages from site_languages, named.
+        Assert.Contains("<span class=\"lang-chip\">Haitian Creole</span>", html);
+        Assert.Contains("<span class=\"lang-chip\">Kwéyòl</span>", html.Replace("&#xE9;", "é").Replace("&#xF2;", "ò"));
+        // Hero images only from storage; others fall back to the flag.
+        Assert.Contains("src=\"https://fuspgzahuygrmwdrwrts.supabase.co/storage/v1/object/public/kreyolmusic/img/haiti-hero.jpg\"", html);
+        Assert.DoesNotContain("evil.example.com", html);
+        // Links into each culture's sections.
+        Assert.Contains("href=\"/1/en/news\"", html);
+        Assert.Contains("href=\"/5/en/artists\"", html);
+        Assert.Contains("href=\"/1/en/events\"", html);
+        Assert.Contains("href=\"#culture-16\"", html);
+        // Haiti: 2 published articles, 2 public artists, 1 event still to come (the pending article is not counted).
+        Assert.Contains("<a href=\"/1/en/news\"><strong>2</strong> articles</a>", html);
+        Assert.Contains("<a href=\"/1/en/artists\"><strong>2</strong> artists</a>", html);
+        Assert.Contains("<a href=\"/1/en/events\"><strong>1</strong> upcoming events</a>", html);
+    }
+
+    [DbFact]
+    public async Task French_page_uses_french_text()
+    {
+        var html = await Html("/fr/cultures");
+        Assert.Contains("Les cultures kreyol du monde", html);
+        Assert.Contains("première république noire", html.Replace("&#xE8;", "è"));
+        Assert.Contains("Créole haïtien", html.Replace("&#xE9;", "é").Replace("&#xEF;", "ï"));
+        Assert.Contains("lang=\"fr\"", html);
+    }
+
+    [DbFact]
+    public async Task Menu_links_to_the_overview_and_old_address_redirects()
+    {
+        var home = await Html("/en");
+        Assert.Contains("<li class=\"menu-all\"><a href=\"/en/cultures\">All cultures</a></li>", home);
+        var r = await _client.GetAsync("/cultures");
+        Assert.Equal(HttpStatusCode.Found, r.StatusCode);
+        Assert.Equal("/en/cultures", r.Location());
+        var sitemap = await Html("/sitemaps/pages-1.xml");
+        Assert.Contains("/en/cultures</loc>", sitemap);
+    }
+}

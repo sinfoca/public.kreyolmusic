@@ -108,6 +108,7 @@
                 <details class="menu">
                     <summary>@T("nav.cultures")</summary>
                     <ul>
+                        <li class="menu-all"><a href="@SiteUrls.Cultures(lang)">@T("cultures.all")</a></li>
                         @foreach (var s in sites)
                         {
                             <li><a href="@SiteUrls.CultureHome(s.SiteId, lang)">@s.Name</a></li>

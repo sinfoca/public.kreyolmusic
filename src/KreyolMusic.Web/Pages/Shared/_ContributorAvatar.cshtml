@@ -2,7 +2,7 @@
 @model (string Name, string? AvatarUrl, int Size)
 @inject StorageOptions Storage
 @{
-    var src = KreyolMusic.Web.Pages.Contributors.Avatars.Safe(Storage, Model.AvatarUrl);
+    var src = MediaUrls.ResolveFromStorage(Storage, Model.AvatarUrl);
 }
 @if (src is not null)
 {

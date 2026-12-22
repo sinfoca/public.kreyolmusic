@@ -1,0 +1,76 @@
+@page "/{lang:lang}/cultures"
+@model KreyolMusic.Web.Pages.Cultures.IndexModel
+@inject StorageOptions Storage
+@{
+    var lang = Model.Lang;
+    var items = Model.Items;
+}
+<section class="cultures-page">
+    <header class="cultures-hero">
+        <p class="eyebrow">@Model.T("cultures.eyebrow")</p>
+        <h1 class="page-title">@Model.T("cultures.heading")</h1>
+        <p class="lead">@Model.T("cultures.lead")</p>
+        @if (items.Count > 0)
+        {
+            <ul class="culture-totals">
+                <li><strong>@items.Count</strong> @Model.T("cultures.totalCultures")</li>
+                <li><strong>@items.Sum(c => c.ArticleCount).ToString("N0", System.Globalization.CultureInfo.GetCultureInfo(lang))</strong> @Model.T("cultures.totalArticles")</li>
+                <li><strong>@items.Sum(c => c.ArtistCount)</strong> @Model.T("cultures.totalArtists")</li>
+                <li><strong>@items.SelectMany(c => c.LanguageCodes).Distinct().Count()</strong> @Model.T("cultures.totalLanguages")</li>
+            </ul>
+            <nav class="chips culture-jump" aria-label="@Model.T("cultures.jump")">
+                @foreach (var c in items)
+                {
+                    <a href="#culture-@c.SiteId">@c.Name</a>
+                }
+            </nav>
+        }
+    </header>
+
+    @if (items.Count == 0)
+    {
+        <p class="empty">@Model.T("cultures.empty")</p>
+    }
+    else
+    {
+        <ul class="culture-grid">
+            @foreach (var c in items)
+            {
+                var hero = MediaUrls.ResolveFromStorage(Storage, c.HeroUrl);
+                var flag = MediaUrls.ResolveFromStorage(Storage, c.FlagPath);
+                var home = SiteUrls.CultureHome(c.SiteId, lang);
+                <li id="culture-@c.SiteId">
+                    <a class="culture-cover" href="@home" tabindex="-1" aria-hidden="true">
+                        @if (hero is not null) { <img src="@hero" alt="" loading="lazy" width="640" height="320" /> }
+                        else if (flag is not null) { <img class="flag-cover" src="@flag" alt="" loading="lazy" width="160" height="160" /> }
+                    </a>
+                    <div class="culture-body">
+                        <h2>
+                            @if (flag is not null) { <img class="flag" src="@flag" alt="" width="28" height="28" /> }
+                            <a href="@home">@c.Title</a>
+                        </h2>
+                        @if (c.Description is not null)
+                        {
+                            <p class="culture-desc" lang="@(c.DescriptionLang ?? lang)">@c.Description</p>
+                        }
+                        @if (c.LanguageCodes.Count > 0)
+                        {
+                            <p class="culture-langs"><span class="visually-hidden">@Model.T("cultures.languages"): </span>
+                                @foreach (var code in c.LanguageCodes)
+                                {
+                                    <span class="lang-chip">@KreyolMusic.Core.Content.Cultures.LanguageName(code, lang)</span>
+                                }
+                            </p>
+                        }
+                        <ul class="culture-stats">
+                            <li><a href="@SiteUrls.NewsList(lang, c.SiteId)"><strong>@c.ArticleCount</strong> @Model.T("cultures.articles")</a></li>
+                            <li><a href="@SiteUrls.Artists(lang, c.SiteId)"><strong>@c.ArtistCount</strong> @Model.T("cultures.artists")</a></li>
+                            <li><a href="@SiteUrls.Events(lang, c.SiteId)"><strong>@c.UpcomingEventCount</strong> @Model.T("cultures.upcoming")</a></li>
+                        </ul>
+                        <p><a class="button secondary" href="@home">@Model.T("cultures.explore", c.Name)</a></p>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</section>

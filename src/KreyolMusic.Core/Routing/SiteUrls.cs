@@ -61,6 +61,9 @@ public static class SiteUrls
     public static string Contributor(string lang, Guid profileId, string slug) =>
         $"/{lang}/contributors/{profileId:D}/{slug}";
 
+    /// <summary>Every culture: /{lang}/cultures.</summary>
+    public static string Cultures(string lang) => $"/{lang}/cultures";
+
     public static string About(string lang) => $"/{lang}/about";
 
     public static string Radio(string lang) => $"/{lang}/radio";
