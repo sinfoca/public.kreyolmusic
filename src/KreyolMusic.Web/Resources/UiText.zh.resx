@@ -1061,4 +1061,188 @@
     <value>播客</value>
     <comment>Podcast</comment>
   </data>
+  <data name="nav.marketplace" xml:space="preserve">
+    <value>商城</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="market.title" xml:space="preserve">
+    <value>合作商店</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="market.cultureTitle" xml:space="preserve">
+    <value>{0} — 商店</value>
+    <comment>{0} — stores</comment>
+  </data>
+  <data name="market.lead" xml:space="preserve">
+    <value>来自克里奥尔世界各地的商店：时尚、艺术、音乐等等。</value>
+    <comment>Shops from across the Kreyol world: fashion, art, music and more.</comment>
+  </data>
+  <data name="market.open" xml:space="preserve">
+    <value>开设你的商店</value>
+    <comment>Open your store</comment>
+  </data>
+  <data name="market.offer" xml:space="preserve">
+    <value>前 6 个月免费，之后每月 30 美元。</value>
+    <comment>Free for 6 months, then $30 a month.</comment>
+  </data>
+  <data name="market.cultures" xml:space="preserve">
+    <value>文化</value>
+    <comment>Cultures</comment>
+  </data>
+  <data name="market.empty" xml:space="preserve">
+    <value>这里暂无商店。</value>
+    <comment>No stores here yet.</comment>
+  </data>
+  <data name="market.allCultures" xml:space="preserve">
+    <value>全部文化</value>
+    <comment>All cultures</comment>
+  </data>
+  <data name="market.back" xml:space="preserve">
+    <value>全部商店</value>
+    <comment>All stores</comment>
+  </data>
+  <data name="market.notListed.pending" xml:space="preserve">
+    <value>此商店正在等待审核。目前只有你和 Kreyol Music 团队可以看到。</value>
+    <comment>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+  </data>
+  <data name="market.notListed.active" xml:space="preserve">
+    <value>此商店的免费期或付费期已结束，因此对公众隐藏。</value>
+    <comment>This store's free period or paid time is over, so it is hidden from the public.</comment>
+  </data>
+  <data name="market.notListed.suspended" xml:space="preserve">
+    <value>此商店已被暂停并对公众隐藏。请联系我们。</value>
+    <comment>This store is suspended and hidden from the public. Please contact us.</comment>
+  </data>
+  <data name="market.partner" xml:space="preserve">
+    <value>合作商店</value>
+    <comment>Partner store</comment>
+  </data>
+  <data name="market.visit" xml:space="preserve">
+    <value>访问商店</value>
+    <comment>Visit store</comment>
+  </data>
+  <data name="market.mine" xml:space="preserve">
+    <value>我的商店</value>
+    <comment>My stores</comment>
+  </data>
+  <data name="market.status.pending" xml:space="preserve">
+    <value>等待审核</value>
+    <comment>Waiting for approval</comment>
+  </data>
+  <data name="market.status.active" xml:space="preserve">
+    <value>已上架</value>
+    <comment>Listed</comment>
+  </data>
+  <data name="market.status.suspended" xml:space="preserve">
+    <value>已暂停</value>
+    <comment>Suspended</comment>
+  </data>
+  <data name="market.status.expired" xml:space="preserve">
+    <value>已隐藏（期限已到）</value>
+    <comment>Hidden (time is over)</comment>
+  </data>
+  <data name="market.listedUntil" xml:space="preserve">
+    <value>上架至 {0}</value>
+    <comment>listed until {0}</comment>
+  </data>
+  <data name="market.endedOn" xml:space="preserve">
+    <value>已于 {0} 结束</value>
+    <comment>ended on {0}</comment>
+  </data>
+  <data name="market.visits" xml:space="preserve">
+    <value>已带来 {0} 次访问</value>
+    <comment>{0} visits sent</comment>
+  </data>
+  <data name="market.edit" xml:space="preserve">
+    <value>编辑商店</value>
+    <comment>Edit store</comment>
+  </data>
+  <data name="market.noneYet" xml:space="preserve">
+    <value>你还没有商店。</value>
+    <comment>You don't have a store yet.</comment>
+  </data>
+  <data name="market.created" xml:space="preserve">
+    <value>谢谢！管理员审核通过后，你的商店就会显示，6 个月免费期也从那时开始。</value>
+    <comment>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</comment>
+  </data>
+  <data name="market.saved" xml:space="preserve">
+    <value>你的商店已保存。</value>
+    <comment>Your store was saved.</comment>
+  </data>
+  <data name="market.tooMany" xml:space="preserve">
+    <value>你最多可以拥有 {0} 家商店。</value>
+    <comment>You can have up to {0} stores.</comment>
+  </data>
+  <data name="market.badName" xml:space="preserve">
+    <value>请为商店填写 2 到 80 个字符的名称。</value>
+    <comment>Please give your store a name of 2 to 80 characters.</comment>
+  </data>
+  <data name="market.badUrl" xml:space="preserve">
+    <value>请输入商店的完整网址，以 https:// 开头。</value>
+    <comment>Please enter your shop's full address, starting with https://</comment>
+  </data>
+  <data name="market.badLogo" xml:space="preserve">
+    <value>标志必须是 500 KB 以内的 PNG、JPEG 或 WebP 图片。</value>
+    <comment>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</comment>
+  </data>
+  <data name="market.name" xml:space="preserve">
+    <value>商店名称</value>
+    <comment>Store name</comment>
+  </data>
+  <data name="market.url" xml:space="preserve">
+    <value>商店链接</value>
+    <comment>Link to your shop</comment>
+  </data>
+  <data name="market.culture" xml:space="preserve">
+    <value>文化（可选）</value>
+    <comment>Culture (optional)</comment>
+  </data>
+  <data name="market.tagline" xml:space="preserve">
+    <value>简短介绍（一行）</value>
+    <comment>Short description (one line)</comment>
+  </data>
+  <data name="market.description" xml:space="preserve">
+    <value>关于你的商店</value>
+    <comment>About your store</comment>
+  </data>
+  <data name="market.logo" xml:space="preserve">
+    <value>标志</value>
+    <comment>Logo</comment>
+  </data>
+  <data name="market.logoHint" xml:space="preserve">
+    <value>PNG、JPEG 或 WebP，方形，500 KB 以内。</value>
+    <comment>PNG, JPEG or WebP, square, 500 KB or less.</comment>
+  </data>
+  <data name="market.removeLogo" xml:space="preserve">
+    <value>移除标志</value>
+    <comment>Remove the logo</comment>
+  </data>
+  <data name="market.submit" xml:space="preserve">
+    <value>提交审核</value>
+    <comment>Send for approval</comment>
+  </data>
+  <data name="market.save" xml:space="preserve">
+    <value>保存</value>
+    <comment>Save</comment>
+  </data>
+  <data name="market.moderation" xml:space="preserve">
+    <value>商店</value>
+    <comment>Stores</comment>
+  </data>
+  <data name="market.freeUntil" xml:space="preserve">
+    <value>免费至 {0}</value>
+    <comment>free until {0}</comment>
+  </data>
+  <data name="market.paidUntil" xml:space="preserve">
+    <value>已付费至 {0}</value>
+    <comment>paid until {0}</comment>
+  </data>
+  <data name="market.approve" xml:space="preserve">
+    <value>批准</value>
+    <comment>Approve</comment>
+  </data>
+  <data name="market.suspend" xml:space="preserve">
+    <value>暂停</value>
+    <comment>Suspend</comment>
+  </data>
 </root>

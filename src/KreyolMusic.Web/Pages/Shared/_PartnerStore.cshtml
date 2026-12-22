@@ -1,0 +1,16 @@
+@model (string Lang, KreyolMusic.Core.Market.StoreCard Store)
+@{
+    var s = Model.Store;
+    var lang = Model.Lang;
+}
+<aside class="partner-store" aria-label="@UiText.Get(lang, "market.partner")">
+    <a class="partner-main" href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">
+        <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 56)" />
+        <span>
+            <span class="eyebrow">@UiText.Get(lang, "market.partner")</span>
+            <strong>@s.Name</strong>
+            @if (s.Tagline is not null) { <span class="tagline">@s.Tagline</span> }
+        </span>
+    </a>
+    <a class="partner-visit" href="@SiteUrls.StoreVisit(lang, s.StoreId)" rel="nofollow noopener" target="_blank">@UiText.Get(lang, "market.visit") ↗</a>
+</aside>

@@ -20,6 +20,19 @@ internal static partial class Http
         return await client.SendAsync(request);
     }
 
+    /// <summary>Like SubmitFormAsync, but sends multipart/form-data with an optional file.</summary>
+    public static async Task<HttpResponseMessage> SubmitMultipartAsync(this HttpClient client, string pageUrl,
+        Dictionary<string, string> fields, (string Field, string FileName, byte[] Bytes)? file = null)
+    {
+        var page = await client.GetAsync(pageUrl);
+        Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+        var token = AntiforgeryToken().Match(await page.Content.ReadAsStringAsync()).Groups[1].Value;
+        var form = new MultipartFormDataContent { { new StringContent(token), "__RequestVerificationToken" } };
+        foreach (var (k, v) in fields) form.Add(new StringContent(v), k);
+        if (file is { } f) form.Add(new ByteArrayContent(f.Bytes), f.Field, f.FileName);
+        return await client.PostAsync(pageUrl, form);
+    }
+
     public static string Location(this HttpResponseMessage r) => r.Headers.Location?.OriginalString ?? "";
 
     [GeneratedRegex("name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"")]

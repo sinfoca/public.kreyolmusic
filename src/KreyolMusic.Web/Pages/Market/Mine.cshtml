@@ -1,0 +1,38 @@
+@page "/{lang:lang}/account/stores"
+@model KreyolMusic.Web.Pages.Market.MineModel
+@using KreyolMusic.Core.Market
+@{
+    var lang = Model.Lang;
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
+}
+<section class="my-stores">
+    <p class="crumbs"><a href="@SiteUrls.Account(lang)">@Model.T("account.title")</a></p>
+    <h1 class="page-title">@Model.T("market.mine")</h1>
+    @if (Model.Flash is not null) { <p class="notice" role="status">@Model.Flash</p> }
+    <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T("market.offer")</span></p>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="empty">@Model.T("market.noneYet")</p>
+    }
+    <ul class="mod-items">
+        @foreach (var s in Model.Items)
+        {
+            var until = StoreRules.ListedUntil(s);
+            <li class="mod-item">
+                <p class="title"><strong>@s.Name</strong> · @Model.CultureName(s.SiteId)</p>
+                <p class="meta">
+                    <span class="status status-@s.Status">@Model.T("market.status." + (s.Status == StoreStatus.Active && !s.IsListed ? "expired" : s.Status))</span>
+                    @if (until is { } u && s.Status == StoreStatus.Active)
+                    {
+                        <span>· @Model.T(s.IsListed ? "market.listedUntil" : "market.endedOn", u.ToString("d MMMM yyyy", culture))</span>
+                    }
+                    <span>· @Model.T("market.visits", s.ClickCount)</span>
+                </p>
+                <p>
+                    <a href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">@Model.T("moderation.view")</a> ·
+                    <a href="@SiteUrls.StoreEdit(lang, s.StoreId)">@Model.T("market.edit")</a>
+                </p>
+            </li>
+        }
+    </ul>
+</section>

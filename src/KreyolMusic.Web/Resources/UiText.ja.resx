@@ -1061,4 +1061,188 @@
     <value>ポッドキャスト</value>
     <comment>Podcast</comment>
   </data>
+  <data name="nav.marketplace" xml:space="preserve">
+    <value>マーケット</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="market.title" xml:space="preserve">
+    <value>マーケットプレイス</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="market.cultureTitle" xml:space="preserve">
+    <value>{0} — ストア</value>
+    <comment>{0} — stores</comment>
+  </data>
+  <data name="market.lead" xml:space="preserve">
+    <value>クレオール世界各地のショップ：ファッション、アート、音楽など。</value>
+    <comment>Shops from across the Kreyol world: fashion, art, music and more.</comment>
+  </data>
+  <data name="market.open" xml:space="preserve">
+    <value>ストアを開く</value>
+    <comment>Open your store</comment>
+  </data>
+  <data name="market.offer" xml:space="preserve">
+    <value>最初の6か月は無料、その後は月額30ドル。</value>
+    <comment>Free for 6 months, then $30 a month.</comment>
+  </data>
+  <data name="market.cultures" xml:space="preserve">
+    <value>カルチャー</value>
+    <comment>Cultures</comment>
+  </data>
+  <data name="market.empty" xml:space="preserve">
+    <value>まだストアはありません。</value>
+    <comment>No stores here yet.</comment>
+  </data>
+  <data name="market.allCultures" xml:space="preserve">
+    <value>すべてのカルチャー</value>
+    <comment>All cultures</comment>
+  </data>
+  <data name="market.back" xml:space="preserve">
+    <value>すべてのストア</value>
+    <comment>All stores</comment>
+  </data>
+  <data name="market.notListed.pending" xml:space="preserve">
+    <value>このストアは承認待ちです。今はあなたと Kreyol Music チームだけが見られます。</value>
+    <comment>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+  </data>
+  <data name="market.notListed.active" xml:space="preserve">
+    <value>このストアの無料期間または有料期間が終了したため、一般には表示されません。</value>
+    <comment>This store's free period or paid time is over, so it is hidden from the public.</comment>
+  </data>
+  <data name="market.notListed.suspended" xml:space="preserve">
+    <value>このストアは停止中のため、一般には表示されません。お問い合わせください。</value>
+    <comment>This store is suspended and hidden from the public. Please contact us.</comment>
+  </data>
+  <data name="market.partner" xml:space="preserve">
+    <value>パートナーストア</value>
+    <comment>Partner store</comment>
+  </data>
+  <data name="market.visit" xml:space="preserve">
+    <value>ストアへ</value>
+    <comment>Visit store</comment>
+  </data>
+  <data name="market.mine" xml:space="preserve">
+    <value>マイストア</value>
+    <comment>My stores</comment>
+  </data>
+  <data name="market.status.pending" xml:space="preserve">
+    <value>承認待ち</value>
+    <comment>Waiting for approval</comment>
+  </data>
+  <data name="market.status.active" xml:space="preserve">
+    <value>掲載中</value>
+    <comment>Listed</comment>
+  </data>
+  <data name="market.status.suspended" xml:space="preserve">
+    <value>停止中</value>
+    <comment>Suspended</comment>
+  </data>
+  <data name="market.status.expired" xml:space="preserve">
+    <value>非表示（期間終了）</value>
+    <comment>Hidden (time is over)</comment>
+  </data>
+  <data name="market.listedUntil" xml:space="preserve">
+    <value>{0} まで掲載</value>
+    <comment>listed until {0}</comment>
+  </data>
+  <data name="market.endedOn" xml:space="preserve">
+    <value>{0} に終了</value>
+    <comment>ended on {0}</comment>
+  </data>
+  <data name="market.visits" xml:space="preserve">
+    <value>送客 {0} 件</value>
+    <comment>{0} visits sent</comment>
+  </data>
+  <data name="market.edit" xml:space="preserve">
+    <value>ストアを編集</value>
+    <comment>Edit store</comment>
+  </data>
+  <data name="market.noneYet" xml:space="preserve">
+    <value>まだストアがありません。</value>
+    <comment>You don't have a store yet.</comment>
+  </data>
+  <data name="market.created" xml:space="preserve">
+    <value>ありがとうございます！管理者が承認するとストアが表示され、6か月の無料期間が始まります。</value>
+    <comment>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</comment>
+  </data>
+  <data name="market.saved" xml:space="preserve">
+    <value>ストアを保存しました。</value>
+    <comment>Your store was saved.</comment>
+  </data>
+  <data name="market.tooMany" xml:space="preserve">
+    <value>ストアは {0} 件まで作成できます。</value>
+    <comment>You can have up to {0} stores.</comment>
+  </data>
+  <data name="market.badName" xml:space="preserve">
+    <value>ストア名は2〜80文字で入力してください。</value>
+    <comment>Please give your store a name of 2 to 80 characters.</comment>
+  </data>
+  <data name="market.badUrl" xml:space="preserve">
+    <value>https:// で始まるショップのURLを入力してください。</value>
+    <comment>Please enter your shop's full address, starting with https://</comment>
+  </data>
+  <data name="market.badLogo" xml:space="preserve">
+    <value>ロゴは500KB以下のPNG、JPEG、WebP画像にしてください。</value>
+    <comment>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</comment>
+  </data>
+  <data name="market.name" xml:space="preserve">
+    <value>ストア名</value>
+    <comment>Store name</comment>
+  </data>
+  <data name="market.url" xml:space="preserve">
+    <value>ショップのリンク</value>
+    <comment>Link to your shop</comment>
+  </data>
+  <data name="market.culture" xml:space="preserve">
+    <value>カルチャー（任意）</value>
+    <comment>Culture (optional)</comment>
+  </data>
+  <data name="market.tagline" xml:space="preserve">
+    <value>短い説明（1行）</value>
+    <comment>Short description (one line)</comment>
+  </data>
+  <data name="market.description" xml:space="preserve">
+    <value>ストアについて</value>
+    <comment>About your store</comment>
+  </data>
+  <data name="market.logo" xml:space="preserve">
+    <value>ロゴ</value>
+    <comment>Logo</comment>
+  </data>
+  <data name="market.logoHint" xml:space="preserve">
+    <value>PNG・JPEG・WebP、正方形、500KB以下。</value>
+    <comment>PNG, JPEG or WebP, square, 500 KB or less.</comment>
+  </data>
+  <data name="market.removeLogo" xml:space="preserve">
+    <value>ロゴを削除</value>
+    <comment>Remove the logo</comment>
+  </data>
+  <data name="market.submit" xml:space="preserve">
+    <value>承認を申請</value>
+    <comment>Send for approval</comment>
+  </data>
+  <data name="market.save" xml:space="preserve">
+    <value>保存</value>
+    <comment>Save</comment>
+  </data>
+  <data name="market.moderation" xml:space="preserve">
+    <value>ストア</value>
+    <comment>Stores</comment>
+  </data>
+  <data name="market.freeUntil" xml:space="preserve">
+    <value>{0} まで無料</value>
+    <comment>free until {0}</comment>
+  </data>
+  <data name="market.paidUntil" xml:space="preserve">
+    <value>{0} まで支払い済み</value>
+    <comment>paid until {0}</comment>
+  </data>
+  <data name="market.approve" xml:space="preserve">
+    <value>承認</value>
+    <comment>Approve</comment>
+  </data>
+  <data name="market.suspend" xml:space="preserve">
+    <value>停止</value>
+    <comment>Suspend</comment>
+  </data>
 </root>

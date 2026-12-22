@@ -1,0 +1,47 @@
+@page "/{lang:lang}/account/stores/edit/{id:long?}"
+@model KreyolMusic.Web.Pages.Market.EditModel
+@{
+    var lang = Model.Lang;
+    var e = Model.Existing;
+}
+<section class="auth store-form">
+    <p class="crumbs"><a href="@SiteUrls.MyStores(lang)">@Model.T("market.mine")</a></p>
+    <h1 class="page-title">@Model.T(e is null ? "market.open" : "market.edit")</h1>
+    @if (e is null) { <p class="lead">@Model.T("market.offer")</p> }
+    @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+    <form method="post" enctype="multipart/form-data">
+        <label for="name">@Model.T("market.name")</label>
+        <input id="name" name="Name" type="text" required minlength="2" maxlength="80" value="@Model.Name" />
+
+        <label for="url">@Model.T("market.url")</label>
+        <input id="url" name="ShopUrl" type="url" required maxlength="500" placeholder="https://" value="@Model.ShopUrl" />
+
+        <label for="culture">@Model.T("market.culture")</label>
+        <select id="culture" name="SiteId">
+            <option value="0">@Model.T("market.allCultures")</option>
+            @foreach (var s in Model.Sites)
+            {
+                <option value="@s.SiteId" selected="@(s.SiteId == Model.SiteId)">@s.Name</option>
+            }
+        </select>
+
+        <label for="tagline">@Model.T("market.tagline")</label>
+        <input id="tagline" name="Tagline" type="text" maxlength="160" value="@Model.Tagline" />
+
+        <label for="description">@Model.T("market.description")</label>
+        <textarea id="description" name="Description" rows="6" maxlength="2000">@Model.Description</textarea>
+
+        <label for="logo">@Model.T("market.logo")</label>
+        @if (e?.HasLogo == true)
+        {
+            <partial name="_StoreLogo" model="(e.StoreId, e.Name, true, e.UpdatedAt, 72)" />
+        }
+        <input id="logo" name="Logo" type="file" accept="image/png,image/jpeg,image/webp" />
+        <p class="hint">@Model.T("market.logoHint")</p>
+        @if (e?.HasLogo == true)
+        {
+            <label class="check"><input type="checkbox" name="RemoveLogo" value="true" /> <span>@Model.T("market.removeLogo")</span></label>
+        }
+        <button type="submit">@Model.T(e is null ? "market.submit" : "market.save")</button>
+    </form>
+</section>

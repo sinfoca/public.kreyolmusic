@@ -1061,4 +1061,188 @@
     <value>Podkas</value>
     <comment>Podcast</comment>
   </data>
+  <data name="nav.marketplace" xml:space="preserve">
+    <value>Mache</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="market.title" xml:space="preserve">
+    <value>Mache</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="market.cultureTitle" xml:space="preserve">
+    <value>{0} — boutik</value>
+    <comment>{0} — stores</comment>
+  </data>
+  <data name="market.lead" xml:space="preserve">
+    <value>Boutik ki soti toupatou nan mond kreyòl la: mòd, atizay, mizik ak plis ankò.</value>
+    <comment>Shops from across the Kreyol world: fashion, art, music and more.</comment>
+  </data>
+  <data name="market.open" xml:space="preserve">
+    <value>Louvri boutik ou</value>
+    <comment>Open your store</comment>
+  </data>
+  <data name="market.offer" xml:space="preserve">
+    <value>Gratis pandan 6 mwa, apre sa 30 $ pa mwa.</value>
+    <comment>Free for 6 months, then $30 a month.</comment>
+  </data>
+  <data name="market.cultures" xml:space="preserve">
+    <value>Kilti</value>
+    <comment>Cultures</comment>
+  </data>
+  <data name="market.empty" xml:space="preserve">
+    <value>Poko gen boutik isit la.</value>
+    <comment>No stores here yet.</comment>
+  </data>
+  <data name="market.allCultures" xml:space="preserve">
+    <value>Tout kilti yo</value>
+    <comment>All cultures</comment>
+  </data>
+  <data name="market.back" xml:space="preserve">
+    <value>Tout boutik yo</value>
+    <comment>All stores</comment>
+  </data>
+  <data name="market.notListed.pending" xml:space="preserve">
+    <value>Boutik sa a ap tann apwobasyon. Pou kounye a, se sèlman ou menm ak ekip Kreyol Music ki ka wè l.</value>
+    <comment>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+  </data>
+  <data name="market.notListed.active" xml:space="preserve">
+    <value>Peryòd gratis oswa peye boutik sa a fini, se pou sa li kache pou piblik la.</value>
+    <comment>This store's free period or paid time is over, so it is hidden from the public.</comment>
+  </data>
+  <data name="market.notListed.suspended" xml:space="preserve">
+    <value>Boutik sa a sispann epi li kache pou piblik la. Tanpri kontakte nou.</value>
+    <comment>This store is suspended and hidden from the public. Please contact us.</comment>
+  </data>
+  <data name="market.partner" xml:space="preserve">
+    <value>Boutik patnè</value>
+    <comment>Partner store</comment>
+  </data>
+  <data name="market.visit" xml:space="preserve">
+    <value>Vizite boutik la</value>
+    <comment>Visit store</comment>
+  </data>
+  <data name="market.mine" xml:space="preserve">
+    <value>Boutik mwen yo</value>
+    <comment>My stores</comment>
+  </data>
+  <data name="market.status.pending" xml:space="preserve">
+    <value>Ap tann apwobasyon</value>
+    <comment>Waiting for approval</comment>
+  </data>
+  <data name="market.status.active" xml:space="preserve">
+    <value>Sou sit la</value>
+    <comment>Listed</comment>
+  </data>
+  <data name="market.status.suspended" xml:space="preserve">
+    <value>Sispann</value>
+    <comment>Suspended</comment>
+  </data>
+  <data name="market.status.expired" xml:space="preserve">
+    <value>Kache (tan an fini)</value>
+    <comment>Hidden (time is over)</comment>
+  </data>
+  <data name="market.listedUntil" xml:space="preserve">
+    <value>sou sit la jiska {0}</value>
+    <comment>listed until {0}</comment>
+  </data>
+  <data name="market.endedOn" xml:space="preserve">
+    <value>fini {0}</value>
+    <comment>ended on {0}</comment>
+  </data>
+  <data name="market.visits" xml:space="preserve">
+    <value>{0} vizit voye</value>
+    <comment>{0} visits sent</comment>
+  </data>
+  <data name="market.edit" xml:space="preserve">
+    <value>Modifye boutik la</value>
+    <comment>Edit store</comment>
+  </data>
+  <data name="market.noneYet" xml:space="preserve">
+    <value>Ou poko gen boutik.</value>
+    <comment>You don't have a store yet.</comment>
+  </data>
+  <data name="market.created" xml:space="preserve">
+    <value>Mèsi! Boutik ou ap parèt lè yon administratè apwouve l. 6 mwa gratis ou yo kòmanse lè sa a.</value>
+    <comment>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</comment>
+  </data>
+  <data name="market.saved" xml:space="preserve">
+    <value>Boutik ou anrejistre.</value>
+    <comment>Your store was saved.</comment>
+  </data>
+  <data name="market.tooMany" xml:space="preserve">
+    <value>Ou ka gen jiska {0} boutik.</value>
+    <comment>You can have up to {0} stores.</comment>
+  </data>
+  <data name="market.badName" xml:space="preserve">
+    <value>Tanpri bay boutik ou yon non ki gen 2 a 80 karaktè.</value>
+    <comment>Please give your store a name of 2 to 80 characters.</comment>
+  </data>
+  <data name="market.badUrl" xml:space="preserve">
+    <value>Tanpri antre adrès konplè boutik ou, ki kòmanse ak https://</value>
+    <comment>Please enter your shop's full address, starting with https://</comment>
+  </data>
+  <data name="market.badLogo" xml:space="preserve">
+    <value>Logo a dwe yon imaj PNG, JPEG oswa WebP ki pa depase 500 KB.</value>
+    <comment>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</comment>
+  </data>
+  <data name="market.name" xml:space="preserve">
+    <value>Non boutik la</value>
+    <comment>Store name</comment>
+  </data>
+  <data name="market.url" xml:space="preserve">
+    <value>Lyen boutik ou</value>
+    <comment>Link to your shop</comment>
+  </data>
+  <data name="market.culture" xml:space="preserve">
+    <value>Kilti (si ou vle)</value>
+    <comment>Culture (optional)</comment>
+  </data>
+  <data name="market.tagline" xml:space="preserve">
+    <value>Ti deskripsyon (yon liy)</value>
+    <comment>Short description (one line)</comment>
+  </data>
+  <data name="market.description" xml:space="preserve">
+    <value>Sou boutik ou</value>
+    <comment>About your store</comment>
+  </data>
+  <data name="market.logo" xml:space="preserve">
+    <value>Logo</value>
+    <comment>Logo</comment>
+  </data>
+  <data name="market.logoHint" xml:space="preserve">
+    <value>PNG, JPEG oswa WebP, kare, 500 KB oswa mwens.</value>
+    <comment>PNG, JPEG or WebP, square, 500 KB or less.</comment>
+  </data>
+  <data name="market.removeLogo" xml:space="preserve">
+    <value>Retire logo a</value>
+    <comment>Remove the logo</comment>
+  </data>
+  <data name="market.submit" xml:space="preserve">
+    <value>Voye pou apwobasyon</value>
+    <comment>Send for approval</comment>
+  </data>
+  <data name="market.save" xml:space="preserve">
+    <value>Anrejistre</value>
+    <comment>Save</comment>
+  </data>
+  <data name="market.moderation" xml:space="preserve">
+    <value>Boutik</value>
+    <comment>Stores</comment>
+  </data>
+  <data name="market.freeUntil" xml:space="preserve">
+    <value>gratis jiska {0}</value>
+    <comment>free until {0}</comment>
+  </data>
+  <data name="market.paidUntil" xml:space="preserve">
+    <value>peye jiska {0}</value>
+    <comment>paid until {0}</comment>
+  </data>
+  <data name="market.approve" xml:space="preserve">
+    <value>Apwouve</value>
+    <comment>Approve</comment>
+  </data>
+  <data name="market.suspend" xml:space="preserve">
+    <value>Sispann</value>
+    <comment>Suspend</comment>
+  </data>
 </root>

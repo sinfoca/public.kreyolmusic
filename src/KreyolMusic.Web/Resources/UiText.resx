@@ -797,4 +797,142 @@
   <data name="kind.podcast" xml:space="preserve">
     <value>Podcast</value>
   </data>
+  <data name="nav.marketplace" xml:space="preserve">
+    <value>Marketplace</value>
+  </data>
+  <data name="market.title" xml:space="preserve">
+    <value>Marketplace</value>
+  </data>
+  <data name="market.cultureTitle" xml:space="preserve">
+    <value>{0} — stores</value>
+  </data>
+  <data name="market.lead" xml:space="preserve">
+    <value>Shops from across the Kreyol world: fashion, art, music and more.</value>
+  </data>
+  <data name="market.open" xml:space="preserve">
+    <value>Open your store</value>
+  </data>
+  <data name="market.offer" xml:space="preserve">
+    <value>Free for 6 months, then $30 a month.</value>
+  </data>
+  <data name="market.cultures" xml:space="preserve">
+    <value>Cultures</value>
+  </data>
+  <data name="market.empty" xml:space="preserve">
+    <value>No stores here yet.</value>
+  </data>
+  <data name="market.allCultures" xml:space="preserve">
+    <value>All cultures</value>
+  </data>
+  <data name="market.back" xml:space="preserve">
+    <value>All stores</value>
+  </data>
+  <data name="market.notListed.pending" xml:space="preserve">
+    <value>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</value>
+  </data>
+  <data name="market.notListed.active" xml:space="preserve">
+    <value>This store's free period or paid time is over, so it is hidden from the public.</value>
+  </data>
+  <data name="market.notListed.suspended" xml:space="preserve">
+    <value>This store is suspended and hidden from the public. Please contact us.</value>
+  </data>
+  <data name="market.partner" xml:space="preserve">
+    <value>Partner store</value>
+  </data>
+  <data name="market.visit" xml:space="preserve">
+    <value>Visit store</value>
+  </data>
+  <data name="market.mine" xml:space="preserve">
+    <value>My stores</value>
+  </data>
+  <data name="market.status.pending" xml:space="preserve">
+    <value>Waiting for approval</value>
+  </data>
+  <data name="market.status.active" xml:space="preserve">
+    <value>Listed</value>
+  </data>
+  <data name="market.status.suspended" xml:space="preserve">
+    <value>Suspended</value>
+  </data>
+  <data name="market.status.expired" xml:space="preserve">
+    <value>Hidden (time is over)</value>
+  </data>
+  <data name="market.listedUntil" xml:space="preserve">
+    <value>listed until {0}</value>
+  </data>
+  <data name="market.endedOn" xml:space="preserve">
+    <value>ended on {0}</value>
+  </data>
+  <data name="market.visits" xml:space="preserve">
+    <value>{0} visits sent</value>
+  </data>
+  <data name="market.edit" xml:space="preserve">
+    <value>Edit store</value>
+  </data>
+  <data name="market.noneYet" xml:space="preserve">
+    <value>You don't have a store yet.</value>
+  </data>
+  <data name="market.created" xml:space="preserve">
+    <value>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</value>
+  </data>
+  <data name="market.saved" xml:space="preserve">
+    <value>Your store was saved.</value>
+  </data>
+  <data name="market.tooMany" xml:space="preserve">
+    <value>You can have up to {0} stores.</value>
+  </data>
+  <data name="market.badName" xml:space="preserve">
+    <value>Please give your store a name of 2 to 80 characters.</value>
+  </data>
+  <data name="market.badUrl" xml:space="preserve">
+    <value>Please enter your shop's full address, starting with https://</value>
+  </data>
+  <data name="market.badLogo" xml:space="preserve">
+    <value>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</value>
+  </data>
+  <data name="market.name" xml:space="preserve">
+    <value>Store name</value>
+  </data>
+  <data name="market.url" xml:space="preserve">
+    <value>Link to your shop</value>
+  </data>
+  <data name="market.culture" xml:space="preserve">
+    <value>Culture (optional)</value>
+  </data>
+  <data name="market.tagline" xml:space="preserve">
+    <value>Short description (one line)</value>
+  </data>
+  <data name="market.description" xml:space="preserve">
+    <value>About your store</value>
+  </data>
+  <data name="market.logo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="market.logoHint" xml:space="preserve">
+    <value>PNG, JPEG or WebP, square, 500 KB or less.</value>
+  </data>
+  <data name="market.removeLogo" xml:space="preserve">
+    <value>Remove the logo</value>
+  </data>
+  <data name="market.submit" xml:space="preserve">
+    <value>Send for approval</value>
+  </data>
+  <data name="market.save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="market.moderation" xml:space="preserve">
+    <value>Stores</value>
+  </data>
+  <data name="market.freeUntil" xml:space="preserve">
+    <value>free until {0}</value>
+  </data>
+  <data name="market.paidUntil" xml:space="preserve">
+    <value>paid until {0}</value>
+  </data>
+  <data name="market.approve" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="market.suspend" xml:space="preserve">
+    <value>Suspend</value>
+  </data>
 </root>

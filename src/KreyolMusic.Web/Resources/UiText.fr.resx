@@ -794,4 +794,142 @@
   <data name="kind.podcast" xml:space="preserve">
     <value>Balado</value>
   </data>
+  <data name="nav.marketplace" xml:space="preserve">
+    <value>Boutiques</value>
+  </data>
+  <data name="market.title" xml:space="preserve">
+    <value>Boutiques partenaires</value>
+  </data>
+  <data name="market.cultureTitle" xml:space="preserve">
+    <value>{0} — boutiques</value>
+  </data>
+  <data name="market.lead" xml:space="preserve">
+    <value>Des boutiques de tout le monde kreyol : mode, art, musique et plus encore.</value>
+  </data>
+  <data name="market.open" xml:space="preserve">
+    <value>Ouvrir votre boutique</value>
+  </data>
+  <data name="market.offer" xml:space="preserve">
+    <value>Gratuit pendant 6 mois, puis 30 $ par mois.</value>
+  </data>
+  <data name="market.cultures" xml:space="preserve">
+    <value>Cultures</value>
+  </data>
+  <data name="market.empty" xml:space="preserve">
+    <value>Aucune boutique ici pour l'instant.</value>
+  </data>
+  <data name="market.allCultures" xml:space="preserve">
+    <value>Toutes les cultures</value>
+  </data>
+  <data name="market.back" xml:space="preserve">
+    <value>Toutes les boutiques</value>
+  </data>
+  <data name="market.notListed.pending" xml:space="preserve">
+    <value>Cette boutique attend d'être approuvée. Pour l'instant, seuls vous et l'équipe Kreyol Music pouvez la voir.</value>
+  </data>
+  <data name="market.notListed.active" xml:space="preserve">
+    <value>La période gratuite ou payée de cette boutique est terminée : elle est masquée au public.</value>
+  </data>
+  <data name="market.notListed.suspended" xml:space="preserve">
+    <value>Cette boutique est suspendue et masquée au public. Contactez-nous.</value>
+  </data>
+  <data name="market.partner" xml:space="preserve">
+    <value>Boutique partenaire</value>
+  </data>
+  <data name="market.visit" xml:space="preserve">
+    <value>Visiter la boutique</value>
+  </data>
+  <data name="market.mine" xml:space="preserve">
+    <value>Mes boutiques</value>
+  </data>
+  <data name="market.status.pending" xml:space="preserve">
+    <value>En attente d'approbation</value>
+  </data>
+  <data name="market.status.active" xml:space="preserve">
+    <value>En ligne</value>
+  </data>
+  <data name="market.status.suspended" xml:space="preserve">
+    <value>Suspendue</value>
+  </data>
+  <data name="market.status.expired" xml:space="preserve">
+    <value>Masquée (période terminée)</value>
+  </data>
+  <data name="market.listedUntil" xml:space="preserve">
+    <value>en ligne jusqu'au {0}</value>
+  </data>
+  <data name="market.endedOn" xml:space="preserve">
+    <value>terminée le {0}</value>
+  </data>
+  <data name="market.visits" xml:space="preserve">
+    <value>{0} visites envoyées</value>
+  </data>
+  <data name="market.edit" xml:space="preserve">
+    <value>Modifier la boutique</value>
+  </data>
+  <data name="market.noneYet" xml:space="preserve">
+    <value>Vous n'avez pas encore de boutique.</value>
+  </data>
+  <data name="market.created" xml:space="preserve">
+    <value>Merci ! Votre boutique apparaîtra dès qu'un administrateur l'aura approuvée. Vos 6 mois gratuits commenceront alors.</value>
+  </data>
+  <data name="market.saved" xml:space="preserve">
+    <value>Votre boutique a été enregistrée.</value>
+  </data>
+  <data name="market.tooMany" xml:space="preserve">
+    <value>Vous pouvez avoir jusqu'à {0} boutiques.</value>
+  </data>
+  <data name="market.badName" xml:space="preserve">
+    <value>Donnez à votre boutique un nom de 2 à 80 caractères.</value>
+  </data>
+  <data name="market.badUrl" xml:space="preserve">
+    <value>Entrez l'adresse complète de votre boutique, commençant par https://</value>
+  </data>
+  <data name="market.badLogo" xml:space="preserve">
+    <value>Le logo doit être une image PNG, JPEG ou WebP de 500 Ko maximum.</value>
+  </data>
+  <data name="market.name" xml:space="preserve">
+    <value>Nom de la boutique</value>
+  </data>
+  <data name="market.url" xml:space="preserve">
+    <value>Lien vers votre boutique</value>
+  </data>
+  <data name="market.culture" xml:space="preserve">
+    <value>Culture (facultatif)</value>
+  </data>
+  <data name="market.tagline" xml:space="preserve">
+    <value>Description courte (une ligne)</value>
+  </data>
+  <data name="market.description" xml:space="preserve">
+    <value>À propos de votre boutique</value>
+  </data>
+  <data name="market.logo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="market.logoHint" xml:space="preserve">
+    <value>PNG, JPEG ou WebP, carré, 500 Ko maximum.</value>
+  </data>
+  <data name="market.removeLogo" xml:space="preserve">
+    <value>Retirer le logo</value>
+  </data>
+  <data name="market.submit" xml:space="preserve">
+    <value>Envoyer pour approbation</value>
+  </data>
+  <data name="market.save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="market.moderation" xml:space="preserve">
+    <value>Boutiques</value>
+  </data>
+  <data name="market.freeUntil" xml:space="preserve">
+    <value>gratuit jusqu'au {0}</value>
+  </data>
+  <data name="market.paidUntil" xml:space="preserve">
+    <value>payé jusqu'au {0}</value>
+  </data>
+  <data name="market.approve" xml:space="preserve">
+    <value>Approuver</value>
+  </data>
+  <data name="market.suspend" xml:space="preserve">
+    <value>Suspendre</value>
+  </data>
 </root>

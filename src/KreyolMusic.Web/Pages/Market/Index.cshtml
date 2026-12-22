@@ -1,0 +1,40 @@
+@page "/{lang:lang}/marketplace"
+@model KreyolMusic.Web.Pages.Market.IndexModel
+@using KreyolMusic.Core.Market
+@{
+    var lang = Model.Lang;
+}
+<section class="marketplace">
+    <h1 class="page-title">@(Model.Culture is null ? Model.T("market.title") : Model.T("market.cultureTitle", Model.Culture.Name))</h1>
+    <p class="lead">@Model.T("market.lead")</p>
+    <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T("market.offer")</span></p>
+    <nav class="chips" aria-label="@Model.T("market.cultures")">
+        <a href="@SiteUrls.Marketplace(lang)" aria-current="@(Model.Culture is null ? "page" : null)">@Model.T("news.all")</a>
+        @foreach (var s in Model.Sites)
+        {
+            <a href="@SiteUrls.Marketplace(lang, s.SiteId)" aria-current="@(Model.Culture?.SiteId == s.SiteId ? "page" : null)">@s.Name</a>
+        }
+    </nav>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="empty">@Model.T("market.empty")</p>
+    }
+    else
+    {
+        <ul class="store-grid">
+            @foreach (var s in Model.Items)
+            {
+                <li>
+                    <a href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">
+                        <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 96)" />
+                        <span class="who">
+                            <strong>@s.Name</strong>
+                            @if (Model.CultureName(s.SiteId) is { } c) { <span class="store-culture">@c</span> }
+                            @if (s.Tagline is not null) { <span class="tagline">@s.Tagline</span> }
+                        </span>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+</section>

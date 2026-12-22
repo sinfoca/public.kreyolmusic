@@ -34,6 +34,8 @@
     </section>
 }
 
+@await Component.InvokeAsync("PartnerStore", new { lang, siteId = (int?)null })
+
 @if (more.Count > 0)
 {
     <h2>@Model.T("home.more")</h2>
