@@ -56,6 +56,7 @@ builder.Services.AddSingleton<NewsCategories>();
 builder.Services.AddSingleton<IRadioShowRepository, NpgsqlRadioShowRepository>();
 builder.Services.AddSingleton<IAboutRepository, NpgsqlAboutRepository>();
 builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();
+builder.Services.AddSingleton<IContributorRepository, NpgsqlContributorRepository>();
 builder.Services.AddHttpClient<IRadioStatusSource, ShoutcastStatusSource>(c => c.Timeout = TimeSpan.FromSeconds(4));
 
 // ---- Email --------------------------------------------------------------------------------
@@ -144,6 +145,9 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AddPageRoute("/Shows/Index", "show");
     o.Conventions.AddPageRoute("/Shows/Index", "podcasters");
     o.Conventions.AddPageRoute("/Shows/Show", "show/{id:int}");
+    // Contributors: the live site's /contributors and /contributors/{id}.
+    o.Conventions.AddPageRoute("/Contributors/Index", "contributors");
+    o.Conventions.AddPageRoute("/Contributors/Profile", "contributors/{id:guid}");
     // The live site's About page is /connect.
     o.Conventions.AddPageRoute("/About/Index", "about");
     o.Conventions.AddPageRoute("/About/Index", "connect");

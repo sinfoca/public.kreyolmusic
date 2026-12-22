@@ -1,0 +1,54 @@
+@page "/{lang:lang}/contributors"
+@model KreyolMusic.Web.Pages.Contributors.IndexModel
+@{
+    var lang = Model.Lang;
+}
+<section class="contributors">
+    <header class="about-hero">
+        <p class="eyebrow">@Model.T("contributors.eyebrow")</p>
+        <h1 class="page-title">@Model.T("contributors.heading")</h1>
+        <p class="lead">@Model.T("contributors.lead")</p>
+    </header>
+
+    @if (Model.Types.Count > 0)
+    {
+        <nav class="chips" aria-label="@Model.T("contributors.types")">
+            <a href="@SiteUrls.Contributors(lang)" aria-current="@(Model.Type is null ? "page" : null)">@Model.T("news.all") <span class="count">@Model.AllCount</span></a>
+            @foreach (var (key, count) in Model.Types)
+            {
+                <a href="@SiteUrls.Contributors(lang, key)" aria-current="@(Model.Type == key ? "page" : null)">@Model.T("contributors.type." + key) <span class="count">@count</span></a>
+            }
+        </nav>
+    }
+
+    @if (Model.Items.Count == 0)
+    {
+        <p class="empty">@Model.T("contributors.empty")</p>
+    }
+    else
+    {
+        <ul class="contributor-grid">
+            @foreach (var c in Model.Items)
+            {
+                var url = SiteUrls.Contributor(lang, c.ProfileId, c.Slug);
+                <li>
+                    <a href="@url">
+                        <partial name="_ContributorAvatar" model="(c.Name, c.AvatarUrl, 96)" />
+                        <span class="who">
+                            <strong>@c.Name</strong>
+                            @if (c.Types.Count > 0)
+                            {
+                                <span class="types">@string.Join(" · ", c.Types.Select(t => Model.T("contributors.type." + t)))</span>
+                            }
+                            @if (c.ArticleCount > 0)
+                            {
+                                <span class="count">@(c.ArticleCount == 1 ? Model.T("contributors.oneArticle") : Model.T("contributors.articleCount", c.ArticleCount))</span>
+                            }
+                        </span>
+                    </a>
+                    @if (c.Bio is not null) { <p class="bio">@TextSummary.Truncate(c.Bio, 160)</p> }
+                </li>
+            }
+        </ul>
+    }
+</section>

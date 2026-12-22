@@ -16,6 +16,7 @@ public sealed class Sitemaps(
     IArtistRepository artists,
     IMusicRepository music,
     IShowRepository shows,
+    IContributorRepository contributors,
     SiteRegistry sites,
     StorageOptions storage,
     IMemoryCache cache,
@@ -181,8 +182,11 @@ public sealed class Sitemaps(
         var pages = new List<Func<string, string>>
         {
             SiteUrls.Home, l => SiteUrls.NewsList(l), SiteUrls.Music, l => SiteUrls.Events(l), l => SiteUrls.Artists(l),
-            SiteUrls.Community, SiteUrls.Radio, SiteUrls.About, l => SiteUrls.Shows(l),
+            SiteUrls.Community, SiteUrls.Radio, SiteUrls.About, l => SiteUrls.Shows(l), l => SiteUrls.Contributors(l),
         };
+        // Contributor profiles with published articles (empty profiles are thin pages).
+        foreach (var c in (await contributors.GetContributorsAsync(ct)).Where(c => c.ArticleCount > 0))
+            pages.Add(l => SiteUrls.Contributor(l, c.ProfileId, c.Slug));
         var allShows = await shows.GetShowsAsync(SiteUrls.GlobalSiteId, ct);
         foreach (var show in allShows)
             pages.Add(l => SiteUrls.Show(l, show.ShowId, show.Slug));

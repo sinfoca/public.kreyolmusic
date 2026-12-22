@@ -30,7 +30,11 @@
         <p class="lead">@a.Summary</p>
     }
     <p class="byline">
-        @if (a.AuthorName is not null) { <span lang="@Model.Lang">@Model.T("article.by", a.AuthorName)</span> }
+        @if (Model.Author is not null)
+        {
+            <span lang="@Model.Lang">@Model.T("article.byPrefix") <a href="@SiteUrls.Contributor(Model.Lang, Model.Author.ProfileId, Model.Author.Slug)" rel="author">@Model.Author.Name</a></span>
+        }
+        else if (a.AuthorName is not null) { <span lang="@Model.Lang">@Model.T("article.by", a.AuthorName)</span> }
         @if (a.PublishedAt is not null)
         {
             <time datetime="@a.PublishedAt.Value.ToString("O")">@a.PublishedAt.Value.ToString("d MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(Model.Lang))</time>

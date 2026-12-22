@@ -15,7 +15,8 @@ public sealed class ArticleModel(
     HtmlSanitizer sanitizer,
     StorageOptions storage,
     SocialBlockLoader socialLoader,
-    NewsCategories taxonomy) : SitePageModel
+    NewsCategories taxonomy,
+    IContributorRepository contributors) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
@@ -24,6 +25,9 @@ public sealed class ArticleModel(
     public Site? Site { get; private set; }
     public string SafeBody { get; private set; } = "";
     public SocialBlock Social { get; private set; } = null!;
+
+    /// <summary>The author's contributor profile, when the author has one.</summary>
+    public ContributorLink? Author { get; private set; }
 
     /// <summary>News lists for the article's category and subcategory, when those are active.</summary>
     public string? CategoryUrl { get; private set; }
@@ -51,6 +55,7 @@ public sealed class ArticleModel(
         IsFallback = !article.HasLanguage(urlLang);
         Site = article.SiteId > 0 ? await sites.FindAsync(article.SiteId, ct) : null;
         SafeBody = sanitizer.Sanitize(article.BodyHtml ?? "");
+        Author = await contributors.GetArticleContributorAsync(article.NewsId, ct);
         var listSite = Site?.SiteId ?? SiteUrls.GlobalSiteId;
         var categories = await taxonomy.ForAsync(listSite, urlLang, ct);
         if (article.SubcategoryId is { } subId && NewsTaxonomy.FindSubcategory(categories, subId) is { } sub)

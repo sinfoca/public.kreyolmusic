@@ -64,3 +64,5 @@ create table if not exists public.tshow_episode (episode_id integer primary key,
   episode_status varchar, episode_title varchar, episode_desc text, episode_number integer, season_number integer,
   audio_url text, video_url text, cover_url text, published_at timestamp, duration_seconds integer,
   created_at timestamp default now());
+alter table public.tprofile add column if not exists avatar_url text, add column if not exists bio text,
+  add column if not exists role text, add column if not exists category text[];
