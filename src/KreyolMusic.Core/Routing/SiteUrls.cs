@@ -55,6 +55,12 @@ public static class SiteUrls
         siteId == GlobalSiteId ? $"/{lang}/shows" : $"/{siteId}/{lang}/shows";
     public static string Show(string lang, int showId, string slug) => $"/{lang}/shows/{showId}/{slug}";
 
+    /// <summary>/{lang}/contributors, optionally filtered by type (?type=dj).</summary>
+    public static string Contributors(string lang, string? type = null) =>
+        type is null ? $"/{lang}/contributors" : $"/{lang}/contributors?type={Uri.EscapeDataString(type)}";
+    public static string Contributor(string lang, Guid profileId, string slug) =>
+        $"/{lang}/contributors/{profileId:D}/{slug}";
+
     public static string About(string lang) => $"/{lang}/about";
 
     public static string Radio(string lang) => $"/{lang}/radio";

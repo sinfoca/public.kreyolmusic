@@ -1,0 +1,55 @@
+@page "/{lang:lang}/contributors/{id:guid}/{slug?}"
+@model KreyolMusic.Web.Pages.Contributors.ProfileModel
+@{
+    var lang = Model.Lang;
+    var c = Model.Contributor;
+    var r = Model.Articles;
+}
+<article class="contributor-page">
+    <p class="crumbs"><a href="@SiteUrls.Contributors(lang)">@Model.T("contributors.title")</a></p>
+    <header class="contributor-hero">
+        <partial name="_ContributorAvatar" model="(c.Name, c.AvatarUrl, 160)" />
+        <div>
+            <p class="eyebrow">@Model.T("contributors.voice")</p>
+            <h1 class="page-title">@c.Name</h1>
+            @if (c.Types.Count > 0)
+            {
+                <p class="types">
+                    @foreach (var t in c.Types)
+                    {
+                        <a class="type" href="@SiteUrls.Contributors(lang, t)">@Model.T("contributors.type." + t)</a>
+                    }
+                </p>
+            }
+            @if (c.Bio is not null)
+            {
+                <div class="bio">
+                    @foreach (var p in KreyolMusic.Core.Content.Music.Paragraphs(c.Bio))
+                    {
+                        <p>@for (var i = 0; i < p.Count; i++) { @if (i > 0) { <br /> } @p[i] }</p>
+                    }
+                </div>
+            }
+        </div>
+    </header>
+
+    <section aria-labelledby="contributions">
+        <h2 id="contributions">@Model.T("contributors.contributions") @if (r.Total > 0) { <span class="count">@r.Total</span> }</h2>
+        @if (r.Items.Count == 0)
+        {
+            <p class="empty">@Model.T("contributors.noContributions")</p>
+        }
+        else
+        {
+            <partial name="_ArticleList" model="(r.Items, lang, Model.Sites)" />
+        }
+        @if (r.PageCount > 1)
+        {
+            <nav class="pager" aria-label="@Model.T("news.pages")">
+                @if (r.HasNewer) { <a class="button secondary" rel="prev" href="@Model.PageUrl(r.Page - 1)">← @Model.T("news.newer")</a> }
+                <span>@Model.T("news.page", r.Page, r.PageCount)</span>
+                @if (r.HasOlder) { <a class="button secondary" rel="next" href="@Model.PageUrl(r.Page + 1)">@Model.T("news.older") →</a> }
+            </nav>
+        }
+    </section>
+</article>

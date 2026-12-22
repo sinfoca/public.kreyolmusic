@@ -11,6 +11,16 @@ insert into public.tsite (site_id, site_key, site_status, site_name, site_logo_u
   (17, 'stmartin', 'ac', 'Saint-Martin ', null),
   (12, 'retired', 'in', 'Retired', null);
 insert into public.tprofile values ('00000000-0000-0000-0000-000000000001', 'Steeve M2');
+-- Contributors: an admin who wrote article 1538, an editor whose only article is pending, a DJ/podcaster
+-- whose photo is on another host (shown as initials), and a member (not a contributor).
+update public.tprofile set role = 'admin' where id = '00000000-0000-0000-0000-000000000001';
+insert into public.tprofile (id, display_name, avatar_url, bio, role, category) values
+  ('00000000-0000-0000-0000-000000000002', 'Joël Bertrand',
+   'https://fuspgzahuygrmwdrwrts.supabase.co/storage/v1/object/public/avatars/joel.jpg',
+   'Journalist covering kompa.' || chr(10) || 'Based in Montréal.', 'contributor', '{journalist}'),
+  ('00000000-0000-0000-0000-000000000003', 'DJ Ti Jo', 'https://evil.example.com/x.png', null, 'contributor', '{DJ,podcaster}'),
+  ('00000000-0000-0000-0000-000000000004', 'Fan Member', null, 'Just a fan.', 'member', null),
+  ('00000000-0000-0000-0000-000000000005', '  ', null, null, 'contributor', null);
 insert into public.tarticlecategory values (3, 'Creole Culture', 'ac'), (6, 'Creole Cuisine', 'ac'), (2, 'Community', 'in');
 insert into public.tarticlecategory_localized (articlecategory_id, cl_lang, cl_title) values
   (3, 'en', 'Creole Culture'), (3, 'fr', 'Culture créole'), (3, 'cn', '克里奥尔文化'),
@@ -25,7 +35,7 @@ insert into public.tarticlesubcategory_localized (articlecategory_id, asc_lang, 
 insert into public.tnews values
   (1372, 5, 'published', 'i', 'kreyolmusic/img/dominica-gordon-henderson.jpg', null, 'published', 4, '2026-12-18 06:19:48+00'),
   (1538, 1, 'published', 'i', 'kreyolmusic/img/makaya.jpg', '00000000-0000-0000-0000-000000000001', 'published', 4, '2026-12-20 19:09:48+00'),
-  (1600, 1, 'pending', 'i', null, null, 'pending', 4, null),
+  (1600, 1, 'pending', 'i', null, '00000000-0000-0000-0000-000000000002', 'pending', 4, null),
   (1700, 1, 'published', null, null, null, 'published', 6, '2026-11-01 12:00:00+00'),
   (1701, 5, 'published', null, null, null, 'published', 13, '2026-10-01 12:00:00+00');
 insert into public.tnews_localized (news_id, nl_lang, nl_title, nl_short_description, nl_description, is_original_text) values

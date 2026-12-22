@@ -48,7 +48,8 @@ public sealed class ArticlePageTests : IAsyncLifetime
         Assert.Contains("hreflang=\"zh\" href=\"http://localhost:5162/zh/news/1538/makaya-the-sacred-power-of-leaves\"", html);
         Assert.Contains("hreflang=\"x-default\"", html);
         Assert.DoesNotContain("hreflang=\"es\" href=\"http://localhost:5162/es/news", html);
-        Assert.Contains("Par Steeve M2", html);
+        // The author has a contributor profile, so the byline links to it.
+        Assert.Contains("Par <a href=\"/fr/contributors/00000000-0000-0000-0000-000000000001/steeve-m2\" rel=\"author\">Steeve M2</a>", html);
         Assert.Contains("Culture créole", html);
         Assert.Contains("Musique et danse", html);
     }

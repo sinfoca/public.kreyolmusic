@@ -64,6 +64,23 @@ public static class JsonLd
         }, Options);
     }
 
+    /// <summary>A contributor's profile page: a ProfilePage about a Person.</summary>
+    public static string ProfilePage(KreyolMusic.Core.Content.Contributor c, string canonicalUrl, string? imageUrl) =>
+        JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "ProfilePage",
+            ["url"] = canonicalUrl,
+            ["mainEntity"] = new Dictionary<string, object?>
+            {
+                ["@type"] = "Person",
+                ["name"] = c.Name,
+                ["description"] = c.Bio,
+                ["image"] = imageUrl,
+                ["url"] = canonicalUrl,
+            },
+        }, Options);
+
     public static string NewsArticle(Article a, string canonicalUrl, string? imageUrl, string? description) =>
         JsonSerializer.Serialize(new Dictionary<string, object?>
         {

@@ -1,0 +1,14 @@
+@* A contributor's photo, or their initials when there is none. Photos are only used from the site's storage. *@
+@model (string Name, string? AvatarUrl, int Size)
+@inject StorageOptions Storage
+@{
+    var src = KreyolMusic.Web.Pages.Contributors.Avatars.Safe(Storage, Model.AvatarUrl);
+}
+@if (src is not null)
+{
+    <img class="avatar" src="@src" alt="" loading="lazy" width="@Model.Size" height="@Model.Size" />
+}
+else
+{
+    <span class="avatar initials" aria-hidden="true">@KreyolMusic.Core.Content.Contributors.Initials(Model.Name)</span>
+}
