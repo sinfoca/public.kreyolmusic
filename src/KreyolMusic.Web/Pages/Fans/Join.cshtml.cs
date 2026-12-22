@@ -51,7 +51,7 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         var updated = await store.GetMemberByIdAsync(member.MemberId, ct);
         cookies.Write(HttpContext, await auth.ReissueAsync(updated!, cookies.CurrentRefreshToken(HttpContext),
             HttpContext.ClientIp(), HttpContext.UserAgent(), ct));
-        return Redirect(SiteUrls.Account(lang));
+        return Redirect(SignInModel.SafeReturnUrl(TempData[SignInModel.ReturnKey] as string) ?? SiteUrls.Account(lang));
     }
 
     private async Task<Member?> CurrentMemberAsync(CancellationToken ct) =>

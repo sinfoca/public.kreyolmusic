@@ -35,7 +35,13 @@ public sealed class VerifyModel(FanAuthService auth, FanCookies cookies) : SiteP
             var returnUrl = TempData[SignInModel.ReturnKey] as string;
             TempData.Remove(SignInModel.EmailKey);
             cookies.Write(HttpContext, result.Tokens!);
-            return Redirect(result.IsNewMember ? SiteUrls.Join(Lang) : returnUrl ?? SiteUrls.Account(Lang));
+            if (result.IsNewMember)
+            {
+                // New members complete their profile first, then go where they were heading.
+                TempData[SignInModel.ReturnKey] = returnUrl;
+                return Redirect(SiteUrls.Join(Lang));
+            }
+            return Redirect(returnUrl ?? SiteUrls.Account(Lang));
         }
 
         (Error, MustRestart) = result.Outcome switch
