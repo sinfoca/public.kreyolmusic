@@ -46,6 +46,17 @@ public sealed class FanLoginTests : IAsyncLifetime
             : null;
 
     [DbFact]
+    public async Task When_the_email_service_refuses_the_page_says_so_instead_of_an_error()
+    {
+        _factory.Email.Refuse = true;
+        var r = await RequestCode();
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        Assert.Contains("send your code right now", await r.Content.ReadAsStringAsync());
+        Assert.Equal("code_send_failed",
+            await Fans.ScalarAsync("select event from fans.audit_log order by log_id desc limit 1"));
+    }
+
+    [DbFact]
     public async Task New_fan_signs_up_with_a_code_and_lands_on_their_portal()
     {
         await SignUpAsync();
