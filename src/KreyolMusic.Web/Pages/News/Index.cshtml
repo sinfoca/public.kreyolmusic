@@ -1,27 +1,21 @@
 @page "/{lang:lang}/news"
 @model KreyolMusic.Web.Pages.News.IndexModel
-@inject StorageOptions Storage
 @{
     var lang = Model.Lang;
     var r = Model.Results;
-    var flag = Model.Site is null ? null : MediaUrls.Resolve(Storage, Model.Site.FlagPath);
     // Only categories with stories in this culture, plus the one being viewed.
     var categories = Model.Categories.Where(c => c.ArticleCount > 0 || c.Id == Model.Category?.Id).ToList();
     var subcategories = Model.Category?.Subcategories.Where(s => s.ArticleCount > 0 || s.Id == Model.Subcategory?.Id).ToList() ?? [];
 }
 <section class="news">
-    @if (Model.Site is not null || Model.Category is not null)
+    @if (Model.Category is not null)
     {
         <p class="crumbs">
-            <a href="@SiteUrls.NewsList(lang)">@Model.T("news.title")</a>
-            @if (Model.Site is not null) { <a href="@Model.ListUrl()">@Model.Site.Name.Trim()</a> }
-            @if (Model.Category is not null && Model.Subcategory is not null) { <a href="@Model.ListUrl(Model.Category.Id)">@Model.Category.Title</a> }
+            <a href="@Model.ListUrl()">@Model.T("news.title")</a>
+            @if (Model.Subcategory is not null) { <a href="@Model.ListUrl(Model.Category.Id)">@Model.Category.Title</a> }
         </p>
     }
-    <h1 class="page-title">
-        @if (flag is not null) { <img class="flag" src="@flag" alt="" width="32" height="32" /> }
-        @Model.Heading
-    </h1>
+    <h1 class="page-title">@Model.DisplayHeading</h1>
     <p class="lead">@Model.T("news.lead")</p>
 
     @if (categories.Count > 0)

@@ -80,10 +80,15 @@ public sealed class CulturePageTests : IAsyncLifetime
         Assert.Contains("<div class=\"culture-bar\">", home);
         Assert.Contains("<nav class=\"culture-nav\" aria-label=\"Culture menu\">", home);
         Assert.Contains("<a href=\"/1/en\" aria-current=\"page\">Home</a>", home);
+        Assert.Contains("<a href=\"/1/en/news\">News</a>", home);
 
         // On a culture's other pages the menu is there too, with Home not marked current.
         var news = await Html("/1/en/news");
         Assert.Contains("<a href=\"/1/en\">Home</a>", news);
+        Assert.Contains("<a href=\"/1/en/news\" aria-current=\"page\">News</a>", news);
+        // The culture's news page reads like /news: plain heading, no culture crumbs.
+        Assert.Contains("<h1 class=\"page-title\">News</h1>", news);
+        Assert.Contains("<title>Haiti · News | Kreyol Music</title>", news);
 
         var fr = await Html("/1/fr");
         Assert.Contains("<a href=\"/1/fr\" aria-current=\"page\">Accueil</a>", fr);

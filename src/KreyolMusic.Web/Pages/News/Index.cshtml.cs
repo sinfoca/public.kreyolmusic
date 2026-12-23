@@ -22,6 +22,7 @@ public sealed class IndexModel(IContentRepository content, SiteRegistry sites, N
     public NewsSubcategory? Subcategory { get; private set; }
     public NewsPage Results { get; private set; } = null!;
     public string? Search { get; private set; }
+    public string DisplayHeading { get; private set; } = "";
     public string Heading { get; private set; } = "";
 
     public string ListUrl(int? categoryId = null, int? subcategoryId = null) =>
@@ -85,6 +86,8 @@ public sealed class IndexModel(IContentRepository content, SiteRegistry sites, N
         else if (Category is not null) parts.Add(Category.Title);
         if (parts.Count == 0 || (Site is not null && parts.Count == 1)) parts.Add(T("news.title"));
         Heading = string.Join(" · ", parts);
+        // Inside a culture the culture bar already names it, so the page heading reads like /news.
+        DisplayHeading = Subcategory?.Title ?? Category?.Title ?? T("news.title");
 
         var title = Heading;
         if (page > 1) title += " · " + T("news.page", page, Results.PageCount);
