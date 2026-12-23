@@ -14,6 +14,10 @@
     var pathSegs = (Context.Request.Path.Value ?? "/").Split('/', StringSplitOptions.RemoveEmptyEntries);
     var section = pathSegs.SkipWhile(x => !Languages.IsSupported(x)).Skip(1).FirstOrDefault() ?? "";
     string? Current(string s) => section == s ? "page" : null;
+    // Inside a culture (/{siteId}/{lang}/...): that culture's own menu under the header.
+    var cultureId = CultureMenu.SiteIdFromPath(Context.Request.Path.Value);
+    var culture = cultureId is int cid ? sites.FirstOrDefault(s => s.SiteId == cid) : null;
+    var cultureFlag = culture is null ? null : MediaUrls.Resolve(Storage, culture.FlagPath);
     // Language switcher: the page's own alternates when it has them, else swap the language segment.
     string SwitchTo(string l)
     {
@@ -153,6 +157,23 @@
                 </ul>
             </details>
         </div>
+        @if (culture is not null)
+        {
+            <div class="culture-bar">
+                <div class="wrap culture-bar-row">
+                    <a class="culture-bar-name" href="@SiteUrls.CultureHome(culture.SiteId, lang)">
+                        @if (cultureFlag is not null) { <img src="@cultureFlag" alt="" width="22" height="22" /> }
+                        @culture.Name
+                    </a>
+                    <nav class="culture-nav" aria-label="@T("culture.menu")">
+                        @foreach (var item in CultureMenu.Items)
+                        {
+                            <a href="@item.Url(culture.SiteId, lang)" aria-current="@(section == item.Section ? "page" : null)">@T(item.LabelKey)</a>
+                        }
+                    </nav>
+                </div>
+            </div>
+        }
     </header>
     <main id="main">
         <div class="wrap">

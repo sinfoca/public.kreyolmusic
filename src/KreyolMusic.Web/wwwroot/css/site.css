@@ -106,8 +106,8 @@ h3 { font-size: var(--text-lg); }
   color: var(--color-primary); font-size: 18px; line-height: .9; letter-spacing: .04em; }
 .brand img { width: 52px; height: auto; }
 .brand .wordmark > span { display: block; color: var(--color-secondary); font-size: 11px; letter-spacing: .32em; }
-nav { display: flex; gap: var(--space-2); align-items: center; flex: 1; flex-wrap: wrap; }
-nav > a, .menu summary {
+#main-nav { display: flex; gap: var(--space-2); align-items: center; flex: 1; flex-wrap: wrap; }
+#main-nav > a, .menu summary {
   font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .02em; line-height: 1.6;
   text-decoration: none; color: var(--color-primary); background: var(--color-surface-soft);
   padding: 8px 13px; border-radius: var(--radius-pill); cursor: pointer; display: inline-block; list-style: none;
@@ -115,8 +115,8 @@ nav > a, .menu summary {
 }
 .menu summary::-webkit-details-marker { display: none; }
 .menu summary::after { content: " ▾"; font-size: 10px; }
-nav > a:hover, .menu summary:hover { background: #e2e7f8; color: var(--color-primary); }
-nav > a[aria-current="page"] { background: var(--color-primary); color: #fff; }
+#main-nav > a:hover, .menu summary:hover { background: #e2e7f8; color: var(--color-primary); }
+#main-nav > a[aria-current="page"] { background: var(--color-primary); color: #fff; }
 .menu { position: relative; }
 .menu ul { position: absolute; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft); list-style: none; margin: 6px 0 0; padding: var(--space-2) 0; min-width: 230px; max-height: 70vh; overflow: auto; z-index: 30; }
@@ -124,12 +124,24 @@ nav > a[aria-current="page"] { background: var(--color-primary); color: #fff; }
 .menu li a:hover, .menu li a[aria-current="true"] { background: var(--color-surface-soft); }
 .lang-menu ul { right: 0; }
 .nav-toggle { display: none; }
+/* Inside a culture: its name and its own menu, in a slim bar under the main header. */
+.culture-bar { border-top: 1px solid var(--color-border); background: var(--color-surface-soft); }
+.culture-bar-row { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; }
+.culture-bar-name { display: inline-flex; align-items: center; gap: 8px; flex: none; text-decoration: none;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--color-primary); }
+.culture-bar-name img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.culture-nav { display: flex; gap: var(--space-1); overflow-x: auto; scrollbar-width: none; }
+.culture-nav::-webkit-scrollbar { display: none; }
+.culture-nav a { flex: none; white-space: nowrap; padding: 6px 12px; border-radius: var(--radius-pill); text-decoration: none;
+  font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--color-primary); }
+.culture-nav a:hover { background: #e2e7f8; }
+.culture-nav a[aria-current="page"] { background: var(--color-primary); color: #fff; }
 @media (max-width: 760px) {
   /* Phones: one line (logo, language, menu button); the menu opens below it as a list. */
   .header-row { gap: var(--space-2) var(--space-3); min-height: 60px; padding: 6px 0; }
   .brand { flex: 1; }
   .brand img { width: 44px; }
-  nav { order: 3; flex-basis: 100%; }
+  #main-nav { order: 3; flex-basis: 100%; }
   .lang-menu { order: 2; }
   .js .nav-toggle { order: 4; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0;
     padding: 0; border: 0; border-radius: 50%; background: var(--color-surface-soft); color: var(--color-primary); cursor: pointer; }
@@ -138,13 +150,13 @@ nav > a[aria-current="page"] { background: var(--color-primary); color: #fff; }
   .js .nav-open .nav-toggle .bar1 { transform: translateY(5px) rotate(45deg); }
   .js .nav-open .nav-toggle .bar2 { opacity: 0; }
   .js .nav-open .nav-toggle .bar3 { transform: translateY(-5px) rotate(-45deg); }
-  .js nav { display: none; }
-  .js .nav-open nav { order: 5; display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+  .js #main-nav { display: none; }
+  .js .nav-open #main-nav { order: 5; display: flex; flex-direction: column; align-items: stretch; gap: 2px;
     max-height: calc(100vh - 72px); overflow-y: auto; padding: var(--space-2) 0 var(--space-3); border-top: 1px solid var(--color-border); }
-  .js .nav-open nav > a, .js .nav-open nav .menu summary { display: flex; align-items: center; gap: 8px; background: none;
+  .js .nav-open #main-nav > a, .js .nav-open #main-nav .menu summary { display: flex; align-items: center; gap: 8px; background: none;
     border-radius: var(--radius-md); padding: 12px 10px; font-size: 16px; }
-  .js .nav-open nav > a[aria-current="page"] { background: var(--color-surface-soft); color: var(--color-primary); }
-  .js .nav-open nav .menu ul { position: static; box-shadow: none; border: 0; border-left: 3px solid var(--color-border);
+  .js .nav-open #main-nav > a[aria-current="page"] { background: var(--color-surface-soft); color: var(--color-primary); }
+  .js .nav-open #main-nav .menu ul { position: static; box-shadow: none; border: 0; border-left: 3px solid var(--color-border);
     border-radius: 0; margin: 0 0 var(--space-2) 14px; max-height: none; min-width: 0; padding: 0; }
   .js .nav-open .nav-search-label { position: static; width: auto; height: auto; clip: auto; }
   /* Less space above the content and between the title and the lead. */

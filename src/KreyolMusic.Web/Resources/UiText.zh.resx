@@ -1245,4 +1245,12 @@
     <value>暂停</value>
     <comment>Suspend</comment>
   </data>
+  <data name="culture.menu" xml:space="preserve">
+    <value>文化菜单</value>
+    <comment>Culture menu</comment>
+  </data>
+  <data name="culture.menu.home" xml:space="preserve">
+    <value>首页</value>
+    <comment>Home</comment>
+  </data>
 </root>

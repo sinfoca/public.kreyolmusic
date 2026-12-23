@@ -935,4 +935,10 @@
   <data name="market.suspend" xml:space="preserve">
     <value>Suspend</value>
   </data>
+  <data name="culture.menu" xml:space="preserve">
+    <value>Culture menu</value>
+  </data>
+  <data name="culture.menu.home" xml:space="preserve">
+    <value>Home</value>
+  </data>
 </root>

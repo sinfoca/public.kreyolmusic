@@ -1245,4 +1245,12 @@
     <value>Sispann</value>
     <comment>Suspend</comment>
   </data>
+  <data name="culture.menu" xml:space="preserve">
+    <value>Meni kilti a</value>
+    <comment>Culture menu</comment>
+  </data>
+  <data name="culture.menu.home" xml:space="preserve">
+    <value>Akèy</value>
+    <comment>Home</comment>
+  </data>
 </root>

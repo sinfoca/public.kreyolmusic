@@ -1245,4 +1245,12 @@
     <value>停止</value>
     <comment>Suspend</comment>
   </data>
+  <data name="culture.menu" xml:space="preserve">
+    <value>カルチャーメニュー</value>
+    <comment>Culture menu</comment>
+  </data>
+  <data name="culture.menu.home" xml:space="preserve">
+    <value>ホーム</value>
+    <comment>Home</comment>
+  </data>
 </root>

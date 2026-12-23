@@ -1245,4 +1245,12 @@
     <value>Suspender</value>
     <comment>Suspend</comment>
   </data>
+  <data name="culture.menu" xml:space="preserve">
+    <value>Menú de la cultura</value>
+    <comment>Culture menu</comment>
+  </data>
+  <data name="culture.menu.home" xml:space="preserve">
+    <value>Inicio</value>
+    <comment>Home</comment>
+  </data>
 </root>

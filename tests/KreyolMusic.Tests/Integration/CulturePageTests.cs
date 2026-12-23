@@ -72,4 +72,24 @@ public sealed class CulturePageTests : IAsyncLifetime
         var sitemap = await Html("/sitemaps/pages-1.xml");
         Assert.Contains("/en/cultures</loc>", sitemap);
     }
+
+    [DbFact]
+    public async Task Every_page_inside_a_culture_shows_the_culture_menu()
+    {
+        var home = await Html("/1/en");
+        Assert.Contains("<div class=\"culture-bar\">", home);
+        Assert.Contains("<nav class=\"culture-nav\" aria-label=\"Culture menu\">", home);
+        Assert.Contains("<a href=\"/1/en\" aria-current=\"page\">Home</a>", home);
+
+        // On a culture's other pages the menu is there too, with Home not marked current.
+        var news = await Html("/1/en/news");
+        Assert.Contains("<a href=\"/1/en\">Home</a>", news);
+
+        var fr = await Html("/1/fr");
+        Assert.Contains("<a href=\"/1/fr\" aria-current=\"page\">Accueil</a>", fr);
+
+        // Pages outside a culture have no culture menu.
+        Assert.DoesNotContain("culture-bar", await Html("/en/news"));
+        Assert.DoesNotContain("culture-bar", await Html("/en"));
+    }
 }
