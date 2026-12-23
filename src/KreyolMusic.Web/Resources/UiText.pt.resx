@@ -1245,6 +1245,14 @@
     <value>Suspender</value>
     <comment>Suspend</comment>
   </data>
+  <data name="culture.menu" xml:space="preserve">
+    <value>Menu da cultura</value>
+    <comment>Culture menu</comment>
+  </data>
+  <data name="culture.menu.home" xml:space="preserve">
+    <value>Início</value>
+    <comment>Home</comment>
+  </data>
   <data name="signin.sendFailed" xml:space="preserve">
     <value>Não conseguimos enviar seu código agora. Tente novamente em alguns minutos.</value>
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>

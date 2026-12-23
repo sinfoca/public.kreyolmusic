@@ -1245,6 +1245,14 @@
     <value>停止</value>
     <comment>Suspend</comment>
   </data>
+  <data name="culture.menu" xml:space="preserve">
+    <value>カルチャーメニュー</value>
+    <comment>Culture menu</comment>
+  </data>
+  <data name="culture.menu.home" xml:space="preserve">
+    <value>ホーム</value>
+    <comment>Home</comment>
+  </data>
   <data name="signin.sendFailed" xml:space="preserve">
     <value>現在コードを送信できません。数分後にもう一度お試しください。</value>
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
