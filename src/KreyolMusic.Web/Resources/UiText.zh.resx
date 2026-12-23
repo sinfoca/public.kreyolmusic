@@ -1257,4 +1257,56 @@
     <value>目前无法发送验证码。请几分钟后再试。</value>
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
+  <data name="home.slide" xml:space="preserve">
+    <value>第 {0} 篇，共 {1} 篇</value>
+    <comment>Story {0} of {1}</comment>
+  </data>
+  <data name="home.prev" xml:space="preserve">
+    <value>上一篇</value>
+    <comment>Previous story</comment>
+  </data>
+  <data name="home.next" xml:space="preserve">
+    <value>下一篇</value>
+    <comment>Next story</comment>
+  </data>
+  <data name="home.cards" xml:space="preserve">
+    <value>Kreyol Music 快捷入口</value>
+    <comment>Kreyol Music shortcuts</comment>
+  </data>
+  <data name="home.store" xml:space="preserve">
+    <value>访问商店</value>
+    <comment>Visit the store</comment>
+  </data>
+  <data name="home.storeText" xml:space="preserve">
+    <value>穿出潮流，传承文化</value>
+    <comment>Wear the trend, carry the culture</comment>
+  </data>
+  <data name="home.app" xml:space="preserve">
+    <value>下载电台应用</value>
+    <comment>Download the radio app</comment>
+  </data>
+  <data name="home.appleSmall" xml:space="preserve">
+    <value>下载于</value>
+    <comment>Download on the</comment>
+  </data>
+  <data name="home.googleSmall" xml:space="preserve">
+    <value>下载于</value>
+    <comment>Get it on</comment>
+  </data>
+  <data name="home.market" xml:space="preserve">
+    <value>市集</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="home.marketText" xml:space="preserve">
+    <value>来自克里奥尔世界的合作商店</value>
+    <comment>Shop partner stores from the Kreyol world</comment>
+  </data>
+  <data name="home.join" xml:space="preserve">
+    <value>登录或免费加入</value>
+    <comment>Sign in or join free</comment>
+  </data>
+  <data name="home.joinText" xml:space="preserve">
+    <value>你的社区与文化</value>
+    <comment>Your community and culture</comment>
+  </data>
 </root>

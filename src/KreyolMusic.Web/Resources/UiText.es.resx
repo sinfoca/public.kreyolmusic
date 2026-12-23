@@ -1257,4 +1257,56 @@
     <value>No pudimos enviar tu código en este momento. Inténtalo de nuevo en unos minutos.</value>
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
+  <data name="home.slide" xml:space="preserve">
+    <value>Artículo {0} de {1}</value>
+    <comment>Story {0} of {1}</comment>
+  </data>
+  <data name="home.prev" xml:space="preserve">
+    <value>Artículo anterior</value>
+    <comment>Previous story</comment>
+  </data>
+  <data name="home.next" xml:space="preserve">
+    <value>Artículo siguiente</value>
+    <comment>Next story</comment>
+  </data>
+  <data name="home.cards" xml:space="preserve">
+    <value>Accesos de Kreyol Music</value>
+    <comment>Kreyol Music shortcuts</comment>
+  </data>
+  <data name="home.store" xml:space="preserve">
+    <value>Visita la tienda</value>
+    <comment>Visit the store</comment>
+  </data>
+  <data name="home.storeText" xml:space="preserve">
+    <value>Lleva la moda, lleva la cultura</value>
+    <comment>Wear the trend, carry the culture</comment>
+  </data>
+  <data name="home.app" xml:space="preserve">
+    <value>Descarga la app de radio</value>
+    <comment>Download the radio app</comment>
+  </data>
+  <data name="home.appleSmall" xml:space="preserve">
+    <value>Descárgalo en el</value>
+    <comment>Download on the</comment>
+  </data>
+  <data name="home.googleSmall" xml:space="preserve">
+    <value>Disponible en</value>
+    <comment>Get it on</comment>
+  </data>
+  <data name="home.market" xml:space="preserve">
+    <value>Mercado</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="home.marketText" xml:space="preserve">
+    <value>Tiendas asociadas del mundo kreyol</value>
+    <comment>Shop partner stores from the Kreyol world</comment>
+  </data>
+  <data name="home.join" xml:space="preserve">
+    <value>Inicia sesión o únete gratis</value>
+    <comment>Sign in or join free</comment>
+  </data>
+  <data name="home.joinText" xml:space="preserve">
+    <value>Tu comunidad y tu cultura</value>
+    <comment>Your community and culture</comment>
+  </data>
 </root>

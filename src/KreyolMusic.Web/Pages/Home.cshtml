@@ -1,38 +1,102 @@
 @page "/{lang:lang}"
 @model HomeModel
 @inject StorageOptions Storage
+@inject KreyolMusic.Core.Radio.RadioOptions Radio
+@inject ShopOptions Shop
 @{
     var lang = Model.Lang;
     var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
-    var featured = Model.Latest.FirstOrDefault();
-    var more = Model.Latest.Skip(1).ToList();
+    var slides = Model.Latest.Take(HomeModel.SlideCount).ToList();
+    var more = Model.Latest.Skip(slides.Count).ToList();
+    var signedIn = User.Identity?.IsAuthenticated == true;
 }
 <h1 class="page-title">Kreyol Music</h1>
 <p class="lead">@Model.T("home.description")</p>
 
-@if (featured is not null)
-{
-    var img = MediaUrls.Resolve(Storage, featured.HeroImagePath);
-    var site = Model.Sites.FirstOrDefault(s => s.SiteId == featured.SiteId);
-    var url = SiteUrls.Article(lang, featured.NewsId, featured.Slug);
-    <section class="feature" aria-label="@Model.T("home.featured")">
-        <span class="num" aria-hidden="true">01</span>
-        <div>@if (img is not null) { <img src="@img" alt="" width="600" height="450" fetchpriority="high" /> }</div>
-        <div>
-            <p>
-                <span class="label">@Model.T("home.featured")</span>
-                @if (site is not null) { <span class="label">@site.Name</span> }
-                @if (featured.PublishedAt is not null) { <time datetime="@featured.PublishedAt.Value.ToString("yyyy-MM-dd")">@featured.PublishedAt.Value.ToString("d MMM yyyy", culture)</time> }
-            </p>
-            <h2 lang="@featured.Lang"><a href="@url">@featured.Title</a></h2>
-            @if (!string.IsNullOrWhiteSpace(featured.Summary))
+<div class="home-top">
+    @if (slides.Count > 0)
+    {
+        <section class="hero-slider" aria-roledescription="carousel" aria-label="@Model.T("home.featured")">
+            <div class="slides" id="hero-slides" aria-live="off">
+                @for (var i = 0; i < slides.Count; i++)
+                {
+                    var a = slides[i];
+                    var img = MediaUrls.Resolve(Storage, a.HeroImagePath);
+                    var site = Model.Sites.FirstOrDefault(s => s.SiteId == a.SiteId);
+                    var flag = site is null ? null : MediaUrls.Resolve(Storage, site.FlagPath);
+                    var url = SiteUrls.Article(lang, a.NewsId, a.Slug);
+                    <article class="feature slide" id="slide-@(i + 1)" aria-roledescription="slide" aria-label="@Model.T("home.slide", i + 1, slides.Count)">
+                        <span class="num" aria-hidden="true">@((i + 1).ToString("00"))</span>
+                        <div>
+                            @if (img is not null)
+                            {
+                                if (i == 0) { <img src="@img" alt="" width="600" height="450" fetchpriority="high" /> }
+                                else { <img src="@img" alt="" width="600" height="450" loading="lazy" /> }
+                            }
+                        </div>
+                        <div>
+                            <p>
+                                @if (flag is not null) { <img class="slide-flag" src="@flag" alt="" width="28" height="20" /> }
+                                <span class="label">@(i == 0 ? Model.T("home.featured") : site?.Name ?? Model.T("home.featured"))</span>
+                                @if (a.PublishedAt is not null) { <time datetime="@a.PublishedAt.Value.ToString("yyyy-MM-dd")">@a.PublishedAt.Value.ToString("d MMM yyyy", culture)</time> }
+                            </p>
+                            @if (i == 0) { <h2 lang="@a.Lang"><a href="@url">@a.Title</a></h2> }
+                            else { <h3 class="slide-title" lang="@a.Lang"><a href="@url">@a.Title</a></h3> }
+                            @if (!string.IsNullOrWhiteSpace(a.Summary))
+                            {
+                                <p class="slide-summary" lang="@a.Lang">@TextSummary.Describe(a.Summary, null)</p>
+                            }
+                            <a class="button" href="@url">@Model.T("home.read") →</a>
+                        </div>
+                    </article>
+                }
+            </div>
+            @if (slides.Count > 1)
             {
-                <p lang="@featured.Lang">@TextSummary.Describe(featured.Summary, null)</p>
+                <div class="slider-controls">
+                    <button type="button" class="slider-prev" aria-controls="hero-slides" aria-label="@Model.T("home.prev")">←</button>
+                    <span class="slider-count" aria-hidden="true"><span class="slider-current">01</span> / @slides.Count.ToString("00")</span>
+                    <button type="button" class="slider-next" aria-controls="hero-slides" aria-label="@Model.T("home.next")">→</button>
+                </div>
             }
-            <a class="button" href="@url">@Model.T("home.read") →</a>
+        </section>
+    }
+
+    <aside class="home-cards" aria-label="@Model.T("home.cards")">
+        <a class="home-card card-store" href="@Shop.Url">
+            <span class="card-text">
+                <strong>@Model.T("home.store") →</strong>
+                <span>@Model.T("home.storeText")</span>
+            </span>
+            <img src="~/img/kreyol-music-cap.webp" alt="" width="140" height="126" loading="lazy" />
+        </a>
+        <div class="home-card card-app">
+            <strong>@Model.T("home.app")</strong>
+            <span class="store-badges">
+                @if (Radio.AppleAppUrl is not null) { <a href="@Radio.AppleAppUrl" rel="noopener" target="_blank"><small>@Model.T("home.appleSmall")</small> App Store</a> }
+                @if (Radio.GooglePlayUrl is not null) { <a href="@Radio.GooglePlayUrl" rel="noopener" target="_blank"><small>@Model.T("home.googleSmall")</small> Google Play</a> }
+            </span>
         </div>
-    </section>
-}
+        <a class="home-card card-market" href="@SiteUrls.Marketplace(lang)">
+            <strong>@Model.T("home.market") →</strong>
+            <span>@Model.T("home.marketText")</span>
+        </a>
+        @if (signedIn)
+        {
+            <a class="home-card card-join" href="@SiteUrls.Account(lang)">
+                <strong>@Model.T("nav.account") →</strong>
+                <span>@Model.T("home.joinText")</span>
+            </a>
+        }
+        else
+        {
+            <a class="home-card card-join" href="@SiteUrls.SignIn(lang)">
+                <strong>@Model.T("home.join") →</strong>
+                <span>@Model.T("home.joinText")</span>
+            </a>
+        }
+    </aside>
+</div>
 
 @await Component.InvokeAsync("PartnerStore", new { lang, siteId = (int?)null })
 
@@ -48,7 +112,7 @@
             var flag = site is null ? null : MediaUrls.Resolve(Storage, site.FlagPath);
             <li>
                 <a href="@SiteUrls.Article(lang, a.NewsId, a.Slug)">
-                    <span class="n">@((i + 2).ToString("00"))</span>
+                    <span class="n">@((i + slides.Count + 1).ToString("00"))</span>
                     @if (img is not null) { <img src="@img" alt="" loading="lazy" width="88" height="55" /> } else { <span class="ph"></span> }
                     <span>
                         @if (a.PublishedAt is not null) { <time datetime="@a.PublishedAt.Value.ToString("yyyy-MM-dd")">@a.PublishedAt.Value.ToString("d MMM yyyy", culture)</time> }
@@ -61,3 +125,7 @@
     </ol>
 }
 <p><a class="button" href="@SiteUrls.NewsList(lang)">@Model.T("news.allNews") →</a></p>
+
+@section Scripts {
+    <script src="~/js/slider.js" asp-append-version="true" defer></script>
+}

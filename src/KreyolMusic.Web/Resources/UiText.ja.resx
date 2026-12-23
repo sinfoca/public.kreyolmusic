@@ -1257,4 +1257,56 @@
     <value>現在コードを送信できません。数分後にもう一度お試しください。</value>
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
+  <data name="home.slide" xml:space="preserve">
+    <value>{1} 件中 {0} 件目の記事</value>
+    <comment>Story {0} of {1}</comment>
+  </data>
+  <data name="home.prev" xml:space="preserve">
+    <value>前の記事</value>
+    <comment>Previous story</comment>
+  </data>
+  <data name="home.next" xml:space="preserve">
+    <value>次の記事</value>
+    <comment>Next story</comment>
+  </data>
+  <data name="home.cards" xml:space="preserve">
+    <value>Kreyol Music ショートカット</value>
+    <comment>Kreyol Music shortcuts</comment>
+  </data>
+  <data name="home.store" xml:space="preserve">
+    <value>ストアへ</value>
+    <comment>Visit the store</comment>
+  </data>
+  <data name="home.storeText" xml:space="preserve">
+    <value>トレンドをまとい、文化を伝えよう</value>
+    <comment>Wear the trend, carry the culture</comment>
+  </data>
+  <data name="home.app" xml:space="preserve">
+    <value>ラジオアプリをダウンロード</value>
+    <comment>Download the radio app</comment>
+  </data>
+  <data name="home.appleSmall" xml:space="preserve">
+    <value>ダウンロード</value>
+    <comment>Download on the</comment>
+  </data>
+  <data name="home.googleSmall" xml:space="preserve">
+    <value>入手する</value>
+    <comment>Get it on</comment>
+  </data>
+  <data name="home.market" xml:space="preserve">
+    <value>マーケットプレイス</value>
+    <comment>Marketplace</comment>
+  </data>
+  <data name="home.marketText" xml:space="preserve">
+    <value>クレオール世界のパートナーストア</value>
+    <comment>Shop partner stores from the Kreyol world</comment>
+  </data>
+  <data name="home.join" xml:space="preserve">
+    <value>ログインまたは無料登録</value>
+    <comment>Sign in or join free</comment>
+  </data>
+  <data name="home.joinText" xml:space="preserve">
+    <value>あなたのコミュニティと文化</value>
+    <comment>Your community and culture</comment>
+  </data>
 </root>

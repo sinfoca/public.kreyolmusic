@@ -941,4 +941,43 @@
   <data name="signin.sendFailed" xml:space="preserve">
     <value>Nous n'avons pas pu envoyer votre code pour le moment. Réessayez dans quelques minutes.</value>
   </data>
+  <data name="home.slide" xml:space="preserve">
+    <value>Article {0} sur {1}</value>
+  </data>
+  <data name="home.prev" xml:space="preserve">
+    <value>Article précédent</value>
+  </data>
+  <data name="home.next" xml:space="preserve">
+    <value>Article suivant</value>
+  </data>
+  <data name="home.cards" xml:space="preserve">
+    <value>Raccourcis Kreyol Music</value>
+  </data>
+  <data name="home.store" xml:space="preserve">
+    <value>Visitez la boutique</value>
+  </data>
+  <data name="home.storeText" xml:space="preserve">
+    <value>Portez la tendance, portez la culture</value>
+  </data>
+  <data name="home.app" xml:space="preserve">
+    <value>Téléchargez l’appli radio</value>
+  </data>
+  <data name="home.appleSmall" xml:space="preserve">
+    <value>Télécharger dans l’</value>
+  </data>
+  <data name="home.googleSmall" xml:space="preserve">
+    <value>Disponible sur</value>
+  </data>
+  <data name="home.market" xml:space="preserve">
+    <value>Marché</value>
+  </data>
+  <data name="home.marketText" xml:space="preserve">
+    <value>Les boutiques partenaires du monde kreyol</value>
+  </data>
+  <data name="home.join" xml:space="preserve">
+    <value>Connexion ou inscription gratuite</value>
+  </data>
+  <data name="home.joinText" xml:space="preserve">
+    <value>Votre communauté et votre culture</value>
+  </data>
 </root>
