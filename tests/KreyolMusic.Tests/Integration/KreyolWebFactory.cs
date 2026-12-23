@@ -25,8 +25,12 @@ public sealed class CapturingEmailSender : IEmailSender
 {
     public List<EmailMessage> Sent { get; } = [];
 
+    /// <summary>Makes every send fail, like an email service that refuses the message.</summary>
+    public bool Refuse { get; set; }
+
     public Task SendAsync(EmailMessage message, CancellationToken ct = default)
     {
+        if (Refuse) throw new InvalidOperationException("Email could not be sent (Resend 403).");
         lock (Sent) Sent.Add(message);
         return Task.CompletedTask;
     }

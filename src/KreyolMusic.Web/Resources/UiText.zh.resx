@@ -1253,4 +1253,8 @@
     <value>首页</value>
     <comment>Home</comment>
   </data>
+  <data name="signin.sendFailed" xml:space="preserve">
+    <value>目前无法发送验证码。请几分钟后再试。</value>
+    <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
+  </data>
 </root>

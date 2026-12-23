@@ -938,4 +938,7 @@
   <data name="culture.menu.home" xml:space="preserve">
     <value>Accueil</value>
   </data>
+  <data name="signin.sendFailed" xml:space="preserve">
+    <value>Nous n'avons pas pu envoyer votre code pour le moment. Réessayez dans quelques minutes.</value>
+  </data>
 </root>

@@ -1253,4 +1253,8 @@
     <value>Inicio</value>
     <comment>Home</comment>
   </data>
+  <data name="signin.sendFailed" xml:space="preserve">
+    <value>No pudimos enviar tu código en este momento. Inténtalo de nuevo en unos minutos.</value>
+    <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
+  </data>
 </root>

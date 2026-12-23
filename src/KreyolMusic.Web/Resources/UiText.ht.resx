@@ -1253,4 +1253,8 @@
     <value>Akèy</value>
     <comment>Home</comment>
   </data>
+  <data name="signin.sendFailed" xml:space="preserve">
+    <value>Nou pa t ka voye kòd ou a kounye a. Tanpri eseye ankò nan kèk minit.</value>
+    <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
+  </data>
 </root>
