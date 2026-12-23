@@ -140,11 +140,11 @@
                 }
                 @if (signedIn)
                 {
-                    <a href="@SiteUrls.Account(lang)" aria-current="@Current("account")">@T("nav.account")</a>
+                    <a class="nav-cta" href="@SiteUrls.Account(lang)" aria-current="@Current("account")">@T("nav.account")</a>
                 }
                 else
                 {
-                    <a href="@SiteUrls.SignIn(lang)">@T("nav.signin")</a>
+                    <a class="nav-cta" href="@SiteUrls.SignIn(lang)">@T("nav.signin")</a>
                 }
             </nav>
             <details class="menu lang-menu">
