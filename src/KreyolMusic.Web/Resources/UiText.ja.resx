@@ -1309,4 +1309,8 @@
     <value>あなたのコミュニティと文化</value>
     <comment>Your community and culture</comment>
   </data>
+  <data name="home.follow" xml:space="preserve">
+    <value>フォローする</value>
+    <comment>Follow us</comment>
+  </data>
 </root>

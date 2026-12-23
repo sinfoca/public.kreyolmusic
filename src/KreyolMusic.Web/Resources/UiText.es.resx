@@ -1309,4 +1309,8 @@
     <value>Tu comunidad y tu cultura</value>
     <comment>Your community and culture</comment>
   </data>
+  <data name="home.follow" xml:space="preserve">
+    <value>Síguenos</value>
+    <comment>Follow us</comment>
+  </data>
 </root>

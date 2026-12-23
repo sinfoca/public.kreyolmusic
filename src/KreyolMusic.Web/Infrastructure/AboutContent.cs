@@ -45,9 +45,17 @@ public static class AboutContent
 
     public static readonly IReadOnlyList<(string Name, string Url)> Social =
     [
-        ("Facebook", "https://www.facebook.com/kreyolmusic"),
+        ("Facebook", "https://www.facebook.com/kreyolmusicofficial"),
         ("Instagram", "https://www.instagram.com/kreyolmusic"),
         ("YouTube", "https://www.youtube.com/@KreyolMusic"),
         ("X", "https://x.com/kreyolmusic"),
+    ];
+
+    /// <summary>The official accounts shown as icons on the home page (and in the site's structured data).</summary>
+    public static readonly IReadOnlyList<(string Name, string Url)> OfficialSocial =
+    [
+        ("YouTube", "https://www.youtube.com/@KreyolMusic"),
+        ("Facebook", "https://www.facebook.com/kreyolmusicofficial"),
+        ("Instagram", "https://www.instagram.com/kreyolmusic"),
     ];
 }

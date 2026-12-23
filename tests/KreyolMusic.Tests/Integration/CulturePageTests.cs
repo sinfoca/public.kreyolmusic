@@ -112,6 +112,11 @@ public sealed class CulturePageTests : IAsyncLifetime
         Assert.Contains("<a class=\"home-card card-market\" href=\"/en/marketplace\">", html);
         Assert.Contains("<a class=\"home-card card-join\" href=\"/en/sign-in\">", html);
         Assert.Contains("Sign in or join free", html);
+        // Official social accounts above the store card.
+        Assert.Contains("href=\"https://www.youtube.com/@KreyolMusic\"", html);
+        Assert.Contains("href=\"https://www.facebook.com/kreyolmusicofficial\"", html);
+        Assert.Contains("href=\"https://www.instagram.com/kreyolmusic\"", html);
+        Assert.True(html.IndexOf("card-social", StringComparison.Ordinal) < html.IndexOf("card-store", StringComparison.Ordinal));
 
         var fr = await Html("/fr");
         Assert.Contains("Visitez la boutique", fr);

@@ -691,6 +691,15 @@ body.radio-popup h1 { color: #fff; margin: 0 0 var(--space-3); }
 a.home-card:hover { color: #fff; filter: brightness(1.06); }
 .home-card strong { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.1; letter-spacing: -.02em; }
 .home-card span { font-family: var(--font-display); font-weight: 700; font-size: var(--text-sm); }
+.card-social { background: var(--color-surface); color: var(--color-primary); border: 1px solid var(--color-border); min-height: 0;
+  flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-5); }
+.card-social .social-title { font-size: var(--text-sm); color: var(--color-primary); }
+.social-icons { display: flex; gap: var(--space-2); }
+.social-icons a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-surface);
+  border: 1px solid var(--color-border); transition: transform var(--duration-fast), box-shadow var(--duration-fast); }
+.social-icons a:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.social-icons svg { width: 24px; height: 24px; }
+.social-icons .social-youtube svg { width: 28px; }
 .card-store { background: var(--color-accent); color: var(--color-accent-ink); flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-2); }
 a.card-store:hover { color: var(--color-accent-ink); }
 .card-store .card-text { display: grid; gap: 4px; }
@@ -707,7 +716,7 @@ a.card-store:hover { color: var(--color-accent-ink); }
 @media (max-width: 980px) {
   .home-top { grid-template-columns: 1fr; }
   .home-cards { grid-template-columns: 1fr 1fr; }
-  .card-app { grid-column: 1 / -1; }
+  .card-app, .card-social { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
   .home-top { gap: var(--space-3); margin-bottom: var(--space-5); }
@@ -722,6 +731,6 @@ a.card-store:hover { color: var(--color-accent-ink); }
   .home-card { min-height: 0; padding: var(--space-3) var(--space-4); }
   .home-card strong { font-size: 1.05rem; }
   .home-card span { font-size: 12px; }
-  .card-store { grid-column: 1 / -1; }
+  .card-store, .card-social { grid-column: 1 / -1; }
   .card-store img { width: 84px; }
 }
