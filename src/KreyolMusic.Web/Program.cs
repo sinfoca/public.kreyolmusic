@@ -28,6 +28,7 @@ var storage = config.GetSection(StorageOptions.Section).Get<StorageOptions>() ??
 builder.Services.AddSingleton(storage);
 var radio = config.GetSection(RadioOptions.Section).Get<RadioOptions>() ?? new RadioOptions();
 builder.Services.AddSingleton(radio);
+builder.Services.AddSingleton(config.GetSection(ShopOptions.Section).Get<ShopOptions>() ?? new ShopOptions());
 builder.Services.AddSingleton(config.GetSection(AboutOptions.Section).Get<AboutOptions>() ?? new AboutOptions());
 builder.Services.AddSingleton(TimeProvider.System);
 

@@ -97,4 +97,23 @@ public sealed class CulturePageTests : IAsyncLifetime
         Assert.DoesNotContain("culture-bar", await Html("/en/news"));
         Assert.DoesNotContain("culture-bar", await Html("/en"));
     }
+
+    [DbFact]
+    public async Task Home_has_a_story_slider_and_the_shortcut_cards()
+    {
+        var html = await Html("/en");
+        Assert.Contains("class=\"hero-slider\"", html);
+        Assert.Contains("aria-roledescription=\"slide\"", html);
+        Assert.Contains("/js/slider.js", html);
+        // The four cards: the merch store, the radio app, the marketplace, sign in or join.
+        Assert.Contains("<a class=\"home-card card-store\" href=\"https://kreyolmusic.com/store\">", html);
+        Assert.Contains("https://apps.apple.com/ca/app/kreyol-music/id6754980291", html);
+        Assert.Contains("https://play.google.com/store/apps/details?id=com.kreyolmusic.radio", html);
+        Assert.Contains("<a class=\"home-card card-market\" href=\"/en/marketplace\">", html);
+        Assert.Contains("<a class=\"home-card card-join\" href=\"/en/sign-in\">", html);
+        Assert.Contains("Sign in or join free", html);
+
+        var fr = await Html("/fr");
+        Assert.Contains("Visitez la boutique", fr);
+    }
 }

@@ -944,4 +944,43 @@
   <data name="signin.sendFailed" xml:space="preserve">
     <value>We couldn't send your code right now. Please try again in a few minutes.</value>
   </data>
+  <data name="home.slide" xml:space="preserve">
+    <value>Story {0} of {1}</value>
+  </data>
+  <data name="home.prev" xml:space="preserve">
+    <value>Previous story</value>
+  </data>
+  <data name="home.next" xml:space="preserve">
+    <value>Next story</value>
+  </data>
+  <data name="home.cards" xml:space="preserve">
+    <value>Kreyol Music shortcuts</value>
+  </data>
+  <data name="home.store" xml:space="preserve">
+    <value>Visit the store</value>
+  </data>
+  <data name="home.storeText" xml:space="preserve">
+    <value>Wear the trend, carry the culture</value>
+  </data>
+  <data name="home.app" xml:space="preserve">
+    <value>Download the radio app</value>
+  </data>
+  <data name="home.appleSmall" xml:space="preserve">
+    <value>Download on the</value>
+  </data>
+  <data name="home.googleSmall" xml:space="preserve">
+    <value>Get it on</value>
+  </data>
+  <data name="home.market" xml:space="preserve">
+    <value>Marketplace</value>
+  </data>
+  <data name="home.marketText" xml:space="preserve">
+    <value>Shop partner stores from the Kreyol world</value>
+  </data>
+  <data name="home.join" xml:space="preserve">
+    <value>Sign in or join free</value>
+  </data>
+  <data name="home.joinText" xml:space="preserve">
+    <value>Your community and culture</value>
+  </data>
 </root>
