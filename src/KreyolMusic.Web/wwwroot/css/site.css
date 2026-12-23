@@ -124,6 +124,45 @@ h3 { font-size: var(--text-lg); }
 .menu li a:hover, .menu li a[aria-current="true"] { background: var(--color-surface-soft); }
 .lang-menu ul { right: 0; }
 .nav-toggle { display: none; }
+/* Desktop header: plain text links with a red underline for the current section, tools on the right. */
+@media (min-width: 761px) {
+  .site-header { background: #fffffff5; box-shadow: 0 1px 0 var(--color-border), 0 6px 20px -16px #101a5940; border-bottom: 0; }
+  .header-row { flex-wrap: nowrap; min-height: 68px; padding: 0; gap: var(--space-5); }
+  .brand img { width: 46px; }
+  #main-nav { flex-wrap: nowrap; gap: 2px; align-self: stretch; }
+  #main-nav > a, #main-nav .menu summary, .lang-menu summary {
+    background: none; border-radius: 0; padding: 0 11px; font-size: 14.5px; font-weight: 600; letter-spacing: 0; white-space: nowrap;
+    color: var(--color-primary); display: inline-flex; align-items: center; gap: 6px; height: 100%; position: relative; }
+  #main-nav > a, #main-nav .menu, #main-nav .menu summary { height: 100%; }
+  #main-nav .menu { display: flex; }
+  #main-nav > a::after, #main-nav .menu summary::before {
+    content: ""; position: absolute; left: 11px; right: 11px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+    background: var(--color-secondary); transform: scaleX(0); transition: transform var(--duration-fast); }
+  #main-nav > a:hover, #main-nav .menu summary:hover, .lang-menu summary:hover { background: none; color: var(--color-secondary); }
+  #main-nav > a[aria-current="page"] { background: none; color: var(--color-primary); }
+  #main-nav > a[aria-current="page"]::after, #main-nav > a:hover::after { transform: scaleX(1); }
+  #main-nav > a:hover::after { background: #d8010055; }
+  #main-nav > a[aria-current="page"]:hover::after { background: var(--color-secondary); }
+  .menu summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.6px 1.6px 0;
+    transform: translateY(-2px) rotate(45deg); margin-left: 2px; }
+  #main-nav .menu ul { top: 100%; margin-top: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); }
+  /* Search, sign in and language sit apart on the right. */
+  #main-nav > .nav-search { margin-left: auto; padding: 0 10px; }
+  #main-nav > .nav-search::after { display: none; }
+  #main-nav > .nav-cta { align-self: center; height: auto; margin-left: 6px; padding: 8px 16px; border-radius: var(--radius-pill);
+    background: var(--color-primary); color: #fff; font-size: 14px; }
+  #main-nav > .nav-cta:hover { background: var(--color-primary-hover); color: #fff; }
+  #main-nav > .nav-cta::after { display: none; }
+  #main-nav > .nav-cta[aria-current="page"] { background: var(--color-primary); color: #fff; }
+  .lang-menu { align-self: stretch; display: flex; border-left: 1px solid var(--color-border); padding-left: var(--space-3); }
+  .lang-menu summary { font-size: 13.5px; color: var(--color-text-muted); padding: 0 4px; }
+  .lang-menu ul { top: 100%; margin-top: 0; }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  .header-row { gap: var(--space-3); }
+  #main-nav > a, #main-nav .menu summary { padding: 0 7px; font-size: 13.5px; }
+  #main-nav > a::after, #main-nav .menu summary::before { left: 7px; right: 7px; }
+}
 /* Inside a culture: its name and its own menu, in a slim bar under the main header. */
 .culture-bar { border-top: 1px solid var(--color-border); background: var(--color-surface-soft); }
 .culture-bar-row { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; }
@@ -410,7 +449,7 @@ a.button.secondary:hover { background: #e2e7f8; color: var(--color-primary); }
 /* Site search */
 .nav-search { display: inline-flex; align-items: center; gap: 6px; }
 .nav-search svg { flex: none; }
-@media (min-width: 900px) { .nav-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (min-width: 761px) { .nav-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .search-page h2 .count { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-text-muted); letter-spacing: 0; margin-left: var(--space-2); }
 .search-page .more { margin: var(--space-3) 0 var(--space-6); font-weight: 600; }
 .search-browse { display: flex; flex-wrap: wrap; gap: var(--space-4); }
