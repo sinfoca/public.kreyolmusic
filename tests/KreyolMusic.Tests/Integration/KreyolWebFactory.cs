@@ -49,6 +49,12 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
 {
     public static string? ConnectionString => Environment.GetEnvironmentVariable("KREYOL_TEST_DB");
 
+    // Every test class starts its own copy of the site, and each copy watches its files with inotify.
+    // Linux allows 128 inotify instances per user by default, which the suite can run past
+    // ("The configured user limit (128) on the number of inotify instances has been reached").
+    // Polling uses none, and tests never edit files while running.
+    static KreyolWebFactory() => Environment.SetEnvironmentVariable("DOTNET_USE_POLLING_FILE_WATCHER", "true");
+
     public CapturingEmailSender Email { get; } = new();
     public FakeRadioStatus Radio { get; } = new();
     public FakeTimeProvider Time { get; } = new(new DateTimeOffset(2026, 12, 21, 12, 0, 0, TimeSpan.Zero));
