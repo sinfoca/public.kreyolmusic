@@ -23,7 +23,7 @@ public static class JsonLd
         ["@id"] = OrgId,
         ["name"] = "Kreyol Music",
         ["url"] = "https://kreyolmusic.com",
-        ["sameAs"] = new[] { "https://www.youtube.com/c/KreyolMusic" },
+        ["sameAs"] = AboutContent.OfficialSocial.Select(x => x.Url).ToArray(),
     }, Options);
 
     public static string RadioStation(string siteBaseUrl, string path, string name, string description) =>

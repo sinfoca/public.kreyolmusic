@@ -1309,4 +1309,8 @@
     <value>Kominote ou ak kilti ou</value>
     <comment>Your community and culture</comment>
   </data>
+  <data name="home.follow" xml:space="preserve">
+    <value>Swiv nou</value>
+    <comment>Follow us</comment>
+  </data>
 </root>

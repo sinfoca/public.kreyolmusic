@@ -983,4 +983,7 @@
   <data name="home.joinText" xml:space="preserve">
     <value>Your community and culture</value>
   </data>
+  <data name="home.follow" xml:space="preserve">
+    <value>Follow us</value>
+  </data>
 </root>

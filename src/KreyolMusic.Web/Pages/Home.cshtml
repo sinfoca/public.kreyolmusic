@@ -63,6 +63,18 @@
     }
 
     <aside class="home-cards" aria-label="@Model.T("home.cards")">
+        <nav class="home-card card-social" aria-label="@Model.T("home.follow")">
+            <span class="social-title">@Model.T("home.follow")</span>
+            <span class="social-icons">
+                @foreach (var (name, url) in AboutContent.OfficialSocial)
+                {
+                    <a class="social-@name.ToLowerInvariant()" href="@url" rel="noopener me" target="_blank" title="@name">
+                        <partial name="_SocialIcon" model="name" />
+                        <span class="visually-hidden">@name</span>
+                    </a>
+                }
+            </span>
+        </nav>
         <a class="home-card card-store" href="@Shop.Url">
             <span class="card-text">
                 <strong>@Model.T("home.store") →</strong>
