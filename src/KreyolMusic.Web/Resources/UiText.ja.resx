@@ -1373,4 +1373,44 @@
     <value>共演 1 曲</value>
     <comment>1 song together</comment>
   </data>
+  <data name="artists.follow" xml:space="preserve">
+    <value>フォロー</value>
+    <comment>Follow</comment>
+  </data>
+  <data name="artists.following" xml:space="preserve">
+    <value>フォロー中</value>
+    <comment>Following</comment>
+  </data>
+  <data name="artists.follower" xml:space="preserve">
+    <value>フォロワー 1 人</value>
+    <comment>1 follower</comment>
+  </data>
+  <data name="artists.followers" xml:space="preserve">
+    <value>フォロワー {0} 人</value>
+    <comment>{0} followers</comment>
+  </data>
+  <data name="artists.followNeedsProfile" xml:space="preserve">
+    <value>アーティストをフォローするにはファンプロフィールを完成させてください。</value>
+    <comment>Finish your fan profile to follow artists.</comment>
+  </data>
+  <data name="artists.inTheNews" xml:space="preserve">
+    <value>ニュース</value>
+    <comment>In the news</comment>
+  </data>
+  <data name="artists.moreNews" xml:space="preserve">
+    <value>その他のニュース</value>
+    <comment>More news</comment>
+  </data>
+  <data name="account.following" xml:space="preserve">
+    <value>フォロー中のアーティスト</value>
+    <comment>Artists you follow</comment>
+  </data>
+  <data name="account.followingNone" xml:space="preserve">
+    <value>まだアーティストをフォローしていません。</value>
+    <comment>You don’t follow any artist yet.</comment>
+  </data>
+  <data name="account.findArtists" xml:space="preserve">
+    <value>アーティストを探す</value>
+    <comment>Find artists</comment>
+  </data>
 </root>

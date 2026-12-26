@@ -1,5 +1,6 @@
 using Ganss.Xss;
 using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Follow;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
@@ -9,8 +10,18 @@ namespace KreyolMusic.Web.Pages.Artists;
 /// <summary>/{lang}/artists/{id}/{slug}. A wrong or missing slug, or the legacy /artists/{id},
 /// gets a 301 to the canonical address.</summary>
 public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, HtmlSanitizer sanitizer,
-    StorageOptions storage, ReleaseCatalog catalog) : SitePageModel
+    StorageOptions storage, ReleaseCatalog catalog, IFollowRepository follows, IContentRepository content) : SitePageModel
 {
+
+    /// <summary>Names shorter than this match too many unrelated stories to search the news for.</summary>
+    public const int MinNewsNameLength = 4;
+
+    public FollowState Follow { get; private set; } = new(0, false);
+    public IReadOnlyList<ArticleSummary> News { get; private set; } = [];
+    public IReadOnlyList<Site> Sites { get; private set; } = [];
+    public string? Flash { get; private set; }
+
+
     /// <summary>Albums shown before the rest fold away.</summary>
     public const int AlbumsShown = 6;
 
@@ -109,6 +120,14 @@ public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, 
         SafeBio = string.IsNullOrWhiteSpace(TextSummary.StripTags(bio)) ? null : bio;
 
         ShareUrl = SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath);
+        Flash = TempData[FollowModel.FlashKey] as string;
+        Follow = await follows.GetStateAsync(User.MemberId(), artist.ArtistId, ct);
+        var name = artist.Name.Trim();
+        if (name.Length >= MinNewsNameLength)
+        {
+            News = (await content.GetNewsPageAsync(new NewsListQuery(SiteUrls.GlobalSiteId, urlLang, PageSize: 4, Search: name), ct)).Items;
+            if (News.Count > 0) Sites = await sites.AllAsync(ct);
+        }
         var description = TextSummary.Describe(null, SafeBio)
                           ?? T("artists.description", artist.Name, Site?.Name.Trim() ?? "Kreyol Music");
         var image = MediaUrls.Resolve(storage, artist.ImagePath);

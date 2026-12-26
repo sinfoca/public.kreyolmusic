@@ -789,3 +789,11 @@ a.card-store:hover { color: var(--color-accent-ink); }
   font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
 .collab-name { font-family: var(--font-display); font-weight: 700; color: var(--color-primary); line-height: 1.15; }
 .collab-count { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* ---- Artist follow + news ---------------------------------------------------- */
+.follow-form { display: inline-flex; align-items: center; gap: .6rem; margin: 0; }
+.follow-form .follow-btn { border-radius: 999px; padding: .45rem 1rem; font-weight: 600; margin: 0; }
+.follow-form .follow-btn.following { background: #fff; color: var(--ink, #111); border: 1px solid #ccc; }
+.follow-count { color: #666; font-size: .9rem; }
+.artist-news { margin-top: 1.5rem; }
+.following-list { margin: 1.25rem 0; }

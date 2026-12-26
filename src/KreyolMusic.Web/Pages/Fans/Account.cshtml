@@ -11,6 +11,22 @@
         <dt>@Model.T("account.community")</dt><dd>@(Model.Site?.Name ?? "—")</dd>
     </dl>
     <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a></p>
+    <section class="following-list">
+        <h2>@Model.T("account.following")</h2>
+        @if (Model.Following.Count == 0)
+        {
+            <p class="muted">@Model.T("account.followingNone") <a href="@SiteUrls.Artists(Model.Lang)">@Model.T("account.findArtists")</a></p>
+        }
+        else
+        {
+            <ul class="collab-list">
+                @foreach (var f in Model.Following)
+                {
+                    <li><a href="@SiteUrls.Artist(Model.Lang, f.ArtistId, f.Slug)">@f.Name</a></li>
+                }
+            </ul>
+        }
+    </section>
     <form method="post" action="@SiteUrls.SignOut(Model.Lang)" asp-antiforgery="true" class="inline">
         <button type="submit">@Model.T("account.signout")</button>
     </form>

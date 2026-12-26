@@ -9,8 +9,10 @@ namespace KreyolMusic.Web.Pages.Fans;
 
 /// <summary>The fan's portal home. More sections (followed artists, saved stories) come later.</summary>
 [Authorize]
-public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies cookies) : SitePageModel
+public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies cookies,
+    KreyolMusic.Core.Follow.IFollowRepository follows) : SitePageModel
 {
+    public IReadOnlyList<KreyolMusic.Core.Follow.FollowedArtist> Following { get; private set; } = [];
     public Member Member { get; private set; } = null!;
     public Site? Site { get; private set; }
 
@@ -26,6 +28,7 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
 
         Member = member;
         Site = member.SiteId is { } s ? await sites.FindAsync(s, ct) : null;
+        Following = await follows.MineAsync(member.MemberId, ct);
         Meta = new PageMeta { Title = T("account.title") + " | Kreyol Music", CanonicalPath = SiteUrls.Account(Lang), NoIndex = true };
         return Page();
     }
