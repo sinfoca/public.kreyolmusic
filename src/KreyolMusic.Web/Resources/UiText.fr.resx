@@ -1028,4 +1028,34 @@
   <data name="artists.sharedSong" xml:space="preserve">
     <value>1 chanson ensemble</value>
   </data>
+  <data name="artists.follow" xml:space="preserve">
+    <value>Suivre</value>
+  </data>
+  <data name="artists.following" xml:space="preserve">
+    <value>Abonné</value>
+  </data>
+  <data name="artists.follower" xml:space="preserve">
+    <value>1 abonné</value>
+  </data>
+  <data name="artists.followers" xml:space="preserve">
+    <value>{0} abonnés</value>
+  </data>
+  <data name="artists.followNeedsProfile" xml:space="preserve">
+    <value>Terminez votre profil de fan pour suivre des artistes.</value>
+  </data>
+  <data name="artists.inTheNews" xml:space="preserve">
+    <value>Dans l’actualité</value>
+  </data>
+  <data name="artists.moreNews" xml:space="preserve">
+    <value>Plus d’actualités</value>
+  </data>
+  <data name="account.following" xml:space="preserve">
+    <value>Artistes que vous suivez</value>
+  </data>
+  <data name="account.followingNone" xml:space="preserve">
+    <value>Vous ne suivez encore aucun artiste.</value>
+  </data>
+  <data name="account.findArtists" xml:space="preserve">
+    <value>Trouver des artistes</value>
+  </data>
 </root>

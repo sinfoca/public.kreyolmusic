@@ -1373,4 +1373,44 @@
     <value>1 música juntos</value>
     <comment>1 song together</comment>
   </data>
+  <data name="artists.follow" xml:space="preserve">
+    <value>Seguir</value>
+    <comment>Follow</comment>
+  </data>
+  <data name="artists.following" xml:space="preserve">
+    <value>Seguindo</value>
+    <comment>Following</comment>
+  </data>
+  <data name="artists.follower" xml:space="preserve">
+    <value>1 seguidor</value>
+    <comment>1 follower</comment>
+  </data>
+  <data name="artists.followers" xml:space="preserve">
+    <value>{0} seguidores</value>
+    <comment>{0} followers</comment>
+  </data>
+  <data name="artists.followNeedsProfile" xml:space="preserve">
+    <value>Conclua seu perfil de fã para seguir artistas.</value>
+    <comment>Finish your fan profile to follow artists.</comment>
+  </data>
+  <data name="artists.inTheNews" xml:space="preserve">
+    <value>Nas notícias</value>
+    <comment>In the news</comment>
+  </data>
+  <data name="artists.moreNews" xml:space="preserve">
+    <value>Mais notícias</value>
+    <comment>More news</comment>
+  </data>
+  <data name="account.following" xml:space="preserve">
+    <value>Artistas que você segue</value>
+    <comment>Artists you follow</comment>
+  </data>
+  <data name="account.followingNone" xml:space="preserve">
+    <value>Você ainda não segue nenhum artista.</value>
+    <comment>You don’t follow any artist yet.</comment>
+  </data>
+  <data name="account.findArtists" xml:space="preserve">
+    <value>Encontrar artistas</value>
+    <comment>Find artists</comment>
+  </data>
 </root>

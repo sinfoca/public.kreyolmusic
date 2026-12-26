@@ -62,6 +62,7 @@ builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();
 builder.Services.AddSingleton<IContributorRepository, NpgsqlContributorRepository>();
 builder.Services.AddSingleton<ICultureRepository, NpgsqlCultureRepository>();
 builder.Services.AddSingleton<IStoreRepository, NpgsqlStoreRepository>();
+builder.Services.AddSingleton<KreyolMusic.Core.Follow.IFollowRepository, KreyolMusic.Core.Follow.NpgsqlFollowRepository>();
 builder.Services.AddScoped<MarketService>();
 builder.Services.AddHttpClient<IRadioStatusSource, ShoutcastStatusSource>(c => c.Timeout = TimeSpan.FromSeconds(4));
 

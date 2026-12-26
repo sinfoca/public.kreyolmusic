@@ -42,6 +42,7 @@ public static class SiteUrls
         return roleId is null ? path : path + $"/type/{roleId}";
     }
     public static string Artist(string lang, int artistId, string slug) => $"/{lang}/artists/{artistId}/{slug}";
+    public static string ArtistFollow(string lang, int artistId) => $"/{lang}/artists/{artistId}/follow";
 
     public static string Music(string lang) => $"/{lang}/music";
     public static string Label(string lang, int labelId, string slug) => $"/{lang}/music/labels/{labelId}/{slug}";

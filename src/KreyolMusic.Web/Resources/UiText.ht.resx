@@ -1373,4 +1373,44 @@
     <value>1 chante ansanm</value>
     <comment>1 song together</comment>
   </data>
+  <data name="artists.follow" xml:space="preserve">
+    <value>Swiv</value>
+    <comment>Follow</comment>
+  </data>
+  <data name="artists.following" xml:space="preserve">
+    <value>W ap swiv</value>
+    <comment>Following</comment>
+  </data>
+  <data name="artists.follower" xml:space="preserve">
+    <value>1 fanatik</value>
+    <comment>1 follower</comment>
+  </data>
+  <data name="artists.followers" xml:space="preserve">
+    <value>{0} fanatik</value>
+    <comment>{0} followers</comment>
+  </data>
+  <data name="artists.followNeedsProfile" xml:space="preserve">
+    <value>Fini pwofil fanatik ou pou w ka swiv atis yo.</value>
+    <comment>Finish your fan profile to follow artists.</comment>
+  </data>
+  <data name="artists.inTheNews" xml:space="preserve">
+    <value>Nan nouvèl yo</value>
+    <comment>In the news</comment>
+  </data>
+  <data name="artists.moreNews" xml:space="preserve">
+    <value>Plis nouvèl</value>
+    <comment>More news</comment>
+  </data>
+  <data name="account.following" xml:space="preserve">
+    <value>Atis ou swiv</value>
+    <comment>Artists you follow</comment>
+  </data>
+  <data name="account.followingNone" xml:space="preserve">
+    <value>Ou poko swiv okenn atis.</value>
+    <comment>You don’t follow any artist yet.</comment>
+  </data>
+  <data name="account.findArtists" xml:space="preserve">
+    <value>Jwenn atis</value>
+    <comment>Find artists</comment>
+  </data>
 </root>

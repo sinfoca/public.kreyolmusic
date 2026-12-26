@@ -46,7 +46,19 @@
                     }
                 </p>
             }
-            <div class="artist-actions">
+            <div class="artist-actions" id="follow">
+                <form method="post" action="@SiteUrls.ArtistFollow(lang, a.ArtistId)" asp-antiforgery="true" class="follow-form">
+                    <input type="hidden" name="follow" value="@(Model.Follow.Following ? "false" : "true")" />
+                    @if (Model.Follow.Following)
+                    {
+                        <button type="submit" class="secondary follow-btn following" aria-pressed="true">✓ @Model.T("artists.following")</button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="follow-btn" aria-pressed="false">+ @Model.T("artists.follow")</button>
+                    }
+                    <span class="follow-count">@(Model.Follow.Followers == 1 ? Model.T("artists.follower") : Model.T("artists.followers", Model.Follow.Followers))</span>
+                </form>
                 @if (Model.PlayUrl is not null)
                 {
                     <a class="button play-latest" href="@Model.PlayUrl"><span aria-hidden="true">▶</span> @Model.T("artists.playLatest")</a>
@@ -63,6 +75,7 @@
                     </span>
                 }
             </div>
+            @if (Model.Flash is not null) { <p class="notice">@Model.Flash</p> }
             <partial name="_Share" model='(Model.ShareUrl, a.Name + " | Kreyol Music", lang)' />
         </div>
     </header>
@@ -105,6 +118,15 @@
             }
         </section>
     }
+    @if (Model.News.Count > 0)
+    {
+        <section class="artist-news">
+            <h2>@Model.T("artists.inTheNews")</h2>
+            <partial name="_ArticleList" model="(Model.News, lang, Model.Sites)" />
+            <p><a href="@SiteUrls.NewsList(lang)?q=@Uri.EscapeDataString(a.Name.Trim())">@Model.T("artists.moreNews") →</a></p>
+        </section>
+    }
+
     @if (Model.Collaborators.Count > 0)
     {
         <section class="collaborators">

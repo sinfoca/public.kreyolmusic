@@ -1373,4 +1373,44 @@
     <value>合作 1 首</value>
     <comment>1 song together</comment>
   </data>
+  <data name="artists.follow" xml:space="preserve">
+    <value>关注</value>
+    <comment>Follow</comment>
+  </data>
+  <data name="artists.following" xml:space="preserve">
+    <value>已关注</value>
+    <comment>Following</comment>
+  </data>
+  <data name="artists.follower" xml:space="preserve">
+    <value>1 位关注者</value>
+    <comment>1 follower</comment>
+  </data>
+  <data name="artists.followers" xml:space="preserve">
+    <value>{0} 位关注者</value>
+    <comment>{0} followers</comment>
+  </data>
+  <data name="artists.followNeedsProfile" xml:space="preserve">
+    <value>完成粉丝资料后即可关注艺人。</value>
+    <comment>Finish your fan profile to follow artists.</comment>
+  </data>
+  <data name="artists.inTheNews" xml:space="preserve">
+    <value>相关新闻</value>
+    <comment>In the news</comment>
+  </data>
+  <data name="artists.moreNews" xml:space="preserve">
+    <value>更多新闻</value>
+    <comment>More news</comment>
+  </data>
+  <data name="account.following" xml:space="preserve">
+    <value>你关注的艺人</value>
+    <comment>Artists you follow</comment>
+  </data>
+  <data name="account.followingNone" xml:space="preserve">
+    <value>你还没有关注任何艺人。</value>
+    <comment>You don’t follow any artist yet.</comment>
+  </data>
+  <data name="account.findArtists" xml:space="preserve">
+    <value>寻找艺人</value>
+    <comment>Find artists</comment>
+  </data>
 </root>
