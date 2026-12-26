@@ -1345,4 +1345,32 @@
     <value>其他发行</value>
     <comment>Other releases</comment>
   </data>
+  <data name="artists.playLatest" xml:space="preserve">
+    <value>播放最新歌曲</value>
+    <comment>Play the latest song</comment>
+  </data>
+  <data name="artists.collaborators" xml:space="preserve">
+    <value>合作艺人</value>
+    <comment>Collaborations</comment>
+  </data>
+  <data name="artists.sharedSongs" xml:space="preserve">
+    <value>合作 {0} 首</value>
+    <comment>{0} songs together</comment>
+  </data>
+  <data name="share.title" xml:space="preserve">
+    <value>分享</value>
+    <comment>Share</comment>
+  </data>
+  <data name="share.copy" xml:space="preserve">
+    <value>复制链接</value>
+    <comment>Copy link</comment>
+  </data>
+  <data name="share.copied" xml:space="preserve">
+    <value>链接已复制</value>
+    <comment>Link copied</comment>
+  </data>
+  <data name="artists.sharedSong" xml:space="preserve">
+    <value>合作 1 首</value>
+    <comment>1 song together</comment>
+  </data>
 </root>

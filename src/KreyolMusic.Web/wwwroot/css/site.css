@@ -765,3 +765,27 @@ a.card-store:hover { color: var(--color-accent-ink); }
   .album-cover img, .album-cover .initials { width: 84px; height: 84px; }
   .disc-group-title { margin-top: var(--space-5); }
 }
+
+/* ---- Artist page extras: facts, play button, social icons, share bar, collaborators --------- */
+.artist-facts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: var(--space-3) 0 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.artist-facts span + span::before { content: "·"; margin-right: 14px; color: var(--color-border-strong); }
+.artist-facts a { color: var(--color-text-muted); }
+.artist-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+.artist-actions .play-latest { display: inline-flex; align-items: center; gap: 8px; margin: 0; background: var(--color-secondary); color: #fff; }
+.artist-actions .play-latest:hover { background: var(--color-secondary-hover); color: #fff; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-4); }
+.share-label { font-family: var(--font-display); font-weight: 700; font-size: var(--text-sm); color: var(--color-text-muted); margin-right: 2px; }
+.share a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; transition: transform var(--duration-fast); }
+.share a:hover { transform: translateY(-2px); }
+.share svg { width: 30px; height: 30px; }
+.share-copy { margin: 0; padding: 6px 14px; min-height: 36px; font-size: var(--text-sm); background: var(--color-surface); color: var(--color-primary);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); }
+.collaborators { margin-top: var(--space-7); }
+.collab-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+.collab-list a { display: grid; justify-items: center; gap: 4px; text-align: center; padding: var(--space-3); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md); text-decoration: none; height: 100%; }
+.collab-list a:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-soft); }
+.collab-avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--color-surface-strong); color: #fff;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+.collab-name { font-family: var(--font-display); font-weight: 700; color: var(--color-primary); line-height: 1.15; }
+.collab-count { font-size: var(--text-xs); color: var(--color-text-muted); }

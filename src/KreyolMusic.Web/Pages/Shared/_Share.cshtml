@@ -1,0 +1,12 @@
+@model (string Url, string Title, string Lang)
+@{
+    var u = Uri.EscapeDataString(Model.Url);
+    var t = Uri.EscapeDataString(Model.Title);
+}
+<div class="share" aria-label="@UiText.Get(Model.Lang, "share.title")">
+    <span class="share-label">@UiText.Get(Model.Lang, "share.title")</span>
+    <a class="social-whatsapp" href="https://wa.me/?text=@(t)%20@(u)" rel="noopener" target="_blank" title="WhatsApp"><partial name="_SocialIcon" model="@("WhatsApp")" /><span class="visually-hidden">WhatsApp</span></a>
+    <a class="social-facebook" href="https://www.facebook.com/sharer/sharer.php?u=@u" rel="noopener" target="_blank" title="Facebook"><partial name="_SocialIcon" model="@("Facebook")" /><span class="visually-hidden">Facebook</span></a>
+    <a class="social-x" href="https://x.com/intent/post?url=@(u)&amp;text=@t" rel="noopener" target="_blank" title="X"><partial name="_SocialIcon" model="@("X")" /><span class="visually-hidden">X</span></a>
+    <button type="button" class="share-copy" data-url="@Model.Url" data-copied="@UiText.Get(Model.Lang, "share.copied")" hidden>@UiText.Get(Model.Lang, "share.copy")</button>
+</div>

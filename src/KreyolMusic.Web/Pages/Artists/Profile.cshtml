@@ -35,15 +35,35 @@
                 }
             </p>
             @if (!string.IsNullOrWhiteSpace(a.Position)) { <p class="position">@a.Position</p> }
-            @if (a.Links.Count > 0)
+            @if (Model.Albums.Count > 0)
             {
-                <p class="artist-links" aria-label="@Model.T("artists.links")">
-                    @foreach (var (name, url) in a.Links)
+                <p class="artist-facts">
+                    <span>@Model.T("artists.discographyCount", Model.Albums.Count, a.Songs.Count)</span>
+                    @if (Model.Years is { } y) { <span>@(y.First == y.Last ? y.First.ToString() : $"{y.First}–{y.Last}")</span> }
+                    @if (Model.Labels.Count > 0)
                     {
-                        <a href="@url" rel="noopener noreferrer" target="_blank">@name</a>
+                        <span>@for (var i = 0; i < Model.Labels.Count; i++) { var l = Model.Labels[i]; <a href="@SiteUrls.Label(lang, l.LabelId, l.Slug)">@l.Name</a>if (i < Model.Labels.Count - 1) {<text>, </text>} }</span>
                     }
                 </p>
             }
+            <div class="artist-actions">
+                @if (Model.PlayUrl is not null)
+                {
+                    <a class="button play-latest" href="@Model.PlayUrl"><span aria-hidden="true">▶</span> @Model.T("artists.playLatest")</a>
+                }
+                @if (a.Links.Count > 0)
+                {
+                    <span class="social-icons artist-social" aria-label="@Model.T("artists.links")">
+                        @foreach (var (name, url) in a.Links)
+                        {
+                            <a class="social-@name.ToLowerInvariant().Replace(" ", "-")" href="@url" rel="noopener noreferrer" target="_blank" title="@name">
+                                <partial name="_SocialIcon" model="name" /><span class="visually-hidden">@name</span>
+                            </a>
+                        }
+                    </span>
+                }
+            </div>
+            <partial name="_Share" model='(Model.ShareUrl, a.Name + " | Kreyol Music", lang)' />
         </div>
     </header>
 
@@ -85,5 +105,27 @@
             }
         </section>
     }
+    @if (Model.Collaborators.Count > 0)
+    {
+        <section class="collaborators">
+            <h2>@Model.T("artists.collaborators")</h2>
+            <ul class="collab-list">
+                @foreach (var c in Model.Collaborators)
+                {
+                    <li>
+                        <a href="@SiteUrls.Artist(lang, c.ArtistId, c.Slug)">
+                            <span class="collab-avatar" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(c.Name)</span>
+                            <span class="collab-name">@c.Name</span>
+                            <span class="collab-count">@(c.SharedTracks == 1 ? Model.T("artists.sharedSong") : Model.T("artists.sharedSongs", c.SharedTracks))</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
 </article>
 <p><a href="@SiteUrls.Artists(lang, Model.Site?.SiteId ?? 0)">← @Model.T("artists.back")</a></p>
+
+@section Scripts {
+    <script src="~/js/share.js" asp-append-version="true" defer></script>
+}
