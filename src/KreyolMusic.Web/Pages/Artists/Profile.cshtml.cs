@@ -17,6 +17,27 @@ public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, 
     /// <summary>The artist's songs grouped by album (cover, label, year), newest first.</summary>
     public IReadOnlyList<DiscographyAlbum> Albums { get; private set; } = [];
 
+    public IReadOnlyList<Collaborator> Collaborators { get; private set; } = [];
+
+    /// <summary>Absolute address of this profile, for the share buttons.</summary>
+    public string ShareUrl { get; private set; } = "";
+
+    /// <summary>The newest album's first song by this artist, for the Play button.</summary>
+    public string? PlayUrl => Albums.Count == 0 ? null
+        : SiteUrls.Release(Lang, Albums[0].ReleaseId, Albums[0].Slug, Albums[0].Tracks[0].TrackNumber) + "#player";
+
+    public (int First, int Last)? Years
+    {
+        get
+        {
+            var years = Albums.Where(a => a.ReleaseDate is not null).Select(a => a.ReleaseDate!.Value.Year).ToList();
+            return years.Count == 0 ? null : (years.Min(), years.Max());
+        }
+    }
+
+    public IReadOnlyList<Label> Labels => Albums.Where(a => a.Label is not null).Select(a => a.Label!)
+        .DistinctBy(l => l.LabelId).ToList();
+
     /// <summary>?by=label groups the albums by label instead of by year.</summary>
     public bool ByLabel { get; private set; }
 
@@ -79,10 +100,15 @@ public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, 
         {
             Albums = Discography.Build(artist.Songs, await catalog.GetAsync(ct));
             GroupAlbums();
+            var releases = new Dictionary<long, Release>();
+            foreach (var al in Albums.Take(Discography.CollaboratorAlbums))
+                if (await catalog.GetReleaseAsync(al.ReleaseId, ct) is { } rel) releases[al.ReleaseId] = rel;
+            Collaborators = Discography.Collaborators(artist.ArtistId, Albums, releases);
         }
         var bio = artist.BioHtml is null ? null : sanitizer.Sanitize(artist.BioHtml);
         SafeBio = string.IsNullOrWhiteSpace(TextSummary.StripTags(bio)) ? null : bio;
 
+        ShareUrl = SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath);
         var description = TextSummary.Describe(null, SafeBio)
                           ?? T("artists.description", artist.Name, Site?.Name.Trim() ?? "Kreyol Music");
         var image = MediaUrls.Resolve(storage, artist.ImagePath);

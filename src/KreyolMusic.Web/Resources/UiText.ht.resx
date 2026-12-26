@@ -1345,4 +1345,32 @@
     <value>Lòt pwodiksyon</value>
     <comment>Other releases</comment>
   </data>
+  <data name="artists.playLatest" xml:space="preserve">
+    <value>Jwe dènye chante a</value>
+    <comment>Play the latest song</comment>
+  </data>
+  <data name="artists.collaborators" xml:space="preserve">
+    <value>Kolaborasyon</value>
+    <comment>Collaborations</comment>
+  </data>
+  <data name="artists.sharedSongs" xml:space="preserve">
+    <value>{0} chante ansanm</value>
+    <comment>{0} songs together</comment>
+  </data>
+  <data name="share.title" xml:space="preserve">
+    <value>Pataje</value>
+    <comment>Share</comment>
+  </data>
+  <data name="share.copy" xml:space="preserve">
+    <value>Kopye lyen an</value>
+    <comment>Copy link</comment>
+  </data>
+  <data name="share.copied" xml:space="preserve">
+    <value>Lyen an kopye</value>
+    <comment>Link copied</comment>
+  </data>
+  <data name="artists.sharedSong" xml:space="preserve">
+    <value>1 chante ansanm</value>
+    <comment>1 song together</comment>
+  </data>
 </root>

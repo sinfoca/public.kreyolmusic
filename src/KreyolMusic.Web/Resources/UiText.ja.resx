@@ -1345,4 +1345,32 @@
     <value>その他のリリース</value>
     <comment>Other releases</comment>
   </data>
+  <data name="artists.playLatest" xml:space="preserve">
+    <value>最新曲を再生</value>
+    <comment>Play the latest song</comment>
+  </data>
+  <data name="artists.collaborators" xml:space="preserve">
+    <value>コラボレーション</value>
+    <comment>Collaborations</comment>
+  </data>
+  <data name="artists.sharedSongs" xml:space="preserve">
+    <value>共演 {0} 曲</value>
+    <comment>{0} songs together</comment>
+  </data>
+  <data name="share.title" xml:space="preserve">
+    <value>シェア</value>
+    <comment>Share</comment>
+  </data>
+  <data name="share.copy" xml:space="preserve">
+    <value>リンクをコピー</value>
+    <comment>Copy link</comment>
+  </data>
+  <data name="share.copied" xml:space="preserve">
+    <value>コピーしました</value>
+    <comment>Link copied</comment>
+  </data>
+  <data name="artists.sharedSong" xml:space="preserve">
+    <value>共演 1 曲</value>
+    <comment>1 song together</comment>
+  </data>
 </root>

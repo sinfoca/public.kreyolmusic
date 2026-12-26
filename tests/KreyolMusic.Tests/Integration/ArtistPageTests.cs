@@ -136,6 +136,25 @@ public sealed class ArtistPageTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task Profile_has_facts_play_button_share_bar_and_collaborators()
+    {
+        var html = await Html(DugG);
+        Assert.Contains("<span>2 albums · 3 songs</span>", html);
+        Assert.Contains("<span>2022–2024</span>", html);
+        // Play starts the newest album's first song by this artist.
+        Assert.Contains("class=\"button play-latest\" href=\"/en/music/releases/127/kreyol-music-25th-year-vol-2?track=1#player\"", html);
+        // Social links as brand icons.
+        Assert.Contains("class=\"social-instagram\" href=\"https://www.instagram.com/dugg\"", html);
+        // Share bar with the absolute address.
+        Assert.Contains("https://wa.me/?text=DUG%20G%20%7C%20Kreyol%20Music%20", html);
+        Assert.Contains("sharer.php?u=" + Uri.EscapeDataString("http://localhost:5162/en/artists/5/dug-g"), html);
+        Assert.Contains("/js/share.js", html);
+        // Collaborators: artists credited on the same tracks.
+        Assert.Contains("<span class=\"collab-name\">DIXIE BAND</span>", html);
+        Assert.Contains("1 song together", html);
+    }
+
+    [DbFact]
     public async Task Discography_can_be_grouped_by_label()
     {
         var html = await Html(DugG + "?by=label");

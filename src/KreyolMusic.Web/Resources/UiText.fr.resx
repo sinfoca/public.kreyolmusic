@@ -1007,4 +1007,25 @@
   <data name="artists.otherLabel" xml:space="preserve">
     <value>Autres sorties</value>
   </data>
+  <data name="artists.playLatest" xml:space="preserve">
+    <value>Écouter la dernière chanson</value>
+  </data>
+  <data name="artists.collaborators" xml:space="preserve">
+    <value>Collaborations</value>
+  </data>
+  <data name="artists.sharedSongs" xml:space="preserve">
+    <value>{0} chansons ensemble</value>
+  </data>
+  <data name="share.title" xml:space="preserve">
+    <value>Partager</value>
+  </data>
+  <data name="share.copy" xml:space="preserve">
+    <value>Copier le lien</value>
+  </data>
+  <data name="share.copied" xml:space="preserve">
+    <value>Lien copié</value>
+  </data>
+  <data name="artists.sharedSong" xml:space="preserve">
+    <value>1 chanson ensemble</value>
+  </data>
 </root>
