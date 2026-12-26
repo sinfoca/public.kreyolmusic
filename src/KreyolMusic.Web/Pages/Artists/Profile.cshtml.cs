@@ -9,10 +9,46 @@ namespace KreyolMusic.Web.Pages.Artists;
 /// <summary>/{lang}/artists/{id}/{slug}. A wrong or missing slug, or the legacy /artists/{id},
 /// gets a 301 to the canonical address.</summary>
 public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, HtmlSanitizer sanitizer,
-    StorageOptions storage) : SitePageModel
+    StorageOptions storage, ReleaseCatalog catalog) : SitePageModel
 {
-    /// <summary>Songs shown before the rest fold away.</summary>
-    public const int SongsShown = 10;
+    /// <summary>Albums shown before the rest fold away.</summary>
+    public const int AlbumsShown = 6;
+
+    /// <summary>The artist's songs grouped by album (cover, label, year), newest first.</summary>
+    public IReadOnlyList<DiscographyAlbum> Albums { get; private set; } = [];
+
+    /// <summary>?by=label groups the albums by label instead of by year.</summary>
+    public bool ByLabel { get; private set; }
+
+    public sealed record AlbumGroup(string Title, IReadOnlyList<DiscographyAlbum> Albums);
+
+    /// <summary>Whole groups until <see cref="AlbumsShown"/> albums are on the page; the rest fold away.</summary>
+    public IReadOnlyList<AlbumGroup> ShownGroups { get; private set; } = [];
+    public IReadOnlyList<AlbumGroup> FoldedGroups { get; private set; } = [];
+
+    public string SortUrl(bool byLabel) =>
+        SiteUrls.Artist(Lang, Artist.ArtistId, Artist.Slug) + (byLabel ? "?by=label" : "") + "#discography";
+
+    private void GroupAlbums()
+    {
+        var other = T("artists.otherLabel");
+        var groups = ByLabel
+            ? Albums.GroupBy(x => x.Label?.Name.Trim() ?? other)
+                .OrderBy(g => g.Key == other).ThenBy(g => g.Key, StringComparer.OrdinalIgnoreCase)
+                .Select(g => new AlbumGroup(g.Key, g.ToList())).ToList()
+            : Albums.GroupBy(x => x.ReleaseDate?.Year.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? T("artists.undated"))
+                .Select(g => new AlbumGroup(g.Key, g.ToList())).ToList();
+        var shown = new List<AlbumGroup>();
+        var count = 0;
+        foreach (var g in groups)
+        {
+            if (count >= AlbumsShown) break;
+            shown.Add(g);
+            count += g.Albums.Count;
+        }
+        ShownGroups = shown;
+        FoldedGroups = groups.Skip(shown.Count).ToList();
+    }
 
     [BindProperty(SupportsGet = true)] public int Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
@@ -38,6 +74,12 @@ public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, 
 
         Artist = artist;
         Site = artist.SiteId > 0 ? await sites.FindAsync(artist.SiteId, ct) : null;
+        ByLabel = Request.Query["by"] == "label";
+        if (artist.Songs.Count > 0)
+        {
+            Albums = Discography.Build(artist.Songs, await catalog.GetAsync(ct));
+            GroupAlbums();
+        }
         var bio = artist.BioHtml is null ? null : sanitizer.Sanitize(artist.BioHtml);
         SafeBio = string.IsNullOrWhiteSpace(TextSummary.StripTags(bio)) ? null : bio;
 

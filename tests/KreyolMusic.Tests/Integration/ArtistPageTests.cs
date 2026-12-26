@@ -119,16 +119,30 @@ public sealed class ArtistPageTests : IAsyncLifetime
         Assert.DoesNotContain(">Spotify<", html);
         Assert.DoesNotContain(">YouTube<", html);
         Assert.Contains(">Website<", html);
-        // Songs: "POU 2022" is on two releases but listed once; pending and removed ones are hidden.
-        Assert.Contains("Songs <span class=\"count\">3</span>", html);
-        Assert.Equal(1, html.Split("<strong>POU 2022</strong>").Length - 1);
-        Assert.Contains("Also on  <a href=\"/en/music/releases/100/pou-2022?track=1#player\">POU 2022</a>", html);
+        // Discography: songs grouped by album (cover, year, label), newest album first.
+        Assert.Contains("Discography <span class=\"count\">2 albums · 3 songs</span>", html);
+        Assert.True(html.IndexOf(">2024</h3>", StringComparison.Ordinal) < html.IndexOf(">2022</h3>", StringComparison.Ordinal));
+        Assert.Contains("covers/127.jpg", html);
+        Assert.Contains("<a href=\"/en/music/labels/1/kreyol-music\">Kreyol Music</a>", html);
+        // "POU 2022" is on both albums, so it appears under each, linking to its own track.
+        Assert.Contains("<li value=\"2\"><a href=\"/en/music/releases/127/kreyol-music-25th-year-vol-2?track=2#player\">POU 2022</a></li>", html);
+        Assert.Contains("<li value=\"1\"><a href=\"/en/music/releases/100/pou-2022?track=1#player\">POU 2022</a></li>", html);
         Assert.DoesNotContain("Unreleased song", html);
         Assert.DoesNotContain("Removed song", html);
         // Person JSON-LD with sameAs links.
         Assert.Contains("\"@type\":\"Person\"", html);
         Assert.Contains(Canonical + DugG + "\"", html);
         Assert.Contains("og:type\" content=\"profile\"", html);
+    }
+
+    [DbFact]
+    public async Task Discography_can_be_grouped_by_label()
+    {
+        var html = await Html(DugG + "?by=label");
+        Assert.Contains("<h3 class=\"disc-group-title\">Kreyol Music</h3>", html);
+        Assert.Contains("aria-current=\"page\">By label</a>", html);
+        // Same page for search engines.
+        Assert.Contains(Canonical + DugG + "\"", html);
     }
 
     [DbFact]

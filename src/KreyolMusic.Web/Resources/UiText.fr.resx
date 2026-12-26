@@ -983,4 +983,28 @@
   <data name="home.follow" xml:space="preserve">
     <value>Suivez-nous</value>
   </data>
+  <data name="artists.discography" xml:space="preserve">
+    <value>Discographie</value>
+  </data>
+  <data name="artists.discographyCount" xml:space="preserve">
+    <value>{0} albums · {1} chansons</value>
+  </data>
+  <data name="artists.sortBy" xml:space="preserve">
+    <value>Trier la discographie</value>
+  </data>
+  <data name="artists.byYear" xml:space="preserve">
+    <value>Par année</value>
+  </data>
+  <data name="artists.byLabel" xml:space="preserve">
+    <value>Par label</value>
+  </data>
+  <data name="artists.moreAlbums" xml:space="preserve">
+    <value>Afficher {0} albums de plus</value>
+  </data>
+  <data name="artists.undated" xml:space="preserve">
+    <value>Sans date</value>
+  </data>
+  <data name="artists.otherLabel" xml:space="preserve">
+    <value>Autres sorties</value>
+  </data>
 </root>

@@ -132,7 +132,7 @@ public sealed class MusicPageTests : IAsyncLifetime
     public async Task Artist_songs_link_to_the_track_on_its_release()
     {
         var html = await Html("/en/artists/5/dug-g");
-        Assert.Contains("href=\"" + Vol2 + "?track=2#player\"><strong>POU 2022</strong>", html);
+        Assert.Contains("href=\"" + Vol2 + "?track=2#player\">POU 2022</a>", html);
         Assert.Contains("href=\"/en/music/releases/100/pou-2022?track=1#player\">POU 2022</a>", html);
     }
 }

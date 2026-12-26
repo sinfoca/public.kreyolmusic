@@ -1313,4 +1313,36 @@
     <value>Swiv nou</value>
     <comment>Follow us</comment>
   </data>
+  <data name="artists.discography" xml:space="preserve">
+    <value>Diskografi</value>
+    <comment>Discography</comment>
+  </data>
+  <data name="artists.discographyCount" xml:space="preserve">
+    <value>{0} albòm · {1} chante</value>
+    <comment>{0} albums · {1} songs</comment>
+  </data>
+  <data name="artists.sortBy" xml:space="preserve">
+    <value>Triye diskografi a</value>
+    <comment>Sort the discography</comment>
+  </data>
+  <data name="artists.byYear" xml:space="preserve">
+    <value>Pa ane</value>
+    <comment>By year</comment>
+  </data>
+  <data name="artists.byLabel" xml:space="preserve">
+    <value>Pa label</value>
+    <comment>By label</comment>
+  </data>
+  <data name="artists.moreAlbums" xml:space="preserve">
+    <value>Montre {0} lòt albòm</value>
+    <comment>Show {0} more albums</comment>
+  </data>
+  <data name="artists.undated" xml:space="preserve">
+    <value>San dat</value>
+    <comment>Undated</comment>
+  </data>
+  <data name="artists.otherLabel" xml:space="preserve">
+    <value>Lòt pwodiksyon</value>
+    <comment>Other releases</comment>
+  </data>
 </root>

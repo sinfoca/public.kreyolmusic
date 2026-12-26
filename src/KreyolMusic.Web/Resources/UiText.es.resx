@@ -1313,4 +1313,36 @@
     <value>Síguenos</value>
     <comment>Follow us</comment>
   </data>
+  <data name="artists.discography" xml:space="preserve">
+    <value>Discografía</value>
+    <comment>Discography</comment>
+  </data>
+  <data name="artists.discographyCount" xml:space="preserve">
+    <value>{0} álbumes · {1} canciones</value>
+    <comment>{0} albums · {1} songs</comment>
+  </data>
+  <data name="artists.sortBy" xml:space="preserve">
+    <value>Ordenar la discografía</value>
+    <comment>Sort the discography</comment>
+  </data>
+  <data name="artists.byYear" xml:space="preserve">
+    <value>Por año</value>
+    <comment>By year</comment>
+  </data>
+  <data name="artists.byLabel" xml:space="preserve">
+    <value>Por sello</value>
+    <comment>By label</comment>
+  </data>
+  <data name="artists.moreAlbums" xml:space="preserve">
+    <value>Mostrar {0} álbumes más</value>
+    <comment>Show {0} more albums</comment>
+  </data>
+  <data name="artists.undated" xml:space="preserve">
+    <value>Sin fecha</value>
+    <comment>Undated</comment>
+  </data>
+  <data name="artists.otherLabel" xml:space="preserve">
+    <value>Otros lanzamientos</value>
+    <comment>Other releases</comment>
+  </data>
 </root>
