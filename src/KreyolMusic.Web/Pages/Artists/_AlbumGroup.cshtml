@@ -1,0 +1,31 @@
+@model (string Title, IReadOnlyList<DiscographyAlbum> Albums, string Lang)
+@inject StorageOptions Storage
+<section class="disc-group">
+    <h3 class="disc-group-title">@Model.Title</h3>
+    <ul class="album-list">
+        @foreach (var al in Model.Albums)
+        {
+            var cover = MediaUrls.Resolve(Storage, al.CoverPath);
+            var url = SiteUrls.Release(Model.Lang, al.ReleaseId, al.Slug);
+            <li class="album">
+                <a class="album-cover" href="@url" tabindex="-1" aria-hidden="true">
+                    @if (cover is not null) { <img src="@cover" alt="" loading="lazy" width="120" height="120" /> }
+                    else { <span class="initials">♪</span> }
+                </a>
+                <div class="album-body">
+                    <h4><a href="@url">@al.Title</a></h4>
+                    <p class="album-meta">
+                        @if (al.ReleaseDate is not null) { <time datetime="@al.ReleaseDate.Value.ToString("yyyy-MM-dd")">@al.ReleaseDate.Value.Year</time> }
+                        @if (al.Label is not null) { <a href="@SiteUrls.Label(Model.Lang, al.Label.LabelId, al.Label.Slug)">@al.Label.Name</a> }
+                    </p>
+                    <ol class="album-tracks">
+                        @foreach (var t in al.Tracks)
+                        {
+                            <li value="@t.TrackNumber"><a href="@SiteUrls.Release(Model.Lang, al.ReleaseId, al.Slug, t.TrackNumber)#player">@t.Title</a></li>
+                        }
+                    </ol>
+                </div>
+            </li>
+        }
+    </ul>
+</section>

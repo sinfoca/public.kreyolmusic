@@ -7,7 +7,6 @@
     var img = MediaUrls.Resolve(Storage, a.ImagePath);
     var flag = Model.Site is null ? null : MediaUrls.Resolve(Storage, Model.Site.FlagPath);
     var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
-    var alsoOn = Model.T("artists.alsoOn");
 }
 <article class="artist-profile">
     <p class="crumbs">
@@ -60,26 +59,28 @@
         </section>
     }
 
-    @if (a.Songs.Count > 0)
+    @if (Model.Albums.Count > 0)
     {
-        <section class="songs">
-            <h2>@Model.T("artists.songs") <span class="count">@a.Songs.Count</span></h2>
-            <ol class="song-list">
-                @foreach (var song in a.Songs.Take(ProfileModel.SongsShown))
-                {
-                    <partial name="_Song" model="(song, culture, alsoOn, lang)" />
-                }
-            </ol>
-            @if (a.Songs.Count > ProfileModel.SongsShown)
+        <section class="discography" id="discography">
+            <div class="discography-head">
+                <h2>@Model.T("artists.discography") <span class="count">@Model.T("artists.discographyCount", Model.Albums.Count, a.Songs.Count)</span></h2>
+                <nav class="chips sub" aria-label="@Model.T("artists.sortBy")">
+                    <a href="@Model.SortUrl(false)" aria-current="@(Model.ByLabel ? null : "page")">@Model.T("artists.byYear")</a>
+                    <a href="@Model.SortUrl(true)" aria-current="@(Model.ByLabel ? "page" : null)">@Model.T("artists.byLabel")</a>
+                </nav>
+            </div>
+            @foreach (var g in Model.ShownGroups)
+            {
+                <partial name="_AlbumGroup" model="(g.Title, g.Albums, lang)" />
+            }
+            @if (Model.FoldedGroups.Count > 0)
             {
                 <details>
-                    <summary>@Model.T("artists.moreSongs", a.Songs.Count - ProfileModel.SongsShown)</summary>
-                    <ol class="song-list" start="@(ProfileModel.SongsShown + 1)">
-                        @foreach (var song in a.Songs.Skip(ProfileModel.SongsShown))
-                        {
-                            <partial name="_Song" model="(song, culture, alsoOn, lang)" />
-                        }
-                    </ol>
+                    <summary>@Model.T("artists.moreAlbums", Model.FoldedGroups.Sum(g => g.Albums.Count))</summary>
+                    @foreach (var g in Model.FoldedGroups)
+                    {
+                        <partial name="_AlbumGroup" model="(g.Title, g.Albums, lang)" />
+                    }
                 </details>
             }
         </section>

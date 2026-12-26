@@ -1313,4 +1313,36 @@
     <value>关注我们</value>
     <comment>Follow us</comment>
   </data>
+  <data name="artists.discography" xml:space="preserve">
+    <value>唱片目录</value>
+    <comment>Discography</comment>
+  </data>
+  <data name="artists.discographyCount" xml:space="preserve">
+    <value>{0} 张专辑 · {1} 首歌曲</value>
+    <comment>{0} albums · {1} songs</comment>
+  </data>
+  <data name="artists.sortBy" xml:space="preserve">
+    <value>排列唱片目录</value>
+    <comment>Sort the discography</comment>
+  </data>
+  <data name="artists.byYear" xml:space="preserve">
+    <value>按年份</value>
+    <comment>By year</comment>
+  </data>
+  <data name="artists.byLabel" xml:space="preserve">
+    <value>按唱片公司</value>
+    <comment>By label</comment>
+  </data>
+  <data name="artists.moreAlbums" xml:space="preserve">
+    <value>再显示 {0} 张专辑</value>
+    <comment>Show {0} more albums</comment>
+  </data>
+  <data name="artists.undated" xml:space="preserve">
+    <value>无日期</value>
+    <comment>Undated</comment>
+  </data>
+  <data name="artists.otherLabel" xml:space="preserve">
+    <value>其他发行</value>
+    <comment>Other releases</comment>
+  </data>
 </root>
