@@ -74,8 +74,23 @@ public sealed class MarketTests : IAsyncLifetime
 
         // Listed: marketplace, its culture's list, its own page, the home page banner.
         Assert.Contains("Eritaj Nou Art", await Html(_anon, "/en/marketplace"));
-        Assert.Contains("Eritaj Nou Art", await Html(_anon, "/en/marketplace?culture=1"));
-        Assert.DoesNotContain("Eritaj Nou Art", await Html(_anon, "/en/marketplace?culture=5"));
+        var haiti = await Html(_anon, "/1/en/businesses");
+        Assert.Contains("Eritaj Nou Art", haiti);
+        Assert.Contains("href=\"/1/en/businesses/1/eritaj-nou-art\"", haiti); // stays inside the culture
+        Assert.Contains("class=\"culture-nav\"", haiti);
+        Assert.Contains("href=\"/1/en/businesses\" aria-current=\"page\"", haiti);
+        Assert.Contains("action=\"/1/en/businesses\"", haiti);
+        Assert.DoesNotContain("Eritaj Nou Art", await Html(_anon, "/5/en/businesses"));
+        var inCulture = await Html(_anon, "/1/en/businesses/1/eritaj-nou-art");
+        Assert.Contains("class=\"culture-nav\"", inCulture);
+        Assert.Contains("<link rel=\"canonical\" href=\"http://localhost:5162/en/marketplace/1/eritaj-nou-art\"", inCulture);
+        Assert.Equal("/1/en/businesses/1/eritaj-nou-art", (await _anon.GetAsync("/1/en/businesses/1/old-name")).Location());
+        Assert.Equal("/en/marketplace/1/eritaj-nou-art", (await _anon.GetAsync("/5/en/businesses/1/eritaj-nou-art")).Location());
+        // The older ?culture= address moves into the culture.
+        var old = await _anon.GetAsync("/en/marketplace?culture=1&q=prints");
+        Assert.Equal(HttpStatusCode.MovedPermanently, old.StatusCode);
+        Assert.Equal("/1/en/businesses?q=prints", old.Location());
+        Assert.Contains("href=\"/1/en/businesses\"", await Html(_anon, "/1/en"));
         var page = await Html(_anon, "/fr/marketplace/1/eritaj-nou-art");
         Assert.Contains("Visiter le site", page);
         Assert.Contains("<p>Prints and gifts.</p>", page);
@@ -109,7 +124,9 @@ public sealed class MarketTests : IAsyncLifetime
     {
         await Open("Kreyol Wear", "https://wear.example.com");
         await SetStatus(1, "active");
-        Assert.Contains("Kreyol Wear", await Html(_anon, "/en/marketplace?culture=5"));
+        Assert.Contains("Kreyol Wear", await Html(_anon, "/5/en/businesses"));
+        Assert.Contains("href=\"/5/en/businesses/1/kreyol-wear\"", await Html(_anon, "/5/en/businesses"));
+        Assert.Equal(HttpStatusCode.OK, (await _anon.GetAsync("/5/en/businesses/1/kreyol-wear")).StatusCode);
         Assert.Contains("All cultures", await Html(_anon, "/en/marketplace"));
     }
 

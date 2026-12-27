@@ -93,17 +93,17 @@ public static class SiteUrls
     public static string StoreModeration(string lang) => $"/{lang}/moderation/stores";
 
     /// <summary>The business directory, optionally for one culture.</summary>
+    /// <summary>The business directory: /{lang}/marketplace, or /{siteId}/{lang}/businesses inside a culture.</summary>
     public static string Marketplace(string lang, int? siteId = null) =>
-        $"/{lang}/marketplace" + (siteId is > 0 ? $"?culture={siteId}" : "");
+        siteId is > 0 ? $"/{siteId}/{lang}/businesses" : $"/{lang}/marketplace";
 
-    /// <summary>The directory for one category or subcategory: /{lang}/marketplace/{category}[/{subcategory}],
-    /// with optional culture, country and words (?culture=, ?country=, ?q=).</summary>
+    /// <summary>The directory for one category or subcategory: /{lang}/marketplace/{category}[/{subcategory}]
+    /// (/{siteId}/{lang}/businesses/… inside a culture), with optional country, city and words (?country=, ?city=, ?q=).</summary>
     public static string MarketCategory(string lang, string? category, string? subcategory = null, int? siteId = null,
         string? country = null, string? search = null, string? city = null)
     {
-        var path = $"/{lang}/marketplace" + (category is null ? "" : $"/{category}" + (subcategory is null ? "" : $"/{subcategory}"));
+        var path = Marketplace(lang, siteId) + (category is null ? "" : $"/{category}" + (subcategory is null ? "" : $"/{subcategory}"));
         var q = new List<string>();
-        if (siteId is > 0) q.Add($"culture={siteId}");
         if (!string.IsNullOrEmpty(country)) q.Add($"country={country}");
         if (!string.IsNullOrEmpty(country) && !string.IsNullOrWhiteSpace(city)) q.Add($"city={Uri.EscapeDataString(city.Trim())}");
         if (!string.IsNullOrWhiteSpace(search)) q.Add($"q={Uri.EscapeDataString(search.Trim())}");
@@ -113,7 +113,8 @@ public static class SiteUrls
     /// <summary>Counts the visitor, then sends them on to one of a business's contact details
     /// (website, booking, menu, whatsapp, address).</summary>
     public static string BusinessGo(string lang, long storeId, string field) => $"/{lang}/marketplace/{storeId}/go/{field}";
-    public static string Store(string lang, long storeId, string slug) => $"/{lang}/marketplace/{storeId}/{slug}";
+    /// <summary>A business page: /{lang}/marketplace/{id}/{slug}, or /{siteId}/{lang}/businesses/{id}/{slug} inside a culture.</summary>
+    public static string Store(string lang, long storeId, string slug, int? siteId = null) => $"{Marketplace(lang, siteId)}/{storeId}/{slug}";
 
     /// <summary>Counts the visit, then sends the shopper on to the store's own shop.</summary>
     public static string StoreVisit(string lang, long storeId) => $"/{lang}/marketplace/{storeId}/visit";

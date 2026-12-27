@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Market;
 
-/// <summary>/{lang}/marketplace/{id}/{slug}: one business, with the contact buttons its category uses. The public sees it only while it is listed;
+/// <summary>/{lang}/marketplace/{id}/{slug}, or /{siteId}/{lang}/businesses/{id}/{slug} from a culture's directory: one business, with the contact buttons its category uses. The public sees it only while it is listed;
 /// its owner and admins always can (with a note saying why it isn't public).</summary>
 public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog, SiteRegistry sites, CurrentFan current,
     TimeProvider time) : SitePageModel
@@ -22,12 +22,19 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
     public string? Company { get; private set; }
     public Site? Culture { get; private set; }
     public bool IsOwnerView { get; private set; }
+    /// <summary>The culture whose directory the visitor came from (its links stay there), or null.</summary>
+    public int? BrowseSiteId { get; private set; }
     public IReadOnlyList<string> Paragraphs { get; private set; } = [];
 
-    public async Task<IActionResult> OnGetAsync(long id, string? slug, CancellationToken ct)
+    public async Task<IActionResult> OnGetAsync(int? siteId, long id, string? slug, CancellationToken ct)
     {
         var store = await stores.GetAsync(id, time.GetUtcNow(), ct);
         if (store is null) return NotFound();
+        // Inside a culture, a business of another culture is shown at its main address.
+        if (siteId is > 0 && store.SiteId > 0 && store.SiteId != siteId)
+            return RedirectPermanent(SiteUrls.Store(Lang, store.StoreId, Slug.From(store.Name, "store")));
+        BrowseSiteId = siteId is > 0 && await sites.FindAsync(siteId.Value, ct) is not null ? siteId : null;
+        if (siteId is > 0 && BrowseSiteId is null) return NotFound();
         if (!store.IsListed)
         {
             var me = await current.GetAsync(ct);
@@ -35,7 +42,7 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
             IsOwnerView = true;
         }
         var expected = Slug.From(store.Name, "store");
-        if (slug != expected) return RedirectPermanent(SiteUrls.Store(Lang, store.StoreId, expected));
+        if (slug != expected) return RedirectPermanent(SiteUrls.Store(Lang, store.StoreId, expected, BrowseSiteId));
 
         Store = store;
         Culture = store.SiteId > 0 ? await sites.FindAsync(store.SiteId, ct) : null;

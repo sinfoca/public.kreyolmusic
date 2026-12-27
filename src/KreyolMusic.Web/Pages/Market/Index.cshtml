@@ -10,7 +10,7 @@
     <p class="lead">@Model.T("market.lead")</p>
     <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T("market.offer")</span></p>
 
-    <form class="biz-search" method="get" action="@SiteUrls.Marketplace(lang)" role="search">
+    <form class="biz-search" method="get" action="@SiteUrls.Marketplace(lang, Model.Culture?.SiteId)" role="search">
         <label class="visually-hidden" for="biz-q">@Model.T("market.search")</label>
         <input id="biz-q" type="search" name="q" value="@Model.Search" placeholder="@Model.T("market.searchPlaceholder")" maxlength="100" />
         <label class="visually-hidden" for="biz-category">@Model.T("market.category")</label>
@@ -40,7 +40,6 @@
                 }
             </select>
         }
-        @if (Model.Culture is not null) { <input type="hidden" name="culture" value="@Model.Culture.SiteId" /> }
         @if (Model.MapView) { <input type="hidden" name="view" value="map" /> }
         <button type="submit">@Model.T("market.searchButton")</button>
     </form>
@@ -93,7 +92,7 @@
             {
                 var where = string.Join(", ", new[] { s.City, s.CountryCode is null ? null : Countries.Name(s.CountryCode, lang) }.OfType<string>());
                 <li>
-                    <a href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">
+                    <a href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"), Model.Culture?.SiteId)">
                         <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 96)" />
                         <span class="who">
                             <strong>@s.Name</strong>

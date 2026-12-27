@@ -16,6 +16,7 @@ public static class CultureMenu
     [
         new("culture.menu.home", "", SiteUrls.CultureHome),
         new("nav.news", "news", (siteId, lang) => SiteUrls.NewsList(lang, siteId)),
+        new("nav.marketplace", "businesses", (siteId, lang) => SiteUrls.Marketplace(lang, siteId)),
     ];
 
     /// <summary>The culture a request path belongs to: its first segment when that is a site id of 1 or more.</summary>
