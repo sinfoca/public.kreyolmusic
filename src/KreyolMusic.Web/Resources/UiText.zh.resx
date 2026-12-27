@@ -1777,4 +1777,25 @@
     <value>发布者：{0}</value>
     <comment>Listed by {0}</comment>
   </data>
+  <data name="culture.atAGlance" xml:space="preserve">
+    <value>{0} 概览</value>
+  </data>
+  <data name="culture.shows" xml:space="preserve">
+    <value>节目</value>
+  </data>
+  <data name="culture.businesses" xml:space="preserve">
+    <value>商家</value>
+  </data>
+  <data name="culture.seeAll" xml:space="preserve">
+    <value>查看全部</value>
+  </data>
+  <data name="culture.seeAllCount" xml:space="preserve">
+    <value>查看全部 {0} 位</value>
+  </data>
+  <data name="culture.businessInvite" xml:space="preserve">
+    <value>目前还没有来自 {0} 的商家。成为第一个吧：前 6 个月免费。</value>
+  </data>
+  <data name="culture.others" xml:space="preserve">
+    <value>探索其他文化</value>
+  </data>
 </root>

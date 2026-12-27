@@ -1334,4 +1334,25 @@
   <data name="market.listedBy" xml:space="preserve">
     <value>Listed by {0}</value>
   </data>
+  <data name="culture.atAGlance" xml:space="preserve">
+    <value>{0} at a glance</value>
+  </data>
+  <data name="culture.shows" xml:space="preserve">
+    <value>shows</value>
+  </data>
+  <data name="culture.businesses" xml:space="preserve">
+    <value>businesses</value>
+  </data>
+  <data name="culture.seeAll" xml:space="preserve">
+    <value>See all</value>
+  </data>
+  <data name="culture.seeAllCount" xml:space="preserve">
+    <value>See all {0}</value>
+  </data>
+  <data name="culture.businessInvite" xml:space="preserve">
+    <value>No businesses from {0} are listed yet. Be the first: listing is free for 6 months.</value>
+  </data>
+  <data name="culture.others" xml:space="preserve">
+    <value>Explore other cultures</value>
+  </data>
 </root>

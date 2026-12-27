@@ -1777,4 +1777,25 @@
     <value>Publicado por {0}</value>
     <comment>Listed by {0}</comment>
   </data>
+  <data name="culture.atAGlance" xml:space="preserve">
+    <value>{0} de un vistazo</value>
+  </data>
+  <data name="culture.shows" xml:space="preserve">
+    <value>programas</value>
+  </data>
+  <data name="culture.businesses" xml:space="preserve">
+    <value>negocios</value>
+  </data>
+  <data name="culture.seeAll" xml:space="preserve">
+    <value>Ver todo</value>
+  </data>
+  <data name="culture.seeAllCount" xml:space="preserve">
+    <value>Ver los {0}</value>
+  </data>
+  <data name="culture.businessInvite" xml:space="preserve">
+    <value>Todavía no hay negocios de {0} en el directorio. Sé el primero: es gratis durante 6 meses.</value>
+  </data>
+  <data name="culture.others" xml:space="preserve">
+    <value>Descubre otras culturas</value>
+  </data>
 </root>

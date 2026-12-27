@@ -1777,4 +1777,25 @@
     <value>掲載：{0}</value>
     <comment>Listed by {0}</comment>
   </data>
+  <data name="culture.atAGlance" xml:space="preserve">
+    <value>{0} の概要</value>
+  </data>
+  <data name="culture.shows" xml:space="preserve">
+    <value>番組</value>
+  </data>
+  <data name="culture.businesses" xml:space="preserve">
+    <value>ビジネス</value>
+  </data>
+  <data name="culture.seeAll" xml:space="preserve">
+    <value>すべて見る</value>
+  </data>
+  <data name="culture.seeAllCount" xml:space="preserve">
+    <value>{0} 件すべて見る</value>
+  </data>
+  <data name="culture.businessInvite" xml:space="preserve">
+    <value>{0} のビジネスはまだ掲載されていません。最初の掲載者になりましょう：6か月間無料です。</value>
+  </data>
+  <data name="culture.others" xml:space="preserve">
+    <value>ほかの文化を見る</value>
+  </data>
 </root>
