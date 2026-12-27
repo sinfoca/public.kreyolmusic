@@ -28,7 +28,9 @@ public sealed class AdminArticlesTests : IAsyncLifetime
     [DbFact]
     public async Task News_admins_see_every_article_with_its_state_and_translations()
     {
-        Assert.Contains("href=\"/admin/articles\"", await PageAsync("/admin"));
+        var home = await PageAsync("/admin");
+        Assert.Contains("href=\"/admin/articles?state=pending\"", home);
+        Assert.Contains("<strong>4</strong><span>Live articles</span>", home);
         var html = await PageAsync("/admin/articles");
         Assert.Contains("Makaya: The Sacred Power of Leaves", html);
         Assert.Contains("All <span>5</span>", html);
