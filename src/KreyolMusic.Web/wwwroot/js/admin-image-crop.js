@@ -1,10 +1,14 @@
-// Article image cropper for /admin/articles: after choosing a file, drag to move and use the slider to zoom.
-// The file input then holds a 1600 \u00d7 900 JPEG of the visible frame (the size of the site's article images).
+// Image cropper for the admin editors: after choosing a file, drag to move and use the slider to zoom.
+// The file input then holds a JPEG of the visible frame: 1600 \u00d7 900 by default (article and event images), or the
+// size in the cropper's data-width / data-height (square artist photos and covers).
 (function () {
-  var OUT_W = 1600, OUT_H = 900, VIEW_W = 800, VIEW_H = 450;
   var input = document.querySelector('.image-field input[type=file]');
   var box = document.querySelector('.cropper');
   if (!input || !box || !window.DataTransfer || !window.FileReader) return;
+  var OUT_W = parseInt(box.getAttribute('data-width'), 10) || 1600, OUT_H = parseInt(box.getAttribute('data-height'), 10) || 900;
+  var VIEW_W = Math.min(800, OUT_W), VIEW_H = Math.round(VIEW_W * OUT_H / OUT_W);
+  if (VIEW_H > 600) { VIEW_H = 600; VIEW_W = Math.round(VIEW_H * OUT_W / OUT_H); }
+  var SIZE = OUT_W + ' \u00d7 ' + OUT_H;
   var canvas = box.querySelector('canvas');
   var zoom = box.querySelector('input[type=range]');
   var note = box.querySelector('.crop-note');
@@ -39,7 +43,7 @@
     o.drawImage(img, x * k, y * k, img.width * scale * k, img.height * scale * k);
     out.toBlob(function (blob) {
       if (!blob) return;
-      var name = (original && original.name ? original.name.replace(/\.[^.]+$/, '') : 'image') + '-1600x900.jpg';
+      var name = (original && original.name ? original.name.replace(/\.[^.]+$/, '') : 'image') + '-' + OUT_W + 'x' + OUT_H + '.jpg';
       var dt = new DataTransfer();
       dt.items.add(new File([blob], name, { type: 'image/jpeg' }));
       busy = true;
@@ -65,8 +69,8 @@
         y = (VIEW_H - img.height * scale) / 2;
         box.hidden = false;
         note.textContent = (img.width < OUT_W || img.height < OUT_H)
-          ? 'This image is ' + img.width + ' \u00d7 ' + img.height + ', smaller than 1600 \u00d7 900, so it will look soft.'
-          : 'Drag to move, use the slider to zoom. Saved as 1600 \u00d7 900.';
+          ? 'This image is ' + img.width + ' \u00d7 ' + img.height + ', smaller than ' + SIZE + ', so it will look soft.'
+          : 'Drag to move, use the slider to zoom. Saved as ' + SIZE + '.';
         draw();
         exportCrop();
       };

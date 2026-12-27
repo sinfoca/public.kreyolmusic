@@ -1,0 +1,83 @@
+@page "/admin/artists"
+@model KreyolMusic.Web.Pages.Admin.ArtistsModel
+@using KreyolMusic.Core.Admin
+@using KreyolMusic.Core.Routing
+<div class="admin-head">
+    <h1>Artists</h1>
+    <a class="admin-button" href="/admin/artists/new">New artist</a>
+</div>
+<nav class="admin-tabs" aria-label="Status">
+    <a href="@Model.Url(state: null)" aria-current="@(Model.State is null ? "page" : null)">All <span>@Model.Count(null)</span></a>
+    @foreach (var s in ArticleStates.All)
+    {
+        <a href="@Model.Url(state: s)" aria-current="@(Model.State == s ? "page" : null)">@ArtistsModel.StateLabel(s) <span>@Model.Count(s)</span></a>
+    }
+</nav>
+@if (Model.Flag is { } flag)
+{
+    <div class="admin-flag" role="status"><p><strong>@CatalogFlags.ArtistLabel(flag)</strong> <a href="@Model.Url(keepFlag: false)">Show all artists</a></p></div>
+}
+<form method="get" action="/admin/artists" class="admin-filters">
+    @if (Model.State is not null) { <input type="hidden" name="state" value="@Model.State" /> }
+    @if (Model.Flag is not null) { <input type="hidden" name="flag" value="@Model.Flag" /> }
+    <label class="wide">Name <input type="search" name="q" value="@Model.Search" maxlength="100" placeholder="Search by name" /></label>
+    <label>Role
+        <select name="role">
+            <option value="">All</option>
+            @foreach (var r in Model.Roles) { <option value="@r.RoleId" selected="@(Model.Role == r.RoleId)">@r.Title@(r.IsStaff ? " (team)" : "")</option> }
+        </select>
+    </label>
+    <label>Culture
+        <select name="culture">
+            <option value="">All</option>
+            <option value="0" selected="@(Model.Culture == 0)">General</option>
+            @foreach (var s in Model.Sites.OrderBy(s => s.Name)) { <option value="@s.SiteId" selected="@(Model.Culture == s.SiteId)">@s.Name</option> }
+        </select>
+    </label>
+    <div class="actions">
+        <button type="submit">Filter</button>
+        @if (Model.Filtered) { <a href="@(Model.State is null ? "/admin/artists" : "/admin/artists?state=" + Model.State)">Clear filters</a> }
+    </div>
+</form>
+<p class="hint">@Model.Result.Total.ToString("N0") artist@(Model.Result.Total == 1 ? "" : "s")@(Model.Result.Total > 0 ? $" · page {Model.Result.Page} of {Model.Result.PageCount}" : "")</p>
+@if (Model.Result.Items.Count == 0) { <p class="admin-empty">No artists match.</p> }
+else
+{
+    <ul class="admin-items catalog">
+        @foreach (var a in Model.Result.Items)
+        {
+            <li class="admin-item article" id="artist-@a.ArtistId">
+                @if (Model.Photo(a.ImageUrl) is { } photo) { <img class="avatar" src="@photo" alt="" loading="lazy" /> }
+                else { <span class="avatar empty" aria-hidden="true">@a.Name[..1]</span> }
+                <div class="article-main">
+                    <p class="title"><strong>@a.Name</strong></p>
+                    <p class="meta">
+                        <span class="state state-@a.State">@ArtistsModel.StateLabel(a.State)</span>
+                        · @(a.Role ?? "No role") · @a.SiteName
+                        · @a.TrackCount @(a.TrackCount == 1 ? "track" : "tracks")@(a.ReleaseCount > 0 ? $" on {a.ReleaseCount} release{(a.ReleaseCount == 1 ? "" : "s")}" : "")
+                        · @(a.LinkCount == 0 ? "No links" : a.LinkCount == 1 ? "1 link" : a.LinkCount + " links")
+                    </p>
+                    <p class="langs" aria-label="Biography languages">
+                        @foreach (var l in Languages.All)
+                        {
+                            var has = a.BioLangs.Contains(l);
+                            <span class="lang @(has ? "has" : "missing")" title="Biography in @Languages.NativeName(l)@(has ? "" : " (missing)")">@l.ToUpperInvariant()</span>
+                        }
+                    </p>
+                </div>
+                <div class="article-actions">
+                    @if (a.State == ArticleStates.Live) { <a href="@SiteUrls.Artist("en", a.ArtistId, Slug.From(a.Name, "artist"))" rel="noopener">View</a> }
+                    <a href="/admin/artists/@a.ArtistId">Edit</a>
+                </div>
+            </li>
+        }
+    </ul>
+    @if (Model.Result.PageCount > 1)
+    {
+        <nav class="admin-pager" aria-label="Pages">
+            @if (Model.Result.Page > 1) { <a href="@Model.Url(page: Model.Result.Page - 1)" rel="prev">Previous</a> }
+            <span>Page @Model.Result.Page of @Model.Result.PageCount</span>
+            @if (Model.Result.Page < Model.Result.PageCount) { <a href="@Model.Url(page: Model.Result.Page + 1)" rel="next">Next</a> }
+        </nav>
+    }
+}

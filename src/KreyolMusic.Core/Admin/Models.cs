@@ -26,12 +26,8 @@ public static class AdminSections
     };
 
     /// <summary>The sections managed on the current kreyolmusic.com admin for now, with their page there.</summary>
-    public static string? LegacyPath(string section) => section switch
-    {
-        Music => "/admin/music",
-        Artists => "/admin/artists",
-        _ => null,
-    };
+    /// <summary>Sections still managed on the current kreyolmusic.com admin (none left).</summary>
+    public static string? LegacyPath(string section) => null;
 }
 
 /// <summary>An admin: a profile whose role is 'admin' on the current site, with what they may manage here.</summary>

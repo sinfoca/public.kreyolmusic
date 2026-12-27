@@ -61,7 +61,8 @@ public sealed class AdminPortalTests : IAsyncLifetime
         Assert.Contains("Welcome, Steeve M2", home);
         foreach (var s in new[] { "Articles to review", "Comments waiting", "Businesses to approve", "Latest live articles", "Admin activity" })
             Assert.Contains($"<h2>{s}</h2>", home);
-        Assert.Contains("https://www.kreyolmusic.com/admin/music", home);
+        Assert.Contains("href=\"/admin/music\"", home);
+        Assert.DoesNotContain("Still on the current admin", home);
         Assert.Contains("href=\"/admin/articles/new\"", home);
         Assert.Contains("Signed in", home);
         Assert.Contains("href=\"/admin/admins\"", home);

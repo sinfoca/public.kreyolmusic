@@ -125,6 +125,8 @@ builder.Services.AddAuthorization(o => o.AddPolicy(AdminAuth.Policy, p => p
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IAdminStore, KreyolMusic.Core.Admin.NpgsqlAdminStore>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IArticleViews, KreyolMusic.Core.Admin.NpgsqlArticleViews>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.AdminService>();
+builder.Services.AddSingleton<KreyolMusic.Core.Admin.ICatalogAdminStore, KreyolMusic.Core.Admin.NpgsqlCatalogAdminStore>();
+builder.Services.AddScoped<KreyolMusic.Core.Admin.CatalogAdminService>();
 builder.Services.AddScoped<CurrentAdmin>();
 if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteSpace(config["Supabase:PublishableKey"]))
     builder.Services.AddHttpClient<KreyolMusic.Core.Admin.IPasswordAuth, SupabasePasswordAuth>(c =>
@@ -187,6 +189,8 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AllowAnonymousToPage("/Admin/SignIn");
     o.Conventions.AddPageRoute("/Admin/ArticleEdit", "admin/articles/{id:long}");
     o.Conventions.AddPageRoute("/Admin/EventEdit", "admin/events/{id:long}");
+    o.Conventions.AddPageRoute("/Admin/ArtistEdit", "admin/artists/{id:int}");
+    o.Conventions.AddPageRoute("/Admin/ReleaseEdit", "admin/music/{id:long}");
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
     o.Conventions.AddPageRoute("/News/Article", "news/{id:long}");
     o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");

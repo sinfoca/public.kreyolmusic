@@ -1,0 +1,21 @@
+-- Rolls back 018_admin_music.sql. Artists, releases, tracks and credits saved meanwhile stay in the public tables.
+begin;
+drop function if exists fans.fn_public_admin_catalog_health(date);
+drop function if exists fans.fn_public_admin_track_credit(uuid, integer, integer, text, timestamptz);
+drop function if exists fans.fn_public_admin_track_save(uuid, bigint, integer, text, integer, text, text, timestamptz);
+drop function if exists fans.fn_public_admin_release_save(uuid, bigint, integer, text, text, date, text, text, text, date, date, boolean, text, timestamptz);
+drop function if exists fans.fn_public_admin_release_tracks(bigint);
+drop function if exists fans.fn_public_admin_release_item(bigint);
+drop function if exists fans.fn_public_admin_release_counts();
+drop function if exists fans.fn_public_admin_release_list(text, integer, text, text, date, integer, integer);
+drop function if exists fans.fn_public_admin_release_flag(text, bigint, date);
+drop function if exists fans.fn_public_admin_label_options();
+drop function if exists fans.fn_public_admin_artist_save(uuid, integer, integer, text, bigint, text, text, boolean, boolean, text, text, boolean, text, text, text, text, text, text, text, text, text, boolean, text, timestamptz);
+drop function if exists fans.fn_public_admin_artist_item(integer, text);
+drop function if exists fans.fn_public_admin_artist_options();
+drop function if exists fans.fn_public_admin_artist_counts();
+drop function if exists fans.fn_public_admin_artist_list(text, integer, bigint, text, text, integer, integer);
+drop function if exists fans.fn_public_admin_artist_flag(text, integer);
+drop function if exists fans.fn_public_admin_artist_roles();
+drop function if exists fans.fn_public_admin_catalog_state(text);
+commit;

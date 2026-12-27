@@ -12,6 +12,8 @@
     <div class="dash-actions">
         @if (Model.CanNews) { <a class="button" href="/admin/articles/new">New article</a> }
         @if (Model.CanManageEvents) { <a class="button" href="/admin/events/new">New event</a> }
+        @if (Model.CanMusic) { <a class="button" href="/admin/music/new">New release</a> }
+        @if (Model.CanArtists) { <a class="button" href="/admin/artists/new">New artist</a> }
         @if (Model.Admin.IsOwner) { <a class="button secondary" href="/admin/admins">Manage admins</a> }
     </div>
 </header>
@@ -39,6 +41,15 @@
     {
         <li><a href="/admin/events?state=pending" class="@(Model.EventCounts.GetValueOrDefault(ArticleStates.Pending) > 0 ? "attention" : null)"><strong>@Model.EventCounts.GetValueOrDefault(ArticleStates.Pending)</strong><span>Events to review</span></a></li>
         <li><a href="/admin/events?state=live"><strong>@Model.EventCounts.GetValueOrDefault(ArticleStates.Live)</strong><span>Live events</span></a></li>
+    }
+    @if (Model.CanMusic && Model.Catalog is { } mc)
+    {
+        <li><a href="/admin/music?state=pending" class="@(mc.ReleasesPending > 0 ? "attention" : null)"><strong>@mc.ReleasesPending</strong><span>Releases to review</span></a></li>
+        <li><a href="/admin/music?flag=featured"><strong>@mc.FeaturedNow</strong><span>Featured releases</span><small>@mc.ReleasesLive live in all</small></a></li>
+    }
+    @if (Model.CanArtists && Model.Catalog is { } ac)
+    {
+        <li><a href="/admin/artists?state=live"><strong>@ac.ArtistsLive</strong><span>Live artists</span>@if (ac.ArtistsPending > 0) { <small>@ac.ArtistsPending pending</small> }</a></li>
     }
     @if (Model.CanCommunity)
     {
@@ -190,6 +201,28 @@
                     </li>
                 }
             </ol>
+        </section>
+    }
+    @if ((Model.CanMusic || Model.CanArtists) && Model.Catalog is { } cat)
+    {
+        <section class="dash-panel">
+            <h2>Catalog to complete</h2>
+            <ul class="dash-list counts">
+                @if (Model.CanMusic)
+                {
+                    <li><a href="/admin/music?flag=uncredited">Tracks without an artist</a><strong>@cat.TracksUncredited</strong></li>
+                    <li><a href="/admin/music?flag=no_links">Tracks without a listening link</a><strong>@cat.TracksNoLink</strong></li>
+                    <li><a href="/admin/music?flag=no_tracks">Releases without tracks</a><strong>@cat.ReleasesNoTracks</strong></li>
+                    <li><a href="/admin/music?flag=no_cover">Releases without a cover</a><strong>@cat.ReleasesNoCover</strong></li>
+                }
+                @if (Model.CanArtists)
+                {
+                    <li><a href="/admin/artists?state=live&amp;flag=no_photo">Live artists without a photo</a><strong>@cat.ArtistsNoPhoto</strong></li>
+                    <li><a href="/admin/artists?state=live&amp;flag=no_bio">Live artists without a biography</a><strong>@cat.ArtistsNoBio</strong></li>
+                    <li><a href="/admin/artists?state=live&amp;flag=no_tracks">Live artists on no track</a><strong>@cat.ArtistsNoTracks</strong></li>
+                }
+            </ul>
+            <p class="dash-note">Removed releases, tracks and artists are not counted.</p>
         </section>
     }
     @if (Model.CanCommunity)

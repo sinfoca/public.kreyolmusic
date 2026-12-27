@@ -10,7 +10,7 @@ public sealed class SupabaseArticleImageStore(HttpClient http, StorageOptions st
 
     public async Task<string> UploadAsync(byte[] bytes, string contentType, string folder = "img", CancellationToken ct = default)
     {
-        if (folder is not ("img" or "events")) throw new ArgumentOutOfRangeException(nameof(folder));
+        if (folder is not ("img" or "events" or "artists" or "covers")) throw new ArgumentOutOfRangeException(nameof(folder));
         var ext = contentType switch { "image/png" => "png", "image/webp" => "webp", _ => "jpg" };
         var name = $"{folder}/{Guid.NewGuid()}.{ext}";
         using var content = new ByteArrayContent(bytes);
