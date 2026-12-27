@@ -1601,4 +1601,32 @@
     <value>Tout vil yo</value>
     <comment>All cities</comment>
   </data>
+  <data name="market.pinHint" xml:space="preserve">
+    <value>Nou jwenn pwen ou sou kat la apati adrès ou lè ou anrejistre. Pou mete l ou menm, klike sou kat la oswa trennen pwen an.</value>
+    <comment>Your map pin is found from your address when you save. To place it yourself, click the map or drag the pin.</comment>
+  </data>
+  <data name="market.view" xml:space="preserve">
+    <value>Afichaj</value>
+    <comment>View</comment>
+  </data>
+  <data name="market.viewList" xml:space="preserve">
+    <value>Lis</value>
+    <comment>List</comment>
+  </data>
+  <data name="market.viewMap" xml:space="preserve">
+    <value>Kat</value>
+    <comment>Map</comment>
+  </data>
+  <data name="market.onMap1" xml:space="preserve">
+    <value>1 biznis sou kat la</value>
+    <comment>1 business on the map</comment>
+  </data>
+  <data name="market.onMap" xml:space="preserve">
+    <value>{0} biznis sou kat la</value>
+    <comment>{0} businesses on the map</comment>
+  </data>
+  <data name="market.mapNeedsScript" xml:space="preserve">
+    <value>Kat la bezwen JavaScript. Sèvi ak lis la pito.</value>
+    <comment>The map needs JavaScript. Use the list instead.</comment>
+  </data>
 </root>

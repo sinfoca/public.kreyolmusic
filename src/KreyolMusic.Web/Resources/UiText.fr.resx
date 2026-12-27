@@ -1199,4 +1199,25 @@
   <data name="market.allCities" xml:space="preserve">
     <value>Toutes les villes</value>
   </data>
+  <data name="market.pinHint" xml:space="preserve">
+    <value>Votre repère sur la carte est trouvé à partir de votre adresse à l’enregistrement. Pour le placer vous-même, cliquez sur la carte ou faites glisser le repère.</value>
+  </data>
+  <data name="market.view" xml:space="preserve">
+    <value>Affichage</value>
+  </data>
+  <data name="market.viewList" xml:space="preserve">
+    <value>Liste</value>
+  </data>
+  <data name="market.viewMap" xml:space="preserve">
+    <value>Carte</value>
+  </data>
+  <data name="market.onMap1" xml:space="preserve">
+    <value>1 entreprise sur la carte</value>
+  </data>
+  <data name="market.onMap" xml:space="preserve">
+    <value>{0} entreprises sur la carte</value>
+  </data>
+  <data name="market.mapNeedsScript" xml:space="preserve">
+    <value>La carte nécessite JavaScript. Utilisez plutôt la liste.</value>
+  </data>
 </root>

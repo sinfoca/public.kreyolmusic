@@ -30,6 +30,10 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
     [BindProperty] public string? BookingUrl { get; set; }
     [BindProperty] public string? MenuUrl { get; set; }
     [BindProperty] public string? VideoUrl { get; set; }
+    // The pin as typed by the map script (invariant culture, whatever the page language).
+    [BindProperty] public string? Latitude { get; set; }
+    [BindProperty] public string? Longitude { get; set; }
+    [BindProperty] public bool PinMoved { get; set; }
     public IReadOnlyList<BusinessCategory> Categories { get; private set; } = [];
     [BindProperty] public IFormFile? Logo { get; set; }
     [BindProperty] public bool RemoveLogo { get; set; }
@@ -50,6 +54,7 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             (CategoryId, SubcategoryId, CountryCode, City, Address) = (s.CategoryId ?? 0, s.SubcategoryId, s.CountryCode, s.City, s.Address);
             (Phone, Whatsapp, Email, BookingUrl, MenuUrl) = (s.Phone, s.Whatsapp, s.Email, s.BookingUrl, s.MenuUrl);
             VideoUrl = s.VideoUrl;
+            if (await stores.LocationAsync(s.StoreId, ct) is { } pin) (Latitude, Longitude) = (Num(pin.Latitude), Num(pin.Longitude));
         }
         else if (int.TryParse(Request.Query["category"], out var c)) CategoryId = c;
         return Page();
@@ -80,7 +85,8 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
 
         var siteId = SiteId > 0 && Sites.Any(s => s.SiteId == SiteId) ? SiteId : 0;
         var result = await market.SaveAsync(User.MemberId()!.Value, id, new BusinessForm(siteId, CategoryId, SubcategoryId, Name,
-            Tagline, Description, CountryCode, City, Address, ShopUrl, Phone, Whatsapp, Email, BookingUrl, MenuUrl, logo, RemoveLogo, VideoUrl), ct);
+            Tagline, Description, CountryCode, City, Address, ShopUrl, Phone, Whatsapp, Email, BookingUrl, MenuUrl, logo, RemoveLogo, VideoUrl)
+            { Pin = GeoPoint.From(Parse(Latitude), Parse(Longitude)), PinMoved = PinMoved }, ct);
         switch (result.Outcome)
         {
             case MarketOutcome.Ok:
@@ -104,6 +110,11 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             };
         return Page();
     }
+
+    private static string Num(double d) => d.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture);
+
+    private static double? Parse(string? s) => double.TryParse(s, System.Globalization.NumberStyles.Float,
+        System.Globalization.CultureInfo.InvariantCulture, out var d) ? d : null;
 
     private async Task<IActionResult?> GuardAsync(long? id, CancellationToken ct)
     {

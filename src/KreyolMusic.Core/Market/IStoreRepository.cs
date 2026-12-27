@@ -7,6 +7,15 @@ public interface IStoreRepository
     /// <summary>Cities with listed businesses in a country (and culture), by name.</summary>
     Task<IReadOnlyList<BusinessCity>> CitiesAsync(string countryCode, int? siteId, DateTimeOffset now, CancellationToken ct = default);
 
+    /// <summary>A business's map pin, or null.</summary>
+    Task<GeoPoint?> LocationAsync(long storeId, CancellationToken ct = default);
+
+    /// <summary>Sets (null clears) the pin of a business the member owns.</summary>
+    Task<bool> SetLocationAsync(long storeId, Guid memberId, GeoPoint? point, CancellationToken ct = default);
+
+    /// <summary>Pins of listed businesses matching the filters (paging ignored), at most 2000.</summary>
+    Task<IReadOnlyList<BusinessPin>> MapAsync(BusinessQuery q, DateTimeOffset now, CancellationToken ct = default);
+
     Task<StoreCard?> FeaturedAsync(int? siteId, DateTimeOffset now, CancellationToken ct = default);
     Task<Store?> GetAsync(long storeId, DateTimeOffset now, CancellationToken ct = default);
     Task<IReadOnlyList<Store>> MineAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default);

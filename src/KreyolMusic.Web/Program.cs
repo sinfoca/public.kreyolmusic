@@ -65,6 +65,17 @@ builder.Services.AddSingleton<IStoreRepository, NpgsqlStoreRepository>();
 builder.Services.AddSingleton<BusinessCatalog>();
 builder.Services.AddSingleton<KreyolMusic.Core.Follow.IFollowRepository, KreyolMusic.Core.Follow.NpgsqlFollowRepository>();
 builder.Services.AddScoped<MarketService>();
+// Map pins for businesses: found from their address with OpenStreetMap's Nominatim when saved.
+// Set Geocoding:Enabled=false to turn it off (owners can still place their pin by hand).
+if (config.GetValue("Geocoding:Enabled", true))
+    builder.Services.AddHttpClient<IGeocoder, NominatimGeocoder>(c =>
+    {
+        c.BaseAddress = new Uri("https://nominatim.openstreetmap.org/");
+        c.Timeout = TimeSpan.FromSeconds(6);
+        c.DefaultRequestHeaders.UserAgent.ParseAdd("KreyolMusic/1.0 (+https://kreyolmusic.com)");
+    });
+else
+    builder.Services.AddSingleton<IGeocoder, NoGeocoder>();
 builder.Services.AddHttpClient<IRadioStatusSource, ShoutcastStatusSource>(c => c.Timeout = TimeSpan.FromSeconds(4));
 
 // ---- Email --------------------------------------------------------------------------------

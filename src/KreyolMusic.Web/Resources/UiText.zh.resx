@@ -1601,4 +1601,32 @@
     <value>所有城市</value>
     <comment>All cities</comment>
   </data>
+  <data name="market.pinHint" xml:space="preserve">
+    <value>保存时会根据您的地址在地图上标出位置。如需自行设置，请点击地图或拖动标记。</value>
+    <comment>Your map pin is found from your address when you save. To place it yourself, click the map or drag the pin.</comment>
+  </data>
+  <data name="market.view" xml:space="preserve">
+    <value>视图</value>
+    <comment>View</comment>
+  </data>
+  <data name="market.viewList" xml:space="preserve">
+    <value>列表</value>
+    <comment>List</comment>
+  </data>
+  <data name="market.viewMap" xml:space="preserve">
+    <value>地图</value>
+    <comment>Map</comment>
+  </data>
+  <data name="market.onMap1" xml:space="preserve">
+    <value>地图上有 1 家商家</value>
+    <comment>1 business on the map</comment>
+  </data>
+  <data name="market.onMap" xml:space="preserve">
+    <value>地图上有 {0} 家商家</value>
+    <comment>{0} businesses on the map</comment>
+  </data>
+  <data name="market.mapNeedsScript" xml:space="preserve">
+    <value>地图需要 JavaScript。请改用列表。</value>
+    <comment>The map needs JavaScript. Use the list instead.</comment>
+  </data>
 </root>

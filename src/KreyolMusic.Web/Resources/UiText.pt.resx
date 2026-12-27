@@ -1601,4 +1601,32 @@
     <value>Todas as cidades</value>
     <comment>All cities</comment>
   </data>
+  <data name="market.pinHint" xml:space="preserve">
+    <value>O seu marcador no mapa é encontrado a partir do seu endereço ao guardar. Para colocá-lo você mesmo, clique no mapa ou arraste o marcador.</value>
+    <comment>Your map pin is found from your address when you save. To place it yourself, click the map or drag the pin.</comment>
+  </data>
+  <data name="market.view" xml:space="preserve">
+    <value>Visualização</value>
+    <comment>View</comment>
+  </data>
+  <data name="market.viewList" xml:space="preserve">
+    <value>Lista</value>
+    <comment>List</comment>
+  </data>
+  <data name="market.viewMap" xml:space="preserve">
+    <value>Mapa</value>
+    <comment>Map</comment>
+  </data>
+  <data name="market.onMap1" xml:space="preserve">
+    <value>1 negócio no mapa</value>
+    <comment>1 business on the map</comment>
+  </data>
+  <data name="market.onMap" xml:space="preserve">
+    <value>{0} negócios no mapa</value>
+    <comment>{0} businesses on the map</comment>
+  </data>
+  <data name="market.mapNeedsScript" xml:space="preserve">
+    <value>O mapa precisa de JavaScript. Use a lista.</value>
+    <comment>The map needs JavaScript. Use the list instead.</comment>
+  </data>
 </root>

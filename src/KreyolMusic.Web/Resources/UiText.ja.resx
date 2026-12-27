@@ -1601,4 +1601,32 @@
     <value>すべての都市</value>
     <comment>All cities</comment>
   </data>
+  <data name="market.pinHint" xml:space="preserve">
+    <value>保存時に住所から地図上のピンを設定します。自分で置くには、地図をクリックするかピンをドラッグしてください。</value>
+    <comment>Your map pin is found from your address when you save. To place it yourself, click the map or drag the pin.</comment>
+  </data>
+  <data name="market.view" xml:space="preserve">
+    <value>表示</value>
+    <comment>View</comment>
+  </data>
+  <data name="market.viewList" xml:space="preserve">
+    <value>リスト</value>
+    <comment>List</comment>
+  </data>
+  <data name="market.viewMap" xml:space="preserve">
+    <value>地図</value>
+    <comment>Map</comment>
+  </data>
+  <data name="market.onMap1" xml:space="preserve">
+    <value>地図上に 1 件のビジネス</value>
+    <comment>1 business on the map</comment>
+  </data>
+  <data name="market.onMap" xml:space="preserve">
+    <value>地図上に {0} 件のビジネス</value>
+    <comment>{0} businesses on the map</comment>
+  </data>
+  <data name="market.mapNeedsScript" xml:space="preserve">
+    <value>地図には JavaScript が必要です。リストをご利用ください。</value>
+    <comment>The map needs JavaScript. Use the list instead.</comment>
+  </data>
 </root>
