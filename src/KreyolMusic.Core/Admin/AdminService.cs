@@ -164,6 +164,17 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
         return (id, outcome, outcome == AdminOutcome.Invalid ? "Check the culture, category and show." : null);
     }
 
+    /// <summary>Takes every past event (not historical) that still awaits review offline. Null when not allowed.</summary>
+    public async Task<int?> OfflineStaleEventsAsync(AdminUser admin, IPAddress? ip, CancellationToken ct = default)
+    {
+        if (!admin.Can(AdminSections.Events)) return null;
+        var now = time.GetUtcNow();
+        var count = await store.OfflineStaleEventsAsync(admin.UserId, DateOnly.FromDateTime(now.UtcDateTime), ct);
+        if (count < 0) return null;
+        if (count > 0) await store.LogAsync(admin.UserId, admin.Email, "event.offline_stale", $"{count} events", ip, now, ct);
+        return count;
+    }
+
     private static bool BadUrl(string? url) =>
         !string.IsNullOrWhiteSpace(url) && (url.Trim().Length > 500
             || !Uri.TryCreate(url.Trim(), UriKind.Absolute, out var u) || u.Scheme is not ("https" or "http"));

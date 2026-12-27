@@ -30,6 +30,12 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public IReadOnlyDictionary<string, long> EventCounts { get; private set; } = new Dictionary<string, long>();
     public IReadOnlyList<AdminEvent> PendingEvents { get; private set; } = [];
     public bool CanManageEvents => Admin.Can(AdminSections.Events);
+    public EventHealth? Health { get; private set; }
+    public IReadOnlyList<CultureUpcoming> Cultures { get; private set; } = [];
+    /// <summary>Every live event in the next <see cref="UpcomingDays"/> days (Upcoming is the first few).</summary>
+    public IReadOnlyList<UpcomingEvent> AllUpcoming { get; private set; } = [];
+    public DateOnly Today { get; private set; }
+    public const int CalendarDays = 14;
 
     public const int TrendDays = 30, UpcomingDays = 30, TrialDays = 14;
     public bool CanFans => Admin.IsOwner || Admin.Can(AdminSections.Community);
@@ -49,7 +55,7 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     {
         Title = "Overview";
         Now = time.GetUtcNow();
-        var today = DateOnly.FromDateTime(Now.UtcDateTime);
+        var today = Today = DateOnly.FromDateTime(Now.UtcDateTime);
         if (CanNews)
         {
             await LoadAsync("Article counts", async () => ArticleCounts = await admins.ArticleCountsAsync(ct));
@@ -77,10 +83,16 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
         {
             await LoadAsync("Event counts", async () => EventCounts = await admins.EventCountsAsync(ct));
             await LoadAsync("Events to review", async () => PendingEvents =
-                (await admins.EventsAsync(new AdminEventQuery(State: ArticleStates.Pending, PageSize: ListSize), ct)).Items);
+                (await admins.EventsAsync(new AdminEventQuery(State: ArticleStates.Pending, PageSize: ListSize, Today: today), ct)).Items);
+            await LoadAsync("Event checks", async () => Health = await admins.EventHealthAsync(today, ct));
+            await LoadAsync("Upcoming by culture", async () => Cultures = await admins.EventsByCultureAsync(today, UpcomingDays, ct));
         }
         if (CanEvents)
-            await LoadAsync("Coming up", async () => Upcoming = (await admins.UpcomingEventsAsync(today, UpcomingDays, ct)).Take(ListSize + 3).ToList());
+            await LoadAsync("Coming up", async () =>
+            {
+                AllUpcoming = await admins.UpcomingEventsAsync(today, UpcomingDays, ct);
+                Upcoming = AllUpcoming.Take(ListSize + 3).ToList();
+            });
     }
 
     private async Task LoadAsync(string part, Func<Task> load)
@@ -113,6 +125,14 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
         var d => $"\u2212{-d} vs last week",
     };
 
+    /// <summary>Whether the "Coming up" list loaded without trouble, so "nothing coming" is true.</summary>
+    public bool UpcomingLoaded => !Problems.Any(p => p.StartsWith("Coming up"));
+
+    /// <summary>The next <see cref="CalendarDays"/> days with the live events on each.</summary>
+    public IReadOnlyList<(DateOnly Day, IReadOnlyList<UpcomingEvent> Events)> Calendar =>
+        Enumerable.Range(0, CalendarDays).Select(i => Today.AddDays(i))
+            .Select(d => (d, (IReadOnlyList<UpcomingEvent>)AllUpcoming.Where(e => e.OnDate == d).ToList())).ToList();
+
     public static string LangNames(IReadOnlyList<string> langs) => string.Join(", ", langs.Select(l => l.ToUpperInvariant()));
 
     public static string Short(string? text, int max = 110) =>
@@ -138,6 +158,7 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
         "event.review" => "Sent an event to review",
         "event.offline" => "Took an event offline",
         "event.keep" => "Edited an event",
+        "event.offline_stale" => "Took past events offline",
         _ => action.Replace('.', ' ').Replace('_', ' '),
     };
 }

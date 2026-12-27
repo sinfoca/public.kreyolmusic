@@ -55,6 +55,33 @@
     }
 </ul>
 
+@if (Model.CanManageEvents && (Model.Health is not null || Model.UpcomingLoaded))
+{
+    var h = Model.Health;
+    <ul class="dash-alerts" aria-label="Events that need attention">
+        @if (Model.UpcomingLoaded && Model.AllUpcoming.Count == 0)
+        {
+            <li class="warn"><span>No live events or anniversaries in the next @IndexModel.UpcomingDays days.</span> <a href="/admin/events/new">Add an event</a></li>
+        }
+        @if (h is { Stale: > 0 })
+        {
+            <li class="warn">
+                <span>@h.Stale past @(h.Stale == 1 ? "event is" : "events are") still awaiting review.</span>
+                <a href="/admin/events?flag=@EventFlags.Stale">See @(h.Stale == 1 ? "it" : "them")</a>
+                <form method="post" action="/admin/events?handler=offlinestale" asp-antiforgery="true"><button type="submit" class="link">Take @(h.Stale == 1 ? "it" : "all") offline</button></form>
+            </li>
+        }
+        @if (h is { Anniversary: > 0 })
+        {
+            <li class="warn"><span>@h.Anniversary historical @(h.Anniversary == 1 ? "event has its" : "events have their") anniversary in the next 30 days but still @(h.Anniversary == 1 ? "awaits" : "await") review.</span> <a href="/admin/events?flag=@EventFlags.Anniversary">Review</a></li>
+        }
+        @if (h is not null && h.NextHeroDate is null)
+        {
+            <li><span>No event has a home page hero date after today.</span> <a href="/admin/events?state=live">Pick one</a></li>
+        }
+    </ul>
+}
+
 @if (Model.Daily.Count > 0)
 {
     <div class="dash-trends">
@@ -108,6 +135,61 @@
                 }
             </ul>
             @if (Model.EventCounts.GetValueOrDefault(ArticleStates.Pending) > Model.PendingEvents.Count) { <a class="more" href="/admin/events?state=pending">See all @Model.EventCounts.GetValueOrDefault(ArticleStates.Pending)</a> }
+        </section>
+    }
+    @if (Model.CanManageEvents && Model.Health is { } eh)
+    {
+        <section class="dash-panel">
+            <h2>Home page hero</h2>
+            <dl class="dash-hero">
+                <dt>Current</dt>
+                <dd>@if (eh.HeroId is { } hid) { <a href="/admin/events/@hid">@(eh.HeroTitle ?? "(untitled)")</a> <span class="meta">since @eh.HeroDate?.ToString("d MMM yyyy")</span> } else { <span class="meta">None set</span> }</dd>
+                <dt>Next</dt>
+                <dd>@if (eh.NextHeroId is { } nid) { <a href="/admin/events/@nid">@(eh.NextHeroTitle ?? "(untitled)")</a> <span class="meta">from @eh.NextHeroDate?.ToString("d MMM yyyy")</span> } else { <span class="meta">None scheduled</span> }</dd>
+            </dl>
+            <p class="dash-note">Set an event's hero date on its edit page to schedule it.</p>
+        </section>
+        <section class="dash-panel">
+            <h2>Events to complete</h2>
+            <ul class="dash-list counts">
+                <li><a href="/admin/events?flag=@EventFlags.NoImage">@EventFlags.Label(EventFlags.NoImage)</a><strong>@eh.NoImage</strong></li>
+                <li><a href="/admin/events?flag=@EventFlags.NoLink">@EventFlags.Label(EventFlags.NoLink)</a><strong>@eh.NoLink</strong></li>
+                <li><a href="/admin/events?flag=@EventFlags.Stale">@EventFlags.Label(EventFlags.Stale)</a><strong>@eh.Stale</strong></li>
+                <li><a href="/admin/events?flag=@EventFlags.Anniversary">Anniversaries soon, awaiting review</a><strong>@eh.Anniversary</strong></li>
+            </ul>
+            <p class="dash-note">Removed events are not counted.</p>
+        </section>
+    }
+    @if (Model.CanManageEvents && Model.Cultures.Count > 0)
+    {
+        var withEvents = Model.Cultures.Where(c => c.Upcoming > 0).ToList();
+        var without = Model.Cultures.Where(c => c.Upcoming == 0).ToList();
+        <section class="dash-panel">
+            <h2>Coming up by culture</h2>
+            <p class="dash-note">Live events in the next @IndexModel.UpcomingDays days, anniversaries included.</p>
+            @if (withEvents.Count > 0)
+            {
+                <ul class="dash-list counts">
+                    @foreach (var c in withEvents) { <li><a href="/admin/events?state=live&amp;culture=@c.SiteId">@c.SiteName</a><strong>@c.Upcoming</strong></li> }
+                </ul>
+            }
+            @if (without.Count > 0) { <p class="dash-note gap"><strong>Nothing coming:</strong> @string.Join(", ", without.Select(c => c.SiteName))</p> }
+        </section>
+    }
+    @if (Model.CanManageEvents && Model.UpcomingLoaded)
+    {
+        <section class="dash-panel wide">
+            <h2>Next @IndexModel.CalendarDays days</h2>
+            <ol class="dash-calendar">
+                @foreach (var (day, evs) in Model.Calendar)
+                {
+                    <li class="@(string.Join(" ", new[] { evs.Count == 0 ? "empty" : null, day == Model.Today ? "today" : null }.OfType<string>()) is { Length: > 0 } cls ? cls : null)">
+                        <span class="day">@day.ToString("ddd")<strong>@day.Day</strong></span>
+                        @foreach (var e in evs.Take(3)) { <a href="/admin/events/@e.EventId" title="@e.SiteName">@IndexModel.Short(e.Title ?? "(untitled)", 40)</a> }
+                        @if (evs.Count > 3) { <span class="meta">+@(evs.Count - 3) more</span> }
+                    </li>
+                }
+            </ol>
         </section>
     }
     @if (Model.CanCommunity)
