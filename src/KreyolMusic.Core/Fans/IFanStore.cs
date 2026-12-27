@@ -33,6 +33,12 @@ public interface IFanStore
     Task<MemberLocation> GetLocationAsync(Guid memberId, CancellationToken ct = default);
     Task SaveLocationAsync(Guid memberId, MemberLocation location, DateTimeOffset now, CancellationToken ct = default);
 
+    /// <summary>Everything kept about the fan, as JSON (secrets and image bytes left out), or null.</summary>
+    Task<string?> ExportAsync(Guid memberId, CancellationToken ct = default);
+
+    /// <summary>Deletes the fan and everything that belongs to them. False when there was no such fan.</summary>
+    Task<bool> DeleteMemberAsync(Guid memberId, CancellationToken ct = default);
+
     Task InsertRefreshTokenAsync(RefreshTokenRecord token, CancellationToken ct = default);
     Task<RefreshTokenRecord?> GetRefreshTokenAsync(byte[] tokenHash, CancellationToken ct = default);
 

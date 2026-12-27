@@ -34,6 +34,10 @@
             </ul>
         }
     </section>
+    <section class="privacy-links">
+        <h2>@Model.T("account.privacy")</h2>
+        <p><a href="@SiteUrls.AccountData(Model.Lang)">@Model.T("account.download")</a> · <a href="@SiteUrls.AccountDelete(Model.Lang)">@Model.T("account.delete")</a></p>
+    </section>
     <form method="post" action="@SiteUrls.SignOut(Model.Lang)" asp-antiforgery="true" class="inline">
         <button type="submit">@Model.T("account.signout")</button>
     </form>

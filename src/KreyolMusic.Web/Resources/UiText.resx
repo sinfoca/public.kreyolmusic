@@ -1241,4 +1241,43 @@
   <data name="account.timeZone" xml:space="preserve">
     <value>Time zone</value>
   </data>
+  <data name="account.privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="account.download" xml:space="preserve">
+    <value>Download my data</value>
+  </data>
+  <data name="account.delete" xml:space="preserve">
+    <value>Delete my account</value>
+  </data>
+  <data name="delete.title" xml:space="preserve">
+    <value>Delete my account</value>
+  </data>
+  <data name="delete.lead" xml:space="preserve">
+    <value>This deletes your account for good. It can’t be undone. This goes with it:</value>
+  </data>
+  <data name="delete.whatProfile" xml:space="preserve">
+    <value>Your profile, the artists you follow and your sign-ins</value>
+  </data>
+  <data name="delete.whatPosts" xml:space="preserve">
+    <value>Your comments, reactions and community threads</value>
+  </data>
+  <data name="delete.whatBusinesses" xml:space="preserve">
+    <value>Your {0} business listing(s), with their photos</value>
+  </data>
+  <data name="delete.downloadFirst" xml:space="preserve">
+    <value>Download a copy of your data first</value>
+  </data>
+  <data name="delete.typeEmail" xml:space="preserve">
+    <value>To confirm, type your email ({0})</value>
+  </data>
+  <data name="delete.button" xml:space="preserve">
+    <value>Delete my account for good</value>
+  </data>
+  <data name="delete.wrongEmail" xml:space="preserve">
+    <value>That isn’t your account’s email. Nothing was deleted.</value>
+  </data>
+  <data name="delete.done" xml:space="preserve">
+    <value>Your account and everything in it has been deleted.</value>
+  </data>
 </root>

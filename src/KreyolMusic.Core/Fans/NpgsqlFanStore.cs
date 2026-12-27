@@ -101,6 +101,18 @@ public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
+    public async Task<string?> ExportAsync(Guid memberId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_export", P("p_member_id", memberId));
+        return await cmd.ExecuteScalarAsync(ct) as string;
+    }
+
+    public async Task<bool> DeleteMemberAsync(Guid memberId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_delete", P("p_member_id", memberId));
+        return await cmd.ExecuteScalarAsync(ct) is true;
+    }
+
     public async Task CompleteProfileAsync(Guid memberId, string displayName, string lang, int? siteId,
         DateTimeOffset now, CancellationToken ct = default)
     {
