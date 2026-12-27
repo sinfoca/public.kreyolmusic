@@ -797,3 +797,31 @@ a.card-store:hover { color: var(--color-accent-ink); }
 .follow-count { color: #666; font-size: .9rem; }
 .artist-news { margin-top: 1.5rem; }
 .following-list { margin: 1.25rem 0; }
+
+/* ---- Business directory ------------------------------------------------------ */
+.biz-search { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1rem; }
+.biz-search input[type=search] { flex: 1 1 14rem; min-width: 0; }
+.biz-search select { flex: 0 1 12rem; min-width: 0; }
+.biz-search button { flex: 0 0 auto; }
+.sub-chips, .culture-chips { margin-top: -.25rem; }
+.sub-chips a, .culture-chips a { font-size: .85rem; }
+.result-count { color: #666; font-size: .9rem; margin: .5rem 0; }
+.biz-where { display: block; color: #666; font-size: .85rem; }
+.store-head .biz-where { font-size: 1rem; margin: .1rem 0 .4rem; }
+.biz-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.biz-actions .button { margin: 0; }
+.biz-contact { margin-top: 1rem; }
+.biz-form .biz-group { border: 1px solid #e3e3ea; border-radius: 10px; padding: .75rem 1rem 1rem; margin: 1rem 0; }
+.biz-form .biz-group legend { font-weight: 700; padding: 0 .35rem; }
+.biz-form [hidden] { display: none; }
+@media (max-width: 720px) {
+  /* Phones: one row of chips that scrolls sideways, and a two-line search form. */
+  .marketplace .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: var(--space-2) 0; }
+  .marketplace .chips::-webkit-scrollbar { display: none; }
+  .marketplace .chips a { flex: none; white-space: nowrap; min-height: 36px; padding: 6px 12px; }
+  .marketplace .market-cta { display: flex; align-items: center; gap: .6rem; margin: 0 0 .5rem; }
+  .marketplace .market-cta span { font-size: .85rem; line-height: 1.3; }
+  .biz-search { display: grid; grid-template-columns: 1fr 1fr auto; gap: .4rem; margin: .5rem 0; }
+  .biz-search input[type=search] { grid-column: 1 / -1; }
+  .biz-search select, .biz-search button { min-height: 42px; padding-top: 6px; padding-bottom: 6px; }
+}

@@ -88,9 +88,26 @@ public static class SiteUrls
     public static string Moderation(string lang) => $"/{lang}/moderation";
     public static string StoreModeration(string lang) => $"/{lang}/moderation/stores";
 
-    /// <summary>The marketplace of partner stores, optionally for one culture.</summary>
+    /// <summary>The business directory, optionally for one culture.</summary>
     public static string Marketplace(string lang, int? siteId = null) =>
         $"/{lang}/marketplace" + (siteId is > 0 ? $"?culture={siteId}" : "");
+
+    /// <summary>The directory for one category or subcategory: /{lang}/marketplace/{category}[/{subcategory}],
+    /// with optional culture, country and words (?culture=, ?country=, ?q=).</summary>
+    public static string MarketCategory(string lang, string? category, string? subcategory = null, int? siteId = null,
+        string? country = null, string? search = null)
+    {
+        var path = $"/{lang}/marketplace" + (category is null ? "" : $"/{category}" + (subcategory is null ? "" : $"/{subcategory}"));
+        var q = new List<string>();
+        if (siteId is > 0) q.Add($"culture={siteId}");
+        if (!string.IsNullOrEmpty(country)) q.Add($"country={country}");
+        if (!string.IsNullOrWhiteSpace(search)) q.Add($"q={Uri.EscapeDataString(search.Trim())}");
+        return q.Count == 0 ? path : path + "?" + string.Join("&", q);
+    }
+
+    /// <summary>Counts the visitor, then sends them on to one of a business's contact details
+    /// (website, booking, menu, whatsapp, address).</summary>
+    public static string BusinessGo(string lang, long storeId, string field) => $"/{lang}/marketplace/{storeId}/go/{field}";
     public static string Store(string lang, long storeId, string slug) => $"/{lang}/marketplace/{storeId}/{slug}";
 
     /// <summary>Counts the visit, then sends the shopper on to the store's own shop.</summary>

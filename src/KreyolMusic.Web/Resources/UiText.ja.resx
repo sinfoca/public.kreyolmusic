@@ -1062,68 +1062,68 @@
     <comment>Podcast</comment>
   </data>
   <data name="nav.marketplace" xml:space="preserve">
-    <value>マーケット</value>
-    <comment>Marketplace</comment>
+    <value>ビジネス</value>
+    <comment>Businesses</comment>
   </data>
   <data name="market.title" xml:space="preserve">
-    <value>マーケットプレイス</value>
-    <comment>Marketplace</comment>
+    <value>ビジネス一覧</value>
+    <comment>Business directory</comment>
   </data>
   <data name="market.cultureTitle" xml:space="preserve">
-    <value>{0} — ストア</value>
-    <comment>{0} — stores</comment>
+    <value>{0} — ビジネス</value>
+    <comment>{0} — businesses</comment>
   </data>
   <data name="market.lead" xml:space="preserve">
-    <value>クレオール世界各地のショップ：ファッション、アート、音楽など。各掲載からショップ自身のサイトへ直接移動します。</value>
-    <comment>Shops from across the Kreyol world: fashion, art, music and more. Each listing takes you straight to the shop’s own website.</comment>
+    <value>身近な場所から世界中まで、クレオールのビジネス：ショップ、レストラン、音楽サービス、ホテルなど。</value>
+    <comment>Kreyol businesses near you and around the world: shops, restaurants, music services, hotels and more.</comment>
   </data>
   <data name="market.open" xml:space="preserve">
-    <value>ショップを掲載する</value>
-    <comment>List your store</comment>
+    <value>ビジネスを掲載する</value>
+    <comment>List your business</comment>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>すでにオンラインで販売していますか？ショップのリンクを追加すると、訪問者をそこへ直接案内します。6 か月無料、その後は月額 30 ドル。</value>
-    <comment>Already sell online? Add a link to your shop and we send visitors straight there. Free for 6 months, then $30 a month.</comment>
+    <value>6 か月無料、その後は月額料金（通常 30 ドル）。</value>
+    <comment>Free for 6 months, then a monthly fee (usually $30).</comment>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>カルチャー</value>
     <comment>Cultures</comment>
   </data>
   <data name="market.empty" xml:space="preserve">
-    <value>まだストアはありません。</value>
-    <comment>No stores here yet.</comment>
+    <value>該当するビジネスはまだありません。</value>
+    <comment>No business matches yet.</comment>
   </data>
   <data name="market.allCultures" xml:space="preserve">
     <value>すべてのカルチャー</value>
     <comment>All cultures</comment>
   </data>
   <data name="market.back" xml:space="preserve">
-    <value>すべてのストア</value>
-    <comment>All stores</comment>
+    <value>すべてのビジネス</value>
+    <comment>All businesses</comment>
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
-    <value>この掲載は承認待ちです。現在はあなたと Kreyol Music チームだけが見られます。</value>
-    <comment>This listing is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+    <value>このビジネスは承認待ちです。現在はあなたと Kreyol Music チームだけが見られます。</value>
+    <comment>This business is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
   </data>
   <data name="market.notListed.active" xml:space="preserve">
-    <value>このストアの無料期間または有料期間が終了したため、一般には表示されません。</value>
-    <comment>This store's free period or paid time is over, so it is hidden from the public.</comment>
+    <value>このビジネスの無料期間または有料期間が終了したため、公開されていません。</value>
+    <comment>This business’s free period or paid time is over, so it is hidden from the public.</comment>
   </data>
   <data name="market.notListed.suspended" xml:space="preserve">
-    <value>このストアは停止中のため、一般には表示されません。お問い合わせください。</value>
-    <comment>This store is suspended and hidden from the public. Please contact us.</comment>
+    <value>このビジネスは停止中で公開されていません。お問い合わせください。</value>
+    <comment>This business is suspended and hidden from the public. Please contact us.</comment>
   </data>
   <data name="market.partner" xml:space="preserve">
-    <value>パートナーストア</value>
-    <comment>Partner store</comment>
+    <value>パートナー</value>
+    <comment>Partner business</comment>
   </data>
   <data name="market.visit" xml:space="preserve">
     <value>ストアへ</value>
     <comment>Visit store</comment>
   </data>
   <data name="market.mine" xml:space="preserve">
-    <value>掲載中のショップ</value>
-    <comment>My store listings</comment>
+    <value>マイビジネス</value>
+    <comment>My businesses</comment>
   </data>
   <data name="market.status.pending" xml:space="preserve">
     <value>承認待ち</value>
@@ -1154,44 +1154,44 @@
     <comment>{0} visits sent</comment>
   </data>
   <data name="market.edit" xml:space="preserve">
-    <value>掲載を編集</value>
-    <comment>Edit listing</comment>
+    <value>ビジネスを編集</value>
+    <comment>Edit business</comment>
   </data>
   <data name="market.noneYet" xml:space="preserve">
-    <value>まだショップを掲載していません。</value>
-    <comment>You haven’t listed a store yet.</comment>
+    <value>まだビジネスを掲載していません。</value>
+    <comment>You haven’t listed a business yet.</comment>
   </data>
   <data name="market.created" xml:space="preserve">
     <value>ありがとうございます！管理者が承認すると掲載されます。6 か月の無料期間はそこから始まります。</value>
-    <comment>Thanks! Your listing will appear once an admin approves it. Your 6 free months start then.</comment>
+    <comment>Thanks! Your business will appear once an admin approves it. Your 6 free months start then.</comment>
   </data>
   <data name="market.saved" xml:space="preserve">
-    <value>掲載内容を保存しました。</value>
-    <comment>Your listing was saved.</comment>
+    <value>ビジネス情報を保存しました。</value>
+    <comment>Your business was saved.</comment>
   </data>
   <data name="market.tooMany" xml:space="preserve">
-    <value>掲載できるショップは {0} 件までです。</value>
-    <comment>You can list up to {0} stores.</comment>
+    <value>掲載できるビジネスは {0} 件までです。</value>
+    <comment>You can list up to {0} businesses.</comment>
   </data>
   <data name="market.badName" xml:space="preserve">
-    <value>ストア名は2〜80文字で入力してください。</value>
-    <comment>Please give your store a name of 2 to 80 characters.</comment>
+    <value>ビジネス名を 2〜80 文字で入力してください。</value>
+    <comment>Please give your business a name of 2 to 80 characters.</comment>
   </data>
   <data name="market.badUrl" xml:space="preserve">
-    <value>https:// から始まるショップの完全な URL を入力してください</value>
-    <comment>Please enter your shop’s full web address, starting with https://</comment>
+    <value>https:// から始まる完全な URL を入力してください</value>
+    <comment>Please enter full web addresses, starting with https://</comment>
   </data>
   <data name="market.badLogo" xml:space="preserve">
     <value>ロゴは500KB以下のPNG、JPEG、WebP画像にしてください。</value>
     <comment>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</comment>
   </data>
   <data name="market.name" xml:space="preserve">
-    <value>ストア名</value>
-    <comment>Store name</comment>
+    <value>ビジネス名</value>
+    <comment>Business name</comment>
   </data>
   <data name="market.url" xml:space="preserve">
-    <value>オンラインショップのリンク</value>
-    <comment>Link to your online shop</comment>
+    <value>ウェブサイト・オンラインショップ</value>
+    <comment>Website or online shop</comment>
   </data>
   <data name="market.culture" xml:space="preserve">
     <value>カルチャー（任意）</value>
@@ -1202,8 +1202,8 @@
     <comment>Short description (one line)</comment>
   </data>
   <data name="market.description" xml:space="preserve">
-    <value>ストアについて</value>
-    <comment>About your store</comment>
+    <value>ビジネスについて</value>
+    <comment>About your business</comment>
   </data>
   <data name="market.logo" xml:space="preserve">
     <value>ロゴ</value>
@@ -1218,16 +1218,16 @@
     <comment>Remove the logo</comment>
   </data>
   <data name="market.submit" xml:space="preserve">
-    <value>掲載を承認申請する</value>
-    <comment>Send listing for approval</comment>
+    <value>承認を申請する</value>
+    <comment>Send for approval</comment>
   </data>
   <data name="market.save" xml:space="preserve">
     <value>保存</value>
     <comment>Save</comment>
   </data>
   <data name="market.moderation" xml:space="preserve">
-    <value>ストア</value>
-    <comment>Stores</comment>
+    <value>ビジネス</value>
+    <comment>Businesses</comment>
   </data>
   <data name="market.freeUntil" xml:space="preserve">
     <value>{0} まで無料</value>
@@ -1294,12 +1294,12 @@
     <comment>Get it on</comment>
   </data>
   <data name="home.market" xml:space="preserve">
-    <value>マーケットプレイス</value>
-    <comment>Marketplace</comment>
+    <value>ビジネス一覧</value>
+    <comment>Business directory</comment>
   </data>
   <data name="home.marketText" xml:space="preserve">
-    <value>クレオール世界のパートナーストア</value>
-    <comment>Shop partner stores from the Kreyol world</comment>
+    <value>クレオール世界のショップ、レストラン、ホテル、サービス</value>
+    <comment>Shops, restaurants, hotels and services from the Kreyol world</comment>
   </data>
   <data name="home.join" xml:space="preserve">
     <value>ログインまたは無料登録</value>
@@ -1413,8 +1413,144 @@
     <value>アーティストを探す</value>
     <comment>Find artists</comment>
   </data>
-  <data name="market.urlHint" xml:space="preserve">
-    <value>すでに買い物ができるページ（Ecwid、Shopify、Etsy、または自社サイト）。Kreyol Music が代わりに販売することはなく、「ショップへ」ボタンで訪問者をそこへ案内します。</value>
-    <comment>The page where people already shop (Ecwid, Shopify, Etsy or your own site). Kreyol Music doesn’t sell anything for you: the “Visit store” button sends visitors there.</comment>
+  <data name="market.see" xml:space="preserve">
+    <value>詳細を見る</value>
+    <comment>See details</comment>
+  </data>
+  <data name="market.badCategory" xml:space="preserve">
+    <value>カテゴリーを選んでください。</value>
+    <comment>Please choose a category.</comment>
+  </data>
+  <data name="market.badCountry" xml:space="preserve">
+    <value>ビジネスの所在国を選んでください。</value>
+    <comment>Please choose the country your business is in.</comment>
+  </data>
+  <data name="market.badPhone" xml:space="preserve">
+    <value>国番号付きで電話番号を入力してください（例：+509 3412 3456）。</value>
+    <comment>Please enter the phone number with its country code, for example +509 3412 3456.</comment>
+  </data>
+  <data name="market.badEmail" xml:space="preserve">
+    <value>有効なメールアドレスを入力してください。</value>
+    <comment>Please enter a valid email address.</comment>
+  </data>
+  <data name="market.badContact" xml:space="preserve">
+    <value>連絡方法を少なくとも 1 つ入力してください。</value>
+    <comment>Please give at least one way to reach your business.</comment>
+  </data>
+  <data name="market.category" xml:space="preserve">
+    <value>カテゴリー</value>
+    <comment>Category</comment>
+  </data>
+  <data name="market.subcategory" xml:space="preserve">
+    <value>種類（任意）</value>
+    <comment>Type (optional)</comment>
+  </data>
+  <data name="market.chooseCategory" xml:space="preserve">
+    <value>カテゴリーを選択</value>
+    <comment>Choose a category</comment>
+  </data>
+  <data name="market.location" xml:space="preserve">
+    <value>所在地</value>
+    <comment>Where is it?</comment>
+  </data>
+  <data name="market.country" xml:space="preserve">
+    <value>国</value>
+    <comment>Country</comment>
+  </data>
+  <data name="market.city" xml:space="preserve">
+    <value>都市</value>
+    <comment>City</comment>
+  </data>
+  <data name="market.address" xml:space="preserve">
+    <value>住所</value>
+    <comment>Address</comment>
+  </data>
+  <data name="market.contact" xml:space="preserve">
+    <value>お客様の連絡方法</value>
+    <comment>How customers reach you</comment>
+  </data>
+  <data name="market.contactHint" xml:space="preserve">
+    <value>お持ちの情報を入力してください。それぞれがページ上のボタンになります。Kreyol Music が代わりに販売・予約することはありません。</value>
+    <comment>Fill in what you have. Each one becomes a button on your page; Kreyol Music doesn’t sell or book anything for you.</comment>
+  </data>
+  <data name="market.phone" xml:space="preserve">
+    <value>電話</value>
+    <comment>Phone</comment>
+  </data>
+  <data name="market.whatsapp" xml:space="preserve">
+    <value>WhatsApp 番号</value>
+    <comment>WhatsApp number</comment>
+  </data>
+  <data name="market.email" xml:space="preserve">
+    <value>メール</value>
+    <comment>Email</comment>
+  </data>
+  <data name="market.booking" xml:space="preserve">
+    <value>予約リンク</value>
+    <comment>Booking link</comment>
+  </data>
+  <data name="market.menu" xml:space="preserve">
+    <value>メニューのリンク</value>
+    <comment>Menu link</comment>
+  </data>
+  <data name="market.search" xml:space="preserve">
+    <value>ビジネスを検索</value>
+    <comment>Search businesses</comment>
+  </data>
+  <data name="market.searchPlaceholder" xml:space="preserve">
+    <value>名前、都市…</value>
+    <comment>Name, city…</comment>
+  </data>
+  <data name="market.searchButton" xml:space="preserve">
+    <value>検索</value>
+    <comment>Search</comment>
+  </data>
+  <data name="market.allCategories" xml:space="preserve">
+    <value>すべてのカテゴリー</value>
+    <comment>All categories</comment>
+  </data>
+  <data name="market.allCountries" xml:space="preserve">
+    <value>すべての国</value>
+    <comment>All countries</comment>
+  </data>
+  <data name="market.result" xml:space="preserve">
+    <value>1 件</value>
+    <comment>1 business</comment>
+  </data>
+  <data name="market.results" xml:space="preserve">
+    <value>{0} 件</value>
+    <comment>{0} businesses</comment>
+  </data>
+  <data name="market.price" xml:space="preserve">
+    <value>無料期間後は月額 {0}</value>
+    <comment>{0} a month after the free months</comment>
+  </data>
+  <data name="market.action.website" xml:space="preserve">
+    <value>ウェブサイトへ</value>
+    <comment>Visit website</comment>
+  </data>
+  <data name="market.action.booking" xml:space="preserve">
+    <value>予約する</value>
+    <comment>Book now</comment>
+  </data>
+  <data name="market.action.menu" xml:space="preserve">
+    <value>メニューを見る</value>
+    <comment>See the menu</comment>
+  </data>
+  <data name="market.action.phone" xml:space="preserve">
+    <value>電話する</value>
+    <comment>Call</comment>
+  </data>
+  <data name="market.action.whatsapp" xml:space="preserve">
+    <value>WhatsApp</value>
+    <comment>WhatsApp</comment>
+  </data>
+  <data name="market.action.email" xml:space="preserve">
+    <value>メールする</value>
+    <comment>Email</comment>
+  </data>
+  <data name="market.action.address" xml:space="preserve">
+    <value>行き方</value>
+    <comment>Directions</comment>
   </data>
 </root>

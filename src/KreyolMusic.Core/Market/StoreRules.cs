@@ -22,6 +22,33 @@ public static class StoreRules
             ? u.AbsoluteUri : null;
     }
 
+    public static string? CleanCity(string? s) => Trim(s) is { } t ? t[..Math.Min(t.Length, 80)] : null;
+    public static string? CleanAddress(string? s) => Trim(s) is { } t ? t[..Math.Min(t.Length, 200)] : null;
+
+    /// <summary>A phone or WhatsApp number as digits with an optional leading +, 6 to 15 digits; null otherwise.
+    /// Spaces, dots, dashes and brackets are dropped.</summary>
+    public static string? CleanPhone(string? s)
+    {
+        var t = Trim(s);
+        if (t is null) return null;
+        var plus = t.StartsWith('+');
+        if (t.Any(c => !char.IsAsciiDigit(c) && c is not (' ' or '.' or '-' or '(' or ')' or '+'))) return null;
+        var digits = new string(t.Where(char.IsAsciiDigit).ToArray());
+        return digits.Length is >= 6 and <= 15 ? (plus ? "+" : "") + digits : null;
+    }
+
+    public static string? CleanEmail(string? s)
+    {
+        var t = Trim(s);
+        if (t is null || t.Length > 254 || t.Any(char.IsWhiteSpace)) return null;
+        var at = t.IndexOf('@');
+        return at > 0 && at == t.LastIndexOf('@') && t.IndexOf('.', at) > at + 1 && !t.EndsWith('.') ? t : null;
+    }
+
+    /// <summary>A country the directory knows (see <see cref="Countries"/>), upper-cased; null otherwise.</summary>
+    public static string? CleanCountry(string? s) =>
+        Trim(s)?.ToUpperInvariant() is { } c && Countries.IsKnown(c) ? c : null;
+
     /// <summary>The image type from the file's first bytes (PNG, JPEG or WebP); null for anything else.</summary>
     public static string? SniffImage(ReadOnlySpan<byte> b)
     {

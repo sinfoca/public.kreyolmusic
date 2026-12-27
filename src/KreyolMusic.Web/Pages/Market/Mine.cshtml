@@ -19,7 +19,8 @@
         {
             var until = StoreRules.ListedUntil(s);
             <li class="mod-item">
-                <p class="title"><strong>@s.Name</strong> · @Model.CultureName(s.SiteId)</p>
+                <p class="title"><strong>@s.Name</strong> · @Model.CategoryName(s.CategoryId, s.SubcategoryId)</p>
+                <p class="meta">@Model.Where(s) · @Model.CultureName(s.SiteId) · @Model.T("market.price", Model.Money(s.MonthlyPriceCents))</p>
                 <p class="meta">
                     <span class="status status-@s.Status">@Model.T("market.status." + (s.Status == StoreStatus.Active && !s.IsListed ? "expired" : s.Status))</span>
                     @if (until is { } u && s.Status == StoreStatus.Active)

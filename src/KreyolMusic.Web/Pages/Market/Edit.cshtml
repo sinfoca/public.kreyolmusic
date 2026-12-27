@@ -1,5 +1,6 @@
 @page "/{lang:lang}/account/stores/edit/{id:long?}"
 @model KreyolMusic.Web.Pages.Market.EditModel
+@using KreyolMusic.Core.Market
 @{
     var lang = Model.Lang;
     var e = Model.Existing;
@@ -9,13 +10,79 @@
     <h1 class="page-title">@Model.T(e is null ? "market.open" : "market.edit")</h1>
     @if (e is null) { <p class="lead">@Model.T("market.offer")</p> }
     @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
-    <form method="post" enctype="multipart/form-data">
+    <form method="post" enctype="multipart/form-data" class="biz-form">
+        <label for="category">@Model.T("market.category")</label>
+        <select id="category" name="CategoryId" required>
+            <option value="">@Model.T("market.chooseCategory")</option>
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.CategoryId" data-fields="@string.Join(' ', c.Fields)" selected="@(c.CategoryId == Model.CategoryId)">@c.Name(lang)</option>
+            }
+        </select>
+
+        <label for="subcategory">@Model.T("market.subcategory")</label>
+        <select id="subcategory" name="SubcategoryId">
+            <option value="">—</option>
+            @foreach (var c in Model.Categories.Where(c => c.Subcategories.Count > 0))
+            {
+                <optgroup label="@c.Name(lang)" data-category="@c.CategoryId">
+                    @foreach (var sub in c.Subcategories)
+                    {
+                        <option value="@sub.SubcategoryId" selected="@(sub.SubcategoryId == Model.SubcategoryId)">@sub.Name(lang)</option>
+                    }
+                </optgroup>
+            }
+        </select>
+
         <label for="name">@Model.T("market.name")</label>
         <input id="name" name="Name" type="text" required minlength="2" maxlength="80" value="@Model.Name" />
 
-        <label for="url">@Model.T("market.url")</label>
-        <input id="url" name="ShopUrl" type="url" required maxlength="500" placeholder="https://" value="@Model.ShopUrl" aria-describedby="url-hint" />
-        <p class="hint" id="url-hint">@Model.T("market.urlHint")</p>
+        <fieldset class="biz-group">
+            <legend>@Model.T("market.location")</legend>
+            <label for="country">@Model.T("market.country")</label>
+            <select id="country" name="CountryCode" required>
+                <option value="">—</option>
+                @foreach (var (code, name) in Countries.All(lang))
+                {
+                    <option value="@code" selected="@(code == Model.CountryCode)">@name</option>
+                }
+            </select>
+            <label for="city">@Model.T("market.city")</label>
+            <input id="city" name="City" type="text" maxlength="80" value="@Model.City" />
+            <div data-field="address">
+                <label for="address">@Model.T("market.address")</label>
+                <input id="address" name="Address" type="text" maxlength="200" value="@Model.Address" />
+            </div>
+        </fieldset>
+
+        <fieldset class="biz-group">
+            <legend>@Model.T("market.contact")</legend>
+            <p class="hint">@Model.T("market.contactHint")</p>
+            <div data-field="website">
+                <label for="url">@Model.T("market.url")</label>
+                <input id="url" name="ShopUrl" type="url" maxlength="500" placeholder="https://" value="@Model.ShopUrl" />
+            </div>
+            <div data-field="booking">
+                <label for="booking">@Model.T("market.booking")</label>
+                <input id="booking" name="BookingUrl" type="url" maxlength="500" placeholder="https://" value="@Model.BookingUrl" />
+            </div>
+            <div data-field="menu">
+                <label for="menu">@Model.T("market.menu")</label>
+                <input id="menu" name="MenuUrl" type="url" maxlength="500" placeholder="https://" value="@Model.MenuUrl" />
+            </div>
+            <div data-field="phone">
+                <label for="phone">@Model.T("market.phone")</label>
+                <input id="phone" name="Phone" type="tel" maxlength="30" placeholder="+509 …" value="@Model.Phone" />
+            </div>
+            <div data-field="whatsapp">
+                <label for="whatsapp">@Model.T("market.whatsapp")</label>
+                <input id="whatsapp" name="Whatsapp" type="tel" maxlength="30" placeholder="+509 …" value="@Model.Whatsapp" />
+            </div>
+            <div data-field="email">
+                <label for="email">@Model.T("market.email")</label>
+                <input id="email" name="Email" type="email" maxlength="254" value="@Model.Email" />
+            </div>
+        </fieldset>
 
         <label for="culture">@Model.T("market.culture")</label>
         <select id="culture" name="SiteId">
@@ -46,3 +113,6 @@
         <button type="submit">@Model.T(e is null ? "market.submit" : "market.save")</button>
     </form>
 </section>
+@section Scripts {
+    <script src="~/js/business-form.js" asp-append-version="true"></script>
+}

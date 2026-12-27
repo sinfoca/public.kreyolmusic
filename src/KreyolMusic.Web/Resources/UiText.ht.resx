@@ -1062,68 +1062,68 @@
     <comment>Podcast</comment>
   </data>
   <data name="nav.marketplace" xml:space="preserve">
-    <value>Mache</value>
-    <comment>Marketplace</comment>
+    <value>Biznis</value>
+    <comment>Businesses</comment>
   </data>
   <data name="market.title" xml:space="preserve">
-    <value>Mache</value>
-    <comment>Marketplace</comment>
+    <value>Anyè biznis</value>
+    <comment>Business directory</comment>
   </data>
   <data name="market.cultureTitle" xml:space="preserve">
-    <value>{0} — boutik</value>
-    <comment>{0} — stores</comment>
+    <value>{0} — biznis</value>
+    <comment>{0} — businesses</comment>
   </data>
   <data name="market.lead" xml:space="preserve">
-    <value>Boutik ki soti toupatou nan mond kreyòl la: mòd, atizay, mizik ak plis ankò. Chak fich mennen w dirèkteman sou sit boutik la.</value>
-    <comment>Shops from across the Kreyol world: fashion, art, music and more. Each listing takes you straight to the shop’s own website.</comment>
+    <value>Biznis kreyòl toupre w ak toupatou nan lemond: boutik, restoran, sèvis mizik, otèl ak plis ankò.</value>
+    <comment>Kreyol businesses near you and around the world: shops, restaurants, music services, hotels and more.</comment>
   </data>
   <data name="market.open" xml:space="preserve">
-    <value>Mete boutik ou nan lis la</value>
-    <comment>List your store</comment>
+    <value>Mete biznis ou nan lis la</value>
+    <comment>List your business</comment>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>Ou deja ap vann sou entènèt? Mete lyen boutik ou a epi n ap voye vizitè yo dirèkteman la. Gratis pandan 6 mwa, apre sa 30 $ pa mwa.</value>
-    <comment>Already sell online? Add a link to your shop and we send visitors straight there. Free for 6 months, then $30 a month.</comment>
+    <value>Gratis pandan 6 mwa, apre sa yon frè chak mwa (anjeneral 30 $).</value>
+    <comment>Free for 6 months, then a monthly fee (usually $30).</comment>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>Kilti</value>
     <comment>Cultures</comment>
   </data>
   <data name="market.empty" xml:space="preserve">
-    <value>Poko gen boutik isit la.</value>
-    <comment>No stores here yet.</comment>
+    <value>Poko gen biznis ki koresponn.</value>
+    <comment>No business matches yet.</comment>
   </data>
   <data name="market.allCultures" xml:space="preserve">
     <value>Tout kilti yo</value>
     <comment>All cultures</comment>
   </data>
   <data name="market.back" xml:space="preserve">
-    <value>Tout boutik yo</value>
-    <comment>All stores</comment>
+    <value>Tout biznis yo</value>
+    <comment>All businesses</comment>
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
-    <value>Fich sa a ap tann apwobasyon. Pou kounye a se sèlman ou menm ak ekip Kreyol Music ki ka wè l.</value>
-    <comment>This listing is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+    <value>Biznis sa a ap tann apwobasyon. Pou kounye a se sèlman ou menm ak ekip Kreyol Music ki ka wè l.</value>
+    <comment>This business is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
   </data>
   <data name="market.notListed.active" xml:space="preserve">
-    <value>Peryòd gratis oswa peye boutik sa a fini, se pou sa li kache pou piblik la.</value>
-    <comment>This store's free period or paid time is over, so it is hidden from the public.</comment>
+    <value>Peryòd gratis oswa peye biznis sa a fini, kidonk li kache pou piblik la.</value>
+    <comment>This business’s free period or paid time is over, so it is hidden from the public.</comment>
   </data>
   <data name="market.notListed.suspended" xml:space="preserve">
-    <value>Boutik sa a sispann epi li kache pou piblik la. Tanpri kontakte nou.</value>
-    <comment>This store is suspended and hidden from the public. Please contact us.</comment>
+    <value>Biznis sa a sispann epi li kache pou piblik la. Tanpri kontakte nou.</value>
+    <comment>This business is suspended and hidden from the public. Please contact us.</comment>
   </data>
   <data name="market.partner" xml:space="preserve">
-    <value>Boutik patnè</value>
-    <comment>Partner store</comment>
+    <value>Biznis patnè</value>
+    <comment>Partner business</comment>
   </data>
   <data name="market.visit" xml:space="preserve">
     <value>Vizite boutik la</value>
     <comment>Visit store</comment>
   </data>
   <data name="market.mine" xml:space="preserve">
-    <value>Boutik mwen nan lis la</value>
-    <comment>My store listings</comment>
+    <value>Biznis mwen yo</value>
+    <comment>My businesses</comment>
   </data>
   <data name="market.status.pending" xml:space="preserve">
     <value>Ap tann apwobasyon</value>
@@ -1154,44 +1154,44 @@
     <comment>{0} visits sent</comment>
   </data>
   <data name="market.edit" xml:space="preserve">
-    <value>Modifye fich la</value>
-    <comment>Edit listing</comment>
+    <value>Modifye biznis la</value>
+    <comment>Edit business</comment>
   </data>
   <data name="market.noneYet" xml:space="preserve">
-    <value>Ou poko mete okenn boutik nan lis la.</value>
-    <comment>You haven’t listed a store yet.</comment>
+    <value>Ou poko mete okenn biznis nan lis la.</value>
+    <comment>You haven’t listed a business yet.</comment>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>Mèsi! Fich ou a ap parèt lè yon administratè apwouve l. 6 mwa gratis ou yo kòmanse lè sa a.</value>
-    <comment>Thanks! Your listing will appear once an admin approves it. Your 6 free months start then.</comment>
+    <value>Mèsi! Biznis ou a ap parèt lè yon administratè apwouve l. 6 mwa gratis ou yo kòmanse lè sa a.</value>
+    <comment>Thanks! Your business will appear once an admin approves it. Your 6 free months start then.</comment>
   </data>
   <data name="market.saved" xml:space="preserve">
-    <value>Fich ou a anrejistre.</value>
-    <comment>Your listing was saved.</comment>
+    <value>Biznis ou a anrejistre.</value>
+    <comment>Your business was saved.</comment>
   </data>
   <data name="market.tooMany" xml:space="preserve">
-    <value>Ou ka mete jiska {0} boutik nan lis la.</value>
-    <comment>You can list up to {0} stores.</comment>
+    <value>Ou ka mete jiska {0} biznis nan lis la.</value>
+    <comment>You can list up to {0} businesses.</comment>
   </data>
   <data name="market.badName" xml:space="preserve">
-    <value>Tanpri bay boutik ou yon non ki gen 2 a 80 karaktè.</value>
-    <comment>Please give your store a name of 2 to 80 characters.</comment>
+    <value>Tanpri bay biznis ou a yon non ki gen 2 a 80 karaktè.</value>
+    <comment>Please give your business a name of 2 to 80 characters.</comment>
   </data>
   <data name="market.badUrl" xml:space="preserve">
-    <value>Tanpri antre adrès sit boutik ou a nèt, ki kòmanse ak https://</value>
-    <comment>Please enter your shop’s full web address, starting with https://</comment>
+    <value>Tanpri antre adrès sit yo nèt, ki kòmanse ak https://</value>
+    <comment>Please enter full web addresses, starting with https://</comment>
   </data>
   <data name="market.badLogo" xml:space="preserve">
     <value>Logo a dwe yon imaj PNG, JPEG oswa WebP ki pa depase 500 KB.</value>
     <comment>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</comment>
   </data>
   <data name="market.name" xml:space="preserve">
-    <value>Non boutik la</value>
-    <comment>Store name</comment>
+    <value>Non biznis la</value>
+    <comment>Business name</comment>
   </data>
   <data name="market.url" xml:space="preserve">
-    <value>Lyen boutik ou sou entènèt</value>
-    <comment>Link to your online shop</comment>
+    <value>Sit entènèt oswa boutik an liy</value>
+    <comment>Website or online shop</comment>
   </data>
   <data name="market.culture" xml:space="preserve">
     <value>Kilti (si ou vle)</value>
@@ -1202,8 +1202,8 @@
     <comment>Short description (one line)</comment>
   </data>
   <data name="market.description" xml:space="preserve">
-    <value>Sou boutik ou</value>
-    <comment>About your store</comment>
+    <value>Konsènan biznis ou a</value>
+    <comment>About your business</comment>
   </data>
   <data name="market.logo" xml:space="preserve">
     <value>Logo</value>
@@ -1218,16 +1218,16 @@
     <comment>Remove the logo</comment>
   </data>
   <data name="market.submit" xml:space="preserve">
-    <value>Voye fich la pou apwobasyon</value>
-    <comment>Send listing for approval</comment>
+    <value>Voye pou apwobasyon</value>
+    <comment>Send for approval</comment>
   </data>
   <data name="market.save" xml:space="preserve">
     <value>Anrejistre</value>
     <comment>Save</comment>
   </data>
   <data name="market.moderation" xml:space="preserve">
-    <value>Boutik</value>
-    <comment>Stores</comment>
+    <value>Biznis</value>
+    <comment>Businesses</comment>
   </data>
   <data name="market.freeUntil" xml:space="preserve">
     <value>gratis jiska {0}</value>
@@ -1294,12 +1294,12 @@
     <comment>Get it on</comment>
   </data>
   <data name="home.market" xml:space="preserve">
-    <value>Mache</value>
-    <comment>Marketplace</comment>
+    <value>Anyè biznis</value>
+    <comment>Business directory</comment>
   </data>
   <data name="home.marketText" xml:space="preserve">
-    <value>Boutik patnè nan mond kreyol la</value>
-    <comment>Shop partner stores from the Kreyol world</comment>
+    <value>Boutik, restoran, otèl ak sèvis nan mond kreyòl la</value>
+    <comment>Shops, restaurants, hotels and services from the Kreyol world</comment>
   </data>
   <data name="home.join" xml:space="preserve">
     <value>Konekte oswa enskri gratis</value>
@@ -1413,8 +1413,144 @@
     <value>Jwenn atis</value>
     <comment>Find artists</comment>
   </data>
-  <data name="market.urlHint" xml:space="preserve">
-    <value>Paj kote moun deja achte nan men w (Ecwid, Shopify, Etsy oswa pwòp sit ou). Kreyol Music pa vann anyen pou ou: bouton «Vizite boutik la» voye vizitè yo la.</value>
-    <comment>The page where people already shop (Ecwid, Shopify, Etsy or your own site). Kreyol Music doesn’t sell anything for you: the “Visit store” button sends visitors there.</comment>
+  <data name="market.see" xml:space="preserve">
+    <value>Gade detay</value>
+    <comment>See details</comment>
+  </data>
+  <data name="market.badCategory" xml:space="preserve">
+    <value>Tanpri chwazi yon kategori.</value>
+    <comment>Please choose a category.</comment>
+  </data>
+  <data name="market.badCountry" xml:space="preserve">
+    <value>Tanpri chwazi peyi biznis ou a ye.</value>
+    <comment>Please choose the country your business is in.</comment>
+  </data>
+  <data name="market.badPhone" xml:space="preserve">
+    <value>Antre nimewo a ak kòd peyi a, pa egzanp +509 3412 3456.</value>
+    <comment>Please enter the phone number with its country code, for example +509 3412 3456.</comment>
+  </data>
+  <data name="market.badEmail" xml:space="preserve">
+    <value>Tanpri antre yon adrès imèl ki valab.</value>
+    <comment>Please enter a valid email address.</comment>
+  </data>
+  <data name="market.badContact" xml:space="preserve">
+    <value>Tanpri bay omwen yon fason pou moun jwenn biznis ou a.</value>
+    <comment>Please give at least one way to reach your business.</comment>
+  </data>
+  <data name="market.category" xml:space="preserve">
+    <value>Kategori</value>
+    <comment>Category</comment>
+  </data>
+  <data name="market.subcategory" xml:space="preserve">
+    <value>Kalite (si ou vle)</value>
+    <comment>Type (optional)</comment>
+  </data>
+  <data name="market.chooseCategory" xml:space="preserve">
+    <value>Chwazi yon kategori</value>
+    <comment>Choose a category</comment>
+  </data>
+  <data name="market.location" xml:space="preserve">
+    <value>Ki kote li ye?</value>
+    <comment>Where is it?</comment>
+  </data>
+  <data name="market.country" xml:space="preserve">
+    <value>Peyi</value>
+    <comment>Country</comment>
+  </data>
+  <data name="market.city" xml:space="preserve">
+    <value>Vil</value>
+    <comment>City</comment>
+  </data>
+  <data name="market.address" xml:space="preserve">
+    <value>Adrès</value>
+    <comment>Address</comment>
+  </data>
+  <data name="market.contact" xml:space="preserve">
+    <value>Kijan kliyan yo jwenn ou</value>
+    <comment>How customers reach you</comment>
+  </data>
+  <data name="market.contactHint" xml:space="preserve">
+    <value>Ranpli sa ou genyen. Chak grenn ap tounen yon bouton sou paj ou; Kreyol Music pa vann ni rezève anyen pou ou.</value>
+    <comment>Fill in what you have. Each one becomes a button on your page; Kreyol Music doesn’t sell or book anything for you.</comment>
+  </data>
+  <data name="market.phone" xml:space="preserve">
+    <value>Telefòn</value>
+    <comment>Phone</comment>
+  </data>
+  <data name="market.whatsapp" xml:space="preserve">
+    <value>Nimewo WhatsApp</value>
+    <comment>WhatsApp number</comment>
+  </data>
+  <data name="market.email" xml:space="preserve">
+    <value>Imèl</value>
+    <comment>Email</comment>
+  </data>
+  <data name="market.booking" xml:space="preserve">
+    <value>Lyen rezèvasyon</value>
+    <comment>Booking link</comment>
+  </data>
+  <data name="market.menu" xml:space="preserve">
+    <value>Lyen meni an</value>
+    <comment>Menu link</comment>
+  </data>
+  <data name="market.search" xml:space="preserve">
+    <value>Chèche biznis</value>
+    <comment>Search businesses</comment>
+  </data>
+  <data name="market.searchPlaceholder" xml:space="preserve">
+    <value>Non, vil…</value>
+    <comment>Name, city…</comment>
+  </data>
+  <data name="market.searchButton" xml:space="preserve">
+    <value>Chèche</value>
+    <comment>Search</comment>
+  </data>
+  <data name="market.allCategories" xml:space="preserve">
+    <value>Tout kategori</value>
+    <comment>All categories</comment>
+  </data>
+  <data name="market.allCountries" xml:space="preserve">
+    <value>Tout peyi</value>
+    <comment>All countries</comment>
+  </data>
+  <data name="market.result" xml:space="preserve">
+    <value>1 biznis</value>
+    <comment>1 business</comment>
+  </data>
+  <data name="market.results" xml:space="preserve">
+    <value>{0} biznis</value>
+    <comment>{0} businesses</comment>
+  </data>
+  <data name="market.price" xml:space="preserve">
+    <value>{0} pa mwa apre mwa gratis yo</value>
+    <comment>{0} a month after the free months</comment>
+  </data>
+  <data name="market.action.website" xml:space="preserve">
+    <value>Vizite sit la</value>
+    <comment>Visit website</comment>
+  </data>
+  <data name="market.action.booking" xml:space="preserve">
+    <value>Rezève</value>
+    <comment>Book now</comment>
+  </data>
+  <data name="market.action.menu" xml:space="preserve">
+    <value>Gade meni an</value>
+    <comment>See the menu</comment>
+  </data>
+  <data name="market.action.phone" xml:space="preserve">
+    <value>Rele</value>
+    <comment>Call</comment>
+  </data>
+  <data name="market.action.whatsapp" xml:space="preserve">
+    <value>WhatsApp</value>
+    <comment>WhatsApp</comment>
+  </data>
+  <data name="market.action.email" xml:space="preserve">
+    <value>Ekri</value>
+    <comment>Email</comment>
+  </data>
+  <data name="market.action.address" xml:space="preserve">
+    <value>Direksyon</value>
+    <comment>Directions</comment>
   </data>
 </root>

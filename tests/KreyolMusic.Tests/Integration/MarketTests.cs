@@ -30,6 +30,7 @@ public sealed class MarketTests : IAsyncLifetime
         _owner.SubmitMultipartAsync("/en/account/stores/edit", new()
         {
             ["Name"] = name, ["ShopUrl"] = url, ["SiteId"] = siteId.ToString(), ["Tagline"] = "Haitian art and heritage",
+            ["CategoryId"] = "1", ["CountryCode"] = "HT", ["City"] = "Jacmel",
             ["Description"] = "Paintings.\nPrints and gifts.",
         }, logo is null ? null : ("Logo", "logo.png", logo));
 
@@ -76,9 +77,9 @@ public sealed class MarketTests : IAsyncLifetime
         Assert.Contains("Eritaj Nou Art", await Html(_anon, "/en/marketplace?culture=1"));
         Assert.DoesNotContain("Eritaj Nou Art", await Html(_anon, "/en/marketplace?culture=5"));
         var page = await Html(_anon, "/fr/marketplace/1/eritaj-nou-art");
-        Assert.Contains("Visiter la boutique", page);
+        Assert.Contains("Visiter le site", page);
         Assert.Contains("<p>Prints and gifts.</p>", page);
-        Assert.Contains("Partner store", await Html(_anon, "/en"));
+        Assert.Contains("Partner business", await Html(_anon, "/en"));
 
         // "Visit store" counts the visit and sends the shopper to the shop.
         var visit = await _anon.GetAsync("/en/marketplace/1/visit");
@@ -131,7 +132,7 @@ public sealed class MarketTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Forbidden, (await _owner.GetAsync("/en/moderation/stores")).StatusCode);
 
         var r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", new()
-            { ["Name"] = "Mine Renamed", ["ShopUrl"] = "https://mine.example.com", ["SiteId"] = "0" });
+            { ["Name"] = "Mine Renamed", ["ShopUrl"] = "https://mine.example.com", ["SiteId"] = "0", ["CategoryId"] = "1", ["CountryCode"] = "HT" });
         Assert.Equal("/en/account/stores", r.Location());
         Assert.Equal("Mine Renamed", await Fans.ScalarAsync("select name from fans.store"));
         Assert.Equal("pending", await Fans.ScalarAsync("select status from fans.store"));
@@ -154,6 +155,6 @@ public sealed class MarketTests : IAsyncLifetime
         r = await c.SubmitFormAsync("/en/join", new()
             { ["DisplayName"] = "New Shop", ["PreferredLang"] = "en", ["SiteId"] = "", ["AcceptTerms"] = "true" });
         Assert.Equal("/en/account/stores/edit", r.Location());
-        Assert.Contains("Send listing for approval", await Html(c, "/en/account/stores/edit"));
+        Assert.Contains("Send for approval", await Html(c, "/en/account/stores/edit"));
     }
 }

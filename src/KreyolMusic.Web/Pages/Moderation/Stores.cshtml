@@ -20,7 +20,8 @@
         @foreach (var s in Model.Items)
         {
             <li class="mod-item" id="store-@s.StoreId">
-                <p class="title"><strong>@s.Name</strong> · @Model.CultureName(s.SiteId)</p>
+                <p class="title"><strong>@s.Name</strong> · @BusinessText.CategoryName(Model.Categories, lang, s.CategoryId, s.SubcategoryId) · @Model.CultureName(s.SiteId)</p>
+                <p class="meta">@BusinessText.Where(lang, s.City, s.CountryCode) · @Model.T("market.price", BusinessText.Money(s.MonthlyPriceCents, lang))</p>
                 <p class="meta">
                     @s.OwnerName &lt;@s.OwnerEmail&gt;
                     · <time datetime="@s.CreatedAt.ToString("O")">@s.CreatedAt.ToString("d MMM yyyy", culture)</time>
@@ -29,7 +30,7 @@
                     · @Model.T("market.visits", s.ClickCount)
                     · <a href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">@Model.T("moderation.view")</a>
                 </p>
-                <p class="text">@s.ShopUrl</p>
+                @if (s.ShopUrl is not null) { <p class="text">@s.ShopUrl</p> }
                 @if (s.Tagline is not null) { <p class="text">@s.Tagline</p> }
                 <form method="post" action="@SiteUrls.StoreModeration(lang)?handler=set&amp;tab=@Model.Status" asp-antiforgery="true">
                     <input type="hidden" name="id" value="@s.StoreId" />

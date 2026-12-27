@@ -7,18 +7,29 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Market;
 
-/// <summary>/{lang}/account/stores/edit[/{id}]: opens a new store or edits one the member owns.</summary>
+/// <summary>/{lang}/account/stores/edit[/{id}]: lists a new business or edits one the member owns.</summary>
 [Authorize]
 [RequestFormLimits(MultipartBodyLengthLimit = 1024 * 1024)]
 [RequestSizeLimit(1024 * 1024)]
 public sealed class EditModel(IStoreRepository stores, MarketService market, SiteRegistry sites, CurrentFan current,
-    TimeProvider time) : SitePageModel
+    TimeProvider time, BusinessCatalog catalog) : SitePageModel
 {
     [BindProperty] public string? Name { get; set; }
     [BindProperty] public string? Tagline { get; set; }
     [BindProperty] public string? Description { get; set; }
     [BindProperty] public string? ShopUrl { get; set; }
     [BindProperty] public int SiteId { get; set; }
+    [BindProperty] public int CategoryId { get; set; }
+    [BindProperty] public int? SubcategoryId { get; set; }
+    [BindProperty] public string? CountryCode { get; set; }
+    [BindProperty] public string? City { get; set; }
+    [BindProperty] public string? Address { get; set; }
+    [BindProperty] public string? Phone { get; set; }
+    [BindProperty] public string? Whatsapp { get; set; }
+    [BindProperty] public string? Email { get; set; }
+    [BindProperty] public string? BookingUrl { get; set; }
+    [BindProperty] public string? MenuUrl { get; set; }
+    public IReadOnlyList<BusinessCategory> Categories { get; private set; } = [];
     [BindProperty] public IFormFile? Logo { get; set; }
     [BindProperty] public bool RemoveLogo { get; set; }
 
@@ -29,7 +40,13 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
     public async Task<IActionResult> OnGetAsync(long? id, CancellationToken ct)
     {
         if (await GuardAsync(id, ct) is { } stop) return stop;
-        if (Existing is { } s) (Name, Tagline, Description, ShopUrl, SiteId) = (s.Name, s.Tagline, s.Description, s.ShopUrl, s.SiteId);
+        if (Existing is { } s)
+        {
+            (Name, Tagline, Description, ShopUrl, SiteId) = (s.Name, s.Tagline, s.Description, s.ShopUrl, s.SiteId);
+            (CategoryId, SubcategoryId, CountryCode, City, Address) = (s.CategoryId ?? 0, s.SubcategoryId, s.CountryCode, s.City, s.Address);
+            (Phone, Whatsapp, Email, BookingUrl, MenuUrl) = (s.Phone, s.Whatsapp, s.Email, s.BookingUrl, s.MenuUrl);
+        }
+        else if (int.TryParse(Request.Query["category"], out var c)) CategoryId = c;
         return Page();
     }
 
@@ -45,7 +62,8 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             logo = ms.ToArray();
         }
         var siteId = SiteId > 0 && Sites.Any(s => s.SiteId == SiteId) ? SiteId : 0;
-        var result = await market.SaveAsync(User.MemberId()!.Value, id, siteId, Name, Tagline, Description, ShopUrl, logo, RemoveLogo, ct);
+        var result = await market.SaveAsync(User.MemberId()!.Value, id, new BusinessForm(siteId, CategoryId, SubcategoryId, Name,
+            Tagline, Description, CountryCode, City, Address, ShopUrl, Phone, Whatsapp, Email, BookingUrl, MenuUrl, logo, RemoveLogo), ct);
         switch (result.Outcome)
         {
             case MarketOutcome.Ok:
@@ -55,7 +73,13 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             case MarketOutcome.NotAllowed: return Redirect(SiteUrls.Join(Lang));
         }
         Error = result.Outcome == MarketOutcome.TooMany ? T("market.tooMany", StoreRules.MaxStoresPerMember)
-            : result.Field switch { "url" => T("market.badUrl"), "logo" => T("market.badLogo"), _ => T("market.badName") };
+            : result.Field switch
+            {
+                "url" or "booking" or "menu" => T("market.badUrl"), "logo" => T("market.badLogo"),
+                "category" => T("market.badCategory"), "country" => T("market.badCountry"),
+                "phone" or "whatsapp" => T("market.badPhone"), "email" => T("market.badEmail"),
+                "contact" => T("market.badContact"), _ => T("market.badName"),
+            };
         return Page();
     }
 
@@ -70,6 +94,7 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             if (Existing is null || Existing.MemberId != me.MemberId) return NotFound();
         }
         Sites = await sites.AllAsync(ct);
+        Categories = await catalog.AllAsync(ct);
         Meta = new PageMeta
         {
             Title = T(Existing is null ? "market.open" : "market.edit") + " | Kreyol Music",

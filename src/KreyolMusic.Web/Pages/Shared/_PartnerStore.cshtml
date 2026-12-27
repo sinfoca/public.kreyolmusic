@@ -12,5 +12,5 @@
             @if (s.Tagline is not null) { <span class="tagline">@s.Tagline</span> }
         </span>
     </a>
-    <a class="partner-visit" href="@SiteUrls.StoreVisit(lang, s.StoreId)" rel="nofollow noopener" target="_blank">@UiText.Get(lang, "market.visit") ↗</a>
+    <a class="partner-visit" href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">@UiText.Get(lang, "market.see") →</a>
 </aside>

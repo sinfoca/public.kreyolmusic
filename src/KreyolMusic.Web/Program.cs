@@ -62,6 +62,7 @@ builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();
 builder.Services.AddSingleton<IContributorRepository, NpgsqlContributorRepository>();
 builder.Services.AddSingleton<ICultureRepository, NpgsqlCultureRepository>();
 builder.Services.AddSingleton<IStoreRepository, NpgsqlStoreRepository>();
+builder.Services.AddSingleton<BusinessCatalog>();
 builder.Services.AddSingleton<KreyolMusic.Core.Follow.IFollowRepository, KreyolMusic.Core.Follow.NpgsqlFollowRepository>();
 builder.Services.AddScoped<MarketService>();
 builder.Services.AddHttpClient<IRadioStatusSource, ShoutcastStatusSource>(c => c.Timeout = TimeSpan.FromSeconds(4));
@@ -271,13 +272,22 @@ app.MapGet("/market/logo/{id:long}", async (long id, IStoreRepository stores, Ht
     ctx.Response.Headers.CacheControl = "public, max-age=86400";
     return Results.Bytes(logo.Bytes, logo.ContentType, lastModified: logo.UpdatedAt);
 });
-app.MapGet("/{lang:lang}/marketplace/{id:long}/visit", async (string lang, long id, IStoreRepository stores, TimeProvider time,
-    HttpContext ctx, CancellationToken ct) =>
+// Contact buttons of a business (website, booking, menu, WhatsApp, directions): count the visitor, then
+// send them on. The older /visit address is the website button.
+app.MapGet("/{lang:lang}/marketplace/{id:long}/visit", (string lang, long id, IStoreRepository stores, TimeProvider time,
+    HttpContext ctx, CancellationToken ct) => BusinessGo(lang, id, BusinessField.Website, stores, time, ctx, ct));
+app.MapGet("/{lang:lang}/marketplace/{id:long}/go/{field}", (string lang, long id, string field, IStoreRepository stores,
+    TimeProvider time, HttpContext ctx, CancellationToken ct) => BusinessGo(lang, id, field, stores, time, ctx, ct));
+
+static async Task<IResult> BusinessGo(string lang, long id, string field, IStoreRepository stores, TimeProvider time,
+    HttpContext ctx, CancellationToken ct)
 {
     ctx.Response.Headers.CacheControl = "no-store";
     ctx.Response.Headers["X-Robots-Tag"] = "noindex";
-    return await stores.VisitAsync(id, lang, time.GetUtcNow(), ct) is { } url ? Results.Redirect(url) : Results.NotFound();
-});
+    if (!BusinessField.IsValid(field) || await stores.GoAsync(id, field, lang, time.GetUtcNow(), ct) is not { } value)
+        return Results.NotFound();
+    return BusinessLinks.Target(field, value) is { } url ? Results.Redirect(url) : Results.NotFound();
+}
 
 app.MapRazorPages();
 

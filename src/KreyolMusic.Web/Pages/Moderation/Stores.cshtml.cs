@@ -10,8 +10,9 @@ namespace KreyolMusic.Web.Pages.Moderation;
 /// <summary>/{lang}/moderation/stores: approve new stores (which starts their 6 free months), or suspend them.</summary>
 [Authorize]
 public sealed class StoresModel(IStoreRepository stores, MarketService market, SiteRegistry sites, CurrentFan current,
-    TimeProvider time) : SitePageModel
+    TimeProvider time, BusinessCatalog catalog) : SitePageModel
 {
+    public IReadOnlyList<BusinessCategory> Categories { get; private set; } = [];
     [BindProperty(SupportsGet = true, Name = "status")] public string Status { get; set; } = StoreStatus.Pending;
 
     public IReadOnlyList<StoreModerationItem> Items { get; private set; } = [];
@@ -24,6 +25,7 @@ public sealed class StoresModel(IStoreRepository stores, MarketService market, S
         if (!StoreStatus.IsValid(Status)) Status = StoreStatus.Pending;
         Items = await stores.ListForModerationAsync(Status, time.GetUtcNow(), 500, ct);
         Sites = await sites.AllAsync(ct);
+        Categories = await catalog.AllAsync(ct);
         Meta = new PageMeta { Title = T("market.moderation") + " | Kreyol Music", CanonicalPath = SiteUrls.StoreModeration(Lang), NoIndex = true };
         return Page();
     }
