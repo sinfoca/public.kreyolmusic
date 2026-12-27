@@ -1597,4 +1597,8 @@
     <value>请粘贴 YouTube 或 Vimeo 视频链接。</value>
     <comment>Please paste a YouTube or Vimeo video link.</comment>
   </data>
+  <data name="market.allCities" xml:space="preserve">
+    <value>所有城市</value>
+    <comment>All cities</comment>
+  </data>
 </root>

@@ -29,6 +29,17 @@
                 <option value="@code" selected="@(Model.Country == code)">@name</option>
             }
         </select>
+        @if (Model.Cities.Count > 0)
+        {
+            <label class="visually-hidden" for="biz-city">@Model.T("market.city")</label>
+            <select id="biz-city" name="city">
+                <option value="">@Model.T("market.allCities")</option>
+                @foreach (var c in Model.Cities)
+                {
+                    <option value="@c.Name" selected="@(string.Equals(Model.City, c.Name, StringComparison.OrdinalIgnoreCase))">@c.Name (@c.Count)</option>
+                }
+            </select>
+        }
         @if (Model.Culture is not null) { <input type="hidden" name="culture" value="@Model.Culture.SiteId" /> }
         <button type="submit">@Model.T("market.searchButton")</button>
     </form>
@@ -90,3 +101,6 @@
         }
     }
 </section>
+@section Scripts {
+    <script src="~/js/market-search.js" asp-append-version="true"></script>
+}

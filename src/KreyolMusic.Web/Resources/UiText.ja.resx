@@ -1597,4 +1597,8 @@
     <value>YouTube または Vimeo の動画リンクを貼り付けてください。</value>
     <comment>Please paste a YouTube or Vimeo video link.</comment>
   </data>
+  <data name="market.allCities" xml:space="preserve">
+    <value>すべての都市</value>
+    <comment>All cities</comment>
+  </data>
 </root>

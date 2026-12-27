@@ -8,7 +8,7 @@ namespace KreyolMusic.Web.Pages.Market;
 
 /// <summary>/{lang}/marketplace[/{category}[/{subcategory}]]: the business directory. Optional filters:
 /// ?culture= (that culture's businesses plus the all-cultures ones), ?country=, ?q= (words in the name,
-/// description or city) and ?page=. The search form also sends ?category=, which is turned into the path.</summary>
+/// description or city), ?city= (with a country) and ?page=. The search form also sends ?category=, which is turned into the path.</summary>
 public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog, SiteRegistry sites, TimeProvider time) : SitePageModel
 {
     public const int PageSize = 48;
@@ -21,6 +21,9 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
     public BusinessCategory? Category { get; private set; }
     public BusinessSubcategory? Subcategory { get; private set; }
     public string? Country { get; private set; }
+    public string? City { get; private set; }
+    /// <summary>Cities with listed businesses in the chosen country, for the City menu.</summary>
+    public IReadOnlyList<BusinessCity> Cities { get; private set; } = [];
     public string? Search { get; private set; }
     public int PageNumber { get; private set; } = 1;
 
@@ -34,6 +37,12 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
             if (Culture is null) return Redirect(SiteUrls.Marketplace(Lang));
         }
         Country = StoreRules.CleanCountry(Request.Query["country"]);
+        if (Country is not null)
+        {
+            Cities = await stores.CitiesAsync(Country, Culture?.SiteId, time.GetUtcNow(), ct);
+            var asked = StoreRules.CleanCity(Request.Query["city"]);
+            City = asked is null ? null : Cities.FirstOrDefault(c => string.Equals(c.Name, asked, StringComparison.OrdinalIgnoreCase))?.Name ?? asked;
+        }
         Search = string.IsNullOrWhiteSpace(Request.Query["q"]) ? null : Request.Query["q"].ToString().Trim();
         if (Search is { Length: > 100 }) Search = Search[..100];
 
@@ -41,7 +50,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
         if (Request.Query.ContainsKey("category"))
         {
             var picked = Categories.FirstOrDefault(c => c.Slug == Request.Query["category"]);
-            return Redirect(SiteUrls.MarketCategory(Lang, picked?.Slug, null, Culture?.SiteId, Country, Search));
+            return Redirect(SiteUrls.MarketCategory(Lang, picked?.Slug, null, Culture?.SiteId, Country, Search, City));
         }
         if (category is not null)
         {
@@ -56,7 +65,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
         if (int.TryParse(Request.Query["page"], out var page) && page > 1) PageNumber = Math.Min(page, 1000);
 
         var result = await stores.SearchAsync(new BusinessQuery(Culture?.SiteId, Category?.CategoryId, Subcategory?.SubcategoryId,
-            Country, Search, PageSize, (PageNumber - 1) * PageSize), time.GetUtcNow(), ct);
+            Country, Search, PageSize, (PageNumber - 1) * PageSize, City), time.GetUtcNow(), ct);
         Items = result.Items;
         Total = result.Total;
 
@@ -68,7 +77,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
             CanonicalPath = Url(PageNumber),
             NoIndex = Search is not null,
         };
-        AddLanguageAlternates(meta, l => SiteUrls.MarketCategory(l, Category?.Slug, Subcategory?.Slug, Culture?.SiteId, Country));
+        AddLanguageAlternates(meta, l => SiteUrls.MarketCategory(l, Category?.Slug, Subcategory?.Slug, Culture?.SiteId, Country, null, City));
         Meta = meta;
         return Page();
     }
@@ -76,7 +85,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
     public string Heading()
     {
         var what = Subcategory?.Name(Lang) ?? Category?.Name(Lang) ?? T("market.title");
-        var where = string.Join(" · ", new[] { Country is null ? null : Countries.Name(Country, Lang), Culture?.Name }.OfType<string>());
+        var where = string.Join(" · ", new[] { City, Country is null ? null : Countries.Name(Country, Lang), Culture?.Name }.OfType<string>());
         return where.Length == 0 ? what : $"{what} · {where}";
     }
 
@@ -86,7 +95,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
         var cat = category == "\0" ? Category?.Slug : category;
         var sub = subcategory == "\0" ? (category == "\0" ? Subcategory?.Slug : null) : subcategory;
         var url = SiteUrls.MarketCategory(Lang, cat, sub, siteId == -1 ? Culture?.SiteId : siteId,
-            country == "\0" ? Country : country, Search);
+            country == "\0" ? Country : country, Search, country == "\0" ? City : null);
         return page > 1 ? url + (url.Contains('?') ? "&" : "?") + $"page={page}" : url;
     }
 

@@ -210,4 +210,33 @@ public sealed class BusinessTests : IAsyncLifetime
         Assert.Contains("Grand-Case, Saint-Martin (French side)", await Html(_anon, "/en/marketplace?country=MF"));
         Assert.Contains("value=\"cities-MF\"".Replace("value", "list"), await Html(_owner, "/en/account/stores/edit/1"));
     }
+
+    [DbFact]
+    public async Task Visitors_pick_a_city_once_a_country_is_chosen()
+    {
+        await Save(Restaurant("Lakay Restaurant"));
+        var b = Restaurant("Kay Manman"); b["City"] = " montréal "; await Save(b);
+        var c = Restaurant("Toronto Griot"); c["City"] = "Toronto"; await Save(c);
+        var d = Restaurant("Pending Place"); d["City"] = "Ottawa"; await Save(d);
+        await Approve(1); await Approve(2); await Approve(3);
+
+        Assert.DoesNotContain("id=\"biz-city\"", await Html(_anon, "/en/marketplace"));
+        var ca = await Html(_anon, "/en/marketplace?country=CA");
+        Assert.Contains("<option value=\"\">All cities</option>", ca);
+        Assert.Contains(">Montréal (2)</option>", ca);
+        Assert.Contains(">Toronto (1)</option>", ca);
+        Assert.DoesNotContain("Ottawa (", ca); // not listed yet
+
+        var mtl = await Html(_anon, "/en/marketplace/food-drink?country=CA&city=montr%C3%A9al");
+        Assert.Contains("Lakay Restaurant", mtl);
+        Assert.Contains("Kay Manman", mtl);
+        Assert.DoesNotContain("Toronto Griot", mtl);
+        Assert.Contains("Montréal · Canada", mtl);
+        Assert.Contains("selected=\"selected\">Montréal (2)</option>", mtl);
+        Assert.Contains("href=\"/en/marketplace/food-drink/restaurants?country=CA&amp;city=Montr%C3%A9al\"", mtl);
+
+        Assert.Equal("/en/marketplace/food-drink?country=CA&city=Toronto",
+            (await _anon.GetAsync("/en/marketplace?category=food-drink&country=CA&city=Toronto")).Location());
+        Assert.Contains("Lakay Restaurant", await Html(_anon, "/en/marketplace?city=Toronto")); // no country: ignored
+    }
 }

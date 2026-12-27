@@ -1196,4 +1196,7 @@
   <data name="market.badVideo" xml:space="preserve">
     <value>Collez un lien de vidéo YouTube ou Vimeo.</value>
   </data>
+  <data name="market.allCities" xml:space="preserve">
+    <value>Toutes les villes</value>
+  </data>
 </root>

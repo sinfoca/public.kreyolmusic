@@ -1199,4 +1199,7 @@
   <data name="market.badVideo" xml:space="preserve">
     <value>Please paste a YouTube or Vimeo video link.</value>
   </data>
+  <data name="market.allCities" xml:space="preserve">
+    <value>All cities</value>
+  </data>
 </root>
