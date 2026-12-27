@@ -65,7 +65,7 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
   .admin-nav { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--border); padding: .5rem; }
   .admin-nav a:last-child { margin-top: 0; }
   .admin-main { padding: 1rem; }
-  .admin-me span { display: none; }
+  .admin-me span, .admin-me > a { display: none; }
 }
 
 /* Articles */
@@ -255,3 +255,10 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .credit.add input { font: inherit; border: 0; background: none; padding: .1rem; width: 12rem; }
 .credit.add button { padding: .15rem .6rem; font-size: .8rem; }
 button.plain { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+
+/* My profile */
+.profile-card { display: flex; gap: 1rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1.2rem; }
+.profile-card > div { display: grid; gap: .15rem; }
+.profile-card .meta { color: var(--muted); font-size: .9rem; }
+.avatar.large { width: 72px; height: 72px; font-size: 1.6rem; }
+.admin-me a { color: inherit; }

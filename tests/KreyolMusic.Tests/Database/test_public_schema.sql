@@ -87,3 +87,6 @@ create sequence if not exists public.trelease_id_seq start 5000;
 alter table public.trelease alter column release_id set default nextval('public.trelease_id_seq');
 create sequence if not exists public.ttrack_id_seq start 50000;
 alter table public.ttrack alter column track_id set default nextval('public.ttrack_id_seq');
+alter table public.tprofile add column if not exists language text, add column if not exists site_id integer,
+  add column if not exists notify_articles boolean, add column if not exists created_at timestamptz default now(),
+  add column if not exists updated_at timestamptz;
