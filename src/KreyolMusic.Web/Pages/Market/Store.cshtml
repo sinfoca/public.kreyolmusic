@@ -9,11 +9,11 @@
 }
 <article class="store-page">
     <p class="crumbs">
-        <a href="@SiteUrls.Marketplace(lang)">@Model.T("market.back")</a>
+        <a href="@SiteUrls.Marketplace(lang, Model.BrowseSiteId)">@Model.T("market.back")</a>
         @if (Model.Category is { } c)
         {
-            <a href="@SiteUrls.MarketCategory(lang, c.Slug)">@c.Name(lang)</a>
-            @if (Model.Subcategory is { } sub) { <a href="@SiteUrls.MarketCategory(lang, c.Slug, sub.Slug)">@sub.Name(lang)</a> }
+            <a href="@SiteUrls.MarketCategory(lang, c.Slug, null, Model.BrowseSiteId)">@c.Name(lang)</a>
+            @if (Model.Subcategory is { } sub) { <a href="@SiteUrls.MarketCategory(lang, c.Slug, sub.Slug, Model.BrowseSiteId)">@sub.Name(lang)</a> }
         }
     </p>
     @if (Model.IsOwnerView)

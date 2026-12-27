@@ -101,7 +101,9 @@ public sealed class BusinessTests : IAsyncLifetime
         Assert.Contains("Lakay Restaurant", await Html(_anon, "/en/marketplace?q=griot"));
         Assert.Contains("Hotel Jacmelien", await Html(_anon, "/en/marketplace?q=jacmel"));
         Assert.DoesNotContain("Hotel Jacmelien", await Html(_anon, "/en/marketplace?q=griot"));
-        Assert.DoesNotContain("Hotel Jacmelien", await Html(_anon, "/en/marketplace?culture=5"));
+        Assert.DoesNotContain("Hotel Jacmelien", await Html(_anon, "/5/en/businesses"));
+        Assert.Equal("/1/en/businesses/hotels-travel?country=HT",
+            (await _anon.GetAsync("/1/en/businesses?category=hotels-travel&country=HT")).Location());
 
         // The search form's category menu becomes the path.
         var r = await _anon.GetAsync("/en/marketplace?q=jacmel&category=hotels-travel&country=HT");

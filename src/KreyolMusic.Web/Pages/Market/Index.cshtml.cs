@@ -6,8 +6,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Market;
 
-/// <summary>/{lang}/marketplace[/{category}[/{subcategory}]]: the business directory. Optional filters:
-/// ?culture= (that culture's businesses plus the all-cultures ones), ?country=, ?q= (words in the name,
+/// <summary>/{lang}/marketplace[/{category}[/{subcategory}]]: the business directory, and inside a culture
+/// /{siteId}/{lang}/businesses[/…] (that culture's businesses plus the all-cultures ones, under the culture's menu;
+/// the older ?culture= address redirects there). Optional filters: ?country=, ?q= (words in the name,
 /// description or city), ?city= (with a country) and ?page=. The search form also sends ?category=, which is turned into the path.</summary>
 public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog, SiteRegistry sites, TimeProvider time) : SitePageModel
 {
@@ -30,14 +31,26 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
     public bool MapView { get; private set; }
     public IReadOnlyList<BusinessPin> Pins { get; private set; } = [];
 
-    public async Task<IActionResult> OnGetAsync(string? category, string? subcategory, CancellationToken ct)
+    public async Task<IActionResult> OnGetAsync(int? siteId, string? category, string? subcategory, CancellationToken ct)
     {
         Sites = await sites.AllAsync(ct);
         Categories = await catalog.AllAsync(ct);
-        if (int.TryParse(Request.Query["culture"], out var siteId) && siteId > 0)
+        if (siteId is > 0)
         {
             Culture = Sites.FirstOrDefault(s => s.SiteId == siteId);
-            if (Culture is null) return Redirect(SiteUrls.Marketplace(Lang));
+            if (Culture is null) return NotFound();
+        }
+        else if (Request.Query.ContainsKey("culture"))
+        {
+            // The older address (?culture=): the same list inside the culture, or the whole directory.
+            var asked = int.TryParse(Request.Query["culture"], out var id) ? Sites.FirstOrDefault(s => s.SiteId == id) : null;
+            var target = SiteUrls.MarketCategory(Lang, category, subcategory, asked?.SiteId,
+                StoreRules.CleanCountry(Request.Query["country"]), Request.Query["q"], Request.Query["city"]);
+            if (Request.Query["category"].Count > 0)
+                target = SiteUrls.MarketCategory(Lang, Categories.FirstOrDefault(c => c.Slug == Request.Query["category"])?.Slug, null,
+                    asked?.SiteId, StoreRules.CleanCountry(Request.Query["country"]), Request.Query["q"], Request.Query["city"]);
+            target = WithView(target, Request.Query["view"] == "map");
+            return asked is null ? Redirect(target) : RedirectPermanent(target);
         }
         Country = StoreRules.CleanCountry(Request.Query["country"]);
         if (Country is not null)
@@ -123,7 +136,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
     public string PinsJson() => System.Text.Json.JsonSerializer.Serialize(Pins.Select(p => new
     {
         n = p.Name,
-        u = SiteUrls.Store(Lang, p.StoreId, Slug.From(p.Name, "store")),
+        u = SiteUrls.Store(Lang, p.StoreId, Slug.From(p.Name, "store"), Culture?.SiteId),
         k = SubcategoryName(p.SubcategoryId) ?? CategoryName(p.CategoryId),
         w = string.Join(", ", new[] { p.City, p.CountryCode is null ? null : Countries.Name(p.CountryCode, Lang) }.OfType<string>()),
         a = p.Latitude,

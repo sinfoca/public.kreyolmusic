@@ -198,6 +198,9 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");
     // A culture's events: /{siteId}/{lang}/events
     o.Conventions.AddPageRoute("/Events/Index", "{siteId:int:min(1)}/{lang:lang}/events");
+    // The business directory inside a culture: same page, the culture's businesses plus the all-cultures ones.
+    o.Conventions.AddPageRoute("/Market/Index", "{siteId:int:min(1)}/{lang:lang}/businesses/{category:regex(^[a-z][a-z0-9-]*$)?}/{subcategory:regex(^[a-z][a-z0-9-]*$)?}");
+    o.Conventions.AddPageRoute("/Market/Store", "{siteId:int:min(1)}/{lang:lang}/businesses/{id:long}/{slug?}");
     // News lists: every culture, or one; narrowed by category, then subcategory.
     // Old /music?label=&release=&track= links.
     o.Conventions.AddPageRoute("/Music/Index", "music");
