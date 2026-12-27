@@ -1,0 +1,28 @@
+@page "/admin/admins"
+@model KreyolMusic.Web.Pages.Admin.AdminsModel
+@using KreyolMusic.Core.Admin
+<h1>Admins</h1>
+<p class="hint">Everyone whose role is admin on the current kreyolmusic.com admin is listed here. Choose what each one can manage.
+    Owners can manage every section and the admins. To add an admin, change their role to admin on the current admin's People page.</p>
+<ul class="admin-items">
+    @foreach (var a in Model.Admins)
+    {
+        var self = a.UserId == Model.Admin.UserId;
+        <li class="admin-item" id="admin-@a.UserId">
+            <p class="title"><strong>@a.DisplayName</strong> &lt;@a.Email&gt;@(a.IsOwner ? " · Owner" : "")@(self ? " · you" : "")</p>
+            <form method="post" action="/admin/admins" class="admin-access" asp-antiforgery="true">
+                <input type="hidden" name="userId" value="@a.UserId" />
+                <fieldset>
+                    <legend>Sections</legend>
+                    @foreach (var s in AdminSections.All)
+                    {
+                        <label><input type="checkbox" name="sections" value="@s" checked="@a.Sections.Contains(s)" /> @AdminSections.Label(s)</label>
+                    }
+                </fieldset>
+                <label class="owner"><input type="checkbox" name="isOwner" value="true" checked="@a.IsOwner" disabled="@self" /> Owner</label>
+                @if (self) { <input type="hidden" name="isOwner" value="true" /> }
+                <button type="submit">Save</button>
+            </form>
+        </li>
+    }
+</ul>

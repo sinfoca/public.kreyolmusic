@@ -1,0 +1,52 @@
+@using KreyolMusic.Core.Admin
+@{
+    var page = Model as AdminPageModel;
+    var admin = page?.Admin;
+    var path = Context.Request.Path.Value ?? "/admin";
+    string? Current(string p) => path == p ? "page" : null;
+    var title = page?.Title ?? ViewData["Title"] as string ?? "Admin";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>@title · Kreyol Music admin</title>
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin">
+    <header class="admin-top">
+        <a class="admin-brand" href="/admin">Kreyol Music <span>Admin</span></a>
+        @if (admin is not null)
+        {
+            <div class="admin-me">
+                <span>@admin.DisplayName@(admin.IsOwner ? " · Owner" : "")</span>
+                <form method="post" action="/admin/sign-out" asp-antiforgery="true">
+                    <button type="submit" class="link">Sign out</button>
+                </form>
+            </div>
+        }
+    </header>
+    <div class="admin-body">
+        @if (admin is not null)
+        {
+            <nav class="admin-nav" aria-label="Admin">
+                <a href="/admin" aria-current="@Current("/admin")">Overview</a>
+                @if (admin.Can(AdminSections.Community)) { <a href="/admin/community" aria-current="@Current("/admin/community")">Community</a> }
+                @if (admin.Can(AdminSections.Business)) { <a href="/admin/business" aria-current="@Current("/admin/business")">Business</a> }
+                @if (admin.IsOwner)
+                {
+                    <a href="/admin/admins" aria-current="@Current("/admin/admins")">Admins</a>
+                    <a href="/admin/log" aria-current="@Current("/admin/log")">Activity log</a>
+                }
+                <a href="/">View the site</a>
+            </nav>
+        }
+        <main class="admin-main">
+            @if (page?.Flash is { } flash) { <p class="admin-flash" role="status">@flash</p> }
+            @RenderBody()
+        </main>
+    </div>
+</body>
+</html>

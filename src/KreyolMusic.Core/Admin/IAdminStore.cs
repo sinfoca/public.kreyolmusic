@@ -1,0 +1,29 @@
+using System.Net;
+
+namespace KreyolMusic.Core.Admin;
+
+public interface IAdminStore
+{
+    Task<AdminUser?> GetAsync(Guid userId, CancellationToken ct = default);
+    Task<IReadOnlyList<AdminUser>> ListAsync(CancellationToken ct = default);
+    Task<AdminOutcome> SaveAccessAsync(Guid actorId, Guid userId, IReadOnlyList<string> sections, bool isOwner,
+        DateTimeOffset now, CancellationToken ct = default);
+    Task LogAsync(Guid? userId, string? email, string action, string? detail, IPAddress? ip, DateTimeOffset now,
+        CancellationToken ct = default);
+    Task<IReadOnlyList<AdminLogEntry>> RecentLogAsync(int limit, CancellationToken ct = default);
+    Task<int> CountFailuresAsync(string email, DateTimeOffset since, CancellationToken ct = default);
+    Task RecordFailureAsync(string email, IPAddress? ip, DateTimeOffset now, CancellationToken ct = default);
+    Task ClearFailuresAsync(string email, CancellationToken ct = default);
+    Task<AdminOutcome> SetSocialStatusAsync(Guid actorId, string kind, long id, string status, DateTimeOffset now,
+        CancellationToken ct = default);
+    Task<AdminOutcome> SetBusinessStatusAsync(Guid actorId, long storeId, string status, DateTimeOffset now,
+        CancellationToken ct = default);
+}
+
+/// <summary>Checks an email and password against Supabase Auth, the accounts of the current kreyolmusic.com admin.</summary>
+public interface IPasswordAuth
+{
+    /// <summary>The account when the password is right; null when it is wrong.
+    /// Throws when Supabase Auth can't be reached.</summary>
+    Task<AuthAccount?> CheckAsync(string email, string password, CancellationToken ct = default);
+}

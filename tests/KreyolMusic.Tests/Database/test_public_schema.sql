@@ -69,3 +69,7 @@ alter table public.tprofile add column if not exists avatar_url text, add column
 create table if not exists public.tsite_localized (sl_id bigserial primary key, created_at timestamptz default now(),
   sl_lang varchar, sl_title text, sl_description text, site_id integer, sl_food text, sl_music_type text,
   sl_population_total text, sl_sports text, sl_short_description text);
+
+-- Supabase Auth's users table (only the columns the admin functions read).
+create schema if not exists auth;
+create table if not exists auth.users (id uuid primary key, email varchar(255));

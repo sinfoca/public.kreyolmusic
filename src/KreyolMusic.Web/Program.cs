@@ -102,8 +102,38 @@ builder.Services.AddScoped<FanAuthService>();
 builder.Services.AddSingleton<FanCookies>();
 builder.Services.AddAuthentication(FanAuthenticationHandler.SchemeName)
     .AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions, FanAuthenticationHandler>(
-        FanAuthenticationHandler.SchemeName, null);
-builder.Services.AddAuthorization();
+        FanAuthenticationHandler.SchemeName, null)
+    // Admin portal (/admin): its own 8-hour session cookie, sent only to /admin.
+    .AddCookie(AdminAuth.SchemeName, o =>
+    {
+        o.Cookie.Name = "km_admin";
+        o.Cookie.Path = "/admin";
+        o.Cookie.HttpOnly = true;
+        o.Cookie.SameSite = SameSiteMode.Strict;
+        o.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+        o.ExpireTimeSpan = TimeSpan.FromHours(8);
+        o.SlidingExpiration = false;
+        o.LoginPath = "/admin/sign-in";
+        o.AccessDeniedPath = "/admin";
+        o.ReturnUrlParameter = "returnUrl";
+    });
+builder.Services.AddAuthorization(o => o.AddPolicy(AdminAuth.Policy, p => p
+    .AddAuthenticationSchemes(AdminAuth.SchemeName).RequireAuthenticatedUser()));
+
+// ---- Admin portal ---------------------------------------------------------------------------
+// Admins sign in with their account on the current kreyolmusic.com admin (Supabase Auth).
+builder.Services.AddSingleton<KreyolMusic.Core.Admin.IAdminStore, KreyolMusic.Core.Admin.NpgsqlAdminStore>();
+builder.Services.AddScoped<KreyolMusic.Core.Admin.AdminService>();
+builder.Services.AddScoped<CurrentAdmin>();
+if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteSpace(config["Supabase:PublishableKey"]))
+    builder.Services.AddHttpClient<KreyolMusic.Core.Admin.IPasswordAuth, SupabasePasswordAuth>(c =>
+    {
+        c.BaseAddress = new Uri(config["Supabase:Url"]!.TrimEnd('/') + "/");
+        c.Timeout = TimeSpan.FromSeconds(8);
+        c.DefaultRequestHeaders.Add("apikey", config["Supabase:PublishableKey"]);
+    });
+else
+    builder.Services.AddSingleton<KreyolMusic.Core.Admin.IPasswordAuth, NoPasswordAuth>();
 
 var authRequestsPerMinute = config.GetValue("Fans:AuthRequestsPerMinute", 20);
 builder.Services.AddRateLimiter(o =>
@@ -142,6 +172,8 @@ builder.Services.AddSingleton(HtmlEncoder.Create(UnicodeRanges.All));
 
 builder.Services.AddRazorPages(o =>
 {
+    o.Conventions.AuthorizeFolder("/Admin", AdminAuth.Policy);
+    o.Conventions.AllowAnonymousToPage("/Admin/SignIn");
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
     o.Conventions.AddPageRoute("/News/Article", "news/{id:long}");
     o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");

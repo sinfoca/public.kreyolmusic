@@ -31,6 +31,14 @@ insert into public.tprofile (id, display_name, avatar_url, bio, role, category) 
   ('00000000-0000-0000-0000-000000000003', 'DJ Ti Jo', 'https://evil.example.com/x.png', null, 'contributor', '{DJ,podcaster}'),
   ('00000000-0000-0000-0000-000000000004', 'Fan Member', null, 'Just a fan.', 'member', null),
   ('00000000-0000-0000-0000-000000000005', '  ', null, null, 'contributor', null);
+-- Admins sign in with Supabase Auth: the owner (Steeve M2) and an editor who may manage news and community.
+insert into public.tprofile (id, display_name, role) values ('00000000-0000-0000-0000-000000000006', 'Editor Admin', 'admin');
+truncate auth.users;
+insert into auth.users (id, email) values
+  ('00000000-0000-0000-0000-000000000001', 'owner@example.com'),
+  ('00000000-0000-0000-0000-000000000002', 'joel@example.com'),
+  ('00000000-0000-0000-0000-000000000004', 'member@example.com'),
+  ('00000000-0000-0000-0000-000000000006', 'editor@example.com');
 insert into public.tarticlecategory values (3, 'Creole Culture', 'ac'), (6, 'Creole Cuisine', 'ac'), (2, 'Community', 'in');
 insert into public.tarticlecategory_localized (articlecategory_id, cl_lang, cl_title) values
   (3, 'en', 'Creole Culture'), (3, 'fr', 'Culture créole'), (3, 'cn', '克里奥尔文化'),
@@ -137,3 +145,8 @@ insert into public.tshow_episode (episode_id, show_id, site_id, episode_status, 
   (1, 1, 1, 'ac', 'Haitian Flag Day special', 'Guests talk about May 18.', 1, 1, 'https://media.example.org/kilti-1.mp3', null, '2026-05-18 17:30', 3600),
   (2, 1, 1, 'ac', 'With Jimmy Moise', null, 2, 1, null, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', '2026-12-16 17:30', 1800),
   (3, 1, 1, 'draft', 'Unfinished episode', null, 3, 1, null, null, null, null);
+
+truncate fans.admin_access, fans.admin_log, fans.admin_login_failure restart identity;
+insert into fans.admin_access (user_id, sections, is_owner) values
+  ('00000000-0000-0000-0000-000000000001', '{}', true),
+  ('00000000-0000-0000-0000-000000000006', '{news,community}', false);
