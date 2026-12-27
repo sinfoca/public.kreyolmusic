@@ -1,0 +1,78 @@
+@page "/admin/profile"
+@model KreyolMusic.Web.Pages.Admin.ProfileModel
+@using KreyolMusic.Core.Admin
+@using KreyolMusic.Core.Routing
+@{
+    var p = Model.Profile!;
+}
+@section Scripts {
+    <script src="~/js/admin-image-crop.js" asp-append-version="true" defer></script>
+}
+<div class="admin-head">
+    <div>
+        <h1>My profile</h1>
+        <p class="hint">How you appear to the community, and the updates you receive.</p>
+    </div>
+</div>
+@if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+<form method="post" action="/admin/profile" enctype="multipart/form-data" class="article-form" asp-antiforgery="true">
+    <div class="article-grid">
+        <div class="article-text">
+            <section class="profile-card">
+                @if (Model.AvatarUrl is { } shown) { <img src="@shown" alt="" class="avatar large" /> }
+                else { <span class="avatar large empty" aria-hidden="true">@Model.Initial</span> }
+                <div>
+                    <strong>@(p.DisplayName ?? Model.Admin.DisplayName)</strong>
+                    <span class="meta">@p.Email</span>
+                    <span class="meta">@Model.AccessSummary</span>
+                </div>
+            </section>
+            <h2>Public profile</h2>
+            <p class="hint">This appears alongside your articles and community activity.</p>
+            <label>Display name <small>The name other community members see.</small>
+                <input type="text" name="DisplayName" value="@Model.DisplayName" required maxlength="@ProfileAdminService.MaxNameLength" />
+            </label>
+            <label>Bio <small>Optional, @ProfileAdminService.MaxBioLength characters at most.</small>
+                <textarea name="Bio" rows="6" maxlength="@ProfileAdminService.MaxBioLength">@Model.Bio</textarea>
+            </label>
+            <h2>Preferences</h2>
+            <div class="two">
+                <label>Preferred language
+                    <select name="Language">
+                        @foreach (var l in Languages.All) { <option value="@l" selected="@(Model.Language == l)">@Languages.NativeName(l)</option> }
+                    </select>
+                </label>
+                <label>Community
+                    <select name="SiteId">
+                        <option value="0" selected="@(Model.SiteId == 0)">General</option>
+                        @foreach (var s in Model.Sites.OrderBy(s => s.Name)) { <option value="@s.SiteId" selected="@(Model.SiteId == s.SiteId)">@s.Name</option> }
+                    </select>
+                </label>
+            </div>
+            <label class="check"><input type="checkbox" name="NotifyArticles" value="true" checked="@Model.NotifyArticles" /> Article digests <small>Receive a periodic email with new community articles.</small></label>
+        </div>
+        <aside class="article-side">
+            <fieldset class="image-field">
+                <legend>Profile picture</legend>
+                @if (Model.AvatarUrl is { } img)
+                {
+                    <img src="@img" alt="" class="image-preview square" />
+                    <label class="check"><input type="checkbox" name="RemoveAvatar" value="true" /> Remove this picture</label>
+                }
+                <input type="file" name="Avatar" accept="image/jpeg,image/png,image/webp" />
+                <div class="cropper square" hidden data-width="600" data-height="600">
+                    <canvas tabindex="0" aria-label="Picture crop, square. Drag or use the arrow keys to move."></canvas>
+                    <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
+                    <small class="crop-note"></small>
+                </div>
+                <small>JPEG, PNG or WebP, 5 MB at most. Cropped to a 600 × 600 square.</small>
+            </fieldset>
+            <div class="article-buttons">
+                <button type="submit">Save changes</button>
+            </div>
+            @if (p.UpdatedAt is { } u) { <p class="hint">Last saved @u.ToString("d MMM yyyy")</p> }
+            @if (p.CreatedAt is { } c) { <p class="hint">Member since @c.ToString("MMMM yyyy")</p> }
+            <p class="hint">Your email and password are the ones you use on kreyolmusic.com.</p>
+        </aside>
+    </div>
+</form>

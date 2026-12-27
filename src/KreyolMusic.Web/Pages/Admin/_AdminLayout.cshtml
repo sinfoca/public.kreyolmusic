@@ -22,7 +22,7 @@
         @if (admin is not null)
         {
             <div class="admin-me">
-                <span>@admin.DisplayName@(admin.IsOwner ? " · Owner" : "")</span>
+                <a href="/admin/profile" title="My profile">@admin.DisplayName@(admin.IsOwner ? " · Owner" : "")</a>
                 <form method="post" action="/admin/sign-out" asp-antiforgery="true">
                     <button type="submit" class="link">Sign out</button>
                 </form>
@@ -45,6 +45,7 @@
                     <a href="/admin/admins" aria-current="@Current("/admin/admins")">Admins</a>
                     <a href="/admin/log" aria-current="@Current("/admin/log")">Activity log</a>
                 }
+                <a href="/admin/profile" aria-current="@Current("/admin/profile")">My profile</a>
                 <a href="/">View the site</a>
             </nav>
         }

@@ -126,7 +126,9 @@ builder.Services.AddSingleton<KreyolMusic.Core.Admin.IAdminStore, KreyolMusic.Co
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IArticleViews, KreyolMusic.Core.Admin.NpgsqlArticleViews>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.AdminService>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.ICatalogAdminStore, KreyolMusic.Core.Admin.NpgsqlCatalogAdminStore>();
+builder.Services.AddSingleton<KreyolMusic.Core.Admin.IProfileAdminStore, KreyolMusic.Core.Admin.NpgsqlProfileAdminStore>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.CatalogAdminService>();
+builder.Services.AddScoped<KreyolMusic.Core.Admin.ProfileAdminService>();
 builder.Services.AddScoped<CurrentAdmin>();
 if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteSpace(config["Supabase:PublishableKey"]))
     builder.Services.AddHttpClient<KreyolMusic.Core.Admin.IPasswordAuth, SupabasePasswordAuth>(c =>
