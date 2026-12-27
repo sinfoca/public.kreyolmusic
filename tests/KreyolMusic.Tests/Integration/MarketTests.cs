@@ -154,6 +154,6 @@ public sealed class MarketTests : IAsyncLifetime
         r = await c.SubmitFormAsync("/en/join", new()
             { ["DisplayName"] = "New Shop", ["PreferredLang"] = "en", ["SiteId"] = "", ["AcceptTerms"] = "true" });
         Assert.Equal("/en/account/stores/edit", r.Location());
-        Assert.Contains("Send for approval", await Html(c, "/en/account/stores/edit"));
+        Assert.Contains("Send listing for approval", await Html(c, "/en/account/stores/edit"));
     }
 }

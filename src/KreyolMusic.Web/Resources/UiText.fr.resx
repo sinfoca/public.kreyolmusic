@@ -804,13 +804,13 @@
     <value>{0} — boutiques</value>
   </data>
   <data name="market.lead" xml:space="preserve">
-    <value>Des boutiques de tout le monde kreyol : mode, art, musique et plus encore.</value>
+    <value>Des boutiques de tout le monde kreyòl : mode, art, musique et plus. Chaque fiche vous mène directement au site de la boutique.</value>
   </data>
   <data name="market.open" xml:space="preserve">
-    <value>Ouvrir votre boutique</value>
+    <value>Inscrire votre boutique</value>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>Gratuit pendant 6 mois, puis 30 $ par mois.</value>
+    <value>Vous vendez déjà en ligne ? Ajoutez le lien de votre boutique et nous y envoyons directement les visiteurs. Gratuit pendant 6 mois, puis 30 $ par mois.</value>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>Cultures</value>
@@ -825,7 +825,7 @@
     <value>Toutes les boutiques</value>
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
-    <value>Cette boutique attend d'être approuvée. Pour l'instant, seuls vous et l'équipe Kreyol Music pouvez la voir.</value>
+    <value>Cette fiche attend une approbation. Pour l’instant, seuls vous et l’équipe Kreyol Music pouvez la voir.</value>
   </data>
   <data name="market.notListed.active" xml:space="preserve">
     <value>La période gratuite ou payée de cette boutique est terminée : elle est masquée au public.</value>
@@ -840,7 +840,7 @@
     <value>Visiter la boutique</value>
   </data>
   <data name="market.mine" xml:space="preserve">
-    <value>Mes boutiques</value>
+    <value>Mes boutiques inscrites</value>
   </data>
   <data name="market.status.pending" xml:space="preserve">
     <value>En attente d'approbation</value>
@@ -864,25 +864,25 @@
     <value>{0} visites envoyées</value>
   </data>
   <data name="market.edit" xml:space="preserve">
-    <value>Modifier la boutique</value>
+    <value>Modifier la fiche</value>
   </data>
   <data name="market.noneYet" xml:space="preserve">
-    <value>Vous n'avez pas encore de boutique.</value>
+    <value>Vous n’avez encore inscrit aucune boutique.</value>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>Merci ! Votre boutique apparaîtra dès qu'un administrateur l'aura approuvée. Vos 6 mois gratuits commenceront alors.</value>
+    <value>Merci ! Votre fiche apparaîtra dès qu’un administrateur l’aura approuvée. Vos 6 mois gratuits commencent alors.</value>
   </data>
   <data name="market.saved" xml:space="preserve">
-    <value>Votre boutique a été enregistrée.</value>
+    <value>Votre fiche a été enregistrée.</value>
   </data>
   <data name="market.tooMany" xml:space="preserve">
-    <value>Vous pouvez avoir jusqu'à {0} boutiques.</value>
+    <value>Vous pouvez inscrire jusqu’à {0} boutiques.</value>
   </data>
   <data name="market.badName" xml:space="preserve">
     <value>Donnez à votre boutique un nom de 2 à 80 caractères.</value>
   </data>
   <data name="market.badUrl" xml:space="preserve">
-    <value>Entrez l'adresse complète de votre boutique, commençant par https://</value>
+    <value>Veuillez saisir l’adresse web complète de votre boutique, commençant par https://</value>
   </data>
   <data name="market.badLogo" xml:space="preserve">
     <value>Le logo doit être une image PNG, JPEG ou WebP de 500 Ko maximum.</value>
@@ -891,7 +891,7 @@
     <value>Nom de la boutique</value>
   </data>
   <data name="market.url" xml:space="preserve">
-    <value>Lien vers votre boutique</value>
+    <value>Lien vers votre boutique en ligne</value>
   </data>
   <data name="market.culture" xml:space="preserve">
     <value>Culture (facultatif)</value>
@@ -912,7 +912,7 @@
     <value>Retirer le logo</value>
   </data>
   <data name="market.submit" xml:space="preserve">
-    <value>Envoyer pour approbation</value>
+    <value>Envoyer la fiche pour approbation</value>
   </data>
   <data name="market.save" xml:space="preserve">
     <value>Enregistrer</value>
@@ -1057,5 +1057,8 @@
   </data>
   <data name="account.findArtists" xml:space="preserve">
     <value>Trouver des artistes</value>
+  </data>
+  <data name="market.urlHint" xml:space="preserve">
+    <value>La page où l’on achète déjà chez vous (Ecwid, Shopify, Etsy ou votre propre site). Kreyol Music ne vend rien pour vous : le bouton « Visiter la boutique » y envoie les visiteurs.</value>
   </data>
 </root>

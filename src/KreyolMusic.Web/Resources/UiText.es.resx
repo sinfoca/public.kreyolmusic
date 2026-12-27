@@ -1074,16 +1074,16 @@
     <comment>{0} — stores</comment>
   </data>
   <data name="market.lead" xml:space="preserve">
-    <value>Tiendas de todo el mundo kreyol: moda, arte, música y más.</value>
-    <comment>Shops from across the Kreyol world: fashion, art, music and more.</comment>
+    <value>Tiendas de todo el mundo kreyol: moda, arte, música y más. Cada ficha te lleva directamente al sitio web de la tienda.</value>
+    <comment>Shops from across the Kreyol world: fashion, art, music and more. Each listing takes you straight to the shop’s own website.</comment>
   </data>
   <data name="market.open" xml:space="preserve">
-    <value>Abre tu tienda</value>
-    <comment>Open your store</comment>
+    <value>Publica tu tienda</value>
+    <comment>List your store</comment>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>Gratis durante 6 meses, luego 30 $ al mes.</value>
-    <comment>Free for 6 months, then $30 a month.</comment>
+    <value>¿Ya vendes en línea? Añade el enlace de tu tienda y enviamos a los visitantes directamente allí. Gratis 6 meses, luego 30 $ al mes.</value>
+    <comment>Already sell online? Add a link to your shop and we send visitors straight there. Free for 6 months, then $30 a month.</comment>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>Culturas</value>
@@ -1102,8 +1102,8 @@
     <comment>All stores</comment>
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
-    <value>Esta tienda está pendiente de aprobación. Por ahora solo tú y el equipo de Kreyol Music pueden verla.</value>
-    <comment>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+    <value>Esta ficha espera aprobación. Por ahora solo tú y el equipo de Kreyol Music pueden verla.</value>
+    <comment>This listing is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
   </data>
   <data name="market.notListed.active" xml:space="preserve">
     <value>El periodo gratuito o pagado de esta tienda terminó, por eso está oculta al público.</value>
@@ -1122,8 +1122,8 @@
     <comment>Visit store</comment>
   </data>
   <data name="market.mine" xml:space="preserve">
-    <value>Mis tiendas</value>
-    <comment>My stores</comment>
+    <value>Mis tiendas publicadas</value>
+    <comment>My store listings</comment>
   </data>
   <data name="market.status.pending" xml:space="preserve">
     <value>Pendiente de aprobación</value>
@@ -1154,32 +1154,32 @@
     <comment>{0} visits sent</comment>
   </data>
   <data name="market.edit" xml:space="preserve">
-    <value>Editar tienda</value>
-    <comment>Edit store</comment>
+    <value>Editar ficha</value>
+    <comment>Edit listing</comment>
   </data>
   <data name="market.noneYet" xml:space="preserve">
-    <value>Aún no tienes una tienda.</value>
-    <comment>You don't have a store yet.</comment>
+    <value>Aún no has publicado ninguna tienda.</value>
+    <comment>You haven’t listed a store yet.</comment>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>¡Gracias! Tu tienda aparecerá cuando un administrador la apruebe. Tus 6 meses gratis empiezan entonces.</value>
-    <comment>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</comment>
+    <value>¡Gracias! Tu ficha aparecerá cuando un administrador la apruebe. Tus 6 meses gratis empiezan entonces.</value>
+    <comment>Thanks! Your listing will appear once an admin approves it. Your 6 free months start then.</comment>
   </data>
   <data name="market.saved" xml:space="preserve">
-    <value>Tu tienda se guardó.</value>
-    <comment>Your store was saved.</comment>
+    <value>Tu ficha se guardó.</value>
+    <comment>Your listing was saved.</comment>
   </data>
   <data name="market.tooMany" xml:space="preserve">
-    <value>Puedes tener hasta {0} tiendas.</value>
-    <comment>You can have up to {0} stores.</comment>
+    <value>Puedes publicar hasta {0} tiendas.</value>
+    <comment>You can list up to {0} stores.</comment>
   </data>
   <data name="market.badName" xml:space="preserve">
     <value>Dale a tu tienda un nombre de 2 a 80 caracteres.</value>
     <comment>Please give your store a name of 2 to 80 characters.</comment>
   </data>
   <data name="market.badUrl" xml:space="preserve">
-    <value>Escribe la dirección completa de tu tienda, empezando por https://</value>
-    <comment>Please enter your shop's full address, starting with https://</comment>
+    <value>Introduce la dirección web completa de tu tienda, que empiece por https://</value>
+    <comment>Please enter your shop’s full web address, starting with https://</comment>
   </data>
   <data name="market.badLogo" xml:space="preserve">
     <value>El logotipo debe ser una imagen PNG, JPEG o WebP de 500 KB o menos.</value>
@@ -1190,8 +1190,8 @@
     <comment>Store name</comment>
   </data>
   <data name="market.url" xml:space="preserve">
-    <value>Enlace a tu tienda</value>
-    <comment>Link to your shop</comment>
+    <value>Enlace a tu tienda en línea</value>
+    <comment>Link to your online shop</comment>
   </data>
   <data name="market.culture" xml:space="preserve">
     <value>Cultura (opcional)</value>
@@ -1218,8 +1218,8 @@
     <comment>Remove the logo</comment>
   </data>
   <data name="market.submit" xml:space="preserve">
-    <value>Enviar para aprobación</value>
-    <comment>Send for approval</comment>
+    <value>Enviar la ficha para aprobación</value>
+    <comment>Send listing for approval</comment>
   </data>
   <data name="market.save" xml:space="preserve">
     <value>Guardar</value>
@@ -1412,5 +1412,9 @@
   <data name="account.findArtists" xml:space="preserve">
     <value>Buscar artistas</value>
     <comment>Find artists</comment>
+  </data>
+  <data name="market.urlHint" xml:space="preserve">
+    <value>La página donde ya compran tus clientes (Ecwid, Shopify, Etsy o tu propio sitio). Kreyol Music no vende por ti: el botón «Visitar tienda» lleva a los visitantes allí.</value>
+    <comment>The page where people already shop (Ecwid, Shopify, Etsy or your own site). Kreyol Music doesn’t sell anything for you: the “Visit store” button sends visitors there.</comment>
   </data>
 </root>

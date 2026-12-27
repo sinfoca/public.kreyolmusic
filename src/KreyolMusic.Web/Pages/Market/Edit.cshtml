@@ -14,7 +14,8 @@
         <input id="name" name="Name" type="text" required minlength="2" maxlength="80" value="@Model.Name" />
 
         <label for="url">@Model.T("market.url")</label>
-        <input id="url" name="ShopUrl" type="url" required maxlength="500" placeholder="https://" value="@Model.ShopUrl" />
+        <input id="url" name="ShopUrl" type="url" required maxlength="500" placeholder="https://" value="@Model.ShopUrl" aria-describedby="url-hint" />
+        <p class="hint" id="url-hint">@Model.T("market.urlHint")</p>
 
         <label for="culture">@Model.T("market.culture")</label>
         <select id="culture" name="SiteId">

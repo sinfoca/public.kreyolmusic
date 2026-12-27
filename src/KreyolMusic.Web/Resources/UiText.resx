@@ -807,13 +807,13 @@
     <value>{0} — stores</value>
   </data>
   <data name="market.lead" xml:space="preserve">
-    <value>Shops from across the Kreyol world: fashion, art, music and more.</value>
+    <value>Shops from across the Kreyol world: fashion, art, music and more. Each listing takes you straight to the shop’s own website.</value>
   </data>
   <data name="market.open" xml:space="preserve">
-    <value>Open your store</value>
+    <value>List your store</value>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>Free for 6 months, then $30 a month.</value>
+    <value>Already sell online? Add a link to your shop and we send visitors straight there. Free for 6 months, then $30 a month.</value>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>Cultures</value>
@@ -828,7 +828,7 @@
     <value>All stores</value>
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
-    <value>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</value>
+    <value>This listing is waiting for approval. Only you and the Kreyol Music team can see it for now.</value>
   </data>
   <data name="market.notListed.active" xml:space="preserve">
     <value>This store's free period or paid time is over, so it is hidden from the public.</value>
@@ -843,7 +843,7 @@
     <value>Visit store</value>
   </data>
   <data name="market.mine" xml:space="preserve">
-    <value>My stores</value>
+    <value>My store listings</value>
   </data>
   <data name="market.status.pending" xml:space="preserve">
     <value>Waiting for approval</value>
@@ -867,25 +867,25 @@
     <value>{0} visits sent</value>
   </data>
   <data name="market.edit" xml:space="preserve">
-    <value>Edit store</value>
+    <value>Edit listing</value>
   </data>
   <data name="market.noneYet" xml:space="preserve">
-    <value>You don't have a store yet.</value>
+    <value>You haven’t listed a store yet.</value>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</value>
+    <value>Thanks! Your listing will appear once an admin approves it. Your 6 free months start then.</value>
   </data>
   <data name="market.saved" xml:space="preserve">
-    <value>Your store was saved.</value>
+    <value>Your listing was saved.</value>
   </data>
   <data name="market.tooMany" xml:space="preserve">
-    <value>You can have up to {0} stores.</value>
+    <value>You can list up to {0} stores.</value>
   </data>
   <data name="market.badName" xml:space="preserve">
     <value>Please give your store a name of 2 to 80 characters.</value>
   </data>
   <data name="market.badUrl" xml:space="preserve">
-    <value>Please enter your shop's full address, starting with https://</value>
+    <value>Please enter your shop’s full web address, starting with https://</value>
   </data>
   <data name="market.badLogo" xml:space="preserve">
     <value>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</value>
@@ -894,7 +894,7 @@
     <value>Store name</value>
   </data>
   <data name="market.url" xml:space="preserve">
-    <value>Link to your shop</value>
+    <value>Link to your online shop</value>
   </data>
   <data name="market.culture" xml:space="preserve">
     <value>Culture (optional)</value>
@@ -915,7 +915,7 @@
     <value>Remove the logo</value>
   </data>
   <data name="market.submit" xml:space="preserve">
-    <value>Send for approval</value>
+    <value>Send listing for approval</value>
   </data>
   <data name="market.save" xml:space="preserve">
     <value>Save</value>
@@ -1060,5 +1060,8 @@
   </data>
   <data name="account.findArtists" xml:space="preserve">
     <value>Find artists</value>
+  </data>
+  <data name="market.urlHint" xml:space="preserve">
+    <value>The page where people already shop (Ecwid, Shopify, Etsy or your own site). Kreyol Music doesn’t sell anything for you: the “Visit store” button sends visitors there.</value>
   </data>
 </root>

@@ -1074,16 +1074,16 @@
     <comment>{0} — stores</comment>
   </data>
   <data name="market.lead" xml:space="preserve">
-    <value>クレオール世界各地のショップ：ファッション、アート、音楽など。</value>
-    <comment>Shops from across the Kreyol world: fashion, art, music and more.</comment>
+    <value>クレオール世界各地のショップ：ファッション、アート、音楽など。各掲載からショップ自身のサイトへ直接移動します。</value>
+    <comment>Shops from across the Kreyol world: fashion, art, music and more. Each listing takes you straight to the shop’s own website.</comment>
   </data>
   <data name="market.open" xml:space="preserve">
-    <value>ストアを開く</value>
-    <comment>Open your store</comment>
+    <value>ショップを掲載する</value>
+    <comment>List your store</comment>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>最初の6か月は無料、その後は月額30ドル。</value>
-    <comment>Free for 6 months, then $30 a month.</comment>
+    <value>すでにオンラインで販売していますか？ショップのリンクを追加すると、訪問者をそこへ直接案内します。6 か月無料、その後は月額 30 ドル。</value>
+    <comment>Already sell online? Add a link to your shop and we send visitors straight there. Free for 6 months, then $30 a month.</comment>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>カルチャー</value>
@@ -1102,8 +1102,8 @@
     <comment>All stores</comment>
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
-    <value>このストアは承認待ちです。今はあなたと Kreyol Music チームだけが見られます。</value>
-    <comment>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+    <value>この掲載は承認待ちです。現在はあなたと Kreyol Music チームだけが見られます。</value>
+    <comment>This listing is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
   </data>
   <data name="market.notListed.active" xml:space="preserve">
     <value>このストアの無料期間または有料期間が終了したため、一般には表示されません。</value>
@@ -1122,8 +1122,8 @@
     <comment>Visit store</comment>
   </data>
   <data name="market.mine" xml:space="preserve">
-    <value>マイストア</value>
-    <comment>My stores</comment>
+    <value>掲載中のショップ</value>
+    <comment>My store listings</comment>
   </data>
   <data name="market.status.pending" xml:space="preserve">
     <value>承認待ち</value>
@@ -1154,32 +1154,32 @@
     <comment>{0} visits sent</comment>
   </data>
   <data name="market.edit" xml:space="preserve">
-    <value>ストアを編集</value>
-    <comment>Edit store</comment>
+    <value>掲載を編集</value>
+    <comment>Edit listing</comment>
   </data>
   <data name="market.noneYet" xml:space="preserve">
-    <value>まだストアがありません。</value>
-    <comment>You don't have a store yet.</comment>
+    <value>まだショップを掲載していません。</value>
+    <comment>You haven’t listed a store yet.</comment>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>ありがとうございます！管理者が承認するとストアが表示され、6か月の無料期間が始まります。</value>
-    <comment>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</comment>
+    <value>ありがとうございます！管理者が承認すると掲載されます。6 か月の無料期間はそこから始まります。</value>
+    <comment>Thanks! Your listing will appear once an admin approves it. Your 6 free months start then.</comment>
   </data>
   <data name="market.saved" xml:space="preserve">
-    <value>ストアを保存しました。</value>
-    <comment>Your store was saved.</comment>
+    <value>掲載内容を保存しました。</value>
+    <comment>Your listing was saved.</comment>
   </data>
   <data name="market.tooMany" xml:space="preserve">
-    <value>ストアは {0} 件まで作成できます。</value>
-    <comment>You can have up to {0} stores.</comment>
+    <value>掲載できるショップは {0} 件までです。</value>
+    <comment>You can list up to {0} stores.</comment>
   </data>
   <data name="market.badName" xml:space="preserve">
     <value>ストア名は2〜80文字で入力してください。</value>
     <comment>Please give your store a name of 2 to 80 characters.</comment>
   </data>
   <data name="market.badUrl" xml:space="preserve">
-    <value>https:// で始まるショップのURLを入力してください。</value>
-    <comment>Please enter your shop's full address, starting with https://</comment>
+    <value>https:// から始まるショップの完全な URL を入力してください</value>
+    <comment>Please enter your shop’s full web address, starting with https://</comment>
   </data>
   <data name="market.badLogo" xml:space="preserve">
     <value>ロゴは500KB以下のPNG、JPEG、WebP画像にしてください。</value>
@@ -1190,8 +1190,8 @@
     <comment>Store name</comment>
   </data>
   <data name="market.url" xml:space="preserve">
-    <value>ショップのリンク</value>
-    <comment>Link to your shop</comment>
+    <value>オンラインショップのリンク</value>
+    <comment>Link to your online shop</comment>
   </data>
   <data name="market.culture" xml:space="preserve">
     <value>カルチャー（任意）</value>
@@ -1218,8 +1218,8 @@
     <comment>Remove the logo</comment>
   </data>
   <data name="market.submit" xml:space="preserve">
-    <value>承認を申請</value>
-    <comment>Send for approval</comment>
+    <value>掲載を承認申請する</value>
+    <comment>Send listing for approval</comment>
   </data>
   <data name="market.save" xml:space="preserve">
     <value>保存</value>
@@ -1412,5 +1412,9 @@
   <data name="account.findArtists" xml:space="preserve">
     <value>アーティストを探す</value>
     <comment>Find artists</comment>
+  </data>
+  <data name="market.urlHint" xml:space="preserve">
+    <value>すでに買い物ができるページ（Ecwid、Shopify、Etsy、または自社サイト）。Kreyol Music が代わりに販売することはなく、「ショップへ」ボタンで訪問者をそこへ案内します。</value>
+    <comment>The page where people already shop (Ecwid, Shopify, Etsy or your own site). Kreyol Music doesn’t sell anything for you: the “Visit store” button sends visitors there.</comment>
   </data>
 </root>

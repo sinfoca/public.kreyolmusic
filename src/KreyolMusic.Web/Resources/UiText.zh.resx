@@ -1074,16 +1074,16 @@
     <comment>{0} — stores</comment>
   </data>
   <data name="market.lead" xml:space="preserve">
-    <value>来自克里奥尔世界各地的商店：时尚、艺术、音乐等等。</value>
-    <comment>Shops from across the Kreyol world: fashion, art, music and more.</comment>
+    <value>来自克里奥尔世界各地的商店：时尚、艺术、音乐等。每个链接都会直接带你前往商店自己的网站。</value>
+    <comment>Shops from across the Kreyol world: fashion, art, music and more. Each listing takes you straight to the shop’s own website.</comment>
   </data>
   <data name="market.open" xml:space="preserve">
-    <value>开设你的商店</value>
-    <comment>Open your store</comment>
+    <value>登记你的商店</value>
+    <comment>List your store</comment>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>前 6 个月免费，之后每月 30 美元。</value>
-    <comment>Free for 6 months, then $30 a month.</comment>
+    <value>已经在网上销售？添加你的商店链接，我们会把访客直接带到那里。前 6 个月免费，之后每月 30 美元。</value>
+    <comment>Already sell online? Add a link to your shop and we send visitors straight there. Free for 6 months, then $30 a month.</comment>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>文化</value>
@@ -1102,8 +1102,8 @@
     <comment>All stores</comment>
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
-    <value>此商店正在等待审核。目前只有你和 Kreyol Music 团队可以看到。</value>
-    <comment>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+    <value>此登记正在等待审核，目前只有你和 Kreyol Music 团队可以看到。</value>
+    <comment>This listing is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
   </data>
   <data name="market.notListed.active" xml:space="preserve">
     <value>此商店的免费期或付费期已结束，因此对公众隐藏。</value>
@@ -1122,8 +1122,8 @@
     <comment>Visit store</comment>
   </data>
   <data name="market.mine" xml:space="preserve">
-    <value>我的商店</value>
-    <comment>My stores</comment>
+    <value>我登记的商店</value>
+    <comment>My store listings</comment>
   </data>
   <data name="market.status.pending" xml:space="preserve">
     <value>等待审核</value>
@@ -1154,32 +1154,32 @@
     <comment>{0} visits sent</comment>
   </data>
   <data name="market.edit" xml:space="preserve">
-    <value>编辑商店</value>
-    <comment>Edit store</comment>
+    <value>编辑登记信息</value>
+    <comment>Edit listing</comment>
   </data>
   <data name="market.noneYet" xml:space="preserve">
-    <value>你还没有商店。</value>
-    <comment>You don't have a store yet.</comment>
+    <value>你还没有登记任何商店。</value>
+    <comment>You haven’t listed a store yet.</comment>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>谢谢！管理员审核通过后，你的商店就会显示，6 个月免费期也从那时开始。</value>
-    <comment>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</comment>
+    <value>谢谢！管理员批准后你的登记就会显示，6 个月免费期从那时开始。</value>
+    <comment>Thanks! Your listing will appear once an admin approves it. Your 6 free months start then.</comment>
   </data>
   <data name="market.saved" xml:space="preserve">
-    <value>你的商店已保存。</value>
-    <comment>Your store was saved.</comment>
+    <value>你的登记信息已保存。</value>
+    <comment>Your listing was saved.</comment>
   </data>
   <data name="market.tooMany" xml:space="preserve">
-    <value>你最多可以拥有 {0} 家商店。</value>
-    <comment>You can have up to {0} stores.</comment>
+    <value>你最多可以登记 {0} 家商店。</value>
+    <comment>You can list up to {0} stores.</comment>
   </data>
   <data name="market.badName" xml:space="preserve">
     <value>请为商店填写 2 到 80 个字符的名称。</value>
     <comment>Please give your store a name of 2 to 80 characters.</comment>
   </data>
   <data name="market.badUrl" xml:space="preserve">
-    <value>请输入商店的完整网址，以 https:// 开头。</value>
-    <comment>Please enter your shop's full address, starting with https://</comment>
+    <value>请输入你商店的完整网址，以 https:// 开头</value>
+    <comment>Please enter your shop’s full web address, starting with https://</comment>
   </data>
   <data name="market.badLogo" xml:space="preserve">
     <value>标志必须是 500 KB 以内的 PNG、JPEG 或 WebP 图片。</value>
@@ -1190,8 +1190,8 @@
     <comment>Store name</comment>
   </data>
   <data name="market.url" xml:space="preserve">
-    <value>商店链接</value>
-    <comment>Link to your shop</comment>
+    <value>你的网店链接</value>
+    <comment>Link to your online shop</comment>
   </data>
   <data name="market.culture" xml:space="preserve">
     <value>文化（可选）</value>
@@ -1218,8 +1218,8 @@
     <comment>Remove the logo</comment>
   </data>
   <data name="market.submit" xml:space="preserve">
-    <value>提交审核</value>
-    <comment>Send for approval</comment>
+    <value>提交登记以供审核</value>
+    <comment>Send listing for approval</comment>
   </data>
   <data name="market.save" xml:space="preserve">
     <value>保存</value>
@@ -1412,5 +1412,9 @@
   <data name="account.findArtists" xml:space="preserve">
     <value>寻找艺人</value>
     <comment>Find artists</comment>
+  </data>
+  <data name="market.urlHint" xml:space="preserve">
+    <value>顾客已经在购物的页面（Ecwid、Shopify、Etsy 或你自己的网站）。Kreyol Music 不代你销售：“访问商店”按钮会把访客带到那里。</value>
+    <comment>The page where people already shop (Ecwid, Shopify, Etsy or your own site). Kreyol Music doesn’t sell anything for you: the “Visit store” button sends visitors there.</comment>
   </data>
 </root>
