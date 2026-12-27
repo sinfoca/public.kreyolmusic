@@ -59,8 +59,11 @@ public sealed class AdminPortalTests : IAsyncLifetime
 
         var home = await TextAsync(client, "/admin");
         Assert.Contains("Welcome, Steeve M2", home);
-        foreach (var s in new[] { "Music", "Artists", "Events", "News", "Community", "Business" }) Assert.Contains($"<h2>{s}</h2>", home);
+        foreach (var s in new[] { "Articles to review", "Comments waiting", "Businesses to approve", "Latest live articles", "Admin activity" })
+            Assert.Contains($"<h2>{s}</h2>", home);
         Assert.Contains("https://www.kreyolmusic.com/admin/music", home);
+        Assert.Contains("href=\"/admin/articles/new\"", home);
+        Assert.Contains("Signed in", home);
         Assert.Contains("href=\"/admin/admins\"", home);
         Assert.Contains("signin", await TextAsync(client, "/admin/log"));
     }
@@ -109,9 +112,11 @@ public sealed class AdminPortalTests : IAsyncLifetime
     {
         var editor = await SignInAsync("editor@example.com", "editor-pass-1");
         var home = await TextAsync(editor, "/admin");
-        Assert.Contains("<h2>News</h2>", home);
-        Assert.Contains("<h2>Community</h2>", home);
-        Assert.DoesNotContain("<h2>Business</h2>", home);
+        Assert.Contains("<h2>Articles to review</h2>", home);
+        Assert.Contains("<h2>Comments waiting</h2>", home);
+        Assert.DoesNotContain("<h2>Businesses to approve</h2>", home);
+        Assert.DoesNotContain("<h2>Admin activity</h2>", home);
+        Assert.DoesNotContain("Still on the current admin", home);
         Assert.DoesNotContain("href=\"/admin/admins\"", home);
 
         foreach (var url in new[] { "/admin/business", "/admin/admins", "/admin/log" })
