@@ -262,3 +262,18 @@ button.plain { background: var(--surface); color: var(--primary); border: 1px so
 .profile-card .meta { color: var(--muted); font-size: .9rem; }
 .avatar.large { width: 72px; height: 72px; font-size: 1.6rem; }
 .admin-me a { color: inherit; }
+
+/* Dashboard areas: a "needs your attention" row, a jump list, then one area per section. */
+.dash-section { margin: 0 0 2rem; scroll-margin-top: 1rem; }
+.dash-section > h2, .dash-section-head h2 { margin: 0; font-size: 1.25rem; }
+.dash-todo > h2 { margin-bottom: .7rem; }
+.dash-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; padding-bottom: .5rem; margin-bottom: .9rem; border-bottom: 2px solid var(--border); }
+.dash-section-head h2 { margin-right: auto; }
+.dash-section-head a { font-size: .9rem; font-weight: 600; }
+.dash-panel h3 { margin: 0 0 .6rem; font-size: 1.05rem; }
+.dash-stats.small { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-bottom: 1rem; }
+.dash-stats.small strong { font-size: 1.35rem; }
+.dash-jump { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.6rem; padding: .6rem .7rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; position: sticky; top: 0; z-index: 2; }
+.dash-jump a { padding: .3rem .75rem; border-radius: 999px; background: var(--soft); color: var(--text); font-size: .9rem; font-weight: 600; text-decoration: none; }
+.dash-jump a:hover { background: var(--primary); color: #fff; }
+.dash-todo .dash-stats { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); margin-bottom: .8rem; }

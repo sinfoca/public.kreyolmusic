@@ -50,7 +50,6 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public long WaitingTotal => ArticleCounts.GetValueOrDefault(ArticleStates.Pending) + EventCounts.GetValueOrDefault(ArticleStates.Pending)
         + (CanMusic ? Catalog?.ReleasesPending ?? 0 : 0) + (CanArtists ? Catalog?.ArtistsPending ?? 0 : 0)
         + WaitingComments.Count + PendingBusinesses.Count;
-    public IReadOnlyList<string> LegacySections => AdminSections.All.Where(s => Admin.Can(s) && AdminSections.LegacyPath(s) is not null).ToList();
 
     /// <summary>Parts of the dashboard that could not be loaded. The rest still shows.</summary>
     public List<string> Problems { get; } = [];

@@ -47,7 +47,7 @@ public sealed class AdminEventsTests : IAsyncLifetime
         var shows = await _owner.GetStringAsync("/admin/events?kind=historical");
         Assert.DoesNotContain("Kilti Lakay Show", shows);
         Assert.Contains("href=\"/admin/events\"", await _owner.GetStringAsync("/admin"));
-        Assert.Contains("<h2>Events to review</h2>", await _owner.GetStringAsync("/admin"));
+        Assert.Contains("<h3>Events to review</h3>", await _owner.GetStringAsync("/admin"));
     }
 
     [DbFact]
@@ -131,16 +131,16 @@ public sealed class AdminEventsTests : IAsyncLifetime
         Assert.Contains("1 past event is still awaiting review.", html);
         Assert.Contains("1 historical event has its anniversary in the next 30 days but still awaits review.", html);
         Assert.DoesNotContain("No live events or anniversaries", html);
-        Assert.Contains("<h2>Home page hero</h2>", html);
+        Assert.Contains("<h3>Home page hero</h3>", html);
         Assert.Matches(@"href=""/admin/events/65"">Kilti Lakay Show</a> <span class=""meta"">since 15 Dec 2026", html);
         Assert.Matches(@"href=""/admin/events/70"">Kilti Lakay Show</a> <span class=""meta"">from 27 Dec 2026", html);
         Assert.Matches(@"flag=no_image"">No image</a><strong>6</strong>", html);
         Assert.Matches(@"flag=no_link"">No ticket or info link</a><strong>6</strong>", html);
-        Assert.Contains("<h2>Coming up by culture</h2>", html);
+        Assert.Contains("<h3>Coming up by culture</h3>", html);
         Assert.Matches(@"culture=1"">Haiti</a><strong>2</strong>", html);
         Assert.Contains("<strong>Nothing coming:</strong>", html);
         Assert.Contains("Dominica", html);
-        Assert.Contains("<h2>Next 14 days</h2>", html);
+        Assert.Contains("<h3>Next 14 days</h3>", html);
         Assert.Matches(@"<li class=""empty today"">\s*<span class=""day"">Mon<strong>21</strong>", html);
 
         // Each figure opens the list filtered to its events.
