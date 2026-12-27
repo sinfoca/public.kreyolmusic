@@ -5,8 +5,8 @@
 --   * upcoming events per culture.
 --   * taking every past event that still awaits review offline in one go.
 --   * the event list gains p_flag ('stale', 'no_image', 'no_link', 'anniversary') so each figure links to its events.
--- Requires 015_admin_dashboard.sql and 016_admin_events.sql. Additive: new functions in the "fans" schema; the
--- list function is replaced with one that takes the extra filter.
+-- Requires 015_admin_dashboard.sql and 016_admin_events.sql. Additive: new functions in the "fans" schema; plus a list
+-- function that takes the extra filter (the 016 one is kept).
 -- Rollback: database/fans/017_admin_event_health.down.sql
 
 begin;
@@ -29,7 +29,7 @@ returns boolean language sql immutable set search_path = '' as $$
         else false end;
 $$;
 
-drop function if exists fans.fn_public_admin_event_list(text, integer, text, text, date, date, integer, integer);
+-- The 016 list (without p_flag) stays until the site no longer calls it, so the running site keeps working.
 
 -- Events for the admin list, newest start date first, with the total for paging.
 -- p_site_id: null or -1 = every culture, 0 = General. p_kind: null = every category. p_flag: null = no flag filter.
