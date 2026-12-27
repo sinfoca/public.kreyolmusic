@@ -134,6 +134,16 @@ if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteS
     });
 else
     builder.Services.AddSingleton<KreyolMusic.Core.Admin.IPasswordAuth, NoPasswordAuth>();
+builder.Services.AddSingleton<KreyolMusic.Core.Admin.ArticleHtml>();
+if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteSpace(config["Supabase:PublishableKey"]))
+    builder.Services.AddHttpClient<KreyolMusic.Core.Admin.IArticleImageStore, SupabaseArticleImageStore>(c =>
+    {
+        c.BaseAddress = new Uri(config["Supabase:Url"]!.TrimEnd('/') + "/");
+        c.Timeout = TimeSpan.FromSeconds(30);
+        c.DefaultRequestHeaders.Add("apikey", config["Supabase:PublishableKey"]);
+    });
+else
+    builder.Services.AddSingleton<KreyolMusic.Core.Admin.IArticleImageStore, NoArticleImageStore>();
 
 var authRequestsPerMinute = config.GetValue("Fans:AuthRequestsPerMinute", 20);
 builder.Services.AddRateLimiter(o =>
@@ -174,6 +184,7 @@ builder.Services.AddRazorPages(o =>
 {
     o.Conventions.AuthorizeFolder("/Admin", AdminAuth.Policy);
     o.Conventions.AllowAnonymousToPage("/Admin/SignIn");
+    o.Conventions.AddPageRoute("/Admin/ArticleEdit", "admin/articles/{id:long}");
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
     o.Conventions.AddPageRoute("/News/Article", "news/{id:long}");
     o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");

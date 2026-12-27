@@ -20,6 +20,9 @@ public interface IAdminStore
         CancellationToken ct = default);
     Task<AdminArticlePage> ArticlesAsync(AdminArticleQuery q, CancellationToken ct = default);
     Task<IReadOnlyDictionary<string, long>> ArticleCountsAsync(CancellationToken ct = default);
+    Task<AdminArticleDraft?> ArticleAsync(long newsId, string? lang, CancellationToken ct = default);
+    Task<(long? NewsId, AdminOutcome Outcome)> SaveArticleAsync(Guid actorId, long? newsId, ArticleForm form, string body,
+        bool setMedia, string? mediaPath, DateTimeOffset now, CancellationToken ct = default);
 }
 
 /// <summary>Checks an email and password against Supabase Auth, the accounts of the current kreyolmusic.com admin.</summary>

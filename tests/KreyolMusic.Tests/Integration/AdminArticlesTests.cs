@@ -36,7 +36,8 @@ public sealed class AdminArticlesTests : IAsyncLifetime
         Assert.Contains("Awaiting review <span>1</span>", html);
         Assert.Contains("class=\"state state-live\"", html);
         Assert.Contains("lang has original", html);
-        Assert.Contains("https://www.kreyolmusic.com/admin/content/create-news?edit=1538", html);
+        Assert.Contains("href=\"/admin/articles/1538\"", html);
+        Assert.Contains("href=\"/admin/articles/new\"", html);
         Assert.Contains("href=\"/en/news/1538/", html);
     }
 

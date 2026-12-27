@@ -74,3 +74,8 @@ create table if not exists public.tsite_localized (sl_id bigserial primary key, 
 create schema if not exists auth;
 create table if not exists auth.users (id uuid primary key, email varchar(255));
 alter table public.tnews add column if not exists created_at timestamptz default now();
+alter table public.tnews add column if not exists news_is_breaking boolean, add column if not exists object_category text,
+  add column if not exists reviewed_by uuid, add column if not exists published_by uuid, add column if not exists hero_date date;
+create sequence if not exists public.tnews_id_seq start 5000;
+alter table public.tnews alter column news_id set default nextval('public.tnews_id_seq');
+alter table public.tnews_localized add column if not exists created_at timestamptz not null default now();

@@ -14,6 +14,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>@title · Kreyol Music admin</title>
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    @await RenderSectionAsync("Scripts", required: false)
 </head>
 <body class="admin">
     <header class="admin-top">

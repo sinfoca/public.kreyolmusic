@@ -84,3 +84,41 @@ public sealed record AdminArticlePage(IReadOnlyList<AdminArticle> Items, long To
 {
     public int PageCount => (int)Math.Max(1, (Total + PageSize - 1) / PageSize);
 }
+
+/// <summary>An article as the editor shows it, with its text in one language.</summary>
+public sealed record AdminArticleDraft(long NewsId, int SiteId, int? SubcategoryId, string State, string? MediaPath,
+    DateOnly? HeroDate, bool IsBreaking, string? AuthorName, DateTimeOffset? CreatedAt, DateTimeOffset? PublishedAt,
+    string? Lang, string? Title, string? Summary, string? Body, string? OriginalLang, IReadOnlyList<string> Langs);
+
+/// <summary>What the editor saves. Action: publish, review, offline or keep.</summary>
+public sealed record ArticleForm
+{
+    public int SiteId { get; init; }
+    public int? SubcategoryId { get; init; }
+    public string Lang { get; init; } = "en";
+    public string? Title { get; init; }
+    public string? Summary { get; init; }
+    public string? Body { get; init; }
+    public DateOnly? HeroDate { get; init; }
+    public bool IsBreaking { get; init; }
+    public string Action { get; init; } = ArticleActions.Keep;
+    public bool RefreshTranslations { get; init; }
+    public bool RemoveImage { get; init; }
+    public byte[]? Image { get; init; }
+}
+
+public static class ArticleActions
+{
+    public const string Publish = "publish";
+    public const string Review = "review";
+    public const string Offline = "offline";
+    public const string Keep = "keep";
+    public static bool IsValid(string? a) => a is Publish or Review or Offline or Keep;
+}
+
+/// <summary>Uploads an article's image to the same Supabase Storage folder the current admin uses.</summary>
+public interface IArticleImageStore
+{
+    /// <summary>The stored path, such as "kreyolmusic/img/{guid}.jpg".</summary>
+    Task<string> UploadAsync(byte[] bytes, string contentType, CancellationToken ct = default);
+}

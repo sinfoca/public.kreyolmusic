@@ -5,7 +5,8 @@ namespace KreyolMusic.Core.Admin;
 
 /// <summary>Admin sign-in and admin actions. Every action is checked against the database again
 /// (the functions refuse an admin without the section) and written to the admin log.</summary>
-public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProvider time)
+public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProvider time, IArticleImageStore images,
+    ArticleHtml html)
 {
     public const int MaxFailures = 5;
     public static readonly TimeSpan LockoutWindow = TimeSpan.FromMinutes(15);
@@ -78,5 +79,42 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
             await store.LogAsync(owner.UserId, owner.Email, "admins.access",
                 $"{userId}: {(isOwner ? "owner" : string.Join(",", clean))}", ip, now, ct);
         return outcome;
+    }
+
+    public const int MaxImageBytes = 5 * 1024 * 1024;
+
+    /// <summary>Saves an article from the editor: cleans the body, uploads a new image, then writes it and logs it.</summary>
+    public async Task<(long? NewsId, AdminOutcome Outcome, string? Problem)> SaveArticleAsync(AdminUser admin, long? newsId,
+        ArticleForm form, IPAddress? ip, CancellationToken ct = default)
+    {
+        if (!admin.Can(AdminSections.News)) return (null, AdminOutcome.NotAllowed, null);
+        if (string.IsNullOrWhiteSpace(form.Title)) return (null, AdminOutcome.Invalid, "Add a title.");
+        if (form.Title.Trim().Length > 300) return (null, AdminOutcome.Invalid, "The title is too long (300 characters at most).");
+        if (form.Summary?.Length > 600) return (null, AdminOutcome.Invalid, "The short description is too long (600 characters at most).");
+        if (!ArticleActions.IsValid(form.Action)) return (null, AdminOutcome.Invalid, null);
+        var body = html.Clean(form.Body);
+        if (body is null) return (null, AdminOutcome.Invalid, "Write the article's text.");
+
+        var setMedia = form.RemoveImage;
+        string? mediaPath = null;
+        if (form.Image is { Length: > 0 } image)
+        {
+            if (image.Length > MaxImageBytes) return (null, AdminOutcome.Invalid, "The image is too large (5 MB at most).");
+            var type = KreyolMusic.Core.Market.StoreRules.SniffImage(image);
+            if (type is null) return (null, AdminOutcome.Invalid, "The image must be a JPEG, PNG or WebP file.");
+            try { mediaPath = await images.UploadAsync(image, type, ct); }
+            catch (Exception e) when (e is HttpRequestException or TaskCanceledException or InvalidOperationException)
+            {
+                return (null, AdminOutcome.Invalid, "The image could not be uploaded. Try again in a moment.");
+            }
+            setMedia = true;
+        }
+
+        var now = time.GetUtcNow();
+        var (id, outcome) = await store.SaveArticleAsync(admin.UserId, newsId, form, body, setMedia, mediaPath, now, ct);
+        if (outcome == AdminOutcome.Ok)
+            await store.LogAsync(admin.UserId, admin.Email, newsId is null ? "article.create" : $"article.{form.Action}",
+                $"news:{id} {form.Lang}", ip, now, ct);
+        return (id, outcome, outcome == AdminOutcome.Invalid ? "Check the culture and category." : null);
     }
 }
