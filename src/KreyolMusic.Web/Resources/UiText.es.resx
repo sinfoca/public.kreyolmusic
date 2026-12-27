@@ -1062,68 +1062,68 @@
     <comment>Podcast</comment>
   </data>
   <data name="nav.marketplace" xml:space="preserve">
-    <value>Tiendas</value>
-    <comment>Marketplace</comment>
+    <value>Negocios</value>
+    <comment>Businesses</comment>
   </data>
   <data name="market.title" xml:space="preserve">
-    <value>Tiendas aliadas</value>
-    <comment>Marketplace</comment>
+    <value>Directorio de negocios</value>
+    <comment>Business directory</comment>
   </data>
   <data name="market.cultureTitle" xml:space="preserve">
-    <value>{0} — tiendas</value>
-    <comment>{0} — stores</comment>
+    <value>{0} — negocios</value>
+    <comment>{0} — businesses</comment>
   </data>
   <data name="market.lead" xml:space="preserve">
-    <value>Tiendas de todo el mundo kreyol: moda, arte, música y más.</value>
-    <comment>Shops from across the Kreyol world: fashion, art, music and more.</comment>
+    <value>Negocios kreyol cerca de ti y en todo el mundo: tiendas, restaurantes, servicios musicales, hoteles y más.</value>
+    <comment>Kreyol businesses near you and around the world: shops, restaurants, music services, hotels and more.</comment>
   </data>
   <data name="market.open" xml:space="preserve">
-    <value>Abre tu tienda</value>
-    <comment>Open your store</comment>
+    <value>Publica tu negocio</value>
+    <comment>List your business</comment>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>Gratis durante 6 meses, luego 30 $ al mes.</value>
-    <comment>Free for 6 months, then $30 a month.</comment>
+    <value>Gratis 6 meses, luego una cuota mensual (normalmente 30 $).</value>
+    <comment>Free for 6 months, then a monthly fee (usually $30).</comment>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>Culturas</value>
     <comment>Cultures</comment>
   </data>
   <data name="market.empty" xml:space="preserve">
-    <value>Aún no hay tiendas aquí.</value>
-    <comment>No stores here yet.</comment>
+    <value>Todavía no hay negocios que coincidan.</value>
+    <comment>No business matches yet.</comment>
   </data>
   <data name="market.allCultures" xml:space="preserve">
     <value>Todas las culturas</value>
     <comment>All cultures</comment>
   </data>
   <data name="market.back" xml:space="preserve">
-    <value>Todas las tiendas</value>
-    <comment>All stores</comment>
+    <value>Todos los negocios</value>
+    <comment>All businesses</comment>
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
-    <value>Esta tienda está pendiente de aprobación. Por ahora solo tú y el equipo de Kreyol Music pueden verla.</value>
-    <comment>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+    <value>Este negocio espera aprobación. Por ahora solo tú y el equipo de Kreyol Music pueden verlo.</value>
+    <comment>This business is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
   </data>
   <data name="market.notListed.active" xml:space="preserve">
-    <value>El periodo gratuito o pagado de esta tienda terminó, por eso está oculta al público.</value>
-    <comment>This store's free period or paid time is over, so it is hidden from the public.</comment>
+    <value>El periodo gratuito o pagado de este negocio terminó, así que está oculto al público.</value>
+    <comment>This business’s free period or paid time is over, so it is hidden from the public.</comment>
   </data>
   <data name="market.notListed.suspended" xml:space="preserve">
-    <value>Esta tienda está suspendida y oculta al público. Contáctanos.</value>
-    <comment>This store is suspended and hidden from the public. Please contact us.</comment>
+    <value>Este negocio está suspendido y oculto al público. Contáctanos.</value>
+    <comment>This business is suspended and hidden from the public. Please contact us.</comment>
   </data>
   <data name="market.partner" xml:space="preserve">
-    <value>Tienda aliada</value>
-    <comment>Partner store</comment>
+    <value>Negocio asociado</value>
+    <comment>Partner business</comment>
   </data>
   <data name="market.visit" xml:space="preserve">
     <value>Visitar la tienda</value>
     <comment>Visit store</comment>
   </data>
   <data name="market.mine" xml:space="preserve">
-    <value>Mis tiendas</value>
-    <comment>My stores</comment>
+    <value>Mis negocios</value>
+    <comment>My businesses</comment>
   </data>
   <data name="market.status.pending" xml:space="preserve">
     <value>Pendiente de aprobación</value>
@@ -1154,44 +1154,44 @@
     <comment>{0} visits sent</comment>
   </data>
   <data name="market.edit" xml:space="preserve">
-    <value>Editar tienda</value>
-    <comment>Edit store</comment>
+    <value>Editar negocio</value>
+    <comment>Edit business</comment>
   </data>
   <data name="market.noneYet" xml:space="preserve">
-    <value>Aún no tienes una tienda.</value>
-    <comment>You don't have a store yet.</comment>
+    <value>Aún no has publicado ningún negocio.</value>
+    <comment>You haven’t listed a business yet.</comment>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>¡Gracias! Tu tienda aparecerá cuando un administrador la apruebe. Tus 6 meses gratis empiezan entonces.</value>
-    <comment>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</comment>
+    <value>¡Gracias! Tu negocio aparecerá cuando un administrador lo apruebe. Tus 6 meses gratis empiezan entonces.</value>
+    <comment>Thanks! Your business will appear once an admin approves it. Your 6 free months start then.</comment>
   </data>
   <data name="market.saved" xml:space="preserve">
-    <value>Tu tienda se guardó.</value>
-    <comment>Your store was saved.</comment>
+    <value>Tu negocio se guardó.</value>
+    <comment>Your business was saved.</comment>
   </data>
   <data name="market.tooMany" xml:space="preserve">
-    <value>Puedes tener hasta {0} tiendas.</value>
-    <comment>You can have up to {0} stores.</comment>
+    <value>Puedes publicar hasta {0} negocios.</value>
+    <comment>You can list up to {0} businesses.</comment>
   </data>
   <data name="market.badName" xml:space="preserve">
-    <value>Dale a tu tienda un nombre de 2 a 80 caracteres.</value>
-    <comment>Please give your store a name of 2 to 80 characters.</comment>
+    <value>Ponle a tu negocio un nombre de 2 a 80 caracteres.</value>
+    <comment>Please give your business a name of 2 to 80 characters.</comment>
   </data>
   <data name="market.badUrl" xml:space="preserve">
-    <value>Escribe la dirección completa de tu tienda, empezando por https://</value>
-    <comment>Please enter your shop's full address, starting with https://</comment>
+    <value>Introduce direcciones web completas, que empiecen por https://</value>
+    <comment>Please enter full web addresses, starting with https://</comment>
   </data>
   <data name="market.badLogo" xml:space="preserve">
     <value>El logotipo debe ser una imagen PNG, JPEG o WebP de 500 KB o menos.</value>
     <comment>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</comment>
   </data>
   <data name="market.name" xml:space="preserve">
-    <value>Nombre de la tienda</value>
-    <comment>Store name</comment>
+    <value>Nombre del negocio</value>
+    <comment>Business name</comment>
   </data>
   <data name="market.url" xml:space="preserve">
-    <value>Enlace a tu tienda</value>
-    <comment>Link to your shop</comment>
+    <value>Sitio web o tienda en línea</value>
+    <comment>Website or online shop</comment>
   </data>
   <data name="market.culture" xml:space="preserve">
     <value>Cultura (opcional)</value>
@@ -1202,8 +1202,8 @@
     <comment>Short description (one line)</comment>
   </data>
   <data name="market.description" xml:space="preserve">
-    <value>Sobre tu tienda</value>
-    <comment>About your store</comment>
+    <value>Sobre tu negocio</value>
+    <comment>About your business</comment>
   </data>
   <data name="market.logo" xml:space="preserve">
     <value>Logotipo</value>
@@ -1226,8 +1226,8 @@
     <comment>Save</comment>
   </data>
   <data name="market.moderation" xml:space="preserve">
-    <value>Tiendas</value>
-    <comment>Stores</comment>
+    <value>Negocios</value>
+    <comment>Businesses</comment>
   </data>
   <data name="market.freeUntil" xml:space="preserve">
     <value>gratis hasta el {0}</value>
@@ -1294,12 +1294,12 @@
     <comment>Get it on</comment>
   </data>
   <data name="home.market" xml:space="preserve">
-    <value>Mercado</value>
-    <comment>Marketplace</comment>
+    <value>Directorio de negocios</value>
+    <comment>Business directory</comment>
   </data>
   <data name="home.marketText" xml:space="preserve">
-    <value>Tiendas asociadas del mundo kreyol</value>
-    <comment>Shop partner stores from the Kreyol world</comment>
+    <value>Tiendas, restaurantes, hoteles y servicios del mundo kreyol</value>
+    <comment>Shops, restaurants, hotels and services from the Kreyol world</comment>
   </data>
   <data name="home.join" xml:space="preserve">
     <value>Inicia sesión o únete gratis</value>
@@ -1412,5 +1412,189 @@
   <data name="account.findArtists" xml:space="preserve">
     <value>Buscar artistas</value>
     <comment>Find artists</comment>
+  </data>
+  <data name="market.see" xml:space="preserve">
+    <value>Ver detalles</value>
+    <comment>See details</comment>
+  </data>
+  <data name="market.badCategory" xml:space="preserve">
+    <value>Elige una categoría.</value>
+    <comment>Please choose a category.</comment>
+  </data>
+  <data name="market.badCountry" xml:space="preserve">
+    <value>Elige el país de tu negocio.</value>
+    <comment>Please choose the country your business is in.</comment>
+  </data>
+  <data name="market.badPhone" xml:space="preserve">
+    <value>Introduce el número con el código de país, por ejemplo +509 3412 3456.</value>
+    <comment>Please enter the phone number with its country code, for example +509 3412 3456.</comment>
+  </data>
+  <data name="market.badEmail" xml:space="preserve">
+    <value>Introduce un correo electrónico válido.</value>
+    <comment>Please enter a valid email address.</comment>
+  </data>
+  <data name="market.badContact" xml:space="preserve">
+    <value>Indica al menos una forma de contactar tu negocio.</value>
+    <comment>Please give at least one way to reach your business.</comment>
+  </data>
+  <data name="market.category" xml:space="preserve">
+    <value>Categoría</value>
+    <comment>Category</comment>
+  </data>
+  <data name="market.subcategory" xml:space="preserve">
+    <value>Tipo (opcional)</value>
+    <comment>Type (optional)</comment>
+  </data>
+  <data name="market.chooseCategory" xml:space="preserve">
+    <value>Elige una categoría</value>
+    <comment>Choose a category</comment>
+  </data>
+  <data name="market.location" xml:space="preserve">
+    <value>¿Dónde está?</value>
+    <comment>Where is it?</comment>
+  </data>
+  <data name="market.country" xml:space="preserve">
+    <value>País</value>
+    <comment>Country</comment>
+  </data>
+  <data name="market.city" xml:space="preserve">
+    <value>Ciudad</value>
+    <comment>City</comment>
+  </data>
+  <data name="market.address" xml:space="preserve">
+    <value>Dirección</value>
+    <comment>Address</comment>
+  </data>
+  <data name="market.contact" xml:space="preserve">
+    <value>Cómo te contactan los clientes</value>
+    <comment>How customers reach you</comment>
+  </data>
+  <data name="market.contactHint" xml:space="preserve">
+    <value>Completa lo que tengas. Cada dato se convierte en un botón en tu página; Kreyol Music no vende ni reserva nada por ti.</value>
+    <comment>Fill in what you have. Each one becomes a button on your page; Kreyol Music doesn’t sell or book anything for you.</comment>
+  </data>
+  <data name="market.phone" xml:space="preserve">
+    <value>Teléfono</value>
+    <comment>Phone</comment>
+  </data>
+  <data name="market.whatsapp" xml:space="preserve">
+    <value>Número de WhatsApp</value>
+    <comment>WhatsApp number</comment>
+  </data>
+  <data name="market.email" xml:space="preserve">
+    <value>Correo electrónico</value>
+    <comment>Email</comment>
+  </data>
+  <data name="market.booking" xml:space="preserve">
+    <value>Enlace de reservas</value>
+    <comment>Booking link</comment>
+  </data>
+  <data name="market.menu" xml:space="preserve">
+    <value>Enlace del menú</value>
+    <comment>Menu link</comment>
+  </data>
+  <data name="market.search" xml:space="preserve">
+    <value>Buscar negocios</value>
+    <comment>Search businesses</comment>
+  </data>
+  <data name="market.searchPlaceholder" xml:space="preserve">
+    <value>Nombre, ciudad…</value>
+    <comment>Name, city…</comment>
+  </data>
+  <data name="market.searchButton" xml:space="preserve">
+    <value>Buscar</value>
+    <comment>Search</comment>
+  </data>
+  <data name="market.allCategories" xml:space="preserve">
+    <value>Todas las categorías</value>
+    <comment>All categories</comment>
+  </data>
+  <data name="market.allCountries" xml:space="preserve">
+    <value>Todos los países</value>
+    <comment>All countries</comment>
+  </data>
+  <data name="market.result" xml:space="preserve">
+    <value>1 negocio</value>
+    <comment>1 business</comment>
+  </data>
+  <data name="market.results" xml:space="preserve">
+    <value>{0} negocios</value>
+    <comment>{0} businesses</comment>
+  </data>
+  <data name="market.price" xml:space="preserve">
+    <value>{0} al mes tras los meses gratis</value>
+    <comment>{0} a month after the free months</comment>
+  </data>
+  <data name="market.action.website" xml:space="preserve">
+    <value>Visitar el sitio</value>
+    <comment>Visit website</comment>
+  </data>
+  <data name="market.action.booking" xml:space="preserve">
+    <value>Reservar</value>
+    <comment>Book now</comment>
+  </data>
+  <data name="market.action.menu" xml:space="preserve">
+    <value>Ver el menú</value>
+    <comment>See the menu</comment>
+  </data>
+  <data name="market.action.phone" xml:space="preserve">
+    <value>Llamar</value>
+    <comment>Call</comment>
+  </data>
+  <data name="market.action.whatsapp" xml:space="preserve">
+    <value>WhatsApp</value>
+    <comment>WhatsApp</comment>
+  </data>
+  <data name="market.action.email" xml:space="preserve">
+    <value>Escribir</value>
+    <comment>Email</comment>
+  </data>
+  <data name="market.action.address" xml:space="preserve">
+    <value>Cómo llegar</value>
+    <comment>Directions</comment>
+  </data>
+  <data name="market.photos" xml:space="preserve">
+    <value>Fotos</value>
+    <comment>Photos</comment>
+  </data>
+  <data name="market.addPhotos" xml:space="preserve">
+    <value>Añadir fotos</value>
+    <comment>Add photos</comment>
+  </data>
+  <data name="market.photosHint" xml:space="preserve">
+    <value>Hasta {0} fotos: PNG, JPEG o WebP, de 1 MB como máximo cada una. Puedes elegir varias a la vez.</value>
+    <comment>Up to {0} photos: PNG, JPEG or WebP, 1 MB or less each. You can pick several at once.</comment>
+  </data>
+  <data name="market.removePhoto" xml:space="preserve">
+    <value>Quitar</value>
+    <comment>Remove</comment>
+  </data>
+  <data name="market.badPhoto" xml:space="preserve">
+    <value>Cada foto debe ser una imagen PNG, JPEG o WebP de 1 MB como máximo.</value>
+    <comment>Each photo must be a PNG, JPEG or WebP image of 1 MB or less.</comment>
+  </data>
+  <data name="market.tooManyPhotos" xml:space="preserve">
+    <value>Un negocio puede tener hasta {0} fotos. Quita algunas primero.</value>
+    <comment>A business can have up to {0} photos. Remove some first.</comment>
+  </data>
+  <data name="market.descriptionHint" xml:space="preserve">
+    <value>Cuenta qué ofreces, tu horario y qué te hace especial. Deja una línea en blanco entre párrafos.</value>
+    <comment>Tell visitors what you offer, your hours and what makes you special. Leave a blank line between paragraphs.</comment>
+  </data>
+  <data name="market.media" xml:space="preserve">
+    <value>Fotos y video</value>
+    <comment>Photos and video</comment>
+  </data>
+  <data name="market.video" xml:space="preserve">
+    <value>Video (enlace de YouTube o Vimeo)</value>
+    <comment>Video (YouTube or Vimeo link)</comment>
+  </data>
+  <data name="market.videoHint" xml:space="preserve">
+    <value>Sube tu video a YouTube o Vimeo y pega aquí su enlace. Se reproducirá en tu página.</value>
+    <comment>Upload your video to YouTube or Vimeo, then paste its link here. It plays on your page.</comment>
+  </data>
+  <data name="market.badVideo" xml:space="preserve">
+    <value>Pega un enlace de video de YouTube o Vimeo.</value>
+    <comment>Please paste a YouTube or Vimeo video link.</comment>
   </data>
 </root>

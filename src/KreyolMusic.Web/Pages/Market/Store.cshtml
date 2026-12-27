@@ -1,11 +1,21 @@
 @page "/{lang:lang}/marketplace/{id:long}/{slug?}"
 @model KreyolMusic.Web.Pages.Market.StoreModel
+@using KreyolMusic.Core.Market
 @{
     var s = Model.Store;
     var lang = Model.Lang;
+    var country = s.CountryCode is null ? null : Countries.Name(s.CountryCode, lang);
+    var where = string.Join(", ", new[] { s.City, country }.OfType<string>());
 }
 <article class="store-page">
-    <p class="crumbs"><a href="@SiteUrls.Marketplace(lang)">@Model.T("market.back")</a></p>
+    <p class="crumbs">
+        <a href="@SiteUrls.Marketplace(lang)">@Model.T("market.back")</a>
+        @if (Model.Category is { } c)
+        {
+            <a href="@SiteUrls.MarketCategory(lang, c.Slug)">@c.Name(lang)</a>
+            @if (Model.Subcategory is { } sub) { <a href="@SiteUrls.MarketCategory(lang, c.Slug, sub.Slug)">@sub.Name(lang)</a> }
+        }
+    </p>
     @if (Model.IsOwnerView)
     {
         <p class="notice" role="status">@Model.T("market.notListed." + s.Status)</p>
@@ -13,14 +23,49 @@
     <header class="store-head">
         <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 120)" />
         <div>
-            <p class="eyebrow">@Model.T("market.partner") · @(Model.Culture?.Name ?? Model.T("market.allCultures"))</p>
+            <p class="eyebrow">@(Model.Subcategory?.Name(lang) ?? Model.Category?.Name(lang) ?? Model.T("market.partner")) · @(Model.Culture?.Name ?? Model.T("market.allCultures"))</p>
             <h1 class="page-title">@s.Name</h1>
+            @if (where.Length > 0) { <p class="biz-where">@where</p> }
             @if (s.Tagline is not null) { <p class="lead">@s.Tagline</p> }
         </div>
     </header>
+    @if (Model.Actions.Count > 0)
+    {
+        <p class="biz-actions">
+            @for (var i = 0; i < Model.Actions.Count; i++)
+            {
+                var f = Model.Actions[i];
+                var external = f is not (BusinessField.Phone or BusinessField.Email);
+                <a class="button@(i == 0 ? "" : " secondary") biz-@f" href="@BusinessLinks.Href(lang, s, f)"
+                   rel="@(external ? "nofollow noopener" : null)" target="@(external ? "_blank" : null)">@Model.T("market.action." + f)@(external ? " ↗" : "")</a>
+            }
+        </p>
+    }
     @foreach (var p in Model.Paragraphs)
     {
         <p>@p</p>
     }
-    <p><a class="button" href="@SiteUrls.StoreVisit(lang, s.StoreId)" rel="nofollow noopener" target="_blank">@Model.T("market.visit") ↗</a></p>
+    @if (StoreRules.VideoEmbed(s.VideoUrl) is { } embed)
+    {
+        <div class="video biz-video">
+            <iframe src="@embed" title="@s.Name" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+    }
+    @if (Model.Photos.Count > 0)
+    {
+        <ul class="biz-gallery" aria-label="@Model.T("market.photos")">
+            @foreach (var ph in Model.Photos)
+            {
+                <li><a href="@SiteUrls.StorePhoto(ph.PhotoId)" target="_blank" rel="noopener"><img src="@SiteUrls.StorePhoto(ph.PhotoId)" alt="@s.Name" loading="lazy" /></a></li>
+            }
+        </ul>
+    }
+    @if (s.Address is not null || s.Phone is not null || s.Email is not null)
+    {
+        <dl class="facts biz-contact">
+            @if (s.Address is not null && Model.Actions.Contains(BusinessField.Address)) { <dt>@Model.T("market.address")</dt><dd>@s.Address@(where.Length > 0 ? ", " + where : "")</dd> }
+            @if (s.Phone is not null && Model.Actions.Contains(BusinessField.Phone)) { <dt>@Model.T("market.phone")</dt><dd><a href="tel:@s.Phone">@s.Phone</a></dd> }
+            @if (s.Email is not null && Model.Actions.Contains(BusinessField.Email)) { <dt>@Model.T("market.email")</dt><dd><a href="mailto:@s.Email">@s.Email</a></dd> }
+        </dl>
+    }
 </article>

@@ -7,20 +7,35 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Market;
 
-/// <summary>/{lang}/account/stores/edit[/{id}]: opens a new store or edits one the member owns.</summary>
+/// <summary>/{lang}/account/stores/edit[/{id}]: lists a new business or edits one the member owns.</summary>
 [Authorize]
-[RequestFormLimits(MultipartBodyLengthLimit = 1024 * 1024)]
-[RequestSizeLimit(1024 * 1024)]
+[RequestFormLimits(MultipartBodyLengthLimit = 12 * 1024 * 1024)]
+[RequestSizeLimit(12 * 1024 * 1024)]
 public sealed class EditModel(IStoreRepository stores, MarketService market, SiteRegistry sites, CurrentFan current,
-    TimeProvider time) : SitePageModel
+    TimeProvider time, BusinessCatalog catalog) : SitePageModel
 {
     [BindProperty] public string? Name { get; set; }
     [BindProperty] public string? Tagline { get; set; }
     [BindProperty] public string? Description { get; set; }
     [BindProperty] public string? ShopUrl { get; set; }
     [BindProperty] public int SiteId { get; set; }
+    [BindProperty] public int CategoryId { get; set; }
+    [BindProperty] public int? SubcategoryId { get; set; }
+    [BindProperty] public string? CountryCode { get; set; }
+    [BindProperty] public string? City { get; set; }
+    [BindProperty] public string? Address { get; set; }
+    [BindProperty] public string? Phone { get; set; }
+    [BindProperty] public string? Whatsapp { get; set; }
+    [BindProperty] public string? Email { get; set; }
+    [BindProperty] public string? BookingUrl { get; set; }
+    [BindProperty] public string? MenuUrl { get; set; }
+    [BindProperty] public string? VideoUrl { get; set; }
+    public IReadOnlyList<BusinessCategory> Categories { get; private set; } = [];
     [BindProperty] public IFormFile? Logo { get; set; }
     [BindProperty] public bool RemoveLogo { get; set; }
+    [BindProperty] public List<IFormFile> Photos { get; set; } = [];
+    [BindProperty] public List<long> RemovePhotos { get; set; } = [];
+    public IReadOnlyList<StorePhoto> ExistingPhotos { get; private set; } = [];
 
     public Store? Existing { get; private set; }
     public IReadOnlyList<Site> Sites { get; private set; } = [];
@@ -29,7 +44,14 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
     public async Task<IActionResult> OnGetAsync(long? id, CancellationToken ct)
     {
         if (await GuardAsync(id, ct) is { } stop) return stop;
-        if (Existing is { } s) (Name, Tagline, Description, ShopUrl, SiteId) = (s.Name, s.Tagline, s.Description, s.ShopUrl, s.SiteId);
+        if (Existing is { } s)
+        {
+            (Name, Tagline, Description, ShopUrl, SiteId) = (s.Name, s.Tagline, s.Description, s.ShopUrl, s.SiteId);
+            (CategoryId, SubcategoryId, CountryCode, City, Address) = (s.CategoryId ?? 0, s.SubcategoryId, s.CountryCode, s.City, s.Address);
+            (Phone, Whatsapp, Email, BookingUrl, MenuUrl) = (s.Phone, s.Whatsapp, s.Email, s.BookingUrl, s.MenuUrl);
+            VideoUrl = s.VideoUrl;
+        }
+        else if (int.TryParse(Request.Query["category"], out var c)) CategoryId = c;
         return Page();
     }
 
@@ -44,18 +66,42 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             await Logo.CopyToAsync(ms, ct);
             logo = ms.ToArray();
         }
+        var photos = new List<(byte[] Bytes, string Type)>();
+        foreach (var f in Photos.Where(f => f.Length > 0))
+        {
+            if (f.Length > StoreRules.MaxPhotoBytes) { Error = T("market.badPhoto"); return Page(); }
+            using var ms = new MemoryStream();
+            await f.CopyToAsync(ms, ct);
+            if (StoreRules.SniffImage(ms.ToArray()) is not { } type) { Error = T("market.badPhoto"); return Page(); }
+            photos.Add((ms.ToArray(), type));
+        }
+        var keep = ExistingPhotos.Count(p => !RemovePhotos.Contains(p.PhotoId));
+        if (keep + photos.Count > StoreRules.MaxPhotos) { Error = T("market.tooManyPhotos", StoreRules.MaxPhotos); return Page(); }
+
         var siteId = SiteId > 0 && Sites.Any(s => s.SiteId == SiteId) ? SiteId : 0;
-        var result = await market.SaveAsync(User.MemberId()!.Value, id, siteId, Name, Tagline, Description, ShopUrl, logo, RemoveLogo, ct);
+        var result = await market.SaveAsync(User.MemberId()!.Value, id, new BusinessForm(siteId, CategoryId, SubcategoryId, Name,
+            Tagline, Description, CountryCode, City, Address, ShopUrl, Phone, Whatsapp, Email, BookingUrl, MenuUrl, logo, RemoveLogo, VideoUrl), ct);
         switch (result.Outcome)
         {
             case MarketOutcome.Ok:
+                var memberId = User.MemberId()!.Value;
+                foreach (var pid in RemovePhotos.Where(r => ExistingPhotos.Any(p => p.PhotoId == r)))
+                    await stores.DeletePhotoAsync(pid, memberId, ct);
+                foreach (var (bytes, type) in photos)
+                    await stores.AddPhotoAsync(result.StoreId!.Value, memberId, bytes, type, time.GetUtcNow(), ct);
                 TempData["market.flash"] = T(id is null ? "market.created" : "market.saved");
                 return Redirect(SiteUrls.MyStores(Lang));
             case MarketOutcome.NotFound: return NotFound();
             case MarketOutcome.NotAllowed: return Redirect(SiteUrls.Join(Lang));
         }
         Error = result.Outcome == MarketOutcome.TooMany ? T("market.tooMany", StoreRules.MaxStoresPerMember)
-            : result.Field switch { "url" => T("market.badUrl"), "logo" => T("market.badLogo"), _ => T("market.badName") };
+            : result.Field switch
+            {
+                "url" or "booking" or "menu" => T("market.badUrl"), "logo" => T("market.badLogo"),
+                "category" => T("market.badCategory"), "country" => T("market.badCountry"),
+                "phone" or "whatsapp" => T("market.badPhone"), "email" => T("market.badEmail"),
+                "contact" => T("market.badContact"), "video" => T("market.badVideo"), _ => T("market.badName"),
+            };
         return Page();
     }
 
@@ -68,8 +114,10 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
         {
             Existing = await stores.GetAsync(storeId, time.GetUtcNow(), ct);
             if (Existing is null || Existing.MemberId != me.MemberId) return NotFound();
+            ExistingPhotos = await stores.PhotosAsync(storeId, ct);
         }
         Sites = await sites.AllAsync(ct);
+        Categories = await catalog.AllAsync(ct);
         Meta = new PageMeta
         {
             Title = T(Existing is null ? "market.open" : "market.edit") + " | Kreyol Music",

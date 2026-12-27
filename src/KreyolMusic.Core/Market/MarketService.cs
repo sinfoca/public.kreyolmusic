@@ -7,13 +7,19 @@ public enum MarketOutcome { Ok, NotAllowed, NotFound, Invalid, TooMany }
 
 public sealed record StoreSaveResult(MarketOutcome Outcome, long? StoreId = null, string? Field = null);
 
+/// <summary>What an owner sent in the business form, as typed.</summary>
+public sealed record BusinessForm(int SiteId, int CategoryId, int? SubcategoryId, string? Name, string? Tagline,
+    string? Description, string? CountryCode, string? City, string? Address, string? ShopUrl, string? Phone,
+    string? Whatsapp, string? Email, string? BookingUrl, string? MenuUrl, byte[]? Logo, bool RemoveLogo,
+    string? VideoUrl = null);
+
 /// <summary>Store owners' and admins' actions on the marketplace, with the checks they need.</summary>
 public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeProvider time)
 {
-    /// <summary>Creates a store (storeId null) or saves one the member owns. A new store waits for approval.
-    /// Field names the first bad input: name, url, logo.</summary>
-    public async Task<StoreSaveResult> SaveAsync(Guid memberId, long? storeId, int siteId, string? name, string? tagline,
-        string? description, string? shopUrl, byte[]? logo, bool removeLogo, CancellationToken ct = default)
+    /// <summary>Creates a business (storeId null) or saves one the member owns. A new business waits for
+    /// approval. Field names the first bad input: category, name, country, url, booking, menu, phone,
+    /// whatsapp, email, contact (none given), video, logo. Contact details the category doesn't use are dropped.</summary>
+    public async Task<StoreSaveResult> SaveAsync(Guid memberId, long? storeId, BusinessForm f, CancellationToken ct = default)
     {
         var member = await fans.GetMemberByIdAsync(memberId, ct);
         if (member is null || member.Status != MemberStatus.Active) return new(MarketOutcome.NotAllowed);
@@ -21,23 +27,70 @@ public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeP
         if (storeId is null && (await stores.MineAsync(memberId, now, ct)).Count >= StoreRules.MaxStoresPerMember)
             return new(MarketOutcome.TooMany);
 
-        if (StoreRules.CleanName(name) is not { } cleanName) return new(MarketOutcome.Invalid, Field: "name");
-        if (StoreRules.CleanShopUrl(shopUrl) is not { } cleanUrl) return new(MarketOutcome.Invalid, Field: "url");
+        var category = (await stores.CategoriesAsync(ct)).FirstOrDefault(c => c.CategoryId == f.CategoryId);
+        if (category is null) return Bad("category");
+        int? subcategoryId = f.SubcategoryId is { } sid && sid > 0 ? sid : null;
+        if (subcategoryId is { } sub && category.Subcategories.All(x => x.SubcategoryId != sub)) return Bad("category");
+        if (StoreRules.CleanName(f.Name) is not { } cleanName) return Bad("name");
+        if (StoreRules.CleanCountry(f.CountryCode) is not { } country) return Bad("country");
+
+        string? website = null, booking = null, menu = null, phone = null, whatsapp = null, email = null, address = null;
+        foreach (var field in category.Fields)
+        {
+            switch (field)
+            {
+                case BusinessField.Website when Has(f.ShopUrl):
+                    if ((website = StoreRules.CleanShopUrl(f.ShopUrl)) is null) return Bad("url");
+                    break;
+                case BusinessField.Booking when Has(f.BookingUrl):
+                    if ((booking = StoreRules.CleanShopUrl(f.BookingUrl)) is null) return Bad("booking");
+                    break;
+                case BusinessField.Menu when Has(f.MenuUrl):
+                    if ((menu = StoreRules.CleanShopUrl(f.MenuUrl)) is null) return Bad("menu");
+                    break;
+                case BusinessField.Phone when Has(f.Phone):
+                    if ((phone = StoreRules.CleanPhone(f.Phone)) is null) return Bad("phone");
+                    break;
+                case BusinessField.Whatsapp when Has(f.Whatsapp):
+                    if ((whatsapp = StoreRules.CleanPhone(f.Whatsapp)) is null) return Bad("whatsapp");
+                    break;
+                case BusinessField.Email when Has(f.Email):
+                    if ((email = StoreRules.CleanEmail(f.Email)) is null) return Bad("email");
+                    break;
+                case BusinessField.Address:
+                    address = StoreRules.CleanAddress(f.Address);
+                    break;
+            }
+        }
+        if (new[] { website, booking, menu, phone, whatsapp, email, address }.All(v => v is null)) return Bad("contact");
+
+        string? video = null;
+        if (!string.IsNullOrWhiteSpace(f.VideoUrl) && (video = StoreRules.CleanVideo(f.VideoUrl)) is null) return Bad("video");
+
+        var logo = f.Logo;
         string? logoType = null;
         if (logo is { Length: > 0 })
         {
             logoType = StoreRules.SniffImage(logo);
-            if (logoType is null || logo.Length > StoreRules.MaxLogoBytes) return new(MarketOutcome.Invalid, Field: "logo");
+            if (logoType is null || logo.Length > StoreRules.MaxLogoBytes) return Bad("logo");
         }
         else logo = null;
 
-        var input = new StoreInput(Math.Max(siteId, 0), cleanName, StoreRules.CleanTagline(tagline),
-            StoreRules.CleanDescription(description), cleanUrl, logo, logoType, removeLogo && logo is null);
+        var input = new StoreInput(Math.Max(f.SiteId, 0), cleanName, StoreRules.CleanTagline(f.Tagline),
+            StoreRules.CleanDescription(f.Description), website, logo, logoType, f.RemoveLogo && logo is null)
+        {
+            CategoryId = category.CategoryId, SubcategoryId = subcategoryId, CountryCode = country,
+            City = StoreRules.CleanCity(f.City), Address = address, Phone = phone, Whatsapp = whatsapp, Email = email,
+            BookingUrl = booking, MenuUrl = menu, VideoUrl = video,
+        };
         var id = await stores.SaveAsync(storeId, memberId, input, now, ct);
         if (id is null) return new(MarketOutcome.NotFound);
         await fans.AuditAsync(new AuditEntry(storeId is null ? "store.create" : "store.update", memberId, member.Email,
             null, null, $"store:{id}"), now, ct);
         return new(MarketOutcome.Ok, id);
+
+        static StoreSaveResult Bad(string field) => new(MarketOutcome.Invalid, Field: field);
+        static bool Has(string? s) => !string.IsNullOrWhiteSpace(s);
     }
 
     public async Task<MarketOutcome> SetStatusAsync(Guid moderatorId, long storeId, string status, IPAddress? ip,

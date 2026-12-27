@@ -1,0 +1,194 @@
+using System.Net;
+
+namespace KreyolMusic.Tests.Integration;
+
+public sealed class BusinessTests : IAsyncLifetime
+{
+    private readonly KreyolWebFactory _factory = new();
+    private HttpClient _owner = null!;
+    private HttpClient _admin = null!;
+    private HttpClient _anon = null!;
+
+    public async Task InitializeAsync()
+    {
+        if (KreyolWebFactory.ConnectionString is null) return;
+        await KreyolWebFactory.ResetDatabaseAsync();
+        _owner = await Fans.SignUpAsync(_factory, "owner@example.com", "Owner");
+        _admin = await Fans.SignUpAsync(_factory, "admin@example.com", "Admin");
+        await Fans.SetRoleAsync("admin@example.com", "admin");
+        _anon = _factory.Browser();
+    }
+
+    public async Task DisposeAsync() => await _factory.DisposeAsync();
+
+    private Task<HttpResponseMessage> Save(Dictionary<string, string> form, long? id = null) =>
+        _owner.SubmitMultipartAsync(id is null ? "/en/account/stores/edit" : $"/en/account/stores/edit/{id}", form);
+
+    private static Dictionary<string, string> Restaurant(string name = "Lakay Restaurant") => new()
+    {
+        ["CategoryId"] = "2", ["SubcategoryId"] = "201", ["Name"] = name, ["CountryCode"] = "CA", ["City"] = "Montréal",
+        ["Address"] = "123 rue Saint-Denis", ["Phone"] = "+1 (514) 555-0199", ["Whatsapp"] = "+1 514 555 0199",
+        ["MenuUrl"] = "lakay.example.com/menu", ["ShopUrl"] = "", ["SiteId"] = "0", ["Tagline"] = "Haitian griot and pikliz",
+        ["Email"] = "ignored@example.com", // food & drink doesn't use email: dropped
+    };
+
+    private async Task Approve(long id) =>
+        await _admin.SubmitFormAsync("/en/account", new() { ["id"] = id.ToString(), ["status"] = "active" },
+            "/en/moderation/stores?handler=set&tab=pending");
+
+    private static async Task<string> Html(HttpClient c, string url)
+    {
+        var r = await c.GetAsync(url);
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        return await r.Content.ReadAsStringAsync();
+    }
+
+    [DbFact]
+    public async Task A_restaurant_gets_the_buttons_its_category_uses()
+    {
+        Assert.Equal("/en/account/stores", (await Save(Restaurant())).Location());
+        Assert.Equal("+15145550199", await Fans.ScalarAsync("select phone from fans.store"));
+        Assert.Equal("https://lakay.example.com/menu", await Fans.ScalarAsync("select menu_url from fans.store"));
+        Assert.Equal(DBNull.Value, await Fans.ScalarAsync("select email from fans.store"));
+        Assert.Contains("Food &amp; drink › Restaurants", await Html(_owner, "/en/account/stores"));
+        await Approve(1);
+
+        var page = await Html(_anon, "/en/marketplace/1/lakay-restaurant");
+        Assert.Contains("Montréal, Canada", page);
+        Assert.Contains("href=\"tel:&#x2B;15145550199\"", page);
+        Assert.Contains("href=\"/en/marketplace/1/go/whatsapp\"", page);
+        Assert.Contains("href=\"/en/marketplace/1/go/address\"", page);
+        Assert.Contains("href=\"/en/marketplace/1/go/menu\"", page);
+        Assert.Contains("See the menu", page);
+        Assert.DoesNotContain("/go/website", page);
+        Assert.DoesNotContain("mailto:", page);
+        Assert.Contains("href=\"/en/marketplace/food-drink/restaurants\"", page);
+
+        Assert.Equal("https://wa.me/15145550199", (await _anon.GetAsync("/en/marketplace/1/go/whatsapp")).Location());
+        Assert.StartsWith("https://www.google.com/maps/search/?api=1&query=123%20rue%20Saint-Denis",
+            (await _anon.GetAsync("/en/marketplace/1/go/address")).Location());
+        Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/en/marketplace/1/go/email")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/en/marketplace/1/go/nope")).StatusCode);
+        Assert.Equal(2L, await Fans.ScalarAsync("select count(*) from fans.store_click"));
+        Assert.Equal("whatsapp", await Fans.ScalarAsync("select action from fans.store_click order by click_id limit 1"));
+    }
+
+    [DbFact]
+    public async Task Visitors_search_and_filter_the_directory()
+    {
+        await Save(Restaurant());
+        await Save(new()
+        {
+            ["CategoryId"] = "5", ["SubcategoryId"] = "501", ["Name"] = "Hotel Jacmelien", ["CountryCode"] = "HT",
+            ["City"] = "Jacmel", ["BookingUrl"] = "https://book.example.com/jacmelien", ["SiteId"] = "1",
+        });
+        await Approve(1);
+        await Approve(2);
+
+        var all = await Html(_anon, "/en/marketplace");
+        Assert.Contains("Lakay Restaurant", all);
+        Assert.Contains("Hotel Jacmelien", all);
+        Assert.Contains("2 businesses", all);
+
+        var hotels = await Html(_anon, "/en/marketplace/hotels-travel");
+        Assert.Contains("Hotel Jacmelien", hotels);
+        Assert.DoesNotContain("Lakay Restaurant", hotels);
+        Assert.Contains("<h1 class=\"page-title\">Hotels &amp; travel</h1>", hotels);
+        Assert.Contains("href=\"/en/marketplace/hotels-travel/hotels\"", hotels);
+        Assert.Contains("Hôtels", await Html(_anon, "/fr/marketplace/hotels-travel/hotels"));
+
+        Assert.DoesNotContain("Hotel Jacmelien", await Html(_anon, "/en/marketplace?country=CA"));
+        Assert.Contains("Lakay Restaurant", await Html(_anon, "/en/marketplace?q=griot"));
+        Assert.Contains("Hotel Jacmelien", await Html(_anon, "/en/marketplace?q=jacmel"));
+        Assert.DoesNotContain("Hotel Jacmelien", await Html(_anon, "/en/marketplace?q=griot"));
+        Assert.DoesNotContain("Hotel Jacmelien", await Html(_anon, "/en/marketplace?culture=5"));
+
+        // The search form's category menu becomes the path.
+        var r = await _anon.GetAsync("/en/marketplace?q=jacmel&category=hotels-travel&country=HT");
+        Assert.Equal("/en/marketplace/hotels-travel?country=HT&q=jacmel", r.Location());
+        Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/en/marketplace/no-such-category")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/en/marketplace/hotels-travel/restaurants")).StatusCode);
+    }
+
+    [DbFact]
+    public async Task Bad_details_are_refused()
+    {
+        var f = Restaurant();
+        f["CountryCode"] = "";
+        Assert.Contains("choose the country", await (await Save(f)).Content.ReadAsStringAsync());
+        f = Restaurant(); f["CategoryId"] = "99";
+        Assert.Contains("choose a category", await (await Save(f)).Content.ReadAsStringAsync());
+        f = Restaurant(); f["SubcategoryId"] = "501"; // a hotel type under food & drink
+        Assert.Contains("choose a category", await (await Save(f)).Content.ReadAsStringAsync());
+        f = Restaurant(); f["Phone"] = "call me";
+        Assert.Contains("country code", await (await Save(f)).Content.ReadAsStringAsync());
+        f = new() { ["CategoryId"] = "3", ["Name"] = "Silent DJ", ["CountryCode"] = "US", ["Address"] = "Somewhere" };
+        Assert.Contains("at least one way", await (await Save(f)).Content.ReadAsStringAsync());
+        Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.store"));
+    }
+
+    [DbFact]
+    public async Task The_price_depends_on_category_and_country()
+    {
+        await Fans.ExecAsync("insert into fans.business_price values (2, '', 2000), (2, 'HT', 1000)");
+        await Save(Restaurant("In Canada"));
+        var f = Restaurant("In Haiti"); f["CountryCode"] = "HT";
+        await Save(f);
+        f = Restaurant("A shop"); f["CategoryId"] = "1"; f["SubcategoryId"] = ""; f["ShopUrl"] = "https://shop.example.com";
+        await Save(f);
+        Assert.Equal("2000,1000,3000", await Fans.ScalarAsync("select string_agg(monthly_price_cents::text, ',' order by store_id) from fans.store"));
+        Assert.Contains("$10 a month after the free months", await Html(_owner, "/en/account/stores"));
+    }
+
+    private static readonly byte[] Png = Convert.FromBase64String(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==");
+
+    [DbFact]
+    public async Task Owners_add_and_remove_gallery_photos()
+    {
+        var r = await _owner.SubmitMultipartAsync("/en/account/stores/edit", Restaurant(),
+            [("Photos", "a.png", Png), ("Photos", "b.png", Png)]);
+        Assert.Equal("/en/account/stores", r.Location());
+        Assert.Equal(2L, await Fans.ScalarAsync("select count(*) from fans.store_photo"));
+
+        // Waiting for approval: the owner sees the photos, the public doesn't.
+        Assert.Equal(HttpStatusCode.OK, (await _owner.GetAsync("/market/photo/1")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/market/photo/1")).StatusCode);
+        await Approve(1);
+        var page = await Html(_anon, "/en/marketplace/1/lakay-restaurant");
+        Assert.Contains("src=\"/market/photo/1\"", page);
+        Assert.Contains("src=\"/market/photo/2\"", page);
+        var img = await _anon.GetAsync("/market/photo/2");
+        Assert.Equal("image/png", img.Content.Headers.ContentType?.MediaType);
+
+        // Remove one, refuse a file that isn't an image.
+        r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", Restaurant(), [], [("RemovePhotos", "1")]);
+        Assert.Equal("/en/account/stores", r.Location());
+        Assert.Equal(1L, await Fans.ScalarAsync("select count(*) from fans.store_photo"));
+        r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", Restaurant(), [("Photos", "x.svg", "<svg/>"u8.ToArray())]);
+        Assert.Contains("PNG, JPEG or WebP image of 1 MB", await r.Content.ReadAsStringAsync());
+
+        // Ten at most.
+        var many = Enumerable.Range(0, 10).Select(i => ("Photos", $"{i}.png", Png)).ToArray();
+        r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", Restaurant(), many);
+        Assert.Contains("up to 10 photos", await r.Content.ReadAsStringAsync());
+        Assert.Equal(1L, await Fans.ScalarAsync("select count(*) from fans.store_photo"));
+    }
+
+    [DbFact]
+    public async Task A_business_shows_one_youtube_or_vimeo_video()
+    {
+        var f = Restaurant(); f["VideoUrl"] = "https://youtu.be/dQw4w9WgXcQ?si=abc";
+        await Save(f);
+        Assert.Equal("https://www.youtube.com/watch?v=dQw4w9WgXcQ", await Fans.ScalarAsync("select video_url from fans.store"));
+        await Approve(1);
+        Assert.Contains("src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\"", await Html(_anon, "/en/marketplace/1/lakay-restaurant"));
+
+        f["VideoUrl"] = "vimeo.com/76979871";
+        await Save(f, 1);
+        Assert.Contains("src=\"https://player.vimeo.com/video/76979871?dnt=1\"", await Html(_anon, "/en/marketplace/1/lakay-restaurant"));
+
+        f["VideoUrl"] = "https://example.com/video.mp4";
+        Assert.Contains("YouTube or Vimeo video link", await (await Save(f, 1)).Content.ReadAsStringAsync());
+    }
+}

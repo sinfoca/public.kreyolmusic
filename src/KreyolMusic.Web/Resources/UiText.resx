@@ -798,52 +798,52 @@
     <value>Podcast</value>
   </data>
   <data name="nav.marketplace" xml:space="preserve">
-    <value>Marketplace</value>
+    <value>Businesses</value>
   </data>
   <data name="market.title" xml:space="preserve">
-    <value>Marketplace</value>
+    <value>Business directory</value>
   </data>
   <data name="market.cultureTitle" xml:space="preserve">
-    <value>{0} — stores</value>
+    <value>{0} — businesses</value>
   </data>
   <data name="market.lead" xml:space="preserve">
-    <value>Shops from across the Kreyol world: fashion, art, music and more.</value>
+    <value>Kreyol businesses near you and around the world: shops, restaurants, music services, hotels and more.</value>
   </data>
   <data name="market.open" xml:space="preserve">
-    <value>Open your store</value>
+    <value>List your business</value>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>Free for 6 months, then $30 a month.</value>
+    <value>Free for 6 months, then a monthly fee (usually $30).</value>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>Cultures</value>
   </data>
   <data name="market.empty" xml:space="preserve">
-    <value>No stores here yet.</value>
+    <value>No business matches yet.</value>
   </data>
   <data name="market.allCultures" xml:space="preserve">
     <value>All cultures</value>
   </data>
   <data name="market.back" xml:space="preserve">
-    <value>All stores</value>
+    <value>All businesses</value>
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
-    <value>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</value>
+    <value>This business is waiting for approval. Only you and the Kreyol Music team can see it for now.</value>
   </data>
   <data name="market.notListed.active" xml:space="preserve">
-    <value>This store's free period or paid time is over, so it is hidden from the public.</value>
+    <value>This business’s free period or paid time is over, so it is hidden from the public.</value>
   </data>
   <data name="market.notListed.suspended" xml:space="preserve">
-    <value>This store is suspended and hidden from the public. Please contact us.</value>
+    <value>This business is suspended and hidden from the public. Please contact us.</value>
   </data>
   <data name="market.partner" xml:space="preserve">
-    <value>Partner store</value>
+    <value>Partner business</value>
   </data>
   <data name="market.visit" xml:space="preserve">
     <value>Visit store</value>
   </data>
   <data name="market.mine" xml:space="preserve">
-    <value>My stores</value>
+    <value>My businesses</value>
   </data>
   <data name="market.status.pending" xml:space="preserve">
     <value>Waiting for approval</value>
@@ -867,34 +867,34 @@
     <value>{0} visits sent</value>
   </data>
   <data name="market.edit" xml:space="preserve">
-    <value>Edit store</value>
+    <value>Edit business</value>
   </data>
   <data name="market.noneYet" xml:space="preserve">
-    <value>You don't have a store yet.</value>
+    <value>You haven’t listed a business yet.</value>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</value>
+    <value>Thanks! Your business will appear once an admin approves it. Your 6 free months start then.</value>
   </data>
   <data name="market.saved" xml:space="preserve">
-    <value>Your store was saved.</value>
+    <value>Your business was saved.</value>
   </data>
   <data name="market.tooMany" xml:space="preserve">
-    <value>You can have up to {0} stores.</value>
+    <value>You can list up to {0} businesses.</value>
   </data>
   <data name="market.badName" xml:space="preserve">
-    <value>Please give your store a name of 2 to 80 characters.</value>
+    <value>Please give your business a name of 2 to 80 characters.</value>
   </data>
   <data name="market.badUrl" xml:space="preserve">
-    <value>Please enter your shop's full address, starting with https://</value>
+    <value>Please enter full web addresses, starting with https://</value>
   </data>
   <data name="market.badLogo" xml:space="preserve">
     <value>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</value>
   </data>
   <data name="market.name" xml:space="preserve">
-    <value>Store name</value>
+    <value>Business name</value>
   </data>
   <data name="market.url" xml:space="preserve">
-    <value>Link to your shop</value>
+    <value>Website or online shop</value>
   </data>
   <data name="market.culture" xml:space="preserve">
     <value>Culture (optional)</value>
@@ -903,7 +903,7 @@
     <value>Short description (one line)</value>
   </data>
   <data name="market.description" xml:space="preserve">
-    <value>About your store</value>
+    <value>About your business</value>
   </data>
   <data name="market.logo" xml:space="preserve">
     <value>Logo</value>
@@ -921,7 +921,7 @@
     <value>Save</value>
   </data>
   <data name="market.moderation" xml:space="preserve">
-    <value>Stores</value>
+    <value>Businesses</value>
   </data>
   <data name="market.freeUntil" xml:space="preserve">
     <value>free until {0}</value>
@@ -972,10 +972,10 @@
     <value>Get it on</value>
   </data>
   <data name="home.market" xml:space="preserve">
-    <value>Marketplace</value>
+    <value>Business directory</value>
   </data>
   <data name="home.marketText" xml:space="preserve">
-    <value>Shop partner stores from the Kreyol world</value>
+    <value>Shops, restaurants, hotels and services from the Kreyol world</value>
   </data>
   <data name="home.join" xml:space="preserve">
     <value>Sign in or join free</value>
@@ -1060,5 +1060,143 @@
   </data>
   <data name="account.findArtists" xml:space="preserve">
     <value>Find artists</value>
+  </data>
+  <data name="market.see" xml:space="preserve">
+    <value>See details</value>
+  </data>
+  <data name="market.badCategory" xml:space="preserve">
+    <value>Please choose a category.</value>
+  </data>
+  <data name="market.badCountry" xml:space="preserve">
+    <value>Please choose the country your business is in.</value>
+  </data>
+  <data name="market.badPhone" xml:space="preserve">
+    <value>Please enter the phone number with its country code, for example +509 3412 3456.</value>
+  </data>
+  <data name="market.badEmail" xml:space="preserve">
+    <value>Please enter a valid email address.</value>
+  </data>
+  <data name="market.badContact" xml:space="preserve">
+    <value>Please give at least one way to reach your business.</value>
+  </data>
+  <data name="market.category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="market.subcategory" xml:space="preserve">
+    <value>Type (optional)</value>
+  </data>
+  <data name="market.chooseCategory" xml:space="preserve">
+    <value>Choose a category</value>
+  </data>
+  <data name="market.location" xml:space="preserve">
+    <value>Where is it?</value>
+  </data>
+  <data name="market.country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="market.city" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="market.address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="market.contact" xml:space="preserve">
+    <value>How customers reach you</value>
+  </data>
+  <data name="market.contactHint" xml:space="preserve">
+    <value>Fill in what you have. Each one becomes a button on your page; Kreyol Music doesn’t sell or book anything for you.</value>
+  </data>
+  <data name="market.phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="market.whatsapp" xml:space="preserve">
+    <value>WhatsApp number</value>
+  </data>
+  <data name="market.email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="market.booking" xml:space="preserve">
+    <value>Booking link</value>
+  </data>
+  <data name="market.menu" xml:space="preserve">
+    <value>Menu link</value>
+  </data>
+  <data name="market.search" xml:space="preserve">
+    <value>Search businesses</value>
+  </data>
+  <data name="market.searchPlaceholder" xml:space="preserve">
+    <value>Name, city…</value>
+  </data>
+  <data name="market.searchButton" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="market.allCategories" xml:space="preserve">
+    <value>All categories</value>
+  </data>
+  <data name="market.allCountries" xml:space="preserve">
+    <value>All countries</value>
+  </data>
+  <data name="market.result" xml:space="preserve">
+    <value>1 business</value>
+  </data>
+  <data name="market.results" xml:space="preserve">
+    <value>{0} businesses</value>
+  </data>
+  <data name="market.price" xml:space="preserve">
+    <value>{0} a month after the free months</value>
+  </data>
+  <data name="market.action.website" xml:space="preserve">
+    <value>Visit website</value>
+  </data>
+  <data name="market.action.booking" xml:space="preserve">
+    <value>Book now</value>
+  </data>
+  <data name="market.action.menu" xml:space="preserve">
+    <value>See the menu</value>
+  </data>
+  <data name="market.action.phone" xml:space="preserve">
+    <value>Call</value>
+  </data>
+  <data name="market.action.whatsapp" xml:space="preserve">
+    <value>WhatsApp</value>
+  </data>
+  <data name="market.action.email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="market.action.address" xml:space="preserve">
+    <value>Directions</value>
+  </data>
+  <data name="market.photos" xml:space="preserve">
+    <value>Photos</value>
+  </data>
+  <data name="market.addPhotos" xml:space="preserve">
+    <value>Add photos</value>
+  </data>
+  <data name="market.photosHint" xml:space="preserve">
+    <value>Up to {0} photos: PNG, JPEG or WebP, 1 MB or less each. You can pick several at once.</value>
+  </data>
+  <data name="market.removePhoto" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="market.badPhoto" xml:space="preserve">
+    <value>Each photo must be a PNG, JPEG or WebP image of 1 MB or less.</value>
+  </data>
+  <data name="market.tooManyPhotos" xml:space="preserve">
+    <value>A business can have up to {0} photos. Remove some first.</value>
+  </data>
+  <data name="market.descriptionHint" xml:space="preserve">
+    <value>Tell visitors what you offer, your hours and what makes you special. Leave a blank line between paragraphs.</value>
+  </data>
+  <data name="market.media" xml:space="preserve">
+    <value>Photos and video</value>
+  </data>
+  <data name="market.video" xml:space="preserve">
+    <value>Video (YouTube or Vimeo link)</value>
+  </data>
+  <data name="market.videoHint" xml:space="preserve">
+    <value>Upload your video to YouTube or Vimeo, then paste its link here. It plays on your page.</value>
+  </data>
+  <data name="market.badVideo" xml:space="preserve">
+    <value>Please paste a YouTube or Vimeo video link.</value>
   </data>
 </root>

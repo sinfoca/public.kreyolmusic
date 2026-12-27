@@ -1,40 +1,92 @@
-@page "/{lang:lang}/marketplace"
+@page "/{lang:lang}/marketplace/{category:regex(^[a-z][a-z0-9-]*$)?}/{subcategory:regex(^[a-z][a-z0-9-]*$)?}"
 @model KreyolMusic.Web.Pages.Market.IndexModel
 @using KreyolMusic.Core.Market
 @{
     var lang = Model.Lang;
+    var pages = (int)Math.Ceiling(Model.Total / (double)KreyolMusic.Web.Pages.Market.IndexModel.PageSize);
 }
 <section class="marketplace">
-    <h1 class="page-title">@(Model.Culture is null ? Model.T("market.title") : Model.T("market.cultureTitle", Model.Culture.Name))</h1>
+    <h1 class="page-title">@Model.Heading()</h1>
     <p class="lead">@Model.T("market.lead")</p>
     <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T("market.offer")</span></p>
-    <nav class="chips" aria-label="@Model.T("market.cultures")">
-        <a href="@SiteUrls.Marketplace(lang)" aria-current="@(Model.Culture is null ? "page" : null)">@Model.T("news.all")</a>
-        @foreach (var s in Model.Sites)
+
+    <form class="biz-search" method="get" action="@SiteUrls.Marketplace(lang)" role="search">
+        <label class="visually-hidden" for="biz-q">@Model.T("market.search")</label>
+        <input id="biz-q" type="search" name="q" value="@Model.Search" placeholder="@Model.T("market.searchPlaceholder")" maxlength="100" />
+        <label class="visually-hidden" for="biz-category">@Model.T("market.category")</label>
+        <select id="biz-category" name="category">
+            <option value="">@Model.T("market.allCategories")</option>
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.Slug" selected="@(Model.Category?.CategoryId == c.CategoryId)">@c.Name(lang)</option>
+            }
+        </select>
+        <label class="visually-hidden" for="biz-country">@Model.T("market.country")</label>
+        <select id="biz-country" name="country">
+            <option value="">@Model.T("market.allCountries")</option>
+            @foreach (var (code, name) in Countries.All(lang))
+            {
+                <option value="@code" selected="@(Model.Country == code)">@name</option>
+            }
+        </select>
+        @if (Model.Culture is not null) { <input type="hidden" name="culture" value="@Model.Culture.SiteId" /> }
+        <button type="submit">@Model.T("market.searchButton")</button>
+    </form>
+
+    <nav class="chips" aria-label="@Model.T("market.category")">
+        <a href="@Model.Url(category: null)" aria-current="@(Model.Category is null ? "page" : null)">@Model.T("news.all")</a>
+        @foreach (var c in Model.Categories)
         {
-            <a href="@SiteUrls.Marketplace(lang, s.SiteId)" aria-current="@(Model.Culture?.SiteId == s.SiteId ? "page" : null)">@s.Name</a>
+            <a href="@Model.Url(category: c.Slug)" aria-current="@(Model.Category?.CategoryId == c.CategoryId && Model.Subcategory is null ? "page" : null)">@c.Name(lang)</a>
         }
     </nav>
+    @if (Model.Category is { Subcategories.Count: > 0 } cat)
+    {
+        <nav class="chips sub" aria-label="@cat.Name(lang)">
+            @foreach (var s in cat.Subcategories)
+            {
+                <a href="@Model.Url(category: cat.Slug, subcategory: s.Slug)" aria-current="@(Model.Subcategory?.SubcategoryId == s.SubcategoryId ? "page" : null)">@s.Name(lang)</a>
+            }
+        </nav>
+    }
+    <nav class="chips sub" aria-label="@Model.T("market.cultures")">
+        <a href="@Model.Url(siteId: null)" aria-current="@(Model.Culture is null ? "page" : null)">@Model.T("market.allCultures")</a>
+        @foreach (var s in Model.Sites)
+        {
+            <a href="@Model.Url(siteId: s.SiteId)" aria-current="@(Model.Culture?.SiteId == s.SiteId ? "page" : null)">@s.Name</a>
+        }
+    </nav>
+
     @if (Model.Items.Count == 0)
     {
         <p class="empty">@Model.T("market.empty")</p>
     }
     else
     {
+        <p class="result-count">@(Model.Total == 1 ? Model.T("market.result") : Model.T("market.results", Model.Total))</p>
         <ul class="store-grid">
             @foreach (var s in Model.Items)
             {
+                var where = string.Join(", ", new[] { s.City, s.CountryCode is null ? null : Countries.Name(s.CountryCode, lang) }.OfType<string>());
                 <li>
                     <a href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">
                         <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 96)" />
                         <span class="who">
                             <strong>@s.Name</strong>
-                            @if (Model.CultureName(s.SiteId) is { } c) { <span class="store-culture">@c</span> }
+                            <span class="store-culture">@(Model.SubcategoryName(s.SubcategoryId) ?? Model.CategoryName(s.CategoryId))</span>
+                            @if (where.Length > 0) { <span class="biz-where">@where</span> }
                             @if (s.Tagline is not null) { <span class="tagline">@s.Tagline</span> }
                         </span>
                     </a>
                 </li>
             }
         </ul>
+        @if (pages > 1)
+        {
+            <nav class="pager" aria-label="@Model.T("news.pages")">
+                @if (Model.PageNumber > 1) { <a rel="prev" href="@Model.Url(Model.PageNumber - 1)">← @Model.T("news.newer")</a> }
+                @if (Model.PageNumber < pages) { <a rel="next" href="@Model.Url(Model.PageNumber + 1)">@Model.T("news.older") →</a> }
+            </nav>
+        }
     }
 </section>

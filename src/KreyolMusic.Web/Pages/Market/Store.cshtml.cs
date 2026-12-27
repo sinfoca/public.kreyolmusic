@@ -6,10 +6,17 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Market;
 
-/// <summary>/{lang}/marketplace/{id}/{slug}: one store. The public sees it only while it is listed;
+/// <summary>/{lang}/marketplace/{id}/{slug}: one business, with the contact buttons its category uses. The public sees it only while it is listed;
 /// its owner and admins always can (with a note saying why it isn't public).</summary>
-public sealed class StoreModel(IStoreRepository stores, SiteRegistry sites, CurrentFan current, TimeProvider time) : SitePageModel
+public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog, SiteRegistry sites, CurrentFan current,
+    TimeProvider time) : SitePageModel
 {
+    public BusinessCategory? Category { get; private set; }
+    public BusinessSubcategory? Subcategory { get; private set; }
+
+    /// <summary>The contact buttons to show, in the category's order: the details it uses that are filled in.</summary>
+    public IReadOnlyList<string> Actions { get; private set; } = [];
+    public IReadOnlyList<StorePhoto> Photos { get; private set; } = [];
     public Store Store { get; private set; } = null!;
     public Site? Culture { get; private set; }
     public bool IsOwnerView { get; private set; }
@@ -30,10 +37,14 @@ public sealed class StoreModel(IStoreRepository stores, SiteRegistry sites, Curr
 
         Store = store;
         Culture = store.SiteId > 0 ? await sites.FindAsync(store.SiteId, ct) : null;
+        Category = (await catalog.AllAsync(ct)).FirstOrDefault(c => c.CategoryId == store.CategoryId);
+        Subcategory = Category?.Subcategories.FirstOrDefault(x => x.SubcategoryId == store.SubcategoryId);
+        Actions = (Category?.Fields ?? [BusinessField.Website]).Where(f => !string.IsNullOrEmpty(store.Field(f))).ToArray();
+        Photos = await stores.PhotosAsync(store.StoreId, ct);
         Paragraphs = (store.Description ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         var meta = new PageMeta
         {
-            Title = $"{store.Name} | {T("market.title")} | Kreyol Music",
+            Title = $"{store.Name} | {Subcategory?.Name(Lang) ?? Category?.Name(Lang) ?? T("market.title")} | Kreyol Music",
             Description = store.Tagline ?? T("market.lead"),
             CanonicalPath = SiteUrls.Store(Lang, store.StoreId, expected),
             NoIndex = IsOwnerView,

@@ -1062,68 +1062,68 @@
     <comment>Podcast</comment>
   </data>
   <data name="nav.marketplace" xml:space="preserve">
-    <value>商城</value>
-    <comment>Marketplace</comment>
+    <value>商家</value>
+    <comment>Businesses</comment>
   </data>
   <data name="market.title" xml:space="preserve">
-    <value>合作商店</value>
-    <comment>Marketplace</comment>
+    <value>商家名录</value>
+    <comment>Business directory</comment>
   </data>
   <data name="market.cultureTitle" xml:space="preserve">
-    <value>{0} — 商店</value>
-    <comment>{0} — stores</comment>
+    <value>{0} — 商家</value>
+    <comment>{0} — businesses</comment>
   </data>
   <data name="market.lead" xml:space="preserve">
-    <value>来自克里奥尔世界各地的商店：时尚、艺术、音乐等等。</value>
-    <comment>Shops from across the Kreyol world: fashion, art, music and more.</comment>
+    <value>你身边和世界各地的克里奥尔商家：商店、餐厅、音乐服务、酒店等。</value>
+    <comment>Kreyol businesses near you and around the world: shops, restaurants, music services, hotels and more.</comment>
   </data>
   <data name="market.open" xml:space="preserve">
-    <value>开设你的商店</value>
-    <comment>Open your store</comment>
+    <value>登记你的商家</value>
+    <comment>List your business</comment>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>前 6 个月免费，之后每月 30 美元。</value>
-    <comment>Free for 6 months, then $30 a month.</comment>
+    <value>前 6 个月免费，之后按月收费（通常为 30 美元）。</value>
+    <comment>Free for 6 months, then a monthly fee (usually $30).</comment>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>文化</value>
     <comment>Cultures</comment>
   </data>
   <data name="market.empty" xml:space="preserve">
-    <value>这里暂无商店。</value>
-    <comment>No stores here yet.</comment>
+    <value>暂时没有符合的商家。</value>
+    <comment>No business matches yet.</comment>
   </data>
   <data name="market.allCultures" xml:space="preserve">
     <value>全部文化</value>
     <comment>All cultures</comment>
   </data>
   <data name="market.back" xml:space="preserve">
-    <value>全部商店</value>
-    <comment>All stores</comment>
+    <value>全部商家</value>
+    <comment>All businesses</comment>
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
-    <value>此商店正在等待审核。目前只有你和 Kreyol Music 团队可以看到。</value>
-    <comment>This store is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
+    <value>此商家正在等待审核，目前只有你和 Kreyol Music 团队可以看到。</value>
+    <comment>This business is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
   </data>
   <data name="market.notListed.active" xml:space="preserve">
-    <value>此商店的免费期或付费期已结束，因此对公众隐藏。</value>
-    <comment>This store's free period or paid time is over, so it is hidden from the public.</comment>
+    <value>此商家的免费期或付费期已结束，因此对公众隐藏。</value>
+    <comment>This business’s free period or paid time is over, so it is hidden from the public.</comment>
   </data>
   <data name="market.notListed.suspended" xml:space="preserve">
-    <value>此商店已被暂停并对公众隐藏。请联系我们。</value>
-    <comment>This store is suspended and hidden from the public. Please contact us.</comment>
+    <value>此商家已被暂停并对公众隐藏，请联系我们。</value>
+    <comment>This business is suspended and hidden from the public. Please contact us.</comment>
   </data>
   <data name="market.partner" xml:space="preserve">
-    <value>合作商店</value>
-    <comment>Partner store</comment>
+    <value>合作商家</value>
+    <comment>Partner business</comment>
   </data>
   <data name="market.visit" xml:space="preserve">
     <value>访问商店</value>
     <comment>Visit store</comment>
   </data>
   <data name="market.mine" xml:space="preserve">
-    <value>我的商店</value>
-    <comment>My stores</comment>
+    <value>我的商家</value>
+    <comment>My businesses</comment>
   </data>
   <data name="market.status.pending" xml:space="preserve">
     <value>等待审核</value>
@@ -1154,44 +1154,44 @@
     <comment>{0} visits sent</comment>
   </data>
   <data name="market.edit" xml:space="preserve">
-    <value>编辑商店</value>
-    <comment>Edit store</comment>
+    <value>编辑商家</value>
+    <comment>Edit business</comment>
   </data>
   <data name="market.noneYet" xml:space="preserve">
-    <value>你还没有商店。</value>
-    <comment>You don't have a store yet.</comment>
+    <value>你还没有登记任何商家。</value>
+    <comment>You haven’t listed a business yet.</comment>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>谢谢！管理员审核通过后，你的商店就会显示，6 个月免费期也从那时开始。</value>
-    <comment>Thanks! Your store will appear once an admin approves it. Your 6 free months start then.</comment>
+    <value>谢谢！管理员批准后你的商家就会显示，6 个月免费期从那时开始。</value>
+    <comment>Thanks! Your business will appear once an admin approves it. Your 6 free months start then.</comment>
   </data>
   <data name="market.saved" xml:space="preserve">
-    <value>你的商店已保存。</value>
-    <comment>Your store was saved.</comment>
+    <value>你的商家信息已保存。</value>
+    <comment>Your business was saved.</comment>
   </data>
   <data name="market.tooMany" xml:space="preserve">
-    <value>你最多可以拥有 {0} 家商店。</value>
-    <comment>You can have up to {0} stores.</comment>
+    <value>你最多可以登记 {0} 家商家。</value>
+    <comment>You can list up to {0} businesses.</comment>
   </data>
   <data name="market.badName" xml:space="preserve">
-    <value>请为商店填写 2 到 80 个字符的名称。</value>
-    <comment>Please give your store a name of 2 to 80 characters.</comment>
+    <value>请为商家填写 2 到 80 个字符的名称。</value>
+    <comment>Please give your business a name of 2 to 80 characters.</comment>
   </data>
   <data name="market.badUrl" xml:space="preserve">
-    <value>请输入商店的完整网址，以 https:// 开头。</value>
-    <comment>Please enter your shop's full address, starting with https://</comment>
+    <value>请输入以 https:// 开头的完整网址</value>
+    <comment>Please enter full web addresses, starting with https://</comment>
   </data>
   <data name="market.badLogo" xml:space="preserve">
     <value>标志必须是 500 KB 以内的 PNG、JPEG 或 WebP 图片。</value>
     <comment>The logo must be a PNG, JPEG or WebP image of 500 KB or less.</comment>
   </data>
   <data name="market.name" xml:space="preserve">
-    <value>商店名称</value>
-    <comment>Store name</comment>
+    <value>商家名称</value>
+    <comment>Business name</comment>
   </data>
   <data name="market.url" xml:space="preserve">
-    <value>商店链接</value>
-    <comment>Link to your shop</comment>
+    <value>网站或网店</value>
+    <comment>Website or online shop</comment>
   </data>
   <data name="market.culture" xml:space="preserve">
     <value>文化（可选）</value>
@@ -1202,8 +1202,8 @@
     <comment>Short description (one line)</comment>
   </data>
   <data name="market.description" xml:space="preserve">
-    <value>关于你的商店</value>
-    <comment>About your store</comment>
+    <value>商家介绍</value>
+    <comment>About your business</comment>
   </data>
   <data name="market.logo" xml:space="preserve">
     <value>标志</value>
@@ -1226,8 +1226,8 @@
     <comment>Save</comment>
   </data>
   <data name="market.moderation" xml:space="preserve">
-    <value>商店</value>
-    <comment>Stores</comment>
+    <value>商家</value>
+    <comment>Businesses</comment>
   </data>
   <data name="market.freeUntil" xml:space="preserve">
     <value>免费至 {0}</value>
@@ -1294,12 +1294,12 @@
     <comment>Get it on</comment>
   </data>
   <data name="home.market" xml:space="preserve">
-    <value>市集</value>
-    <comment>Marketplace</comment>
+    <value>商家名录</value>
+    <comment>Business directory</comment>
   </data>
   <data name="home.marketText" xml:space="preserve">
-    <value>来自克里奥尔世界的合作商店</value>
-    <comment>Shop partner stores from the Kreyol world</comment>
+    <value>来自克里奥尔世界的商店、餐厅、酒店与服务</value>
+    <comment>Shops, restaurants, hotels and services from the Kreyol world</comment>
   </data>
   <data name="home.join" xml:space="preserve">
     <value>登录或免费加入</value>
@@ -1412,5 +1412,189 @@
   <data name="account.findArtists" xml:space="preserve">
     <value>寻找艺人</value>
     <comment>Find artists</comment>
+  </data>
+  <data name="market.see" xml:space="preserve">
+    <value>查看详情</value>
+    <comment>See details</comment>
+  </data>
+  <data name="market.badCategory" xml:space="preserve">
+    <value>请选择一个类别。</value>
+    <comment>Please choose a category.</comment>
+  </data>
+  <data name="market.badCountry" xml:space="preserve">
+    <value>请选择商家所在的国家。</value>
+    <comment>Please choose the country your business is in.</comment>
+  </data>
+  <data name="market.badPhone" xml:space="preserve">
+    <value>请输入带国家代码的电话号码，例如 +509 3412 3456。</value>
+    <comment>Please enter the phone number with its country code, for example +509 3412 3456.</comment>
+  </data>
+  <data name="market.badEmail" xml:space="preserve">
+    <value>请输入有效的电子邮箱。</value>
+    <comment>Please enter a valid email address.</comment>
+  </data>
+  <data name="market.badContact" xml:space="preserve">
+    <value>请至少填写一种联系商家的方式。</value>
+    <comment>Please give at least one way to reach your business.</comment>
+  </data>
+  <data name="market.category" xml:space="preserve">
+    <value>类别</value>
+    <comment>Category</comment>
+  </data>
+  <data name="market.subcategory" xml:space="preserve">
+    <value>类型（可选）</value>
+    <comment>Type (optional)</comment>
+  </data>
+  <data name="market.chooseCategory" xml:space="preserve">
+    <value>选择类别</value>
+    <comment>Choose a category</comment>
+  </data>
+  <data name="market.location" xml:space="preserve">
+    <value>位置</value>
+    <comment>Where is it?</comment>
+  </data>
+  <data name="market.country" xml:space="preserve">
+    <value>国家</value>
+    <comment>Country</comment>
+  </data>
+  <data name="market.city" xml:space="preserve">
+    <value>城市</value>
+    <comment>City</comment>
+  </data>
+  <data name="market.address" xml:space="preserve">
+    <value>地址</value>
+    <comment>Address</comment>
+  </data>
+  <data name="market.contact" xml:space="preserve">
+    <value>顾客如何联系你</value>
+    <comment>How customers reach you</comment>
+  </data>
+  <data name="market.contactHint" xml:space="preserve">
+    <value>填写你有的联系方式，每一项都会成为你页面上的按钮；Kreyol Music 不代你销售或预订。</value>
+    <comment>Fill in what you have. Each one becomes a button on your page; Kreyol Music doesn’t sell or book anything for you.</comment>
+  </data>
+  <data name="market.phone" xml:space="preserve">
+    <value>电话</value>
+    <comment>Phone</comment>
+  </data>
+  <data name="market.whatsapp" xml:space="preserve">
+    <value>WhatsApp 号码</value>
+    <comment>WhatsApp number</comment>
+  </data>
+  <data name="market.email" xml:space="preserve">
+    <value>电子邮箱</value>
+    <comment>Email</comment>
+  </data>
+  <data name="market.booking" xml:space="preserve">
+    <value>预订链接</value>
+    <comment>Booking link</comment>
+  </data>
+  <data name="market.menu" xml:space="preserve">
+    <value>菜单链接</value>
+    <comment>Menu link</comment>
+  </data>
+  <data name="market.search" xml:space="preserve">
+    <value>搜索商家</value>
+    <comment>Search businesses</comment>
+  </data>
+  <data name="market.searchPlaceholder" xml:space="preserve">
+    <value>名称、城市…</value>
+    <comment>Name, city…</comment>
+  </data>
+  <data name="market.searchButton" xml:space="preserve">
+    <value>搜索</value>
+    <comment>Search</comment>
+  </data>
+  <data name="market.allCategories" xml:space="preserve">
+    <value>全部类别</value>
+    <comment>All categories</comment>
+  </data>
+  <data name="market.allCountries" xml:space="preserve">
+    <value>全部国家</value>
+    <comment>All countries</comment>
+  </data>
+  <data name="market.result" xml:space="preserve">
+    <value>1 家商家</value>
+    <comment>1 business</comment>
+  </data>
+  <data name="market.results" xml:space="preserve">
+    <value>{0} 家商家</value>
+    <comment>{0} businesses</comment>
+  </data>
+  <data name="market.price" xml:space="preserve">
+    <value>免费期后每月 {0}</value>
+    <comment>{0} a month after the free months</comment>
+  </data>
+  <data name="market.action.website" xml:space="preserve">
+    <value>访问网站</value>
+    <comment>Visit website</comment>
+  </data>
+  <data name="market.action.booking" xml:space="preserve">
+    <value>立即预订</value>
+    <comment>Book now</comment>
+  </data>
+  <data name="market.action.menu" xml:space="preserve">
+    <value>查看菜单</value>
+    <comment>See the menu</comment>
+  </data>
+  <data name="market.action.phone" xml:space="preserve">
+    <value>致电</value>
+    <comment>Call</comment>
+  </data>
+  <data name="market.action.whatsapp" xml:space="preserve">
+    <value>WhatsApp</value>
+    <comment>WhatsApp</comment>
+  </data>
+  <data name="market.action.email" xml:space="preserve">
+    <value>发邮件</value>
+    <comment>Email</comment>
+  </data>
+  <data name="market.action.address" xml:space="preserve">
+    <value>路线</value>
+    <comment>Directions</comment>
+  </data>
+  <data name="market.photos" xml:space="preserve">
+    <value>照片</value>
+    <comment>Photos</comment>
+  </data>
+  <data name="market.addPhotos" xml:space="preserve">
+    <value>添加照片</value>
+    <comment>Add photos</comment>
+  </data>
+  <data name="market.photosHint" xml:space="preserve">
+    <value>最多 {0} 张照片：PNG、JPEG 或 WebP，每张不超过 1 MB，可一次选择多张。</value>
+    <comment>Up to {0} photos: PNG, JPEG or WebP, 1 MB or less each. You can pick several at once.</comment>
+  </data>
+  <data name="market.removePhoto" xml:space="preserve">
+    <value>删除</value>
+    <comment>Remove</comment>
+  </data>
+  <data name="market.badPhoto" xml:space="preserve">
+    <value>每张照片须为 PNG、JPEG 或 WebP 格式，且不超过 1 MB。</value>
+    <comment>Each photo must be a PNG, JPEG or WebP image of 1 MB or less.</comment>
+  </data>
+  <data name="market.tooManyPhotos" xml:space="preserve">
+    <value>每个商家最多 {0} 张照片，请先删除一些。</value>
+    <comment>A business can have up to {0} photos. Remove some first.</comment>
+  </data>
+  <data name="market.descriptionHint" xml:space="preserve">
+    <value>介绍你提供的服务、营业时间和特色，段落之间空一行。</value>
+    <comment>Tell visitors what you offer, your hours and what makes you special. Leave a blank line between paragraphs.</comment>
+  </data>
+  <data name="market.media" xml:space="preserve">
+    <value>照片与视频</value>
+    <comment>Photos and video</comment>
+  </data>
+  <data name="market.video" xml:space="preserve">
+    <value>视频（YouTube 或 Vimeo 链接）</value>
+    <comment>Video (YouTube or Vimeo link)</comment>
+  </data>
+  <data name="market.videoHint" xml:space="preserve">
+    <value>先将视频上传到 YouTube 或 Vimeo，再把链接粘贴到这里，即可在你的页面播放。</value>
+    <comment>Upload your video to YouTube or Vimeo, then paste its link here. It plays on your page.</comment>
+  </data>
+  <data name="market.badVideo" xml:space="preserve">
+    <value>请粘贴 YouTube 或 Vimeo 视频链接。</value>
+    <comment>Please paste a YouTube or Vimeo video link.</comment>
   </data>
 </root>

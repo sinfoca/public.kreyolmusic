@@ -9,8 +9,10 @@ namespace KreyolMusic.Web.Pages.Market;
 
 /// <summary>/{lang}/account/stores: the signed-in member's stores, with their status, free period and visits.</summary>
 [Authorize]
-public sealed class MineModel(IStoreRepository stores, SiteRegistry sites, CurrentFan current, TimeProvider time) : SitePageModel
+public sealed class MineModel(IStoreRepository stores, SiteRegistry sites, CurrentFan current, TimeProvider time,
+    BusinessCatalog catalog) : SitePageModel
 {
+    public IReadOnlyList<BusinessCategory> Categories { get; private set; } = [];
     public IReadOnlyList<Store> Items { get; private set; } = [];
     public IReadOnlyList<Site> Sites { get; private set; } = [];
     public DateTimeOffset Now { get; private set; }
@@ -24,10 +26,18 @@ public sealed class MineModel(IStoreRepository stores, SiteRegistry sites, Curre
         Now = time.GetUtcNow();
         Items = await stores.MineAsync(me.MemberId, Now, ct);
         Sites = await sites.AllAsync(ct);
+        Categories = await catalog.AllAsync(ct);
         Flash = TempData["market.flash"] as string;
         Meta = new PageMeta { Title = T("market.mine") + " | Kreyol Music", CanonicalPath = SiteUrls.MyStores(Lang), NoIndex = true };
         return Page();
     }
+
+    public string CategoryName(int? categoryId, int? subcategoryId) =>
+        BusinessText.CategoryName(Categories, Lang, categoryId, subcategoryId);
+
+    public string Where(Store s) => BusinessText.Where(Lang, s.City, s.CountryCode) is { Length: > 0 } w ? w : "—";
+
+    public string Money(int cents) => BusinessText.Money(cents, Lang);
 
     public string CultureName(int siteId) => siteId == 0 ? T("market.allCultures") : Sites.FirstOrDefault(s => s.SiteId == siteId)?.Name ?? "—";
 }
