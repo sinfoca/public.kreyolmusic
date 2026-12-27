@@ -4,6 +4,9 @@ public interface IStoreRepository
 {
     /// <summary>Listed businesses matching the query, newest first.</summary>
     Task<StorePage> SearchAsync(BusinessQuery query, DateTimeOffset now, CancellationToken ct = default);
+    /// <summary>Cities with listed businesses in a country (and culture), by name.</summary>
+    Task<IReadOnlyList<BusinessCity>> CitiesAsync(string countryCode, int? siteId, DateTimeOffset now, CancellationToken ct = default);
+
     Task<StoreCard?> FeaturedAsync(int? siteId, DateTimeOffset now, CancellationToken ct = default);
     Task<Store?> GetAsync(long storeId, DateTimeOffset now, CancellationToken ct = default);
     Task<IReadOnlyList<Store>> MineAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default);

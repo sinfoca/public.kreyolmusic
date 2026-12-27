@@ -95,12 +95,13 @@ public static class SiteUrls
     /// <summary>The directory for one category or subcategory: /{lang}/marketplace/{category}[/{subcategory}],
     /// with optional culture, country and words (?culture=, ?country=, ?q=).</summary>
     public static string MarketCategory(string lang, string? category, string? subcategory = null, int? siteId = null,
-        string? country = null, string? search = null)
+        string? country = null, string? search = null, string? city = null)
     {
         var path = $"/{lang}/marketplace" + (category is null ? "" : $"/{category}" + (subcategory is null ? "" : $"/{subcategory}"));
         var q = new List<string>();
         if (siteId is > 0) q.Add($"culture={siteId}");
         if (!string.IsNullOrEmpty(country)) q.Add($"country={country}");
+        if (!string.IsNullOrEmpty(country) && !string.IsNullOrWhiteSpace(city)) q.Add($"city={Uri.EscapeDataString(city.Trim())}");
         if (!string.IsNullOrWhiteSpace(search)) q.Add($"q={Uri.EscapeDataString(search.Trim())}");
         return q.Count == 0 ? path : path + "?" + string.Join("&", q);
     }

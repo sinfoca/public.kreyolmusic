@@ -1597,4 +1597,8 @@
     <value>Tanpri kole yon lyen videyo YouTube oswa Vimeo.</value>
     <comment>Please paste a YouTube or Vimeo video link.</comment>
   </data>
+  <data name="market.allCities" xml:space="preserve">
+    <value>Tout vil yo</value>
+    <comment>All cities</comment>
+  </data>
 </root>

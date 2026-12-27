@@ -1597,4 +1597,8 @@
     <value>Cole um link de vídeo do YouTube ou Vimeo.</value>
     <comment>Please paste a YouTube or Vimeo video link.</comment>
   </data>
+  <data name="market.allCities" xml:space="preserve">
+    <value>Todas as cidades</value>
+    <comment>All cities</comment>
+  </data>
 </root>

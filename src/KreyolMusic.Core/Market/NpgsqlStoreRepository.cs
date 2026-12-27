@@ -11,12 +11,24 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
 {
     public async Task<StorePage> SearchAsync(BusinessQuery q, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = Call(db, "fans.fn_public_market_business_search", P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
+        await using var cmd = Call(db, "fans.fn_public_market_business_search_city", P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
             P("p_category_id", NpgsqlDbType.Integer, q.CategoryId), P("p_subcategory_id", NpgsqlDbType.Integer, q.SubcategoryId),
-            P("p_country_code", NpgsqlDbType.Text, q.CountryCode), P("p_pattern", NewsTaxonomy.LikePattern(q.Search)),
+            P("p_country_code", NpgsqlDbType.Text, q.CountryCode), P("p_city", NpgsqlDbType.Text, q.City),
+            P("p_pattern", NewsTaxonomy.LikePattern(q.Search)),
             P("p_now", now), P("p_limit", q.Limit), P("p_offset", q.Offset));
         var (items, total) = await CardsAsync(cmd, ct);
         return new StorePage(items, total);
+    }
+
+    public async Task<IReadOnlyList<BusinessCity>> CitiesAsync(string countryCode, int? siteId, DateTimeOffset now,
+        CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_market_city_list", P("p_country_code", countryCode),
+            P("p_site_id", NpgsqlDbType.Integer, siteId), P("p_now", now));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<BusinessCity>();
+        while (await r.ReadAsync(ct)) list.Add(new BusinessCity(r.GetString(0), r.GetInt64(1)));
+        return list;
     }
 
     public async Task<StoreCard?> FeaturedAsync(int? siteId, DateTimeOffset now, CancellationToken ct = default)

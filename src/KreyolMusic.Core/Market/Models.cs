@@ -17,7 +17,10 @@ public sealed record StorePage(IReadOnlyList<StoreCard> Items, long Total);
 
 /// <summary>What a visitor searched the directory for. Every part is optional.</summary>
 public sealed record BusinessQuery(int? SiteId = null, int? CategoryId = null, int? SubcategoryId = null,
-    string? CountryCode = null, string? Search = null, int Limit = 48, int Offset = 0);
+    string? CountryCode = null, string? Search = null, int Limit = 48, int Offset = 0, string? City = null);
+
+/// <summary>A city with listed businesses, for the directory's City menu.</summary>
+public sealed record BusinessCity(string Name, long Count);
 
 /// <summary>Everything about one store, for its page, its owner and the admins.</summary>
 public sealed record Store
