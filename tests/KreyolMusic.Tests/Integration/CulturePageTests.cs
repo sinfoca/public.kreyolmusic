@@ -74,6 +74,25 @@ public sealed class CulturePageTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task A_culture_home_is_a_dashboard_of_everything_for_that_culture()
+    {
+        var home = await Html("/1/en");
+        foreach (var h in new[] { "Latest stories", "Upcoming and happening now", "Business directory", "Explore other cultures" })
+            Assert.Contains($">{h}</h2>", home);
+        Assert.Contains("class=\"culture-hero", home);
+        Assert.Contains("class=\"culture-figures\"", home);
+        Assert.Contains("class=\"culture-lead\"", home);
+        foreach (var link in new[] { "/1/en/news", "/1/en/events", "/1/en/artists", "/1/en/shows", "/1/en/businesses", "/en/cultures" })
+            Assert.Contains($"href=\"{link}\"", home);
+        // The culture menu now reaches every section of the culture.
+        foreach (var item in new[] { "News", "Events", "Artists", "Shows", "Businesses" })
+            Assert.Contains($">{item}</a>", home);
+        // No business yet: an invitation to list one instead of an empty block.
+        Assert.Contains("No businesses from Haiti are listed yet.", home);
+        Assert.Contains("Découvrir d’autres cultures", await Html("/1/fr"));
+    }
+
+    [DbFact]
     public async Task Every_page_inside_a_culture_shows_the_culture_menu()
     {
         var home = await Html("/1/en");

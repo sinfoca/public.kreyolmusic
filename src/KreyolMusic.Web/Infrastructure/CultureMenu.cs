@@ -16,6 +16,9 @@ public static class CultureMenu
     [
         new("culture.menu.home", "", SiteUrls.CultureHome),
         new("nav.news", "news", (siteId, lang) => SiteUrls.NewsList(lang, siteId)),
+        new("nav.events", "events", (siteId, lang) => SiteUrls.Events(lang, siteId)),
+        new("nav.artists", "artists", (siteId, lang) => SiteUrls.Artists(lang, siteId)),
+        new("nav.shows", "shows", (siteId, lang) => SiteUrls.Shows(lang, siteId)),
         new("nav.marketplace", "businesses", (siteId, lang) => SiteUrls.Marketplace(lang, siteId)),
     ];
 
