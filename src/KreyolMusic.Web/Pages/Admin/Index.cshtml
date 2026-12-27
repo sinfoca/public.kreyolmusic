@@ -15,6 +15,13 @@
     </div>
 </header>
 
+@if (Model.Problems.Count > 0)
+{
+    <div class="admin-flash error" role="alert">
+        <p>Some parts of the dashboard could not be loaded:</p>
+        <ul>@foreach (var p in Model.Problems) { <li>@p</li> }</ul>
+    </div>
+}
 @if (!Model.Admin.IsOwner && Model.Admin.Sections.Count == 0)
 {
     <p class="admin-empty">You don't have any sections yet. Ask an owner to give you access on the Admins page.</p>

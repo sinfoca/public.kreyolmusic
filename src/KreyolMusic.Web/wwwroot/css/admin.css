@@ -183,3 +183,4 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .dash-list.ranked { list-style: decimal inside; }
 .dash-list.ranked li { display: list-item; }
 .dash-list.ranked li .meta { display: block; }
+.admin-flash.error { background: #fde8e8; color: var(--danger); } .admin-flash.error p, .admin-flash.error ul { margin: 0; }
