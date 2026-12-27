@@ -68,3 +68,9 @@ public sealed record AuditEntry(string Event, Guid? MemberId, string? Email, IPA
 /// <summary>The two cookies a signed-in fan carries.</summary>
 public sealed record FanTokens(string AccessToken, DateTimeOffset AccessExpiresAt, string RefreshToken,
     DateTimeOffset RefreshExpiresAt);
+
+/// <summary>Where a fan lives and their time zone (IANA name); any part may be missing.</summary>
+public sealed record MemberLocation(string? CountryCode, string? Region, string? City, string? TimeZone)
+{
+    public static readonly MemberLocation None = new(null, null, null, null);
+}

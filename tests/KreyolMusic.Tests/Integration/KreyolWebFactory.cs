@@ -112,6 +112,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "006_business.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "007_business_city.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "008_business_map.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "009_member_location.sql")),
             "truncate fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);

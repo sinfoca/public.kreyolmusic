@@ -84,6 +84,23 @@ public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
+    public async Task<MemberLocation> GetLocationAsync(Guid memberId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_location", P("p_member_id", memberId));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return MemberLocation.None;
+        string? S(int i) => r.IsDBNull(i) ? null : r.GetString(i);
+        return new MemberLocation(S(0), S(1), S(2), S(3));
+    }
+
+    public async Task SaveLocationAsync(Guid memberId, MemberLocation l, DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_location_save", P("p_member_id", memberId),
+            P("p_country_code", NpgsqlDbType.Text, l.CountryCode), P("p_region", NpgsqlDbType.Text, l.Region),
+            P("p_city", NpgsqlDbType.Text, l.City), P("p_time_zone", NpgsqlDbType.Text, l.TimeZone), P("p_now", now));
+        await cmd.ExecuteNonQueryAsync(ct);
+    }
+
     public async Task CompleteProfileAsync(Guid memberId, string displayName, string lang, int? siteId,
         DateTimeOffset now, CancellationToken ct = default)
     {

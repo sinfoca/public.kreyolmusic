@@ -1633,4 +1633,24 @@
     <value>Otra (escríbala)…</value>
     <comment>Other (type it)…</comment>
   </data>
+  <data name="join.where" xml:space="preserve">
+    <value>Dónde vive (opcional)</value>
+    <comment>Where you live (optional)</comment>
+  </data>
+  <data name="join.region" xml:space="preserve">
+    <value>Estado / provincia</value>
+    <comment>State / province</comment>
+  </data>
+  <data name="join.timeZone" xml:space="preserve">
+    <value>Zona horaria</value>
+    <comment>Time zone</comment>
+  </data>
+  <data name="account.location" xml:space="preserve">
+    <value>Vive en</value>
+    <comment>Lives in</comment>
+  </data>
+  <data name="account.timeZone" xml:space="preserve">
+    <value>Zona horaria</value>
+    <comment>Time zone</comment>
+  </data>
 </root>

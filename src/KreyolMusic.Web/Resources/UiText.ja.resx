@@ -1633,4 +1633,24 @@
     <value>その他（入力）…</value>
     <comment>Other (type it)…</comment>
   </data>
+  <data name="join.where" xml:space="preserve">
+    <value>お住まい（任意）</value>
+    <comment>Where you live (optional)</comment>
+  </data>
+  <data name="join.region" xml:space="preserve">
+    <value>州 / 県</value>
+    <comment>State / province</comment>
+  </data>
+  <data name="join.timeZone" xml:space="preserve">
+    <value>タイムゾーン</value>
+    <comment>Time zone</comment>
+  </data>
+  <data name="account.location" xml:space="preserve">
+    <value>お住まい</value>
+    <comment>Lives in</comment>
+  </data>
+  <data name="account.timeZone" xml:space="preserve">
+    <value>タイムゾーン</value>
+    <comment>Time zone</comment>
+  </data>
 </root>

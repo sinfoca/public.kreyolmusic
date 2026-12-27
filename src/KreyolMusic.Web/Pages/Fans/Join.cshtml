@@ -1,7 +1,11 @@
 @page "/{lang:lang}/join"
 @model KreyolMusic.Web.Pages.Fans.JoinModel
+@using KreyolMusic.Core.Market
+@{
+    var lang = Model.Lang;
+}
 <section class="auth">
-    <h1 class="page-title">@Model.T("join.title")</h1>
+    <h1 class="page-title">@Model.T(Model.TermsAccepted ? "account.edit" : "join.title")</h1>
     @if (Model.Error is not null)
     {
         <p class="error" role="alert">@Model.Error</p>
@@ -27,10 +31,70 @@
             }
         </select>
 
-        <label class="check">
-            <input type="checkbox" name="AcceptTerms" value="true" required />
-            <span>@Model.T("join.terms")</span>
-        </label>
+        <fieldset class="biz-group profile-place">
+            <legend>@Model.T("join.where")</legend>
+            <label for="country">@Model.T("market.country")</label>
+            <select id="country" name="CountryCode">
+                <option value="">—</option>
+                @foreach (var (code, name) in Countries.All(lang))
+                {
+                    <option value="@code" selected="@(code == Model.CountryCode)">@name</option>
+                }
+            </select>
+
+            <div id="region-row">
+                <label for="region">@Model.T("join.region")</label>
+                <select id="region" name="Region">
+                    <option value="">—</option>
+                    @foreach (var (code, regions) in Regions.All())
+                    {
+                        <optgroup label="@Countries.Name(code, lang)" data-country="@code">
+                            @foreach (var r in regions)
+                            {
+                                <option value="@r" selected="@(code == Model.CountryCode && r == Model.Region)">@r</option>
+                            }
+                        </optgroup>
+                    }
+                </select>
+            </div>
+
+            <label for="city">@Model.T("market.city")</label>
+            <input id="city" name="City" type="text" maxlength="80" value="@Model.City" autocomplete="address-level2"
+                   data-other="@Model.T("market.otherCity")" data-label="@Model.T("market.city")"
+                   list="@(Countries.WithCities().Any(c => c.Code == Model.CountryCode) ? "cities-" + Model.CountryCode : null)" />
+            @foreach (var (code, cities) in Countries.WithCities())
+            {
+                <datalist id="cities-@code">
+                    @foreach (var c in cities) { <option value="@c"></option> }
+                </datalist>
+            }
+
+            <label for="tz">@Model.T("join.timeZone")</label>
+            <select id="tz" name="TimeZone">
+                <option value="">—</option>
+                @foreach (var (code, zones) in TimeZones.All().OrderBy(z => Countries.Name(z.Code, lang)))
+                {
+                    <optgroup label="@Countries.Name(code, lang)" data-country="@code">
+                        @foreach (var z in zones)
+                        {
+                            <option value="@z" selected="@(z == Model.TimeZone)">@TimeZones.Label(z, Model.Now)</option>
+                        }
+                    </optgroup>
+                }
+            </select>
+        </fieldset>
+
+        @if (!Model.TermsAccepted)
+        {
+            <label class="check">
+                <input type="checkbox" name="AcceptTerms" value="true" required />
+                <span>@Model.T("join.terms")</span>
+            </label>
+        }
         <button type="submit">@Model.T("join.submit")</button>
     </form>
 </section>
+@section Scripts {
+    <script src="~/js/profile-form.js" asp-append-version="true" defer></script>
+    <script src="~/js/city-pick.js" asp-append-version="true" defer></script>
+}
