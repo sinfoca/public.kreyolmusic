@@ -61,6 +61,12 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
         return list;
     }
 
+    public async Task<string?> CompanyAsync(long storeId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_market_business_company", P("p_store_id", storeId));
+        return await cmd.ExecuteScalarAsync(ct) as string;
+    }
+
     public async Task<StoreCard?> FeaturedAsync(int? siteId, DateTimeOffset now, CancellationToken ct = default)
     {
         await using var cmd = Call(db, "fans.fn_public_market_business_featured", P("p_site_id", NpgsqlDbType.Integer, siteId),

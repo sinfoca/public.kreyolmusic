@@ -9,6 +9,14 @@
         <h1 class="page-title">@Model.T("account.welcome", m.DisplayName ?? m.Email)</h1>
     </div>
     <dl class="facts">
+        <dt>@Model.T("join.accountType")</dt><dd>@Model.T(Model.Company.IsBusiness ? "join.business" : "join.personal")</dd>
+        @if (Model.Company.IsBusiness)
+        {
+            <dt>@Model.T("join.companyName")</dt><dd>@Model.Company.CompanyName</dd>
+            @if (Model.Company.TaxNumber is not null) { <dt>@Model.T("join.taxNumber")</dt><dd>@Model.Company.TaxNumber</dd> }
+            @if (Model.Company.BillingAddress is not null) { <dt>@Model.T("join.billingAddress")</dt><dd class="pre">@Model.Company.BillingAddress</dd> }
+            @if (Model.Company.BillingEmail is not null) { <dt>@Model.T("join.billingEmail")</dt><dd>@Model.Company.BillingEmail</dd> }
+        }
         <dt>@Model.T("account.email")</dt><dd>@m.Email</dd>
         <dt>@Model.T("account.lang")</dt><dd>@Languages.NativeName(m.Lang)</dd>
         <dt>@Model.T("account.community")</dt><dd>@(Model.Site?.Name ?? "—")</dd>

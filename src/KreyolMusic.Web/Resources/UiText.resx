@@ -1301,4 +1301,37 @@
   <data name="account.genres" xml:space="preserve">
     <value>Favourite music</value>
   </data>
+  <data name="join.accountType" xml:space="preserve">
+    <value>Account type</value>
+  </data>
+  <data name="join.personal" xml:space="preserve">
+    <value>Personal</value>
+  </data>
+  <data name="join.business" xml:space="preserve">
+    <value>Business</value>
+  </data>
+  <data name="join.businessHint" xml:space="preserve">
+    <value>For companies that list businesses. Your company name shows on your listings; the tax number and billing details are only for invoices.</value>
+  </data>
+  <data name="join.companyName" xml:space="preserve">
+    <value>Company name</value>
+  </data>
+  <data name="join.taxNumber" xml:space="preserve">
+    <value>Tax number (GST/HST, VAT…) (optional)</value>
+  </data>
+  <data name="join.billingAddress" xml:space="preserve">
+    <value>Billing address (optional)</value>
+  </data>
+  <data name="join.billingEmail" xml:space="preserve">
+    <value>Billing email (optional)</value>
+  </data>
+  <data name="join.companyRequired" xml:space="preserve">
+    <value>Enter your company name for a business account.</value>
+  </data>
+  <data name="join.badBillingEmail" xml:space="preserve">
+    <value>The billing email doesn’t look right.</value>
+  </data>
+  <data name="market.listedBy" xml:space="preserve">
+    <value>Listed by {0}</value>
+  </data>
 </root>

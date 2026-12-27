@@ -16,6 +16,9 @@ public interface IStoreRepository
     /// <summary>Pins of listed businesses matching the filters (paging ignored), at most 2000.</summary>
     Task<IReadOnlyList<BusinessPin>> MapAsync(BusinessQuery q, DateTimeOffset now, CancellationToken ct = default);
 
+    /// <summary>The company that lists the business, when its owner has a business account.</summary>
+    Task<string?> CompanyAsync(long storeId, CancellationToken ct = default);
+
     Task<StoreCard?> FeaturedAsync(int? siteId, DateTimeOffset now, CancellationToken ct = default);
     Task<Store?> GetAsync(long storeId, DateTimeOffset now, CancellationToken ct = default);
     Task<IReadOnlyList<Store>> MineAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default);

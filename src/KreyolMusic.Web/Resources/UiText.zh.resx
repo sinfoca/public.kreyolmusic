@@ -1733,4 +1733,48 @@
     <value>喜欢的音乐</value>
     <comment>Favourite music</comment>
   </data>
+  <data name="join.accountType" xml:space="preserve">
+    <value>账户类型</value>
+    <comment>Account type</comment>
+  </data>
+  <data name="join.personal" xml:space="preserve">
+    <value>个人</value>
+    <comment>Personal</comment>
+  </data>
+  <data name="join.business" xml:space="preserve">
+    <value>企业</value>
+    <comment>Business</comment>
+  </data>
+  <data name="join.businessHint" xml:space="preserve">
+    <value>适用于发布商家信息的公司。公司名称会显示在您的商家信息上；税号和账单信息仅用于发票。</value>
+    <comment>For companies that list businesses. Your company name shows on your listings; the tax number and billing details are only for invoices.</comment>
+  </data>
+  <data name="join.companyName" xml:space="preserve">
+    <value>公司名称</value>
+    <comment>Company name</comment>
+  </data>
+  <data name="join.taxNumber" xml:space="preserve">
+    <value>税号（可选）</value>
+    <comment>Tax number (GST/HST, VAT…) (optional)</comment>
+  </data>
+  <data name="join.billingAddress" xml:space="preserve">
+    <value>账单地址（可选）</value>
+    <comment>Billing address (optional)</comment>
+  </data>
+  <data name="join.billingEmail" xml:space="preserve">
+    <value>账单邮箱（可选）</value>
+    <comment>Billing email (optional)</comment>
+  </data>
+  <data name="join.companyRequired" xml:space="preserve">
+    <value>企业账户请填写公司名称。</value>
+    <comment>Enter your company name for a business account.</comment>
+  </data>
+  <data name="join.badBillingEmail" xml:space="preserve">
+    <value>账单邮箱格式不正确。</value>
+    <comment>The billing email doesn’t look right.</comment>
+  </data>
+  <data name="market.listedBy" xml:space="preserve">
+    <value>发布者：{0}</value>
+    <comment>Listed by {0}</comment>
+  </data>
 </root>

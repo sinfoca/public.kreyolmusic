@@ -48,6 +48,10 @@ public interface IFanStore
     Task<IReadOnlyList<string>> GetGenresAsync(Guid memberId, CancellationToken ct = default);
     Task SaveGenresAsync(Guid memberId, IReadOnlyList<string> genres, DateTimeOffset now, CancellationToken ct = default);
 
+    /// <summary>Personal or business, with the company's details for a business account.</summary>
+    Task<MemberCompany> GetCompanyAsync(Guid memberId, CancellationToken ct = default);
+    Task SaveCompanyAsync(Guid memberId, MemberCompany company, DateTimeOffset now, CancellationToken ct = default);
+
     Task InsertRefreshTokenAsync(RefreshTokenRecord token, CancellationToken ct = default);
     Task<RefreshTokenRecord?> GetRefreshTokenAsync(byte[] tokenHash, CancellationToken ct = default);
 

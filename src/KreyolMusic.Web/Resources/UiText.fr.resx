@@ -1298,4 +1298,37 @@
   <data name="account.genres" xml:space="preserve">
     <value>Musiques préférées</value>
   </data>
+  <data name="join.accountType" xml:space="preserve">
+    <value>Type de compte</value>
+  </data>
+  <data name="join.personal" xml:space="preserve">
+    <value>Personnel</value>
+  </data>
+  <data name="join.business" xml:space="preserve">
+    <value>Entreprise</value>
+  </data>
+  <data name="join.businessHint" xml:space="preserve">
+    <value>Pour les entreprises qui publient des fiches. Le nom de votre entreprise s’affiche sur vos fiches ; le numéro de taxe et la facturation servent seulement aux factures.</value>
+  </data>
+  <data name="join.companyName" xml:space="preserve">
+    <value>Nom de l’entreprise</value>
+  </data>
+  <data name="join.taxNumber" xml:space="preserve">
+    <value>Numéro de taxe (TPS/TVH, TVA…) (facultatif)</value>
+  </data>
+  <data name="join.billingAddress" xml:space="preserve">
+    <value>Adresse de facturation (facultatif)</value>
+  </data>
+  <data name="join.billingEmail" xml:space="preserve">
+    <value>Courriel de facturation (facultatif)</value>
+  </data>
+  <data name="join.companyRequired" xml:space="preserve">
+    <value>Saisissez le nom de votre entreprise pour un compte entreprise.</value>
+  </data>
+  <data name="join.badBillingEmail" xml:space="preserve">
+    <value>Le courriel de facturation semble incorrect.</value>
+  </data>
+  <data name="market.listedBy" xml:space="preserve">
+    <value>Publié par {0}</value>
+  </data>
 </root>

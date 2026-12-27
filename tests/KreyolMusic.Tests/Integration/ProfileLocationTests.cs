@@ -119,4 +119,43 @@ public sealed class ProfileLocationTests : IAsyncLifetime
         Assert.Equal("image/svg+xml", (await anon.GetAsync(avatar)).Content.Headers.ContentType?.MediaType);
         Assert.Equal(DBNull.Value, await Fans.ScalarAsync("select genres from fans.member where email = 'fan@example.com'"));
     }
+
+    [DbFact]
+    public async Task A_business_account_keeps_company_details_and_its_listings_say_who_lists_them()
+    {
+        await Fans.ExecAsync("""
+            insert into fans.store (member_id, name, shop_url, category_id, country_code, phone, status, approved_at, trial_ends_at)
+            select member_id, 'Lakay Shop', 'https://shop.example.com', 1, 'HT', '+50937000000', 'active', now(), now() + interval '1 year'
+            from fans.member where email = 'fan@example.com'
+            """);
+        Assert.DoesNotContain("Listed by", await Html("/en/marketplace/1/lakay-shop"));
+
+        var form = await Html("/en/join");
+        Assert.Contains("name=\"AccountKind\" value=\"personal\" checked=\"checked\"", form);
+
+        // Business needs a company name; a bad billing email is refused.
+        var r = await Save(new() { ["AccountKind"] = "business", ["CompanyName"] = " " });
+        Assert.Contains("Enter your company name", await r.Content.ReadAsStringAsync());
+        r = await Save(new() { ["AccountKind"] = "business", ["CompanyName"] = "Lakay Inc.", ["BillingEmail"] = "nope" });
+        Assert.Contains("billing email doesn", await r.Content.ReadAsStringAsync());
+
+        Assert.Equal("/en/account", (await Save(new()
+        {
+            ["AccountKind"] = "business", ["CompanyName"] = " Lakay Inc. ", ["TaxNumber"] = "123456789 RT0001",
+            ["BillingAddress"] = "123 rue Saint-Denis\nMontréal QC", ["BillingEmail"] = "billing@lakay.example.com",
+        })).Location());
+        Assert.Equal("business|Lakay Inc.|123456789 RT0001|billing@lakay.example.com", await Fans.ScalarAsync(
+            "select concat_ws('|', account_type, company_name, tax_number, billing_email) from fans.member where email = 'fan@example.com'"));
+        var account = await Html("/en/account");
+        Assert.Contains("<dd>Business</dd>", account);
+        Assert.Contains("<dd>Lakay Inc.</dd>", account);
+        Assert.Contains("Listed by Lakay Inc.", await _factory.Browser().GetStringAsync("/en/marketplace/1/lakay-shop"));
+        Assert.Contains("name=\"AccountKind\" value=\"business\" checked=\"checked\"", await Html("/en/join"));
+
+        // Back to personal: the company details are dropped.
+        await Save(new() { ["AccountKind"] = "personal", ["CompanyName"] = "Lakay Inc." });
+        Assert.Equal("personal|", await Fans.ScalarAsync(
+            "select account_type || '|' || coalesce(company_name, '') from fans.member where email = 'fan@example.com'"));
+        Assert.DoesNotContain("Listed by", await Html("/en/marketplace/1/lakay-shop"));
+    }
 }
