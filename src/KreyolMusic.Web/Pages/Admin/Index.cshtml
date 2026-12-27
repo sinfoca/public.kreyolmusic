@@ -1,0 +1,31 @@
+@page "/admin"
+@model KreyolMusic.Web.Pages.Admin.IndexModel
+@using KreyolMusic.Core.Admin
+<h1>Welcome, @Model.Admin.DisplayName</h1>
+@if (!Model.Admin.IsOwner && Model.Admin.Sections.Count == 0)
+{
+    <p class="admin-empty">You don't have any sections yet. Ask an owner to give you access on the Admins page.</p>
+}
+<ul class="admin-cards">
+    @foreach (var s in AdminSections.All.Where(Model.Admin.Can))
+    {
+        <li class="admin-card">
+            <h2>@AdminSections.Label(s)</h2>
+            @if (AdminSections.LegacyPath(s) is { } legacy)
+            {
+                <p>Managed on the current admin for now.</p>
+                <a href="https://www.kreyolmusic.com@(legacy)" rel="noopener">Open @AdminSections.Label(s) there</a>
+            }
+            else if (s == AdminSections.Community)
+            {
+                <p>@Model.InactiveComments waiting for review.</p>
+                <a href="/admin/community">Review comments and threads</a>
+            }
+            else
+            {
+                <p>@Model.PendingBusinesses waiting for approval.</p>
+                <a href="/admin/business">Review businesses</a>
+            }
+        </li>
+    }
+</ul>

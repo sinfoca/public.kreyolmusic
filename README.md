@@ -116,10 +116,24 @@ Set them as environment variables (double underscore = section separator):
 | `Fans__SigningKey` | Base64, at least 32 bytes. Signs the fans' access tokens. `openssl rand -base64 32` |
 | `Fans__CodePepper` | Base64, at least 32 bytes. Mixed into login-code hashes. `openssl rand -base64 32` |
 | `Resend__ApiKey` | Resend API key (send-only is enough) for the sign-in emails |
+| `Supabase__PublishableKey` | Supabase publishable (anon) key, for the admin portal's password check. Without it, admin sign-in says it is unavailable |
 | `DataProtection__KeysPath` | Folder where ASP.NET keeps its anti-forgery keys, so they survive restarts |
 
 Changing `Fans__SigningKey` signs every fan out of their current 15-minute token (they are silently
 renewed from their refresh token). Changing `Fans__CodePepper` only invalidates codes in flight.
+
+## Admin portal (/admin)
+
+Admins sign in with the email and password of their account on the current kreyolmusic.com admin
+(Supabase Auth, checked through `Supabase__Url` and `Supabase__PublishableKey`). Any profile whose
+`public.tprofile.role` is `admin` may sign in; the Supabase session is signed out right away and this site
+keeps its own 8-hour cookie (`km_admin`, path `/admin`, HttpOnly, SameSite=Strict).
+
+What each admin may manage (music, artists, events, news, community, business) and who is an owner lives in
+`fans.admin_access` (`database/fans/012_admin.sql`). Owners manage every section, the Admins page and the
+activity log. Five wrong passwords lock an email for 15 minutes. Every sign-in and action is written to
+`fans.admin_log`. The role and access are read again on every page, so removing someone applies at once.
+Music, artists, events and news still link to the current admin for now.
 
 ## Fan sign-in, how it works
 

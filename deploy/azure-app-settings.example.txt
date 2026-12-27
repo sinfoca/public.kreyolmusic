@@ -10,6 +10,7 @@ ConnectionStrings__Kreyol=Host=aws-0-us-east-1.pooler.supabase.com;Port=5432;Dat
 Fans__SigningKey=
 Fans__CodePepper=
 Resend__ApiKey=
+Supabase__PublishableKey=
 
 # Let the default *.azurewebsites.net address answer too (health checks, first test before DNS).
 AllowedHosts=kreyolmusic.com;www.kreyolmusic.com;<default domain from the app's Overview page>

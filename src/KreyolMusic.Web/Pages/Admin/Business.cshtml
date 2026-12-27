@@ -1,0 +1,35 @@
+@page "/admin/business"
+@model KreyolMusic.Web.Pages.Admin.BusinessModel
+@using KreyolMusic.Core.Market
+@{ string[] tabs = [StoreStatus.Pending, StoreStatus.Active, StoreStatus.Suspended]; }
+<h1>Business directory</h1>
+<nav class="admin-tabs" aria-label="Status">
+    @foreach (var t in tabs)
+    {
+        <a href="/admin/business?status=@t" aria-current="@(Model.Status == t ? "page" : null)">@Model.StatusLabel(t)</a>
+    }
+</nav>
+@if (Model.Items.Count == 0) { <p class="admin-empty">Nothing here.</p> }
+<ul class="admin-items">
+    @foreach (var s in Model.Items)
+    {
+        <li class="admin-item" id="store-@s.StoreId">
+            <p class="title"><strong>@s.Name</strong> · @BusinessText.CategoryName(Model.Categories, "en", s.CategoryId, s.SubcategoryId) · @Model.CultureName(s.SiteId)</p>
+            <p class="meta">@BusinessText.Where("en", s.City, s.CountryCode) · @BusinessText.Money(s.MonthlyPriceCents, "en") a month</p>
+            <p class="meta">
+                @s.OwnerName &lt;@s.OwnerEmail&gt;
+                · added <time datetime="@s.CreatedAt.ToString("O")">@s.CreatedAt.ToString("d MMM yyyy")</time>
+                @if (s.TrialEndsAt is { } t) { <span>· free until @t.ToString("d MMM yyyy")</span> }
+                @if (s.PaidUntil is { } p) { <span>· paid until @p.ToString("d MMM yyyy")</span> }
+                · @s.ClickCount visits
+                · <a href="@SiteUrls.Store("en", s.StoreId, Slug.From(s.Name, "store"))">View</a>
+            </p>
+            @if (s.Tagline is not null) { <p class="text">@s.Tagline</p> }
+            <form method="post" action="/admin/business?handler=set&amp;tab=@Model.Status" asp-antiforgery="true">
+                <input type="hidden" name="id" value="@s.StoreId" />
+                @if (s.Status != StoreStatus.Active) { <button type="submit" name="status" value="active">Approve</button> }
+                @if (s.Status != StoreStatus.Suspended) { <button type="submit" name="status" value="suspended" class="secondary">Suspend</button> }
+            </form>
+        </li>
+    }
+</ul>

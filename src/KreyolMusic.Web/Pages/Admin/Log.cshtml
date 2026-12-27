@@ -1,0 +1,18 @@
+@page "/admin/log"
+@model KreyolMusic.Web.Pages.Admin.LogModel
+<h1>Activity log</h1>
+<p class="hint">The last 200 admin sign-ins and actions.</p>
+<table class="admin-table">
+    <thead><tr><th>When (UTC)</th><th>Who</th><th>What</th><th>Detail</th></tr></thead>
+    <tbody>
+        @foreach (var e in Model.Entries)
+        {
+            <tr>
+                <td><time datetime="@e.CreatedAt.ToString("O")">@e.CreatedAt.UtcDateTime.ToString("yyyy-MM-dd HH:mm")</time></td>
+                <td>@e.Email</td>
+                <td>@e.Action</td>
+                <td>@e.Detail</td>
+            </tr>
+        }
+    </tbody>
+</table>
