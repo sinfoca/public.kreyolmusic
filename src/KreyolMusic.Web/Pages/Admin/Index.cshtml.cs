@@ -9,7 +9,7 @@ namespace KreyolMusic.Web.Pages.Admin;
 /// <summary>/admin: what is waiting in each section this admin manages, what was published lately,
 /// and (for owners) the latest admin activity.</summary>
 public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStoreRepository stores, IAdminStore admins, TimeProvider time,
-    ILogger<IndexModel> log)
+    ICatalogAdminStore catalog, ILogger<IndexModel> log)
     : AdminPageModel(current)
 {
     public const int ListSize = 5;
@@ -30,6 +30,9 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public IReadOnlyDictionary<string, long> EventCounts { get; private set; } = new Dictionary<string, long>();
     public IReadOnlyList<AdminEvent> PendingEvents { get; private set; } = [];
     public bool CanManageEvents => Admin.Can(AdminSections.Events);
+    public bool CanMusic => Admin.Can(AdminSections.Music);
+    public bool CanArtists => Admin.Can(AdminSections.Artists);
+    public CatalogHealth? Catalog { get; private set; }
     public EventHealth? Health { get; private set; }
     public IReadOnlyList<CultureUpcoming> Cultures { get; private set; } = [];
     /// <summary>Every live event in the next <see cref="UpcomingDays"/> days (Upcoming is the first few).</summary>
@@ -45,6 +48,7 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public bool CanCommunity => Admin.Can(AdminSections.Community);
     public bool CanBusiness => Admin.Can(AdminSections.Business);
     public long WaitingTotal => ArticleCounts.GetValueOrDefault(ArticleStates.Pending) + EventCounts.GetValueOrDefault(ArticleStates.Pending)
+        + (CanMusic ? Catalog?.ReleasesPending ?? 0 : 0) + (CanArtists ? Catalog?.ArtistsPending ?? 0 : 0)
         + WaitingComments.Count + PendingBusinesses.Count;
     public IReadOnlyList<string> LegacySections => AdminSections.All.Where(s => Admin.Can(s) && AdminSections.LegacyPath(s) is not null).ToList();
 
@@ -66,6 +70,8 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
             await LoadAsync("Most read", async () => TopArticles = await admins.TopArticlesAsync(today.AddDays(-6), ListSize, ct));
             await LoadAsync("Articles to complete", async () => Gaps = await admins.ArticleGapsAsync(Languages.All, ListSize, ct));
         }
+        if (CanMusic || CanArtists)
+            await LoadAsync("Catalog figures", async () => Catalog = await catalog.HealthAsync(today, ct));
         if (CanCommunity)
             await LoadAsync("Comments waiting", async () => WaitingComments = await social.ListForModerationAsync(ContentStatus.Inactive, 500, ct));
         if (CanBusiness)
@@ -159,6 +165,18 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
         "event.offline" => "Took an event offline",
         "event.keep" => "Edited an event",
         "event.offline_stale" => "Took past events offline",
+        "artist.create" => "Created an artist",
+        "artist.save" => "Edited an artist",
+        "release.create" => "Created a release",
+        "release.ac" => "Published a release",
+        "release.pe" => "Saved a release as pending",
+        "release.re" => "Removed a release",
+        "track.create" => "Added a track",
+        "track.ac" or "track.pe" => "Edited a track",
+        "track.re" => "Removed a track",
+        "credit.add" => "Credited an artist",
+        "credit.remove" => "Removed an artist credit",
+        "credit.featured" or "credit.main" => "Changed an artist credit",
         _ => action.Replace('.', ' ').Replace('_', ' '),
     };
 }

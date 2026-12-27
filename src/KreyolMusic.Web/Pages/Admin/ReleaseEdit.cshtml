@@ -1,0 +1,147 @@
+@page "/admin/music/new"
+@model KreyolMusic.Web.Pages.Admin.ReleaseEditModel
+@using KreyolMusic.Core.Admin
+@{
+    var r = Model.Existing;
+    var action = Model.IsNew ? "/admin/music/new" : $"/admin/music/{Model.Id}";
+}
+@section Scripts {
+    <script src="~/js/admin-image-crop.js" asp-append-version="true" defer></script>
+}
+<div class="admin-head">
+    <div>
+        <p class="crumbs"><a href="/admin/music">Music</a> /</p>
+        <h1>@(Model.IsNew ? "New release" : r!.Title)</h1>
+    </div>
+    @if (r is not null)
+    {
+        <p class="article-status">
+            <span class="state state-@r.State">@ArticleStates.Label(r.State)</span>
+            @if (Model.FeaturedNow) { <span class="badge">Featured until @r.FeaturingEnd?.ToString("d MMM yyyy")</span> }
+            @if (r.State == ArticleStates.Live) { <a href="@Model.PublicUrl" rel="noopener">View on the site</a> }
+        </p>
+    }
+</div>
+@if (Model.Error is { } error && Model.ErrorTrack is null) { <p class="admin-error" role="alert">@error</p> }
+<form method="post" action="@action" enctype="multipart/form-data" class="article-form" asp-antiforgery="true">
+    <div class="article-grid">
+        <div class="article-text">
+            <label>Title
+                <input type="text" name="ReleaseTitle" value="@Model.ReleaseTitle" required maxlength="300" />
+            </label>
+            <label>Description <small>Optional, for example the catalog number or who plays on it.</small>
+                <textarea name="Description" rows="4" maxlength="5000">@Model.Description</textarea>
+            </label>
+            <label>Listening link <small>Shown as “Play album” wherever the release is featured.</small>
+                <input type="url" name="ListenUrl" value="@Model.ListenUrl" maxlength="500" placeholder="https://youtube.com/playlist?list=…" />
+            </label>
+            <fieldset class="event-links">
+                <legend>Featuring</legend>
+                <p class="hint">A featured release shows on the home page and at the top of Music between these dates.</p>
+                <div class="two">
+                    <label>From <input type="date" name="FeaturingStart" value="@Model.FeaturingStart?.ToString("yyyy-MM-dd")" /></label>
+                    <label>Until <input type="date" name="FeaturingEnd" value="@Model.FeaturingEnd?.ToString("yyyy-MM-dd")" /></label>
+                </div>
+                <label class="check"><input type="checkbox" name="FeatureNow" value="true" /> Feature it from today for @ReleaseEditModel.FeatureMonths months</label>
+            </fieldset>
+        </div>
+        <aside class="article-side">
+            <label>Label
+                <select name="LabelId" required>
+                    <option value="">Choose a label</option>
+                    @foreach (var l in Model.Labels) { <option value="@l.LabelId" selected="@(Model.LabelId == l.LabelId)">@l.Name</option> }
+                </select>
+            </label>
+            <div class="two">
+                <label>Type
+                    <select name="Type">
+                        @foreach (var t in ReleaseTypes.All) { <option value="@t" selected="@(Model.Type == t)">@ReleaseTypes.Label(t)</option> }
+                    </select>
+                </label>
+                <label>Release date <input type="date" name="Date" value="@Model.Date?.ToString("yyyy-MM-dd")" /></label>
+            </div>
+            <fieldset class="image-field">
+                <legend>Cover</legend>
+                @if (Model.CoverUrl is { } img)
+                {
+                    <img src="@img" alt="" class="image-preview square" />
+                    <label class="check"><input type="checkbox" name="RemoveCover" value="true" /> Remove this cover</label>
+                }
+                <input type="file" name="Cover" accept="image/jpeg,image/png,image/webp" />
+                <div class="cropper square" hidden data-width="1000" data-height="1000">
+                    <canvas tabindex="0" aria-label="Cover crop, square. Drag or use the arrow keys to move."></canvas>
+                    <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
+                    <small class="crop-note"></small>
+                </div>
+                <small>JPEG, PNG or WebP, 5 MB at most. Cropped to a 1000 × 1000 square.</small>
+            </fieldset>
+            <div class="article-buttons">
+                <button type="submit" name="intent" value="publish">Publish</button>
+                @if (r is not null) { <button type="submit" name="intent" value="keep" class="plain">Save</button> }
+                <button type="submit" name="intent" value="review" class="plain">@(r is null ? "Save as pending" : "Take offline (pending)")</button>
+                @if (r is not null && r.State != ArticleStates.Removed) { <button type="submit" name="intent" value="remove" class="secondary">Remove</button> }
+            </div>
+            @if (r is not null) { <p class="hint">#@r.ReleaseId</p> }
+        </aside>
+    </div>
+</form>
+
+@if (r is not null)
+{
+    <section class="tracks" id="tracks">
+        <h2>Tracks <span class="hint">@Model.Tracks.Count(t => t.State != ArticleStates.Removed)</span></h2>
+        <datalist id="artist-names">
+            @foreach (var a in Model.Artists) { <option value="@a.Name"></option> }
+        </datalist>
+        @if (Model.Tracks.Count == 0) { <p class="admin-empty">No tracks yet. Add the first one below.</p> }
+        <ol class="track-list">
+            @foreach (var t in Model.Tracks)
+            {
+                <li class="track @(t.State == ArticleStates.Removed ? "removed" : null)" id="track-@t.TrackId">
+                    @if (Model.ErrorTrack == t.TrackId) { <p class="admin-error" role="alert">@Model.Error</p> }
+                    <form method="post" action="/admin/music/@r.ReleaseId?handler=track" class="track-row" asp-antiforgery="true">
+                        <input type="hidden" name="trackId" value="@t.TrackId" />
+                        <label class="grow">Title <input type="text" name="trackTitle" value="@t.Title" required maxlength="300" /></label>
+                        <label class="short">Length <input type="text" name="duration" value="@t.Duration" maxlength="8" placeholder="3:45" inputmode="numeric" /></label>
+                        <label class="grow">Listening link <input type="url" name="url" value="@t.Url" maxlength="500" placeholder="https://" /></label>
+                        <label class="short">Status
+                            <select name="status">
+                                @foreach (var s in new[] { CatalogStatus.Live, CatalogStatus.Pending, CatalogStatus.Removed })
+                                {
+                                    <option value="@s" selected="@(ReleaseEditModel.TrackStatus(t.State) == s)">@CatalogStatus.Label(s)</option>
+                                }
+                            </select>
+                        </label>
+                        <button type="submit" class="plain">Save</button>
+                    </form>
+                    <div class="credits">
+                        @if (t.Credits.Count == 0) { <span class="warn">No artist credited.</span> }
+                        @foreach (var c in t.Credits)
+                        {
+                            <form method="post" action="/admin/music/@r.ReleaseId?handler=credit" class="credit" asp-antiforgery="true">
+                                <input type="hidden" name="trackId" value="@t.TrackId" />
+                                <input type="hidden" name="artistId" value="@c.ArtistId" />
+                                <a href="/admin/artists/@c.ArtistId">@c.Name</a>@(c.Featured ? " (feat.)" : "")
+                                <button type="submit" name="credit" value="@(c.Featured ? "main" : "featured")" class="link">@(c.Featured ? "Make main" : "Make featured")</button>
+                                <button type="submit" name="credit" value="remove" class="link danger" aria-label="Remove @c.Name from this track">Remove</button>
+                            </form>
+                        }
+                        <form method="post" action="/admin/music/@r.ReleaseId?handler=credit" class="credit add" asp-antiforgery="true">
+                            <input type="hidden" name="trackId" value="@t.TrackId" />
+                            <input type="text" name="artistName" list="artist-names" placeholder="Add an artist" aria-label="Artist to credit on @t.Title" maxlength="150" required />
+                            <button type="submit" name="credit" value="add" class="plain">Add</button>
+                        </form>
+                    </div>
+                </li>
+            }
+        </ol>
+        @if (Model.ErrorTrack == 0) { <p class="admin-error" role="alert">@Model.Error</p> }
+        <form method="post" action="/admin/music/@r.ReleaseId?handler=track" class="track-row new" asp-antiforgery="true">
+            <label class="grow">New track <input type="text" name="trackTitle" required maxlength="300" placeholder="Track title" /></label>
+            <label class="short">Length <input type="text" name="duration" maxlength="8" placeholder="3:45" inputmode="numeric" /></label>
+            <label class="grow">Listening link <input type="url" name="url" maxlength="500" placeholder="https://" /></label>
+            <input type="hidden" name="status" value="@CatalogStatus.Live" />
+            <button type="submit">Add track</button>
+        </form>
+    </section>
+}

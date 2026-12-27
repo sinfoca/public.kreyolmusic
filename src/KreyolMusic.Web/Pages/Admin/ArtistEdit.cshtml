@@ -1,0 +1,167 @@
+@page "/admin/artists/new"
+@model KreyolMusic.Web.Pages.Admin.ArtistEditModel
+@using KreyolMusic.Core.Admin
+@using KreyolMusic.Core.Routing
+@{
+    var a = Model.Existing;
+    var action = Model.IsNew ? "/admin/artists/new" : $"/admin/artists/{Model.Id}" + (Model.EditLang is { } el ? $"?lang={el}" : "");
+}
+@section Scripts {
+    <script src="~/js/admin-editor.js" asp-append-version="true" defer></script>
+    <script src="~/js/admin-image-crop.js" asp-append-version="true" defer></script>
+}
+<div class="admin-head">
+    <div>
+        <p class="crumbs"><a href="/admin/artists">Artists</a> /</p>
+        <h1>@(Model.IsNew ? "New artist" : a!.Name)</h1>
+    </div>
+    @if (a is not null)
+    {
+        <p class="article-status">
+            <span class="state state-@a.State">@ArtistsModel.StateLabel(a.State)</span>
+            @if (a.State == ArticleStates.Live) { <a href="@Model.PublicUrl" rel="noopener">View on the site</a> }
+        </p>
+    }
+</div>
+@if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+@if (a is not null)
+{
+    <nav class="admin-tabs" aria-label="Biography language">
+        @foreach (var l in Languages.All)
+        {
+            var has = a.Langs.Contains(l);
+            <a href="/admin/artists/@a.ArtistId?lang=@l" aria-current="@(Model.Language == l ? "page" : null)" class="@(has ? "" : "missing")">
+                @Languages.NativeName(l)@(a.OriginalLang == l ? " · original" : has ? "" : " · missing")
+            </a>
+        }
+    </nav>
+    @if (!Model.EditingOriginal)
+    {
+        <p class="hint">You're editing the @Languages.NativeName(Model.Language) biography. Everything else applies to every language.</p>
+    }
+}
+<form method="post" action="@action" enctype="multipart/form-data" class="article-form" asp-antiforgery="true">
+    <div class="article-grid">
+        <div class="article-text">
+            <label>Name
+                <input type="text" name="Name" value="@Model.Name" required maxlength="150" />
+            </label>
+            <label>Position <small>Optional, for example “Lead vocal” or “Guitarist”.</small>
+                <input type="text" name="Position" value="@Model.Position" maxlength="200" />
+            </label>
+            <div class="field">
+                <span class="field-label" id="body-label">Biography <small>Write in one language; the other languages are translated automatically.</small></span>
+                <div class="editor-toolbar" hidden role="toolbar" aria-label="Formatting">
+                    <button type="button" data-cmd="formatBlock" data-arg="p" title="Paragraph">¶</button>
+                    <button type="button" data-cmd="formatBlock" data-arg="h3" title="Subheading">H3</button>
+                    <button type="button" data-cmd="bold" title="Bold"><strong>B</strong></button>
+                    <button type="button" data-cmd="italic" title="Italic"><em>I</em></button>
+                    <button type="button" data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
+                    <button type="button" data-cmd="createLink" title="Link">Link</button>
+                    <button type="button" data-cmd="unlink" title="Remove link">Unlink</button>
+                </div>
+                <div class="editor short" contenteditable="true" hidden aria-labelledby="body-label" role="textbox" aria-multiline="true"></div>
+                <textarea name="Bio" rows="10" class="editor-source" aria-labelledby="body-label">@Model.Bio</textarea>
+            </div>
+            @if (a is not null && Model.EditingOriginal && a.Langs.Count > 1)
+            {
+                <label class="check"><input type="checkbox" name="RefreshTranslations" value="true" /> Translate the other languages again from this biography</label>
+            }
+            <fieldset class="event-links">
+                <legend>Links</legend>
+                <div class="two">
+                    <label>YouTube <input type="url" name="YoutubeUrl" value="@Model.YoutubeUrl" maxlength="500" placeholder="https://youtube.com/…" /></label>
+                    <label>Spotify <input type="url" name="SpotifyUrl" value="@Model.SpotifyUrl" maxlength="500" placeholder="https://open.spotify.com/…" /></label>
+                    <label>Apple Podcasts <input type="url" name="ApplePodcastUrl" value="@Model.ApplePodcastUrl" maxlength="500" placeholder="https://podcasts.apple.com/…" /></label>
+                    <label>Instagram <input type="url" name="InstagramUrl" value="@Model.InstagramUrl" maxlength="500" placeholder="https://instagram.com/…" /></label>
+                    <label>Facebook <input type="url" name="FacebookUrl" value="@Model.FacebookUrl" maxlength="500" placeholder="https://facebook.com/…" /></label>
+                    <label>TikTok <input type="url" name="TiktokUrl" value="@Model.TiktokUrl" maxlength="500" placeholder="https://tiktok.com/…" /></label>
+                    <label>X <input type="url" name="XUrl" value="@Model.XUrl" maxlength="500" placeholder="https://x.com/…" /></label>
+                    <label>Website <input type="url" name="WebsiteUrl" value="@Model.WebsiteUrl" maxlength="500" placeholder="https://" /></label>
+                </div>
+                <label>Action link <small>Optional main button on the profile, for example to book the artist.</small>
+                    <input type="url" name="ActionUrl" value="@Model.ActionUrl" maxlength="500" placeholder="https://" />
+                </label>
+            </fieldset>
+            @if (a is not null)
+            {
+                <section class="artist-credits">
+                    <h2>On releases</h2>
+                    @if (a.TrackCount == 0) { <p class="admin-empty">Not credited on any track yet. Add credits from a release in Music.</p> }
+                    else
+                    {
+                        <p class="hint">Credited on @a.TrackCount @(a.TrackCount == 1 ? "track" : "tracks").</p>
+                        <ul class="dash-list">
+                            @foreach (var r in Model.Releases)
+                            {
+                                <li><a href="/admin/music/@r.ReleaseId">@r.Title</a><span class="meta">@(r.Date?.ToString("yyyy") ?? "No date") · @(r.LabelName ?? "No label") · @ArticleStates.Label(r.State)</span></li>
+                            }
+                        </ul>
+                        <a class="more" href="/admin/music?q=@Uri.EscapeDataString(a.Name)">All releases with @a.Name</a>
+                    }
+                </section>
+            }
+        </div>
+        <aside class="article-side">
+            <label>Language
+                @if (a is null)
+                {
+                    <select name="Language">
+                        @foreach (var l in Languages.All) { <option value="@l" selected="@(Model.Language == l)">@Languages.NativeName(l)</option> }
+                    </select>
+                }
+                else
+                {
+                    <input type="hidden" name="Language" value="@Model.Language" />
+                    <input type="text" value="@Languages.NativeName(Model.Language)" readonly />
+                }
+            </label>
+            <label>Role
+                <select name="RoleId" required>
+                    <option value="">Choose a role</option>
+                    <optgroup label="Artists">
+                        @foreach (var r in Model.Roles.Where(r => !r.IsStaff)) { <option value="@r.RoleId" selected="@(Model.RoleId == r.RoleId)">@r.Title</option> }
+                    </optgroup>
+                    <optgroup label="Kreyol Music team">
+                        @foreach (var r in Model.Roles.Where(r => r.IsStaff)) { <option value="@r.RoleId" selected="@(Model.RoleId == r.RoleId)">@r.Title</option> }
+                    </optgroup>
+                </select>
+            </label>
+            <label>Culture
+                <select name="SiteId">
+                    <option value="0" selected="@(Model.SiteId == 0)">General</option>
+                    @foreach (var s in Model.Sites.OrderBy(s => s.Name)) { <option value="@s.SiteId" selected="@(Model.SiteId == s.SiteId)">@s.Name</option> }
+                </select>
+            </label>
+            <label>Status
+                <select name="Status">
+                    @foreach (var s in new[] { CatalogStatus.Live, CatalogStatus.Pending, CatalogStatus.Inactive, CatalogStatus.Removed })
+                    {
+                        <option value="@s" selected="@(Model.Status == s)">@CatalogStatus.Label(s)</option>
+                    }
+                </select>
+            </label>
+            <label class="check"><input type="checkbox" name="IsSolo" value="true" checked="@Model.IsSolo" /> Solo artist</label>
+            <label class="check"><input type="checkbox" name="Collaborating" value="true" checked="@Model.Collaborating" /> Collaborating with Kreyol Music <small>Shows a full profile page on the site.</small></label>
+            <fieldset class="image-field">
+                <legend>Photo</legend>
+                @if (Model.ImageUrl is { } img)
+                {
+                    <img src="@img" alt="" class="image-preview square" />
+                    <label class="check"><input type="checkbox" name="RemoveImage" value="true" /> Remove this photo</label>
+                }
+                <input type="file" name="Image" accept="image/jpeg,image/png,image/webp" />
+                <div class="cropper square" hidden data-width="1000" data-height="1000">
+                    <canvas tabindex="0" aria-label="Photo crop, square. Drag or use the arrow keys to move."></canvas>
+                    <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
+                    <small class="crop-note"></small>
+                </div>
+                <small>JPEG, PNG or WebP, 5 MB at most. Cropped to a 1000 × 1000 square.</small>
+            </fieldset>
+            <div class="article-buttons">
+                <button type="submit">@(Model.IsNew ? "Add artist" : "Save")</button>
+            </div>
+            @if (a is not null) { <p class="hint">#@a.ArtistId</p> }
+        </aside>
+    </div>
+</form>

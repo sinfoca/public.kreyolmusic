@@ -81,3 +81,9 @@ alter table public.tnews alter column news_id set default nextval('public.tnews_
 alter table public.tnews_localized add column if not exists created_at timestamptz not null default now();
 create sequence if not exists public.tevent_id_seq start 5000;
 alter table public.tevent alter column event_id set default nextval('public.tevent_id_seq');
+create sequence if not exists public.tartist_id_seq start 500;
+alter table public.tartist alter column artist_id set default nextval('public.tartist_id_seq');
+create sequence if not exists public.trelease_id_seq start 5000;
+alter table public.trelease alter column release_id set default nextval('public.trelease_id_seq');
+create sequence if not exists public.ttrack_id_seq start 50000;
+alter table public.ttrack alter column track_id set default nextval('public.ttrack_id_seq');
