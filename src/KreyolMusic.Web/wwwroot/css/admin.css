@@ -194,3 +194,29 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .8rem; }
 .editor.short { min-height: 180px; }
 .cropper[hidden] { display: none; }
+
+/* Event checks on the dashboard */
+.dash-alerts { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: .5rem; }
+.dash-alerts li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .6rem .9rem; border-radius: 10px; background: var(--soft); border: 1px solid var(--border); }
+.dash-alerts li.warn { background: #fff8ef; border-color: var(--accent); }
+.dash-alerts li > span { flex: 1 1 260px; }
+.dash-alerts form { margin: 0; }
+.dash-alerts button.link { color: var(--danger); }
+.dash-list.counts li { grid-template-columns: 1fr auto; align-items: center; }
+.dash-list.counts strong { color: var(--primary); }
+.dash-hero { display: grid; grid-template-columns: auto 1fr; gap: .4rem .8rem; margin: 0 0 .6rem; }
+.dash-hero dt { color: var(--muted); }
+.dash-hero dd { margin: 0; }
+.dash-hero a { font-weight: 600; color: var(--text); }
+.dash-hero .meta, .dash-calendar .meta { color: var(--muted); font-size: .85rem; }
+.dash-note.gap { margin-top: .6rem; }
+.dash-panel.wide { grid-column: 1 / -1; }
+.dash-calendar { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .4rem; }
+.dash-calendar li { display: grid; align-content: start; gap: .25rem; min-height: 72px; padding: .45rem .55rem; border: 1px solid var(--border); border-radius: 8px; font-size: .85rem; }
+.dash-calendar li.empty { background: var(--soft); }
+.dash-calendar li.today { border-color: var(--primary); }
+.dash-calendar .day { color: var(--muted); display: flex; gap: .35rem; align-items: baseline; }
+.dash-calendar .day strong { color: var(--text); font-size: 1rem; }
+.dash-calendar a { color: var(--text); font-weight: 600; line-height: 1.25; }
+.admin-flag { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .6rem .9rem; margin: 0 0 1rem; border-radius: 10px; background: #fff8ef; border: 1px solid var(--accent); }
+.admin-flag p, .admin-flag form { margin: 0; }

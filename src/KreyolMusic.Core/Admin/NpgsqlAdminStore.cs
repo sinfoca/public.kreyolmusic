@@ -127,6 +127,7 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
             P("p_state", NpgsqlDbType.Text, q.State), P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
             P("p_kind", NpgsqlDbType.Text, q.Kind), P("p_pattern", NpgsqlDbType.Text, string.IsNullOrWhiteSpace(q.Search) ? null : Like(q.Search)),
             P("p_from", NpgsqlDbType.Date, q.From), P("p_to", NpgsqlDbType.Date, q.To),
+            P("p_flag", NpgsqlDbType.Text, q.Flag), P("p_today", q.Today ?? DateOnly.FromDateTime(DateTime.UtcNow)),
             P("p_limit", q.PageSize), P("p_offset", (page - 1) * q.PageSize));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var items = new List<AdminEvent>();
@@ -149,6 +150,30 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         var counts = new Dictionary<string, long>();
         while (await r.ReadAsync(ct)) counts[r.GetString(0)] = r.GetInt64(1);
         return counts;
+    }
+
+    public async Task<EventHealth> EventHealthAsync(DateOnly today, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_event_health", P("p_today", today));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return new EventHealth(0, 0, 0, 0, null, null, null, null, null, null);
+        return new EventHealth(r.GetInt64(0), r.GetInt64(1), r.GetInt64(2), r.GetInt64(3),
+            r.IsDBNull(4) ? null : r.GetInt64(4), Str(r, 5), Date(r, 6), r.IsDBNull(7) ? null : r.GetInt64(7), Str(r, 8), Date(r, 9));
+    }
+
+    public async Task<IReadOnlyList<CultureUpcoming>> EventsByCultureAsync(DateOnly today, int days, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_event_by_culture", P("p_today", today), P("p_days", days));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<CultureUpcoming>();
+        while (await r.ReadAsync(ct)) list.Add(new CultureUpcoming(r.GetInt32(0), Str(r, 1) ?? "", r.GetInt64(2)));
+        return list;
+    }
+
+    public async Task<int> OfflineStaleEventsAsync(Guid actorId, DateOnly today, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_event_offline_stale", P("p_actor_id", actorId), P("p_today", today));
+        return Convert.ToInt32(await cmd.ExecuteScalarAsync(ct));
     }
 
     public async Task<IReadOnlyList<ShowOption>> ShowOptionsAsync(CancellationToken ct = default)

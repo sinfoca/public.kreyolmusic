@@ -170,7 +170,28 @@ public static class EventKinds
 
 /// <summary>Filters for the Events list. Null means no filter; SiteId 0 is "General".</summary>
 public sealed record AdminEventQuery(string? State = null, int? SiteId = null, string? Kind = null, string? Search = null,
-    DateOnly? From = null, DateOnly? To = null, int Page = 1, int PageSize = 25);
+    DateOnly? From = null, DateOnly? To = null, int Page = 1, int PageSize = 25, string? Flag = null, DateOnly? Today = null);
+
+/// <summary>Dashboard flags that pick events needing attention; each one is a filter on /admin/events.</summary>
+public static class EventFlags
+{
+    public const string Stale = "stale", NoImage = "no_image", NoLink = "no_link", Anniversary = "anniversary";
+    public static readonly IReadOnlyList<string> All = [Stale, Anniversary, NoImage, NoLink];
+    public static bool IsValid(string? flag) => flag is not null && All.Contains(flag);
+    public static string Label(string flag) => flag switch
+    {
+        Stale => "Past events still awaiting review",
+        Anniversary => "Anniversaries in the next 30 days awaiting review",
+        NoImage => "No image",
+        NoLink => "No ticket or info link",
+        _ => flag,
+    };
+}
+
+public sealed record EventHealth(long Stale, long NoImage, long NoLink, long Anniversary,
+    long? HeroId, string? HeroTitle, DateOnly? HeroDate, long? NextHeroId, string? NextHeroTitle, DateOnly? NextHeroDate);
+
+public sealed record CultureUpcoming(int SiteId, string SiteName, long Upcoming);
 
 public sealed record AdminEvent(long EventId, int SiteId, string SiteName, string Kind, string? ShowTitle, string? Title,
     string? OriginalLang, IReadOnlyList<string> Langs, DateOnly? Start, DateOnly? End, DateOnly? HeroDate, string State,

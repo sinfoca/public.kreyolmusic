@@ -23,6 +23,10 @@ public interface IAdminStore
     Task<AdminArticleDraft?> ArticleAsync(long newsId, string? lang, CancellationToken ct = default);
     Task<AdminEventPage> EventsAsync(AdminEventQuery q, CancellationToken ct = default);
     Task<IReadOnlyDictionary<string, long>> EventCountsAsync(CancellationToken ct = default);
+    Task<EventHealth> EventHealthAsync(DateOnly today, CancellationToken ct = default);
+    Task<IReadOnlyList<CultureUpcoming>> EventsByCultureAsync(DateOnly today, int days, CancellationToken ct = default);
+    /// <summary>Takes past events still awaiting review offline; the count, or -1 when not allowed.</summary>
+    Task<int> OfflineStaleEventsAsync(Guid actorId, DateOnly today, CancellationToken ct = default);
     Task<IReadOnlyList<ShowOption>> ShowOptionsAsync(CancellationToken ct = default);
     Task<AdminEventDraft?> EventAsync(long eventId, string? lang, CancellationToken ct = default);
     Task<(long? EventId, AdminOutcome Outcome)> SaveEventAsync(Guid actorId, long? eventId, EventForm form, string? body,

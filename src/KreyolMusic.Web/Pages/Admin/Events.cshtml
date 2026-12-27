@@ -13,8 +13,21 @@
         <a href="@Model.Url(state: s)" aria-current="@(Model.State == s ? "page" : null)">@ArticleStates.Label(s) <span>@Model.Count(s)</span></a>
     }
 </nav>
+@if (Model.Flag is { } flag)
+{
+    <div class="admin-flag" role="status">
+        <p><strong>@EventFlags.Label(flag)</strong> <a href="@Model.UrlWithoutFlag()">Show all events</a></p>
+        @if (flag == EventFlags.Stale && Model.Result.Total > 0)
+        {
+            <form method="post" action="/admin/events?handler=offlinestale" asp-antiforgery="true">
+                <button type="submit" class="secondary">Take all @Model.Result.Total offline</button>
+            </form>
+        }
+    </div>
+}
 <form method="get" action="/admin/events" class="admin-filters">
     @if (Model.State is not null) { <input type="hidden" name="state" value="@Model.State" /> }
+    @if (Model.Flag is not null) { <input type="hidden" name="flag" value="@Model.Flag" /> }
     <label class="wide">Title <input type="search" name="q" value="@Model.Search" maxlength="100" placeholder="Search any language" /></label>
     <label>Culture
         <select name="culture">
