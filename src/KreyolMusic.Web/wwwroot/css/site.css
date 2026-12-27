@@ -934,3 +934,17 @@ a.card-store:hover { color: var(--color-accent-ink); }
   .culture-lead-text { padding: 0 var(--space-4) var(--space-4); }
   .culture-hero-text { padding: var(--space-5) var(--space-4) var(--space-4); }
 }
+
+/* ---- Members' own events ---- */
+.inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; }
+button.link { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--color-secondary); text-decoration: underline; cursor: pointer; }
+.my-events .status-pending { color: #8a5a00; font-weight: 600; }
+.my-events .status-live { color: #1d6b3a; font-weight: 600; }
+.my-events .status-offline { color: var(--color-text-muted); font-weight: 600; }
+.kind-choice { border: 0; padding: 0; margin: 0 0 var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.kind-choice legend { font-weight: 700; margin-bottom: var(--space-2); }
+.kind-choice label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.date-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+.event-form-image { display: block; max-width: 100%; height: auto; border-radius: var(--radius-md); margin-bottom: var(--space-2); }
+.event-form input[type="url"], .event-form input[type="date"] { width: 100%; box-sizing: border-box; padding: 10px 12px;
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); font: inherit; }

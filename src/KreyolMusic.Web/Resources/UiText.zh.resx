@@ -1813,4 +1813,142 @@
   <data name="cultures.region.other" xml:space="preserve">
     <value>更多文化</value>
   </data>
+  <data name="myEvents.title" xml:space="preserve">
+    <value>我的活动</value>
+  </data>
+  <data name="myEvents.add" xml:space="preserve">
+    <value>添加活动</value>
+  </data>
+  <data name="myEvents.edit" xml:space="preserve">
+    <value>编辑活动</value>
+  </data>
+  <data name="myEvents.offer" xml:space="preserve">
+    <value>音乐会、演出、派对、节日：与社区分享您即将举办的活动。我们的团队会在发布前审核。</value>
+  </data>
+  <data name="myEvents.none" xml:space="preserve">
+    <value>您还没有添加任何活动。</value>
+  </data>
+  <data name="myEvents.general" xml:space="preserve">
+    <value>所有文化</value>
+  </data>
+  <data name="myEvents.kind" xml:space="preserve">
+    <value>活动类型</value>
+  </data>
+  <data name="myEvents.kind.event" xml:space="preserve">
+    <value>音乐会、演出或派对</value>
+  </data>
+  <data name="myEvents.kind.cultural" xml:space="preserve">
+    <value>文化活动</value>
+  </data>
+  <data name="myEvents.state.pending" xml:space="preserve">
+    <value>等待审核</value>
+  </data>
+  <data name="myEvents.state.live" xml:space="preserve">
+    <value>已发布</value>
+  </data>
+  <data name="myEvents.state.offline" xml:space="preserve">
+    <value>未发布</value>
+  </data>
+  <data name="myEvents.withdraw" xml:space="preserve">
+    <value>撤回</value>
+  </data>
+  <data name="myEvents.withdrawn" xml:space="preserve">
+    <value>活动已撤回。</value>
+  </data>
+  <data name="myEvents.sent" xml:space="preserve">
+    <value>谢谢！您的活动已提交审核。</value>
+  </data>
+  <data name="myEvents.resent" xml:space="preserve">
+    <value>您的修改已提交审核。</value>
+  </data>
+  <data name="myEvents.reviewNote" xml:space="preserve">
+    <value>每个活动在 Kreyol Music 上显示前都会经过我们团队审核。</value>
+  </data>
+  <data name="myEvents.editLive" xml:space="preserve">
+    <value>此活动已发布。您的修改会使其重新进入审核，直到我们的团队批准。</value>
+  </data>
+  <data name="myEvents.titleField" xml:space="preserve">
+    <value>活动名称</value>
+  </data>
+  <data name="myEvents.culture" xml:space="preserve">
+    <value>文化</value>
+  </data>
+  <data name="myEvents.start" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="myEvents.end" xml:space="preserve">
+    <value>结束日期（可选）</value>
+  </data>
+  <data name="myEvents.summary" xml:space="preserve">
+    <value>简短描述</value>
+  </data>
+  <data name="myEvents.summaryHint" xml:space="preserve">
+    <value>一两句话，显示在活动列表中。</value>
+  </data>
+  <data name="myEvents.body" xml:space="preserve">
+    <value>详情（可选）</value>
+  </data>
+  <data name="myEvents.bodyHint" xml:space="preserve">
+    <value>地点、时间、阵容、票价……</value>
+  </data>
+  <data name="myEvents.link" xml:space="preserve">
+    <value>门票或更多信息</value>
+  </data>
+  <data name="myEvents.url" xml:space="preserve">
+    <value>链接</value>
+  </data>
+  <data name="myEvents.actionText" xml:space="preserve">
+    <value>按钮文字</value>
+  </data>
+  <data name="myEvents.actionTextHint" xml:space="preserve">
+    <value>购票</value>
+  </data>
+  <data name="myEvents.image" xml:space="preserve">
+    <value>海报或照片</value>
+  </data>
+  <data name="myEvents.removeImage" xml:space="preserve">
+    <value>移除此图片</value>
+  </data>
+  <data name="myEvents.imageHint" xml:space="preserve">
+    <value>JPEG、PNG 或 WebP，最大 5 MB。请仅使用您有权分享的图片。</value>
+  </data>
+  <data name="myEvents.submit" xml:space="preserve">
+    <value>提交审核</value>
+  </data>
+  <data name="myEvents.resubmit" xml:space="preserve">
+    <value>保存并提交审核</value>
+  </data>
+  <data name="myEvents.tooMany" xml:space="preserve">
+    <value>您有 {0} 个活动正在等待审核。请等待审核后再添加。</value>
+  </data>
+  <data name="myEvents.bad.title" xml:space="preserve">
+    <value>请填写活动名称（最多 200 个字符）。</value>
+  </data>
+  <data name="myEvents.bad.summary" xml:space="preserve">
+    <value>请填写简短描述（最多 400 个字符）。</value>
+  </data>
+  <data name="myEvents.bad.body" xml:space="preserve">
+    <value>详情过长（最多 6000 个字符）。</value>
+  </data>
+  <data name="myEvents.bad.date" xml:space="preserve">
+    <value>请选择从今天起两年内的日期。</value>
+  </data>
+  <data name="myEvents.bad.end" xml:space="preserve">
+    <value>结束日期必须在开始之后的 90 天内。</value>
+  </data>
+  <data name="myEvents.bad.url" xml:space="preserve">
+    <value>请检查链接：必须以 https:// 开头（按钮文字最多 60 个字符）。</value>
+  </data>
+  <data name="myEvents.bad.image" xml:space="preserve">
+    <value>图片必须是最大 5 MB 的 JPEG、PNG 或 WebP 文件。</value>
+  </data>
+  <data name="myEvents.bad.upload" xml:space="preserve">
+    <value>图片上传失败，请稍后再试。</value>
+  </data>
+  <data name="myEvents.bad.kind" xml:space="preserve">
+    <value>请选择活动类型。</value>
+  </data>
+  <data name="events.addYours" xml:space="preserve">
+    <value>有即将举办的活动？添加吧</value>
+  </data>
 </root>

@@ -1813,4 +1813,142 @@
   <data name="cultures.region.other" xml:space="preserve">
     <value>Más culturas</value>
   </data>
+  <data name="myEvents.title" xml:space="preserve">
+    <value>Mis eventos</value>
+  </data>
+  <data name="myEvents.add" xml:space="preserve">
+    <value>Añadir un evento</value>
+  </data>
+  <data name="myEvents.edit" xml:space="preserve">
+    <value>Editar evento</value>
+  </data>
+  <data name="myEvents.offer" xml:space="preserve">
+    <value>Conciertos, espectáculos, fiestas, festivales: comparte tu próximo evento con la comunidad. Nuestro equipo lo revisa antes de publicarlo.</value>
+  </data>
+  <data name="myEvents.none" xml:space="preserve">
+    <value>Aún no has añadido ningún evento.</value>
+  </data>
+  <data name="myEvents.general" xml:space="preserve">
+    <value>Todas las culturas</value>
+  </data>
+  <data name="myEvents.kind" xml:space="preserve">
+    <value>Tipo de evento</value>
+  </data>
+  <data name="myEvents.kind.event" xml:space="preserve">
+    <value>Concierto, espectáculo o fiesta</value>
+  </data>
+  <data name="myEvents.kind.cultural" xml:space="preserve">
+    <value>Evento cultural</value>
+  </data>
+  <data name="myEvents.state.pending" xml:space="preserve">
+    <value>Pendiente de revisión</value>
+  </data>
+  <data name="myEvents.state.live" xml:space="preserve">
+    <value>Publicado</value>
+  </data>
+  <data name="myEvents.state.offline" xml:space="preserve">
+    <value>No publicado</value>
+  </data>
+  <data name="myEvents.withdraw" xml:space="preserve">
+    <value>Retirar</value>
+  </data>
+  <data name="myEvents.withdrawn" xml:space="preserve">
+    <value>El evento se ha retirado.</value>
+  </data>
+  <data name="myEvents.sent" xml:space="preserve">
+    <value>¡Gracias! Tu evento se ha enviado a revisión.</value>
+  </data>
+  <data name="myEvents.resent" xml:space="preserve">
+    <value>Tus cambios se han enviado a revisión.</value>
+  </data>
+  <data name="myEvents.reviewNote" xml:space="preserve">
+    <value>Nuestro equipo revisa cada evento antes de que aparezca en Kreyol Music.</value>
+  </data>
+  <data name="myEvents.editLive" xml:space="preserve">
+    <value>Este evento está publicado. Tus cambios lo devuelven a revisión hasta que nuestro equipo los apruebe.</value>
+  </data>
+  <data name="myEvents.titleField" xml:space="preserve">
+    <value>Nombre del evento</value>
+  </data>
+  <data name="myEvents.culture" xml:space="preserve">
+    <value>Cultura</value>
+  </data>
+  <data name="myEvents.start" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="myEvents.end" xml:space="preserve">
+    <value>Fecha de fin (opcional)</value>
+  </data>
+  <data name="myEvents.summary" xml:space="preserve">
+    <value>Descripción breve</value>
+  </data>
+  <data name="myEvents.summaryHint" xml:space="preserve">
+    <value>Una o dos frases, que se muestran en las listas de eventos.</value>
+  </data>
+  <data name="myEvents.body" xml:space="preserve">
+    <value>Detalles (opcional)</value>
+  </data>
+  <data name="myEvents.bodyHint" xml:space="preserve">
+    <value>Lugar, hora, cartel, precios…</value>
+  </data>
+  <data name="myEvents.link" xml:space="preserve">
+    <value>Entradas o más información</value>
+  </data>
+  <data name="myEvents.url" xml:space="preserve">
+    <value>Enlace</value>
+  </data>
+  <data name="myEvents.actionText" xml:space="preserve">
+    <value>Texto del botón</value>
+  </data>
+  <data name="myEvents.actionTextHint" xml:space="preserve">
+    <value>Comprar entradas</value>
+  </data>
+  <data name="myEvents.image" xml:space="preserve">
+    <value>Cartel o foto</value>
+  </data>
+  <data name="myEvents.removeImage" xml:space="preserve">
+    <value>Quitar esta imagen</value>
+  </data>
+  <data name="myEvents.imageHint" xml:space="preserve">
+    <value>JPEG, PNG o WebP, 5 MB como máximo. Usa solo una imagen que tengas derecho a compartir.</value>
+  </data>
+  <data name="myEvents.submit" xml:space="preserve">
+    <value>Enviar a revisión</value>
+  </data>
+  <data name="myEvents.resubmit" xml:space="preserve">
+    <value>Guardar y enviar a revisión</value>
+  </data>
+  <data name="myEvents.tooMany" xml:space="preserve">
+    <value>Tienes {0} eventos pendientes de revisión. Espera a que nuestro equipo los revise para añadir más.</value>
+  </data>
+  <data name="myEvents.bad.title" xml:space="preserve">
+    <value>Añade el nombre del evento (200 caracteres como máximo).</value>
+  </data>
+  <data name="myEvents.bad.summary" xml:space="preserve">
+    <value>Añade una descripción breve (400 caracteres como máximo).</value>
+  </data>
+  <data name="myEvents.bad.body" xml:space="preserve">
+    <value>Los detalles son demasiado largos (6000 caracteres como máximo).</value>
+  </data>
+  <data name="myEvents.bad.date" xml:space="preserve">
+    <value>Elige una fecha entre hoy y dentro de dos años.</value>
+  </data>
+  <data name="myEvents.bad.end" xml:space="preserve">
+    <value>La fecha de fin debe ser posterior al inicio, dentro de 90 días.</value>
+  </data>
+  <data name="myEvents.bad.url" xml:space="preserve">
+    <value>Revisa el enlace: debe empezar por https:// (texto del botón: 60 caracteres como máximo).</value>
+  </data>
+  <data name="myEvents.bad.image" xml:space="preserve">
+    <value>La imagen debe ser un archivo JPEG, PNG o WebP de 5 MB como máximo.</value>
+  </data>
+  <data name="myEvents.bad.upload" xml:space="preserve">
+    <value>No se pudo subir la imagen. Inténtalo de nuevo en un momento.</value>
+  </data>
+  <data name="myEvents.bad.kind" xml:space="preserve">
+    <value>Elige el tipo de evento.</value>
+  </data>
+  <data name="events.addYours" xml:space="preserve">
+    <value>¿Tienes un próximo evento? Añádelo</value>
+  </data>
 </root>

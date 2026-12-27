@@ -1,0 +1,72 @@
+@page "/{lang:lang}/account/events/edit/{id:long?}"
+@model KreyolMusic.Web.Pages.MemberEvents.EditModel
+@{
+    var lang = Model.Lang;
+    var e = Model.Existing;
+    var min = Model.Today.ToString("yyyy-MM-dd");
+}
+<section class="auth store-form event-form">
+    <p class="crumbs"><a href="@SiteUrls.MyEvents(lang)">@Model.T("myEvents.title")</a></p>
+    <h1 class="page-title">@Model.T(e is null ? "myEvents.add" : "myEvents.edit")</h1>
+    <p class="lead">@Model.T(e is { State: "live" } ? "myEvents.editLive" : "myEvents.reviewNote")</p>
+    @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+    <form method="post" enctype="multipart/form-data" class="biz-form" asp-antiforgery="true">
+        <fieldset class="kind-choice">
+            <legend>@Model.T("myEvents.kind")</legend>
+            <label><input type="radio" name="Kind" value="event" checked="@(Model.Kind != "cultural")" /> @Model.T("myEvents.kind.event")</label>
+            <label><input type="radio" name="Kind" value="cultural" checked="@(Model.Kind == "cultural")" /> @Model.T("myEvents.kind.cultural")</label>
+        </fieldset>
+
+        <label for="title">@Model.T("myEvents.titleField")</label>
+        <input id="title" name="Title" type="text" required maxlength="200" value="@Model.Title" />
+
+        <label for="site">@Model.T("myEvents.culture")</label>
+        <select id="site" name="SiteId">
+            <option value="0">@Model.T("myEvents.general")</option>
+            @foreach (var s in Model.Sites)
+            {
+                <option value="@s.SiteId" selected="@(s.SiteId == Model.SiteId)">@s.Name</option>
+            }
+        </select>
+
+        <div class="date-pair">
+            <div>
+                <label for="start">@Model.T("myEvents.start")</label>
+                <input id="start" name="Start" type="date" required min="@min" value="@Model.Start?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div>
+                <label for="end">@Model.T("myEvents.end")</label>
+                <input id="end" name="End" type="date" min="@min" value="@Model.End?.ToString("yyyy-MM-dd")" />
+            </div>
+        </div>
+
+        <label for="summary">@Model.T("myEvents.summary")</label>
+        <textarea id="summary" name="Summary" required maxlength="400" rows="3">@Model.Summary</textarea>
+        <p class="hint">@Model.T("myEvents.summaryHint")</p>
+
+        <label for="body">@Model.T("myEvents.body")</label>
+        <textarea id="body" name="Body" maxlength="6000" rows="8">@Model.Body</textarea>
+        <p class="hint">@Model.T("myEvents.bodyHint")</p>
+
+        <fieldset class="biz-group">
+            <legend>@Model.T("myEvents.link")</legend>
+            <label for="url">@Model.T("myEvents.url")</label>
+            <input id="url" name="ActionUrl" type="url" maxlength="500" placeholder="https://" value="@Model.ActionUrl" />
+            <label for="actionText">@Model.T("myEvents.actionText")</label>
+            <input id="actionText" name="ActionText" type="text" maxlength="60" placeholder="@Model.T("myEvents.actionTextHint")" value="@Model.ActionText" />
+        </fieldset>
+
+        <fieldset class="biz-group">
+            <legend>@Model.T("myEvents.image")</legend>
+            @if (e?.MediaUrl is { } img)
+            {
+                <img class="event-form-image" src="@img" alt="" width="320" height="180" />
+                <label><input type="checkbox" name="RemoveImage" value="true" /> @Model.T("myEvents.removeImage")</label>
+            }
+            <input id="image" name="Image" type="file" accept="image/jpeg,image/png,image/webp" />
+            <p class="hint">@Model.T("myEvents.imageHint")</p>
+        </fieldset>
+
+        <button type="submit">@Model.T(e is null ? "myEvents.submit" : "myEvents.resubmit")</button>
+    </form>
+</section>

@@ -1,0 +1,35 @@
+@page "/{lang:lang}/account/events"
+@model KreyolMusic.Web.Pages.MemberEvents.MineModel
+@{
+    var lang = Model.Lang;
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
+}
+<section class="my-stores my-events">
+    <p class="crumbs"><a href="@SiteUrls.Account(lang)">@Model.T("account.title")</a></p>
+    <h1 class="page-title">@Model.T("myEvents.title")</h1>
+    @if (Model.Flash is not null) { <p class="notice" role="status">@Model.Flash</p> }
+    <p class="market-cta"><a class="button" href="@SiteUrls.MyEventEdit(lang)">@Model.T("myEvents.add")</a> <span>@Model.T("myEvents.offer")</span></p>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="empty">@Model.T("myEvents.none")</p>
+    }
+    <ul class="mod-items">
+        @foreach (var e in Model.Items)
+        {
+            var when = e.Start is { } s ? s.ToString("d MMMM yyyy", culture) + (e.End is { } en && en != s ? " – " + en.ToString("d MMMM yyyy", culture) : "") : "—";
+            <li class="mod-item">
+                <p class="title"><strong>@(e.Title ?? "—")</strong> · @Model.T(e.Kind == "cultural" ? "myEvents.kind.cultural" : "myEvents.kind.event")</p>
+                <p class="meta">@when · @Model.CultureName(e.SiteId)</p>
+                <p class="meta"><span class="status status-@e.State">@Model.T("myEvents.state." + e.State)</span></p>
+                <form method="post" asp-page-handler="Withdraw" asp-route-id="@e.EventId" asp-antiforgery="true" class="inline-actions">
+                    @if (e.State == "live")
+                    {
+                        <a href="@SiteUrls.Event(lang, e.EventId, Slug.From(e.Title, "event"))">@Model.T("moderation.view")</a> <span aria-hidden="true">·</span>
+                    }
+                    <a href="@SiteUrls.MyEventEdit(lang, e.EventId)">@Model.T("myEvents.edit")</a> <span aria-hidden="true">·</span>
+                    <button type="submit" class="link">@Model.T("myEvents.withdraw")</button>
+                </form>
+            </li>
+        }
+    </ul>
+</section>
