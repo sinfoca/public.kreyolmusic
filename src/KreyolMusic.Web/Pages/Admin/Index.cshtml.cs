@@ -8,7 +8,8 @@ namespace KreyolMusic.Web.Pages.Admin;
 
 /// <summary>/admin: what is waiting in each section this admin manages, what was published lately,
 /// and (for owners) the latest admin activity.</summary>
-public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStoreRepository stores, IAdminStore admins, TimeProvider time)
+public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStoreRepository stores, IAdminStore admins, TimeProvider time,
+    ILogger<IndexModel> log)
     : AdminPageModel(current)
 {
     public const int ListSize = 5;
@@ -37,33 +38,49 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public long WaitingTotal => ArticleCounts.GetValueOrDefault(ArticleStates.Pending) + WaitingComments.Count + PendingBusinesses.Count;
     public IReadOnlyList<string> LegacySections => AdminSections.All.Where(s => Admin.Can(s) && AdminSections.LegacyPath(s) is not null).ToList();
 
+    /// <summary>Parts of the dashboard that could not be loaded. The rest still shows.</summary>
+    public List<string> Problems { get; } = [];
+
     public async Task OnGetAsync(CancellationToken ct)
     {
         Title = "Overview";
         Now = time.GetUtcNow();
+        var today = DateOnly.FromDateTime(Now.UtcDateTime);
         if (CanNews)
         {
-            ArticleCounts = await admins.ArticleCountsAsync(ct);
-            PendingArticles = (await admins.ArticlesAsync(new AdminArticleQuery(State: ArticleStates.Pending, PageSize: ListSize), ct)).Items;
-            RecentArticles = (await admins.ArticlesAsync(new AdminArticleQuery(State: ArticleStates.Live, PageSize: ListSize), ct)).Items;
+            await LoadAsync("Article counts", async () => ArticleCounts = await admins.ArticleCountsAsync(ct));
+            await LoadAsync("Articles to review", async () => PendingArticles =
+                (await admins.ArticlesAsync(new AdminArticleQuery(State: ArticleStates.Pending, PageSize: ListSize), ct)).Items);
+            await LoadAsync("Latest live articles", async () => RecentArticles =
+                (await admins.ArticlesAsync(new AdminArticleQuery(State: ArticleStates.Live, PageSize: ListSize), ct)).Items);
+            await LoadAsync("Most read", async () => TopArticles = await admins.TopArticlesAsync(today.AddDays(-6), ListSize, ct));
+            await LoadAsync("Articles to complete", async () => Gaps = await admins.ArticleGapsAsync(Languages.All, ListSize, ct));
         }
         if (CanCommunity)
-            WaitingComments = await social.ListForModerationAsync(ContentStatus.Inactive, 500, ct);
+            await LoadAsync("Comments waiting", async () => WaitingComments = await social.ListForModerationAsync(ContentStatus.Inactive, 500, ct));
         if (CanBusiness)
-            PendingBusinesses = await stores.ListForModerationAsync(StoreStatus.Pending, Now, 500, ct);
-        if (Admin.IsOwner)
-            Activity = await admins.RecentLogAsync(8, ct);
-
-        var today = DateOnly.FromDateTime(Now.UtcDateTime);
-        if (CanFans) Fans = await admins.FanStatsAsync(Now, ct);
-        if (CanFans || CanNews) Daily = await admins.DailyStatsAsync(today.AddDays(1 - TrendDays), today, ct);
-        if (CanNews)
         {
-            TopArticles = await admins.TopArticlesAsync(today.AddDays(-6), ListSize, ct);
-            Gaps = await admins.ArticleGapsAsync(Languages.All, ListSize, ct);
+            await LoadAsync("Businesses to approve", async () => PendingBusinesses = await stores.ListForModerationAsync(StoreStatus.Pending, Now, 500, ct));
+            await LoadAsync("Free trials ending", async () => Trials = await admins.TrialsEndingAsync(Now, TrialDays, ct));
         }
-        if (CanEvents) Upcoming = (await admins.UpcomingEventsAsync(today, UpcomingDays, ct)).Take(ListSize + 3).ToList();
-        if (CanBusiness) Trials = await admins.TrialsEndingAsync(Now, TrialDays, ct);
+        if (Admin.IsOwner)
+            await LoadAsync("Admin activity", async () => Activity = await admins.RecentLogAsync(8, ct));
+        if (CanFans)
+            await LoadAsync("Fan figures", async () => Fans = await admins.FanStatsAsync(Now, ct));
+        if (CanFans || CanNews)
+            await LoadAsync("Daily trend", async () => Daily = await admins.DailyStatsAsync(today.AddDays(1 - TrendDays), today, ct));
+        if (CanEvents)
+            await LoadAsync("Coming up", async () => Upcoming = (await admins.UpcomingEventsAsync(today, UpcomingDays, ct)).Take(ListSize + 3).ToList());
+    }
+
+    private async Task LoadAsync(string part, Func<Task> load)
+    {
+        try { await load(); }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            log.LogError(e, "Admin dashboard: could not load {Part}", part);
+            Problems.Add(Admin.IsOwner ? $"{part}: {e.GetType().Name}: {e.Message}" : part);
+        }
     }
 
     /// <summary>"5 min ago", "3 h ago", "2 days ago", then a date.</summary>
