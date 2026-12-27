@@ -1,5 +1,6 @@
 using KreyolMusic.Core.Admin;
 using KreyolMusic.Core.Market;
+using KreyolMusic.Core.Routing;
 using KreyolMusic.Core.Social;
 using KreyolMusic.Web.Infrastructure;
 
@@ -19,6 +20,16 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public IReadOnlyList<StoreModerationItem> PendingBusinesses { get; private set; } = [];
     public IReadOnlyList<AdminLogEntry> Activity { get; private set; } = [];
     public DateTimeOffset Now { get; private set; }
+    public FanStats? Fans { get; private set; }
+    public IReadOnlyList<DailyStat> Daily { get; private set; } = [];
+    public IReadOnlyList<TopArticle> TopArticles { get; private set; } = [];
+    public ArticleGaps? Gaps { get; private set; }
+    public IReadOnlyList<UpcomingEvent> Upcoming { get; private set; } = [];
+    public IReadOnlyList<TrialEnding> Trials { get; private set; } = [];
+
+    public const int TrendDays = 30, UpcomingDays = 30, TrialDays = 14;
+    public bool CanFans => Admin.IsOwner || Admin.Can(AdminSections.Community);
+    public bool CanEvents => Admin.Can(AdminSections.Events) || CanNews;
 
     public bool CanNews => Admin.Can(AdminSections.News);
     public bool CanCommunity => Admin.Can(AdminSections.Community);
@@ -42,6 +53,17 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
             PendingBusinesses = await stores.ListForModerationAsync(StoreStatus.Pending, Now, 500, ct);
         if (Admin.IsOwner)
             Activity = await admins.RecentLogAsync(8, ct);
+
+        var today = DateOnly.FromDateTime(Now.UtcDateTime);
+        if (CanFans) Fans = await admins.FanStatsAsync(Now, ct);
+        if (CanFans || CanNews) Daily = await admins.DailyStatsAsync(today.AddDays(1 - TrendDays), today, ct);
+        if (CanNews)
+        {
+            TopArticles = await admins.TopArticlesAsync(today.AddDays(-6), ListSize, ct);
+            Gaps = await admins.ArticleGapsAsync(Languages.All, ListSize, ct);
+        }
+        if (CanEvents) Upcoming = (await admins.UpcomingEventsAsync(today, UpcomingDays, ct)).Take(ListSize + 3).ToList();
+        if (CanBusiness) Trials = await admins.TrialsEndingAsync(Now, TrialDays, ct);
     }
 
     /// <summary>"5 min ago", "3 h ago", "2 days ago", then a date.</summary>
@@ -55,6 +77,16 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
         if (d < TimeSpan.FromDays(7)) return (int)d.TotalDays == 1 ? "yesterday" : $"{(int)d.TotalDays} days ago";
         return t.ToString("d MMM yyyy");
     }
+
+    /// <summary>"+3 vs last week", "−2 vs last week" or "same as last week".</summary>
+    public static string Change(long now, long before) => (now - before) switch
+    {
+        0 => "same as last week",
+        > 0 and var d => $"+{d} vs last week",
+        var d => $"\u2212{-d} vs last week",
+    };
+
+    public static string LangNames(IReadOnlyList<string> langs) => string.Join(", ", langs.Select(l => l.ToUpperInvariant()));
 
     public static string Short(string? text, int max = 110) =>
         text is null ? "" : text.Length <= max ? text : text[..max].TrimEnd() + "…";

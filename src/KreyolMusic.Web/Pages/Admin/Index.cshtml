@@ -31,11 +31,36 @@
     {
         <li><a href="/admin/community" class="@(Model.WaitingComments.Count > 0 ? "attention" : null)"><strong>@Model.WaitingComments.Count</strong><span>Comments waiting</span></a></li>
     }
+    @if (Model.Fans is { } f)
+    {
+        <li><div><strong>@f.Members.ToString("N0")</strong><span>Fans signed up</span><small>+@f.MembersWeek this week, @IndexModel.Change(f.MembersWeek, f.MembersPrevWeek)</small></div></li>
+        <li><div><strong>@f.FollowsWeek.ToString("N0")</strong><span>Artist follows this week</span><small>@IndexModel.Change(f.FollowsWeek, f.FollowsPrevWeek), @f.Follows.ToString("N0") in all</small></div></li>
+    }
     @if (Model.CanBusiness)
     {
         <li><a href="/admin/business" class="@(Model.PendingBusinesses.Count > 0 ? "attention" : null)"><strong>@Model.PendingBusinesses.Count</strong><span>Businesses to approve</span></a></li>
     }
 </ul>
+
+@if (Model.Daily.Count > 0)
+{
+    <div class="dash-trends">
+        @if (Model.CanFans)
+        {
+            <section class="dash-panel">
+                <h2>Fan sign-ups</h2>
+                <partial name="_BarTrend" model="@(("sign-ups", "sign-ups", (IReadOnlyList<(DateOnly, long)>)Model.Daily.Select(d => (d.Day, d.Signups)).ToList()))" />
+            </section>
+        }
+        @if (Model.CanNews)
+        {
+            <section class="dash-panel">
+                <h2>Article views</h2>
+                <partial name="_BarTrend" model="@(("views", "views", (IReadOnlyList<(DateOnly, long)>)Model.Daily.Select(d => (d.Day, d.Views)).ToList()))" />
+            </section>
+        }
+    </div>
+}
 
 <div class="dash-grid">
     @if (Model.CanNews)
@@ -103,6 +128,73 @@
                 }
             </ul>
             <a class="more" href="/admin/articles?state=live">All live articles</a>
+        </section>
+    }
+    @if (Model.CanNews)
+    {
+        <section class="dash-panel">
+            <h2>Most read this week</h2>
+            @if (Model.TopArticles.Count == 0) { <p class="admin-empty">No views counted yet. Views are counted from the day this was turned on.</p> }
+            <ol class="dash-list ranked">
+                @foreach (var a in Model.TopArticles)
+                {
+                    <li>
+                        <a href="/admin/articles/@a.NewsId">@(a.Title ?? "(untitled)")</a>
+                        <span class="meta">@a.SiteName · @a.Views.ToString("N0") @(a.Views == 1 ? "view" : "views")</span>
+                    </li>
+                }
+            </ol>
+        </section>
+        @if (Model.Gaps is { } g)
+        {
+            <section class="dash-panel">
+                <h2>Articles to complete</h2>
+                <p class="dash-note">Live articles: @g.UntranslatedTotal.ToString("N0") missing a translation, @g.NoImageTotal.ToString("N0") without an image.</p>
+                @if (g.Items.Count == 0) { <p class="admin-empty">Every live article has an image and all @KreyolMusic.Core.Routing.Languages.All.Count languages.</p> }
+                <ul class="dash-list">
+                    @foreach (var a in g.Items)
+                    {
+                        <li>
+                            <a href="/admin/articles/@a.NewsId">@(a.Title ?? "(untitled)")</a>
+                            <span class="meta">@a.SiteName@(a.MissingImage ? " · No image" : "")@(a.MissingLangs.Count > 0 ? " · Missing " + IndexModel.LangNames(a.MissingLangs) : "")</span>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    }
+    @if (Model.CanEvents)
+    {
+        <section class="dash-panel">
+            <h2>Coming up</h2>
+            <p class="dash-note">Shows and anniversaries of historical events in the next @IndexModel.UpcomingDays days.</p>
+            @if (Model.Upcoming.Count == 0) { <p class="admin-empty">Nothing in the next @IndexModel.UpcomingDays days.</p> }
+            <ul class="dash-list">
+                @foreach (var e in Model.Upcoming)
+                {
+                    <li>
+                        <a href="/en/events/@e.EventId">@(e.Title ?? "(untitled)")</a>
+                        <span class="meta">@e.OnDate.ToString("ddd d MMM") · @(e.Years is { } y ? y + " years" : e.Kind == "show" ? "Show" : "Event") · @e.SiteName</span>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+    @if (Model.CanBusiness)
+    {
+        <section class="dash-panel">
+            <h2>Free trials ending</h2>
+            <p class="dash-note">Listed businesses whose trial ends in the next @IndexModel.TrialDays days and who haven't paid yet.</p>
+            @if (Model.Trials.Count == 0) { <p class="admin-empty">None in the next @IndexModel.TrialDays days.</p> }
+            <ul class="dash-list">
+                @foreach (var t in Model.Trials.Take(IndexModel.ListSize))
+                {
+                    <li>
+                        <a href="/admin/business?status=active">@t.Name</a>
+                        <span class="meta">Ends @t.TrialEndsAt.ToString("d MMM") · @(t.City is null ? "" : t.City + " · ")@t.OwnerEmail</span>
+                    </li>
+                }
+            </ul>
         </section>
     }
     @if (Model.Admin.IsOwner)

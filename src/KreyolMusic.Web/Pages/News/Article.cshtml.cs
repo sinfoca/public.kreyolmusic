@@ -1,4 +1,5 @@
 using Ganss.Xss;
+using KreyolMusic.Core.Admin;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Core.Social;
@@ -16,7 +17,10 @@ public sealed class ArticleModel(
     StorageOptions storage,
     SocialBlockLoader socialLoader,
     NewsCategories taxonomy,
-    IContributorRepository contributors) : SitePageModel
+    IContributorRepository contributors,
+    IArticleViews views,
+    TimeProvider time,
+    ILogger<ArticleModel> log) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
@@ -87,7 +91,16 @@ public sealed class ArticleModel(
         Meta = meta;
         Social = await socialLoader.LoadAsync(urlLang, TargetType.News, article.NewsId, canonicalPath, "social.comments",
             TempData[SocialBlock.FlashKey] as string, ct);
+        await CountViewAsync(article.NewsId, ct);
         return Page();
+    }
+
+    /// <summary>Adds one to today's view count for the admin dashboard. A failure never breaks the page.</summary>
+    private async Task CountViewAsync(long newsId, CancellationToken ct)
+    {
+        if (!ViewCounting.Counts(Request)) return;
+        try { await views.AddAsync(newsId, DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime), ct); }
+        catch (Exception e) when (e is not OperationCanceledException) { log.LogWarning(e, "Could not count a view of article {NewsId}", newsId); }
     }
 
     /// <summary>The summary, or the start of the body as plain text, at most 160 characters.</summary>

@@ -21,6 +21,12 @@ public interface IAdminStore
     Task<AdminArticlePage> ArticlesAsync(AdminArticleQuery q, CancellationToken ct = default);
     Task<IReadOnlyDictionary<string, long>> ArticleCountsAsync(CancellationToken ct = default);
     Task<AdminArticleDraft?> ArticleAsync(long newsId, string? lang, CancellationToken ct = default);
+    Task<FanStats> FanStatsAsync(DateTimeOffset now, CancellationToken ct = default);
+    Task<IReadOnlyList<DailyStat>> DailyStatsAsync(DateOnly from, DateOnly to, CancellationToken ct = default);
+    Task<IReadOnlyList<TopArticle>> TopArticlesAsync(DateOnly since, int limit, CancellationToken ct = default);
+    Task<ArticleGaps> ArticleGapsAsync(IReadOnlyList<string> langs, int limit, CancellationToken ct = default);
+    Task<IReadOnlyList<UpcomingEvent>> UpcomingEventsAsync(DateOnly today, int days, CancellationToken ct = default);
+    Task<IReadOnlyList<TrialEnding>> TrialsEndingAsync(DateTimeOffset now, int days, CancellationToken ct = default);
     Task<(long? NewsId, AdminOutcome Outcome)> SaveArticleAsync(Guid actorId, long? newsId, ArticleForm form, string body,
         bool setMedia, string? mediaPath, DateTimeOffset now, CancellationToken ct = default);
 }

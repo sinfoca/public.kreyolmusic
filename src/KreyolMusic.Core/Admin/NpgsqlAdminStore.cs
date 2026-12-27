@@ -120,6 +120,70 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         return counts;
     }
 
+    public async Task<FanStats> FanStatsAsync(DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_dash_fans", P("p_now", now));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        await r.ReadAsync(ct);
+        return new FanStats(r.GetInt64(0), r.GetInt64(1), r.GetInt64(2), r.GetInt64(3), r.GetInt64(4), r.GetInt64(5));
+    }
+
+    public async Task<IReadOnlyList<DailyStat>> DailyStatsAsync(DateOnly from, DateOnly to, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_dash_daily", P("p_from", from), P("p_to", to));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<DailyStat>();
+        while (await r.ReadAsync(ct))
+            list.Add(new DailyStat(r.GetFieldValue<DateOnly>(0), r.GetInt64(1), r.GetInt64(2), r.GetInt64(3)));
+        return list;
+    }
+
+    public async Task<IReadOnlyList<TopArticle>> TopArticlesAsync(DateOnly since, int limit, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_dash_top_articles", P("p_since", since), P("p_limit", limit));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<TopArticle>();
+        while (await r.ReadAsync(ct)) list.Add(new TopArticle(r.GetInt64(0), r.GetString(1), Str(r, 2), r.GetInt64(3)));
+        return list;
+    }
+
+    public async Task<ArticleGaps> ArticleGapsAsync(IReadOnlyList<string> langs, int limit, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_dash_gaps",
+            P("p_langs", NpgsqlDbType.Array | NpgsqlDbType.Text, langs.ToArray()), P("p_limit", limit));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<ArticleGap>();
+        long noImage = 0, untranslated = 0;
+        while (await r.ReadAsync(ct))
+        {
+            list.Add(new ArticleGap(r.GetInt64(0), r.GetString(1), Str(r, 2), r.GetBoolean(3), r.GetFieldValue<string[]>(4)));
+            noImage = r.GetInt64(5);
+            untranslated = r.GetInt64(6);
+        }
+        return new ArticleGaps(list, noImage, untranslated);
+    }
+
+    public async Task<IReadOnlyList<UpcomingEvent>> UpcomingEventsAsync(DateOnly today, int days, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_dash_upcoming", P("p_today", today), P("p_days", days));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<UpcomingEvent>();
+        while (await r.ReadAsync(ct))
+            list.Add(new UpcomingEvent(r.GetInt64(0), r.GetString(1), r.GetString(2), Str(r, 3), r.GetFieldValue<DateOnly>(4),
+                r.IsDBNull(5) ? null : r.GetInt32(5)));
+        return list;
+    }
+
+    public async Task<IReadOnlyList<TrialEnding>> TrialsEndingAsync(DateTimeOffset now, int days, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_dash_trials", P("p_now", now), P("p_days", days));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<TrialEnding>();
+        while (await r.ReadAsync(ct))
+            list.Add(new TrialEnding(r.GetInt64(0), r.GetString(1), Str(r, 2), r.GetString(3), r.GetFieldValue<DateTimeOffset>(4)));
+        return list;
+    }
+
     public async Task<AdminArticleDraft?> ArticleAsync(long newsId, string? lang, CancellationToken ct = default)
     {
         await using var cmd = Call(db, "fans.fn_public_admin_article_item", P("p_news_id", newsId), P("p_lang", NpgsqlDbType.Text, lang));
