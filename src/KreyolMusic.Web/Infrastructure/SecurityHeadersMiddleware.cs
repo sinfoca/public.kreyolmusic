@@ -5,7 +5,8 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
 {
     private readonly string _csp = string.Join("; ",
         "default-src 'self'",
-        $"img-src 'self' data: {new Uri(storage.PublicBaseUrl).GetLeftPart(UriPartial.Authority)}",
+        // Map tiles for the business directory come from OpenStreetMap.
+        $"img-src 'self' data: {new Uri(storage.PublicBaseUrl).GetLeftPart(UriPartial.Authority)} https://tile.openstreetmap.org",
         "style-src 'self'",
         "script-src 'self'",
         "font-src 'self'",

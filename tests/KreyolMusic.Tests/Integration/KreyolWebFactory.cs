@@ -45,6 +45,21 @@ public sealed class CapturingEmailSender : IEmailSender
     }
 }
 
+/// <summary>Finds places from a fixed list instead of calling OpenStreetMap; remembers what it was asked.</summary>
+public sealed class FakeGeocoder : KreyolMusic.Core.Market.IGeocoder
+{
+    public Dictionary<string, KreyolMusic.Core.Market.GeoPoint> Places { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public List<string> Asked { get; } = [];
+
+    public Task<KreyolMusic.Core.Market.GeoPoint?> FindAsync(string? address, string? city, string countryCode,
+        CancellationToken ct = default)
+    {
+        var key = $"{address}|{city}|{countryCode}";
+        lock (Asked) Asked.Add(key);
+        return Task.FromResult(Places.TryGetValue(key, out var p) ? p : null);
+    }
+}
+
 public sealed class KreyolWebFactory : WebApplicationFactory<Program>
 {
     public static string? ConnectionString => Environment.GetEnvironmentVariable("KREYOL_TEST_DB");
@@ -56,6 +71,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
     static KreyolWebFactory() => Environment.SetEnvironmentVariable("DOTNET_USE_POLLING_FILE_WATCHER", "true");
 
     public CapturingEmailSender Email { get; } = new();
+    public FakeGeocoder Geocoder { get; } = new();
     public FakeRadioStatus Radio { get; } = new();
     public FakeTimeProvider Time { get; } = new(new DateTimeOffset(2026, 12, 21, 12, 0, 0, TimeSpan.Zero));
 
@@ -69,6 +85,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
         builder.ConfigureTestServices(s =>
         {
             s.AddSingleton<IEmailSender>(Email);
+            s.AddSingleton<KreyolMusic.Core.Market.IGeocoder>(Geocoder);
             s.AddSingleton<TimeProvider>(Time);
             s.AddSingleton<IRadioStatusSource>(Radio);
         });
@@ -94,6 +111,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "005_follow.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "006_business.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "007_business_city.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "008_business_map.sql")),
             "truncate fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);

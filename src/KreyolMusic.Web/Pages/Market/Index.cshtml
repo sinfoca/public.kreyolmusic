@@ -41,6 +41,7 @@
             </select>
         }
         @if (Model.Culture is not null) { <input type="hidden" name="culture" value="@Model.Culture.SiteId" /> }
+        @if (Model.MapView) { <input type="hidden" name="view" value="map" /> }
         <button type="submit">@Model.T("market.searchButton")</button>
     </form>
 
@@ -68,7 +69,19 @@
         }
     </nav>
 
-    @if (Model.Items.Count == 0)
+    <nav class="view-toggle" aria-label="@Model.T("market.view")">
+        <a href="@Model.ViewUrl(false)" aria-current="@(Model.MapView ? null : "page")">@Model.T("market.viewList")</a>
+        <a href="@Model.ViewUrl(true)" aria-current="@(Model.MapView ? "page" : null)">@Model.T("market.viewMap")</a>
+    </nav>
+
+    @if (Model.MapView)
+    {
+        <p class="result-count">@(Model.Total == 1 ? Model.T("market.onMap1") : Model.T("market.onMap", Model.Total))</p>
+        <div id="biz-map" class="biz-map" role="region" aria-label="@Model.T("market.viewMap")"></div>
+        <script type="application/json" id="biz-pins">@Html.Raw(Model.PinsJson())</script>
+        <noscript><p class="empty">@Model.T("market.mapNeedsScript")</p></noscript>
+    }
+    else if (Model.Items.Count == 0)
     {
         <p class="empty">@Model.T("market.empty")</p>
     }
@@ -102,5 +115,14 @@
     }
 </section>
 @section Scripts {
-    <script src="~/js/market-search.js" asp-append-version="true"></script>
+    <script src="~/js/market-search.js" asp-append-version="true" defer></script>
+    @if (Model.MapView)
+    {
+        <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
+        <link rel="stylesheet" href="~/lib/leaflet/MarkerCluster.css" />
+        <link rel="stylesheet" href="~/lib/leaflet/MarkerCluster.Default.css" />
+        <script src="~/lib/leaflet/leaflet.js" defer></script>
+        <script src="~/lib/leaflet/leaflet.markercluster.js" defer></script>
+        <script src="~/js/business-map.js" asp-append-version="true" defer></script>
+    }
 }

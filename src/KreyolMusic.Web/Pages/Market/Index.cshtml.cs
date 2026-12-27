@@ -26,6 +26,9 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
     public IReadOnlyList<BusinessCity> Cities { get; private set; } = [];
     public string? Search { get; private set; }
     public int PageNumber { get; private set; } = 1;
+    /// <summary>?view=map: the same filters shown as pins on a map.</summary>
+    public bool MapView { get; private set; }
+    public IReadOnlyList<BusinessPin> Pins { get; private set; } = [];
 
     public async Task<IActionResult> OnGetAsync(string? category, string? subcategory, CancellationToken ct)
     {
@@ -46,11 +49,12 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
         Search = string.IsNullOrWhiteSpace(Request.Query["q"]) ? null : Request.Query["q"].ToString().Trim();
         if (Search is { Length: > 100 }) Search = Search[..100];
 
+        MapView = Request.Query["view"] == "map";
         // The search form's category menu: move it into the path so every list has one address.
         if (Request.Query.ContainsKey("category"))
         {
             var picked = Categories.FirstOrDefault(c => c.Slug == Request.Query["category"]);
-            return Redirect(SiteUrls.MarketCategory(Lang, picked?.Slug, null, Culture?.SiteId, Country, Search, City));
+            return Redirect(WithView(SiteUrls.MarketCategory(Lang, picked?.Slug, null, Culture?.SiteId, Country, Search, City), MapView));
         }
         if (category is not null)
         {
@@ -64,10 +68,19 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
         }
         if (int.TryParse(Request.Query["page"], out var page) && page > 1) PageNumber = Math.Min(page, 1000);
 
-        var result = await stores.SearchAsync(new BusinessQuery(Culture?.SiteId, Category?.CategoryId, Subcategory?.SubcategoryId,
-            Country, Search, PageSize, (PageNumber - 1) * PageSize, City), time.GetUtcNow(), ct);
-        Items = result.Items;
-        Total = result.Total;
+        var query = new BusinessQuery(Culture?.SiteId, Category?.CategoryId, Subcategory?.SubcategoryId,
+            Country, Search, PageSize, (PageNumber - 1) * PageSize, City);
+        if (MapView)
+        {
+            Pins = await stores.MapAsync(query, time.GetUtcNow(), ct);
+            Total = Pins.Count;
+        }
+        else
+        {
+            var result = await stores.SearchAsync(query, time.GetUtcNow(), ct);
+            Items = result.Items;
+            Total = result.Total;
+        }
 
         var heading = Heading();
         var meta = new PageMeta
@@ -75,7 +88,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
             Title = heading + " | Kreyol Music",
             Description = T("market.lead"),
             CanonicalPath = Url(PageNumber),
-            NoIndex = Search is not null,
+            NoIndex = Search is not null || MapView,
         };
         AddLanguageAlternates(meta, l => SiteUrls.MarketCategory(l, Category?.Slug, Subcategory?.Slug, Culture?.SiteId, Country, null, City));
         Meta = meta;
@@ -96,8 +109,26 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
         var sub = subcategory == "\0" ? (category == "\0" ? Subcategory?.Slug : null) : subcategory;
         var url = SiteUrls.MarketCategory(Lang, cat, sub, siteId == -1 ? Culture?.SiteId : siteId,
             country == "\0" ? Country : country, Search, country == "\0" ? City : null);
-        return page > 1 ? url + (url.Contains('?') ? "&" : "?") + $"page={page}" : url;
+        url = page > 1 && !MapView ? url + (url.Contains('?') ? "&" : "?") + $"page={page}" : url;
+        return WithView(url, MapView);
     }
+
+    /// <summary>This list's address as a list or as a map.</summary>
+    public string ViewUrl(bool map) => WithView(SiteUrls.MarketCategory(Lang, Category?.Slug, Subcategory?.Slug,
+        Culture?.SiteId, Country, Search, City), map);
+
+    private static string WithView(string url, bool map) => map ? url + (url.Contains('?') ? "&" : "?") + "view=map" : url;
+
+    /// <summary>The pins as JSON for the map script: id, name, link, kind and place of each business.</summary>
+    public string PinsJson() => System.Text.Json.JsonSerializer.Serialize(Pins.Select(p => new
+    {
+        n = p.Name,
+        u = SiteUrls.Store(Lang, p.StoreId, Slug.From(p.Name, "store")),
+        k = SubcategoryName(p.SubcategoryId) ?? CategoryName(p.CategoryId),
+        w = string.Join(", ", new[] { p.City, p.CountryCode is null ? null : Countries.Name(p.CountryCode, Lang) }.OfType<string>()),
+        a = p.Latitude,
+        o = p.Longitude,
+    }));
 
     public string CategoryName(int? id) => Categories.FirstOrDefault(c => c.CategoryId == id)?.Name(Lang) ?? "";
 

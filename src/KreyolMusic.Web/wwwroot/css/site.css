@@ -831,3 +831,16 @@ a.card-store:hover { color: var(--color-accent-ink); }
 .biz-photo-edit img { width: 120px; height: 90px; object-fit: cover; border-radius: 6px; display: block; }
 @media (max-width: 720px) { .biz-gallery { grid-template-columns: repeat(2, 1fr); } }
 .biz-video { max-width: 48rem; margin: 1rem 0; border-radius: 10px; overflow: hidden; background: #000; }
+
+/* ---- Business directory: list / map ------------------------------------------------------- */
+.view-toggle { display: inline-flex; margin: 4px 0 12px; border: 1px solid var(--color-border, #d9d9d9); border-radius: 999px; overflow: hidden; }
+.view-toggle a { padding: 8px 18px; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; color: inherit; font-weight: 600; }
+.view-toggle a + a { border-left: 1px solid var(--color-border, #d9d9d9); }
+.view-toggle a[aria-current="page"] { background: var(--color-surface-strong); color: #fff; }
+.biz-map { height: 70vh; min-height: 360px; max-height: 720px; border-radius: 12px; overflow: hidden; z-index: 0; }
+.pin-map { height: 260px; border-radius: 10px; overflow: hidden; margin-top: 6px; z-index: 0; }
+.biz-pin { margin-top: 12px; }
+.biz-pop { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.biz-pop a { font-weight: 700; font-size: 15px; }
+.biz-pop span { color: #555; }
+@media (max-width: 760px) { .biz-map { height: 60vh; min-height: 320px; } }

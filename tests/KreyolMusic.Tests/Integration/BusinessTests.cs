@@ -239,4 +239,76 @@ public sealed class BusinessTests : IAsyncLifetime
             (await _anon.GetAsync("/en/marketplace?category=food-drink&country=CA&city=Toronto")).Location());
         Assert.Contains("Lakay Restaurant", await Html(_anon, "/en/marketplace?city=Toronto")); // no country: ignored
     }
+
+    [DbFact]
+    public async Task Businesses_show_on_a_map_from_their_address_or_their_own_pin()
+    {
+        _factory.Geocoder.Places["123 rue Saint-Denis|Montréal|CA"] = new(45.515, -73.5617);
+        _factory.Geocoder.Places["|Toronto|CA"] = new(43.6532, -79.3832);
+        await Save(Restaurant());
+        var t = Restaurant("Toronto Griot"); t["City"] = "Toronto"; t["Address"] = ""; await Save(t);
+        var p = Restaurant("Pinned Place"); p["Latitude"] = "46.8139"; p["Longitude"] = "-71.208"; p["PinMoved"] = "true";
+        await Save(p);
+        var n = Restaurant("Nowhere Inn"); n["Address"] = "Unknown road"; await Save(n);
+        await Save(Restaurant("Not Approved"));
+        await Approve(1); await Approve(2); await Approve(3); await Approve(4);
+
+        Assert.Equal(45.515, await Fans.ScalarAsync("select latitude from fans.store where store_id = 1"));
+        Assert.Equal(43.6532, await Fans.ScalarAsync("select latitude from fans.store where store_id = 2"));
+        Assert.Equal(46.8139, await Fans.ScalarAsync("select latitude from fans.store where store_id = 3"));
+        Assert.Equal(DBNull.Value, await Fans.ScalarAsync("select latitude from fans.store where store_id = 4"));
+
+        var list = await Html(_anon, "/en/marketplace/food-drink?country=CA");
+        Assert.Contains("href=\"/en/marketplace/food-drink?country=CA&amp;view=map\"", list);
+        Assert.Contains("Nowhere Inn", list); // the list shows everything
+
+        var map = await Html(_anon, "/en/marketplace/food-drink?country=CA&view=map");
+        Assert.Contains("3 businesses on the map", map);
+        Assert.Contains("\"n\":\"Lakay Restaurant\",\"u\":\"/en/marketplace/1/lakay-restaurant\",\"k\":\"Restaurants\",\"w\":\"Montréal, Canada\"".Replace("é", "\\u00E9"), map);
+        Assert.Contains("\"a\":46.8139,\"o\":-71.208", map);
+        Assert.DoesNotContain("Nowhere Inn", map);
+        Assert.DoesNotContain("Not Approved", map);
+        Assert.Contains("<input type=\"hidden\" name=\"view\" value=\"map\" />", map);
+        Assert.Contains("href=\"/en/marketplace/food-drink/restaurants?country=CA&amp;view=map\"", map);
+        Assert.Contains("/lib/leaflet/leaflet.js", map);
+        Assert.Contains("1 business on the map", await Html(_anon, "/en/marketplace?country=CA&city=Toronto&view=map"));
+        Assert.Equal("/en/marketplace/food-drink?country=CA&view=map",
+            (await _anon.GetAsync("/en/marketplace?category=food-drink&country=CA&view=map")).Location());
+
+        var r = await _anon.GetAsync("/en/marketplace?view=map");
+        Assert.Contains("https://tile.openstreetmap.org", r.Headers.GetValues("Content-Security-Policy").Single());
+    }
+
+    [DbFact]
+    public async Task The_pin_follows_the_address_unless_the_owner_placed_it()
+    {
+        _factory.Geocoder.Places["123 rue Saint-Denis|Montréal|CA"] = new(45.515, -73.5617);
+        _factory.Geocoder.Places["1 rue Jarry|Montréal|CA"] = new(45.54, -73.62);
+        await Save(Restaurant());
+        var edit = await Html(_owner, "/en/account/stores/edit/1");
+        Assert.Contains("data-lat=\"45.515\"", edit);
+        Assert.Contains("data-lng=\"-73.5617\"", edit);
+
+        // Saving again with the same address doesn't ask again.
+        var asked = _factory.Geocoder.Asked.Count;
+        await Save(Restaurant(), 1);
+        Assert.Equal(asked, _factory.Geocoder.Asked.Count);
+
+        // A new address moves the pin; an address that can't be found clears it.
+        var f = Restaurant(); f["Address"] = "1 rue Jarry"; await Save(f, 1);
+        Assert.Equal(45.54, await Fans.ScalarAsync("select latitude from fans.store"));
+        f["Address"] = "Nowhere"; await Save(f, 1);
+        Assert.Equal(DBNull.Value, await Fans.ScalarAsync("select latitude from fans.store"));
+
+        // The owner's own pin wins, and stays when the address changes later without moving it.
+        f["Latitude"] = "45.5"; f["Longitude"] = "-73.6"; f["PinMoved"] = "true"; await Save(f, 1);
+        Assert.Equal(45.5, await Fans.ScalarAsync("select latitude from fans.store"));
+        // A pin out of range is ignored.
+        f["Latitude"] = "200"; await Save(f, 1);
+        Assert.Equal(45.5, await Fans.ScalarAsync("select latitude from fans.store"));
+        // Works whatever the page language (decimal point, not comma).
+        var fr = new Dictionary<string, string>(f) { ["Latitude"] = "45.25" };
+        await _owner.SubmitMultipartAsync("/fr/account/stores/edit/1", fr);
+        Assert.Equal(45.25, await Fans.ScalarAsync("select latitude from fans.store"));
+    }
 }

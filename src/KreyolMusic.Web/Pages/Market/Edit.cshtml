@@ -60,6 +60,14 @@
                 <label for="address">@Model.T("market.address")</label>
                 <input id="address" name="Address" type="text" maxlength="200" value="@Model.Address" />
             </div>
+            <div class="biz-pin">
+                <p class="hint">@Model.T("market.pinHint")</p>
+                <div id="pin-map" class="pin-map" data-lat="@Model.Latitude"
+                     data-lng="@Model.Longitude"></div>
+                <input type="hidden" id="lat" name="Latitude" value="@Model.Latitude" />
+                <input type="hidden" id="lng" name="Longitude" value="@Model.Longitude" />
+                <input type="hidden" id="pin-moved" name="PinMoved" value="false" />
+            </div>
         </fieldset>
 
         <fieldset class="biz-group">
@@ -143,5 +151,8 @@
     </form>
 </section>
 @section Scripts {
-    <script src="~/js/business-form.js" asp-append-version="true"></script>
+    <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
+    <script src="~/js/business-form.js" asp-append-version="true" defer></script>
+    <script src="~/lib/leaflet/leaflet.js" defer></script>
+    <script src="~/js/business-map.js" asp-append-version="true" defer></script>
 }

@@ -11,10 +11,16 @@ public sealed record StoreSaveResult(MarketOutcome Outcome, long? StoreId = null
 public sealed record BusinessForm(int SiteId, int CategoryId, int? SubcategoryId, string? Name, string? Tagline,
     string? Description, string? CountryCode, string? City, string? Address, string? ShopUrl, string? Phone,
     string? Whatsapp, string? Email, string? BookingUrl, string? MenuUrl, byte[]? Logo, bool RemoveLogo,
-    string? VideoUrl = null);
+    string? VideoUrl = null)
+{
+    /// <summary>The pin the owner placed on the form's map, used when <see cref="PinMoved"/>.</summary>
+    public GeoPoint? Pin { get; init; }
+    /// <summary>True when the owner placed or moved the pin themselves; otherwise it is found from the address.</summary>
+    public bool PinMoved { get; init; }
+}
 
 /// <summary>Store owners' and admins' actions on the marketplace, with the checks they need.</summary>
-public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeProvider time)
+public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeProvider time, IGeocoder geocoder)
 {
     /// <summary>Creates a business (storeId null) or saves one the member owns. A new business waits for
     /// approval. Field names the first bad input: category, name, country, url, booking, menu, phone,
@@ -83,14 +89,38 @@ public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeP
             City = StoreRules.CleanCity(f.City), Address = address, Phone = phone, Whatsapp = whatsapp, Email = email,
             BookingUrl = booking, MenuUrl = menu, VideoUrl = video,
         };
+        var before = storeId is { } existingId ? await stores.GetAsync(existingId, now, ct) : null;
         var id = await stores.SaveAsync(storeId, memberId, input, now, ct);
         if (id is null) return new(MarketOutcome.NotFound);
+        await PlacePinAsync(id.Value, memberId, f, input, before, ct);
         await fans.AuditAsync(new AuditEntry(storeId is null ? "store.create" : "store.update", memberId, member.Email,
             null, null, $"store:{id}"), now, ct);
         return new(MarketOutcome.Ok, id);
 
         static StoreSaveResult Bad(string field) => new(MarketOutcome.Invalid, Field: field);
         static bool Has(string? s) => !string.IsNullOrWhiteSpace(s);
+    }
+
+    /// <summary>The owner's own pin wins. Otherwise the pin is found from the address when the business is new,
+    /// has no pin yet or its location changed; if it can't be found, a changed location clears the old pin.</summary>
+    private async Task PlacePinAsync(long storeId, Guid memberId, BusinessForm f, StoreInput input, Store? before,
+        CancellationToken ct)
+    {
+        if (f.PinMoved && f.Pin is { } pin)
+        {
+            await stores.SetLocationAsync(storeId, memberId, pin, ct);
+            return;
+        }
+        var moved = before is null || !Same(before.Address, input.Address) || !Same(before.City, input.City)
+            || before.CountryCode != input.CountryCode;
+        var current = before is null ? null : await stores.LocationAsync(storeId, ct);
+        if (!moved && current is not null) return;
+        GeoPoint? found = null;
+        try { found = await geocoder.FindAsync(input.Address, input.City, input.CountryCode!, ct); }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested) { }
+        if (found is not null || current is not null) await stores.SetLocationAsync(storeId, memberId, found, ct);
+
+        static bool Same(string? a, string? b) => string.Equals(a?.Trim(), b?.Trim(), StringComparison.OrdinalIgnoreCase);
     }
 
     public async Task<MarketOutcome> SetStatusAsync(Guid moderatorId, long storeId, string status, IPAddress? ip,

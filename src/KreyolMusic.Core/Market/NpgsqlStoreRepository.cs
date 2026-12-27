@@ -31,6 +31,36 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
         return list;
     }
 
+    public async Task<GeoPoint?> LocationAsync(long storeId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_market_business_location", P("p_store_id", storeId));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        return await r.ReadAsync(ct) ? new GeoPoint(r.GetDouble(0), r.GetDouble(1)) : null;
+    }
+
+    public async Task<bool> SetLocationAsync(long storeId, Guid memberId, GeoPoint? point, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_market_business_set_location", P("p_store_id", storeId),
+            P("p_member_id", memberId), P("p_latitude", NpgsqlDbType.Double, point?.Latitude),
+            P("p_longitude", NpgsqlDbType.Double, point?.Longitude));
+        return await cmd.ExecuteScalarAsync(ct) is true;
+    }
+
+    public async Task<IReadOnlyList<BusinessPin>> MapAsync(BusinessQuery q, DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_market_business_map", P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
+            P("p_category_id", NpgsqlDbType.Integer, q.CategoryId), P("p_subcategory_id", NpgsqlDbType.Integer, q.SubcategoryId),
+            P("p_country_code", NpgsqlDbType.Text, q.CountryCode), P("p_city", NpgsqlDbType.Text, q.City),
+            P("p_pattern", NewsTaxonomy.LikePattern(q.Search)), P("p_now", now));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<BusinessPin>();
+        while (await r.ReadAsync(ct))
+            list.Add(new BusinessPin(r.GetInt64(0), r.GetString(1), r.IsDBNull(2) ? null : r.GetInt32(2),
+                r.IsDBNull(3) ? null : r.GetInt32(3), r.IsDBNull(4) ? null : r.GetString(4),
+                r.IsDBNull(5) ? null : r.GetString(5), r.GetDouble(6), r.GetDouble(7)));
+        return list;
+    }
+
     public async Task<StoreCard?> FeaturedAsync(int? siteId, DateTimeOffset now, CancellationToken ct = default)
     {
         await using var cmd = Call(db, "fans.fn_public_market_business_featured", P("p_site_id", NpgsqlDbType.Integer, siteId),
