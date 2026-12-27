@@ -16,6 +16,12 @@
                 <p>Managed on the current admin for now.</p>
                 <a href="https://www.kreyolmusic.com@(legacy)" rel="noopener">Open @AdminSections.Label(s) there</a>
             }
+            else if (s == AdminSections.News)
+            {
+                <p>@Model.PendingArticles awaiting review.</p>
+                <a href="/admin/articles">Manage articles</a>
+                <a class="secondary-link" href="https://www.kreyolmusic.com/admin/review" rel="noopener">Review queue on the current admin</a>
+            }
             else if (s == AdminSections.Community)
             {
                 <p>@Model.InactiveComments waiting for review.</p>

@@ -33,6 +33,7 @@
         {
             <nav class="admin-nav" aria-label="Admin">
                 <a href="/admin" aria-current="@Current("/admin")">Overview</a>
+                @if (admin.Can(AdminSections.News)) { <a href="/admin/articles" aria-current="@(path.StartsWith("/admin/articles") ? "page" : null)">Articles</a> }
                 @if (admin.Can(AdminSections.Community)) { <a href="/admin/community" aria-current="@Current("/admin/community")">Community</a> }
                 @if (admin.Can(AdminSections.Business)) { <a href="/admin/business" aria-current="@Current("/admin/business")">Business</a> }
                 @if (admin.IsOwner)

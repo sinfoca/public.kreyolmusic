@@ -87,6 +87,45 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         return Outcome(await cmd.ExecuteScalarAsync(ct) as string);
     }
 
+    public async Task<AdminArticlePage> ArticlesAsync(AdminArticleQuery q, CancellationToken ct = default)
+    {
+        var page = Math.Max(1, q.Page);
+        await using var cmd = Call(db, "fans.fn_public_admin_article_list",
+            P("p_state", NpgsqlDbType.Text, q.State), P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
+            P("p_subcategory_id", NpgsqlDbType.Integer, q.SubcategoryId), P("p_lang", NpgsqlDbType.Text, q.Lang),
+            P("p_pattern", NpgsqlDbType.Text, string.IsNullOrWhiteSpace(q.Search) ? null : Like(q.Search)),
+            P("p_from", NpgsqlDbType.TimestampTz, q.From is { } f ? new DateTimeOffset(f.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero) : null),
+            P("p_to", NpgsqlDbType.TimestampTz, q.To is { } t ? new DateTimeOffset(t.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero) : null),
+            P("p_author", NpgsqlDbType.Text, string.IsNullOrWhiteSpace(q.Author) ? null : Like(q.Author)),
+            P("p_limit", q.PageSize), P("p_offset", (page - 1) * q.PageSize));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var items = new List<AdminArticle>();
+        long total = 0;
+        while (await r.ReadAsync(ct))
+        {
+            items.Add(new AdminArticle(r.GetInt64(0), r.GetInt32(1), r.GetString(2), Str(r, 3), Str(r, 4), r.GetFieldValue<string[]>(5),
+                r.IsDBNull(6) ? null : r.GetInt32(6), Str(r, 7), Str(r, 8), Str(r, 9), r.GetString(10),
+                r.IsDBNull(11) ? null : r.GetFieldValue<DateTimeOffset>(11), r.IsDBNull(12) ? null : r.GetFieldValue<DateTimeOffset>(12)));
+            total = r.GetInt64(13);
+        }
+        return new AdminArticlePage(items, total, page, q.PageSize);
+    }
+
+    public async Task<IReadOnlyDictionary<string, long>> ArticleCountsAsync(CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_article_counts");
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var counts = new Dictionary<string, long>();
+        while (await r.ReadAsync(ct)) counts[r.GetString(0)] = r.GetInt64(1);
+        return counts;
+    }
+
+    /// <summary>An ILIKE pattern that matches the text anywhere, with % and _ taken literally.</summary>
+    private static string Like(string text) =>
+        "%" + text.Trim().Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%";
+
+    private static string? Str(NpgsqlDataReader r, int i) => r.IsDBNull(i) ? null : r.GetString(i);
+
     private static AdminUser Read(NpgsqlDataReader r) =>
         new(r.GetGuid(0), r.GetString(1), r.GetString(2), r.GetFieldValue<string[]>(3), r.GetBoolean(4));
 
