@@ -49,6 +49,7 @@
             </select>
             <label for="city">@Model.T("market.city")</label>
             <input id="city" name="City" type="text" maxlength="80" value="@Model.City" autocomplete="off"
+                   data-other="@Model.T("market.otherCity")" data-label="@Model.T("market.city")"
                    list="@(Countries.WithCities().Any(c => c.Code == Model.CountryCode) ? "cities-" + Model.CountryCode : null)" />
             @foreach (var (code, cities) in Countries.WithCities())
             {

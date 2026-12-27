@@ -1220,4 +1220,7 @@
   <data name="market.mapNeedsScript" xml:space="preserve">
     <value>La carte nécessite JavaScript. Utilisez plutôt la liste.</value>
   </data>
+  <data name="market.otherCity" xml:space="preserve">
+    <value>Autre (à saisir)…</value>
+  </data>
 </root>

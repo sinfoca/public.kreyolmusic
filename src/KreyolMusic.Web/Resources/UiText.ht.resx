@@ -1629,4 +1629,8 @@
     <value>Kat la bezwen JavaScript. Sèvi ak lis la pito.</value>
     <comment>The map needs JavaScript. Use the list instead.</comment>
   </data>
+  <data name="market.otherCity" xml:space="preserve">
+    <value>Lòt (ekri l)…</value>
+    <comment>Other (type it)…</comment>
+  </data>
 </root>
