@@ -1798,4 +1798,19 @@
   <data name="culture.others" xml:space="preserve">
     <value>Descubre otras culturas</value>
   </data>
+  <data name="cultures.region.caribbean" xml:space="preserve">
+    <value>El Caribe</value>
+  </data>
+  <data name="cultures.region.indian-ocean" xml:space="preserve">
+    <value>Océano Índico</value>
+  </data>
+  <data name="cultures.region.americas" xml:space="preserve">
+    <value>Las Américas</value>
+  </data>
+  <data name="cultures.region.africa" xml:space="preserve">
+    <value>África</value>
+  </data>
+  <data name="cultures.region.other" xml:space="preserve">
+    <value>Más culturas</value>
+  </data>
 </root>
