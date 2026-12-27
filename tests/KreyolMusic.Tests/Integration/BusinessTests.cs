@@ -174,4 +174,21 @@ public sealed class BusinessTests : IAsyncLifetime
         Assert.Contains("up to 10 photos", await r.Content.ReadAsStringAsync());
         Assert.Equal(1L, await Fans.ScalarAsync("select count(*) from fans.store_photo"));
     }
+
+    [DbFact]
+    public async Task A_business_shows_one_youtube_or_vimeo_video()
+    {
+        var f = Restaurant(); f["VideoUrl"] = "https://youtu.be/dQw4w9WgXcQ?si=abc";
+        await Save(f);
+        Assert.Equal("https://www.youtube.com/watch?v=dQw4w9WgXcQ", await Fans.ScalarAsync("select video_url from fans.store"));
+        await Approve(1);
+        Assert.Contains("src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\"", await Html(_anon, "/en/marketplace/1/lakay-restaurant"));
+
+        f["VideoUrl"] = "vimeo.com/76979871";
+        await Save(f, 1);
+        Assert.Contains("src=\"https://player.vimeo.com/video/76979871?dnt=1\"", await Html(_anon, "/en/marketplace/1/lakay-restaurant"));
+
+        f["VideoUrl"] = "https://example.com/video.mp4";
+        Assert.Contains("YouTube or Vimeo video link", await (await Save(f, 1)).Content.ReadAsStringAsync());
+    }
 }

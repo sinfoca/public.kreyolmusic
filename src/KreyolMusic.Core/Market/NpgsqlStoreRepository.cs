@@ -76,7 +76,7 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
             P("p_address", NpgsqlDbType.Text, i.Address), P("p_shop_url", NpgsqlDbType.Text, i.ShopUrl),
             P("p_phone", NpgsqlDbType.Text, i.Phone), P("p_whatsapp", NpgsqlDbType.Text, i.Whatsapp),
             P("p_email", NpgsqlDbType.Text, i.Email), P("p_booking_url", NpgsqlDbType.Text, i.BookingUrl),
-            P("p_menu_url", NpgsqlDbType.Text, i.MenuUrl),
+            P("p_menu_url", NpgsqlDbType.Text, i.MenuUrl), P("p_video_url", NpgsqlDbType.Text, i.VideoUrl),
             P("p_logo", NpgsqlDbType.Bytea, i.Logo), P("p_logo_type", NpgsqlDbType.Text, i.LogoType),
             P("p_remove_logo", i.RemoveLogo), P("p_now", now));
         return await cmd.ExecuteScalarAsync(ct) is long id ? id : null;
@@ -169,7 +169,7 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
                 PaidUntil = Time(r, 14), IsListed = r.GetBoolean(15), ClickCount = r.GetInt64(16),
                 CategoryId = Int(r, 17), SubcategoryId = Int(r, 18), CountryCode = Str(r, 19), City = Str(r, 20),
                 Address = Str(r, 21), Phone = Str(r, 22), Whatsapp = Str(r, 23), Email = Str(r, 24),
-                BookingUrl = Str(r, 25), MenuUrl = Str(r, 26),
+                BookingUrl = Str(r, 25), MenuUrl = Str(r, 26), VideoUrl = Str(r, 27),
             });
         return list;
     }

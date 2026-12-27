@@ -1581,4 +1581,20 @@
     <value>介绍你提供的服务、营业时间和特色，段落之间空一行。</value>
     <comment>Tell visitors what you offer, your hours and what makes you special. Leave a blank line between paragraphs.</comment>
   </data>
+  <data name="market.media" xml:space="preserve">
+    <value>照片与视频</value>
+    <comment>Photos and video</comment>
+  </data>
+  <data name="market.video" xml:space="preserve">
+    <value>视频（YouTube 或 Vimeo 链接）</value>
+    <comment>Video (YouTube or Vimeo link)</comment>
+  </data>
+  <data name="market.videoHint" xml:space="preserve">
+    <value>先将视频上传到 YouTube 或 Vimeo，再把链接粘贴到这里，即可在你的页面播放。</value>
+    <comment>Upload your video to YouTube or Vimeo, then paste its link here. It plays on your page.</comment>
+  </data>
+  <data name="market.badVideo" xml:space="preserve">
+    <value>请粘贴 YouTube 或 Vimeo 视频链接。</value>
+    <comment>Please paste a YouTube or Vimeo video link.</comment>
+  </data>
 </root>

@@ -51,6 +51,38 @@ public static class StoreRules
     public static string? CleanCountry(string? s) =>
         Trim(s)?.ToUpperInvariant() is { } c && Countries.IsKnown(c) ? c : null;
 
+    /// <summary>A YouTube or Vimeo link in one standard form (https://www.youtube.com/watch?v={id} or
+    /// https://vimeo.com/{id}); null for anything else.</summary>
+    public static string? CleanVideo(string? s)
+    {
+        var t = Trim(s);
+        if (t is null) return null;
+        if (!t.Contains("://", StringComparison.Ordinal)) t = "https://" + t;
+        if (Content.Music.YouTubeId(t) is { } yt) return "https://www.youtube.com/watch?v=" + yt;
+        if (Uri.TryCreate(t, UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps)
+        {
+            var parts = u.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+            var id = u.Host.ToLowerInvariant() switch
+            {
+                "vimeo.com" or "www.vimeo.com" => parts.FirstOrDefault(),
+                "player.vimeo.com" when parts is ["video", _, ..] => parts[1],
+                _ => null,
+            };
+            if (id is { Length: >= 1 and <= 12 } && id.All(char.IsAsciiDigit)) return "https://vimeo.com/" + id;
+        }
+        return null;
+    }
+
+    /// <summary>The address to embed a cleaned video link in a page, or null.</summary>
+    public static string? VideoEmbed(string? videoUrl) =>
+        videoUrl switch
+        {
+            null => null,
+            _ when videoUrl.StartsWith("https://www.youtube.com/watch?v=") => "https://www.youtube-nocookie.com/embed/" + videoUrl[32..],
+            _ when videoUrl.StartsWith("https://vimeo.com/") => "https://player.vimeo.com/video/" + videoUrl[18..] + "?dnt=1",
+            _ => null,
+        };
+
     /// <summary>The image type from the file's first bytes (PNG, JPEG or WebP); null for anything else.</summary>
     public static string? SniffImage(ReadOnlySpan<byte> b)
     {

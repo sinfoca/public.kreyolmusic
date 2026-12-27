@@ -1184,4 +1184,16 @@
   <data name="market.descriptionHint" xml:space="preserve">
     <value>Dites aux visiteurs ce que vous proposez, vos horaires et ce qui vous rend unique. Laissez une ligne vide entre les paragraphes.</value>
   </data>
+  <data name="market.media" xml:space="preserve">
+    <value>Photos et vidéo</value>
+  </data>
+  <data name="market.video" xml:space="preserve">
+    <value>Vidéo (lien YouTube ou Vimeo)</value>
+  </data>
+  <data name="market.videoHint" xml:space="preserve">
+    <value>Publiez votre vidéo sur YouTube ou Vimeo, puis collez son lien ici. Elle sera lue sur votre page.</value>
+  </data>
+  <data name="market.badVideo" xml:space="preserve">
+    <value>Collez un lien de vidéo YouTube ou Vimeo.</value>
+  </data>
 </root>

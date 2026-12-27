@@ -54,7 +54,8 @@ alter table fans.store
     add column if not exists whatsapp        text,
     add column if not exists email           text,
     add column if not exists booking_url     text,
-    add column if not exists menu_url        text;
+    add column if not exists menu_url        text,
+    add column if not exists video_url       text;
 alter table fans.store alter column shop_url drop not null;
 alter table fans.store_click add column if not exists action text not null default 'website';
 
@@ -69,13 +70,14 @@ begin
             and (whatsapp is null or whatsapp ~ '^\+?[0-9]{6,15}$')
             and (email is null or (length(email) <= 254 and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'))
             and (booking_url is null or (booking_url ~ '^https://[^\s/$.?#][^\s]*$' and length(booking_url) <= 500))
-            and (menu_url is null or (menu_url ~ '^https://[^\s/$.?#][^\s]*$' and length(menu_url) <= 500)));
+            and (menu_url is null or (menu_url ~ '^https://[^\s/$.?#][^\s]*$' and length(menu_url) <= 500))
+            and (video_url is null or video_url ~ '^https://(www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}|vimeo\.com/[0-9]{1,12})$'));
     end if;
 end $$;
 create index if not exists store_category on fans.store (category_id, subcategory_id);
 create index if not exists store_country on fans.store (country_code);
 
--- Photos shown in a business's gallery, in order. Up to 10, 1 MB each (checked by the functions).
+-- Photos shown in a business's gallery (its one video is a YouTube or Vimeo link in fans.store.video_url), in order. Up to 10, 1 MB each (checked by the functions).
 create table if not exists fans.store_photo (
     photo_id    bigint generated always as identity primary key,
     store_id    bigint not null references fans.store (store_id) on delete cascade,
@@ -223,14 +225,14 @@ returns table (store_id bigint, member_id uuid, site_id integer, name text, tagl
     shop_url text, has_logo boolean, status text, monthly_price_cents integer, created_at timestamptz,
     updated_at timestamptz, approved_at timestamptz, trial_ends_at timestamptz, paid_until timestamptz,
     is_listed boolean, click_count bigint, category_id integer, subcategory_id integer, country_code text,
-    city text, address text, phone text, whatsapp text, email text, booking_url text, menu_url text)
+    city text, address text, phone text, whatsapp text, email text, booking_url text, menu_url text, video_url text)
 language sql stable security definer set search_path = '' as $$
     select s.store_id, s.member_id, s.site_id, s.name, s.tagline, s.description, s.shop_url, s.logo is not null,
            s.status, s.monthly_price_cents, s.created_at, s.updated_at, s.approved_at, s.trial_ends_at, s.paid_until,
            fans.fn_public_market_is_listed(s.status, s.trial_ends_at, s.paid_until, p_now),
            (select count(*) from fans.store_click c where c.store_id = s.store_id),
            s.category_id, s.subcategory_id, s.country_code, s.city, s.address, s.phone, s.whatsapp, s.email,
-           s.booking_url, s.menu_url
+           s.booking_url, s.menu_url, s.video_url
     from fans.store s where s.store_id = p_store_id;
 $$;
 
@@ -240,7 +242,7 @@ returns table (store_id bigint, member_id uuid, site_id integer, name text, tagl
     shop_url text, has_logo boolean, status text, monthly_price_cents integer, created_at timestamptz,
     updated_at timestamptz, approved_at timestamptz, trial_ends_at timestamptz, paid_until timestamptz,
     is_listed boolean, click_count bigint, category_id integer, subcategory_id integer, country_code text,
-    city text, address text, phone text, whatsapp text, email text, booking_url text, menu_url text)
+    city text, address text, phone text, whatsapp text, email text, booking_url text, menu_url text, video_url text)
 language sql stable security definer set search_path = '' as $$
     select i.* from fans.store s, fans.fn_public_market_business_item(s.store_id, p_now) i
     where s.member_id = p_member_id order by s.store_id desc;
@@ -253,7 +255,7 @@ $$;
 create or replace function fans.fn_public_market_business_save(p_store_id bigint, p_member_id uuid, p_site_id integer,
     p_category_id integer, p_subcategory_id integer, p_name text, p_tagline text, p_description text,
     p_country_code text, p_city text, p_address text, p_shop_url text, p_phone text, p_whatsapp text, p_email text,
-    p_booking_url text, p_menu_url text, p_logo bytea, p_logo_type text, p_remove_logo boolean, p_now timestamptz)
+    p_booking_url text, p_menu_url text, p_video_url text, p_logo bytea, p_logo_type text, p_remove_logo boolean, p_now timestamptz)
 returns bigint language plpgsql security definer set search_path = '' as $$
 declare v_id bigint;
 begin
@@ -266,17 +268,17 @@ begin
     end if;
     if p_store_id is null then
         insert into fans.store (member_id, site_id, category_id, subcategory_id, name, tagline, description, country_code,
-            city, address, shop_url, phone, whatsapp, email, booking_url, menu_url, logo, logo_type, monthly_price_cents,
+            city, address, shop_url, phone, whatsapp, email, booking_url, menu_url, video_url, logo, logo_type, monthly_price_cents,
             created_at, updated_at)
         values (p_member_id, p_site_id, p_category_id, p_subcategory_id, p_name, p_tagline, p_description, p_country_code,
-            p_city, p_address, p_shop_url, p_phone, p_whatsapp, p_email, p_booking_url, p_menu_url, p_logo, p_logo_type,
+            p_city, p_address, p_shop_url, p_phone, p_whatsapp, p_email, p_booking_url, p_menu_url, p_video_url, p_logo, p_logo_type,
             fans.fn_public_market_price(p_category_id, p_country_code), p_now, p_now)
         returning store_id into v_id;
     else
         update fans.store set site_id = p_site_id, category_id = p_category_id, subcategory_id = p_subcategory_id,
             name = p_name, tagline = p_tagline, description = p_description, country_code = p_country_code,
             city = p_city, address = p_address, shop_url = p_shop_url, phone = p_phone, whatsapp = p_whatsapp,
-            email = p_email, booking_url = p_booking_url, menu_url = p_menu_url,
+            email = p_email, booking_url = p_booking_url, menu_url = p_menu_url, video_url = p_video_url,
             monthly_price_cents = case when status = 'pending'
                 then fans.fn_public_market_price(p_category_id, p_country_code) else monthly_price_cents end,
             logo = case when p_logo is not null then p_logo when p_remove_logo then null else logo end,

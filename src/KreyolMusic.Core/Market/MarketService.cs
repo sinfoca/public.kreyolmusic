@@ -10,14 +10,15 @@ public sealed record StoreSaveResult(MarketOutcome Outcome, long? StoreId = null
 /// <summary>What an owner sent in the business form, as typed.</summary>
 public sealed record BusinessForm(int SiteId, int CategoryId, int? SubcategoryId, string? Name, string? Tagline,
     string? Description, string? CountryCode, string? City, string? Address, string? ShopUrl, string? Phone,
-    string? Whatsapp, string? Email, string? BookingUrl, string? MenuUrl, byte[]? Logo, bool RemoveLogo);
+    string? Whatsapp, string? Email, string? BookingUrl, string? MenuUrl, byte[]? Logo, bool RemoveLogo,
+    string? VideoUrl = null);
 
 /// <summary>Store owners' and admins' actions on the marketplace, with the checks they need.</summary>
 public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeProvider time)
 {
     /// <summary>Creates a business (storeId null) or saves one the member owns. A new business waits for
     /// approval. Field names the first bad input: category, name, country, url, booking, menu, phone,
-    /// whatsapp, email, contact (none given), logo. Contact details the category doesn't use are dropped.</summary>
+    /// whatsapp, email, contact (none given), video, logo. Contact details the category doesn't use are dropped.</summary>
     public async Task<StoreSaveResult> SaveAsync(Guid memberId, long? storeId, BusinessForm f, CancellationToken ct = default)
     {
         var member = await fans.GetMemberByIdAsync(memberId, ct);
@@ -63,6 +64,9 @@ public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeP
         }
         if (new[] { website, booking, menu, phone, whatsapp, email, address }.All(v => v is null)) return Bad("contact");
 
+        string? video = null;
+        if (!string.IsNullOrWhiteSpace(f.VideoUrl) && (video = StoreRules.CleanVideo(f.VideoUrl)) is null) return Bad("video");
+
         var logo = f.Logo;
         string? logoType = null;
         if (logo is { Length: > 0 })
@@ -77,7 +81,7 @@ public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeP
         {
             CategoryId = category.CategoryId, SubcategoryId = subcategoryId, CountryCode = country,
             City = StoreRules.CleanCity(f.City), Address = address, Phone = phone, Whatsapp = whatsapp, Email = email,
-            BookingUrl = booking, MenuUrl = menu,
+            BookingUrl = booking, MenuUrl = menu, VideoUrl = video,
         };
         var id = await stores.SaveAsync(storeId, memberId, input, now, ct);
         if (id is null) return new(MarketOutcome.NotFound);

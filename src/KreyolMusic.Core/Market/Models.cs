@@ -50,6 +50,9 @@ public sealed record Store
     public string? BookingUrl { get; init; }
     public string? MenuUrl { get; init; }
 
+    /// <summary>A YouTube (https://www.youtube.com/watch?v=…) or Vimeo (https://vimeo.com/…) link, or null.</summary>
+    public string? VideoUrl { get; init; }
+
     /// <summary>The value behind one contact button (see <see cref="BusinessField"/>), or null.</summary>
     public string? Field(string field) => field switch
     {
@@ -82,6 +85,7 @@ public sealed record StoreInput(int SiteId, string Name, string? Tagline, string
     public string? Email { get; init; }
     public string? BookingUrl { get; init; }
     public string? MenuUrl { get; init; }
+    public string? VideoUrl { get; init; }
 }
 
 /// <summary>The contact details a business category can use; each one is a button on the business page.</summary>

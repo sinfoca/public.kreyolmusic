@@ -112,7 +112,7 @@
             <label class="check"><input type="checkbox" name="RemoveLogo" value="true" /> <span>@Model.T("market.removeLogo")</span></label>
         }
         <fieldset class="biz-group">
-            <legend>@Model.T("market.photos")</legend>
+            <legend>@Model.T("market.media")</legend>
             @if (Model.ExistingPhotos.Count > 0)
             {
                 <ul class="biz-photo-edit">
@@ -125,6 +125,9 @@
                     }
                 </ul>
             }
+            <label for="video">@Model.T("market.video")</label>
+            <input id="video" name="VideoUrl" type="url" maxlength="300" placeholder="https://www.youtube.com/watch?v=…" value="@Model.VideoUrl" aria-describedby="video-hint" />
+            <p class="hint" id="video-hint">@Model.T("market.videoHint")</p>
             <label for="photos">@Model.T("market.addPhotos")</label>
             <input id="photos" name="Photos" type="file" multiple accept="image/png,image/jpeg,image/webp" />
             <p class="hint">@Model.T("market.photosHint", StoreRules.MaxPhotos)</p>

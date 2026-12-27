@@ -1581,4 +1581,20 @@
     <value>Cuenta qué ofreces, tu horario y qué te hace especial. Deja una línea en blanco entre párrafos.</value>
     <comment>Tell visitors what you offer, your hours and what makes you special. Leave a blank line between paragraphs.</comment>
   </data>
+  <data name="market.media" xml:space="preserve">
+    <value>Fotos y video</value>
+    <comment>Photos and video</comment>
+  </data>
+  <data name="market.video" xml:space="preserve">
+    <value>Video (enlace de YouTube o Vimeo)</value>
+    <comment>Video (YouTube or Vimeo link)</comment>
+  </data>
+  <data name="market.videoHint" xml:space="preserve">
+    <value>Sube tu video a YouTube o Vimeo y pega aquí su enlace. Se reproducirá en tu página.</value>
+    <comment>Upload your video to YouTube or Vimeo, then paste its link here. It plays on your page.</comment>
+  </data>
+  <data name="market.badVideo" xml:space="preserve">
+    <value>Pega un enlace de video de YouTube o Vimeo.</value>
+    <comment>Please paste a YouTube or Vimeo video link.</comment>
+  </data>
 </root>

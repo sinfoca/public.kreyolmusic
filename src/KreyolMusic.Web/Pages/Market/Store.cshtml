@@ -45,6 +45,12 @@
     {
         <p>@p</p>
     }
+    @if (StoreRules.VideoEmbed(s.VideoUrl) is { } embed)
+    {
+        <div class="video biz-video">
+            <iframe src="@embed" title="@s.Name" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+    }
     @if (Model.Photos.Count > 0)
     {
         <ul class="biz-gallery" aria-label="@Model.T("market.photos")">
