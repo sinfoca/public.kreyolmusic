@@ -4,7 +4,11 @@ namespace KreyolMusic.Core.Market;
 /// covers the Kreyol-speaking countries and their main diaspora; add a line to add a country.</summary>
 public static class Countries
 {
-    private sealed record Country(string Code, string En, string Fr, string Es, string Pt, string Ht, string Zh, string Ja);
+    private sealed record Country(string Code, string En, string Fr, string Es, string Pt, string Ht, string Zh, string Ja)
+    {
+        /// <summary>Towns and districts suggested in the city field (any other name can still be typed).</summary>
+        public string[] Cities { get; init; } = [];
+    }
 
     private static readonly Country[] List =
     [
@@ -18,6 +22,19 @@ public static class Countries
         new("RE", "Réunion", "La Réunion", "Reunión", "Reunião", "Larenyon", "留尼汪", "レユニオン"),
         new("MU", "Mauritius", "Maurice", "Mauricio", "Maurícia", "Moris", "毛里求斯", "モーリシャス"),
         new("SC", "Seychelles", "Seychelles", "Seychelles", "Seicheles", "Sechèl", "塞舌尔", "セーシェル"),
+        new("MF", "Saint-Martin (French side)", "Saint-Martin (partie française)", "San Martín (parte francesa)", "São Martinho (parte francesa)", "Sen Maten (bò fransè)", "法属圣马丁", "サン・マルタン（フランス領）")
+        {
+            Cities = ["Marigot", "Grand-Case", "Quartier-d'Orléans (French Quarter)", "Sandy Ground", "Baie-Nettlé",
+                "Concordia", "Saint-James", "Agrément", "Cul-de-Sac", "Orient Bay (Baie Orientale)", "Oyster Pond",
+                "Anse Marcel", "Friar's Bay", "Colombier", "Rambaud", "Bellevue", "Terres-Basses", "Mont Vernon"],
+        },
+        new("SX", "Sint Maarten (Dutch side)", "Sint Maarten (partie néerlandaise)", "Sint Maarten (parte neerlandesa)", "São Martinho (parte neerlandesa)", "Sen Maten (bò olandè)", "荷属圣马丁", "シント・マールテン（オランダ領）")
+        {
+            Cities = ["Philipsburg", "Simpson Bay", "Cole Bay", "Cupecoy", "Maho", "Lowlands", "Dutch Quarter",
+                "Middle Region", "Little Bay", "Cay Hill", "South Reward", "Sentry Hill", "St. Peters", "Belvedere",
+                "Madame Estate", "Ebenezer", "Oyster Pond", "Pointe Blanche", "Upper Prince's Quarter",
+                "Lower Prince's Quarter"],
+        },
         new("DM", "Dominica", "Dominique", "Dominica", "Dominica", "Dominik", "多米尼克", "ドミニカ国"),
         new("LC", "Saint Lucia", "Sainte-Lucie", "Santa Lucía", "Santa Lúcia", "Sent Lisi", "圣卢西亚", "セントルシア"),
         new("DO", "Dominican Republic", "République dominicaine", "República Dominicana", "República Dominicana", "Repiblik Dominikèn", "多米尼加共和国", "ドミニカ共和国"),
@@ -39,6 +56,10 @@ public static class Countries
         new("ES", "Spain", "Espagne", "España", "Espanha", "Espay", "西班牙", "スペイン"),
         new("PT", "Portugal", "Portugal", "Portugal", "Portugal", "Pòtigal", "葡萄牙", "ポルトガル"),
     ];
+
+    /// <summary>Countries that have suggested towns, with them.</summary>
+    public static IReadOnlyList<(string Code, string[] Cities)> WithCities() =>
+        List.Where(c => c.Cities.Length > 0).Select(c => (c.Code, c.Cities.Distinct().ToArray())).ToArray();
 
     public static bool IsKnown(string? code) => code is not null && List.Any(c => c.Code == code);
 

@@ -191,4 +191,21 @@ public sealed class BusinessTests : IAsyncLifetime
         f["VideoUrl"] = "https://example.com/video.mp4";
         Assert.Contains("YouTube or Vimeo video link", await (await Save(f, 1)).Content.ReadAsStringAsync());
     }
+
+    [DbFact]
+    public async Task Saint_Martin_is_a_country_with_suggested_towns()
+    {
+        var form = await Html(_owner, "/en/account/stores/edit");
+        Assert.Contains("<option value=\"MF\">Saint-Martin (French side)</option>", form);
+        Assert.Contains("<option value=\"SX\">Sint Maarten (Dutch side)</option>", form);
+        Assert.Contains("<datalist id=\"cities-MF\">", form);
+        Assert.Contains("<option value=\"Marigot\"></option>", form);
+        Assert.Contains("<option value=\"Philipsburg\"></option>", form);
+
+        var f = Restaurant(); f["CountryCode"] = "MF"; f["City"] = "Grand-Case";
+        Assert.Equal("/en/account/stores", (await Save(f)).Location());
+        await Approve(1);
+        Assert.Contains("Grand-Case, Saint-Martin (French side)", await Html(_anon, "/en/marketplace?country=MF"));
+        Assert.Contains("value=\"cities-MF\"".Replace("value", "list"), await Html(_owner, "/en/account/stores/edit/1"));
+    }
 }
