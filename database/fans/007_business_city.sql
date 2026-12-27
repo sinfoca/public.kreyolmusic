@@ -5,11 +5,12 @@
 begin;
 
 -- The cities that have listed businesses in a country (or a culture's businesses there), with how many,
--- for the directory's City menu. Cities are grouped without regard to case or surrounding spaces.
+-- for the directory's City menu. Cities are grouped without regard to case or surrounding spaces; the shown
+-- spelling is the same on every server (capitalized spellings first, by byte order).
 create or replace function fans.fn_public_market_city_list(p_country_code text, p_site_id integer, p_now timestamptz)
 returns table (city text, business_count bigint)
 language sql stable security definer set search_path = '' as $$
-    select min(btrim(s.city)), count(*)
+    select (array_agg(btrim(s.city) order by btrim(s.city) collate "C"))[1], count(*)
     from fans.store s
     where s.country_code = p_country_code and coalesce(btrim(s.city), '') <> ''
       and fans.fn_public_market_is_listed(s.status, s.trial_ends_at, s.paid_until, p_now)
