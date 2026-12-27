@@ -4,25 +4,14 @@
 @{
     var lang = Model.Lang;
     var items = Model.Items;
+    var num = System.Globalization.CultureInfo.GetCultureInfo(lang);
+    var regions = CultureRegions.All
+        .Select(r => (Region: r, Cultures: items.Where(c => CultureRegions.Of(c.SiteId) == r).ToList()))
+        .Where(g => g.Cultures.Count > 0).ToList();
 }
 <section class="cultures-page">
     <h1 class="page-title">@Model.T("cultures.heading")</h1>
     <p class="lead">@Model.T("cultures.lead")</p>
-    @if (items.Count > 0)
-    {
-        <ul class="culture-totals">
-            <li><strong>@items.Count</strong> @Model.T("cultures.totalCultures")</li>
-            <li><strong>@items.Sum(c => c.ArticleCount).ToString("N0", System.Globalization.CultureInfo.GetCultureInfo(lang))</strong> @Model.T("cultures.totalArticles")</li>
-            <li><strong>@items.Sum(c => c.ArtistCount)</strong> @Model.T("cultures.totalArtists")</li>
-            <li><strong>@items.SelectMany(c => c.LanguageCodes).Distinct().Count()</strong> @Model.T("cultures.totalLanguages")</li>
-        </ul>
-        <nav class="chips" aria-label="@Model.T("cultures.jump")">
-            @foreach (var c in items)
-            {
-                <a href="#culture-@c.SiteId">@c.Name</a>
-            }
-        </nav>
-    }
 
     @if (items.Count == 0)
     {
@@ -30,44 +19,68 @@
     }
     else
     {
-        <ul class="culture-grid">
-            @foreach (var c in items)
-            {
-                var hero = MediaUrls.ResolveFromStorage(Storage, c.HeroUrl);
-                var flag = MediaUrls.ResolveFromStorage(Storage, c.FlagPath);
-                var home = SiteUrls.CultureHome(c.SiteId, lang);
-                <li id="culture-@c.SiteId">
-                    <a class="culture-cover" href="@home" tabindex="-1" aria-hidden="true">
-                        @if (hero is not null) { <img src="@hero" alt="" loading="lazy" width="640" height="320" /> }
-                        else if (flag is not null) { <img class="flag-cover" src="@flag" alt="" loading="lazy" width="160" height="160" /> }
-                    </a>
-                    <div class="culture-body">
-                        <h2>
-                            @if (flag is not null) { <img class="flag" src="@flag" alt="" width="28" height="28" /> }
-                            <a href="@home">@c.Title</a>
-                        </h2>
-                        @if (c.Description is not null)
-                        {
-                            <p class="culture-desc" lang="@(c.DescriptionLang ?? lang)">@c.Description</p>
-                        }
-                        @if (c.LanguageCodes.Count > 0)
-                        {
-                            <p class="culture-langs"><span class="visually-hidden">@Model.T("cultures.languages"): </span>
-                                @foreach (var code in c.LanguageCodes)
-                                {
-                                    <span class="lang-chip">@KreyolMusic.Core.Content.Cultures.LanguageName(code, lang)</span>
-                                }
-                            </p>
-                        }
-                        <ul class="culture-stats">
-                            <li><a href="@SiteUrls.NewsList(lang, c.SiteId)"><strong>@c.ArticleCount</strong> @Model.T("cultures.articles")</a></li>
-                            <li><a href="@SiteUrls.Artists(lang, c.SiteId)"><strong>@c.ArtistCount</strong> @Model.T("cultures.artists")</a></li>
-                            <li><a href="@SiteUrls.Events(lang, c.SiteId)"><strong>@c.UpcomingEventCount</strong> @Model.T("cultures.upcoming")</a></li>
-                        </ul>
-                        <p><a class="button secondary" href="@home">@Model.T("cultures.explore", c.Name)</a></p>
-                    </div>
-                </li>
-            }
+        <ul class="culture-figures">
+            <li><div><strong>@items.Count</strong> @Model.T("cultures.totalCultures")</div></li>
+            <li><a href="@SiteUrls.NewsList(lang)"><strong>@items.Sum(c => c.ArticleCount).ToString("N0", num)</strong> @Model.T("cultures.totalArticles")</a></li>
+            <li><a href="@SiteUrls.Artists(lang)"><strong>@items.Sum(c => c.ArtistCount).ToString("N0", num)</strong> @Model.T("cultures.totalArtists")</a></li>
+            <li><a href="@SiteUrls.Events(lang)"><strong>@items.Sum(c => c.UpcomingEventCount)</strong> @Model.T("cultures.upcoming")</a></li>
+            <li><div><strong>@items.SelectMany(c => c.LanguageCodes).Distinct().Count()</strong> @Model.T("cultures.totalLanguages")</div></li>
         </ul>
+
+        <nav class="region-jump" aria-label="@Model.T("cultures.jump")">
+            @foreach (var (region, cultures) in regions)
+            {
+                <div class="region-jump-group">
+                    <a class="region-name" href="#region-@region">@Model.T(CultureRegions.LabelKey(region))</a>
+                    <span class="region-cultures">
+                        @foreach (var c in cultures)
+                        {
+                            var f = MediaUrls.ResolveFromStorage(Storage, c.FlagPath);
+                            <a href="#culture-@c.SiteId">@if (f is not null) { <img src="@f" alt="" width="18" height="18" /> }@c.Name</a>
+                        }
+                    </span>
+                </div>
+            }
+        </nav>
+
+        @foreach (var (region, cultures) in regions)
+        {
+            <section class="culture-region" id="region-@region" aria-labelledby="region-@region-title">
+                <h2 id="region-@region-title">@Model.T(CultureRegions.LabelKey(region)) <span class="count">@cultures.Count</span></h2>
+                <ul class="culture-grid">
+                    @foreach (var c in cultures)
+                    {
+                        var flag = MediaUrls.ResolveFromStorage(Storage, c.FlagPath);
+                        var home = SiteUrls.CultureHome(c.SiteId, lang);
+                        <li id="culture-@c.SiteId">
+                            <div class="culture-card-head">
+                                @if (flag is not null) { <img class="flag" src="@flag" alt="" width="56" height="56" loading="lazy" /> }
+                                else { <span class="flag blank" aria-hidden="true">@c.Name[..1]</span> }
+                                <h3><a href="@home">@c.Title</a></h3>
+                            </div>
+                            @if (c.Description is not null)
+                            {
+                                <p class="culture-desc" lang="@(c.DescriptionLang ?? lang)">@c.Description</p>
+                            }
+                            @if (c.LanguageCodes.Count > 0)
+                            {
+                                <p class="culture-langs"><span class="visually-hidden">@Model.T("cultures.languages"): </span>
+                                    @foreach (var code in c.LanguageCodes)
+                                    {
+                                        <span class="lang-chip">@KreyolMusic.Core.Content.Cultures.LanguageName(code, lang)</span>
+                                    }
+                                </p>
+                            }
+                            <ul class="culture-stats">
+                                <li><a href="@SiteUrls.NewsList(lang, c.SiteId)"><strong>@c.ArticleCount</strong> @Model.T("cultures.articles")</a></li>
+                                <li><a href="@SiteUrls.Artists(lang, c.SiteId)"><strong>@c.ArtistCount</strong> @Model.T("cultures.artists")</a></li>
+                                <li><a href="@SiteUrls.Events(lang, c.SiteId)"><strong>@c.UpcomingEventCount</strong> @Model.T("cultures.upcoming")</a></li>
+                            </ul>
+                            <a class="culture-explore" href="@home">@Model.T("cultures.explore", c.Name) →</a>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
     }
 </section>

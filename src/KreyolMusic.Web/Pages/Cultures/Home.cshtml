@@ -6,7 +6,6 @@
     var site = Model.Site;
     var p = Model.Profile;
     var flag = MediaUrls.Resolve(Storage, site.FlagPath);
-    var hero = MediaUrls.ResolveFromStorage(Storage, p?.HeroUrl);
     var num = System.Globalization.CultureInfo.GetCultureInfo(lang);
     var sites = (IReadOnlyList<Site>)new[] { site };
     var lead = Model.Latest.FirstOrDefault();
@@ -15,8 +14,7 @@
     var businessTotal = Model.Businesses?.Total ?? 0;
     var upcomingTotal = p?.UpcomingEventCount ?? Model.Upcoming.Count;
 }
-<section class="culture-hero@(hero is null ? " plain" : "")">
-    @if (hero is not null) { <img class="culture-hero-bg" src="@hero" alt="" width="1200" height="480" fetchpriority="high" /> }
+<section class="culture-hero">
     <div class="culture-hero-text">
         <h1 class="page-title">
             @if (flag is not null) { <img class="flag" src="@flag" alt="" width="40" height="40" /> }

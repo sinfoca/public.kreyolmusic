@@ -38,7 +38,13 @@ public sealed class CulturePageTests : IAsyncLifetime
         Assert.Contains("<span class=\"lang-chip\">Haitian Creole</span>", html);
         Assert.Contains("<span class=\"lang-chip\">Kwéyòl</span>", html.Replace("&#xE9;", "é").Replace("&#xF2;", "ò"));
         // Hero images only from storage; others fall back to the flag.
-        Assert.Contains("src=\"https://fuspgzahuygrmwdrwrts.supabase.co/storage/v1/object/public/kreyolmusic/img/haiti-hero.jpg\"", html);
+        // Hero photos aren't shown (licensing): flags only, cultures grouped by region.
+        Assert.DoesNotContain("haiti-hero.jpg", html);
+        Assert.Contains("id=\"region-caribbean\"", html);
+        Assert.Contains("id=\"region-americas\"", html);
+        Assert.Contains("The Caribbean", html);
+        Assert.True(html.IndexOf("id=\"region-caribbean\"") < html.IndexOf("id=\"culture-1\""));
+        Assert.True(html.IndexOf("id=\"region-americas\"") < html.IndexOf("id=\"culture-16\""));
         Assert.DoesNotContain("evil.example.com", html);
         // Links into each culture's sections.
         Assert.Contains("href=\"/1/en/news\"", html);
@@ -79,7 +85,8 @@ public sealed class CulturePageTests : IAsyncLifetime
         var home = await Html("/1/en");
         foreach (var h in new[] { "Latest stories", "Upcoming and happening now", "Business directory", "Explore other cultures" })
             Assert.Contains($">{h}</h2>", home);
-        Assert.Contains("class=\"culture-hero", home);
+        Assert.Contains("class=\"culture-hero\"", home);
+        Assert.DoesNotContain("haiti-hero.jpg", home);
         Assert.Contains("class=\"culture-figures\"", home);
         Assert.Contains("class=\"culture-lead\"", home);
         foreach (var link in new[] { "/1/en/news", "/1/en/events", "/1/en/artists", "/1/en/shows", "/1/en/businesses", "/en/cultures" })
