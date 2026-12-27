@@ -1223,4 +1223,7 @@
   <data name="market.mapNeedsScript" xml:space="preserve">
     <value>The map needs JavaScript. Use the list instead.</value>
   </data>
+  <data name="market.otherCity" xml:space="preserve">
+    <value>Other (type it)…</value>
+  </data>
 </root>

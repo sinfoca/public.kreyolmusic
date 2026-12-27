@@ -1629,4 +1629,8 @@
     <value>地图需要 JavaScript。请改用列表。</value>
     <comment>The map needs JavaScript. Use the list instead.</comment>
   </data>
+  <data name="market.otherCity" xml:space="preserve">
+    <value>其他（手动输入）…</value>
+    <comment>Other (type it)…</comment>
+  </data>
 </root>

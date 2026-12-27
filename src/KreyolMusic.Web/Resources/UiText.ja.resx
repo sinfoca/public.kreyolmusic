@@ -1629,4 +1629,8 @@
     <value>地図には JavaScript が必要です。リストをご利用ください。</value>
     <comment>The map needs JavaScript. Use the list instead.</comment>
   </data>
+  <data name="market.otherCity" xml:space="preserve">
+    <value>その他（入力）…</value>
+    <comment>Other (type it)…</comment>
+  </data>
 </root>

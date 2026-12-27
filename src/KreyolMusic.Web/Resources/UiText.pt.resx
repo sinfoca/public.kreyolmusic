@@ -1629,4 +1629,8 @@
     <value>O mapa precisa de JavaScript. Use a lista.</value>
     <comment>The map needs JavaScript. Use the list instead.</comment>
   </data>
+  <data name="market.otherCity" xml:space="preserve">
+    <value>Outra (escreva)…</value>
+    <comment>Other (type it)…</comment>
+  </data>
 </root>

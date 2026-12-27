@@ -844,3 +844,4 @@ a.card-store:hover { color: var(--color-accent-ink); }
 .biz-pop a { font-weight: 700; font-size: 15px; }
 .biz-pop span { color: #555; }
 @media (max-width: 760px) { .biz-map { height: 60vh; min-height: 320px; } }
+.biz-form [hidden] { display: none !important; }
