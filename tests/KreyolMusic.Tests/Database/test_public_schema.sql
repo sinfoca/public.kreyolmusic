@@ -73,3 +73,4 @@ create table if not exists public.tsite_localized (sl_id bigserial primary key, 
 -- Supabase Auth's users table (only the columns the admin functions read).
 create schema if not exists auth;
 create table if not exists auth.users (id uuid primary key, email varchar(255));
+alter table public.tnews add column if not exists created_at timestamptz default now();

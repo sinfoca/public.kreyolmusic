@@ -31,7 +31,6 @@ public static class AdminSections
         Music => "/admin/music",
         Artists => "/admin/artists",
         Events => "/admin/events",
-        News => "/admin/review",
         _ => null,
     };
 }
@@ -50,3 +49,38 @@ public enum AdminOutcome { Ok, NotAllowed, NotFound, Invalid, LastOwner }
 public sealed record AuthAccount(Guid UserId, string Email);
 
 public enum AdminSignIn { Ok, WrongPassword, Locked, NotAdmin, Unavailable }
+
+/// <summary>An article's state, worked out from its two status columns. Only 'live' shows on the public site.</summary>
+public static class ArticleStates
+{
+    public const string Live = "live";
+    public const string Pending = "pending";
+    public const string Offline = "offline";
+    public const string Removed = "removed";
+
+    public static readonly IReadOnlyList<string> All = [Live, Pending, Offline, Removed];
+
+    public static bool IsValid(string? s) => s is not null && All.Contains(s);
+
+    public static string Label(string s) => s switch
+    {
+        Live => "Live",
+        Pending => "Awaiting review",
+        Offline => "Offline",
+        Removed => "Removed",
+        _ => s,
+    };
+}
+
+/// <summary>Filters for the Articles list. Null / empty means no filter; SiteId 0 is "General".</summary>
+public sealed record AdminArticleQuery(string? State = null, int? SiteId = null, int? SubcategoryId = null, string? Lang = null,
+    string? Search = null, DateOnly? From = null, DateOnly? To = null, string? Author = null, int Page = 1, int PageSize = 25);
+
+public sealed record AdminArticle(long NewsId, int SiteId, string SiteName, string? Title, string? OriginalLang,
+    IReadOnlyList<string> Langs, int? SubcategoryId, string? Subcategory, string? Category, string? AuthorName, string State,
+    DateTimeOffset? CreatedAt, DateTimeOffset? PublishedAt);
+
+public sealed record AdminArticlePage(IReadOnlyList<AdminArticle> Items, long Total, int Page, int PageSize)
+{
+    public int PageCount => (int)Math.Max(1, (Total + PageSize - 1) / PageSize);
+}
