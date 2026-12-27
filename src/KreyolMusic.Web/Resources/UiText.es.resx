@@ -1705,4 +1705,32 @@
     <value>Su cuenta y todo su contenido se han eliminado.</value>
     <comment>Your account and everything in it has been deleted.</comment>
   </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>Foto de perfil</value>
+    <comment>Profile photo</comment>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG, PNG, WebP o GIF, hasta 1 MB. Aparece junto a sus comentarios.</value>
+    <comment>JPEG, PNG, WebP or GIF, up to 1 MB. It shows next to your comments.</comment>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>Quitar mi foto</value>
+    <comment>Remove my photo</comment>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>La foto debe ser una imagen JPEG, PNG, WebP o GIF de 1 MB como máximo.</value>
+    <comment>The photo must be a JPEG, PNG, WebP or GIF image of 1 MB or less.</comment>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>Música favorita (opcional)</value>
+    <comment>Favourite music (optional)</comment>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>Elija hasta {0}. Los usaremos para destacar su música.</value>
+    <comment>Pick up to {0}. We’ll use them to put your music first.</comment>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>Música favorita</value>
+    <comment>Favourite music</comment>
+  </data>
 </root>

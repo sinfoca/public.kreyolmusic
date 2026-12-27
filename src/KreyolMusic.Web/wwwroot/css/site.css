@@ -850,3 +850,14 @@ a.card-store:hover { color: var(--color-accent-ink); }
 .auth .biz-group legend { font-weight: 700; padding: 0 .35rem; }
 .auth button.danger { background: #b3261e; border-color: #b3261e; color: #fff; }
 .privacy-links { margin-top: 1.5rem; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; vertical-align: middle; background: #eee; }
+.avatar-lg { width: 72px; height: 72px; }
+.account-head { display: flex; align-items: center; gap: 14px; }
+.account-head .page-title { margin: 0; }
+.profile-photo { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 6px 14px; align-items: center; }
+.profile-photo .hint, .profile-photo .check { grid-column: 1 / -1; }
+.genre-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.genre-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: 14px; border: 1px solid #d9d9e3; border-radius: 999px; font-weight: 600; cursor: pointer; }
+.genre-chip:has(input:checked) { background: var(--color-surface-strong); border-color: var(--color-surface-strong); color: #fff; }
+.facts dd { overflow-wrap: anywhere; }
+.profile-photo input[type="file"] { min-width: 0; max-width: 100%; }

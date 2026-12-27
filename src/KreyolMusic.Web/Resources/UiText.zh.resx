@@ -1705,4 +1705,32 @@
     <value>您的账户及其所有内容已删除。</value>
     <comment>Your account and everything in it has been deleted.</comment>
   </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>头像</value>
+    <comment>Profile photo</comment>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG、PNG、WebP 或 GIF，最大 1 MB。会显示在您的评论旁。</value>
+    <comment>JPEG, PNG, WebP or GIF, up to 1 MB. It shows next to your comments.</comment>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>删除我的头像</value>
+    <comment>Remove my photo</comment>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>照片必须是不超过 1 MB 的 JPEG、PNG、WebP 或 GIF 图片。</value>
+    <comment>The photo must be a JPEG, PNG, WebP or GIF image of 1 MB or less.</comment>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>喜欢的音乐（可选）</value>
+    <comment>Favourite music (optional)</comment>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>最多选择 {0} 个，我们会优先展示您喜欢的音乐。</value>
+    <comment>Pick up to {0}. We’ll use them to put your music first.</comment>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>喜欢的音乐</value>
+    <comment>Favourite music</comment>
+  </data>
 </root>

@@ -4,7 +4,10 @@
     var m = Model.Member;
 }
 <section class="auth">
-    <h1 class="page-title">@Model.T("account.welcome", m.DisplayName ?? m.Email)</h1>
+    <div class="account-head">
+        <img class="avatar avatar-lg" src="@SiteUrls.Avatar(m.MemberId)" alt="" width="72" height="72" />
+        <h1 class="page-title">@Model.T("account.welcome", m.DisplayName ?? m.Email)</h1>
+    </div>
     <dl class="facts">
         <dt>@Model.T("account.email")</dt><dd>@m.Email</dd>
         <dt>@Model.T("account.lang")</dt><dd>@Languages.NativeName(m.Lang)</dd>
@@ -15,6 +18,10 @@
                 loc.CountryCode is null ? null : KreyolMusic.Core.Market.Countries.Name(loc.CountryCode, Model.Lang) }.OfType<string>());
         }
         @if (where.Length > 0) { <dt>@Model.T("account.location")</dt><dd>@where</dd> }
+        @if (Model.Genres.Count > 0)
+        {
+            <dt>@Model.T("account.genres")</dt><dd>@string.Join(", ", Model.Genres.Select(g => KreyolMusic.Core.Fans.Genres.Name(g)).OfType<string>())</dd>
+        }
         @if (loc.TimeZone is not null) { <dt>@Model.T("account.timeZone")</dt><dd>@KreyolMusic.Core.Market.TimeZones.Label(loc.TimeZone, Model.Now)</dd> }
     </dl>
     <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a></p>

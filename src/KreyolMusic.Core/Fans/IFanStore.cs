@@ -39,6 +39,15 @@ public interface IFanStore
     /// <summary>Deletes the fan and everything that belongs to them. False when there was no such fan.</summary>
     Task<bool> DeleteMemberAsync(Guid memberId, CancellationToken ct = default);
 
+    /// <summary>What the fan's avatar shows (photo, or name for an initial); null when there is no active fan.</summary>
+    Task<MemberAvatar?> GetAvatarAsync(Guid memberId, CancellationToken ct = default);
+
+    /// <summary>Sets the fan's photo, or removes it when image is null.</summary>
+    Task SavePhotoAsync(Guid memberId, byte[]? image, string? imageType, DateTimeOffset now, CancellationToken ct = default);
+
+    Task<IReadOnlyList<string>> GetGenresAsync(Guid memberId, CancellationToken ct = default);
+    Task SaveGenresAsync(Guid memberId, IReadOnlyList<string> genres, DateTimeOffset now, CancellationToken ct = default);
+
     Task InsertRefreshTokenAsync(RefreshTokenRecord token, CancellationToken ct = default);
     Task<RefreshTokenRecord?> GetRefreshTokenAsync(byte[] tokenHash, CancellationToken ct = default);
 

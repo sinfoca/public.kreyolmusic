@@ -1280,4 +1280,25 @@
   <data name="delete.done" xml:space="preserve">
     <value>Your account and everything in it has been deleted.</value>
   </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>Profile photo</value>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG, PNG, WebP or GIF, up to 1 MB. It shows next to your comments.</value>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>Remove my photo</value>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>The photo must be a JPEG, PNG, WebP or GIF image of 1 MB or less.</value>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>Favourite music (optional)</value>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>Pick up to {0}. We’ll use them to put your music first.</value>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>Favourite music</value>
+  </data>
 </root>

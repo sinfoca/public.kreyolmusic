@@ -74,3 +74,6 @@ public sealed record MemberLocation(string? CountryCode, string? Region, string?
 {
     public static readonly MemberLocation None = new(null, null, null, null);
 }
+
+/// <summary>What a fan's avatar shows: their photo, or (no photo) the first letter of their name.</summary>
+public sealed record MemberAvatar(string? DisplayName, byte[]? Image, string? ImageType, DateTimeOffset UpdatedAt);

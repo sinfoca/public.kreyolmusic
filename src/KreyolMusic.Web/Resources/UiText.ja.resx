@@ -1705,4 +1705,32 @@
     <value>アカウントとそのすべての内容を削除しました。</value>
     <comment>Your account and everything in it has been deleted.</comment>
   </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>プロフィール写真</value>
+    <comment>Profile photo</comment>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG・PNG・WebP・GIF、1 MB まで。コメントの横に表示されます。</value>
+    <comment>JPEG, PNG, WebP or GIF, up to 1 MB. It shows next to your comments.</comment>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>写真を削除</value>
+    <comment>Remove my photo</comment>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>写真は 1 MB 以下の JPEG・PNG・WebP・GIF 画像にしてください。</value>
+    <comment>The photo must be a JPEG, PNG, WebP or GIF image of 1 MB or less.</comment>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>好きな音楽（任意）</value>
+    <comment>Favourite music (optional)</comment>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>{0} 個まで選べます。お好みの音楽を優先して表示します。</value>
+    <comment>Pick up to {0}. We’ll use them to put your music first.</comment>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>好きな音楽</value>
+    <comment>Favourite music</comment>
+  </data>
 </root>

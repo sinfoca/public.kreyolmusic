@@ -1705,4 +1705,32 @@
     <value>Kont ou ak tout sa ki ladan l efase.</value>
     <comment>Your account and everything in it has been deleted.</comment>
   </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>Foto pwofil</value>
+    <comment>Profile photo</comment>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG, PNG, WebP oswa GIF, 1 MB maksimòm. L ap parèt bò kòmantè ou yo.</value>
+    <comment>JPEG, PNG, WebP or GIF, up to 1 MB. It shows next to your comments.</comment>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>Retire foto m</value>
+    <comment>Remove my photo</comment>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>Foto a dwe yon imaj JPEG, PNG, WebP oswa GIF ki pa depase 1 MB.</value>
+    <comment>The photo must be a JPEG, PNG, WebP or GIF image of 1 MB or less.</comment>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>Mizik ou renmen (si ou vle)</value>
+    <comment>Favourite music (optional)</comment>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>Chwazi jiska {0}. N ap sèvi ak yo pou mete mizik ou devan.</value>
+    <comment>Pick up to {0}. We’ll use them to put your music first.</comment>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>Mizik ou renmen</value>
+    <comment>Favourite music</comment>
+  </data>
 </root>

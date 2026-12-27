@@ -1277,4 +1277,25 @@
   <data name="delete.done" xml:space="preserve">
     <value>Votre compte et tout son contenu ont été supprimés.</value>
   </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>Photo de profil</value>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG, PNG, WebP ou GIF, 1 Mo maximum. Elle s’affiche à côté de vos commentaires.</value>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>Retirer ma photo</value>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>La photo doit être une image JPEG, PNG, WebP ou GIF de 1 Mo maximum.</value>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>Musiques préférées (facultatif)</value>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>Choisissez-en jusqu’à {0}. Nous mettrons votre musique en avant.</value>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>Musiques préférées</value>
+  </data>
 </root>

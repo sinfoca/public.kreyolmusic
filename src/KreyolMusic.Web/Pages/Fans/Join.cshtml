@@ -10,9 +10,20 @@
     {
         <p class="error" role="alert">@Model.Error</p>
     }
-    <form method="post">
+    <form method="post" enctype="multipart/form-data">
         <label for="name">@Model.T("join.displayName")</label>
         <input id="name" name="DisplayName" type="text" autocomplete="nickname" required minlength="2" maxlength="60" value="@Model.DisplayName" />
+
+        <fieldset class="biz-group profile-photo">
+            <legend>@Model.T("join.photo")</legend>
+            <img class="avatar avatar-lg" src="@SiteUrls.Avatar(Model.MemberId)" alt="" width="72" height="72" />
+            <input id="photo" name="Photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" aria-label="@Model.T("join.photo")" />
+            <p class="hint">@Model.T("join.photoHint")</p>
+            @if (Model.HasPhoto)
+            {
+                <label class="check"><input type="checkbox" name="RemovePhoto" value="true" /> <span>@Model.T("join.removePhoto")</span></label>
+            }
+        </fieldset>
 
         <label for="pref-lang">@Model.T("join.lang")</label>
         <select id="pref-lang" name="PreferredLang">
@@ -30,6 +41,17 @@
                 <option value="@s.SiteId" selected="@(s.SiteId == Model.SiteId)">@s.Name</option>
             }
         </select>
+
+        <fieldset class="biz-group genre-picks">
+            <legend>@Model.T("join.genres")</legend>
+            <p class="hint">@Model.T("join.genresHint", KreyolMusic.Core.Fans.Genres.MaxPicks)</p>
+            <div class="genre-grid">
+                @foreach (var (slug, name) in KreyolMusic.Core.Fans.Genres.All)
+                {
+                    <label class="genre-chip"><input type="checkbox" name="FavoriteGenres" value="@slug" checked="@Model.FavoriteGenres.Contains(slug)" /> <span>@name</span></label>
+                }
+            </div>
+        </fieldset>
 
         <fieldset class="biz-group profile-place">
             <legend>@Model.T("join.where")</legend>
