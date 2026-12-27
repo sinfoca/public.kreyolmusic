@@ -79,6 +79,19 @@ public sealed class FakePasswordAuth : KreyolMusic.Core.Admin.IPasswordAuth
     }
 }
 
+/// <summary>Stands in for Supabase Storage: remembers uploaded article images.</summary>
+public sealed class FakeArticleImages : KreyolMusic.Core.Admin.IArticleImageStore
+{
+    public List<(string Path, string Type, int Bytes)> Uploaded { get; } = [];
+
+    public Task<string> UploadAsync(byte[] bytes, string contentType, CancellationToken ct = default)
+    {
+        var path = $"kreyolmusic/img/test-{Uploaded.Count + 1}.{(contentType == "image/png" ? "png" : "jpg")}";
+        lock (Uploaded) Uploaded.Add((path, contentType, bytes.Length));
+        return Task.FromResult(path);
+    }
+}
+
 public sealed class KreyolWebFactory : WebApplicationFactory<Program>
 {
     public static string? ConnectionString => Environment.GetEnvironmentVariable("KREYOL_TEST_DB");
@@ -92,6 +105,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
     public CapturingEmailSender Email { get; } = new();
     public FakeGeocoder Geocoder { get; } = new();
     public FakePasswordAuth Passwords { get; } = new();
+    public FakeArticleImages ArticleImages { get; } = new();
     public FakeRadioStatus Radio { get; } = new();
     public FakeTimeProvider Time { get; } = new(new DateTimeOffset(2026, 12, 21, 12, 0, 0, TimeSpan.Zero));
 
@@ -107,6 +121,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             s.AddSingleton<IEmailSender>(Email);
             s.AddSingleton<KreyolMusic.Core.Market.IGeocoder>(Geocoder);
             s.AddSingleton<KreyolMusic.Core.Admin.IPasswordAuth>(Passwords);
+            s.AddSingleton<KreyolMusic.Core.Admin.IArticleImageStore>(ArticleImages);
             s.AddSingleton<TimeProvider>(Time);
             s.AddSingleton<IRadioStatusSource>(Radio);
         });
@@ -138,6 +153,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "011_member_business.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "012_admin.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "013_admin_articles.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "014_admin_article_editor.sql")),
             "truncate fans.member_photo, fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);

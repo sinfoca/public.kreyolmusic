@@ -4,7 +4,7 @@
 @using KreyolMusic.Core.Routing
 <div class="admin-head">
     <h1>Articles</h1>
-    <a class="admin-button" href="@(ArticlesModel.LegacyAdmin)/content/create-news" rel="noopener">New article</a>
+    <a class="admin-button" href="/admin/articles/new">New article</a>
 </div>
 <nav class="admin-tabs" aria-label="State">
     <a href="@Model.Url(state: null)" aria-current="@(Model.State is null ? "page" : null)">All <span>@Model.Count(null)</span></a>
@@ -85,7 +85,7 @@ else
                 </div>
                 <div class="article-actions">
                     @if (a.State == ArticleStates.Live) { <a href="@Model.PublicUrl(a)" rel="noopener">View</a> }
-                    <a href="@(ArticlesModel.LegacyAdmin)/content/create-news?edit=@a.NewsId" rel="noopener">Edit</a>
+                    <a href="/admin/articles/@a.NewsId">Edit</a>
                 </div>
             </li>
         }

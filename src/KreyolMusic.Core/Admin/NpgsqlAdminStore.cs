@@ -120,6 +120,41 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         return counts;
     }
 
+    public async Task<AdminArticleDraft?> ArticleAsync(long newsId, string? lang, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_article_item", P("p_news_id", newsId), P("p_lang", NpgsqlDbType.Text, lang));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return null;
+        return new AdminArticleDraft(r.GetInt64(0), r.IsDBNull(1) ? 0 : r.GetInt32(1), r.IsDBNull(2) ? null : r.GetInt32(2),
+            StateOf(Str(r, 3), Str(r, 4)), Str(r, 5), r.IsDBNull(6) ? null : r.GetFieldValue<DateOnly>(6), r.GetBoolean(7), Str(r, 8),
+            r.IsDBNull(9) ? null : r.GetFieldValue<DateTimeOffset>(9), r.IsDBNull(10) ? null : r.GetFieldValue<DateTimeOffset>(10),
+            Str(r, 11), Str(r, 12), Str(r, 13), Str(r, 14), Str(r, 15), r.GetFieldValue<string[]>(16));
+    }
+
+    public async Task<(long? NewsId, AdminOutcome Outcome)> SaveArticleAsync(Guid actorId, long? newsId, ArticleForm form,
+        string body, bool setMedia, string? mediaPath, DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_article_save", P("p_actor_id", actorId),
+            P("p_news_id", NpgsqlDbType.Bigint, newsId), P("p_site_id", form.SiteId),
+            P("p_subcategory_id", NpgsqlDbType.Integer, form.SubcategoryId), P("p_lang", form.Lang),
+            P("p_title", NpgsqlDbType.Text, form.Title), P("p_summary", NpgsqlDbType.Text, form.Summary), P("p_body", body),
+            P("p_set_media", setMedia), P("p_media_path", NpgsqlDbType.Text, mediaPath),
+            P("p_hero_date", NpgsqlDbType.Date, form.HeroDate), P("p_breaking", form.IsBreaking), P("p_action", form.Action),
+            P("p_refresh_translations", form.RefreshTranslations), P("p_now", now));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return (null, AdminOutcome.Invalid);
+        return (r.IsDBNull(0) ? null : r.GetInt64(0), Outcome(r.GetString(1)));
+    }
+
+    /// <summary>Same rule as fans.fn_public_admin_article_state.</summary>
+    private static string StateOf(string? news, string? review) => review switch
+    {
+        "deleted" => ArticleStates.Removed,
+        "published" when news == "published" => ArticleStates.Live,
+        "pending" => ArticleStates.Pending,
+        _ => ArticleStates.Offline,
+    };
+
     /// <summary>An ILIKE pattern that matches the text anywhere, with % and _ taken literally.</summary>
     private static string Like(string text) =>
         "%" + text.Trim().Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%";
