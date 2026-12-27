@@ -102,7 +102,7 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
             if (image.Length > MaxImageBytes) return (null, AdminOutcome.Invalid, "The image is too large (5 MB at most).");
             var type = KreyolMusic.Core.Market.StoreRules.SniffImage(image);
             if (type is null) return (null, AdminOutcome.Invalid, "The image must be a JPEG, PNG or WebP file.");
-            try { mediaPath = await images.UploadAsync(image, type, ct); }
+            try { mediaPath = await images.UploadAsync(image, type, "img", ct); }
             catch (Exception e) when (e is HttpRequestException or TaskCanceledException or InvalidOperationException)
             {
                 return (null, AdminOutcome.Invalid, "The image could not be uploaded. Try again in a moment.");
@@ -117,4 +117,54 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
                 $"news:{id} {form.Lang}", ip, now, ct);
         return (id, outcome, outcome == AdminOutcome.Invalid ? "Check the culture and category." : null);
     }
+
+    /// <summary>Saves an event from the editor: checks it, cleans the description, uploads a new image, then writes it and logs it.</summary>
+    public async Task<(long? EventId, AdminOutcome Outcome, string? Problem)> SaveEventAsync(AdminUser admin, long? eventId,
+        EventForm form, IPAddress? ip, CancellationToken ct = default)
+    {
+        if (!admin.Can(AdminSections.Events)) return (null, AdminOutcome.NotAllowed, null);
+        string? Fail(string problem) => problem;
+        var problem =
+            string.IsNullOrWhiteSpace(form.Title) ? Fail("Add a title.") :
+            form.Title.Trim().Length > 300 ? Fail("The title is too long (300 characters at most).") :
+            string.IsNullOrWhiteSpace(form.Summary) ? Fail("Add a short description.") :
+            form.Summary.Length > 1000 ? Fail("The short description is too long (1,000 characters at most).") :
+            !EventKinds.IsValid(form.Kind) ? Fail("Choose a category.") :
+            form.Kind == EventKinds.Show && form.ShowId is null ? Fail("Choose the show this episode belongs to.") :
+            form.Start is null ? Fail("Add the start date.") :
+            form.End is { } end && end < form.Start ? Fail("The end date is before the start date.") :
+            form.ActionText?.Length > 60 ? Fail("The button label is too long (60 characters at most).") :
+            BadUrl(form.ActionUrl) ? Fail("The action link must start with https:// or http://.") :
+            BadUrl(form.XUrl) || BadUrl(form.InstagramUrl) || BadUrl(form.FacebookUrl) || BadUrl(form.TiktokUrl)
+                ? Fail("Social links must start with https:// or http://.") :
+            !ArticleActions.IsValid(form.Action) ? Fail("Not saved.") : null;
+        if (problem is not null) return (null, AdminOutcome.Invalid, problem);
+        var body = html.Clean(form.Body);
+
+        var setMedia = form.RemoveImage;
+        string? mediaUrl = null;
+        if (form.Image is { Length: > 0 } image)
+        {
+            if (image.Length > MaxImageBytes) return (null, AdminOutcome.Invalid, "The image is too large (5 MB at most).");
+            var type = KreyolMusic.Core.Market.StoreRules.SniffImage(image);
+            if (type is null) return (null, AdminOutcome.Invalid, "The image must be a JPEG, PNG or WebP file.");
+            try { mediaUrl = images.PublicUrl(await images.UploadAsync(image, type, "events", ct)); }
+            catch (Exception e) when (e is HttpRequestException or TaskCanceledException or InvalidOperationException)
+            {
+                return (null, AdminOutcome.Invalid, "The image could not be uploaded. Try again in a moment.");
+            }
+            setMedia = true;
+        }
+
+        var now = time.GetUtcNow();
+        var (id, outcome) = await store.SaveEventAsync(admin.UserId, eventId, form, body, setMedia, mediaUrl, now, ct);
+        if (outcome == AdminOutcome.Ok)
+            await store.LogAsync(admin.UserId, admin.Email, eventId is null ? "event.create" : $"event.{form.Action}",
+                $"event:{id} {form.Lang}", ip, now, ct);
+        return (id, outcome, outcome == AdminOutcome.Invalid ? "Check the culture, category and show." : null);
+    }
+
+    private static bool BadUrl(string? url) =>
+        !string.IsNullOrWhiteSpace(url) && (url.Trim().Length > 500
+            || !Uri.TryCreate(url.Trim(), UriKind.Absolute, out var u) || u.Scheme is not ("https" or "http"));
 }

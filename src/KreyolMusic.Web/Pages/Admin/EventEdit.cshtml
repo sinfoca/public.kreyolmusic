@@ -1,0 +1,158 @@
+@page "/admin/events/new"
+@model KreyolMusic.Web.Pages.Admin.EventEditModel
+@using KreyolMusic.Core.Admin
+@using KreyolMusic.Core.Routing
+@{
+    var e = Model.Existing;
+    var action = Model.IsNew ? "/admin/events/new" : $"/admin/events/{Model.Id}" + (Model.EditLang is { } el ? $"?lang={el}" : "");
+}
+@section Scripts {
+    <script src="~/js/admin-editor.js" asp-append-version="true" defer></script>
+    <script src="~/js/admin-image-crop.js" asp-append-version="true" defer></script>
+    <script src="~/js/admin-event.js" asp-append-version="true" defer></script>
+}
+<div class="admin-head">
+    <div>
+        <p class="crumbs"><a href="/admin/events">Events</a> /</p>
+        <h1>@(Model.IsNew ? "New event" : "Edit event")</h1>
+    </div>
+    @if (e is not null)
+    {
+        <p class="article-status">
+            <span class="state state-@e.State">@ArticleStates.Label(e.State)</span>
+            @if (e.State == ArticleStates.Live) { <a href="@Model.PublicUrl" rel="noopener">View on the site</a> }
+        </p>
+    }
+</div>
+@if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+@if (e is not null)
+{
+    <nav class="admin-tabs" aria-label="Languages">
+        @foreach (var l in Languages.All)
+        {
+            var has = e.Langs.Contains(l);
+            <a href="/admin/events/@e.EventId?lang=@l" aria-current="@(Model.Language == l ? "page" : null)" class="@(has ? "" : "missing")">
+                @Languages.NativeName(l)@(e.OriginalLang == l ? " · original" : has ? "" : " · missing")
+            </a>
+        }
+    </nav>
+    @if (!Model.EditingOriginal)
+    {
+        <p class="hint">You're editing the @Languages.NativeName(Model.Language) translation. Dates, culture, category, links, image and status apply to every language.</p>
+    }
+}
+<form method="post" action="@action" enctype="multipart/form-data" class="article-form" asp-antiforgery="true">
+    <div class="article-grid">
+        <div class="article-text">
+            <label>Title
+                <input type="text" name="EventTitle" value="@Model.EventTitle" required maxlength="300" />
+            </label>
+            <label>Short description <small>Shown in lists, on the home page and when the event is shared. 1,000 characters at most.</small>
+                <textarea name="Summary" rows="3" maxlength="1000" required>@Model.Summary</textarea>
+            </label>
+            <div class="field">
+                <span class="field-label" id="body-label">Full description <small>Optional.</small></span>
+                <div class="editor-toolbar" hidden role="toolbar" aria-label="Formatting">
+                    <button type="button" data-cmd="formatBlock" data-arg="p" title="Paragraph">¶</button>
+                    <button type="button" data-cmd="formatBlock" data-arg="h2" title="Heading">H2</button>
+                    <button type="button" data-cmd="formatBlock" data-arg="h3" title="Subheading">H3</button>
+                    <button type="button" data-cmd="bold" title="Bold"><strong>B</strong></button>
+                    <button type="button" data-cmd="italic" title="Italic"><em>I</em></button>
+                    <button type="button" data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
+                    <button type="button" data-cmd="insertOrderedList" title="Numbered list">1. List</button>
+                    <button type="button" data-cmd="formatBlock" data-arg="blockquote" title="Quote">“ ”</button>
+                    <button type="button" data-cmd="createLink" title="Link">Link</button>
+                    <button type="button" data-cmd="unlink" title="Remove link">Unlink</button>
+                </div>
+                <div class="editor short" contenteditable="true" hidden aria-labelledby="body-label" role="textbox" aria-multiline="true"></div>
+                <textarea name="Body" rows="10" class="editor-source" aria-labelledby="body-label">@Model.Body</textarea>
+            </div>
+            <fieldset class="event-links">
+                <legend>Button and links</legend>
+                <div class="two">
+                    <label>Button label <small>For example “Get tickets”.</small>
+                        <input type="text" name="ActionText" value="@Model.ActionText" maxlength="60" />
+                    </label>
+                    <label>Button link
+                        <input type="url" name="ActionUrl" value="@Model.ActionUrl" maxlength="500" placeholder="https://" />
+                    </label>
+                </div>
+                <div class="two">
+                    <label>Instagram <input type="url" name="InstagramUrl" value="@Model.InstagramUrl" maxlength="500" placeholder="https://instagram.com/…" /></label>
+                    <label>Facebook <input type="url" name="FacebookUrl" value="@Model.FacebookUrl" maxlength="500" placeholder="https://facebook.com/…" /></label>
+                    <label>X <input type="url" name="XUrl" value="@Model.XUrl" maxlength="500" placeholder="https://x.com/…" /></label>
+                    <label>TikTok <input type="url" name="TiktokUrl" value="@Model.TiktokUrl" maxlength="500" placeholder="https://tiktok.com/…" /></label>
+                </div>
+            </fieldset>
+        </div>
+        <aside class="article-side">
+            <label>Language
+                @if (e is null)
+                {
+                    <select name="Language">
+                        @foreach (var l in Languages.All) { <option value="@l" selected="@(Model.Language == l)">@Languages.NativeName(l)</option> }
+                    </select>
+                }
+                else
+                {
+                    <input type="hidden" name="Language" value="@Model.Language" />
+                    <input type="text" value="@Languages.NativeName(Model.Language)" readonly />
+                }
+            </label>
+            <label>Category
+                <select name="Kind" id="event-kind">
+                    @foreach (var k in EventKinds.All) { <option value="@k" selected="@(Model.Kind == k)">@EventKinds.Label(k)</option> }
+                </select>
+            </label>
+            <label id="event-show">Show
+                <select name="ShowId">
+                    <option value="">Choose a show</option>
+                    @foreach (var s in Model.Shows) { <option value="@s.ShowId" selected="@(Model.ShowId == s.ShowId)">@s.Title</option> }
+                </select>
+            </label>
+            <label>Culture
+                <select name="SiteId">
+                    <option value="0" selected="@(Model.SiteId == 0)">General</option>
+                    @foreach (var s in Model.Sites.OrderBy(s => s.Name)) { <option value="@s.SiteId" selected="@(Model.SiteId == s.SiteId)">@s.Name</option> }
+                </select>
+            </label>
+            <div class="two">
+                <label>Start date <input type="date" name="Start" value="@Model.Start?.ToString("yyyy-MM-dd")" required /></label>
+                <label>End date <input type="date" name="End" value="@Model.End?.ToString("yyyy-MM-dd")" /></label>
+            </div>
+            <p class="hint" id="historical-hint">Historical events come back every year on their date, on the home page and in “Coming up”.</p>
+            <label>Hero date <small>Featured on the home page on this day (UTC).</small>
+                <input type="date" name="HeroDate" value="@Model.HeroDate?.ToString("yyyy-MM-dd")" />
+            </label>
+            <fieldset class="image-field">
+                <legend>Image</legend>
+                @if (Model.ImageUrl is { } img)
+                {
+                    <img src="@img" alt="" class="image-preview" />
+                    <label class="check"><input type="checkbox" name="RemoveImage" value="true" /> Remove this image</label>
+                }
+                <input type="file" name="Image" accept="image/jpeg,image/png,image/webp" />
+                <div class="cropper" hidden>
+                    <canvas tabindex="0" aria-label="Image crop, 16:9. Drag or use the arrow keys to move."></canvas>
+                    <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
+                    <small class="crop-note"></small>
+                </div>
+                <small>JPEG, PNG or WebP, 5 MB at most. Cropped to 1600 × 900.@(Model.ImageUrl is null ? "" : " A new file replaces the current image.")</small>
+            </fieldset>
+            @if (e is not null && Model.EditingOriginal && e.Langs.Count > 1)
+            {
+                <label class="check"><input type="checkbox" name="RefreshTranslations" value="true" /> Translate the other languages again from this text</label>
+            }
+            <div class="article-buttons">
+                <button type="submit" name="intent" value="publish">Publish</button>
+                @if (e is not null) { <button type="submit" name="intent" value="keep" class="plain">Save</button> }
+                <button type="submit" name="intent" value="review" class="plain">Save for review</button>
+                @if (e is not null && e.State == ArticleStates.Live) { <button type="submit" name="intent" value="offline" class="secondary">Take offline</button> }
+            </div>
+            @if (e is not null)
+            {
+                <p class="hint">#@e.EventId · @(e.AuthorName ?? "No author")@(e.CreatedAt is { } c ? " · created " + c.ToString("d MMM yyyy") : "")</p>
+            }
+        </aside>
+    </div>
+</form>

@@ -11,6 +11,7 @@
     </div>
     <div class="dash-actions">
         @if (Model.CanNews) { <a class="button" href="/admin/articles/new">New article</a> }
+        @if (Model.CanManageEvents) { <a class="button" href="/admin/events/new">New event</a> }
         @if (Model.Admin.IsOwner) { <a class="button secondary" href="/admin/admins">Manage admins</a> }
     </div>
 </header>
@@ -33,6 +34,11 @@
         <li><a href="/admin/articles?state=pending" class="@(Model.ArticleCounts.GetValueOrDefault(ArticleStates.Pending) > 0 ? "attention" : null)"><strong>@Model.ArticleCounts.GetValueOrDefault(ArticleStates.Pending)</strong><span>Articles to review</span></a></li>
         <li><a href="/admin/articles?state=live"><strong>@Model.ArticleCounts.GetValueOrDefault(ArticleStates.Live).ToString("N0")</strong><span>Live articles</span></a></li>
         <li><a href="/admin/articles?state=offline"><strong>@Model.ArticleCounts.GetValueOrDefault(ArticleStates.Offline)</strong><span>Offline articles</span></a></li>
+    }
+    @if (Model.CanManageEvents)
+    {
+        <li><a href="/admin/events?state=pending" class="@(Model.EventCounts.GetValueOrDefault(ArticleStates.Pending) > 0 ? "attention" : null)"><strong>@Model.EventCounts.GetValueOrDefault(ArticleStates.Pending)</strong><span>Events to review</span></a></li>
+        <li><a href="/admin/events?state=live"><strong>@Model.EventCounts.GetValueOrDefault(ArticleStates.Live)</strong><span>Live events</span></a></li>
     }
     @if (Model.CanCommunity)
     {
@@ -85,6 +91,23 @@
                 }
             </ul>
             @if (Model.ArticleCounts.GetValueOrDefault(ArticleStates.Pending) > Model.PendingArticles.Count) { <a class="more" href="/admin/articles?state=pending">See all @Model.ArticleCounts.GetValueOrDefault(ArticleStates.Pending)</a> }
+        </section>
+    }
+    @if (Model.CanManageEvents)
+    {
+        <section class="dash-panel">
+            <h2>Events to review</h2>
+            @if (Model.PendingEvents.Count == 0) { <p class="admin-empty">None waiting.</p> }
+            <ul class="dash-list">
+                @foreach (var ev in Model.PendingEvents)
+                {
+                    <li>
+                        <a href="/admin/events/@ev.EventId">@(ev.Title ?? "(untitled)")</a>
+                        <span class="meta">@EventKinds.Label(ev.Kind) · @ev.SiteName · @EventsModel.Dates(ev.Start, ev.End)</span>
+                    </li>
+                }
+            </ul>
+            @if (Model.EventCounts.GetValueOrDefault(ArticleStates.Pending) > Model.PendingEvents.Count) { <a class="more" href="/admin/events?state=pending">See all @Model.EventCounts.GetValueOrDefault(ArticleStates.Pending)</a> }
         </section>
     }
     @if (Model.CanCommunity)
@@ -180,7 +203,7 @@
                 @foreach (var e in Model.Upcoming)
                 {
                     <li>
-                        <a href="/en/events/@e.EventId">@(e.Title ?? "(untitled)")</a>
+                        <a href="@(Model.CanManageEvents ? $"/admin/events/{e.EventId}" : $"/en/events/{e.EventId}")">@(e.Title ?? "(untitled)")</a>
                         <span class="meta">@e.OnDate.ToString("ddd d MMM") · @(e.Years is { } y ? y + " years" : e.Kind == "show" ? "Show" : "Event") · @e.SiteName</span>
                     </li>
                 }

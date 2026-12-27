@@ -79,3 +79,5 @@ alter table public.tnews add column if not exists news_is_breaking boolean, add 
 create sequence if not exists public.tnews_id_seq start 5000;
 alter table public.tnews alter column news_id set default nextval('public.tnews_id_seq');
 alter table public.tnews_localized add column if not exists created_at timestamptz not null default now();
+create sequence if not exists public.tevent_id_seq start 5000;
+alter table public.tevent alter column event_id set default nextval('public.tevent_id_seq');

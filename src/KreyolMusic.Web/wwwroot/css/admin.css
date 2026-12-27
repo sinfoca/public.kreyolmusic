@@ -108,7 +108,7 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .article-side { position: sticky; top: 1rem; }
 .article-form label, .article-form .field { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
 .article-form small { font-weight: 400; color: var(--muted); }
-.article-form input[type=text], .article-form input[type=date], .article-form select, .article-form textarea {
+.article-form input[type=text], .article-form input[type=url], .article-form input[type=date], .article-form select, .article-form textarea {
   width: 100%; padding: .55rem .65rem; font: inherit; font-weight: 400; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
 .article-form input[name=ArticleTitle] { font-size: 1.25rem; font-weight: 700; }
 .article-form input[readonly] { background: var(--soft); }
@@ -184,3 +184,13 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .dash-list.ranked li { display: list-item; }
 .dash-list.ranked li .meta { display: block; }
 .admin-flash.error { background: #fde8e8; color: var(--danger); } .admin-flash.error p, .admin-flash.error ul { margin: 0; }
+
+/* Events */
+.event-thumb { width: 96px; height: 54px; object-fit: cover; border-radius: 6px; flex-shrink: 0; background: var(--soft); }
+.event-thumb.empty { display: block; }
+.admin-items.events .article-main { flex: 1; }
+.event-links { border: 1px solid var(--border); border-radius: 10px; padding: .8rem 1rem; margin: 1rem 0 0; display: grid; gap: .8rem; }
+.event-links legend { font-weight: 600; padding: 0 .3rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .8rem; }
+.editor.short { min-height: 180px; }
+.cropper[hidden] { display: none; }

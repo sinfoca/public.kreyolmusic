@@ -120,6 +120,77 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         return counts;
     }
 
+    public async Task<AdminEventPage> EventsAsync(AdminEventQuery q, CancellationToken ct = default)
+    {
+        var page = Math.Max(1, q.Page);
+        await using var cmd = Call(db, "fans.fn_public_admin_event_list",
+            P("p_state", NpgsqlDbType.Text, q.State), P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
+            P("p_kind", NpgsqlDbType.Text, q.Kind), P("p_pattern", NpgsqlDbType.Text, string.IsNullOrWhiteSpace(q.Search) ? null : Like(q.Search)),
+            P("p_from", NpgsqlDbType.Date, q.From), P("p_to", NpgsqlDbType.Date, q.To),
+            P("p_limit", q.PageSize), P("p_offset", (page - 1) * q.PageSize));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var items = new List<AdminEvent>();
+        long total = 0;
+        while (await r.ReadAsync(ct))
+        {
+            items.Add(new AdminEvent(r.GetInt64(0), r.GetInt32(1), r.GetString(2), r.GetString(3), Str(r, 4), Str(r, 5), Str(r, 6),
+                r.GetFieldValue<string[]>(7), Date(r, 8), Date(r, 9), Date(r, 10), r.GetString(11), Str(r, 12),
+                r.IsDBNull(13) ? null : r.GetFieldValue<DateTimeOffset>(13), Str(r, 14)));
+            total = r.GetInt64(15);
+        }
+        if (items.Count == 0 && page > 1) total = (await EventsAsync(q with { Page = 1, PageSize = 1 }, ct)).Total;
+        return new AdminEventPage(items, total, page, q.PageSize);
+    }
+
+    public async Task<IReadOnlyDictionary<string, long>> EventCountsAsync(CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_event_counts");
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var counts = new Dictionary<string, long>();
+        while (await r.ReadAsync(ct)) counts[r.GetString(0)] = r.GetInt64(1);
+        return counts;
+    }
+
+    public async Task<IReadOnlyList<ShowOption>> ShowOptionsAsync(CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_show_options");
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<ShowOption>();
+        while (await r.ReadAsync(ct)) list.Add(new ShowOption(r.GetInt32(0), r.IsDBNull(1) ? 0 : r.GetInt32(1), r.GetString(2)));
+        return list;
+    }
+
+    public async Task<AdminEventDraft?> EventAsync(long eventId, string? lang, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_event_item", P("p_event_id", eventId), P("p_lang", NpgsqlDbType.Text, lang));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return null;
+        return new AdminEventDraft(r.GetInt64(0), r.GetInt32(1), r.GetString(2), r.IsDBNull(3) ? null : r.GetInt32(3), r.GetString(4),
+            Date(r, 5), Date(r, 6), Date(r, 7), Str(r, 8), Str(r, 9), Str(r, 10), Str(r, 11), Str(r, 12), Str(r, 13), Str(r, 14),
+            r.IsDBNull(15) ? null : r.GetFieldValue<DateTimeOffset>(15), Str(r, 16), Str(r, 17), Str(r, 18), Str(r, 19), Str(r, 20),
+            Str(r, 21), r.GetFieldValue<string[]>(22));
+    }
+
+    public async Task<(long? EventId, AdminOutcome Outcome)> SaveEventAsync(Guid actorId, long? eventId, EventForm f, string? body,
+        bool setMedia, string? mediaUrl, DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_event_save",
+            P("p_actor_id", actorId), P("p_event_id", NpgsqlDbType.Bigint, eventId), P("p_site_id", f.SiteId),
+            P("p_kind", f.Kind), P("p_show_id", NpgsqlDbType.Integer, f.ShowId), P("p_date_start", NpgsqlDbType.Date, f.Start),
+            P("p_date_end", NpgsqlDbType.Date, f.End), P("p_hero_date", NpgsqlDbType.Date, f.HeroDate), P("p_lang", f.Lang),
+            P("p_title", NpgsqlDbType.Text, f.Title), P("p_summary", NpgsqlDbType.Text, f.Summary), P("p_body", NpgsqlDbType.Text, body),
+            P("p_action_text", NpgsqlDbType.Text, f.ActionText), P("p_action_url", NpgsqlDbType.Text, f.ActionUrl),
+            P("p_x_url", NpgsqlDbType.Text, f.XUrl), P("p_instagram_url", NpgsqlDbType.Text, f.InstagramUrl),
+            P("p_facebook_url", NpgsqlDbType.Text, f.FacebookUrl), P("p_tiktok_url", NpgsqlDbType.Text, f.TiktokUrl),
+            P("p_set_media", setMedia), P("p_media_url", NpgsqlDbType.Text, mediaUrl), P("p_action", f.Action),
+            P("p_refresh_translations", f.RefreshTranslations), P("p_now", now));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        await r.ReadAsync(ct);
+        return (r.IsDBNull(0) ? null : r.GetInt64(0), Outcome(r.GetString(1)));
+    }
+
+    private static DateOnly? Date(NpgsqlDataReader r, int i) => r.IsDBNull(i) ? null : r.GetFieldValue<DateOnly>(i);
+
     public async Task<FanStats> FanStatsAsync(DateTimeOffset now, CancellationToken ct = default)
     {
         await using var cmd = Call(db, "fans.fn_public_admin_dash_fans", P("p_now", now));
