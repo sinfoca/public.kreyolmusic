@@ -129,3 +129,7 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .article-buttons { display: grid; gap: .5rem; }
 .article-buttons .plain { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
 @media (max-width: 900px) { .article-grid { grid-template-columns: 1fr; } .article-side { position: static; } }
+.cropper { display: grid; gap: .4rem; }
+.cropper canvas { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid var(--border); cursor: grab; touch-action: none; background: var(--soft); }
+.cropper canvas:active { cursor: grabbing; }
+.cropper .zoom { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .5rem; font-weight: 400; }

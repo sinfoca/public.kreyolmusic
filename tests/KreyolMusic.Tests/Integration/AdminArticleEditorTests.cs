@@ -35,6 +35,8 @@ public sealed class AdminArticleEditorTests : IAsyncLifetime
         var page = await (await _editor.GetAsync("/admin/articles/new")).Content.ReadAsStringAsync();
         Assert.Contains("name=\"ArticleTitle\"", page);
         Assert.Contains("admin-editor.js", page);
+        Assert.Contains("admin-image-crop.js", page);
+        Assert.Contains("class=\"cropper\"", page);
 
         var r = await _editor.SubmitMultipartAsync("/admin/articles/new", Form("publish"), [("Image", "photo.png", Png)]);
         Assert.Equal(HttpStatusCode.Redirect, r.StatusCode);
