@@ -54,7 +54,7 @@ public sealed class AdminCatalogTests : IAsyncLifetime
 
         var home = await _owner.GetStringAsync("/admin");
         Assert.Contains("Releases to review", home);
-        Assert.Contains("<h2>Catalog to complete</h2>", home);
+        Assert.Contains("<h3>Releases to complete</h3>", home);
         Assert.Contains("href=\"/admin/artists\"", home);
         Assert.Contains("href=\"/admin/music/new\"", home);
     }

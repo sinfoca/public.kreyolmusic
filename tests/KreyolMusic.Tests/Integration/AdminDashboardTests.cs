@@ -51,10 +51,10 @@ public sealed class AdminDashboardTests : IAsyncLifetime
         Assert.Equal(2, await ViewsAsync());
 
         var home = await (await SignInAsync("owner@example.com", "owner-pass-1")).GetStringAsync("/admin");
-        Assert.Contains("<h2>Most read this week</h2>", home);
+        Assert.Contains("<h3>Most read this week</h3>", home);
         Assert.Contains("Makaya: The Sacred Power of Leaves</a>", home);
         Assert.Contains("2 views", home);
-        Assert.Contains("<h2>Article views</h2>", home);
+        Assert.Contains("<h3>Article views</h3>", home);
         Assert.Contains("<strong>2</strong> views", home);
     }
 
@@ -64,7 +64,7 @@ public sealed class AdminDashboardTests : IAsyncLifetime
         await Fans.SignUpAsync(_factory, "fan@example.com", "Fan");
         var home = await (await SignInAsync("owner@example.com", "owner-pass-1")).GetStringAsync("/admin");
         foreach (var h in new[] { "Fan sign-ups", "Articles to complete", "Coming up", "Free trials ending" })
-            Assert.Contains($"<h2>{h}</h2>", home);
+            Assert.Contains($"<h3>{h}</h3>", home);
         Assert.Contains("<strong>1</strong><span>Fans signed up</span>", home);
         Assert.Contains("<strong>1</strong> sign-ups", home);
         Assert.Contains("missing a translation", home);
@@ -76,9 +76,9 @@ public sealed class AdminDashboardTests : IAsyncLifetime
     {
         // The editor manages News and Community: no business trials, but fans (community) and articles.
         var home = await (await SignInAsync("editor@example.com", "editor-pass-1")).GetStringAsync("/admin");
-        Assert.Contains("<h2>Fan sign-ups</h2>", home);
-        Assert.Contains("<h2>Most read this week</h2>", home);
-        Assert.DoesNotContain("<h2>Free trials ending</h2>", home);
+        Assert.Contains("<h3>Fan sign-ups</h3>", home);
+        Assert.Contains("<h3>Most read this week</h3>", home);
+        Assert.DoesNotContain("<h3>Free trials ending</h3>", home);
     }
 
     [DbFact]
