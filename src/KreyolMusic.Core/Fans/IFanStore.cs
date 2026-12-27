@@ -29,6 +29,10 @@ public interface IFanStore
     Task CompleteProfileAsync(Guid memberId, string displayName, string lang, int? siteId, DateTimeOffset now,
         CancellationToken ct = default);
 
+    /// <summary>Where the fan lives and their time zone (all null when not given).</summary>
+    Task<MemberLocation> GetLocationAsync(Guid memberId, CancellationToken ct = default);
+    Task SaveLocationAsync(Guid memberId, MemberLocation location, DateTimeOffset now, CancellationToken ct = default);
+
     Task InsertRefreshTokenAsync(RefreshTokenRecord token, CancellationToken ct = default);
     Task<RefreshTokenRecord?> GetRefreshTokenAsync(byte[] tokenHash, CancellationToken ct = default);
 

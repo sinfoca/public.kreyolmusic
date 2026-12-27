@@ -1,5 +1,6 @@
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Market;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Authorization;
@@ -16,6 +17,13 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
     [BindProperty] public string? PreferredLang { get; set; }
     [BindProperty] public int? SiteId { get; set; }
     [BindProperty] public bool AcceptTerms { get; set; }
+    [BindProperty] public string? CountryCode { get; set; }
+    [BindProperty] public string? Region { get; set; }
+    [BindProperty] public string? City { get; set; }
+    [BindProperty] public string? TimeZone { get; set; }
+    /// <summary>True once the fan has accepted the terms, so the edit form doesn't ask again.</summary>
+    public bool TermsAccepted { get; private set; }
+    public DateTimeOffset Now => time.GetUtcNow();
 
     public IReadOnlyList<Site> Sites { get; private set; } = [];
     public string? Error { get; private set; }
@@ -27,6 +35,8 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         DisplayName = member.DisplayName;
         PreferredLang = member.Lang;
         SiteId = member.SiteId;
+        (CountryCode, Region, City, TimeZone) = await store.GetLocationAsync(member.MemberId, ct);
+        TermsAccepted = member.TermsAcceptedAt is not null;
         await LoadAsync(ct);
         return Page();
     }
@@ -42,12 +52,17 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         else if (!AcceptTerms && member.TermsAcceptedAt is null) Error = T("join.termsRequired");
         if (Error is not null)
         {
+            TermsAccepted = member.TermsAcceptedAt is not null;
             await LoadAsync(ct);
             return Page();
         }
 
         var lang = Languages.IsSupported(PreferredLang) ? PreferredLang! : Lang;
         await store.CompleteProfileAsync(member.MemberId, name!, lang, site?.SiteId, time.GetUtcNow(), ct);
+        // Where they live is optional; anything not recognized is left out rather than refused.
+        var country = StoreRules.CleanCountry(CountryCode);
+        await store.SaveLocationAsync(member.MemberId, new MemberLocation(country, Regions.Clean(country, Region),
+            country is null ? null : StoreRules.CleanCity(City), TimeZones.Clean(TimeZone)), time.GetUtcNow(), ct);
         var updated = await store.GetMemberByIdAsync(member.MemberId, ct);
         cookies.Write(HttpContext, await auth.ReissueAsync(updated!, cookies.CurrentRefreshToken(HttpContext),
             HttpContext.ClientIp(), HttpContext.UserAgent(), ct));

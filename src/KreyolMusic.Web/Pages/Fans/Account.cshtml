@@ -9,6 +9,13 @@
         <dt>@Model.T("account.email")</dt><dd>@m.Email</dd>
         <dt>@Model.T("account.lang")</dt><dd>@Languages.NativeName(m.Lang)</dd>
         <dt>@Model.T("account.community")</dt><dd>@(Model.Site?.Name ?? "—")</dd>
+        @{
+            var loc = Model.Location;
+            var where = string.Join(", ", new[] { loc.City, loc.Region,
+                loc.CountryCode is null ? null : KreyolMusic.Core.Market.Countries.Name(loc.CountryCode, Model.Lang) }.OfType<string>());
+        }
+        @if (where.Length > 0) { <dt>@Model.T("account.location")</dt><dd>@where</dd> }
+        @if (loc.TimeZone is not null) { <dt>@Model.T("account.timeZone")</dt><dd>@KreyolMusic.Core.Market.TimeZones.Label(loc.TimeZone, Model.Now)</dd> }
     </dl>
     <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a></p>
     <section class="following-list">

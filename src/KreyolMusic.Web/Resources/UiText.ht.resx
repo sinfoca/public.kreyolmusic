@@ -1633,4 +1633,24 @@
     <value>Lòt (ekri l)…</value>
     <comment>Other (type it)…</comment>
   </data>
+  <data name="join.where" xml:space="preserve">
+    <value>Kote ou rete (si ou vle)</value>
+    <comment>Where you live (optional)</comment>
+  </data>
+  <data name="join.region" xml:space="preserve">
+    <value>Depatman / eta / pwovens</value>
+    <comment>State / province</comment>
+  </data>
+  <data name="join.timeZone" xml:space="preserve">
+    <value>Lè lokal (zòn orè)</value>
+    <comment>Time zone</comment>
+  </data>
+  <data name="account.location" xml:space="preserve">
+    <value>Rete</value>
+    <comment>Lives in</comment>
+  </data>
+  <data name="account.timeZone" xml:space="preserve">
+    <value>Zòn orè</value>
+    <comment>Time zone</comment>
+  </data>
 </root>

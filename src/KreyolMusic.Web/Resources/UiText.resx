@@ -1226,4 +1226,19 @@
   <data name="market.otherCity" xml:space="preserve">
     <value>Other (type it)…</value>
   </data>
+  <data name="join.where" xml:space="preserve">
+    <value>Where you live (optional)</value>
+  </data>
+  <data name="join.region" xml:space="preserve">
+    <value>State / province</value>
+  </data>
+  <data name="join.timeZone" xml:space="preserve">
+    <value>Time zone</value>
+  </data>
+  <data name="account.location" xml:space="preserve">
+    <value>Lives in</value>
+  </data>
+  <data name="account.timeZone" xml:space="preserve">
+    <value>Time zone</value>
+  </data>
 </root>
