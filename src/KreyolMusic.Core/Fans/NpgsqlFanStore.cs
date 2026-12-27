@@ -101,6 +101,49 @@ public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
+    public async Task<string?> ExportAsync(Guid memberId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_export", P("p_member_id", memberId));
+        return await cmd.ExecuteScalarAsync(ct) as string;
+    }
+
+    public async Task<bool> DeleteMemberAsync(Guid memberId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_delete", P("p_member_id", memberId));
+        return await cmd.ExecuteScalarAsync(ct) is true;
+    }
+
+    public async Task<MemberAvatar?> GetAvatarAsync(Guid memberId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_avatar", P("p_member_id", memberId));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return null;
+        return new MemberAvatar(r.IsDBNull(0) ? null : r.GetString(0), r.IsDBNull(1) ? null : (byte[])r[1],
+            r.IsDBNull(2) ? null : r.GetString(2), r.GetFieldValue<DateTimeOffset>(3));
+    }
+
+    public async Task SavePhotoAsync(Guid memberId, byte[]? image, string? imageType, DateTimeOffset now,
+        CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_photo_save", P("p_member_id", memberId),
+            P("p_image", NpgsqlDbType.Bytea, image), P("p_image_type", NpgsqlDbType.Text, imageType), P("p_now", now));
+        await cmd.ExecuteNonQueryAsync(ct);
+    }
+
+    public async Task<IReadOnlyList<string>> GetGenresAsync(Guid memberId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_genres", P("p_member_id", memberId));
+        return await cmd.ExecuteScalarAsync(ct) as string[] ?? [];
+    }
+
+    public async Task SaveGenresAsync(Guid memberId, IReadOnlyList<string> genres, DateTimeOffset now,
+        CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_genres_save", P("p_member_id", memberId),
+            P("p_genres", NpgsqlDbType.Array | NpgsqlDbType.Text, genres.ToArray()), P("p_now", now));
+        await cmd.ExecuteNonQueryAsync(ct);
+    }
+
     public async Task CompleteProfileAsync(Guid memberId, string displayName, string lang, int? siteId,
         DateTimeOffset now, CancellationToken ct = default)
     {

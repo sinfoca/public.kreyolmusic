@@ -1241,4 +1241,64 @@
   <data name="account.timeZone" xml:space="preserve">
     <value>Time zone</value>
   </data>
+  <data name="account.privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="account.download" xml:space="preserve">
+    <value>Download my data</value>
+  </data>
+  <data name="account.delete" xml:space="preserve">
+    <value>Delete my account</value>
+  </data>
+  <data name="delete.title" xml:space="preserve">
+    <value>Delete my account</value>
+  </data>
+  <data name="delete.lead" xml:space="preserve">
+    <value>This deletes your account for good. It can’t be undone. This goes with it:</value>
+  </data>
+  <data name="delete.whatProfile" xml:space="preserve">
+    <value>Your profile, the artists you follow and your sign-ins</value>
+  </data>
+  <data name="delete.whatPosts" xml:space="preserve">
+    <value>Your comments, reactions and community threads</value>
+  </data>
+  <data name="delete.whatBusinesses" xml:space="preserve">
+    <value>Your {0} business listing(s), with their photos</value>
+  </data>
+  <data name="delete.downloadFirst" xml:space="preserve">
+    <value>Download a copy of your data first</value>
+  </data>
+  <data name="delete.typeEmail" xml:space="preserve">
+    <value>To confirm, type your email ({0})</value>
+  </data>
+  <data name="delete.button" xml:space="preserve">
+    <value>Delete my account for good</value>
+  </data>
+  <data name="delete.wrongEmail" xml:space="preserve">
+    <value>That isn’t your account’s email. Nothing was deleted.</value>
+  </data>
+  <data name="delete.done" xml:space="preserve">
+    <value>Your account and everything in it has been deleted.</value>
+  </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>Profile photo</value>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG, PNG, WebP or GIF, up to 1 MB. It shows next to your comments.</value>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>Remove my photo</value>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>The photo must be a JPEG, PNG, WebP or GIF image of 1 MB or less.</value>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>Favourite music (optional)</value>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>Pick up to {0}. We’ll use them to put your music first.</value>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>Favourite music</value>
+  </data>
 </root>

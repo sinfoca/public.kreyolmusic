@@ -177,6 +177,10 @@
     </header>
     <main id="main">
         <div class="wrap">
+            @if (TempData["site.flash"] is string siteFlash)
+            {
+                <p class="notice" role="status">@siteFlash</p>
+            }
             @RenderBody()
         </div>
     </main>

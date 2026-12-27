@@ -1238,4 +1238,64 @@
   <data name="account.timeZone" xml:space="preserve">
     <value>Fuseau horaire</value>
   </data>
+  <data name="account.privacy" xml:space="preserve">
+    <value>Confidentialité</value>
+  </data>
+  <data name="account.download" xml:space="preserve">
+    <value>Télécharger mes données</value>
+  </data>
+  <data name="account.delete" xml:space="preserve">
+    <value>Supprimer mon compte</value>
+  </data>
+  <data name="delete.title" xml:space="preserve">
+    <value>Supprimer mon compte</value>
+  </data>
+  <data name="delete.lead" xml:space="preserve">
+    <value>Votre compte sera supprimé définitivement. C’est irréversible. Sera aussi supprimé :</value>
+  </data>
+  <data name="delete.whatProfile" xml:space="preserve">
+    <value>Votre profil, les artistes que vous suivez et vos connexions</value>
+  </data>
+  <data name="delete.whatPosts" xml:space="preserve">
+    <value>Vos commentaires, réactions et discussions</value>
+  </data>
+  <data name="delete.whatBusinesses" xml:space="preserve">
+    <value>Vos {0} fiche(s) d’entreprise, avec leurs photos</value>
+  </data>
+  <data name="delete.downloadFirst" xml:space="preserve">
+    <value>Téléchargez d’abord une copie de vos données</value>
+  </data>
+  <data name="delete.typeEmail" xml:space="preserve">
+    <value>Pour confirmer, saisissez votre courriel ({0})</value>
+  </data>
+  <data name="delete.button" xml:space="preserve">
+    <value>Supprimer définitivement mon compte</value>
+  </data>
+  <data name="delete.wrongEmail" xml:space="preserve">
+    <value>Ce n’est pas le courriel de votre compte. Rien n’a été supprimé.</value>
+  </data>
+  <data name="delete.done" xml:space="preserve">
+    <value>Votre compte et tout son contenu ont été supprimés.</value>
+  </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>Photo de profil</value>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG, PNG, WebP ou GIF, 1 Mo maximum. Elle s’affiche à côté de vos commentaires.</value>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>Retirer ma photo</value>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>La photo doit être une image JPEG, PNG, WebP ou GIF de 1 Mo maximum.</value>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>Musiques préférées (facultatif)</value>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>Choisissez-en jusqu’à {0}. Nous mettrons votre musique en avant.</value>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>Musiques préférées</value>
+  </data>
 </root>

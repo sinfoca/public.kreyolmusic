@@ -34,6 +34,11 @@
     const time = document.createElement("time");
     time.dateTime = c.createdAt;
     time.textContent = formatDate(c.createdAt, lang);
+    if (c.avatar && c.avatar.indexOf("/fans/avatar/") === 0) {
+      const img = document.createElement("img");
+      img.className = "avatar"; img.src = c.avatar; img.alt = ""; img.width = 32; img.height = 32;
+      who.append(img, " ");
+    }
     who.append(name, " ", time);
     const text = document.createElement("p");
     text.className = "text";

@@ -258,7 +258,7 @@ app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialS
     ctx.Response.Headers.CacheControl = "no-store";
     return Results.Json(new
     {
-        comments = comments.Select(c => new { id = c.CommentId, author = c.AuthorName, body = c.Body, createdAt = c.CreatedAt }),
+        comments = comments.Select(c => new { id = c.CommentId, author = c.AuthorName, avatar = KreyolMusic.Core.Routing.SiteUrls.Avatar(c.MemberId), body = c.Body, createdAt = c.CreatedAt }),
         counts = reactions.Counts,
         mine = reactions.Mine,
     });
@@ -292,6 +292,24 @@ app.MapGet("/market/photo/{id:long}", async (long id, IStoreRepository stores, C
         return Results.NotFound();
     ctx.Response.Headers.CacheControl = "private, max-age=3600";
     return Results.Bytes(photo.Bytes, photo.ContentType, lastModified: photo.UpdatedAt);
+});
+// A fan's avatar (comments, threads, account): their photo, or a coloured circle with their initial.
+app.MapGet("/fans/avatar/{id:guid}", async (Guid id, IFanStore fans, HttpContext ctx, CancellationToken ct) =>
+{
+    var avatar = await fans.GetAvatarAsync(id, ct);
+    // Short caching, so a new photo or name shows within minutes.
+    ctx.Response.Headers.CacheControl = "public, max-age=600";
+    if (avatar is { Image: { } image, ImageType: { } type })
+        return Results.Bytes(image, type, lastModified: avatar.UpdatedAt);
+    ctx.Response.Headers.CacheControl = "public, max-age=60";
+    var name = avatar?.DisplayName?.Trim();
+    var letter = string.IsNullOrEmpty(name) ? "?" : System.Globalization.StringInfo.GetNextTextElement(name).ToUpperInvariant();
+    string[] colors = ["#1f3a93", "#b3261e", "#0b7a75", "#7b3fa0", "#c25e00", "#2e7d32", "#ad1457", "#455a64"];
+    var color = colors[(id.GetHashCode() & 0x7fffffff) % colors.Length];
+    var svg = $"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"32\" fill=\"{color}\"/>"
+        + $"<text x=\"32\" y=\"42\" font-family=\"Arial,sans-serif\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">"
+        + $"{System.Security.SecurityElement.Escape(letter)}</text></svg>";
+    return Results.Text(svg, "image/svg+xml; charset=utf-8");
 });
 // Contact buttons of a business (website, booking, menu, WhatsApp, directions): count the visitor, then
 // send them on. The older /visit address is the website button.

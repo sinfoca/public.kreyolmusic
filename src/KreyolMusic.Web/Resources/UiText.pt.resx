@@ -1653,4 +1653,84 @@
     <value>Fuso horário</value>
     <comment>Time zone</comment>
   </data>
+  <data name="account.privacy" xml:space="preserve">
+    <value>Privacidade</value>
+    <comment>Privacy</comment>
+  </data>
+  <data name="account.download" xml:space="preserve">
+    <value>Baixar meus dados</value>
+    <comment>Download my data</comment>
+  </data>
+  <data name="account.delete" xml:space="preserve">
+    <value>Excluir minha conta</value>
+    <comment>Delete my account</comment>
+  </data>
+  <data name="delete.title" xml:space="preserve">
+    <value>Excluir minha conta</value>
+    <comment>Delete my account</comment>
+  </data>
+  <data name="delete.lead" xml:space="preserve">
+    <value>Sua conta será excluída para sempre. Não pode ser desfeito. Também será excluído:</value>
+    <comment>This deletes your account for good. It can’t be undone. This goes with it:</comment>
+  </data>
+  <data name="delete.whatProfile" xml:space="preserve">
+    <value>Seu perfil, os artistas que você segue e seus acessos</value>
+    <comment>Your profile, the artists you follow and your sign-ins</comment>
+  </data>
+  <data name="delete.whatPosts" xml:space="preserve">
+    <value>Seus comentários, reações e tópicos da comunidade</value>
+    <comment>Your comments, reactions and community threads</comment>
+  </data>
+  <data name="delete.whatBusinesses" xml:space="preserve">
+    <value>Seus {0} anúncio(s) de negócio, com as fotos</value>
+    <comment>Your {0} business listing(s), with their photos</comment>
+  </data>
+  <data name="delete.downloadFirst" xml:space="preserve">
+    <value>Baixe antes uma cópia dos seus dados</value>
+    <comment>Download a copy of your data first</comment>
+  </data>
+  <data name="delete.typeEmail" xml:space="preserve">
+    <value>Para confirmar, digite seu e-mail ({0})</value>
+    <comment>To confirm, type your email ({0})</comment>
+  </data>
+  <data name="delete.button" xml:space="preserve">
+    <value>Excluir minha conta para sempre</value>
+    <comment>Delete my account for good</comment>
+  </data>
+  <data name="delete.wrongEmail" xml:space="preserve">
+    <value>Esse não é o e-mail da sua conta. Nada foi excluído.</value>
+    <comment>That isn’t your account’s email. Nothing was deleted.</comment>
+  </data>
+  <data name="delete.done" xml:space="preserve">
+    <value>Sua conta e todo o conteúdo foram excluídos.</value>
+    <comment>Your account and everything in it has been deleted.</comment>
+  </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>Foto de perfil</value>
+    <comment>Profile photo</comment>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG, PNG, WebP ou GIF, até 1 MB. Aparece ao lado dos seus comentários.</value>
+    <comment>JPEG, PNG, WebP or GIF, up to 1 MB. It shows next to your comments.</comment>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>Remover minha foto</value>
+    <comment>Remove my photo</comment>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>A foto deve ser uma imagem JPEG, PNG, WebP ou GIF de até 1 MB.</value>
+    <comment>The photo must be a JPEG, PNG, WebP or GIF image of 1 MB or less.</comment>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>Músicas favoritas (opcional)</value>
+    <comment>Favourite music (optional)</comment>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>Escolha até {0}. Vamos usá-los para destacar sua música.</value>
+    <comment>Pick up to {0}. We’ll use them to put your music first.</comment>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>Músicas favoritas</value>
+    <comment>Favourite music</comment>
+  </data>
 </root>

@@ -29,6 +29,10 @@ public static class SiteUrls
     public static string SignInVerify(string lang) => $"/{lang}/sign-in/verify";
     public static string Join(string lang) => $"/{lang}/join";
     public static string Account(string lang) => $"/{lang}/account";
+    public static string AccountData(string lang) => $"/{lang}/account/data";
+    /// <summary>A fan's avatar: their photo, or a circle with their initial.</summary>
+    public static string Avatar(Guid memberId) => $"/fans/avatar/{memberId:N}";
+    public static string AccountDelete(string lang) => $"/{lang}/account/delete";
     public static string SignOut(string lang) => $"/{lang}/sign-out";
 
     public static string Events(string lang, int siteId = GlobalSiteId) =>

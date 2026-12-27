@@ -1653,4 +1653,84 @@
     <value>时区</value>
     <comment>Time zone</comment>
   </data>
+  <data name="account.privacy" xml:space="preserve">
+    <value>隐私</value>
+    <comment>Privacy</comment>
+  </data>
+  <data name="account.download" xml:space="preserve">
+    <value>下载我的数据</value>
+    <comment>Download my data</comment>
+  </data>
+  <data name="account.delete" xml:space="preserve">
+    <value>删除我的账户</value>
+    <comment>Delete my account</comment>
+  </data>
+  <data name="delete.title" xml:space="preserve">
+    <value>删除我的账户</value>
+    <comment>Delete my account</comment>
+  </data>
+  <data name="delete.lead" xml:space="preserve">
+    <value>这将永久删除您的账户，无法撤销。以下内容也会一并删除：</value>
+    <comment>This deletes your account for good. It can’t be undone. This goes with it:</comment>
+  </data>
+  <data name="delete.whatProfile" xml:space="preserve">
+    <value>您的个人资料、关注的艺人和登录记录</value>
+    <comment>Your profile, the artists you follow and your sign-ins</comment>
+  </data>
+  <data name="delete.whatPosts" xml:space="preserve">
+    <value>您的评论、表情回应和社区话题</value>
+    <comment>Your comments, reactions and community threads</comment>
+  </data>
+  <data name="delete.whatBusinesses" xml:space="preserve">
+    <value>您的 {0} 个商家信息及其照片</value>
+    <comment>Your {0} business listing(s), with their photos</comment>
+  </data>
+  <data name="delete.downloadFirst" xml:space="preserve">
+    <value>请先下载数据副本</value>
+    <comment>Download a copy of your data first</comment>
+  </data>
+  <data name="delete.typeEmail" xml:space="preserve">
+    <value>请输入您的邮箱以确认（{0}）</value>
+    <comment>To confirm, type your email ({0})</comment>
+  </data>
+  <data name="delete.button" xml:space="preserve">
+    <value>永久删除我的账户</value>
+    <comment>Delete my account for good</comment>
+  </data>
+  <data name="delete.wrongEmail" xml:space="preserve">
+    <value>这不是您账户的邮箱。未删除任何内容。</value>
+    <comment>That isn’t your account’s email. Nothing was deleted.</comment>
+  </data>
+  <data name="delete.done" xml:space="preserve">
+    <value>您的账户及其所有内容已删除。</value>
+    <comment>Your account and everything in it has been deleted.</comment>
+  </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>头像</value>
+    <comment>Profile photo</comment>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG、PNG、WebP 或 GIF，最大 1 MB。会显示在您的评论旁。</value>
+    <comment>JPEG, PNG, WebP or GIF, up to 1 MB. It shows next to your comments.</comment>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>删除我的头像</value>
+    <comment>Remove my photo</comment>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>照片必须是不超过 1 MB 的 JPEG、PNG、WebP 或 GIF 图片。</value>
+    <comment>The photo must be a JPEG, PNG, WebP or GIF image of 1 MB or less.</comment>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>喜欢的音乐（可选）</value>
+    <comment>Favourite music (optional)</comment>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>最多选择 {0} 个，我们会优先展示您喜欢的音乐。</value>
+    <comment>Pick up to {0}. We’ll use them to put your music first.</comment>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>喜欢的音乐</value>
+    <comment>Favourite music</comment>
+  </data>
 </root>

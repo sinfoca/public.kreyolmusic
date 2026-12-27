@@ -10,6 +10,8 @@ namespace KreyolMusic.Web.Pages.Fans;
 
 /// <summary>Profile step after the first sign-in, and the "edit profile" page afterwards.</summary>
 [Authorize]
+[RequestFormLimits(MultipartBodyLengthLimit = 2 * 1024 * 1024)]
+[RequestSizeLimit(2 * 1024 * 1024)]
 public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies cookies, SiteRegistry sites,
     TimeProvider time) : SitePageModel
 {
@@ -21,6 +23,11 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
     [BindProperty] public string? Region { get; set; }
     [BindProperty] public string? City { get; set; }
     [BindProperty] public string? TimeZone { get; set; }
+    [BindProperty] public IFormFile? Photo { get; set; }
+    [BindProperty] public bool RemovePhoto { get; set; }
+    [BindProperty] public List<string> FavoriteGenres { get; set; } = [];
+    public Guid MemberId { get; private set; }
+    public bool HasPhoto { get; private set; }
     /// <summary>True once the fan has accepted the terms, so the edit form doesn't ask again.</summary>
     public bool TermsAccepted { get; private set; }
     public DateTimeOffset Now => time.GetUtcNow();
@@ -37,7 +44,8 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         SiteId = member.SiteId;
         (CountryCode, Region, City, TimeZone) = await store.GetLocationAsync(member.MemberId, ct);
         TermsAccepted = member.TermsAcceptedAt is not null;
-        await LoadAsync(ct);
+        FavoriteGenres = [.. await store.GetGenresAsync(member.MemberId, ct)];
+        await LoadAsync(member, ct);
         return Page();
     }
 
@@ -50,10 +58,20 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         var site = SiteId is { } id ? await sites.FindAsync(id, ct) : null;
         if (name is null || name.Length is < 2 or > 60) Error = T("join.nameRequired");
         else if (!AcceptTerms && member.TermsAcceptedAt is null) Error = T("join.termsRequired");
+        byte[]? photo = null;
+        string? photoType = null;
+        if (Error is null && Photo is { Length: > 0 })
+        {
+            using var ms = new MemoryStream();
+            if (Photo.Length <= StoreRules.MaxPhotoBytes) await Photo.CopyToAsync(ms, ct);
+            photo = ms.ToArray();
+            photoType = Photo.Length <= StoreRules.MaxPhotoBytes ? StoreRules.SniffImage(photo) : null;
+            if (photoType is null) Error = T("join.badPhoto");
+        }
         if (Error is not null)
         {
             TermsAccepted = member.TermsAcceptedAt is not null;
-            await LoadAsync(ct);
+            await LoadAsync(member, ct);
             return Page();
         }
 
@@ -63,6 +81,9 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         var country = StoreRules.CleanCountry(CountryCode);
         await store.SaveLocationAsync(member.MemberId, new MemberLocation(country, Regions.Clean(country, Region),
             country is null ? null : StoreRules.CleanCity(City), TimeZones.Clean(TimeZone)), time.GetUtcNow(), ct);
+        await store.SaveGenresAsync(member.MemberId, Genres.Clean(FavoriteGenres), time.GetUtcNow(), ct);
+        if (photo is not null) await store.SavePhotoAsync(member.MemberId, photo, photoType, time.GetUtcNow(), ct);
+        else if (RemovePhoto) await store.SavePhotoAsync(member.MemberId, null, null, time.GetUtcNow(), ct);
         var updated = await store.GetMemberByIdAsync(member.MemberId, ct);
         cookies.Write(HttpContext, await auth.ReissueAsync(updated!, cookies.CurrentRefreshToken(HttpContext),
             HttpContext.ClientIp(), HttpContext.UserAgent(), ct));
@@ -78,8 +99,10 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         return Redirect(SiteUrls.SignIn(Lang));
     }
 
-    private async Task LoadAsync(CancellationToken ct)
+    private async Task LoadAsync(Member member, CancellationToken ct)
     {
+        MemberId = member.MemberId;
+        HasPhoto = (await store.GetAvatarAsync(member.MemberId, ct))?.Image is not null;
         Sites = await sites.AllAsync(ct);
         Meta = new PageMeta { Title = T("join.title") + " | Kreyol Music", CanonicalPath = SiteUrls.Join(Lang), NoIndex = true };
     }

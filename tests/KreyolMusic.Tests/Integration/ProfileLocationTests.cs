@@ -74,4 +74,49 @@ public sealed class ProfileLocationTests : IAsyncLifetime
             "select concat_ws('|', country_code, region, city, time_zone) from fans.member where email = 'fan@example.com'"));
         Assert.DoesNotContain("Lives in", await Html("/en/account"));
     }
+
+    private static readonly byte[] Png = Convert.FromBase64String(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=");
+
+    [DbFact]
+    public async Task Fans_set_a_photo_shown_as_their_avatar_and_pick_favourite_music()
+    {
+        var id = (Guid)(await Fans.ScalarAsync("select member_id from fans.member where email = 'fan@example.com'"))!;
+        var avatar = $"/fans/avatar/{id:N}";
+        var anon = _factory.Browser();
+
+        // No photo yet: a circle with the initial.
+        var r = await anon.GetAsync(avatar);
+        Assert.Equal("image/svg+xml", r.Content.Headers.ContentType?.MediaType);
+        Assert.Contains(">F</text>", await r.Content.ReadAsStringAsync());
+
+        var form = await Html("/en/join");
+        Assert.Contains("enctype=\"multipart/form-data\"", form);
+        Assert.Contains("value=\"konpa\"", form);
+        Assert.DoesNotContain("name=\"RemovePhoto\"", form);
+
+        var fields = new Dictionary<string, string> { ["DisplayName"] = "Fan", ["PreferredLang"] = "en", ["SiteId"] = "" };
+        var save = await _fan.SubmitMultipartAsync("/en/join", fields, [("Photo", "me.png", Png)],
+            [("FavoriteGenres", "konpa"), ("FavoriteGenres", "rasin"), ("FavoriteGenres", "not-a-genre")]);
+        Assert.Equal("/en/account", save.Location());
+        r = await anon.GetAsync(avatar);
+        Assert.Equal("image/png", r.Content.Headers.ContentType?.MediaType);
+        Assert.Equal(Png, await r.Content.ReadAsByteArrayAsync());
+        Assert.Equal("{konpa,rasin}", await Fans.ScalarAsync("select genres::text from fans.member where email = 'fan@example.com'"));
+
+        var account = await Html("/en/account");
+        Assert.Contains("<dd>Konpa, Rasin</dd>", account);
+        Assert.Contains($"src=\"{avatar}\"", account);
+        Assert.Contains("name=\"RemovePhoto\"", await Html("/en/join"));
+
+        // Not an image: refused, nothing changes.
+        var bad = await _fan.SubmitMultipartAsync("/en/join", fields, ("Photo", "x.png", "not an image"u8.ToArray()));
+        Assert.Contains("The photo must be", await bad.Content.ReadAsStringAsync());
+
+        // Remove the photo and the genres.
+        fields["RemovePhoto"] = "true";
+        await _fan.SubmitMultipartAsync("/en/join", fields);
+        Assert.Equal("image/svg+xml", (await anon.GetAsync(avatar)).Content.Headers.ContentType?.MediaType);
+        Assert.Equal(DBNull.Value, await Fans.ScalarAsync("select genres from fans.member where email = 'fan@example.com'"));
+    }
 }

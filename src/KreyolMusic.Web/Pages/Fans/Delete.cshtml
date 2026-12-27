@@ -1,0 +1,25 @@
+@page "/{lang:lang}/account/delete"
+@model KreyolMusic.Web.Pages.Fans.DeleteModel
+<section class="auth">
+    <p><a href="@SiteUrls.Account(Model.Lang)">@Model.T("account.title")</a></p>
+    <h1 class="page-title">@Model.T("delete.title")</h1>
+    @if (Model.Error is not null)
+    {
+        <p class="error" role="alert">@Model.Error</p>
+    }
+    <p>@Model.T("delete.lead")</p>
+    <ul>
+        <li>@Model.T("delete.whatProfile")</li>
+        <li>@Model.T("delete.whatPosts")</li>
+        @if (Model.BusinessCount > 0)
+        {
+            <li><strong>@Model.T("delete.whatBusinesses", Model.BusinessCount)</strong></li>
+        }
+    </ul>
+    <p><a href="@SiteUrls.AccountData(Model.Lang)">@Model.T("delete.downloadFirst")</a></p>
+    <form method="post">
+        <label for="confirm-email">@Model.T("delete.typeEmail", Model.Member.Email)</label>
+        <input id="confirm-email" name="ConfirmEmail" type="email" required autocomplete="off" value="" />
+        <button type="submit" class="danger">@Model.T("delete.button")</button>
+    </form>
+</section>

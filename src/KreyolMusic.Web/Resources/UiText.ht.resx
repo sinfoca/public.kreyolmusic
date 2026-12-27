@@ -1653,4 +1653,84 @@
     <value>Zòn orè</value>
     <comment>Time zone</comment>
   </data>
+  <data name="account.privacy" xml:space="preserve">
+    <value>Vi prive</value>
+    <comment>Privacy</comment>
+  </data>
+  <data name="account.download" xml:space="preserve">
+    <value>Telechaje done m yo</value>
+    <comment>Download my data</comment>
+  </data>
+  <data name="account.delete" xml:space="preserve">
+    <value>Efase kont mwen</value>
+    <comment>Delete my account</comment>
+  </data>
+  <data name="delete.title" xml:space="preserve">
+    <value>Efase kont mwen</value>
+    <comment>Delete my account</comment>
+  </data>
+  <data name="delete.lead" xml:space="preserve">
+    <value>Sa ap efase kont ou nèt. Ou pa ka defèt sa. Sa yo ap ale avè l:</value>
+    <comment>This deletes your account for good. It can’t be undone. This goes with it:</comment>
+  </data>
+  <data name="delete.whatProfile" xml:space="preserve">
+    <value>Pwofil ou, atis ou swiv yo ak koneksyon ou yo</value>
+    <comment>Your profile, the artists you follow and your sign-ins</comment>
+  </data>
+  <data name="delete.whatPosts" xml:space="preserve">
+    <value>Kòmantè, reyaksyon ak diskisyon ou yo</value>
+    <comment>Your comments, reactions and community threads</comment>
+  </data>
+  <data name="delete.whatBusinesses" xml:space="preserve">
+    <value>{0} fich biznis ou yo, ak foto yo</value>
+    <comment>Your {0} business listing(s), with their photos</comment>
+  </data>
+  <data name="delete.downloadFirst" xml:space="preserve">
+    <value>Telechaje yon kopi done ou yo anvan</value>
+    <comment>Download a copy of your data first</comment>
+  </data>
+  <data name="delete.typeEmail" xml:space="preserve">
+    <value>Pou konfime, ekri imèl ou ({0})</value>
+    <comment>To confirm, type your email ({0})</comment>
+  </data>
+  <data name="delete.button" xml:space="preserve">
+    <value>Efase kont mwen nèt</value>
+    <comment>Delete my account for good</comment>
+  </data>
+  <data name="delete.wrongEmail" xml:space="preserve">
+    <value>Se pa imèl kont ou sa. Anyen pa efase.</value>
+    <comment>That isn’t your account’s email. Nothing was deleted.</comment>
+  </data>
+  <data name="delete.done" xml:space="preserve">
+    <value>Kont ou ak tout sa ki ladan l efase.</value>
+    <comment>Your account and everything in it has been deleted.</comment>
+  </data>
+  <data name="join.photo" xml:space="preserve">
+    <value>Foto pwofil</value>
+    <comment>Profile photo</comment>
+  </data>
+  <data name="join.photoHint" xml:space="preserve">
+    <value>JPEG, PNG, WebP oswa GIF, 1 MB maksimòm. L ap parèt bò kòmantè ou yo.</value>
+    <comment>JPEG, PNG, WebP or GIF, up to 1 MB. It shows next to your comments.</comment>
+  </data>
+  <data name="join.removePhoto" xml:space="preserve">
+    <value>Retire foto m</value>
+    <comment>Remove my photo</comment>
+  </data>
+  <data name="join.badPhoto" xml:space="preserve">
+    <value>Foto a dwe yon imaj JPEG, PNG, WebP oswa GIF ki pa depase 1 MB.</value>
+    <comment>The photo must be a JPEG, PNG, WebP or GIF image of 1 MB or less.</comment>
+  </data>
+  <data name="join.genres" xml:space="preserve">
+    <value>Mizik ou renmen (si ou vle)</value>
+    <comment>Favourite music (optional)</comment>
+  </data>
+  <data name="join.genresHint" xml:space="preserve">
+    <value>Chwazi jiska {0}. N ap sèvi ak yo pou mete mizik ou devan.</value>
+    <comment>Pick up to {0}. We’ll use them to put your music first.</comment>
+  </data>
+  <data name="account.genres" xml:space="preserve">
+    <value>Mizik ou renmen</value>
+    <comment>Favourite music</comment>
+  </data>
 </root>

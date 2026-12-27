@@ -1,0 +1,28 @@
+using System.Text;
+using System.Text.Json;
+using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Routing;
+using KreyolMusic.Web.Infrastructure;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace KreyolMusic.Web.Pages.Fans;
+
+/// <summary>/{lang}/account/data: downloads everything the site keeps about the signed-in fan, as a JSON file.</summary>
+[Authorize]
+public sealed class DataModel(IFanStore store, TimeProvider time) : SitePageModel
+{
+    public async Task<IActionResult> OnGetAsync(CancellationToken ct)
+    {
+        var member = User.MemberId() is { } id ? await store.GetMemberByIdAsync(id, ct) : null;
+        if (member is null) return Redirect(SiteUrls.SignIn(Lang));
+        var json = await store.ExportAsync(member.MemberId, ct);
+        if (json is null) return NotFound();
+        await store.AuditAsync(new AuditEntry("member.export", member.MemberId, member.Email, HttpContext.ClientIp(),
+            HttpContext.UserAgent()), time.GetUtcNow(), ct);
+        using var doc = JsonDocument.Parse(json);
+        var pretty = JsonSerializer.SerializeToUtf8Bytes(doc.RootElement, new JsonSerializerOptions { WriteIndented = true });
+        Response.Headers.CacheControl = "no-store";
+        return File(pretty, "application/json; charset=utf-8", $"kreyolmusic-my-data-{time.GetUtcNow():yyyy-MM-dd}.json");
+    }
+}

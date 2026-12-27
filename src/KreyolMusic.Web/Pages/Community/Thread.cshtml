@@ -8,6 +8,7 @@
 <article class="thread-page" lang="@t.Lang">
     <h1>@t.Title</h1>
     <p class="byline" lang="@Model.Lang">
+        <img class="avatar" src="@SiteUrls.Avatar(t.MemberId)" alt="" width="32" height="32" />
         @Model.T("community.by", t.AuthorName)
         · <time datetime="@t.CreatedAt.ToString("O")">@t.CreatedAt.ToString("d MMM yyyy, HH:mm", culture)</time>
     </p>
