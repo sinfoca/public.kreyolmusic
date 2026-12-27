@@ -9,8 +9,8 @@ namespace KreyolMusic.Web.Pages.Market;
 
 /// <summary>/{lang}/account/stores/edit[/{id}]: lists a new business or edits one the member owns.</summary>
 [Authorize]
-[RequestFormLimits(MultipartBodyLengthLimit = 1024 * 1024)]
-[RequestSizeLimit(1024 * 1024)]
+[RequestFormLimits(MultipartBodyLengthLimit = 12 * 1024 * 1024)]
+[RequestSizeLimit(12 * 1024 * 1024)]
 public sealed class EditModel(IStoreRepository stores, MarketService market, SiteRegistry sites, CurrentFan current,
     TimeProvider time, BusinessCatalog catalog) : SitePageModel
 {
@@ -32,6 +32,9 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
     public IReadOnlyList<BusinessCategory> Categories { get; private set; } = [];
     [BindProperty] public IFormFile? Logo { get; set; }
     [BindProperty] public bool RemoveLogo { get; set; }
+    [BindProperty] public List<IFormFile> Photos { get; set; } = [];
+    [BindProperty] public List<long> RemovePhotos { get; set; } = [];
+    public IReadOnlyList<StorePhoto> ExistingPhotos { get; private set; } = [];
 
     public Store? Existing { get; private set; }
     public IReadOnlyList<Site> Sites { get; private set; } = [];
@@ -61,12 +64,29 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             await Logo.CopyToAsync(ms, ct);
             logo = ms.ToArray();
         }
+        var photos = new List<(byte[] Bytes, string Type)>();
+        foreach (var f in Photos.Where(f => f.Length > 0))
+        {
+            if (f.Length > StoreRules.MaxPhotoBytes) { Error = T("market.badPhoto"); return Page(); }
+            using var ms = new MemoryStream();
+            await f.CopyToAsync(ms, ct);
+            if (StoreRules.SniffImage(ms.ToArray()) is not { } type) { Error = T("market.badPhoto"); return Page(); }
+            photos.Add((ms.ToArray(), type));
+        }
+        var keep = ExistingPhotos.Count(p => !RemovePhotos.Contains(p.PhotoId));
+        if (keep + photos.Count > StoreRules.MaxPhotos) { Error = T("market.tooManyPhotos", StoreRules.MaxPhotos); return Page(); }
+
         var siteId = SiteId > 0 && Sites.Any(s => s.SiteId == SiteId) ? SiteId : 0;
         var result = await market.SaveAsync(User.MemberId()!.Value, id, new BusinessForm(siteId, CategoryId, SubcategoryId, Name,
             Tagline, Description, CountryCode, City, Address, ShopUrl, Phone, Whatsapp, Email, BookingUrl, MenuUrl, logo, RemoveLogo), ct);
         switch (result.Outcome)
         {
             case MarketOutcome.Ok:
+                var memberId = User.MemberId()!.Value;
+                foreach (var pid in RemovePhotos.Where(r => ExistingPhotos.Any(p => p.PhotoId == r)))
+                    await stores.DeletePhotoAsync(pid, memberId, ct);
+                foreach (var (bytes, type) in photos)
+                    await stores.AddPhotoAsync(result.StoreId!.Value, memberId, bytes, type, time.GetUtcNow(), ct);
                 TempData["market.flash"] = T(id is null ? "market.created" : "market.saved");
                 return Redirect(SiteUrls.MyStores(Lang));
             case MarketOutcome.NotFound: return NotFound();
@@ -92,6 +112,7 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
         {
             Existing = await stores.GetAsync(storeId, time.GetUtcNow(), ct);
             if (Existing is null || Existing.MemberId != me.MemberId) return NotFound();
+            ExistingPhotos = await stores.PhotosAsync(storeId, ct);
         }
         Sites = await sites.AllAsync(ct);
         Categories = await catalog.AllAsync(ct);

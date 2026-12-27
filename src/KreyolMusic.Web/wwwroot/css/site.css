@@ -825,3 +825,8 @@ a.card-store:hover { color: var(--color-accent-ink); }
   .biz-search input[type=search] { grid-column: 1 / -1; }
   .biz-search select, .biz-search button { min-height: 42px; padding-top: 6px; padding-bottom: 6px; }
 }
+.biz-gallery { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .5rem; }
+.biz-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+.biz-photo-edit { list-style: none; padding: 0; margin: 0 0 .75rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.biz-photo-edit img { width: 120px; height: 90px; object-fit: cover; border-radius: 6px; display: block; }
+@media (max-width: 720px) { .biz-gallery { grid-template-columns: repeat(2, 1fr); } }

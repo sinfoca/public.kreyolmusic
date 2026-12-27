@@ -1553,4 +1553,32 @@
     <value>路线</value>
     <comment>Directions</comment>
   </data>
+  <data name="market.photos" xml:space="preserve">
+    <value>照片</value>
+    <comment>Photos</comment>
+  </data>
+  <data name="market.addPhotos" xml:space="preserve">
+    <value>添加照片</value>
+    <comment>Add photos</comment>
+  </data>
+  <data name="market.photosHint" xml:space="preserve">
+    <value>最多 {0} 张照片：PNG、JPEG 或 WebP，每张不超过 1 MB，可一次选择多张。</value>
+    <comment>Up to {0} photos: PNG, JPEG or WebP, 1 MB or less each. You can pick several at once.</comment>
+  </data>
+  <data name="market.removePhoto" xml:space="preserve">
+    <value>删除</value>
+    <comment>Remove</comment>
+  </data>
+  <data name="market.badPhoto" xml:space="preserve">
+    <value>每张照片须为 PNG、JPEG 或 WebP 格式，且不超过 1 MB。</value>
+    <comment>Each photo must be a PNG, JPEG or WebP image of 1 MB or less.</comment>
+  </data>
+  <data name="market.tooManyPhotos" xml:space="preserve">
+    <value>每个商家最多 {0} 张照片，请先删除一些。</value>
+    <comment>A business can have up to {0} photos. Remove some first.</comment>
+  </data>
+  <data name="market.descriptionHint" xml:space="preserve">
+    <value>介绍你提供的服务、营业时间和特色，段落之间空一行。</value>
+    <comment>Tell visitors what you offer, your hours and what makes you special. Leave a blank line between paragraphs.</comment>
+  </data>
 </root>

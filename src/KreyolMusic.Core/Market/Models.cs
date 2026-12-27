@@ -117,3 +117,6 @@ internal static class BusinessNames
         names.TryGetValue(lang, out var n) && !string.IsNullOrWhiteSpace(n) ? n
         : names.TryGetValue("en", out var en) ? en : names.Values.FirstOrDefault() ?? "";
 }
+
+/// <summary>A photo in a business's gallery (the image itself is served by id).</summary>
+public sealed record StorePhoto(long PhotoId, DateTimeOffset CreatedAt);

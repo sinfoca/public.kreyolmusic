@@ -89,6 +89,38 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
         return await cmd.ExecuteScalarAsync(ct) as string;
     }
 
+    public async Task<IReadOnlyList<StorePhoto>> PhotosAsync(long storeId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_market_photo_list", P("p_store_id", storeId));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<StorePhoto>();
+        while (await r.ReadAsync(ct)) list.Add(new StorePhoto(r.GetInt64(0), r.GetFieldValue<DateTimeOffset>(1)));
+        return list;
+    }
+
+    public async Task<StoreLogo?> PhotoImageAsync(long photoId, Guid? memberId, bool any, DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_market_photo_image", P("p_photo_id", photoId),
+            P("p_member_id", NpgsqlDbType.Uuid, memberId), P("p_any", any), P("p_now", now));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return null;
+        return new StoreLogo((byte[])r[0], r.GetString(1), r.GetFieldValue<DateTimeOffset>(2));
+    }
+
+    public async Task<long?> AddPhotoAsync(long storeId, Guid memberId, byte[] image, string imageType, DateTimeOffset now,
+        CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_market_photo_add", P("p_store_id", storeId), P("p_member_id", memberId),
+            P("p_image", image), P("p_image_type", imageType), P("p_now", now));
+        return await cmd.ExecuteScalarAsync(ct) is long id ? id : null;
+    }
+
+    public async Task<bool> DeletePhotoAsync(long photoId, Guid memberId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_market_photo_delete", P("p_photo_id", photoId), P("p_member_id", memberId));
+        return await cmd.ExecuteScalarAsync(ct) is true;
+    }
+
     public async Task<IReadOnlyList<StoreModerationItem>> ListForModerationAsync(string status, DateTimeOffset now, int limit,
         CancellationToken ct = default)
     {

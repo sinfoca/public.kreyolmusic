@@ -6,6 +6,8 @@ public static class StoreRules
 {
     public const int MaxStoresPerMember = 25;
     public const int MaxLogoBytes = 512 * 1024;
+    public const int MaxPhotos = 10;
+    public const int MaxPhotoBytes = 1024 * 1024;
 
     public static string? CleanName(string? s) => Trim(s) is { Length: >= 2 and <= 80 } t ? t : null;
     public static string? CleanTagline(string? s) => Trim(s) is { } t ? t[..Math.Min(t.Length, 160)] : null;

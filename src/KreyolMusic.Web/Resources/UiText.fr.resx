@@ -1163,4 +1163,25 @@
   <data name="market.action.address" xml:space="preserve">
     <value>Itinéraire</value>
   </data>
+  <data name="market.photos" xml:space="preserve">
+    <value>Photos</value>
+  </data>
+  <data name="market.addPhotos" xml:space="preserve">
+    <value>Ajouter des photos</value>
+  </data>
+  <data name="market.photosHint" xml:space="preserve">
+    <value>Jusqu’à {0} photos : PNG, JPEG ou WebP, 1 Mo maximum chacune. Vous pouvez en choisir plusieurs à la fois.</value>
+  </data>
+  <data name="market.removePhoto" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="market.badPhoto" xml:space="preserve">
+    <value>Chaque photo doit être une image PNG, JPEG ou WebP de 1 Mo maximum.</value>
+  </data>
+  <data name="market.tooManyPhotos" xml:space="preserve">
+    <value>Une entreprise peut avoir jusqu’à {0} photos. Retirez-en d’abord.</value>
+  </data>
+  <data name="market.descriptionHint" xml:space="preserve">
+    <value>Dites aux visiteurs ce que vous proposez, vos horaires et ce qui vous rend unique. Laissez une ligne vide entre les paragraphes.</value>
+  </data>
 </root>

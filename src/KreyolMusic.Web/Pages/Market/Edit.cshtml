@@ -97,7 +97,8 @@
         <input id="tagline" name="Tagline" type="text" maxlength="160" value="@Model.Tagline" />
 
         <label for="description">@Model.T("market.description")</label>
-        <textarea id="description" name="Description" rows="6" maxlength="2000">@Model.Description</textarea>
+        <textarea id="description" name="Description" rows="8" maxlength="2000" aria-describedby="description-hint">@Model.Description</textarea>
+        <p class="hint" id="description-hint">@Model.T("market.descriptionHint")</p>
 
         <label for="logo">@Model.T("market.logo")</label>
         @if (e?.HasLogo == true)
@@ -110,6 +111,24 @@
         {
             <label class="check"><input type="checkbox" name="RemoveLogo" value="true" /> <span>@Model.T("market.removeLogo")</span></label>
         }
+        <fieldset class="biz-group">
+            <legend>@Model.T("market.photos")</legend>
+            @if (Model.ExistingPhotos.Count > 0)
+            {
+                <ul class="biz-photo-edit">
+                    @foreach (var ph in Model.ExistingPhotos)
+                    {
+                        <li>
+                            <img src="@SiteUrls.StorePhoto(ph.PhotoId)" alt="" width="120" height="90" loading="lazy" />
+                            <label class="check"><input type="checkbox" name="RemovePhotos" value="@ph.PhotoId" /> <span>@Model.T("market.removePhoto")</span></label>
+                        </li>
+                    }
+                </ul>
+            }
+            <label for="photos">@Model.T("market.addPhotos")</label>
+            <input id="photos" name="Photos" type="file" multiple accept="image/png,image/jpeg,image/webp" />
+            <p class="hint">@Model.T("market.photosHint", StoreRules.MaxPhotos)</p>
+        </fieldset>
         <button type="submit">@Model.T(e is null ? "market.submit" : "market.save")</button>
     </form>
 </section>

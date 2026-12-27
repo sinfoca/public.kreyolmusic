@@ -1,7 +1,7 @@
 -- Kreyol Music business directory: the marketplace's stores become businesses with a category, a
 -- subcategory, a location and the contact details their category uses (a shop has a website, a
 -- restaurant a phone, an address and a menu, a hotel a booking link...). Requires 004_market.sql.
--- Additive only: three new tables, new columns on fans.store (existing stores become "Shops") and
+-- Additive only: four new tables (with business photos), new columns on fans.store (existing stores become "Shops") and
 -- new functions, all in the "fans" schema. Safe to run twice. Rollback: database/fans/006_business.down.sql
 --
 -- Owner's rules: categories and subcategories are kept here so new ones need no code. The monthly
@@ -74,6 +74,21 @@ begin
 end $$;
 create index if not exists store_category on fans.store (category_id, subcategory_id);
 create index if not exists store_country on fans.store (country_code);
+
+-- Photos shown in a business's gallery, in order. Up to 10, 1 MB each (checked by the functions).
+create table if not exists fans.store_photo (
+    photo_id    bigint generated always as identity primary key,
+    store_id    bigint not null references fans.store (store_id) on delete cascade,
+    position    integer not null default 0,
+    image       bytea not null,
+    image_type  text not null,
+    created_at  timestamptz not null default now(),
+    constraint store_photo_image check (octet_length(image) <= 1048576
+        and image_type in ('image/png', 'image/jpeg', 'image/webp'))
+);
+create index if not exists store_photo_store on fans.store_photo (store_id, position, photo_id);
+alter table fans.store_photo enable row level security;
+revoke all on fans.store_photo from public, anon, authenticated;
 
 alter table fans.business_category    enable row level security;
 alter table fans.business_subcategory enable row level security;
@@ -311,6 +326,59 @@ language sql stable security definer set search_path = '' as $$
     where s.status = p_status
     order by s.created_at desc limit greatest(least(p_limit, 500), 0);
 $$;
+
+-- A business's photos, in gallery order (without the image bytes).
+create or replace function fans.fn_public_market_photo_list(p_store_id bigint)
+returns table (photo_id bigint, created_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+    select p.photo_id, p.created_at from fans.store_photo p
+    where p.store_id = p_store_id order by p.position, p.photo_id;
+$$;
+
+-- One photo's image, only while its business is listed, or for its owner (p_member_id) and admins
+-- (the app passes p_any = true for them).
+create or replace function fans.fn_public_market_photo_image(p_photo_id bigint, p_member_id uuid, p_any boolean, p_now timestamptz)
+returns table (image bytea, image_type text, created_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+    select p.image, p.image_type, p.created_at
+    from fans.store_photo p join fans.store s on s.store_id = p.store_id
+    where p.photo_id = p_photo_id
+      and (p_any or s.member_id = p_member_id
+           or fans.fn_public_market_is_listed(s.status, s.trial_ends_at, s.paid_until, p_now));
+$$;
+
+-- Adds a photo to a business the member owns, at the end of the gallery. Returns its id, or null
+-- when the member doesn't own the business or it already has 10 photos.
+create or replace function fans.fn_public_market_photo_add(p_store_id bigint, p_member_id uuid, p_image bytea,
+    p_image_type text, p_now timestamptz)
+returns bigint language plpgsql security definer set search_path = '' as $$
+declare v_id bigint;
+begin
+    if not exists (select 1 from fans.store s where s.store_id = p_store_id and s.member_id = p_member_id) then
+        return null;
+    end if;
+    perform 1 from fans.store s where s.store_id = p_store_id for update;
+    if (select count(*) from fans.store_photo p where p.store_id = p_store_id) >= 10 then
+        return null;
+    end if;
+    insert into fans.store_photo (store_id, position, image, image_type, created_at)
+    values (p_store_id, coalesce((select max(p.position) + 1 from fans.store_photo p where p.store_id = p_store_id), 0),
+            p_image, p_image_type, p_now)
+    returning photo_id into v_id;
+    update fans.store set updated_at = p_now where store_id = p_store_id;
+    return v_id;
+end $$;
+
+-- Removes a photo from a business the member owns. True when it was removed.
+create or replace function fans.fn_public_market_photo_delete(p_photo_id bigint, p_member_id uuid)
+returns boolean language plpgsql security definer set search_path = '' as $$
+declare n integer;
+begin
+    delete from fans.store_photo p using fans.store s
+    where p.photo_id = p_photo_id and s.store_id = p.store_id and s.member_id = p_member_id;
+    get diagnostics n = row_count;
+    return n = 1;
+end $$;
 
 -- ---- Who may call them ---------------------------------------------------------------------------
 do $$

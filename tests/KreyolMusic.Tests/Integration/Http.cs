@@ -22,14 +22,21 @@ internal static partial class Http
 
     /// <summary>Like SubmitFormAsync, but sends multipart/form-data with an optional file.</summary>
     public static async Task<HttpResponseMessage> SubmitMultipartAsync(this HttpClient client, string pageUrl,
-        Dictionary<string, string> fields, (string Field, string FileName, byte[] Bytes)? file = null)
+        Dictionary<string, string> fields, (string Field, string FileName, byte[] Bytes)? file = null) =>
+        await client.SubmitMultipartAsync(pageUrl, fields, file is { } one ? [one] : []);
+
+    /// <summary>Like SubmitFormAsync, but sends multipart/form-data with any number of files.</summary>
+    public static async Task<HttpResponseMessage> SubmitMultipartAsync(this HttpClient client, string pageUrl,
+        Dictionary<string, string> fields, IReadOnlyList<(string Field, string FileName, byte[] Bytes)> files,
+        IEnumerable<(string Field, string Value)>? extra = null)
     {
         var page = await client.GetAsync(pageUrl);
         Assert.Equal(HttpStatusCode.OK, page.StatusCode);
         var token = AntiforgeryToken().Match(await page.Content.ReadAsStringAsync()).Groups[1].Value;
         var form = new MultipartFormDataContent { { new StringContent(token), "__RequestVerificationToken" } };
         foreach (var (k, v) in fields) form.Add(new StringContent(v), k);
-        if (file is { } f) form.Add(new ByteArrayContent(f.Bytes), f.Field, f.FileName);
+        foreach (var (k, v) in extra ?? []) form.Add(new StringContent(v), k);
+        foreach (var f in files) form.Add(new ByteArrayContent(f.Bytes), f.Field, f.FileName);
         return await client.PostAsync(pageUrl, form);
     }
 

@@ -1553,4 +1553,32 @@
     <value>Cómo llegar</value>
     <comment>Directions</comment>
   </data>
+  <data name="market.photos" xml:space="preserve">
+    <value>Fotos</value>
+    <comment>Photos</comment>
+  </data>
+  <data name="market.addPhotos" xml:space="preserve">
+    <value>Añadir fotos</value>
+    <comment>Add photos</comment>
+  </data>
+  <data name="market.photosHint" xml:space="preserve">
+    <value>Hasta {0} fotos: PNG, JPEG o WebP, de 1 MB como máximo cada una. Puedes elegir varias a la vez.</value>
+    <comment>Up to {0} photos: PNG, JPEG or WebP, 1 MB or less each. You can pick several at once.</comment>
+  </data>
+  <data name="market.removePhoto" xml:space="preserve">
+    <value>Quitar</value>
+    <comment>Remove</comment>
+  </data>
+  <data name="market.badPhoto" xml:space="preserve">
+    <value>Cada foto debe ser una imagen PNG, JPEG o WebP de 1 MB como máximo.</value>
+    <comment>Each photo must be a PNG, JPEG or WebP image of 1 MB or less.</comment>
+  </data>
+  <data name="market.tooManyPhotos" xml:space="preserve">
+    <value>Un negocio puede tener hasta {0} fotos. Quita algunas primero.</value>
+    <comment>A business can have up to {0} photos. Remove some first.</comment>
+  </data>
+  <data name="market.descriptionHint" xml:space="preserve">
+    <value>Cuenta qué ofreces, tu horario y qué te hace especial. Deja una línea en blanco entre párrafos.</value>
+    <comment>Tell visitors what you offer, your hours and what makes you special. Leave a blank line between paragraphs.</comment>
+  </data>
 </root>

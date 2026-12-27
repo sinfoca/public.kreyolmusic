@@ -115,6 +115,7 @@ public static class SiteUrls
 
     /// <summary>A store's logo; the version busts caches when the owner changes it.</summary>
     public static string StoreLogo(long storeId, DateTimeOffset version) => $"/market/logo/{storeId}?v={version.ToUnixTimeSeconds()}";
+    public static string StorePhoto(long photoId) => $"/market/photo/{photoId}";
     public static string MyStores(string lang) => $"/{lang}/account/stores";
     public static string StoreEdit(string lang, long? storeId = null) =>
         $"/{lang}/account/stores/edit" + (storeId is { } id ? $"/{id}" : "");

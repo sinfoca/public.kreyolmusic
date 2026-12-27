@@ -45,6 +45,15 @@
     {
         <p>@p</p>
     }
+    @if (Model.Photos.Count > 0)
+    {
+        <ul class="biz-gallery" aria-label="@Model.T("market.photos")">
+            @foreach (var ph in Model.Photos)
+            {
+                <li><a href="@SiteUrls.StorePhoto(ph.PhotoId)" target="_blank" rel="noopener"><img src="@SiteUrls.StorePhoto(ph.PhotoId)" alt="@s.Name" loading="lazy" /></a></li>
+            }
+        </ul>
+    }
     @if (s.Address is not null || s.Phone is not null || s.Email is not null)
     {
         <dl class="facts biz-contact">

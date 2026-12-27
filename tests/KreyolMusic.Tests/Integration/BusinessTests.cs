@@ -139,4 +139,39 @@ public sealed class BusinessTests : IAsyncLifetime
         Assert.Equal("2000,1000,3000", await Fans.ScalarAsync("select string_agg(monthly_price_cents::text, ',' order by store_id) from fans.store"));
         Assert.Contains("$10 a month after the free months", await Html(_owner, "/en/account/stores"));
     }
+
+    private static readonly byte[] Png = Convert.FromBase64String(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==");
+
+    [DbFact]
+    public async Task Owners_add_and_remove_gallery_photos()
+    {
+        var r = await _owner.SubmitMultipartAsync("/en/account/stores/edit", Restaurant(),
+            [("Photos", "a.png", Png), ("Photos", "b.png", Png)]);
+        Assert.Equal("/en/account/stores", r.Location());
+        Assert.Equal(2L, await Fans.ScalarAsync("select count(*) from fans.store_photo"));
+
+        // Waiting for approval: the owner sees the photos, the public doesn't.
+        Assert.Equal(HttpStatusCode.OK, (await _owner.GetAsync("/market/photo/1")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/market/photo/1")).StatusCode);
+        await Approve(1);
+        var page = await Html(_anon, "/en/marketplace/1/lakay-restaurant");
+        Assert.Contains("src=\"/market/photo/1\"", page);
+        Assert.Contains("src=\"/market/photo/2\"", page);
+        var img = await _anon.GetAsync("/market/photo/2");
+        Assert.Equal("image/png", img.Content.Headers.ContentType?.MediaType);
+
+        // Remove one, refuse a file that isn't an image.
+        r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", Restaurant(), [], [("RemovePhotos", "1")]);
+        Assert.Equal("/en/account/stores", r.Location());
+        Assert.Equal(1L, await Fans.ScalarAsync("select count(*) from fans.store_photo"));
+        r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", Restaurant(), [("Photos", "x.svg", "<svg/>"u8.ToArray())]);
+        Assert.Contains("PNG, JPEG or WebP image of 1 MB", await r.Content.ReadAsStringAsync());
+
+        // Ten at most.
+        var many = Enumerable.Range(0, 10).Select(i => ("Photos", $"{i}.png", Png)).ToArray();
+        r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", Restaurant(), many);
+        Assert.Contains("up to 10 photos", await r.Content.ReadAsStringAsync());
+        Assert.Equal(1L, await Fans.ScalarAsync("select count(*) from fans.store_photo"));
+    }
 }

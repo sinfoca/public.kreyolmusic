@@ -16,6 +16,7 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
 
     /// <summary>The contact buttons to show, in the category's order: the details it uses that are filled in.</summary>
     public IReadOnlyList<string> Actions { get; private set; } = [];
+    public IReadOnlyList<StorePhoto> Photos { get; private set; } = [];
     public Store Store { get; private set; } = null!;
     public Site? Culture { get; private set; }
     public bool IsOwnerView { get; private set; }
@@ -39,6 +40,7 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
         Category = (await catalog.AllAsync(ct)).FirstOrDefault(c => c.CategoryId == store.CategoryId);
         Subcategory = Category?.Subcategories.FirstOrDefault(x => x.SubcategoryId == store.SubcategoryId);
         Actions = (Category?.Fields ?? [BusinessField.Website]).Where(f => !string.IsNullOrEmpty(store.Field(f))).ToArray();
+        Photos = await stores.PhotosAsync(store.StoreId, ct);
         Paragraphs = (store.Description ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         var meta = new PageMeta
         {
