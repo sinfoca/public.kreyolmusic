@@ -48,7 +48,14 @@
                 }
             </select>
             <label for="city">@Model.T("market.city")</label>
-            <input id="city" name="City" type="text" maxlength="80" value="@Model.City" />
+            <input id="city" name="City" type="text" maxlength="80" value="@Model.City" autocomplete="off"
+                   list="@(Countries.WithCities().Any(c => c.Code == Model.CountryCode) ? "cities-" + Model.CountryCode : null)" />
+            @foreach (var (code, cities) in Countries.WithCities())
+            {
+                <datalist id="cities-@code">
+                    @foreach (var c in cities) { <option value="@c"></option> }
+                </datalist>
+            }
             <div data-field="address">
                 <label for="address">@Model.T("market.address")</label>
                 <input id="address" name="Address" type="text" maxlength="200" value="@Model.Address" />

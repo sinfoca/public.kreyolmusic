@@ -24,3 +24,16 @@
     category.addEventListener('change', update);
     update();
 })();
+
+// City field: suggest the towns of the chosen country when the site knows them.
+(function () {
+    var country = document.getElementById('country');
+    var city = document.getElementById('city');
+    if (!country || !city) return;
+    function update() {
+        var id = 'cities-' + country.value;
+        if (document.getElementById(id)) city.setAttribute('list', id); else city.removeAttribute('list');
+    }
+    country.addEventListener('change', update);
+    update();
+})();
