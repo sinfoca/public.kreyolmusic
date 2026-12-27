@@ -103,7 +103,7 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         long total = 0;
         while (await r.ReadAsync(ct))
         {
-            items.Add(new AdminArticle(r.GetInt64(0), r.GetInt32(1), r.GetString(2), Str(r, 3), Str(r, 4), r.GetFieldValue<string[]>(5),
+            items.Add(new AdminArticle(r.GetInt64(0), r.IsDBNull(1) ? 0 : r.GetInt32(1), r.GetString(2), Str(r, 3), Str(r, 4), r.GetFieldValue<string[]>(5),
                 r.IsDBNull(6) ? null : r.GetInt32(6), Str(r, 7), Str(r, 8), Str(r, 9), r.GetString(10),
                 r.IsDBNull(11) ? null : r.GetFieldValue<DateTimeOffset>(11), r.IsDBNull(12) ? null : r.GetFieldValue<DateTimeOffset>(12)));
             total = r.GetInt64(13);

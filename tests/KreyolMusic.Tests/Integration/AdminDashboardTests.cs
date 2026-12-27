@@ -80,4 +80,19 @@ public sealed class AdminDashboardTests : IAsyncLifetime
         Assert.Contains("<h2>Most read this week</h2>", home);
         Assert.DoesNotContain("<h2>Free trials ending</h2>", home);
     }
+
+    [DbFact]
+    public async Task Articles_without_a_culture_do_not_break_the_lists()
+    {
+        await Fans.ScalarAsync("""
+            insert into public.tnews (news_id, site_id, news_status, review_status, created_at) values (4999, null, 'pending', 'pending', now());
+            insert into public.tnews_localized (news_id, nl_lang, nl_title, is_original_text) values (4999, 'en', 'No culture yet', true);
+            select 1
+            """);
+        var owner = await SignInAsync("owner@example.com", "owner-pass-1");
+        var home = await owner.GetStringAsync("/admin");
+        Assert.DoesNotContain("could not be loaded", home);
+        Assert.Contains("No culture yet</a>", home);
+        Assert.Contains("No culture yet", await owner.GetStringAsync("/admin/articles?state=pending"));
+    }
 }
