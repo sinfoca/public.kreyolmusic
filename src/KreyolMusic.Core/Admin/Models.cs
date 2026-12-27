@@ -122,3 +122,27 @@ public interface IArticleImageStore
     /// <summary>The stored path, such as "kreyolmusic/img/{guid}.jpg".</summary>
     Task<string> UploadAsync(byte[] bytes, string contentType, CancellationToken ct = default);
 }
+
+/// <summary>Fan figures for the dashboard: totals, the last 7 days and the 7 before.</summary>
+public sealed record FanStats(long Members, long MembersWeek, long MembersPrevWeek, long Follows, long FollowsWeek, long FollowsPrevWeek);
+
+/// <summary>One UTC day of the dashboard trend.</summary>
+public sealed record DailyStat(DateOnly Day, long Signups, long Follows, long Views);
+
+public sealed record TopArticle(long NewsId, string SiteName, string? Title, long Views);
+
+public sealed record ArticleGap(long NewsId, string SiteName, string? Title, bool MissingImage, IReadOnlyList<string> MissingLangs);
+
+/// <summary>The newest live articles with a gap, and how many live articles have each gap.</summary>
+public sealed record ArticleGaps(IReadOnlyList<ArticleGap> Items, long NoImageTotal, long UntranslatedTotal);
+
+/// <summary>A published event in the coming days. Years is set for anniversaries of historical events.</summary>
+public sealed record UpcomingEvent(long EventId, string Kind, string SiteName, string? Title, DateOnly OnDate, int? Years);
+
+public sealed record TrialEnding(long StoreId, string Name, string? City, string OwnerEmail, DateTimeOffset TrialEndsAt);
+
+/// <summary>Counts article page views, one counter per article per day (nothing about the visitor).</summary>
+public interface IArticleViews
+{
+    Task AddAsync(long newsId, DateOnly day, CancellationToken ct = default);
+}

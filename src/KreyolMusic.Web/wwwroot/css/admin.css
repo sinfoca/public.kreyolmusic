@@ -161,3 +161,25 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .dash-list li.warn > span:first-child { color: var(--danger); font-weight: 600; }
 .dash-panel .more { display: inline-block; margin-top: .6rem; font-size: .9rem; }
 .dash-note { margin: 0 0 .6rem; color: var(--muted); font-size: .9rem; }
+.dash-stats div { display: grid; gap: .15rem; padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; height: 100%; box-sizing: border-box; }
+.dash-stats small { color: var(--muted); font-size: .8rem; }
+.dash-trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.trend { margin: 0; }
+.trend figcaption { margin-bottom: .4rem; color: var(--muted); }
+.trend figcaption strong { color: var(--text); font-size: 1.2rem; }
+.trend figcaption span { margin-left: .3rem; font-size: .85rem; }
+.trend svg { display: block; width: 100%; height: auto; overflow: visible; }
+.trend .trend-base { stroke: var(--border); stroke-width: 1; }
+.trend .hit { fill: transparent; }
+.trend .val { fill: var(--primary); }
+.trend-bar:hover .val { fill: var(--accent); }
+.trend-bar:hover .hit { fill: var(--soft); }
+.trend .trend-axis { font-size: 11px; fill: var(--muted); }
+.trend .trend-axis.end { text-anchor: end; }
+.trend details { margin-top: .4rem; font-size: .85rem; }
+.trend details summary { cursor: pointer; color: var(--muted); }
+.trend-table { border-collapse: collapse; margin-top: .4rem; }
+.trend-table th, .trend-table td { padding: .15rem .8rem .15rem 0; text-align: left; }
+.dash-list.ranked { list-style: decimal inside; }
+.dash-list.ranked li { display: list-item; }
+.dash-list.ranked li .meta { display: block; }

@@ -123,6 +123,7 @@ builder.Services.AddAuthorization(o => o.AddPolicy(AdminAuth.Policy, p => p
 // ---- Admin portal ---------------------------------------------------------------------------
 // Admins sign in with their account on the current kreyolmusic.com admin (Supabase Auth).
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IAdminStore, KreyolMusic.Core.Admin.NpgsqlAdminStore>();
+builder.Services.AddSingleton<KreyolMusic.Core.Admin.IArticleViews, KreyolMusic.Core.Admin.NpgsqlArticleViews>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.AdminService>();
 builder.Services.AddScoped<CurrentAdmin>();
 if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteSpace(config["Supabase:PublishableKey"]))

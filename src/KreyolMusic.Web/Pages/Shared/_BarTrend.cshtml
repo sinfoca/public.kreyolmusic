@@ -1,0 +1,45 @@
+@* A one-series daily bar chart as inline SVG. Model: (label, unit, points). Each bar has a tooltip and the
+   numbers are also in a table under the chart. *@
+@model (string Label, string Unit, IReadOnlyList<(DateOnly Day, long Value)> Points)
+@{
+    const int W = 600, H = 120, Pad = 2;
+    var pts = Model.Points;
+    var max = Math.Max(1, pts.Count == 0 ? 1 : pts.Max(p => p.Value));
+    var step = pts.Count == 0 ? W : (double)W / pts.Count;
+    var bar = Math.Max(2, step - Pad);
+    var total = pts.Sum(p => p.Value);
+}
+<figure class="trend">
+    <figcaption><strong>@total.ToString("N0")</strong> @Model.Label <span>last @pts.Count days</span></figcaption>
+    <svg viewBox="0 -16 @W @(H + 34)" role="img" aria-label="@Model.Label per day, last @pts.Count days, @total in all">
+        <line x1="0" y1="@H" x2="@W" y2="@H" class="trend-base" />
+        @for (var i = 0; i < pts.Count; i++)
+        {
+            var p = pts[i];
+            var h = p.Value == 0 ? 0 : Math.Max(3, (double)p.Value / max * (H - 6));
+            var x = i * step;
+            <g class="trend-bar">
+                <title>@p.Day.ToString("ddd d MMM"): @p.Value @Model.Unit</title>
+                <rect class="hit" x="@x.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)" y="0" width="@step.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)" height="@H" />
+                @if (h > 0)
+                {
+                    <rect class="val" x="@((x + Pad / 2.0).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))" y="@((H - h).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))"
+                          width="@bar.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)" height="@h.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture)" rx="2" />
+                }
+            </g>
+        }
+        @if (pts.Count > 0)
+        {
+            <!text x="0" y="@(H + 14)" class="trend-axis">@pts[0].Day.ToString("d MMM")</!text>
+            <!text x="@W" y="@(H + 14)" class="trend-axis end">@pts[^1].Day.ToString("d MMM")</!text>
+        }
+        <text x="0" y="-5" class="trend-axis">Highest day: @max</text>
+    </svg>
+    <details>
+        <summary>Show the numbers</summary>
+        <table class="trend-table">
+            <thead><tr><th scope="col">Day (UTC)</th><th scope="col">@Model.Label</th></tr></thead>
+            <tbody>@foreach (var p in pts.Reverse()) { <tr><td>@p.Day.ToString("ddd d MMM")</td><td>@p.Value</td></tr> }</tbody>
+        </table>
+    </details>
+</figure>
