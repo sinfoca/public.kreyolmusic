@@ -1733,4 +1733,48 @@
     <value>Mizik ou renmen</value>
     <comment>Favourite music</comment>
   </data>
+  <data name="join.accountType" xml:space="preserve">
+    <value>Kalite kont</value>
+    <comment>Account type</comment>
+  </data>
+  <data name="join.personal" xml:space="preserve">
+    <value>Pèsonèl</value>
+    <comment>Personal</comment>
+  </data>
+  <data name="join.business" xml:space="preserve">
+    <value>Biznis</value>
+    <comment>Business</comment>
+  </data>
+  <data name="join.businessHint" xml:space="preserve">
+    <value>Pou konpayi ki mete biznis sou sit la. Non konpayi w ap parèt sou fich ou yo; nimewo taks ak enfòmasyon faktirasyon yo se pou fakti sèlman.</value>
+    <comment>For companies that list businesses. Your company name shows on your listings; the tax number and billing details are only for invoices.</comment>
+  </data>
+  <data name="join.companyName" xml:space="preserve">
+    <value>Non konpayi</value>
+    <comment>Company name</comment>
+  </data>
+  <data name="join.taxNumber" xml:space="preserve">
+    <value>Nimewo taks (NIF…) (si ou vle)</value>
+    <comment>Tax number (GST/HST, VAT…) (optional)</comment>
+  </data>
+  <data name="join.billingAddress" xml:space="preserve">
+    <value>Adrès faktirasyon (si ou vle)</value>
+    <comment>Billing address (optional)</comment>
+  </data>
+  <data name="join.billingEmail" xml:space="preserve">
+    <value>Imèl faktirasyon (si ou vle)</value>
+    <comment>Billing email (optional)</comment>
+  </data>
+  <data name="join.companyRequired" xml:space="preserve">
+    <value>Ekri non konpayi w pou yon kont biznis.</value>
+    <comment>Enter your company name for a business account.</comment>
+  </data>
+  <data name="join.badBillingEmail" xml:space="preserve">
+    <value>Imèl faktirasyon an pa sanble kòrèk.</value>
+    <comment>The billing email doesn’t look right.</comment>
+  </data>
+  <data name="market.listedBy" xml:space="preserve">
+    <value>Se {0} ki mete l</value>
+    <comment>Listed by {0}</comment>
+  </data>
 </root>

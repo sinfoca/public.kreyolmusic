@@ -77,3 +77,16 @@ public sealed record MemberLocation(string? CountryCode, string? Region, string?
 
 /// <summary>What a fan's avatar shows: their photo, or (no photo) the first letter of their name.</summary>
 public sealed record MemberAvatar(string? DisplayName, byte[]? Image, string? ImageType, DateTimeOffset UpdatedAt);
+
+public static class AccountType
+{
+    public const string Personal = "personal";
+    public const string Business = "business";
+}
+
+/// <summary>A personal account, or a business account with its company's details.</summary>
+public sealed record MemberCompany(bool IsBusiness, string? CompanyName, string? TaxNumber, string? BillingAddress,
+    string? BillingEmail)
+{
+    public static readonly MemberCompany Personal = new(false, null, null, null, null);
+}

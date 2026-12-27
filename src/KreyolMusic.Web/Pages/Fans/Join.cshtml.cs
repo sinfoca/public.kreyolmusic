@@ -26,6 +26,12 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
     [BindProperty] public IFormFile? Photo { get; set; }
     [BindProperty] public bool RemovePhoto { get; set; }
     [BindProperty] public List<string> FavoriteGenres { get; set; } = [];
+    [BindProperty] public string? AccountKind { get; set; }
+    [BindProperty] public string? CompanyName { get; set; }
+    [BindProperty] public string? TaxNumber { get; set; }
+    [BindProperty] public string? BillingAddress { get; set; }
+    [BindProperty] public string? BillingEmail { get; set; }
+    public bool IsBusiness => AccountKind == AccountType.Business;
     public Guid MemberId { get; private set; }
     public bool HasPhoto { get; private set; }
     /// <summary>True once the fan has accepted the terms, so the edit form doesn't ask again.</summary>
@@ -45,6 +51,9 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         (CountryCode, Region, City, TimeZone) = await store.GetLocationAsync(member.MemberId, ct);
         TermsAccepted = member.TermsAcceptedAt is not null;
         FavoriteGenres = [.. await store.GetGenresAsync(member.MemberId, ct)];
+        var company = await store.GetCompanyAsync(member.MemberId, ct);
+        AccountKind = company.IsBusiness ? AccountType.Business : AccountType.Personal;
+        (CompanyName, TaxNumber, BillingAddress, BillingEmail) = (company.CompanyName, company.TaxNumber, company.BillingAddress, company.BillingEmail);
         await LoadAsync(member, ct);
         return Page();
     }
@@ -58,6 +67,11 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         var site = SiteId is { } id ? await sites.FindAsync(id, ct) : null;
         if (name is null || name.Length is < 2 or > 60) Error = T("join.nameRequired");
         else if (!AcceptTerms && member.TermsAcceptedAt is null) Error = T("join.termsRequired");
+        var companyName = Clean(CompanyName, 120);
+        var billingEmail = string.IsNullOrWhiteSpace(BillingEmail) ? null : StoreRules.CleanEmail(BillingEmail);
+        if (Error is null && IsBusiness && companyName is not { Length: >= 2 }) Error = T("join.companyRequired");
+        else if (Error is null && IsBusiness && !string.IsNullOrWhiteSpace(BillingEmail) && billingEmail is null)
+            Error = T("join.badBillingEmail");
         byte[]? photo = null;
         string? photoType = null;
         if (Error is null && Photo is { Length: > 0 })
@@ -81,6 +95,9 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         var country = StoreRules.CleanCountry(CountryCode);
         await store.SaveLocationAsync(member.MemberId, new MemberLocation(country, Regions.Clean(country, Region),
             country is null ? null : StoreRules.CleanCity(City), TimeZones.Clean(TimeZone)), time.GetUtcNow(), ct);
+        await store.SaveCompanyAsync(member.MemberId, IsBusiness
+            ? new MemberCompany(true, companyName, Clean(TaxNumber, 40), Clean(BillingAddress, 300), billingEmail)
+            : MemberCompany.Personal, time.GetUtcNow(), ct);
         await store.SaveGenresAsync(member.MemberId, Genres.Clean(FavoriteGenres), time.GetUtcNow(), ct);
         if (photo is not null) await store.SavePhotoAsync(member.MemberId, photo, photoType, time.GetUtcNow(), ct);
         else if (RemovePhoto) await store.SavePhotoAsync(member.MemberId, null, null, time.GetUtcNow(), ct);
@@ -97,6 +114,12 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
     {
         cookies.Clear(HttpContext);
         return Redirect(SiteUrls.SignIn(Lang));
+    }
+
+    private static string? Clean(string? s, int max)
+    {
+        var t = s?.Trim();
+        return string.IsNullOrEmpty(t) ? null : t.Length > max ? t[..max] : t;
     }
 
     private async Task LoadAsync(Member member, CancellationToken ct)

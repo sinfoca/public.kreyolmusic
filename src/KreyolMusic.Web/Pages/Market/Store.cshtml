@@ -26,6 +26,7 @@
             <p class="eyebrow">@(Model.Subcategory?.Name(lang) ?? Model.Category?.Name(lang) ?? Model.T("market.partner")) · @(Model.Culture?.Name ?? Model.T("market.allCultures"))</p>
             <h1 class="page-title">@s.Name</h1>
             @if (where.Length > 0) { <p class="biz-where">@where</p> }
+            @if (Model.Company is not null) { <p class="biz-company">@Model.T("market.listedBy", Model.Company)</p> }
             @if (s.Tagline is not null) { <p class="lead">@s.Tagline</p> }
         </div>
     </header>

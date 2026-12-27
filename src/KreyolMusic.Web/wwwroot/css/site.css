@@ -861,3 +861,8 @@ a.card-store:hover { color: var(--color-accent-ink); }
 .genre-chip:has(input:checked) { background: var(--color-surface-strong); border-color: var(--color-surface-strong); color: #fff; }
 .facts dd { overflow-wrap: anywhere; }
 .profile-photo input[type="file"] { min-width: 0; max-width: 100%; }
+.kind-choice { display: flex; gap: 8px; margin-bottom: 8px; }
+.genre-chip:has(input:checked) input { accent-color: #fff; }
+.genre-chip:has(input[type="radio"]:checked) { background: var(--color-surface-strong); border-color: var(--color-surface-strong); color: #fff; }
+.facts dd.pre { white-space: pre-line; }
+.biz-company { font-weight: 600; margin: 0; }

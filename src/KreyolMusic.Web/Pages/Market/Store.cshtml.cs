@@ -18,6 +18,8 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
     public IReadOnlyList<string> Actions { get; private set; } = [];
     public IReadOnlyList<StorePhoto> Photos { get; private set; } = [];
     public Store Store { get; private set; } = null!;
+    /// <summary>The company that lists it, when the owner has a business account.</summary>
+    public string? Company { get; private set; }
     public Site? Culture { get; private set; }
     public bool IsOwnerView { get; private set; }
     public IReadOnlyList<string> Paragraphs { get; private set; } = [];
@@ -41,6 +43,7 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
         Subcategory = Category?.Subcategories.FirstOrDefault(x => x.SubcategoryId == store.SubcategoryId);
         Actions = (Category?.Fields ?? [BusinessField.Website]).Where(f => !string.IsNullOrEmpty(store.Field(f))).ToArray();
         Photos = await stores.PhotosAsync(store.StoreId, ct);
+        Company = await stores.CompanyAsync(store.StoreId, ct);
         Paragraphs = (store.Description ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         var meta = new PageMeta
         {

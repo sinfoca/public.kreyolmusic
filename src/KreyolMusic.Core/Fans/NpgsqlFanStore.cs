@@ -144,6 +144,25 @@ public sealed class NpgsqlFanStore(NpgsqlDataSource db) : IFanStore
         await cmd.ExecuteNonQueryAsync(ct);
     }
 
+    public async Task<MemberCompany> GetCompanyAsync(Guid memberId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_company", P("p_member_id", memberId));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return MemberCompany.Personal;
+        string? S(int i) => r.IsDBNull(i) ? null : r.GetString(i);
+        return new MemberCompany(r.GetString(0) == AccountType.Business, S(1), S(2), S(3), S(4));
+    }
+
+    public async Task SaveCompanyAsync(Guid memberId, MemberCompany c, DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_fan_member_company_save", P("p_member_id", memberId),
+            P("p_account_type", c.IsBusiness ? AccountType.Business : AccountType.Personal),
+            P("p_company_name", NpgsqlDbType.Text, c.CompanyName), P("p_tax_number", NpgsqlDbType.Text, c.TaxNumber),
+            P("p_billing_address", NpgsqlDbType.Text, c.BillingAddress), P("p_billing_email", NpgsqlDbType.Text, c.BillingEmail),
+            P("p_now", now));
+        await cmd.ExecuteNonQueryAsync(ct);
+    }
+
     public async Task CompleteProfileAsync(Guid memberId, string displayName, string lang, int? siteId,
         DateTimeOffset now, CancellationToken ct = default)
     {

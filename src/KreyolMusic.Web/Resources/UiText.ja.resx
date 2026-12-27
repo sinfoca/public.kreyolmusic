@@ -1733,4 +1733,48 @@
     <value>好きな音楽</value>
     <comment>Favourite music</comment>
   </data>
+  <data name="join.accountType" xml:space="preserve">
+    <value>アカウントの種類</value>
+    <comment>Account type</comment>
+  </data>
+  <data name="join.personal" xml:space="preserve">
+    <value>個人</value>
+    <comment>Personal</comment>
+  </data>
+  <data name="join.business" xml:space="preserve">
+    <value>ビジネス</value>
+    <comment>Business</comment>
+  </data>
+  <data name="join.businessHint" xml:space="preserve">
+    <value>ビジネスを掲載する会社向けです。会社名は掲載ページに表示され、税番号と請求情報は請求書にのみ使われます。</value>
+    <comment>For companies that list businesses. Your company name shows on your listings; the tax number and billing details are only for invoices.</comment>
+  </data>
+  <data name="join.companyName" xml:space="preserve">
+    <value>会社名</value>
+    <comment>Company name</comment>
+  </data>
+  <data name="join.taxNumber" xml:space="preserve">
+    <value>税番号（任意）</value>
+    <comment>Tax number (GST/HST, VAT…) (optional)</comment>
+  </data>
+  <data name="join.billingAddress" xml:space="preserve">
+    <value>請求先住所（任意）</value>
+    <comment>Billing address (optional)</comment>
+  </data>
+  <data name="join.billingEmail" xml:space="preserve">
+    <value>請求先メール（任意）</value>
+    <comment>Billing email (optional)</comment>
+  </data>
+  <data name="join.companyRequired" xml:space="preserve">
+    <value>ビジネスアカウントには会社名を入力してください。</value>
+    <comment>Enter your company name for a business account.</comment>
+  </data>
+  <data name="join.badBillingEmail" xml:space="preserve">
+    <value>請求先メールの形式が正しくありません。</value>
+    <comment>The billing email doesn’t look right.</comment>
+  </data>
+  <data name="market.listedBy" xml:space="preserve">
+    <value>掲載：{0}</value>
+    <comment>Listed by {0}</comment>
+  </data>
 </root>

@@ -42,3 +42,19 @@
     country.addEventListener('change', function () { if (tz) tz.value = ''; update(true); });
     update(false);
 })();
+
+// Account type: the company fields show only for a business account (the server ignores them otherwise).
+(function () {
+    var box = document.getElementById('company-fields');
+    if (!box) return;
+    var radios = document.querySelectorAll('input[name="AccountKind"]');
+    var name = document.getElementById('company');
+    function update() {
+        var business = document.querySelector('input[name="AccountKind"]:checked');
+        var on = !!business && business.value === 'business';
+        box.hidden = !on;
+        if (name) name.required = on;
+    }
+    radios.forEach(function (r) { r.addEventListener('change', update); });
+    update();
+})();

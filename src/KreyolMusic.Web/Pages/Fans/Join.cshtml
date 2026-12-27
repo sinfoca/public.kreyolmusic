@@ -14,6 +14,25 @@
         <label for="name">@Model.T("join.displayName")</label>
         <input id="name" name="DisplayName" type="text" autocomplete="nickname" required minlength="2" maxlength="60" value="@Model.DisplayName" />
 
+        <fieldset class="biz-group account-kind">
+            <legend>@Model.T("join.accountType")</legend>
+            <div class="kind-choice">
+                <label class="genre-chip"><input type="radio" name="AccountKind" value="personal" checked="@(!Model.IsBusiness)" /> <span>@Model.T("join.personal")</span></label>
+                <label class="genre-chip"><input type="radio" name="AccountKind" value="business" checked="@Model.IsBusiness" /> <span>@Model.T("join.business")</span></label>
+            </div>
+            <div id="company-fields">
+                <p class="hint">@Model.T("join.businessHint")</p>
+                <label for="company">@Model.T("join.companyName")</label>
+                <input id="company" name="CompanyName" type="text" maxlength="120" autocomplete="organization" value="@Model.CompanyName" />
+                <label for="tax">@Model.T("join.taxNumber")</label>
+                <input id="tax" name="TaxNumber" type="text" maxlength="40" value="@Model.TaxNumber" />
+                <label for="billing-address">@Model.T("join.billingAddress")</label>
+                <textarea id="billing-address" name="BillingAddress" maxlength="300" rows="3" autocomplete="street-address">@Model.BillingAddress</textarea>
+                <label for="billing-email">@Model.T("join.billingEmail")</label>
+                <input id="billing-email" name="BillingEmail" type="email" maxlength="254" value="@Model.BillingEmail" />
+            </div>
+        </fieldset>
+
         <fieldset class="biz-group profile-photo">
             <legend>@Model.T("join.photo")</legend>
             <img class="avatar avatar-lg" src="@SiteUrls.Avatar(Model.MemberId)" alt="" width="72" height="72" />

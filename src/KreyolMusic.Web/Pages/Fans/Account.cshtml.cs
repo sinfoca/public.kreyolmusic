@@ -17,6 +17,7 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
     public Site? Site { get; private set; }
     public MemberLocation Location { get; private set; } = MemberLocation.None;
     public IReadOnlyList<string> Genres { get; private set; } = [];
+    public MemberCompany Company { get; private set; } = MemberCompany.Personal;
     public DateTimeOffset Now { get; } = DateTimeOffset.UtcNow;
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
@@ -34,6 +35,7 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
         Following = await follows.MineAsync(member.MemberId, ct);
         Location = await store.GetLocationAsync(member.MemberId, ct);
         Genres = await store.GetGenresAsync(member.MemberId, ct);
+        Company = await store.GetCompanyAsync(member.MemberId, ct);
         Meta = new PageMeta { Title = T("account.title") + " | Kreyol Music", CanonicalPath = SiteUrls.Account(Lang), NoIndex = true };
         return Page();
     }
