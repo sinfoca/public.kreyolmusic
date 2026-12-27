@@ -84,12 +84,14 @@ public sealed class FakeArticleImages : KreyolMusic.Core.Admin.IArticleImageStor
 {
     public List<(string Path, string Type, int Bytes)> Uploaded { get; } = [];
 
-    public Task<string> UploadAsync(byte[] bytes, string contentType, CancellationToken ct = default)
+    public Task<string> UploadAsync(byte[] bytes, string contentType, string folder = "img", CancellationToken ct = default)
     {
-        var path = $"kreyolmusic/img/test-{Uploaded.Count + 1}.{(contentType == "image/png" ? "png" : "jpg")}";
+        var path = $"kreyolmusic/{folder}/test-{Uploaded.Count + 1}.{(contentType == "image/png" ? "png" : "jpg")}";
         lock (Uploaded) Uploaded.Add((path, contentType, bytes.Length));
         return Task.FromResult(path);
     }
+
+    public string PublicUrl(string path) => "https://fuspgzahuygrmwdrwrts.supabase.co/storage/v1/object/public/" + path;
 }
 
 public sealed class KreyolWebFactory : WebApplicationFactory<Program>
@@ -155,6 +157,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "013_admin_articles.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "014_admin_article_editor.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "015_admin_dashboard.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "016_admin_events.sql")),
             "truncate fans.member_photo, fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member, fans.article_view restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);

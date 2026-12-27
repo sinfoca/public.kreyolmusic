@@ -30,7 +30,6 @@ public static class AdminSections
     {
         Music => "/admin/music",
         Artists => "/admin/artists",
-        Events => "/admin/events",
         _ => null,
     };
 }
@@ -119,8 +118,11 @@ public static class ArticleActions
 /// <summary>Uploads an article's image to the same Supabase Storage folder the current admin uses.</summary>
 public interface IArticleImageStore
 {
-    /// <summary>The stored path, such as "kreyolmusic/img/{guid}.jpg".</summary>
-    Task<string> UploadAsync(byte[] bytes, string contentType, CancellationToken ct = default);
+    /// <summary>The stored path, such as "kreyolmusic/img/{guid}.jpg" (folder "img"; events use "events").</summary>
+    Task<string> UploadAsync(byte[] bytes, string contentType, string folder = "img", CancellationToken ct = default);
+
+    /// <summary>The public address of a stored path (events keep full addresses, like the current admin).</summary>
+    string PublicUrl(string path);
 }
 
 /// <summary>Fan figures for the dashboard: totals, the last 7 days and the 7 before.</summary>
@@ -145,4 +147,69 @@ public sealed record TrialEnding(long StoreId, string Name, string? City, string
 public interface IArticleViews
 {
     Task AddAsync(long newsId, DateOnly day, CancellationToken ct = default);
+}
+
+/// <summary>Event categories, as the current kreyolmusic.com editor names them.</summary>
+public static class EventKinds
+{
+    public const string Concert = "event";
+    public const string Historical = "historical";
+    public const string Show = "show";
+    public const string Cultural = "cultural";
+    public static readonly IReadOnlyList<string> All = [Concert, Historical, Show, Cultural];
+    public static bool IsValid(string? k) => k is not null && All.Contains(k);
+    public static string Label(string? k) => k switch
+    {
+        Concert => "Concert",
+        Historical => "Historical",
+        Show => "Podcast / show",
+        Cultural => "Cultural event",
+        _ => k ?? "Event",
+    };
+}
+
+/// <summary>Filters for the Events list. Null means no filter; SiteId 0 is "General".</summary>
+public sealed record AdminEventQuery(string? State = null, int? SiteId = null, string? Kind = null, string? Search = null,
+    DateOnly? From = null, DateOnly? To = null, int Page = 1, int PageSize = 25);
+
+public sealed record AdminEvent(long EventId, int SiteId, string SiteName, string Kind, string? ShowTitle, string? Title,
+    string? OriginalLang, IReadOnlyList<string> Langs, DateOnly? Start, DateOnly? End, DateOnly? HeroDate, string State,
+    string? AuthorName, DateTimeOffset? CreatedAt, string? MediaUrl);
+
+public sealed record AdminEventPage(IReadOnlyList<AdminEvent> Items, long Total, int Page, int PageSize)
+{
+    public int PageCount => (int)Math.Max(1, (Total + PageSize - 1) / PageSize);
+}
+
+public sealed record ShowOption(int ShowId, int SiteId, string Title);
+
+/// <summary>An event as the editor shows it, with its text in one language.</summary>
+public sealed record AdminEventDraft(long EventId, int SiteId, string Kind, int? ShowId, string State, DateOnly? Start,
+    DateOnly? End, DateOnly? HeroDate, string? MediaUrl, string? ActionUrl, string? XUrl, string? InstagramUrl,
+    string? FacebookUrl, string? TiktokUrl, string? AuthorName, DateTimeOffset? CreatedAt, string? Lang, string? Title,
+    string? Summary, string? Body, string? ActionText, string? OriginalLang, IReadOnlyList<string> Langs);
+
+/// <summary>What the event editor saves. Action: publish, review, offline or keep (see ArticleActions).</summary>
+public sealed record EventForm
+{
+    public int SiteId { get; init; }
+    public string Kind { get; init; } = EventKinds.Concert;
+    public int? ShowId { get; init; }
+    public DateOnly? Start { get; init; }
+    public DateOnly? End { get; init; }
+    public DateOnly? HeroDate { get; init; }
+    public string Lang { get; init; } = "en";
+    public string? Title { get; init; }
+    public string? Summary { get; init; }
+    public string? Body { get; init; }
+    public string? ActionText { get; init; }
+    public string? ActionUrl { get; init; }
+    public string? XUrl { get; init; }
+    public string? InstagramUrl { get; init; }
+    public string? FacebookUrl { get; init; }
+    public string? TiktokUrl { get; init; }
+    public string Action { get; init; } = ArticleActions.Keep;
+    public bool RefreshTranslations { get; init; }
+    public bool RemoveImage { get; init; }
+    public byte[]? Image { get; init; }
 }

@@ -186,6 +186,7 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AuthorizeFolder("/Admin", AdminAuth.Policy);
     o.Conventions.AllowAnonymousToPage("/Admin/SignIn");
     o.Conventions.AddPageRoute("/Admin/ArticleEdit", "admin/articles/{id:long}");
+    o.Conventions.AddPageRoute("/Admin/EventEdit", "admin/events/{id:long}");
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
     o.Conventions.AddPageRoute("/News/Article", "news/{id:long}");
     o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");

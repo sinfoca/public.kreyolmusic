@@ -27,6 +27,9 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public ArticleGaps? Gaps { get; private set; }
     public IReadOnlyList<UpcomingEvent> Upcoming { get; private set; } = [];
     public IReadOnlyList<TrialEnding> Trials { get; private set; } = [];
+    public IReadOnlyDictionary<string, long> EventCounts { get; private set; } = new Dictionary<string, long>();
+    public IReadOnlyList<AdminEvent> PendingEvents { get; private set; } = [];
+    public bool CanManageEvents => Admin.Can(AdminSections.Events);
 
     public const int TrendDays = 30, UpcomingDays = 30, TrialDays = 14;
     public bool CanFans => Admin.IsOwner || Admin.Can(AdminSections.Community);
@@ -35,7 +38,8 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public bool CanNews => Admin.Can(AdminSections.News);
     public bool CanCommunity => Admin.Can(AdminSections.Community);
     public bool CanBusiness => Admin.Can(AdminSections.Business);
-    public long WaitingTotal => ArticleCounts.GetValueOrDefault(ArticleStates.Pending) + WaitingComments.Count + PendingBusinesses.Count;
+    public long WaitingTotal => ArticleCounts.GetValueOrDefault(ArticleStates.Pending) + EventCounts.GetValueOrDefault(ArticleStates.Pending)
+        + WaitingComments.Count + PendingBusinesses.Count;
     public IReadOnlyList<string> LegacySections => AdminSections.All.Where(s => Admin.Can(s) && AdminSections.LegacyPath(s) is not null).ToList();
 
     /// <summary>Parts of the dashboard that could not be loaded. The rest still shows.</summary>
@@ -69,6 +73,12 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
             await LoadAsync("Fan figures", async () => Fans = await admins.FanStatsAsync(Now, ct));
         if (CanFans || CanNews)
             await LoadAsync("Daily trend", async () => Daily = await admins.DailyStatsAsync(today.AddDays(1 - TrendDays), today, ct));
+        if (CanManageEvents)
+        {
+            await LoadAsync("Event counts", async () => EventCounts = await admins.EventCountsAsync(ct));
+            await LoadAsync("Events to review", async () => PendingEvents =
+                (await admins.EventsAsync(new AdminEventQuery(State: ArticleStates.Pending, PageSize: ListSize), ct)).Items);
+        }
         if (CanEvents)
             await LoadAsync("Coming up", async () => Upcoming = (await admins.UpcomingEventsAsync(today, UpcomingDays, ct)).Take(ListSize + 3).ToList());
     }
@@ -123,6 +133,11 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
         "community.inactive" => "Took down a comment",
         "business.active" => "Approved a business",
         "admins.access" => "Changed admin access",
+        "event.create" => "Created an event",
+        "event.publish" => "Published an event",
+        "event.review" => "Sent an event to review",
+        "event.offline" => "Took an event offline",
+        "event.keep" => "Edited an event",
         _ => action.Replace('.', ' ').Replace('_', ' '),
     };
 }

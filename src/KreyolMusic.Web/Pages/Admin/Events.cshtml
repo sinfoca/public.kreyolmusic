@@ -1,0 +1,82 @@
+@page "/admin/events"
+@model KreyolMusic.Web.Pages.Admin.EventsModel
+@using KreyolMusic.Core.Admin
+@using KreyolMusic.Core.Routing
+<div class="admin-head">
+    <h1>Events</h1>
+    <a class="admin-button" href="/admin/events/new">New event</a>
+</div>
+<nav class="admin-tabs" aria-label="State">
+    <a href="@Model.Url(state: null)" aria-current="@(Model.State is null ? "page" : null)">All <span>@Model.Count(null)</span></a>
+    @foreach (var s in ArticleStates.All)
+    {
+        <a href="@Model.Url(state: s)" aria-current="@(Model.State == s ? "page" : null)">@ArticleStates.Label(s) <span>@Model.Count(s)</span></a>
+    }
+</nav>
+<form method="get" action="/admin/events" class="admin-filters">
+    @if (Model.State is not null) { <input type="hidden" name="state" value="@Model.State" /> }
+    <label class="wide">Title <input type="search" name="q" value="@Model.Search" maxlength="100" placeholder="Search any language" /></label>
+    <label>Culture
+        <select name="culture">
+            <option value="">All</option>
+            <option value="0" selected="@(Model.Culture == 0)">General</option>
+            @foreach (var s in Model.Sites.OrderBy(s => s.Name)) { <option value="@s.SiteId" selected="@(Model.Culture == s.SiteId)">@s.Name</option> }
+        </select>
+    </label>
+    <label>Category
+        <select name="kind">
+            <option value="">All</option>
+            @foreach (var k in EventKinds.All) { <option value="@k" selected="@(Model.Kind == k)">@EventKinds.Label(k)</option> }
+        </select>
+    </label>
+    <label>Starts from <input type="date" name="from" value="@Model.From?.ToString("yyyy-MM-dd")" /></label>
+    <label>Until <input type="date" name="to" value="@Model.To?.ToString("yyyy-MM-dd")" /></label>
+    <div class="actions">
+        <button type="submit">Filter</button>
+        @if (Model.Filtered) { <a href="@(Model.State is null ? "/admin/events" : "/admin/events?state=" + Model.State)">Clear filters</a> }
+    </div>
+</form>
+<p class="hint">@Model.Result.Total.ToString("N0") event@(Model.Result.Total == 1 ? "" : "s")@(Model.Result.Total > 0 ? $" · page {Model.Result.Page} of {Model.Result.PageCount}" : "")</p>
+@if (Model.Result.Items.Count == 0) { <p class="admin-empty">No events match.</p> }
+else
+{
+    <ul class="admin-items articles events">
+        @foreach (var e in Model.Result.Items)
+        {
+            <li class="admin-item article" id="event-@e.EventId">
+                @if (Model.Thumb(e) is { } thumb) { <img class="event-thumb" src="@thumb" alt="" loading="lazy" /> }
+                else { <span class="event-thumb empty" aria-hidden="true"></span> }
+                <div class="article-main">
+                    <p class="title"><strong>@(e.Title ?? "(no title)")</strong></p>
+                    <p class="meta">
+                        <span class="state state-@e.State">@ArticleStates.Label(e.State)</span>
+                        · <time datetime="@e.Start?.ToString("yyyy-MM-dd")">@EventsModel.Dates(e.Start, e.End)</time>
+                        · @EventKinds.Label(e.Kind)@(e.ShowTitle is { } st ? ": " + st : "")
+                        · @e.SiteName
+                        · @(e.AuthorName ?? "No author")
+                        @if (e.HeroDate is { } h) { <span>· on the home page @h.ToString("d MMM yyyy")</span> }
+                    </p>
+                    <p class="langs" aria-label="Translations">
+                        @foreach (var l in Languages.All)
+                        {
+                            var has = e.Langs.Contains(l);
+                            <span class="lang @(has ? "has" : "missing") @(e.OriginalLang == l ? "original" : "")" title="@Languages.NativeName(l)@(e.OriginalLang == l ? " (original)" : has ? "" : " (missing)")">@l.ToUpperInvariant()</span>
+                        }
+                    </p>
+                </div>
+                <div class="article-actions">
+                    @if (e.State == ArticleStates.Live) { <a href="@EventsModel.PublicUrl(e.EventId, e.OriginalLang, e.Title)" rel="noopener">View</a> }
+                    <a href="/admin/events/@e.EventId">Edit</a>
+                </div>
+            </li>
+        }
+    </ul>
+    @if (Model.Result.PageCount > 1)
+    {
+        <nav class="admin-pager" aria-label="Pages">
+            @if (Model.Result.Page > 1) { <a href="@Model.Url(page: Model.Result.Page - 1)" rel="prev">Previous</a> }
+            <span>Page @Model.Result.Page of @Model.Result.PageCount</span>
+            @if (Model.Result.Page < Model.Result.PageCount) { <a href="@Model.Url(page: Model.Result.Page + 1)" rel="next">Next</a> }
+        </nav>
+    }
+}

@@ -4,14 +4,15 @@ namespace KreyolMusic.Web.Infrastructure;
 
 /// <summary>Uploads article images to the "kreyolmusic" Storage bucket, folder img/, like the current admin does.
 /// The bucket allows uploads with the publishable key; each image gets a new random name, so nothing is overwritten.</summary>
-public sealed class SupabaseArticleImageStore(HttpClient http, ILogger<SupabaseArticleImageStore> log) : IArticleImageStore
+public sealed class SupabaseArticleImageStore(HttpClient http, StorageOptions storage, ILogger<SupabaseArticleImageStore> log) : IArticleImageStore
 {
     public const string Bucket = "kreyolmusic";
 
-    public async Task<string> UploadAsync(byte[] bytes, string contentType, CancellationToken ct = default)
+    public async Task<string> UploadAsync(byte[] bytes, string contentType, string folder = "img", CancellationToken ct = default)
     {
+        if (folder is not ("img" or "events")) throw new ArgumentOutOfRangeException(nameof(folder));
         var ext = contentType switch { "image/png" => "png", "image/webp" => "webp", _ => "jpg" };
-        var name = $"img/{Guid.NewGuid()}.{ext}";
+        var name = $"{folder}/{Guid.NewGuid()}.{ext}";
         using var content = new ByteArrayContent(bytes);
         content.Headers.ContentType = new(contentType);
         using var req = new HttpRequestMessage(HttpMethod.Post, $"storage/v1/object/{Bucket}/{name}") { Content = content };
@@ -25,10 +26,14 @@ public sealed class SupabaseArticleImageStore(HttpClient http, ILogger<SupabaseA
         }
         return $"{Bucket}/{name}";
     }
+
+    public string PublicUrl(string path) => MediaUrls.Resolve(storage, path) ?? path;
 }
 
 public sealed class NoArticleImageStore : IArticleImageStore
 {
-    public Task<string> UploadAsync(byte[] bytes, string contentType, CancellationToken ct = default) =>
+    public Task<string> UploadAsync(byte[] bytes, string contentType, string folder = "img", CancellationToken ct = default) =>
         throw new InvalidOperationException("Image upload needs Supabase:Url and Supabase:PublishableKey.");
+
+    public string PublicUrl(string path) => path;
 }
