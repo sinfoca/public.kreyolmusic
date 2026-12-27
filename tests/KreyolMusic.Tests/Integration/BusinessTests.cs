@@ -201,6 +201,8 @@ public sealed class BusinessTests : IAsyncLifetime
         Assert.Contains("<datalist id=\"cities-MF\">", form);
         Assert.Contains("<option value=\"Marigot\"></option>", form);
         Assert.Contains("<option value=\"Philipsburg\"></option>", form);
+        Assert.Contains("<datalist id=\"cities-HT\">", form);
+        Assert.Contains("<option value=\"Cap-Haïtien\"></option>", form);
 
         var f = Restaurant(); f["CountryCode"] = "MF"; f["City"] = "Grand-Case";
         Assert.Equal("/en/account/stores", (await Save(f)).Location());
