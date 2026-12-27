@@ -1813,4 +1813,142 @@
   <data name="cultures.region.other" xml:space="preserve">
     <value>Lòt kilti</value>
   </data>
+  <data name="myEvents.title" xml:space="preserve">
+    <value>Evènman mwen yo</value>
+  </data>
+  <data name="myEvents.add" xml:space="preserve">
+    <value>Ajoute yon evènman</value>
+  </data>
+  <data name="myEvents.edit" xml:space="preserve">
+    <value>Modifye evènman an</value>
+  </data>
+  <data name="myEvents.offer" xml:space="preserve">
+    <value>Konsè, chou, fèt, festival: pataje pwochen evènman ou ak kominote a. Ekip nou an revize l anvan li parèt sou sit la.</value>
+  </data>
+  <data name="myEvents.none" xml:space="preserve">
+    <value>Ou poko ajoute okenn evènman.</value>
+  </data>
+  <data name="myEvents.general" xml:space="preserve">
+    <value>Tout kilti yo</value>
+  </data>
+  <data name="myEvents.kind" xml:space="preserve">
+    <value>Kalite evènman</value>
+  </data>
+  <data name="myEvents.kind.event" xml:space="preserve">
+    <value>Konsè, chou oswa fèt</value>
+  </data>
+  <data name="myEvents.kind.cultural" xml:space="preserve">
+    <value>Evènman kiltirèl</value>
+  </data>
+  <data name="myEvents.state.pending" xml:space="preserve">
+    <value>Ap tann revizyon</value>
+  </data>
+  <data name="myEvents.state.live" xml:space="preserve">
+    <value>Pibliye</value>
+  </data>
+  <data name="myEvents.state.offline" xml:space="preserve">
+    <value>Pa pibliye</value>
+  </data>
+  <data name="myEvents.withdraw" xml:space="preserve">
+    <value>Retire</value>
+  </data>
+  <data name="myEvents.withdrawn" xml:space="preserve">
+    <value>Evènman an retire.</value>
+  </data>
+  <data name="myEvents.sent" xml:space="preserve">
+    <value>Mèsi! Evènman ou an voye pou revizyon.</value>
+  </data>
+  <data name="myEvents.resent" xml:space="preserve">
+    <value>Chanjman ou yo voye pou revizyon.</value>
+  </data>
+  <data name="myEvents.reviewNote" xml:space="preserve">
+    <value>Ekip nou an revize chak evènman anvan li parèt sou Kreyol Music.</value>
+  </data>
+  <data name="myEvents.editLive" xml:space="preserve">
+    <value>Evènman sa a pibliye. Chanjman ou yo ap remèt li an revizyon jiskaske ekip nou an apwouve yo.</value>
+  </data>
+  <data name="myEvents.titleField" xml:space="preserve">
+    <value>Non evènman an</value>
+  </data>
+  <data name="myEvents.culture" xml:space="preserve">
+    <value>Kilti</value>
+  </data>
+  <data name="myEvents.start" xml:space="preserve">
+    <value>Dat</value>
+  </data>
+  <data name="myEvents.end" xml:space="preserve">
+    <value>Dat fen (si ou vle)</value>
+  </data>
+  <data name="myEvents.summary" xml:space="preserve">
+    <value>Ti deskripsyon</value>
+  </data>
+  <data name="myEvents.summaryHint" xml:space="preserve">
+    <value>Youn oswa de fraz, ki parèt nan lis evènman yo.</value>
+  </data>
+  <data name="myEvents.body" xml:space="preserve">
+    <value>Detay (si ou vle)</value>
+  </data>
+  <data name="myEvents.bodyHint" xml:space="preserve">
+    <value>Kote, lè, atis yo, pri…</value>
+  </data>
+  <data name="myEvents.link" xml:space="preserve">
+    <value>Tikè oswa plis enfòmasyon</value>
+  </data>
+  <data name="myEvents.url" xml:space="preserve">
+    <value>Lyen</value>
+  </data>
+  <data name="myEvents.actionText" xml:space="preserve">
+    <value>Tèks bouton an</value>
+  </data>
+  <data name="myEvents.actionTextHint" xml:space="preserve">
+    <value>Achte tikè</value>
+  </data>
+  <data name="myEvents.image" xml:space="preserve">
+    <value>Afich oswa foto</value>
+  </data>
+  <data name="myEvents.removeImage" xml:space="preserve">
+    <value>Retire imaj sa a</value>
+  </data>
+  <data name="myEvents.imageHint" xml:space="preserve">
+    <value>JPEG, PNG oswa WebP, 5 MB pi plis. Sèlman sèvi ak yon imaj ou gen dwa pataje.</value>
+  </data>
+  <data name="myEvents.submit" xml:space="preserve">
+    <value>Voye pou revizyon</value>
+  </data>
+  <data name="myEvents.resubmit" xml:space="preserve">
+    <value>Anrejistre epi voye pou revizyon</value>
+  </data>
+  <data name="myEvents.tooMany" xml:space="preserve">
+    <value>Ou gen {0} evènman k ap tann revizyon. Tann ekip nou an revize yo anvan ou ajoute lòt.</value>
+  </data>
+  <data name="myEvents.bad.title" xml:space="preserve">
+    <value>Mete non evènman an (200 karaktè pi plis).</value>
+  </data>
+  <data name="myEvents.bad.summary" xml:space="preserve">
+    <value>Mete yon ti deskripsyon (400 karaktè pi plis).</value>
+  </data>
+  <data name="myEvents.bad.body" xml:space="preserve">
+    <value>Detay yo twò long (6 000 karaktè pi plis).</value>
+  </data>
+  <data name="myEvents.bad.date" xml:space="preserve">
+    <value>Chwazi yon dat ant jodi a ak de lane devan.</value>
+  </data>
+  <data name="myEvents.bad.end" xml:space="preserve">
+    <value>Dat fen an dwe apre kòmansman an, nan 90 jou.</value>
+  </data>
+  <data name="myEvents.bad.url" xml:space="preserve">
+    <value>Verifye lyen an: li dwe kòmanse ak https:// (tèks bouton: 60 karaktè pi plis).</value>
+  </data>
+  <data name="myEvents.bad.image" xml:space="preserve">
+    <value>Imaj la dwe yon fichye JPEG, PNG oswa WebP 5 MB pi plis.</value>
+  </data>
+  <data name="myEvents.bad.upload" xml:space="preserve">
+    <value>Nou pa t ka voye imaj la. Eseye ankò nan yon ti moman.</value>
+  </data>
+  <data name="myEvents.bad.kind" xml:space="preserve">
+    <value>Chwazi kalite evènman an.</value>
+  </data>
+  <data name="events.addYours" xml:space="preserve">
+    <value>Ou gen yon evènman k ap vini? Ajoute l</value>
+  </data>
 </root>

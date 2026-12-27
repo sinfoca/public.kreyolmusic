@@ -6,6 +6,7 @@
 <section class="events">
     <h1 class="page-title">@(Model.Site is null ? Model.T("events.title") : Model.T("events.cultureTitle", Model.Site.Name))</h1>
     <p class="lead">@Model.T("events.lead")</p>
+    <p class="market-cta"><a class="button secondary" href="@SiteUrls.MyEventEdit(lang)">@Model.T("events.addYours")</a></p>
 
     <h2>@Model.T("events.upcoming")</h2>
     @if (Model.Groups.Upcoming.Count == 0)

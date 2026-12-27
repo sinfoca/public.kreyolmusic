@@ -32,7 +32,7 @@
         }
         @if (loc.TimeZone is not null) { <dt>@Model.T("account.timeZone")</dt><dd>@KreyolMusic.Core.Market.TimeZones.Label(loc.TimeZone, Model.Now)</dd> }
     </dl>
-    <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a></p>
+    <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a> · <a href="@SiteUrls.MyEvents(Model.Lang)">@Model.T("myEvents.title")</a></p>
     <section class="following-list">
         <h2>@Model.T("account.following")</h2>
         @if (Model.Following.Count == 0)

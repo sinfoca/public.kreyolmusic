@@ -1813,4 +1813,142 @@
   <data name="cultures.region.other" xml:space="preserve">
     <value>その他の文化</value>
   </data>
+  <data name="myEvents.title" xml:space="preserve">
+    <value>マイイベント</value>
+  </data>
+  <data name="myEvents.add" xml:space="preserve">
+    <value>イベントを追加</value>
+  </data>
+  <data name="myEvents.edit" xml:space="preserve">
+    <value>イベントを編集</value>
+  </data>
+  <data name="myEvents.offer" xml:space="preserve">
+    <value>コンサート、ショー、パーティー、フェスティバル。近日開催のイベントをコミュニティと共有しましょう。掲載前にチームが確認します。</value>
+  </data>
+  <data name="myEvents.none" xml:space="preserve">
+    <value>まだイベントを追加していません。</value>
+  </data>
+  <data name="myEvents.general" xml:space="preserve">
+    <value>すべての文化</value>
+  </data>
+  <data name="myEvents.kind" xml:space="preserve">
+    <value>イベントの種類</value>
+  </data>
+  <data name="myEvents.kind.event" xml:space="preserve">
+    <value>コンサート・ショー・パーティー</value>
+  </data>
+  <data name="myEvents.kind.cultural" xml:space="preserve">
+    <value>文化イベント</value>
+  </data>
+  <data name="myEvents.state.pending" xml:space="preserve">
+    <value>確認待ち</value>
+  </data>
+  <data name="myEvents.state.live" xml:space="preserve">
+    <value>公開中</value>
+  </data>
+  <data name="myEvents.state.offline" xml:space="preserve">
+    <value>非公開</value>
+  </data>
+  <data name="myEvents.withdraw" xml:space="preserve">
+    <value>取り下げる</value>
+  </data>
+  <data name="myEvents.withdrawn" xml:space="preserve">
+    <value>イベントを取り下げました。</value>
+  </data>
+  <data name="myEvents.sent" xml:space="preserve">
+    <value>ありがとうございます。イベントを確認に送りました。</value>
+  </data>
+  <data name="myEvents.resent" xml:space="preserve">
+    <value>変更内容を確認に送りました。</value>
+  </data>
+  <data name="myEvents.reviewNote" xml:space="preserve">
+    <value>各イベントは Kreyol Music に掲載される前にチームが確認します。</value>
+  </data>
+  <data name="myEvents.editLive" xml:space="preserve">
+    <value>このイベントは公開中です。変更するとチームが承認するまで再び確認待ちになります。</value>
+  </data>
+  <data name="myEvents.titleField" xml:space="preserve">
+    <value>イベント名</value>
+  </data>
+  <data name="myEvents.culture" xml:space="preserve">
+    <value>文化</value>
+  </data>
+  <data name="myEvents.start" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="myEvents.end" xml:space="preserve">
+    <value>終了日（任意）</value>
+  </data>
+  <data name="myEvents.summary" xml:space="preserve">
+    <value>短い説明</value>
+  </data>
+  <data name="myEvents.summaryHint" xml:space="preserve">
+    <value>1〜2文。イベント一覧に表示されます。</value>
+  </data>
+  <data name="myEvents.body" xml:space="preserve">
+    <value>詳細（任意）</value>
+  </data>
+  <data name="myEvents.bodyHint" xml:space="preserve">
+    <value>場所、時間、出演者、料金など</value>
+  </data>
+  <data name="myEvents.link" xml:space="preserve">
+    <value>チケット・詳細情報</value>
+  </data>
+  <data name="myEvents.url" xml:space="preserve">
+    <value>リンク</value>
+  </data>
+  <data name="myEvents.actionText" xml:space="preserve">
+    <value>ボタンの文字</value>
+  </data>
+  <data name="myEvents.actionTextHint" xml:space="preserve">
+    <value>チケットを購入</value>
+  </data>
+  <data name="myEvents.image" xml:space="preserve">
+    <value>ポスター・写真</value>
+  </data>
+  <data name="myEvents.removeImage" xml:space="preserve">
+    <value>この画像を削除</value>
+  </data>
+  <data name="myEvents.imageHint" xml:space="preserve">
+    <value>JPEG・PNG・WebP、5 MB まで。共有する権利のある画像のみ使用してください。</value>
+  </data>
+  <data name="myEvents.submit" xml:space="preserve">
+    <value>確認に送る</value>
+  </data>
+  <data name="myEvents.resubmit" xml:space="preserve">
+    <value>保存して確認に送る</value>
+  </data>
+  <data name="myEvents.tooMany" xml:space="preserve">
+    <value>確認待ちのイベントが {0} 件あります。確認が終わるまでお待ちください。</value>
+  </data>
+  <data name="myEvents.bad.title" xml:space="preserve">
+    <value>イベント名を入力してください（200文字まで）。</value>
+  </data>
+  <data name="myEvents.bad.summary" xml:space="preserve">
+    <value>短い説明を入力してください（400文字まで）。</value>
+  </data>
+  <data name="myEvents.bad.body" xml:space="preserve">
+    <value>詳細が長すぎます（6,000文字まで）。</value>
+  </data>
+  <data name="myEvents.bad.date" xml:space="preserve">
+    <value>今日から2年以内の日付を選んでください。</value>
+  </data>
+  <data name="myEvents.bad.end" xml:space="preserve">
+    <value>終了日は開始日以降、90日以内にしてください。</value>
+  </data>
+  <data name="myEvents.bad.url" xml:space="preserve">
+    <value>リンクを確認してください。https:// で始まる必要があります（ボタンの文字は60文字まで）。</value>
+  </data>
+  <data name="myEvents.bad.image" xml:space="preserve">
+    <value>画像は 5 MB 以下の JPEG・PNG・WebP ファイルにしてください。</value>
+  </data>
+  <data name="myEvents.bad.upload" xml:space="preserve">
+    <value>画像をアップロードできませんでした。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="myEvents.bad.kind" xml:space="preserve">
+    <value>イベントの種類を選んでください。</value>
+  </data>
+  <data name="events.addYours" xml:space="preserve">
+    <value>近日開催のイベントがありますか？追加しましょう</value>
+  </data>
 </root>
