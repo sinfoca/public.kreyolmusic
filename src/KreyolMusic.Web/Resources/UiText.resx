@@ -1508,4 +1508,43 @@
   <data name="events.addYours" xml:space="preserve">
     <value>Have an upcoming event? Add it</value>
   </data>
+  <data name="home.atAGlance" xml:space="preserve">
+    <value>Kreyol Music at a glance</value>
+  </data>
+  <data name="home.jump" xml:space="preserve">
+    <value>On this page</value>
+  </data>
+  <data name="home.cultures" xml:space="preserve">
+    <value>Explore the cultures</value>
+  </data>
+  <data name="home.community" xml:space="preserve">
+    <value>From the community</value>
+  </data>
+  <data name="home.involved" xml:space="preserve">
+    <value>Be part of Kreyol Music</value>
+  </data>
+  <data name="home.involved.follow" xml:space="preserve">
+    <value>Follow your artists</value>
+  </data>
+  <data name="home.involved.followText" xml:space="preserve">
+    <value>Get their news and releases first.</value>
+  </data>
+  <data name="home.involved.event" xml:space="preserve">
+    <value>Add your event</value>
+  </data>
+  <data name="home.involved.eventText" xml:space="preserve">
+    <value>Concerts, shows, parties and festivals, reviewed by our team.</value>
+  </data>
+  <data name="home.involved.business" xml:space="preserve">
+    <value>List your business</value>
+  </data>
+  <data name="home.involved.businessText" xml:space="preserve">
+    <value>Reach people who love Kreyol culture.</value>
+  </data>
+  <data name="home.involved.talk" xml:space="preserve">
+    <value>Join the conversation</value>
+  </data>
+  <data name="home.involved.talkText" xml:space="preserve">
+    <value>Share news, ask questions, meet the community.</value>
+  </data>
 </root>

@@ -1951,4 +1951,43 @@
   <data name="events.addYours" xml:space="preserve">
     <value>有即将举办的活动？添加吧</value>
   </data>
+  <data name="home.atAGlance" xml:space="preserve">
+    <value>Kreyol Music 一览</value>
+  </data>
+  <data name="home.jump" xml:space="preserve">
+    <value>本页内容</value>
+  </data>
+  <data name="home.cultures" xml:space="preserve">
+    <value>探索各个文化</value>
+  </data>
+  <data name="home.community" xml:space="preserve">
+    <value>来自社区</value>
+  </data>
+  <data name="home.involved" xml:space="preserve">
+    <value>加入 Kreyol Music</value>
+  </data>
+  <data name="home.involved.follow" xml:space="preserve">
+    <value>关注你的艺术家</value>
+  </data>
+  <data name="home.involved.followText" xml:space="preserve">
+    <value>第一时间获取他们的动态和新作。</value>
+  </data>
+  <data name="home.involved.event" xml:space="preserve">
+    <value>添加你的活动</value>
+  </data>
+  <data name="home.involved.eventText" xml:space="preserve">
+    <value>音乐会、演出、派对和节日，由我们的团队审核。</value>
+  </data>
+  <data name="home.involved.business" xml:space="preserve">
+    <value>登记你的商家</value>
+  </data>
+  <data name="home.involved.businessText" xml:space="preserve">
+    <value>接触热爱克里奥尔文化的人。</value>
+  </data>
+  <data name="home.involved.talk" xml:space="preserve">
+    <value>加入讨论</value>
+  </data>
+  <data name="home.involved.talkText" xml:space="preserve">
+    <value>分享消息、提出问题、结识社区。</value>
+  </data>
 </root>
