@@ -1990,4 +1990,31 @@
   <data name="home.involved.talkText" xml:space="preserve">
     <value>情報を共有し、質問し、仲間とつながろう。</value>
   </data>
+  <data name="music.search" xml:space="preserve">
+    <value>曲・アルバム・アーティストを検索</value>
+  </data>
+  <data name="music.searchLabel" xml:space="preserve">
+    <value>{0} の曲とアルバムを検索</value>
+  </data>
+  <data name="music.searchButton" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="music.clear" xml:space="preserve">
+    <value>検索をクリア</value>
+  </data>
+  <data name="music.results" xml:space="preserve">
+    <value>「{0}」の検索結果</value>
+  </data>
+  <data name="music.noResults" xml:space="preserve">
+    <value>「{0}」は見つかりませんでした。別の綴りやアーティスト名でお試しください。</value>
+  </data>
+  <data name="music.trackResults" xml:space="preserve">
+    <value>曲</value>
+  </data>
+  <data name="music.albumResults" xml:space="preserve">
+    <value>アルバム</value>
+  </data>
+  <data name="music.onAlbum" xml:space="preserve">
+    <value>{0} 収録</value>
+  </data>
 </root>

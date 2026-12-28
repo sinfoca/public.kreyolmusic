@@ -1,0 +1,51 @@
+@model KreyolMusic.Web.Pages.Music.MusicSearch
+@inject StorageOptions Storage
+@{
+    var m = Model;
+    var lang = m.Lang;
+}
+<form class="music-search" method="get" action="@m.Action" role="search">
+    <label for="music-q" class="visually-hidden">@m.Placeholder</label>
+    <input id="music-q" name="q" type="search" value="@m.Query" placeholder="@m.Placeholder" maxlength="100" autocomplete="off" />
+    <button type="submit">@m.T("music.searchButton")</button>
+    @if (m.Active) { <a class="music-search-clear" href="@m.Action">@m.T("music.clear")</a> }
+</form>
+@if (m.Active)
+{
+    <section class="music-results" aria-labelledby="music-results-title">
+        <h2 id="music-results-title">@m.T("music.results", m.Query!)</h2>
+        @if (m.Tracks.Count == 0 && m.Releases.Count == 0)
+        {
+            <p class="empty">@m.T("music.noResults", m.Query!)</p>
+        }
+        @if (m.Tracks.Count > 0)
+        {
+            <h3>@m.T("music.trackResults") <span class="count">@m.Tracks.Count</span></h3>
+            <ol class="track-list track-hits">
+                @foreach (var t in m.Tracks)
+                {
+                    var r = t.Release;
+                    var cover = MediaUrls.Resolve(Storage, r.CoverPath);
+                    var url = SiteUrls.Release(lang, r.ReleaseId, r.Slug, t.Number);
+                    <li>
+                        <a class="hit-cover" href="@url" tabindex="-1" aria-hidden="true">
+                            @if (cover is not null) { <img src="@cover" alt="" width="48" height="48" loading="lazy" /> } else { <span class="ph"></span> }
+                        </a>
+                        <span class="t">
+                            <a href="@url"><strong>@t.Title</strong></a>
+                            <span class="credits">@if (t.Artists is not null) { @t.Artists <text> · </text> }@m.T("music.onAlbum", r.Title)@if (r.ReleaseDate is { } d) { <text> · @d.Year</text> }</span>
+                        </span>
+                        <span class="d">@KreyolMusic.Core.Content.Music.Duration(t.DurationSeconds)</span>
+                        @if (t.Playable) { <a class="play" href="@(url)#player" aria-label="@m.T("music.playTrack", t.Title)">▶</a> }
+                        else { <span class="play" aria-hidden="true"></span> }
+                    </li>
+                }
+            </ol>
+        }
+        @if (m.Releases.Count > 0)
+        {
+            <h3>@m.T("music.albumResults") <span class="count">@m.Releases.Count</span></h3>
+            <partial name="_ReleaseGrid" model="(m.Releases, lang)" />
+        }
+    </section>
+}

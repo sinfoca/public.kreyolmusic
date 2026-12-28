@@ -14,12 +14,19 @@
             <p class="count">@Model.T("music.releaseCount", l.ReleaseCount)</p>
         </div>
     </header>
-    @foreach (var p in KreyolMusic.Core.Content.Music.Paragraphs(l.Description))
+    <partial name="_MusicSearch" model="Model.Search" />
+    @if (!Model.Search.Active)
     {
-        <p class="label-desc">@for (var i = 0; i < p.Count; i++) { @p[i] if (i < p.Count - 1) { <br /> } }</p>
+        foreach (var p in KreyolMusic.Core.Content.Music.Paragraphs(l.Description))
+        {
+            <p class="label-desc">@for (var i = 0; i < p.Count; i++) { @p[i] if (i < p.Count - 1) { <br /> } }</p>
+        }
     }
-    <h2>@Model.T("music.releases")</h2>
-    @if (Model.Releases.Count == 0) { <p class="empty">@Model.T("music.noReleases")</p> }
-    else { <partial name="_ReleaseGrid" model="(Model.Releases, Model.Lang)" /> }
+    @if (!Model.Search.Active)
+    {
+        <h2>@Model.T("music.releases")</h2>
+        @if (Model.Releases.Count == 0) { <p class="empty">@Model.T("music.noReleases")</p> }
+        else { <partial name="_ReleaseGrid" model="(Model.Releases, Model.Lang)" /> }
+    }
 </section>
 <p><a href="@SiteUrls.Music(Model.Lang)">← @Model.T("music.back")</a></p>

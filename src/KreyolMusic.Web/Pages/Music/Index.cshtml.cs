@@ -15,6 +15,7 @@ public sealed class IndexModel(IMusicRepository music, TimeProvider time) : Site
     public IReadOnlyList<ReleaseSummary> Featured { get; private set; } = [];
     public IReadOnlyList<Label> Labels { get; private set; } = [];
     public IReadOnlyList<ReleaseSummary> Latest { get; private set; } = [];
+    public MusicSearch Search { get; private set; } = null!;
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -36,6 +37,7 @@ public sealed class IndexModel(IMusicRepository music, TimeProvider time) : Site
         }
         if (langless) return Redirect(SiteUrls.Music(Lang));
 
+        Search = await MusicSearch.RunAsync(music, this, SiteUrls.Music(Lang), T("music.search"), q["q"], 0, ct);
         var today = DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime);
         Featured = await music.GetReleasesAsync(featuredOn: today, limit: 8, ct: ct);
         Labels = (await music.GetLabelsAsync(ct)).Where(l => l.ReleaseCount > 0).ToList();
@@ -46,6 +48,7 @@ public sealed class IndexModel(IMusicRepository music, TimeProvider time) : Site
             Title = T("music.title") + " | Kreyol Music",
             Description = T("music.lead"),
             CanonicalPath = SiteUrls.Music(Lang),
+            NoIndex = Search.Active,
         };
         AddLanguageAlternates(meta, SiteUrls.Music);
         Meta = meta;

@@ -54,6 +54,7 @@
     <None Include="..\..\database\public\005_show_functions.sql" Link="Database\005_show_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\006_contributor_functions.sql" Link="Database\006_contributor_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\007_culture_functions.sql" Link="Database\007_culture_functions.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\public\008_music_search_functions.sql" Link="Database\008_music_search_functions.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- MSBuild doesn't treat "ht" (Haitian Creole) as a culture, so it doesn't copy the web project's

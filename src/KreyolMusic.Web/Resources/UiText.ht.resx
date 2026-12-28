@@ -1990,4 +1990,31 @@
   <data name="home.involved.talkText" xml:space="preserve">
     <value>Pataje, poze kesyon, rankontre kominote a.</value>
   </data>
+  <data name="music.search" xml:space="preserve">
+    <value>Chèche chante, albòm ak atis</value>
+  </data>
+  <data name="music.searchLabel" xml:space="preserve">
+    <value>Chèche chante ak albòm {0}</value>
+  </data>
+  <data name="music.searchButton" xml:space="preserve">
+    <value>Chèche</value>
+  </data>
+  <data name="music.clear" xml:space="preserve">
+    <value>Efase rechèch la</value>
+  </data>
+  <data name="music.results" xml:space="preserve">
+    <value>Rezilta pou “{0}”</value>
+  </data>
+  <data name="music.noResults" xml:space="preserve">
+    <value>Nou pa jwenn anyen pou “{0}”. Eseye yon lòt òtograf oswa non yon atis.</value>
+  </data>
+  <data name="music.trackResults" xml:space="preserve">
+    <value>Chante</value>
+  </data>
+  <data name="music.albumResults" xml:space="preserve">
+    <value>Albòm</value>
+  </data>
+  <data name="music.onAlbum" xml:space="preserve">
+    <value>sou {0}</value>
+  </data>
 </root>

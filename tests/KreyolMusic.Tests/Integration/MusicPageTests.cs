@@ -135,4 +135,45 @@ public sealed class MusicPageTests : IAsyncLifetime
         Assert.Contains("href=\"" + Vol2 + "?track=2#player\">POU 2022</a>", html);
         Assert.Contains("href=\"/en/music/releases/100/pou-2022?track=1#player\">POU 2022</a>", html);
     }
+
+    [DbFact]
+    public async Task The_music_search_finds_songs_by_title_or_artist_and_links_to_play_them()
+    {
+        var html = await Html("/en/music");
+        Assert.Contains("class=\"music-search\"", html);
+        Assert.Contains("placeholder=\"Search songs, albums and artists\"", html);
+
+        // By song title: the song, its album, and a link that opens the album on that track.
+        html = await Html("/en/music?q=flanm");
+        Assert.Contains("Results for “flanm”", html.Replace("&#x201C;", "“").Replace("&#x201D;", "”"));
+        Assert.Contains("<strong>FLANM / Dug G</strong>", html);
+        Assert.Contains($"href=\"{Vol2}?track=1#player\"", html);
+        Assert.Contains("on Kreyol Music 25th Year Vol 2", html);
+        Assert.Contains("<meta name=\"robots\" content=\"noindex", html);
+        Assert.DoesNotContain(">Latest releases</h2>", html);
+
+        // By artist: every public song they are credited on; hidden and removed songs stay out.
+        html = await Html("/en/music?q=dug%20g");
+        Assert.Contains("<strong>POU 2022</strong>", html);
+        Assert.Contains("<strong>2 LAWON</strong>", html);
+        Assert.DoesNotContain("Unreleased song", html);
+        Assert.DoesNotContain("Removed song", html);
+
+        // Albums match too; nothing found says so.
+        Assert.Contains(">Albums <span class=\"count\">", await Html("/en/music?q=25th"));
+        Assert.Contains("Nothing found for", await Html("/en/music?q=zzzzzz"));
+        // One letter is not a search.
+        Assert.Contains(">Latest releases</h2>", await Html("/en/music?q=a"));
+    }
+
+    [DbFact]
+    public async Task A_label_page_searches_only_that_label()
+    {
+        var html = await Html("/en/music/labels/1/kreyol-music?q=lawon");
+        Assert.Contains("<strong>2 LAWON</strong>", html);
+        Assert.Contains("action=\"/en/music/labels/1/kreyol-music\"", html);
+        var other = await _client.GetAsync("/en/music/labels/2?q=lawon");
+        if (other.StatusCode == HttpStatusCode.MovedPermanently)
+            Assert.EndsWith("?q=lawon", other.Headers.Location!.OriginalString);
+    }
 }

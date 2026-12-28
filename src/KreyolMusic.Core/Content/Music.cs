@@ -124,7 +124,15 @@ public interface IMusicRepository
 
     /// <summary>Public releases whose title, a track title or a credited artist contains the search text.</summary>
     Task<IReadOnlyList<ReleaseSummary>> SearchReleasesAsync(string search, int limit, CancellationToken ct = default);
+
+    /// <summary>Active tracks of public releases whose title or a credited public artist contains the search text,
+    /// title matches first. labelId 0 = every label.</summary>
+    Task<IReadOnlyList<TrackHit>> SearchTracksAsync(string search, int labelId, int limit, CancellationToken ct = default);
 }
+
+/// <summary>A track found by the music search, with its album. Number is its place on the album page.</summary>
+public sealed record TrackHit(int TrackId, string Title, int Number, int? DurationSeconds, bool Playable, string? Artists,
+    ReleaseSummary Release);
 
 /// <summary>A release is public when it and its label are active ('ac'); tracks likewise.</summary>
 public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepository
@@ -153,6 +161,20 @@ public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepositor
         await using var cmd = Call(db, "public.fn_public_release_search",
             P("p_pattern", NewsTaxonomy.LikePattern(search)), P("p_limit", limit));
         return await ReadSummariesAsync(cmd, ct);
+    }
+
+    public async Task<IReadOnlyList<TrackHit>> SearchTracksAsync(string search, int labelId, int limit, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "public.fn_public_track_search",
+            P("p_pattern", NewsTaxonomy.LikePattern(search)), P("p_label_id", labelId), P("p_limit", limit));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        var list = new List<TrackHit>();
+        while (await r.ReadAsync(ct))
+            list.Add(new TrackHit(r.GetInt32(0), r.GetString(1), r.GetInt32(2), r.IsDBNull(3) ? null : r.GetInt32(3),
+                Music.YouTubeId(Str(r, 4)) is not null, Str(r, 5),
+                new ReleaseSummary(r.GetInt64(6), r.GetInt32(10), r.GetString(7), Str(r, 8),
+                    Music.CleanDate(r.IsDBNull(9) ? null : r.GetFieldValue<DateOnly>(9)))));
+        return list;
     }
 
     private static async Task<IReadOnlyList<ReleaseSummary>> ReadSummariesAsync(NpgsqlCommand cmd, CancellationToken ct)

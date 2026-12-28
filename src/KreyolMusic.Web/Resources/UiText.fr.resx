@@ -1544,4 +1544,31 @@
   <data name="home.involved.talkText" xml:space="preserve">
     <value>Partagez, posez vos questions, rencontrez la communauté.</value>
   </data>
+  <data name="music.search" xml:space="preserve">
+    <value>Rechercher titres, albums et artistes</value>
+  </data>
+  <data name="music.searchLabel" xml:space="preserve">
+    <value>Rechercher dans les titres et albums de {0}</value>
+  </data>
+  <data name="music.searchButton" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="music.clear" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
+  <data name="music.results" xml:space="preserve">
+    <value>Résultats pour « {0} »</value>
+  </data>
+  <data name="music.noResults" xml:space="preserve">
+    <value>Aucun résultat pour « {0} ». Essayez une autre orthographe ou le nom d’un artiste.</value>
+  </data>
+  <data name="music.trackResults" xml:space="preserve">
+    <value>Titres</value>
+  </data>
+  <data name="music.albumResults" xml:space="preserve">
+    <value>Albums</value>
+  </data>
+  <data name="music.onAlbum" xml:space="preserve">
+    <value>sur {0}</value>
+  </data>
 </root>
