@@ -1951,4 +1951,43 @@
   <data name="events.addYours" xml:space="preserve">
     <value>近日開催のイベントがありますか？追加しましょう</value>
   </data>
+  <data name="home.atAGlance" xml:space="preserve">
+    <value>Kreyol Music の概要</value>
+  </data>
+  <data name="home.jump" xml:space="preserve">
+    <value>このページ</value>
+  </data>
+  <data name="home.cultures" xml:space="preserve">
+    <value>文化を探る</value>
+  </data>
+  <data name="home.community" xml:space="preserve">
+    <value>コミュニティから</value>
+  </data>
+  <data name="home.involved" xml:space="preserve">
+    <value>Kreyol Music に参加しよう</value>
+  </data>
+  <data name="home.involved.follow" xml:space="preserve">
+    <value>アーティストをフォロー</value>
+  </data>
+  <data name="home.involved.followText" xml:space="preserve">
+    <value>最新ニュースやリリースをいち早く。</value>
+  </data>
+  <data name="home.involved.event" xml:space="preserve">
+    <value>イベントを追加</value>
+  </data>
+  <data name="home.involved.eventText" xml:space="preserve">
+    <value>コンサート、ショー、パーティー、フェスティバル。チームが確認します。</value>
+  </data>
+  <data name="home.involved.business" xml:space="preserve">
+    <value>ビジネスを掲載</value>
+  </data>
+  <data name="home.involved.businessText" xml:space="preserve">
+    <value>クレオール文化を愛する人々に届けよう。</value>
+  </data>
+  <data name="home.involved.talk" xml:space="preserve">
+    <value>会話に参加</value>
+  </data>
+  <data name="home.involved.talkText" xml:space="preserve">
+    <value>情報を共有し、質問し、仲間とつながろう。</value>
+  </data>
 </root>

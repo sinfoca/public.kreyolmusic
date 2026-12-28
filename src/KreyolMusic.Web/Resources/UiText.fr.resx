@@ -1505,4 +1505,43 @@
   <data name="events.addYours" xml:space="preserve">
     <value>Un événement à venir ? Ajoutez-le</value>
   </data>
+  <data name="home.atAGlance" xml:space="preserve">
+    <value>Kreyol Music en un coup d’œil</value>
+  </data>
+  <data name="home.jump" xml:space="preserve">
+    <value>Sur cette page</value>
+  </data>
+  <data name="home.cultures" xml:space="preserve">
+    <value>Explorer les cultures</value>
+  </data>
+  <data name="home.community" xml:space="preserve">
+    <value>De la communauté</value>
+  </data>
+  <data name="home.involved" xml:space="preserve">
+    <value>Participez à Kreyol Music</value>
+  </data>
+  <data name="home.involved.follow" xml:space="preserve">
+    <value>Suivez vos artistes</value>
+  </data>
+  <data name="home.involved.followText" xml:space="preserve">
+    <value>Recevez leurs nouvelles et sorties en premier.</value>
+  </data>
+  <data name="home.involved.event" xml:space="preserve">
+    <value>Ajoutez votre événement</value>
+  </data>
+  <data name="home.involved.eventText" xml:space="preserve">
+    <value>Concerts, spectacles, soirées et festivals, vérifiés par notre équipe.</value>
+  </data>
+  <data name="home.involved.business" xml:space="preserve">
+    <value>Inscrivez votre entreprise</value>
+  </data>
+  <data name="home.involved.businessText" xml:space="preserve">
+    <value>Touchez les amoureux de la culture kreyol.</value>
+  </data>
+  <data name="home.involved.talk" xml:space="preserve">
+    <value>Rejoignez la conversation</value>
+  </data>
+  <data name="home.involved.talkText" xml:space="preserve">
+    <value>Partagez, posez vos questions, rencontrez la communauté.</value>
+  </data>
 </root>
