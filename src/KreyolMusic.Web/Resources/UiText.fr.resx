@@ -1571,4 +1571,22 @@
   <data name="music.onAlbum" xml:space="preserve">
     <value>sur {0}</value>
   </data>
+  <data name="nav.store" xml:space="preserve">
+    <value>Boutique</value>
+  </data>
+  <data name="store.title" xml:space="preserve">
+    <value>Boutique Kreyol Music</value>
+  </data>
+  <data name="store.lead" xml:space="preserve">
+    <value>Casquettes, vêtements et musique de Kreyol Music. Portez la tendance, portez la culture.</value>
+  </data>
+  <data name="store.loading" xml:space="preserve">
+    <value>Chargement de la boutique…</value>
+  </data>
+  <data name="store.error" xml:space="preserve">
+    <value>La boutique n’a pas pu se charger. Vérifiez votre connexion et réessayez.</value>
+  </data>
+  <data name="store.noscript" xml:space="preserve">
+    <value>La boutique a besoin de JavaScript. Activez-le pour faire vos achats.</value>
+  </data>
 </root>

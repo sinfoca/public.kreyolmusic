@@ -2017,4 +2017,22 @@
   <data name="music.onAlbum" xml:space="preserve">
     <value>em {0}</value>
   </data>
+  <data name="nav.store" xml:space="preserve">
+    <value>Loja</value>
+  </data>
+  <data name="store.title" xml:space="preserve">
+    <value>Loja Kreyol Music</value>
+  </data>
+  <data name="store.lead" xml:space="preserve">
+    <value>Bonés, roupa e música da Kreyol Music. Vista a tendência, leve a cultura.</value>
+  </data>
+  <data name="store.loading" xml:space="preserve">
+    <value>A carregar a loja…</value>
+  </data>
+  <data name="store.error" xml:space="preserve">
+    <value>Não foi possível carregar a loja. Verifique a ligação e tente novamente.</value>
+  </data>
+  <data name="store.noscript" xml:space="preserve">
+    <value>A loja precisa de JavaScript. Ative-o para comprar.</value>
+  </data>
 </root>

@@ -1574,4 +1574,22 @@
   <data name="music.onAlbum" xml:space="preserve">
     <value>on {0}</value>
   </data>
+  <data name="nav.store" xml:space="preserve">
+    <value>Store</value>
+  </data>
+  <data name="store.title" xml:space="preserve">
+    <value>Kreyol Music Store</value>
+  </data>
+  <data name="store.lead" xml:space="preserve">
+    <value>Caps, apparel and music from Kreyol Music. Wear the trend, carry the culture.</value>
+  </data>
+  <data name="store.loading" xml:space="preserve">
+    <value>Loading the store…</value>
+  </data>
+  <data name="store.error" xml:space="preserve">
+    <value>The store could not load. Check your connection and try again.</value>
+  </data>
+  <data name="store.noscript" xml:space="preserve">
+    <value>The store needs JavaScript. Turn it on to shop.</value>
+  </data>
 </root>

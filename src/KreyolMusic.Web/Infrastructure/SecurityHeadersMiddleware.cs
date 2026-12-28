@@ -3,6 +3,24 @@ namespace KreyolMusic.Web.Infrastructure;
 /// <summary>Security headers on every response (the live Next.js site sends none).</summary>
 public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptions storage)
 {
+    /// <summary>Set in HttpContext.Items by the store page: Ecwid's product browser and checkout load scripts,
+    /// styles, images, fonts and payment frames from Ecwid and its payment providers, and set inline styles.</summary>
+    public const string EcwidPage = "csp.ecwid";
+
+    private readonly string _ecwidCsp = string.Join("; ",
+        "default-src 'self'",
+        "img-src 'self' data: blob: https:",
+        "style-src 'self' 'unsafe-inline' https:",
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.ecwid.com https://*.cloudfront.net https://*.lightspeed.app https://*.paypal.com https://*.paypalobjects.com https://js.stripe.com https://*.google.com https://*.gstatic.com",
+        "font-src 'self' data: https:",
+        "connect-src 'self' https: wss:",
+        "media-src 'self' https:",
+        "frame-src https:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self' https:",
+        "frame-ancestors 'none'");
+
     private readonly string _csp = string.Join("; ",
         "default-src 'self'",
         // Map tiles for the business directory come from OpenStreetMap.
@@ -24,12 +42,14 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
         ctx.Response.OnStarting(() =>
         {
             var h = ctx.Response.Headers;
-            h.ContentSecurityPolicy = _csp;
+            var ecwid = ctx.Items.ContainsKey(EcwidPage);
+            h.ContentSecurityPolicy = ecwid ? _ecwidCsp : _csp;
             h.XContentTypeOptions = "nosniff";
             h.XFrameOptions = "DENY";
             h["Referrer-Policy"] = "strict-origin-when-cross-origin";
-            h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=()";
-            h["Cross-Origin-Opener-Policy"] = "same-origin";
+            h["Permissions-Policy"] = ecwid ? "camera=(), microphone=(), geolocation=(), payment=(self)" : "camera=(), microphone=(), geolocation=(), payment=()";
+            // PayPal and other checkouts open popups that must be able to report back.
+            h["Cross-Origin-Opener-Policy"] = ecwid ? "same-origin-allow-popups" : "same-origin";
             h.Remove("X-Powered-By");
             return Task.CompletedTask;
         });

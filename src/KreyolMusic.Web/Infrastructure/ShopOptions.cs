@@ -4,5 +4,6 @@ namespace KreyolMusic.Web.Infrastructure;
 public sealed class ShopOptions
 {
     public const string Section = "Shop";
-    public string Url { get; set; } = "https://kreyolmusic.com/store";
+    /// <summary>The Ecwid store shown on /{lang}/store (its public store id, as in Ecwid's embed code).</summary>
+    public long EcwidStoreId { get; set; } = 110307012;
 }

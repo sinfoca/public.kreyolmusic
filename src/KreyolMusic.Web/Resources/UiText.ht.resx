@@ -2017,4 +2017,22 @@
   <data name="music.onAlbum" xml:space="preserve">
     <value>sou {0}</value>
   </data>
+  <data name="nav.store" xml:space="preserve">
+    <value>Boutik</value>
+  </data>
+  <data name="store.title" xml:space="preserve">
+    <value>Boutik Kreyol Music</value>
+  </data>
+  <data name="store.lead" xml:space="preserve">
+    <value>Kaskèt, rad ak mizik Kreyol Music. Mete mòd la, pote kilti a.</value>
+  </data>
+  <data name="store.loading" xml:space="preserve">
+    <value>N ap chaje boutik la…</value>
+  </data>
+  <data name="store.error" xml:space="preserve">
+    <value>Boutik la pa t ka chaje. Verifye koneksyon ou epi eseye ankò.</value>
+  </data>
+  <data name="store.noscript" xml:space="preserve">
+    <value>Boutik la bezwen JavaScript. Aktive l pou achte.</value>
+  </data>
 </root>

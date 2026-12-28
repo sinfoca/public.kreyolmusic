@@ -132,7 +132,7 @@ public sealed class CulturePageTests : IAsyncLifetime
         Assert.Contains("aria-roledescription=\"slide\"", html);
         Assert.Contains("/js/slider.js", html);
         // The four cards: the merch store, the radio app, the marketplace, sign in or join.
-        Assert.Contains("<a class=\"home-card card-store\" href=\"https://kreyolmusic.com/store\">", html);
+        Assert.Contains("<a class=\"home-card card-store\" href=\"/en/store\">", html);
         Assert.Contains("https://apps.apple.com/ca/app/kreyol-music/id6754980291", html);
         Assert.Contains("https://play.google.com/store/apps/details?id=com.kreyolmusic.radio", html);
         Assert.Contains("<a class=\"home-card card-market\" href=\"/en/marketplace\">", html);
