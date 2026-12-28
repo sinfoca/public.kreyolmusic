@@ -80,6 +80,8 @@ public static class SiteUrls
         string.IsNullOrWhiteSpace(query) ? $"/{lang}/search" : $"/{lang}/search?q={Uri.EscapeDataString(query)}";
 
     public static string Community(string lang) => $"/{lang}/community";
+    /// <summary>The Kreyol Music online store (Ecwid).</summary>
+    public static string Shop(string lang) => $"/{lang}/store";
     public static string Thread(string lang, long threadId, string slug) => $"/{lang}/community/{threadId}/{slug}";
 
     /// <summary>Where comment and reaction forms post to (a news article, event or thread).</summary>

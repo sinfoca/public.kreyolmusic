@@ -2017,4 +2017,22 @@
   <data name="music.onAlbum" xml:space="preserve">
     <value>{0} 収録</value>
   </data>
+  <data name="nav.store" xml:space="preserve">
+    <value>ストア</value>
+  </data>
+  <data name="store.title" xml:space="preserve">
+    <value>Kreyol Music ストア</value>
+  </data>
+  <data name="store.lead" xml:space="preserve">
+    <value>Kreyol Music のキャップ、アパレル、音楽。トレンドをまとい、文化を伝えよう。</value>
+  </data>
+  <data name="store.loading" xml:space="preserve">
+    <value>ストアを読み込んでいます…</value>
+  </data>
+  <data name="store.error" xml:space="preserve">
+    <value>ストアを読み込めませんでした。接続を確認してもう一度お試しください。</value>
+  </data>
+  <data name="store.noscript" xml:space="preserve">
+    <value>ストアには JavaScript が必要です。有効にしてください。</value>
+  </data>
 </root>

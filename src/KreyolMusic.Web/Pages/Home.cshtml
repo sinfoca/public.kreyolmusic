@@ -2,7 +2,6 @@
 @model HomeModel
 @inject StorageOptions Storage
 @inject KreyolMusic.Core.Radio.RadioOptions Radio
-@inject ShopOptions Shop
 @{
     var lang = Model.Lang;
     var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
@@ -79,7 +78,7 @@
                 }
             </span>
         </nav>
-        <a class="home-card card-store" href="@Shop.Url">
+        <a class="home-card card-store" href="@SiteUrls.Shop(lang)">
             <span class="card-text">
                 <strong>@Model.T("home.store") →</strong>
                 <span>@Model.T("home.storeText")</span>
