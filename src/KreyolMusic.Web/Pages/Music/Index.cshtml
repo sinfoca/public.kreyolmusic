@@ -7,6 +7,9 @@
 <section class="music">
     <h1 class="page-title">@Model.T("music.title")</h1>
     <p class="lead">@Model.T("music.lead")</p>
+    <partial name="_MusicSearch" model="Model.Search" />
+    @if (!Model.Search.Active)
+    {
 
     @if (Model.Featured.Count > 0)
     {
@@ -34,4 +37,5 @@
 
     <h2>@Model.T("music.latest")</h2>
     <partial name="_ReleaseGrid" model="(Model.Latest, lang)" />
+    }
 </section>

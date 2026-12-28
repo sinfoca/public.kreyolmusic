@@ -142,6 +142,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "005_show_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "006_contributor_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "007_culture_functions.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "008_music_search_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "001_fans_schema.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "002_social.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "003_functions.sql")),

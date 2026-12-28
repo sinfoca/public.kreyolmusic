@@ -1990,4 +1990,31 @@
   <data name="home.involved.talkText" xml:space="preserve">
     <value>Comparte, pregunta y conoce a la comunidad.</value>
   </data>
+  <data name="music.search" xml:space="preserve">
+    <value>Buscar canciones, álbumes y artistas</value>
+  </data>
+  <data name="music.searchLabel" xml:space="preserve">
+    <value>Buscar canciones y álbumes de {0}</value>
+  </data>
+  <data name="music.searchButton" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="music.clear" xml:space="preserve">
+    <value>Borrar búsqueda</value>
+  </data>
+  <data name="music.results" xml:space="preserve">
+    <value>Resultados para «{0}»</value>
+  </data>
+  <data name="music.noResults" xml:space="preserve">
+    <value>No se encontró nada para «{0}». Prueba otra ortografía o el nombre de un artista.</value>
+  </data>
+  <data name="music.trackResults" xml:space="preserve">
+    <value>Canciones</value>
+  </data>
+  <data name="music.albumResults" xml:space="preserve">
+    <value>Álbumes</value>
+  </data>
+  <data name="music.onAlbum" xml:space="preserve">
+    <value>en {0}</value>
+  </data>
 </root>

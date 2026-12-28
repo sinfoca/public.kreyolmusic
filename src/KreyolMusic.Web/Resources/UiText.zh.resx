@@ -1990,4 +1990,31 @@
   <data name="home.involved.talkText" xml:space="preserve">
     <value>分享消息、提出问题、结识社区。</value>
   </data>
+  <data name="music.search" xml:space="preserve">
+    <value>搜索歌曲、专辑和艺术家</value>
+  </data>
+  <data name="music.searchLabel" xml:space="preserve">
+    <value>搜索 {0} 的歌曲和专辑</value>
+  </data>
+  <data name="music.searchButton" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="music.clear" xml:space="preserve">
+    <value>清除搜索</value>
+  </data>
+  <data name="music.results" xml:space="preserve">
+    <value>“{0}”的搜索结果</value>
+  </data>
+  <data name="music.noResults" xml:space="preserve">
+    <value>未找到“{0}”。请尝试其他拼写或艺术家名字。</value>
+  </data>
+  <data name="music.trackResults" xml:space="preserve">
+    <value>歌曲</value>
+  </data>
+  <data name="music.albumResults" xml:space="preserve">
+    <value>专辑</value>
+  </data>
+  <data name="music.onAlbum" xml:space="preserve">
+    <value>收录于 {0}</value>
+  </data>
 </root>
