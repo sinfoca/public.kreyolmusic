@@ -135,6 +135,14 @@ activity log. Five wrong passwords lock an email for 15 minutes. Every sign-in a
 `fans.admin_log`. The role and access are read again on every page, so removing someone applies at once.
 Music, artists, events and news still link to the current admin for now.
 
+## Business directory (/{lang}/marketplace)
+
+A business picks one or more ways to buy (`fans.store.ways`: in person, online shop, mobile app, booking, chat,
+delivery, video call, quote) and one of them for its main button, so an app or an online shop needs no address.
+`?way=` filters the directory. A country also finds the online shops, apps and video-call services that serve it.
+Listing is free for now: an approved business stays listed (`database/fans/021_ways_to_buy.sql`). The older free
+period and monthly price are still stored but not used or shown.
+
 ## Fan sign-in, how it works
 
 No Supabase Auth is used. Everything lives in the `fans` schema (`database/fans/001_fans_schema.sql`).

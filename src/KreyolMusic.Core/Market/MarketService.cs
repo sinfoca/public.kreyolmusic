@@ -17,14 +17,29 @@ public sealed record BusinessForm(int SiteId, int CategoryId, int? SubcategoryId
     public GeoPoint? Pin { get; init; }
     /// <summary>True when the owner placed or moved the pin themselves; otherwise it is found from the address.</summary>
     public bool PinMoved { get; init; }
+    /// <summary>The ways to buy that were ticked, and the one the main button is for.</summary>
+    public IReadOnlyList<string> Ways { get; init; } = [];
+    public string? MainWay { get; init; }
+    public string? VisitMode { get; init; }
+    public bool Worldwide { get; init; } = true;
+    /// <summary>The countries it serves at a distance, when not worldwide.</summary>
+    public IReadOnlyList<string> Serves { get; init; } = [];
+    public string? AppStoreUrl { get; init; }
+    public string? GooglePlayUrl { get; init; }
+    public string? DeliveryUrl { get; init; }
+    public string? DeliveryUrl2 { get; init; }
+    public string? RemoteUrl { get; init; }
+    public string? InstagramUrl { get; init; }
+    public string? FacebookUrl { get; init; }
 }
 
 /// <summary>Store owners' and admins' actions on the marketplace, with the checks they need.</summary>
 public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeProvider time, IGeocoder geocoder)
 {
     /// <summary>Creates a business (storeId null) or saves one the member owns. A new business waits for
-    /// approval. Field names the first bad input: category, name, country, url, booking, menu, phone,
-    /// whatsapp, email, contact (none given), video, logo. Contact details the category doesn't use are dropped.</summary>
+    /// approval. Field names the first bad input: category, name, ways (none picked), country, url, appstore,
+    /// googleplay, booking, delivery, remote, social, menu, phone, whatsapp, email, way.{way} (nothing a customer
+    /// can use for that way), serves, video, logo. Details the picked ways don't use are dropped.</summary>
     public async Task<StoreSaveResult> SaveAsync(Guid memberId, long? storeId, BusinessForm f, CancellationToken ct = default)
     {
         var member = await fans.GetMemberByIdAsync(memberId, ct);
@@ -38,37 +53,51 @@ public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeP
         int? subcategoryId = f.SubcategoryId is { } sid && sid > 0 ? sid : null;
         if (subcategoryId is { } sub && category.Subcategories.All(x => x.SubcategoryId != sub)) return Bad("category");
         if (StoreRules.CleanName(f.Name) is not { } cleanName) return Bad("name");
-        if (StoreRules.CleanCountry(f.CountryCode) is not { } country) return Bad("country");
 
-        string? website = null, booking = null, menu = null, phone = null, whatsapp = null, email = null, address = null;
-        foreach (var field in category.Fields)
+        // How customers buy: the picked ways decide which details are kept and which are needed.
+        var ways = BusinessWay.All.Where(w => f.Ways.Contains(w)).ToArray();
+        if (ways.Length == 0) return Bad("ways");
+        var visitMode = !ways.Contains(BusinessWay.Visit) ? null
+            : f.VisitMode is { } m && VisitMode.All.Contains(m) ? m : VisitMode.Place;
+        var country = StoreRules.CleanCountry(f.CountryCode);
+        if (country is null && BusinessWay.NeedsCountry(ways)) return Bad("country");
+
+        // A detail kept for these ways ("": not given); false when what was typed can't be used.
+        var kept = new Dictionary<string, string>();
+        bool Keep(string field, string? typed, Func<string?, string?> clean, params string[] forWays)
         {
-            switch (field)
-            {
-                case BusinessField.Website when Has(f.ShopUrl):
-                    if ((website = StoreRules.CleanShopUrl(f.ShopUrl)) is null) return Bad("url");
-                    break;
-                case BusinessField.Booking when Has(f.BookingUrl):
-                    if ((booking = StoreRules.CleanShopUrl(f.BookingUrl)) is null) return Bad("booking");
-                    break;
-                case BusinessField.Menu when Has(f.MenuUrl):
-                    if ((menu = StoreRules.CleanShopUrl(f.MenuUrl)) is null) return Bad("menu");
-                    break;
-                case BusinessField.Phone when Has(f.Phone):
-                    if ((phone = StoreRules.CleanPhone(f.Phone)) is null) return Bad("phone");
-                    break;
-                case BusinessField.Whatsapp when Has(f.Whatsapp):
-                    if ((whatsapp = StoreRules.CleanPhone(f.Whatsapp)) is null) return Bad("whatsapp");
-                    break;
-                case BusinessField.Email when Has(f.Email):
-                    if ((email = StoreRules.CleanEmail(f.Email)) is null) return Bad("email");
-                    break;
-                case BusinessField.Address:
-                    address = StoreRules.CleanAddress(f.Address);
-                    break;
-            }
+            if (!Has(typed) || (forWays.Length > 0 && !forWays.Any(ways.Contains))) return true;
+            if (clean(typed) is not { } value) return false;
+            kept[field] = value;
+            return true;
         }
-        if (new[] { website, booking, menu, phone, whatsapp, email, address }.All(v => v is null)) return Bad("contact");
+        if (!Keep(BusinessField.Website, f.ShopUrl, StoreRules.CleanShopUrl)) return Bad("url");
+        if (!Keep(BusinessField.AppStore, f.AppStoreUrl, StoreRules.CleanAppStore, BusinessWay.App)) return Bad("appstore");
+        if (!Keep(BusinessField.GooglePlay, f.GooglePlayUrl, StoreRules.CleanGooglePlay, BusinessWay.App)) return Bad("googleplay");
+        if (!Keep(BusinessField.Booking, f.BookingUrl, StoreRules.CleanShopUrl, BusinessWay.Book)) return Bad("booking");
+        if (!Keep(BusinessField.Delivery, f.DeliveryUrl, StoreRules.CleanShopUrl, BusinessWay.Delivery)) return Bad("delivery");
+        if (!Keep(BusinessField.Delivery2, f.DeliveryUrl2, StoreRules.CleanShopUrl, BusinessWay.Delivery)) return Bad("delivery");
+        if (!Keep(BusinessField.Remote, f.RemoteUrl, StoreRules.CleanShopUrl, BusinessWay.Remote)) return Bad("remote");
+        if (!Keep(BusinessField.Instagram, f.InstagramUrl, StoreRules.CleanInstagram, BusinessWay.Chat)) return Bad("social");
+        if (!Keep(BusinessField.Facebook, f.FacebookUrl, StoreRules.CleanFacebook, BusinessWay.Chat)) return Bad("social");
+        if (category.Uses(BusinessField.Menu) && !Keep(BusinessField.Menu, f.MenuUrl, StoreRules.CleanShopUrl)) return Bad("menu");
+        if (!Keep(BusinessField.Phone, f.Phone, StoreRules.CleanPhone)) return Bad("phone");
+        if (!Keep(BusinessField.Whatsapp, f.Whatsapp, StoreRules.CleanPhone)) return Bad("whatsapp");
+        if (!Keep(BusinessField.Email, f.Email, StoreRules.CleanEmail)) return Bad("email");
+        var hasPlace = BusinessWay.HasPlace(ways, visitMode);
+        var address = hasPlace ? StoreRules.CleanAddress(f.Address) : null;
+        var city = StoreRules.CleanCity(f.City);
+        if (hasPlace && (address ?? city) is { } place) kept[BusinessField.Address] = place;
+
+        // Every picked way needs something a customer can use.
+        foreach (var way in ways)
+            if (!BusinessWay.Fields(way, visitMode).Any(kept.ContainsKey)) return Bad("way." + way);
+
+        var distance = ways.Any(BusinessWay.IsDistance);
+        var serves = f.Serves.Select(StoreRules.CleanCountry).OfType<string>().Distinct().Order(StringComparer.Ordinal).ToArray();
+        if (distance && !f.Worldwide && serves.Length == 0) return Bad("serves");
+        var worldwide = !distance || f.Worldwide;
+        string? Kept(string field) => kept.GetValueOrDefault(field);
 
         string? video = null;
         if (!string.IsNullOrWhiteSpace(f.VideoUrl) && (video = StoreRules.CleanVideo(f.VideoUrl)) is null) return Bad("video");
@@ -83,11 +112,16 @@ public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeP
         else logo = null;
 
         var input = new StoreInput(Math.Max(f.SiteId, 0), cleanName, StoreRules.CleanTagline(f.Tagline),
-            StoreRules.CleanDescription(f.Description), website, logo, logoType, f.RemoveLogo && logo is null)
+            StoreRules.CleanDescription(f.Description), Kept(BusinessField.Website), logo, logoType, f.RemoveLogo && logo is null)
         {
             CategoryId = category.CategoryId, SubcategoryId = subcategoryId, CountryCode = country,
-            City = StoreRules.CleanCity(f.City), Address = address, Phone = phone, Whatsapp = whatsapp, Email = email,
-            BookingUrl = booking, MenuUrl = menu, VideoUrl = video,
+            City = city, Address = address, Phone = Kept(BusinessField.Phone), Whatsapp = Kept(BusinessField.Whatsapp),
+            Email = Kept(BusinessField.Email), BookingUrl = Kept(BusinessField.Booking), MenuUrl = Kept(BusinessField.Menu),
+            VideoUrl = video, AppStoreUrl = Kept(BusinessField.AppStore), GooglePlayUrl = Kept(BusinessField.GooglePlay),
+            DeliveryUrl = Kept(BusinessField.Delivery), DeliveryUrl2 = Kept(BusinessField.Delivery2),
+            RemoteUrl = Kept(BusinessField.Remote), InstagramUrl = Kept(BusinessField.Instagram),
+            FacebookUrl = Kept(BusinessField.Facebook), Ways = ways, VisitMode = visitMode, Worldwide = worldwide,
+            MainWay = f.MainWay is { } main && ways.Contains(main) ? main : ways[0], Serves = worldwide ? [] : serves,
         };
         var before = storeId is { } existingId ? await stores.GetAsync(existingId, now, ct) : null;
         var id = await stores.SaveAsync(storeId, memberId, input, now, ct);
@@ -102,10 +136,16 @@ public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeP
     }
 
     /// <summary>The owner's own pin wins. Otherwise the pin is found from the address when the business is new,
-    /// has no pin yet or its location changed; if it can't be found, a changed location clears the old pin.</summary>
+    /// has no pin yet or its location changed; if it can't be found, a changed location clears the old pin.
+    /// A business customers can't go to (an app, an online shop, one that travels to them) has no pin.</summary>
     private async Task PlacePinAsync(long storeId, Guid memberId, BusinessForm f, StoreInput input, Store? before,
         CancellationToken ct)
     {
+        if (!BusinessWay.HasPlace(input.Ways, input.VisitMode))
+        {
+            if (before is not null) await stores.SetLocationAsync(storeId, memberId, null, ct);
+            return;
+        }
         if (f.PinMoved && f.Pin is { } pin)
         {
             await stores.SetLocationAsync(storeId, memberId, pin, ct);

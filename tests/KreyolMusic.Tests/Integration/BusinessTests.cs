@@ -22,14 +22,14 @@ public sealed class BusinessTests : IAsyncLifetime
     public async Task DisposeAsync() => await _factory.DisposeAsync();
 
     private Task<HttpResponseMessage> Save(Dictionary<string, string> form, long? id = null) =>
-        _owner.SubmitMultipartAsync(id is null ? "/en/account/stores/edit" : $"/en/account/stores/edit/{id}", form);
+        _owner.SubmitBusinessAsync(id is null ? "/en/account/stores/edit" : $"/en/account/stores/edit/{id}", form);
 
     private static Dictionary<string, string> Restaurant(string name = "Lakay Restaurant") => new()
     {
         ["CategoryId"] = "2", ["SubcategoryId"] = "201", ["Name"] = name, ["CountryCode"] = "CA", ["City"] = "Montréal",
         ["Address"] = "123 rue Saint-Denis", ["Phone"] = "+1 (514) 555-0199", ["Whatsapp"] = "+1 514 555 0199",
         ["MenuUrl"] = "lakay.example.com/menu", ["ShopUrl"] = "", ["SiteId"] = "0", ["Tagline"] = "Haitian griot and pikliz",
-        ["Email"] = "ignored@example.com", // food & drink doesn't use email: dropped
+        ["Email"] = "lakay@example.com", ["Ways"] = "visit chat", ["MainWay"] = "visit",
     };
 
     private async Task Approve(long id) =>
@@ -44,12 +44,12 @@ public sealed class BusinessTests : IAsyncLifetime
     }
 
     [DbFact]
-    public async Task A_restaurant_gets_the_buttons_its_category_uses()
+    public async Task A_restaurant_gets_the_buttons_of_its_ways_to_buy()
     {
         Assert.Equal("/en/account/stores", (await Save(Restaurant())).Location());
         Assert.Equal("+15145550199", await Fans.ScalarAsync("select phone from fans.store"));
         Assert.Equal("https://lakay.example.com/menu", await Fans.ScalarAsync("select menu_url from fans.store"));
-        Assert.Equal(DBNull.Value, await Fans.ScalarAsync("select email from fans.store"));
+        Assert.Equal("lakay@example.com", await Fans.ScalarAsync("select email from fans.store"));
         Assert.Contains("Food &amp; drink › Restaurants", await Html(_owner, "/en/account/stores"));
         await Approve(1);
 
@@ -61,13 +61,13 @@ public sealed class BusinessTests : IAsyncLifetime
         Assert.Contains("href=\"/en/marketplace/1/go/menu\"", page);
         Assert.Contains("See the menu", page);
         Assert.DoesNotContain("/go/website", page);
-        Assert.DoesNotContain("mailto:", page);
+        Assert.Contains("mailto:lakay@example.com", page);
         Assert.Contains("href=\"/en/marketplace/food-drink/restaurants\"", page);
 
         Assert.Equal("https://wa.me/15145550199", (await _anon.GetAsync("/en/marketplace/1/go/whatsapp")).Location());
         Assert.StartsWith("https://www.google.com/maps/search/?api=1&query=123%20rue%20Saint-Denis",
             (await _anon.GetAsync("/en/marketplace/1/go/address")).Location());
-        Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/en/marketplace/1/go/email")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/en/marketplace/1/go/booking")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/en/marketplace/1/go/nope")).StatusCode);
         Assert.Equal(2L, await Fans.ScalarAsync("select count(*) from fans.store_click"));
         Assert.Equal("whatsapp", await Fans.ScalarAsync("select action from fans.store_click order by click_id limit 1"));
@@ -80,7 +80,7 @@ public sealed class BusinessTests : IAsyncLifetime
         await Save(new()
         {
             ["CategoryId"] = "5", ["SubcategoryId"] = "501", ["Name"] = "Hotel Jacmelien", ["CountryCode"] = "HT",
-            ["City"] = "Jacmel", ["BookingUrl"] = "https://book.example.com/jacmelien", ["SiteId"] = "1",
+            ["City"] = "Jacmel", ["BookingUrl"] = "https://book.example.com/jacmelien", ["SiteId"] = "1", ["Ways"] = "book",
         });
         await Approve(1);
         await Approve(2);
@@ -124,8 +124,18 @@ public sealed class BusinessTests : IAsyncLifetime
         Assert.Contains("choose a category", await (await Save(f)).Content.ReadAsStringAsync());
         f = Restaurant(); f["Phone"] = "call me";
         Assert.Contains("country code", await (await Save(f)).Content.ReadAsStringAsync());
-        f = new() { ["CategoryId"] = "3", ["Name"] = "Silent DJ", ["CountryCode"] = "US", ["Address"] = "Somewhere" };
+        f = new() { ["CategoryId"] = "3", ["Name"] = "Silent DJ", ["CountryCode"] = "US" };
         Assert.Contains("at least one way", await (await Save(f)).Content.ReadAsStringAsync());
+        // Every ticked way needs something a customer can use.
+        foreach (var (way, says) in new[] { ("visit", "address or city"), ("online", "link to your shop"), ("app", "App Store or Google Play link"),
+                     ("book", "booking link or a phone"), ("chat", "WhatsApp number"), ("delivery", "delivery link or a phone"),
+                     ("remote", "link to book a call"), ("quote", "email address or a phone") })
+        {
+            f["Ways"] = way;
+            Assert.Contains(says, WebUtility.HtmlDecode(await (await Save(f)).Content.ReadAsStringAsync()).Split("role=\"alert\">")[1].Split("</p>")[0]);
+        }
+        f["Ways"] = "app"; f["AppStoreUrl"] = "https://evil.example.com/app";
+        Assert.Contains("apps.apple.com", (await (await Save(f)).Content.ReadAsStringAsync()).Split("role=\"alert\">")[1].Split("</p>")[0]);
         Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.store"));
     }
 
@@ -136,10 +146,13 @@ public sealed class BusinessTests : IAsyncLifetime
         await Save(Restaurant("In Canada"));
         var f = Restaurant("In Haiti"); f["CountryCode"] = "HT";
         await Save(f);
-        f = Restaurant("A shop"); f["CategoryId"] = "1"; f["SubcategoryId"] = ""; f["ShopUrl"] = "https://shop.example.com";
+        f = Restaurant("A shop"); f["CategoryId"] = "1"; f["SubcategoryId"] = ""; f["ShopUrl"] = "https://shop.example.com"; f["Ways"] = "online visit";
         await Save(f);
         Assert.Equal("2000,1000,3000", await Fans.ScalarAsync("select string_agg(monthly_price_cents::text, ',' order by store_id) from fans.store"));
-        Assert.Contains("$10 a month after the free months", await Html(_owner, "/en/account/stores"));
+        // Kept for later; listing is free for now, so owners are shown no price.
+        var mine = await Html(_owner, "/en/account/stores");
+        Assert.Contains("Listing your business is free.", mine);
+        Assert.DoesNotContain("a month", mine);
     }
 
     private static readonly byte[] Png = Convert.FromBase64String(
@@ -148,8 +161,8 @@ public sealed class BusinessTests : IAsyncLifetime
     [DbFact]
     public async Task Owners_add_and_remove_gallery_photos()
     {
-        var r = await _owner.SubmitMultipartAsync("/en/account/stores/edit", Restaurant(),
-            [("Photos", "a.png", Png), ("Photos", "b.png", Png)]);
+        var r = await _owner.SubmitBusinessAsync("/en/account/stores/edit", Restaurant(),
+            ("Photos", "a.png", Png), ("Photos", "b.png", Png));
         Assert.Equal("/en/account/stores", r.Location());
         Assert.Equal(2L, await Fans.ScalarAsync("select count(*) from fans.store_photo"));
 
@@ -164,15 +177,15 @@ public sealed class BusinessTests : IAsyncLifetime
         Assert.Equal("image/png", img.Content.Headers.ContentType?.MediaType);
 
         // Remove one, refuse a file that isn't an image.
-        r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", Restaurant(), [], [("RemovePhotos", "1")]);
+        r = await _owner.SubmitBusinessAsync("/en/account/stores/edit/1", new(Restaurant()) { ["RemovePhotos"] = "1" });
         Assert.Equal("/en/account/stores", r.Location());
         Assert.Equal(1L, await Fans.ScalarAsync("select count(*) from fans.store_photo"));
-        r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", Restaurant(), [("Photos", "x.svg", "<svg/>"u8.ToArray())]);
+        r = await _owner.SubmitBusinessAsync("/en/account/stores/edit/1", Restaurant(), ("Photos", "x.svg", "<svg/>"u8.ToArray()));
         Assert.Contains("PNG, JPEG or WebP image of 1 MB", await r.Content.ReadAsStringAsync());
 
         // Ten at most.
         var many = Enumerable.Range(0, 10).Select(i => ("Photos", $"{i}.png", Png)).ToArray();
-        r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", Restaurant(), many);
+        r = await _owner.SubmitBusinessAsync("/en/account/stores/edit/1", Restaurant(), many);
         Assert.Contains("up to 10 photos", await r.Content.ReadAsStringAsync());
         Assert.Equal(1L, await Fans.ScalarAsync("select count(*) from fans.store_photo"));
     }
@@ -310,7 +323,7 @@ public sealed class BusinessTests : IAsyncLifetime
         Assert.Equal(45.5, await Fans.ScalarAsync("select latitude from fans.store"));
         // Works whatever the page language (decimal point, not comma).
         var fr = new Dictionary<string, string>(f) { ["Latitude"] = "45.25" };
-        await _owner.SubmitMultipartAsync("/fr/account/stores/edit/1", fr);
+        await _owner.SubmitBusinessAsync("/fr/account/stores/edit/1", fr);
         Assert.Equal(45.25, await Fans.ScalarAsync("select latitude from fans.store"));
     }
 }

@@ -372,20 +372,6 @@
                     }
                 </ul>
             </section>
-            <section class="dash-panel">
-                <h3>Free trials ending</h3>
-                <p class="dash-note">Listed businesses whose trial ends in the next @IndexModel.TrialDays days and who haven't paid yet.</p>
-                @if (Model.Trials.Count == 0) { <p class="admin-empty">None in the next @IndexModel.TrialDays days.</p> }
-                <ul class="dash-list">
-                    @foreach (var t in Model.Trials.Take(IndexModel.ListSize))
-                    {
-                        <li>
-                            <a href="/admin/business?status=active">@t.Name</a>
-                            <span class="meta">Ends @t.TrialEndsAt.ToString("d MMM") · @(t.City is null ? "" : t.City + " · ")@t.OwnerEmail</span>
-                        </li>
-                    }
-                </ul>
-            </section>
         </div>
     </section>
 }

@@ -6,15 +6,16 @@ using static KreyolMusic.Core.Data.DbFunction;
 
 namespace KreyolMusic.Core.Market;
 
-/// <summary>IStoreRepository over the fans.fn_public_market_* functions (database/fans/004_market.sql, 006_business.sql).</summary>
+/// <summary>IStoreRepository over the fans.fn_public_market_* functions (database/fans/004_market.sql, 006_business.sql,
+/// 021_ways_to_buy.sql).</summary>
 public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepository
 {
     public async Task<StorePage> SearchAsync(BusinessQuery q, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = Call(db, "fans.fn_public_market_business_search_city", P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
+        await using var cmd = Call(db, "fans.fn_public_market_business_search_way", P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
             P("p_category_id", NpgsqlDbType.Integer, q.CategoryId), P("p_subcategory_id", NpgsqlDbType.Integer, q.SubcategoryId),
             P("p_country_code", NpgsqlDbType.Text, q.CountryCode), P("p_city", NpgsqlDbType.Text, q.City),
-            P("p_pattern", NewsTaxonomy.LikePattern(q.Search)),
+            P("p_way", NpgsqlDbType.Text, q.Way), P("p_pattern", NewsTaxonomy.LikePattern(q.Search)),
             P("p_now", now), P("p_limit", q.Limit), P("p_offset", q.Offset));
         var (items, total) = await CardsAsync(cmd, ct);
         return new StorePage(items, total);
@@ -48,10 +49,10 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
 
     public async Task<IReadOnlyList<BusinessPin>> MapAsync(BusinessQuery q, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = Call(db, "fans.fn_public_market_business_map", P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
+        await using var cmd = Call(db, "fans.fn_public_market_business_map_way", P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
             P("p_category_id", NpgsqlDbType.Integer, q.CategoryId), P("p_subcategory_id", NpgsqlDbType.Integer, q.SubcategoryId),
             P("p_country_code", NpgsqlDbType.Text, q.CountryCode), P("p_city", NpgsqlDbType.Text, q.City),
-            P("p_pattern", NewsTaxonomy.LikePattern(q.Search)), P("p_now", now));
+            P("p_way", NpgsqlDbType.Text, q.Way), P("p_pattern", NewsTaxonomy.LikePattern(q.Search)), P("p_now", now));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<BusinessPin>();
         while (await r.ReadAsync(ct))
@@ -76,13 +77,13 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
 
     public async Task<Store?> GetAsync(long storeId, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = Call(db, "fans.fn_public_market_business_item", P("p_store_id", storeId), P("p_now", now));
+        await using var cmd = Call(db, "fans.fn_public_market_business_detail", P("p_store_id", storeId), P("p_now", now));
         return (await StoresAsync(cmd, ct)).FirstOrDefault();
     }
 
     public async Task<IReadOnlyList<Store>> MineAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = Call(db, "fans.fn_public_market_business_mine", P("p_member_id", memberId), P("p_now", now));
+        await using var cmd = Call(db, "fans.fn_public_market_business_mine_detail", P("p_member_id", memberId), P("p_now", now));
         return await StoresAsync(cmd, ct);
     }
 
@@ -116,7 +117,7 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
 
     public async Task<long?> SaveAsync(long? storeId, Guid memberId, StoreInput i, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = Call(db, "fans.fn_public_market_business_save", P("p_store_id", NpgsqlDbType.Bigint, storeId),
+        await using var cmd = Call(db, "fans.fn_public_market_business_save_ways", P("p_store_id", NpgsqlDbType.Bigint, storeId),
             P("p_member_id", memberId), P("p_site_id", i.SiteId), P("p_category_id", i.CategoryId),
             P("p_subcategory_id", NpgsqlDbType.Integer, i.SubcategoryId), P("p_name", i.Name),
             P("p_tagline", NpgsqlDbType.Text, i.Tagline), P("p_description", NpgsqlDbType.Text, i.Description),
@@ -126,13 +127,19 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
             P("p_email", NpgsqlDbType.Text, i.Email), P("p_booking_url", NpgsqlDbType.Text, i.BookingUrl),
             P("p_menu_url", NpgsqlDbType.Text, i.MenuUrl), P("p_video_url", NpgsqlDbType.Text, i.VideoUrl),
             P("p_logo", NpgsqlDbType.Bytea, i.Logo), P("p_logo_type", NpgsqlDbType.Text, i.LogoType),
-            P("p_remove_logo", i.RemoveLogo), P("p_now", now));
+            P("p_remove_logo", i.RemoveLogo), P("p_ways", NpgsqlDbType.Array | NpgsqlDbType.Text, i.Ways.ToArray()), P("p_main_way", i.MainWay),
+            P("p_visit_mode", NpgsqlDbType.Text, i.VisitMode), P("p_worldwide", i.Worldwide),
+            P("p_serves", NpgsqlDbType.Array | NpgsqlDbType.Text, i.Serves.ToArray()),
+            P("p_app_store_url", NpgsqlDbType.Text, i.AppStoreUrl), P("p_google_play_url", NpgsqlDbType.Text, i.GooglePlayUrl),
+            P("p_delivery_url", NpgsqlDbType.Text, i.DeliveryUrl), P("p_delivery_url2", NpgsqlDbType.Text, i.DeliveryUrl2),
+            P("p_remote_url", NpgsqlDbType.Text, i.RemoteUrl), P("p_instagram_url", NpgsqlDbType.Text, i.InstagramUrl),
+            P("p_facebook_url", NpgsqlDbType.Text, i.FacebookUrl), P("p_now", now));
         return await cmd.ExecuteScalarAsync(ct) is long id ? id : null;
     }
 
     public async Task<string?> GoAsync(long storeId, string field, string lang, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = Call(db, "fans.fn_public_market_business_go", P("p_store_id", storeId), P("p_action", field),
+        await using var cmd = Call(db, "fans.fn_public_market_business_open", P("p_store_id", storeId), P("p_action", field),
             P("p_lang", lang), P("p_now", now));
         return await cmd.ExecuteScalarAsync(ct) as string;
     }
@@ -196,8 +203,16 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
         await using var r = await cmd.ExecuteReaderAsync(ct);
         while (await r.ReadAsync(ct))
         {
-            list.Add(new StoreCard(r.GetInt64(0), r.GetInt32(1), r.GetString(2), Str(r, 3), r.GetBoolean(4), r.GetFieldValue<DateTimeOffset>(5),
-                Int(r, 6), Int(r, 7), Str(r, 8), Str(r, 9)));
+            var card = new StoreCard(r.GetInt64(0), r.GetInt32(1), r.GetString(2), Str(r, 3), r.GetBoolean(4), r.GetFieldValue<DateTimeOffset>(5),
+                Int(r, 6), Int(r, 7), Str(r, 8), Str(r, 9));
+            // The partner banner's function doesn't return the ways to buy.
+            if (r.FieldCount > 11)
+                card = card with
+                {
+                    Ways = InOrder(r.GetFieldValue<string[]>(11)), MainWay = r.GetString(12), VisitMode = Str(r, 13),
+                    Worldwide = r.GetBoolean(14), Serves = r.GetFieldValue<string[]>(15), MainLink = Str(r, 16),
+                };
+            list.Add(card);
             total = r.GetInt64(10);
         }
         return (list, total);
@@ -218,9 +233,15 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
                 CategoryId = Int(r, 17), SubcategoryId = Int(r, 18), CountryCode = Str(r, 19), City = Str(r, 20),
                 Address = Str(r, 21), Phone = Str(r, 22), Whatsapp = Str(r, 23), Email = Str(r, 24),
                 BookingUrl = Str(r, 25), MenuUrl = Str(r, 26), VideoUrl = Str(r, 27),
+                Ways = InOrder(r.GetFieldValue<string[]>(28)), MainWay = r.GetString(29), VisitMode = Str(r, 30),
+                Worldwide = r.GetBoolean(31), Serves = r.GetFieldValue<string[]>(32), AppStoreUrl = Str(r, 33),
+                GooglePlayUrl = Str(r, 34), DeliveryUrl = Str(r, 35), DeliveryUrl2 = Str(r, 36), RemoteUrl = Str(r, 37),
+                InstagramUrl = Str(r, 38), FacebookUrl = Str(r, 39),
             });
         return list;
     }
+
+    private static IReadOnlyList<string> InOrder(string[] ways) => BusinessWay.All.Where(ways.Contains).ToArray();
 
     private static int? Int(NpgsqlDataReader r, int i) => r.IsDBNull(i) ? null : r.GetInt32(i);
 

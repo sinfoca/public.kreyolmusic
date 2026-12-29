@@ -4,8 +4,9 @@
 @{
     var s = Model.Store;
     var lang = Model.Lang;
-    var country = s.CountryCode is null ? null : Countries.Name(s.CountryCode, lang);
-    var where = string.Join(", ", new[] { s.City, country }.OfType<string>());
+    var where = BusinessText.Where(lang, s.City, s.CountryCode);
+    var place = BusinessText.Place(lang, s.Ways, s.VisitMode, s.City, s.CountryCode, s.Worldwide, s.Serves);
+    bool Opens(string f) => f is not (BusinessField.Phone or BusinessField.Email);
 }
 <article class="store-page">
     <p class="crumbs">
@@ -25,23 +26,54 @@
         <div>
             <p class="eyebrow">@(Model.Subcategory?.Name(lang) ?? Model.Category?.Name(lang) ?? Model.T("market.partner")) · @(Model.Culture?.Name ?? Model.T("market.allCultures"))</p>
             <h1 class="page-title">@s.Name</h1>
-            @if (where.Length > 0) { <p class="biz-where">@where</p> }
+            @if (place.Length > 0) { <p class="biz-where">@place</p> }
             @if (Model.Company is not null) { <p class="biz-company">@Model.T("market.listedBy", Model.Company)</p> }
             @if (s.Tagline is not null) { <p class="lead">@s.Tagline</p> }
         </div>
     </header>
-    @if (Model.Actions.Count > 0)
-    {
-        <p class="biz-actions">
-            @for (var i = 0; i < Model.Actions.Count; i++)
+    <p class="biz-main-action">
+        @if (Model.MainField is { } main)
+        {
+            <a class="button accent biz-main" href="@BusinessLinks.Href(lang, s, main)"
+               rel="@(Opens(main) ? "nofollow noopener" : null)" target="@(Opens(main) ? "_blank" : null)">@Model.T("market.do." + s.MainWay)@(Opens(main) ? " ↗" : "")</a>
+        }
+        else
+        {
+            <a class="button accent biz-main" href="#way-@s.MainWay">@Model.T("market.do." + s.MainWay)</a>
+        }
+    </p>
+    <section id="ways" class="biz-ways" aria-labelledby="biz-ways-title">
+        <h2 id="biz-ways-title">@Model.T("market.waysTitle")</h2>
+        <ul>
+            @foreach (var (way, fields) in Model.Ways)
             {
-                var f = Model.Actions[i];
-                var external = f is not (BusinessField.Phone or BusinessField.Email);
-                <a class="button@(i == 0 ? "" : " secondary") biz-@f" href="@BusinessLinks.Href(lang, s, f)"
-                   rel="@(external ? "nofollow noopener" : null)" target="@(external ? "_blank" : null)">@Model.T("market.action." + f)@(external ? " ↗" : "")</a>
+                <li id="way-@way">
+                    <span class="way-badge">@WayIcons.Svg(way)</span>
+                    <span class="way-what">
+                        <strong>@Model.T("market.way." + way)</strong>
+                        @if (Model.WayNote(way) is { } note) { <span>@note</span> }
+                    </span>
+                    <span class="way-go">
+                        @foreach (var f in fields)
+                        {
+                            <a class="button secondary biz-@f" href="@BusinessLinks.Href(lang, s, f)"
+                               rel="@(Opens(f) ? "nofollow noopener" : null)" target="@(Opens(f) ? "_blank" : null)">@(f == BusinessField.Website ? Model.T("market.do.online") : Model.T("market.action." + f))@(Opens(f) ? " ↗" : "")</a>
+                        }
+                    </span>
+                </li>
             }
-        </p>
-    }
+        </ul>
+        @if (Model.More.Count > 0)
+        {
+            <p class="biz-actions">
+                @foreach (var f in Model.More)
+                {
+                    <a class="button secondary biz-@f" href="@BusinessLinks.Href(lang, s, f)"
+                       rel="@(Opens(f) ? "nofollow noopener" : null)" target="@(Opens(f) ? "_blank" : null)">@Model.T("market.action." + f)@(Opens(f) ? " ↗" : "")</a>
+                }
+            </p>
+        }
+    </section>
     @foreach (var p in Model.Paragraphs)
     {
         <p>@p</p>
@@ -64,9 +96,9 @@
     @if (s.Address is not null || s.Phone is not null || s.Email is not null)
     {
         <dl class="facts biz-contact">
-            @if (s.Address is not null && Model.Actions.Contains(BusinessField.Address)) { <dt>@Model.T("market.address")</dt><dd>@s.Address@(where.Length > 0 ? ", " + where : "")</dd> }
-            @if (s.Phone is not null && Model.Actions.Contains(BusinessField.Phone)) { <dt>@Model.T("market.phone")</dt><dd><a href="tel:@s.Phone">@s.Phone</a></dd> }
-            @if (s.Email is not null && Model.Actions.Contains(BusinessField.Email)) { <dt>@Model.T("market.email")</dt><dd><a href="mailto:@s.Email">@s.Email</a></dd> }
+            @if (s.Address is not null) { <dt>@Model.T("market.address")</dt><dd>@s.Address@(where.Length > 0 ? ", " + where : "")</dd> }
+            @if (s.Phone is not null) { <dt>@Model.T("market.phone")</dt><dd><a href="tel:@s.Phone">@s.Phone</a></dd> }
+            @if (s.Email is not null) { <dt>@Model.T("market.email")</dt><dd><a href="mailto:@s.Email">@s.Email</a></dd> }
         </dl>
     }
 </article>

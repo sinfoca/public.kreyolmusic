@@ -100,14 +100,15 @@ public static class SiteUrls
         siteId is > 0 ? $"/{siteId}/{lang}/businesses" : $"/{lang}/marketplace";
 
     /// <summary>The directory for one category or subcategory: /{lang}/marketplace/{category}[/{subcategory}]
-    /// (/{siteId}/{lang}/businesses/… inside a culture), with optional country, city and words (?country=, ?city=, ?q=).</summary>
+    /// (/{siteId}/{lang}/businesses/… inside a culture), with optional country, city, way to buy and words (?country=, ?city=, ?way=, ?q=).</summary>
     public static string MarketCategory(string lang, string? category, string? subcategory = null, int? siteId = null,
-        string? country = null, string? search = null, string? city = null)
+        string? country = null, string? search = null, string? city = null, string? way = null)
     {
         var path = Marketplace(lang, siteId) + (category is null ? "" : $"/{category}" + (subcategory is null ? "" : $"/{subcategory}"));
         var q = new List<string>();
         if (!string.IsNullOrEmpty(country)) q.Add($"country={country}");
         if (!string.IsNullOrEmpty(country) && !string.IsNullOrWhiteSpace(city)) q.Add($"city={Uri.EscapeDataString(city.Trim())}");
+        if (!string.IsNullOrEmpty(way)) q.Add($"way={way}");
         if (!string.IsNullOrWhiteSpace(search)) q.Add($"q={Uri.EscapeDataString(search.Trim())}");
         return q.Count == 0 ? path : path + "?" + string.Join("&", q);
     }

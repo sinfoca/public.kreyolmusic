@@ -10,6 +10,17 @@
     <p class="lead">@Model.T("market.lead")</p>
     <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T("market.offer")</span></p>
 
+    <nav class="ways" aria-labelledby="ways-title">
+        <h2 id="ways-title">@Model.T("market.howBuy")</h2>
+        <div class="way-tiles">
+            <a href="@Model.Url(way: null)" aria-current="@(Model.Way is null ? "true" : null)">@WayIcons.Svg(WayIcons.Any) <span>@Model.T("market.anyWay")</span></a>
+            @foreach (var w in BusinessWay.All)
+            {
+                <a href="@Model.Url(way: w)" aria-current="@(Model.Way == w ? "true" : null)">@WayIcons.Svg(w) <span>@Model.T("market.way." + w)</span></a>
+            }
+        </div>
+    </nav>
+
     <form class="biz-search" method="get" action="@SiteUrls.Marketplace(lang, Model.Culture?.SiteId)" role="search">
         <label class="visually-hidden" for="biz-q">@Model.T("market.search")</label>
         <input id="biz-q" type="search" name="q" value="@Model.Search" placeholder="@Model.T("market.searchPlaceholder")" maxlength="100" />
@@ -40,6 +51,7 @@
                 }
             </select>
         }
+        @if (Model.Way is not null) { <input type="hidden" name="way" value="@Model.Way" /> }
         @if (Model.MapView) { <input type="hidden" name="view" value="map" /> }
         <button type="submit">@Model.T("market.searchButton")</button>
     </form>
@@ -87,20 +99,32 @@
     else
     {
         <p class="result-count">@(Model.Total == 1 ? Model.T("market.result") : Model.T("market.results", Model.Total))</p>
-        <ul class="store-grid">
+        <ul class="biz-cards">
             @foreach (var s in Model.Items)
             {
-                var where = string.Join(", ", new[] { s.City, s.CountryCode is null ? null : Countries.Name(s.CountryCode, lang) }.OfType<string>());
+                var own = SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"), Model.Culture?.SiteId);
+                var where = BusinessText.Place(lang, s.Ways, s.VisitMode, s.City, s.CountryCode, s.Worldwide, s.Serves);
                 <li>
-                    <a href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"), Model.Culture?.SiteId)">
-                        <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 96)" />
+                    <a class="biz-card" href="@own">
+                        <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 72)" />
                         <span class="who">
                             <strong>@s.Name</strong>
-                            <span class="store-culture">@(Model.SubcategoryName(s.SubcategoryId) ?? Model.CategoryName(s.CategoryId))</span>
+                            <span class="biz-kind">@(Model.SubcategoryName(s.SubcategoryId) ?? Model.CategoryName(s.CategoryId))</span>
                             @if (where.Length > 0) { <span class="biz-where">@where</span> }
-                            @if (s.Tagline is not null) { <span class="tagline">@s.Tagline</span> }
                         </span>
+                        @if (s.Tagline is not null) { <span class="tagline">@s.Tagline</span> }
                     </a>
+                    <ul class="way-list" aria-label="@Model.T("market.waysTitle")">
+                        @foreach (var w in s.Ways) { <li>@WayIcons.Svg(w) @Model.T("market.way." + w)</li> }
+                    </ul>
+                    @if (s.MainLink is { } field)
+                    {
+                        <a class="button biz-main" href="@SiteUrls.BusinessGo(lang, s.StoreId, field)" rel="nofollow noopener" target="_blank">@Model.T("market.do." + s.MainWay) ↗<span class="visually-hidden"> @s.Name</span></a>
+                    }
+                    else
+                    {
+                        <a class="button biz-main" href="@(own)#ways">@Model.T("market.do." + s.MainWay)<span class="visually-hidden"> @s.Name</span></a>
+                    }
                 </li>
             }
         </ul>

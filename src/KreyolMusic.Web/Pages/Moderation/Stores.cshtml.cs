@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Moderation;
 
-/// <summary>/{lang}/moderation/stores: approve new stores (which starts their 6 free months), or suspend them.</summary>
+/// <summary>/{lang}/moderation/stores: approve new stores, or suspend them.</summary>
 [Authorize]
 public sealed class StoresModel(IStoreRepository stores, MarketService market, SiteRegistry sites, CurrentFan current,
     TimeProvider time, BusinessCatalog catalog) : SitePageModel

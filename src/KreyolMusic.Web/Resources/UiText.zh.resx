@@ -1082,7 +1082,7 @@
     <comment>List your business</comment>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>前 6 个月免费，之后按月收费（通常为 30 美元）。</value>
+    <value>免费发布你的商家。</value>
     <comment>Free for 6 months, then a monthly fee (usually $30).</comment>
   </data>
   <data name="market.cultures" xml:space="preserve">
@@ -1104,10 +1104,6 @@
   <data name="market.notListed.pending" xml:space="preserve">
     <value>此商家正在等待审核，目前只有你和 Kreyol Music 团队可以看到。</value>
     <comment>This business is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
-  </data>
-  <data name="market.notListed.active" xml:space="preserve">
-    <value>此商家的免费期或付费期已结束，因此对公众隐藏。</value>
-    <comment>This business’s free period or paid time is over, so it is hidden from the public.</comment>
   </data>
   <data name="market.notListed.suspended" xml:space="preserve">
     <value>此商家已被暂停并对公众隐藏，请联系我们。</value>
@@ -1137,18 +1133,6 @@
     <value>已暂停</value>
     <comment>Suspended</comment>
   </data>
-  <data name="market.status.expired" xml:space="preserve">
-    <value>已隐藏（期限已到）</value>
-    <comment>Hidden (time is over)</comment>
-  </data>
-  <data name="market.listedUntil" xml:space="preserve">
-    <value>上架至 {0}</value>
-    <comment>listed until {0}</comment>
-  </data>
-  <data name="market.endedOn" xml:space="preserve">
-    <value>已于 {0} 结束</value>
-    <comment>ended on {0}</comment>
-  </data>
   <data name="market.visits" xml:space="preserve">
     <value>已带来 {0} 次访问</value>
     <comment>{0} visits sent</comment>
@@ -1162,7 +1146,7 @@
     <comment>You haven’t listed a business yet.</comment>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>谢谢！管理员批准后你的商家就会显示，6 个月免费期从那时开始。</value>
+    <value>谢谢！管理员批准后你的商家就会显示。</value>
     <comment>Thanks! Your business will appear once an admin approves it. Your 6 free months start then.</comment>
   </data>
   <data name="market.saved" xml:space="preserve">
@@ -1228,14 +1212,6 @@
   <data name="market.moderation" xml:space="preserve">
     <value>商家</value>
     <comment>Businesses</comment>
-  </data>
-  <data name="market.freeUntil" xml:space="preserve">
-    <value>免费至 {0}</value>
-    <comment>free until {0}</comment>
-  </data>
-  <data name="market.paidUntil" xml:space="preserve">
-    <value>已付费至 {0}</value>
-    <comment>paid until {0}</comment>
   </data>
   <data name="market.approve" xml:space="preserve">
     <value>批准</value>
@@ -1433,10 +1409,6 @@
     <value>请输入有效的电子邮箱。</value>
     <comment>Please enter a valid email address.</comment>
   </data>
-  <data name="market.badContact" xml:space="preserve">
-    <value>请至少填写一种联系商家的方式。</value>
-    <comment>Please give at least one way to reach your business.</comment>
-  </data>
   <data name="market.category" xml:space="preserve">
     <value>类别</value>
     <comment>Category</comment>
@@ -1468,10 +1440,6 @@
   <data name="market.contact" xml:space="preserve">
     <value>顾客如何联系你</value>
     <comment>How customers reach you</comment>
-  </data>
-  <data name="market.contactHint" xml:space="preserve">
-    <value>填写你有的联系方式，每一项都会成为你页面上的按钮；Kreyol Music 不代你销售或预订。</value>
-    <comment>Fill in what you have. Each one becomes a button on your page; Kreyol Music doesn’t sell or book anything for you.</comment>
   </data>
   <data name="market.phone" xml:space="preserve">
     <value>电话</value>
@@ -1520,10 +1488,6 @@
   <data name="market.results" xml:space="preserve">
     <value>{0} 家商家</value>
     <comment>{0} businesses</comment>
-  </data>
-  <data name="market.price" xml:space="preserve">
-    <value>免费期后每月 {0}</value>
-    <comment>{0} a month after the free months</comment>
   </data>
   <data name="market.action.website" xml:space="preserve">
     <value>访问网站</value>
@@ -1793,7 +1757,7 @@
     <value>查看全部 {0} 位</value>
   </data>
   <data name="culture.businessInvite" xml:space="preserve">
-    <value>目前还没有来自 {0} 的商家。成为第一个吧：前 6 个月免费。</value>
+    <value>目前还没有来自 {0} 的商家。成为第一个吧：免费发布。</value>
   </data>
   <data name="culture.others" xml:space="preserve">
     <value>探索其他文化</value>
@@ -2034,5 +1998,194 @@
   </data>
   <data name="store.noscript" xml:space="preserve">
     <value>商店需要 JavaScript，请启用后购物。</value>
+  </data>
+  <data name="market.howBuy" xml:space="preserve">
+    <value>你想怎样购买？</value>
+  </data>
+  <data name="market.anyWay" xml:space="preserve">
+    <value>任何方式</value>
+  </data>
+  <data name="market.way.visit" xml:space="preserve">
+    <value>到店或上门</value>
+  </data>
+  <data name="market.way.online" xml:space="preserve">
+    <value>网店</value>
+  </data>
+  <data name="market.way.app" xml:space="preserve">
+    <value>手机应用</value>
+  </data>
+  <data name="market.way.book" xml:space="preserve">
+    <value>预订</value>
+  </data>
+  <data name="market.way.chat" xml:space="preserve">
+    <value>聊天</value>
+  </data>
+  <data name="market.way.delivery" xml:space="preserve">
+    <value>送货</value>
+  </data>
+  <data name="market.way.remote" xml:space="preserve">
+    <value>视频通话</value>
+  </data>
+  <data name="market.way.quote" xml:space="preserve">
+    <value>询价</value>
+  </data>
+  <data name="market.do.visit" xml:space="preserve">
+    <value>前往</value>
+  </data>
+  <data name="market.do.online" xml:space="preserve">
+    <value>立即购买</value>
+  </data>
+  <data name="market.do.app" xml:space="preserve">
+    <value>获取应用</value>
+  </data>
+  <data name="market.do.book" xml:space="preserve">
+    <value>立即预订</value>
+  </data>
+  <data name="market.do.chat" xml:space="preserve">
+    <value>发送消息</value>
+  </data>
+  <data name="market.do.delivery" xml:space="preserve">
+    <value>订购送货</value>
+  </data>
+  <data name="market.do.remote" xml:space="preserve">
+    <value>预约通话</value>
+  </data>
+  <data name="market.do.quote" xml:space="preserve">
+    <value>获取报价</value>
+  </data>
+  <data name="market.waysTitle" xml:space="preserve">
+    <value>购买方式</value>
+  </data>
+  <data name="market.onlyApp" xml:space="preserve">
+    <value>仅限应用</value>
+  </data>
+  <data name="market.onlyOnline" xml:space="preserve">
+    <value>仅限线上</value>
+  </data>
+  <data name="market.worldwide" xml:space="preserve">
+    <value>全球可用</value>
+  </data>
+  <data name="market.availableIn" xml:space="preserve">
+    <value>可用地区：{0}</value>
+  </data>
+  <data name="market.countries" xml:space="preserve">
+    <value>{0} 个国家</value>
+  </data>
+  <data name="market.comesTo" xml:space="preserve">
+    <value>上门服务：{0}</value>
+  </data>
+  <data name="market.action.appstore" xml:space="preserve">
+    <value>App Store</value>
+  </data>
+  <data name="market.action.googleplay" xml:space="preserve">
+    <value>Google Play</value>
+  </data>
+  <data name="market.action.delivery" xml:space="preserve">
+    <value>订购送货</value>
+  </data>
+  <data name="market.action.delivery2" xml:space="preserve">
+    <value>其他送货服务</value>
+  </data>
+  <data name="market.action.remote" xml:space="preserve">
+    <value>预约通话</value>
+  </data>
+  <data name="market.action.instagram" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="market.action.facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="market.formWays" xml:space="preserve">
+    <value>顾客如何向你购买？</value>
+  </data>
+  <data name="market.formWaysHint" xml:space="preserve">
+    <value>至少选择一项。不需要实体地址。</value>
+  </data>
+  <data name="market.visitWhere" xml:space="preserve">
+    <value>你在哪里接待顾客？</value>
+  </data>
+  <data name="market.visitPlace" xml:space="preserve">
+    <value>在我的地址</value>
+  </data>
+  <data name="market.visitTravel" xml:space="preserve">
+    <value>我上门服务</value>
+  </data>
+  <data name="market.visitBoth" xml:space="preserve">
+    <value>两者皆可</value>
+  </data>
+  <data name="market.appStore" xml:space="preserve">
+    <value>App Store 链接</value>
+  </data>
+  <data name="market.googlePlay" xml:space="preserve">
+    <value>Google Play 链接</value>
+  </data>
+  <data name="market.deliveryLink" xml:space="preserve">
+    <value>送货链接（Uber Eats、你的网站等）</value>
+  </data>
+  <data name="market.deliveryLink2" xml:space="preserve">
+    <value>其他送货链接（可选）</value>
+  </data>
+  <data name="market.remoteLink" xml:space="preserve">
+    <value>视频通话预约链接</value>
+  </data>
+  <data name="market.instagram" xml:space="preserve">
+    <value>Instagram 主页</value>
+  </data>
+  <data name="market.facebook" xml:space="preserve">
+    <value>Facebook 主页</value>
+  </data>
+  <data name="market.noLinkHint" xml:space="preserve">
+    <value>没有链接？留空并在下方填写电话号码。</value>
+  </data>
+  <data name="market.servesTitle" xml:space="preserve">
+    <value>哪些国家可以在线向你购买？</value>
+  </data>
+  <data name="market.servesAll" xml:space="preserve">
+    <value>所有国家</value>
+  </data>
+  <data name="market.servesSome" xml:space="preserve">
+    <value>仅限我选择的国家</value>
+  </data>
+  <data name="market.mainButton" xml:space="preserve">
+    <value>你的主按钮</value>
+  </data>
+  <data name="market.mainButtonHint" xml:space="preserve">
+    <value>顾客首先看到的按钮。</value>
+  </data>
+  <data name="market.badWays" xml:space="preserve">
+    <value>请至少选择一种购买方式。</value>
+  </data>
+  <data name="market.badWay.visit" xml:space="preserve">
+    <value>到店或上门：请填写地址或城市；如上门服务，请填写电话。</value>
+  </data>
+  <data name="market.badWay.online" xml:space="preserve">
+    <value>网店：请填写店铺链接。</value>
+  </data>
+  <data name="market.badWay.app" xml:space="preserve">
+    <value>手机应用：请填写 App Store 或 Google Play 链接。</value>
+  </data>
+  <data name="market.badWay.book" xml:space="preserve">
+    <value>预订：请填写预订链接或电话。</value>
+  </data>
+  <data name="market.badWay.chat" xml:space="preserve">
+    <value>聊天：请填写 WhatsApp 号码、Instagram 或 Facebook 主页。</value>
+  </data>
+  <data name="market.badWay.delivery" xml:space="preserve">
+    <value>送货：请填写送货链接或电话。</value>
+  </data>
+  <data name="market.badWay.remote" xml:space="preserve">
+    <value>视频通话：请填写预约链接、电话或电子邮箱。</value>
+  </data>
+  <data name="market.badWay.quote" xml:space="preserve">
+    <value>询价：请填写电子邮箱或电话。</value>
+  </data>
+  <data name="market.badApp" xml:space="preserve">
+    <value>请使用应用在 App Store（apps.apple.com）或 Google Play（play.google.com）上的页面。</value>
+  </data>
+  <data name="market.badSocial" xml:space="preserve">
+    <value>请输入 Instagram 或 Facebook 主页名称或链接。</value>
+  </data>
+  <data name="market.badServes" xml:space="preserve">
+    <value>请选择可在线购买的国家，或选择所有国家。</value>
   </data>
 </root>

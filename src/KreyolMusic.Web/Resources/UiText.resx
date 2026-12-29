@@ -813,7 +813,7 @@
     <value>List your business</value>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>Free for 6 months, then a monthly fee (usually $30).</value>
+    <value>Listing your business is free.</value>
   </data>
   <data name="market.cultures" xml:space="preserve">
     <value>Cultures</value>
@@ -829,9 +829,6 @@
   </data>
   <data name="market.notListed.pending" xml:space="preserve">
     <value>This business is waiting for approval. Only you and the Kreyol Music team can see it for now.</value>
-  </data>
-  <data name="market.notListed.active" xml:space="preserve">
-    <value>This business’s free period or paid time is over, so it is hidden from the public.</value>
   </data>
   <data name="market.notListed.suspended" xml:space="preserve">
     <value>This business is suspended and hidden from the public. Please contact us.</value>
@@ -854,15 +851,6 @@
   <data name="market.status.suspended" xml:space="preserve">
     <value>Suspended</value>
   </data>
-  <data name="market.status.expired" xml:space="preserve">
-    <value>Hidden (time is over)</value>
-  </data>
-  <data name="market.listedUntil" xml:space="preserve">
-    <value>listed until {0}</value>
-  </data>
-  <data name="market.endedOn" xml:space="preserve">
-    <value>ended on {0}</value>
-  </data>
   <data name="market.visits" xml:space="preserve">
     <value>{0} visits sent</value>
   </data>
@@ -873,7 +861,7 @@
     <value>You haven’t listed a business yet.</value>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>Thanks! Your business will appear once an admin approves it. Your 6 free months start then.</value>
+    <value>Thanks! Your business will appear once an admin approves it.</value>
   </data>
   <data name="market.saved" xml:space="preserve">
     <value>Your business was saved.</value>
@@ -922,12 +910,6 @@
   </data>
   <data name="market.moderation" xml:space="preserve">
     <value>Businesses</value>
-  </data>
-  <data name="market.freeUntil" xml:space="preserve">
-    <value>free until {0}</value>
-  </data>
-  <data name="market.paidUntil" xml:space="preserve">
-    <value>paid until {0}</value>
   </data>
   <data name="market.approve" xml:space="preserve">
     <value>Approve</value>
@@ -1076,9 +1058,6 @@
   <data name="market.badEmail" xml:space="preserve">
     <value>Please enter a valid email address.</value>
   </data>
-  <data name="market.badContact" xml:space="preserve">
-    <value>Please give at least one way to reach your business.</value>
-  </data>
   <data name="market.category" xml:space="preserve">
     <value>Category</value>
   </data>
@@ -1102,9 +1081,6 @@
   </data>
   <data name="market.contact" xml:space="preserve">
     <value>How customers reach you</value>
-  </data>
-  <data name="market.contactHint" xml:space="preserve">
-    <value>Fill in what you have. Each one becomes a button on your page; Kreyol Music doesn’t sell or book anything for you.</value>
   </data>
   <data name="market.phone" xml:space="preserve">
     <value>Phone</value>
@@ -1141,9 +1117,6 @@
   </data>
   <data name="market.results" xml:space="preserve">
     <value>{0} businesses</value>
-  </data>
-  <data name="market.price" xml:space="preserve">
-    <value>{0} a month after the free months</value>
   </data>
   <data name="market.action.website" xml:space="preserve">
     <value>Visit website</value>
@@ -1350,7 +1323,7 @@
     <value>See all {0}</value>
   </data>
   <data name="culture.businessInvite" xml:space="preserve">
-    <value>No businesses from {0} are listed yet. Be the first: listing is free for 6 months.</value>
+    <value>No businesses from {0} are listed yet. Be the first: listing is free.</value>
   </data>
   <data name="culture.others" xml:space="preserve">
     <value>Explore other cultures</value>
@@ -1591,5 +1564,194 @@
   </data>
   <data name="store.noscript" xml:space="preserve">
     <value>The store needs JavaScript. Turn it on to shop.</value>
+  </data>
+  <data name="market.howBuy" xml:space="preserve">
+    <value>How do you want to buy?</value>
+  </data>
+  <data name="market.anyWay" xml:space="preserve">
+    <value>Any way</value>
+  </data>
+  <data name="market.way.visit" xml:space="preserve">
+    <value>In person</value>
+  </data>
+  <data name="market.way.online" xml:space="preserve">
+    <value>Online shop</value>
+  </data>
+  <data name="market.way.app" xml:space="preserve">
+    <value>Mobile app</value>
+  </data>
+  <data name="market.way.book" xml:space="preserve">
+    <value>Booking</value>
+  </data>
+  <data name="market.way.chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="market.way.delivery" xml:space="preserve">
+    <value>Delivery</value>
+  </data>
+  <data name="market.way.remote" xml:space="preserve">
+    <value>By video call</value>
+  </data>
+  <data name="market.way.quote" xml:space="preserve">
+    <value>Quote</value>
+  </data>
+  <data name="market.do.visit" xml:space="preserve">
+    <value>Visit us</value>
+  </data>
+  <data name="market.do.online" xml:space="preserve">
+    <value>Shop now</value>
+  </data>
+  <data name="market.do.app" xml:space="preserve">
+    <value>Get the app</value>
+  </data>
+  <data name="market.do.book" xml:space="preserve">
+    <value>Book now</value>
+  </data>
+  <data name="market.do.chat" xml:space="preserve">
+    <value>Send a message</value>
+  </data>
+  <data name="market.do.delivery" xml:space="preserve">
+    <value>Order delivery</value>
+  </data>
+  <data name="market.do.remote" xml:space="preserve">
+    <value>Book a call</value>
+  </data>
+  <data name="market.do.quote" xml:space="preserve">
+    <value>Ask for a quote</value>
+  </data>
+  <data name="market.waysTitle" xml:space="preserve">
+    <value>Ways to buy</value>
+  </data>
+  <data name="market.onlyApp" xml:space="preserve">
+    <value>App only</value>
+  </data>
+  <data name="market.onlyOnline" xml:space="preserve">
+    <value>Online only</value>
+  </data>
+  <data name="market.worldwide" xml:space="preserve">
+    <value>available worldwide</value>
+  </data>
+  <data name="market.availableIn" xml:space="preserve">
+    <value>available in {0}</value>
+  </data>
+  <data name="market.countries" xml:space="preserve">
+    <value>{0} countries</value>
+  </data>
+  <data name="market.comesTo" xml:space="preserve">
+    <value>Comes to you around {0}</value>
+  </data>
+  <data name="market.action.appstore" xml:space="preserve">
+    <value>App Store</value>
+  </data>
+  <data name="market.action.googleplay" xml:space="preserve">
+    <value>Google Play</value>
+  </data>
+  <data name="market.action.delivery" xml:space="preserve">
+    <value>Order delivery</value>
+  </data>
+  <data name="market.action.delivery2" xml:space="preserve">
+    <value>Another delivery service</value>
+  </data>
+  <data name="market.action.remote" xml:space="preserve">
+    <value>Book a call</value>
+  </data>
+  <data name="market.action.instagram" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="market.action.facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="market.formWays" xml:space="preserve">
+    <value>How do customers buy from you?</value>
+  </data>
+  <data name="market.formWaysHint" xml:space="preserve">
+    <value>Pick at least one. You don’t need an address.</value>
+  </data>
+  <data name="market.visitWhere" xml:space="preserve">
+    <value>Where do you meet customers?</value>
+  </data>
+  <data name="market.visitPlace" xml:space="preserve">
+    <value>At my address</value>
+  </data>
+  <data name="market.visitTravel" xml:space="preserve">
+    <value>I go to the customer</value>
+  </data>
+  <data name="market.visitBoth" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="market.appStore" xml:space="preserve">
+    <value>App Store link</value>
+  </data>
+  <data name="market.googlePlay" xml:space="preserve">
+    <value>Google Play link</value>
+  </data>
+  <data name="market.deliveryLink" xml:space="preserve">
+    <value>Delivery link (Uber Eats, your own site…)</value>
+  </data>
+  <data name="market.deliveryLink2" xml:space="preserve">
+    <value>Another delivery link (optional)</value>
+  </data>
+  <data name="market.remoteLink" xml:space="preserve">
+    <value>Link to book a video call</value>
+  </data>
+  <data name="market.instagram" xml:space="preserve">
+    <value>Instagram page</value>
+  </data>
+  <data name="market.facebook" xml:space="preserve">
+    <value>Facebook page</value>
+  </data>
+  <data name="market.noLinkHint" xml:space="preserve">
+    <value>No link? Leave it empty and give your phone number below.</value>
+  </data>
+  <data name="market.servesTitle" xml:space="preserve">
+    <value>Which countries can buy from you online?</value>
+  </data>
+  <data name="market.servesAll" xml:space="preserve">
+    <value>Every country</value>
+  </data>
+  <data name="market.servesSome" xml:space="preserve">
+    <value>Only the countries I pick</value>
+  </data>
+  <data name="market.mainButton" xml:space="preserve">
+    <value>Your main button</value>
+  </data>
+  <data name="market.mainButtonHint" xml:space="preserve">
+    <value>The first thing customers can tap on your listing.</value>
+  </data>
+  <data name="market.badWays" xml:space="preserve">
+    <value>Please pick at least one way customers can buy from you.</value>
+  </data>
+  <data name="market.badWay.visit" xml:space="preserve">
+    <value>In person: please add your address or city, or a phone number if you go to the customer.</value>
+  </data>
+  <data name="market.badWay.online" xml:space="preserve">
+    <value>Online shop: please add the link to your shop.</value>
+  </data>
+  <data name="market.badWay.app" xml:space="preserve">
+    <value>Mobile app: please add its App Store or Google Play link.</value>
+  </data>
+  <data name="market.badWay.book" xml:space="preserve">
+    <value>Booking: please add a booking link or a phone number.</value>
+  </data>
+  <data name="market.badWay.chat" xml:space="preserve">
+    <value>Chat: please add your WhatsApp number, Instagram or Facebook page.</value>
+  </data>
+  <data name="market.badWay.delivery" xml:space="preserve">
+    <value>Delivery: please add a delivery link or a phone number.</value>
+  </data>
+  <data name="market.badWay.remote" xml:space="preserve">
+    <value>By video call: please add a link to book a call, a phone number or an email.</value>
+  </data>
+  <data name="market.badWay.quote" xml:space="preserve">
+    <value>Quote: please add an email address or a phone number.</value>
+  </data>
+  <data name="market.badApp" xml:space="preserve">
+    <value>Please use the app’s own page on the App Store (apps.apple.com) or Google Play (play.google.com).</value>
+  </data>
+  <data name="market.badSocial" xml:space="preserve">
+    <value>Please enter an Instagram or Facebook page name or link.</value>
+  </data>
+  <data name="market.badServes" xml:space="preserve">
+    <value>Please pick the countries that can buy from you online, or choose every country.</value>
   </data>
 </root>

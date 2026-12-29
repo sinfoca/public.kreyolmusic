@@ -15,12 +15,10 @@
     {
         <li class="admin-item" id="store-@s.StoreId">
             <p class="title"><strong>@s.Name</strong> · @BusinessText.CategoryName(Model.Categories, "en", s.CategoryId, s.SubcategoryId) · @Model.CultureName(s.SiteId)</p>
-            <p class="meta">@BusinessText.Where("en", s.City, s.CountryCode) · @BusinessText.Money(s.MonthlyPriceCents, "en") a month</p>
+            <p class="meta">@BusinessText.Where("en", s.City, s.CountryCode)</p>
             <p class="meta">
                 @s.OwnerName &lt;@s.OwnerEmail&gt;
                 · added <time datetime="@s.CreatedAt.ToString("O")">@s.CreatedAt.ToString("d MMM yyyy")</time>
-                @if (s.TrialEndsAt is { } t) { <span>· free until @t.ToString("d MMM yyyy")</span> }
-                @if (s.PaidUntil is { } p) { <span>· paid until @p.ToString("d MMM yyyy")</span> }
                 · @s.ClickCount visits
                 · <a href="@SiteUrls.Store("en", s.StoreId, Slug.From(s.Name, "store"))">View</a>
             </p>

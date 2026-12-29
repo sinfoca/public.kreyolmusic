@@ -26,7 +26,6 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public IReadOnlyList<TopArticle> TopArticles { get; private set; } = [];
     public ArticleGaps? Gaps { get; private set; }
     public IReadOnlyList<UpcomingEvent> Upcoming { get; private set; } = [];
-    public IReadOnlyList<TrialEnding> Trials { get; private set; } = [];
     public IReadOnlyDictionary<string, long> EventCounts { get; private set; } = new Dictionary<string, long>();
     public IReadOnlyList<AdminEvent> PendingEvents { get; private set; } = [];
     public bool CanManageEvents => Admin.Can(AdminSections.Events);
@@ -40,7 +39,7 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public DateOnly Today { get; private set; }
     public const int CalendarDays = 14;
 
-    public const int TrendDays = 30, UpcomingDays = 30, TrialDays = 14;
+    public const int TrendDays = 30, UpcomingDays = 30;
     public bool CanFans => Admin.IsOwner || Admin.Can(AdminSections.Community);
     public bool CanEvents => Admin.Can(AdminSections.Events) || CanNews;
 
@@ -76,7 +75,6 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
         if (CanBusiness)
         {
             await LoadAsync("Businesses to approve", async () => PendingBusinesses = await stores.ListForModerationAsync(StoreStatus.Pending, Now, 500, ct));
-            await LoadAsync("Free trials ending", async () => Trials = await admins.TrialsEndingAsync(Now, TrialDays, ct));
         }
         if (Admin.IsOwner)
             await LoadAsync("Admin activity", async () => Activity = await admins.RecentLogAsync(8, ct));

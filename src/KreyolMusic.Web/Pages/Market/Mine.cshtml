@@ -3,7 +3,6 @@
 @using KreyolMusic.Core.Market
 @{
     var lang = Model.Lang;
-    var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
 }
 <section class="my-stores">
     <p class="crumbs"><a href="@SiteUrls.Account(lang)">@Model.T("account.title")</a></p>
@@ -17,21 +16,20 @@
     <ul class="mod-items">
         @foreach (var s in Model.Items)
         {
-            var until = StoreRules.ListedUntil(s);
-            <li class="mod-item">
-                <p class="title"><strong>@s.Name</strong> · @Model.CategoryName(s.CategoryId, s.SubcategoryId)</p>
-                <p class="meta">@Model.Where(s) · @Model.CultureName(s.SiteId) · @Model.T("market.price", Model.Money(s.MonthlyPriceCents))</p>
-                <p class="meta">
-                    <span class="status status-@s.Status">@Model.T("market.status." + (s.Status == StoreStatus.Active && !s.IsListed ? "expired" : s.Status))</span>
-                    @if (until is { } u && s.Status == StoreStatus.Active)
-                    {
-                        <span>· @Model.T(s.IsListed ? "market.listedUntil" : "market.endedOn", u.ToString("d MMMM yyyy", culture))</span>
-                    }
-                    <span>· @Model.T("market.visits", s.ClickCount)</span>
-                </p>
-                <p>
-                    <a href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">@Model.T("moderation.view")</a> ·
-                    <a href="@SiteUrls.StoreEdit(lang, s.StoreId)">@Model.T("market.edit")</a>
+            var place = BusinessText.Place(lang, s.Ways, s.VisitMode, s.City, s.CountryCode, s.Worldwide, s.Serves);
+            <li class="mod-item my-biz">
+                <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 72)" />
+                <div>
+                    <p class="title"><strong>@s.Name</strong> <span class="status status-@s.Status">@Model.T("market.status." + s.Status)</span></p>
+                    <p class="meta">@Model.CategoryName(s.CategoryId, s.SubcategoryId) · @(place.Length > 0 ? place + " · " : "")@Model.CultureName(s.SiteId)</p>
+                    <ul class="way-list">
+                        @foreach (var w in s.Ways) { <li>@WayIcons.Svg(w) @Model.T("market.way." + w)</li> }
+                    </ul>
+                    <p class="meta">@Model.T("market.visits", s.ClickCount)</p>
+                </div>
+                <p class="my-biz-do">
+                    <a class="button" href="@SiteUrls.StoreEdit(lang, s.StoreId)">@Model.T("market.edit")<span class="visually-hidden"> @s.Name</span></a>
+                    <a class="button secondary" href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">@Model.T("moderation.view")<span class="visually-hidden"> @s.Name</span></a>
                 </p>
             </li>
         }

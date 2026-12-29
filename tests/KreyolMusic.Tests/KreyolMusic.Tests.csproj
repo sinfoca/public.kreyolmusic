@@ -47,6 +47,7 @@
     <None Include="..\..\database\fans\018_admin_music.sql" Link="Database\018_admin_music.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\019_admin_profile.sql" Link="Database\019_admin_profile.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\020_member_events.sql" Link="Database\020_member_events.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\021_ways_to_buy.sql" Link="Database\021_ways_to_buy.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\001_public_functions.sql" Link="Database\001_public_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\002_search_functions.sql" Link="Database\002_search_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\003_radio_functions.sql" Link="Database\003_radio_functions.sql" CopyToOutputDirectory="PreserveNewest" />

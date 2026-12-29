@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Market;
 
-/// <summary>/{lang}/marketplace/{id}/{slug}, or /{siteId}/{lang}/businesses/{id}/{slug} from a culture's directory: one business, with the contact buttons its category uses. The public sees it only while it is listed;
+/// <summary>/{lang}/marketplace/{id}/{slug}, or /{siteId}/{lang}/businesses/{id}/{slug} from a culture's directory: one business, with its ways to buy. The public sees it only while it is listed;
 /// its owner and admins always can (with a note saying why it isn't public).</summary>
 public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog, SiteRegistry sites, CurrentFan current,
     TimeProvider time) : SitePageModel
@@ -14,8 +14,13 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
     public BusinessCategory? Category { get; private set; }
     public BusinessSubcategory? Subcategory { get; private set; }
 
-    /// <summary>The contact buttons to show, in the category's order: the details it uses that are filled in.</summary>
-    public IReadOnlyList<string> Actions { get; private set; } = [];
+    /// <summary>Each way to buy with the details its buttons open: links first, and the phone, WhatsApp or email
+    /// only for a way that has no link of its own.</summary>
+    public IReadOnlyList<(string Way, IReadOnlyList<string> Fields)> Ways { get; private set; } = [];
+    /// <summary>What the main button opens, or null when its way has several links (it then goes to the list).</summary>
+    public string? MainField { get; private set; }
+    /// <summary>The other buttons: the website, menu and contact details that no way shows.</summary>
+    public IReadOnlyList<string> More { get; private set; } = [];
     public IReadOnlyList<StorePhoto> Photos { get; private set; } = [];
     public Store Store { get; private set; } = null!;
     /// <summary>The company that lists it, when the owner has a business account.</summary>
@@ -48,7 +53,10 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
         Culture = store.SiteId > 0 ? await sites.FindAsync(store.SiteId, ct) : null;
         Category = (await catalog.AllAsync(ct)).FirstOrDefault(c => c.CategoryId == store.CategoryId);
         Subcategory = Category?.Subcategories.FirstOrDefault(x => x.SubcategoryId == store.SubcategoryId);
-        Actions = (Category?.Fields ?? [BusinessField.Website]).Where(f => !string.IsNullOrEmpty(store.Field(f))).ToArray();
+        Ways = store.Ways.Select(w => (w, ButtonsFor(store, w))).ToArray();
+        MainField = ButtonsFor(store, store.MainWay) is [var only] ? only : null;
+        More = new[] { BusinessField.Website, BusinessField.Menu, BusinessField.Phone, BusinessField.Whatsapp, BusinessField.Email }
+            .Where(f => !string.IsNullOrEmpty(store.Field(f)) && !Ways.Any(w => w.Fields.Contains(f))).ToArray();
         Photos = await stores.PhotosAsync(store.StoreId, ct);
         Company = await stores.CompanyAsync(store.StoreId, ct);
         Paragraphs = (store.Description ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -63,4 +71,21 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
         Meta = meta;
         return Page();
     }
+
+    private static IReadOnlyList<string> ButtonsFor(Store s, string way)
+    {
+        var fields = s.FieldsFor(way);
+        if (way is not (BusinessWay.Book or BusinessWay.Delivery or BusinessWay.Remote)) return fields;
+        var links = fields.Where(f => f is not (BusinessField.Phone or BusinessField.Whatsapp or BusinessField.Email)).ToArray();
+        return links.Length > 0 ? links : fields;
+    }
+
+    /// <summary>The small line under a way: where it is, where it goes, or which countries it serves.</summary>
+    public string? WayNote(string way) => way switch
+    {
+        BusinessWay.Visit when Store.VisitMode == VisitMode.Travel => null, // said once, under the name
+        BusinessWay.Visit => Store.Address ?? Store.City,
+        _ when BusinessWay.IsDistance(way) => BusinessText.Capital(BusinessText.Serves(Lang, Store.Worldwide, Store.Serves)),
+        _ => null,
+    };
 }
