@@ -313,6 +313,26 @@
     <value>por {0}</value>
     <comment>by {0}</comment>
   </data>
+  <data name="community.topic" xml:space="preserve">
+    <value>Assunto</value>
+    <comment>Topic</comment>
+  </data>
+  <data name="community.chooseTopic" xml:space="preserve">
+    <value>Escolha um assunto</value>
+    <comment>Choose a topic</comment>
+  </data>
+  <data name="community.topicInvalid" xml:space="preserve">
+    <value>Escolha um assunto para o seu tópico.</value>
+    <comment>Please choose a topic for your thread.</comment>
+  </data>
+  <data name="community.show" xml:space="preserve">
+    <value>Mostrar</value>
+    <comment>Show</comment>
+  </data>
+  <data name="community.noMatches" xml:space="preserve">
+    <value>Ainda não há tópicos aqui. Comece o primeiro!</value>
+    <comment>No threads here yet. Start the first one!</comment>
+  </data>
   <data name="moderation.title" xml:space="preserve">
     <value>Moderação</value>
     <comment>Moderation</comment>

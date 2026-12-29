@@ -55,7 +55,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
 | Events | `/{lang}/events`, culture: `/{siteId}/{lang}/events` |
 | Event | `/{lang}/events/{id}/{slug}` e.g. `/en/events/67/kilti-lakay-show` |
-| Community (fan threads) | `/{lang}/community`, thread: `/{lang}/community/{id}/{slug}` |
+| Community (fan threads) | `/{lang}/community`, by topic and culture: `?topic=food&culture=1`, thread: `/{lang}/community/{id}/{slug}` |
 | Moderation (admins only) | `/{lang}/moderation` |
 | Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
 | Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
@@ -134,6 +134,13 @@ What each admin may manage (music, artists, events, news, community, business) a
 activity log. Five wrong passwords lock an email for 15 minutes. Every sign-in and action is written to
 `fans.admin_log`. The role and access are read again on every page, so removing someone applies at once.
 Music, artists, events and news still link to the current admin for now.
+
+## Community topics
+
+Each community thread has one topic. The list, with its names in every language, is in `fans.topic`
+(`database/fans/022_thread_topics.sql`), so another app can read the same one through `fans.fn_public_social_topic_list()`.
+Admins with the community section add, rename, order and hide topics on `/admin/community/topics`.
+Run 022 before deploying the site version that uses it.
 
 ## Business directory (/{lang}/marketplace)
 

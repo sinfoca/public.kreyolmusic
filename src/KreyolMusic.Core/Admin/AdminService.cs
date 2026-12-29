@@ -58,6 +58,28 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
         return outcome;
     }
 
+    public const int TopicNameMaxLength = 40;
+
+    /// <summary>Adds a community topic (no key: it is made from the English name) or changes one's names, order and visibility.</summary>
+    public async Task<(AdminOutcome Outcome, string? Problem)> SaveTopicAsync(AdminUser admin, string? key,
+        IReadOnlyDictionary<string, string?> names, int sortOrder, bool isActive, IPAddress? ip, CancellationToken ct = default)
+    {
+        if (!admin.Can(AdminSections.Community)) return (AdminOutcome.NotAllowed, null);
+        var clean = Routing.Languages.All.Select(l => (Lang: l, Name: names.GetValueOrDefault(l)?.Trim() ?? ""))
+            .Where(n => n.Name.Length > 0).ToDictionary(n => n.Lang, n => n.Name);
+        if (!clean.TryGetValue("en", out var english)) return (AdminOutcome.Invalid, "Add the English name.");
+        if (clean.Values.Any(n => n.Length > TopicNameMaxLength))
+            return (AdminOutcome.Invalid, $"A topic name is {TopicNameMaxLength} characters at most.");
+        var isNew = string.IsNullOrEmpty(key);
+        if (isNew) key = Routing.Slug.From(english, "topic");
+
+        var now = time.GetUtcNow();
+        var outcome = await store.SaveTopicAsync(admin.UserId, new Social.Topic(key!, clean, Math.Clamp(sortOrder, 0, 9999), isActive), isNew, now, ct);
+        if (outcome == AdminOutcome.Ok)
+            await store.LogAsync(admin.UserId, admin.Email, isNew ? "topic.create" : "topic.edit", key, ip, now, ct);
+        return (outcome, outcome == AdminOutcome.Invalid ? "There is already a topic with that name, or the name has no letters." : null);
+    }
+
     public async Task<AdminOutcome> SetBusinessStatusAsync(AdminUser admin, long storeId, string status, IPAddress? ip,
         CancellationToken ct = default)
     {

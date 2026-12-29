@@ -1,3 +1,4 @@
+using System.Text.Json;
 using KreyolMusic.Core.Data;
 using Npgsql;
 using NpgsqlTypes;
@@ -60,31 +61,42 @@ public sealed class NpgsqlSocialStore(NpgsqlDataSource db) : ISocialStore
         return (bool)(await cmd.ExecuteScalarAsync(ct))!;
     }
 
-    public async Task<CommunityThread> AddThreadAsync(Guid memberId, int? siteId, string lang, string title,
-        string body, DateTimeOffset now, CancellationToken ct = default)
+    public async Task<CommunityThread> AddThreadAsync(Guid memberId, int? siteId, string? topicKey, string lang,
+        string title, string body, DateTimeOffset now, CancellationToken ct = default)
     {
         await using var cmd = Call(db, "fans.fn_public_social_thread_insert", P("p_member_id", memberId),
-            P("p_site_id", NpgsqlDbType.Integer, siteId), P("p_lang", lang), P("p_title", title), P("p_body", body),
-            P("p_now", now));
+            P("p_site_id", NpgsqlDbType.Integer, siteId), P("p_topic_key", NpgsqlDbType.Text, topicKey), P("p_lang", lang),
+            P("p_title", title), P("p_body", body), P("p_now", now));
         var id = (long)(await cmd.ExecuteScalarAsync(ct))!;
         return (await GetThreadAsync(id, ct))!;
     }
 
     public async Task<CommunityThread?> GetThreadAsync(long threadId, CancellationToken ct = default) =>
-        (await ThreadsAsync(threadId, null, null, 1, 0, ct)).FirstOrDefault();
+        (await ThreadsAsync(threadId, null, null, null, 1, 0, ct)).FirstOrDefault();
 
-    public Task<IReadOnlyList<CommunityThread>> ListThreadsAsync(Guid? viewer, int? siteId, int limit,
-        int offset, CancellationToken ct = default) => ThreadsAsync(null, viewer, siteId, limit, offset, ct);
+    public Task<IReadOnlyList<CommunityThread>> ListThreadsAsync(Guid? viewer, int? siteId, string? topicKey,
+        int limit, int offset, CancellationToken ct = default) => ThreadsAsync(null, viewer, siteId, topicKey, limit, offset, ct);
 
-    private async Task<IReadOnlyList<CommunityThread>> ThreadsAsync(long? threadId, Guid? viewer, int? siteId, int limit,
-        int offset, CancellationToken ct)
+    private async Task<IReadOnlyList<CommunityThread>> ThreadsAsync(long? threadId, Guid? viewer, int? siteId, string? topicKey,
+        int limit, int offset, CancellationToken ct)
     {
         await using var cmd = Call(db, "fans.fn_public_social_thread_list", P("p_thread_id", NpgsqlDbType.Bigint, threadId),
             P("p_viewer", NpgsqlDbType.Uuid, viewer), P("p_site_id", NpgsqlDbType.Integer, siteId),
-            P("p_limit", limit), P("p_offset", offset));
+            P("p_topic_key", NpgsqlDbType.Text, topicKey), P("p_limit", limit), P("p_offset", offset));
         var list = new List<CommunityThread>();
         await using var r = await cmd.ExecuteReaderAsync(ct);
         while (await r.ReadAsync(ct)) list.Add(ReadThread(r));
+        return list;
+    }
+
+    public async Task<IReadOnlyList<Topic>> ListTopicsAsync(CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_social_topic_list");
+        var list = new List<Topic>();
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        while (await r.ReadAsync(ct))
+            list.Add(new Topic(r.GetString(0), JsonSerializer.Deserialize<Dictionary<string, string>>(r.GetString(1))!,
+                r.GetInt32(2), r.GetBoolean(3)));
         return list;
     }
 
@@ -147,5 +159,6 @@ public sealed class NpgsqlSocialStore(NpgsqlDataSource db) : ISocialStore
         CreatedAt = r.GetFieldValue<DateTimeOffset>(8),
         ReplyCount = r.GetInt32(9),
         LastActivityAt = r.GetFieldValue<DateTimeOffset>(10),
+        TopicKey = r.IsDBNull(11) ? null : r.GetString(11),
     };
 }

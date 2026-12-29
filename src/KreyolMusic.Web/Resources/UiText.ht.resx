@@ -313,6 +313,26 @@
     <value>pa {0}</value>
     <comment>by {0}</comment>
   </data>
+  <data name="community.topic" xml:space="preserve">
+    <value>Sijè</value>
+    <comment>Topic</comment>
+  </data>
+  <data name="community.chooseTopic" xml:space="preserve">
+    <value>Chwazi yon sijè</value>
+    <comment>Choose a topic</comment>
+  </data>
+  <data name="community.topicInvalid" xml:space="preserve">
+    <value>Tanpri chwazi yon sijè pou diskisyon ou a.</value>
+    <comment>Please choose a topic for your thread.</comment>
+  </data>
+  <data name="community.show" xml:space="preserve">
+    <value>Montre</value>
+    <comment>Show</comment>
+  </data>
+  <data name="community.noMatches" xml:space="preserve">
+    <value>Poko gen diskisyon la a. Kòmanse premye a!</value>
+    <comment>No threads here yet. Start the first one!</comment>
+  </data>
   <data name="moderation.title" xml:space="preserve">
     <value>Moderasyon</value>
     <comment>Moderation</comment>

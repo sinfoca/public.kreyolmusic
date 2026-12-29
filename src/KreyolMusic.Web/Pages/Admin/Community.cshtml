@@ -6,6 +6,7 @@
 <nav class="admin-tabs" aria-label="Status">
     <a href="/admin/community?status=inactive" aria-current="@(inactive ? "page" : null)">Waiting (inactive)</a>
     <a href="/admin/community?status=active" aria-current="@(inactive ? null : "page")">Live</a>
+    <a href="/admin/community/topics">Topics</a>
 </nav>
 @if (Model.Items.Count == 0) { <p class="admin-empty">Nothing here.</p> }
 <ul class="admin-items">

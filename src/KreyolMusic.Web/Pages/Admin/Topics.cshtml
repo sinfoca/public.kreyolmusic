@@ -1,0 +1,34 @@
+@page "/admin/community/topics"
+@model KreyolMusic.Web.Pages.Admin.TopicsModel
+@using KreyolMusic.Core.Admin
+<h1>Community topics</h1>
+<nav class="admin-tabs" aria-label="Community">
+    <a href="/admin/community?status=inactive">Waiting (inactive)</a>
+    <a href="/admin/community?status=active">Live</a>
+    <a href="/admin/community/topics" aria-current="page">Topics</a>
+</nav>
+<p class="hint">Fans choose one of these when they start a thread. Lower order numbers come first. A language left empty shows the
+    English name. Untick "Offered to fans" to retire a topic: its threads stay up.</p>
+<ul class="admin-items">
+    @foreach (var t in Model.Forms)
+    {
+        var isNew = t.Key.Length == 0;
+        <li class="admin-item admin-topic" id="topic-@(isNew ? "new" : t.Key)">
+            <h2>@(isNew ? "Add a topic" : t.Name("en"))@(t.IsActive ? "" : " (hidden)")</h2>
+            <form method="post" action="/admin/community/topics" asp-antiforgery="true">
+                <input type="hidden" name="key" value="@t.Key" />
+                <div class="names">
+                    @foreach (var l in Languages.All)
+                    {
+                        <label>@Languages.NativeName(l)
+                            <input name="names[@l]" value="@t.Names.GetValueOrDefault(l)" lang="@l" maxlength="@AdminService.TopicNameMaxLength" required="@(l == "en")" />
+                        </label>
+                    }
+                </div>
+                <label class="order">Order <input type="number" name="sortOrder" value="@t.SortOrder" min="0" max="9999" required /></label>
+                <label class="check"><input type="checkbox" name="isActive" value="true" checked="@t.IsActive" /> Offered to fans</label>
+                <button type="submit">@(isNew ? "Add" : "Save")</button>
+            </form>
+        </li>
+    }
+</ul>

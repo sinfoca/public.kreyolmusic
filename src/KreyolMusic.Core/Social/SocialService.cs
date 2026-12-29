@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 
 namespace KreyolMusic.Core.Social;
 
-public enum SocialOutcome { Ok, NotAllowed, Suspended, NotFound, Invalid, TooMany }
+public enum SocialOutcome { Ok, NotAllowed, Suspended, NotFound, Invalid, TooMany, NoTopic }
 
 public sealed record SocialResult<T>(SocialOutcome Outcome, T? Value = default)
 {
@@ -64,7 +64,7 @@ public sealed partial class SocialService(
     }
 
     public async Task<SocialResult<CommunityThread>> StartThreadAsync(Guid memberId, string? title, string? body,
-        string lang, int? siteId, CancellationToken ct = default)
+        string lang, int? siteId, string? topicKey, CancellationToken ct = default)
     {
         var (author, problem) = await AuthorAsync(memberId, ct);
         if (author is null) return new(problem);
@@ -72,10 +72,13 @@ public sealed partial class SocialService(
         var cleanTitle = CleanText(title, _o.ThreadTitleMaxLength, singleLine: true);
         var cleanBody = CleanText(body, _o.ThreadBodyMaxLength);
         if (cleanTitle is null || cleanTitle.Length < 3 || cleanBody is null) return new(SocialOutcome.Invalid);
+        var topics = (await social.ListTopicsAsync(ct)).Where(t => t.IsActive).ToList();
+        var topic = topics.FirstOrDefault(t => t.Key == topicKey);
+        if (topic is null && topics.Count > 0) return new(SocialOutcome.NoTopic);
         if (await OverPostLimitAsync(memberId, ct)) return new(SocialOutcome.TooMany);
 
         return new(SocialOutcome.Ok,
-            await social.AddThreadAsync(memberId, siteId, lang, cleanTitle, cleanBody, time.GetUtcNow(), ct));
+            await social.AddThreadAsync(memberId, siteId, topic?.Key, lang, cleanTitle, cleanBody, time.GetUtcNow(), ct));
     }
 
     /// <summary>A thread page is visible when the thread is active, or to its author and moderators.</summary>

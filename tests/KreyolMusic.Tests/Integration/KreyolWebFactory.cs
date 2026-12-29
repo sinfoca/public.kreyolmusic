@@ -164,6 +164,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "019_admin_profile.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "020_member_events.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "021_ways_to_buy.sql")),
+            "drop table if exists fans.topic cascade; alter table fans.thread drop column if exists topic_key;",
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "022_thread_topics.sql")),
             "truncate fans.member_event, fans.member_photo, fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member, fans.article_view restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);

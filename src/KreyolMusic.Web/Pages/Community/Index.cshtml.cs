@@ -8,19 +8,25 @@ using Microsoft.AspNetCore.Mvc;
 namespace KreyolMusic.Web.Pages.Community;
 
 /// <summary>/{lang}/community: the fans' social page. Anyone can read active threads; signed-in
-/// fans can start one. New threads stay inactive until a moderator activates them.</summary>
+/// fans can start one, in one topic. ?topic= and ?culture= narrow the list, together or apart. New threads stay inactive until a moderator activates them.</summary>
 public sealed class IndexModel(ISocialStore store, SocialService social, CurrentFan current, SiteRegistry sites)
     : SitePageModel
 {
     public const int PageSize = 30;
 
-    [BindProperty(SupportsGet = true, Name = "page")] public int PageNumber { get; set; } = 1;
+    [BindProperty(SupportsGet = true, Name = "topic")] public string? TopicFilter { get; set; }
+    [BindProperty(SupportsGet = true, Name = "culture")] public int? CultureFilter { get; set; }
+    [BindProperty] public string? TopicKey { get; set; }
     [BindProperty] public string? Title { get; set; }
     [BindProperty] public string? Body { get; set; }
     [BindProperty] public int? SiteId { get; set; }
 
+    public int PageNumber { get; private set; } = 1;
     public IReadOnlyList<CommunityThread> Threads { get; private set; } = [];
     public IReadOnlyList<Site> Sites { get; private set; } = [];
+    /// <summary>The topics on offer, in the admins' order.</summary>
+    public IReadOnlyList<Topic> Topics { get; private set; } = [];
+    public IReadOnlyDictionary<string, string> TopicNames { get; private set; } = new Dictionary<string, string>();
     public Member? Me { get; private set; }
     public bool HasMore { get; private set; }
     public string? Error { get; private set; }
@@ -37,7 +43,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
     {
         if (User.MemberId() is not { } memberId) return Challenge();
         var siteId = SiteId is > 0 && await sites.FindAsync(SiteId.Value, ct) is not null ? SiteId : null;
-        var result = await social.StartThreadAsync(memberId, Title, Body, Lang, siteId, ct);
+        var result = await social.StartThreadAsync(memberId, Title, Body, Lang, siteId, TopicKey, ct);
         if (result.Ok)
         {
             TempData[SocialBlock.FlashKey] = T("social.sentForReview");
@@ -47,6 +53,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
         Error = result.Outcome switch
         {
             SocialOutcome.Invalid => T("community.titleInvalid"),
+            SocialOutcome.NoTopic => T("community.topicInvalid"),
             SocialOutcome.TooMany => T("social.tooMany"),
             SocialOutcome.Suspended => T("social.suspended"),
             _ => T("social.completeProfile"),
@@ -57,19 +64,30 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
 
     private async Task LoadAsync(CancellationToken ct)
     {
-        PageNumber = Math.Clamp(PageNumber, 1, 1000);
+        // Read from the query itself: "page" is also Razor Pages' own route value, which binding would pick first.
+        PageNumber = int.TryParse(Request.Query["page"], out var page) ? Math.Clamp(page, 1, 1000) : 1;
         Me = await current.GetAsync(ct);
-        var rows = await store.ListThreadsAsync(Me?.MemberId, null, PageSize + 1, (PageNumber - 1) * PageSize, ct);
+        Sites = await sites.AllAsync(ct);
+        var topics = await store.ListTopicsAsync(ct);
+        Topics = topics.Where(t => t.IsActive).ToList();
+        TopicNames = topics.ToDictionary(t => t.Key, t => t.Name(Lang));
+        // An unknown topic or culture in the address shows everything.
+        if (Topics.All(t => t.Key != TopicFilter)) TopicFilter = null;
+        if (Sites.All(s => s.SiteId != CultureFilter)) CultureFilter = null;
+        // Someone starting a thread from a filtered list most likely means that topic and culture.
+        if (HttpMethods.IsGet(Request.Method)) (TopicKey, SiteId) = (TopicFilter, CultureFilter);
+        var rows = await store.ListThreadsAsync(Me?.MemberId, CultureFilter, TopicFilter, PageSize + 1, (PageNumber - 1) * PageSize, ct);
         HasMore = rows.Count > PageSize;
         Threads = rows.Take(PageSize).ToList();
-        Sites = await sites.AllAsync(ct);
+        var about = string.Join(" · ", new[] { TopicFilter is null ? null : TopicNames[TopicFilter],
+            Sites.FirstOrDefault(s => s.SiteId == CultureFilter)?.Name }.OfType<string>());
         var meta = new PageMeta
         {
-            Title = T("community.title") + " | Kreyol Music",
+            Title = (about.Length > 0 ? about + " | " : "") + T("community.title") + " | Kreyol Music",
             Description = T("community.lead"),
-            CanonicalPath = SiteUrls.Community(Lang) + (PageNumber > 1 ? $"?page={PageNumber}" : ""),
+            CanonicalPath = SiteUrls.Community(Lang, TopicFilter, CultureFilter, PageNumber),
         };
-        AddLanguageAlternates(meta, SiteUrls.Community);
+        AddLanguageAlternates(meta, l => SiteUrls.Community(l, TopicFilter, CultureFilter));
         Meta = meta;
     }
 }

@@ -277,3 +277,10 @@ button.plain { background: var(--surface); color: var(--primary); border: 1px so
 .dash-jump a { padding: .3rem .75rem; border-radius: 999px; background: var(--soft); color: var(--text); font-size: .9rem; font-weight: 600; text-decoration: none; }
 .dash-jump a:hover { background: var(--primary); color: #fff; }
 .dash-todo .dash-stats { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); margin-bottom: .8rem; }
+
+/* Community topics */
+.admin-topic .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .6rem .9rem; width: 100%; }
+.admin-topic label { display: grid; gap: .2rem; font-size: .85rem; font-weight: 600; }
+.admin-topic input:not([type=checkbox]) { width: 100%; padding: .45rem .6rem; font: inherit; font-weight: 400; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.admin-topic .order input { width: 5.5rem; }
+.admin-topic .check { display: inline-flex; align-items: center; gap: .35rem; margin-right: auto; }

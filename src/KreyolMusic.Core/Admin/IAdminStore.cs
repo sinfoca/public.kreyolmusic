@@ -16,6 +16,8 @@ public interface IAdminStore
     Task ClearFailuresAsync(string email, CancellationToken ct = default);
     Task<AdminOutcome> SetSocialStatusAsync(Guid actorId, string kind, long id, string status, DateTimeOffset now,
         CancellationToken ct = default);
+    /// <summary>Adds a community topic or changes one. Invalid when a new topic's key is already used.</summary>
+    Task<AdminOutcome> SaveTopicAsync(Guid actorId, Social.Topic topic, bool isNew, DateTimeOffset now, CancellationToken ct = default);
     Task<AdminOutcome> SetBusinessStatusAsync(Guid actorId, long storeId, string status, DateTimeOffset now,
         CancellationToken ct = default);
     Task<AdminArticlePage> ArticlesAsync(AdminArticleQuery q, CancellationToken ct = default);
