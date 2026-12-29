@@ -1566,7 +1566,7 @@
     <comment>All cities</comment>
   </data>
   <data name="market.pinHint" xml:space="preserve">
-    <value>Nou jwenn pwen ou sou kat la apati adrès ou lè ou anrejistre. Pou mete l ou menm, klike sou kat la oswa trennen pwen an.</value>
+    <value>Nou chèche adrès ou lè ou anrejistre. Si ou nan yon mache oswa nan yon lari ki pa gen nimewo, klike sou kat la pou mete pwen an ou menm: direksyon yo ap mennen moun la.</value>
     <comment>Your map pin is found from your address when you save. To place it yourself, click the map or drag the pin.</comment>
   </data>
   <data name="market.view" xml:space="preserve">
@@ -1998,5 +1998,203 @@
   </data>
   <data name="store.noscript" xml:space="preserve">
     <value>Boutik la bezwen JavaScript. Aktive l pou achte.</value>
+  </data>
+  <data name="market.howBuy" xml:space="preserve">
+    <value>Kijan ou vle achte?</value>
+  </data>
+  <data name="market.anyWay" xml:space="preserve">
+    <value>Nenpòt fason</value>
+  </data>
+  <data name="market.way.visit" xml:space="preserve">
+    <value>An pèsòn</value>
+  </data>
+  <data name="market.way.online" xml:space="preserve">
+    <value>Boutik an liy</value>
+  </data>
+  <data name="market.way.app" xml:space="preserve">
+    <value>Aplikasyon mobil</value>
+  </data>
+  <data name="market.way.book" xml:space="preserve">
+    <value>Rezèvasyon</value>
+  </data>
+  <data name="market.way.chat" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="market.way.delivery" xml:space="preserve">
+    <value>Livrezon</value>
+  </data>
+  <data name="market.way.remote" xml:space="preserve">
+    <value>Pa apèl videyo</value>
+  </data>
+  <data name="market.way.quote" xml:space="preserve">
+    <value>Mande pri</value>
+  </data>
+  <data name="market.do.visit" xml:space="preserve">
+    <value>Vin wè nou</value>
+  </data>
+  <data name="market.do.online" xml:space="preserve">
+    <value>Achte kounye a</value>
+  </data>
+  <data name="market.do.app" xml:space="preserve">
+    <value>Pran aplikasyon an</value>
+  </data>
+  <data name="market.do.book" xml:space="preserve">
+    <value>Rezève kounye a</value>
+  </data>
+  <data name="market.do.chat" xml:space="preserve">
+    <value>Voye yon mesaj</value>
+  </data>
+  <data name="market.do.delivery" xml:space="preserve">
+    <value>Kòmande ak livrezon</value>
+  </data>
+  <data name="market.do.remote" xml:space="preserve">
+    <value>Pran randevou pou yon apèl</value>
+  </data>
+  <data name="market.do.quote" xml:space="preserve">
+    <value>Mande yon pri</value>
+  </data>
+  <data name="market.waysTitle" xml:space="preserve">
+    <value>Fason pou achte</value>
+  </data>
+  <data name="market.onlyApp" xml:space="preserve">
+    <value>Sou aplikasyon sèlman</value>
+  </data>
+  <data name="market.onlyOnline" xml:space="preserve">
+    <value>An liy sèlman</value>
+  </data>
+  <data name="market.worldwide" xml:space="preserve">
+    <value>disponib toupatou nan lemond</value>
+  </data>
+  <data name="market.availableIn" xml:space="preserve">
+    <value>disponib nan {0}</value>
+  </data>
+  <data name="market.countries" xml:space="preserve">
+    <value>{0} peyi</value>
+  </data>
+  <data name="market.comesTo" xml:space="preserve">
+    <value>Vin jwenn ou bò {0}</value>
+  </data>
+  <data name="market.action.appstore" xml:space="preserve">
+    <value>App Store</value>
+  </data>
+  <data name="market.action.googleplay" xml:space="preserve">
+    <value>Google Play</value>
+  </data>
+  <data name="market.action.delivery" xml:space="preserve">
+    <value>Kòmande ak livrezon</value>
+  </data>
+  <data name="market.action.delivery2" xml:space="preserve">
+    <value>Yon lòt sèvis livrezon</value>
+  </data>
+  <data name="market.action.remote" xml:space="preserve">
+    <value>Pran randevou pou yon apèl</value>
+  </data>
+  <data name="market.action.instagram" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="market.action.facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="market.formWays" xml:space="preserve">
+    <value>Kijan kliyan yo achte nan men ou?</value>
+  </data>
+  <data name="market.formWaysHint" xml:space="preserve">
+    <value>Chwazi omwen youn. Ou pa bezwen yon adrès.</value>
+  </data>
+  <data name="market.visitWhere" xml:space="preserve">
+    <value>Ki kote ou rankontre kliyan yo?</value>
+  </data>
+  <data name="market.visitPlace" xml:space="preserve">
+    <value>Nan adrès mwen</value>
+  </data>
+  <data name="market.visitTravel" xml:space="preserve">
+    <value>Mwen al jwenn kliyan an</value>
+  </data>
+  <data name="market.visitBoth" xml:space="preserve">
+    <value>Toulède</value>
+  </data>
+  <data name="market.appStore" xml:space="preserve">
+    <value>Lyen App Store</value>
+  </data>
+  <data name="market.googlePlay" xml:space="preserve">
+    <value>Lyen Google Play</value>
+  </data>
+  <data name="market.deliveryLink" xml:space="preserve">
+    <value>Lyen livrezon (Uber Eats, pwòp sit ou…)</value>
+  </data>
+  <data name="market.deliveryLink2" xml:space="preserve">
+    <value>Yon lòt lyen livrezon (si ou vle)</value>
+  </data>
+  <data name="market.remoteLink" xml:space="preserve">
+    <value>Lyen pou rezève yon apèl videyo</value>
+  </data>
+  <data name="market.instagram" xml:space="preserve">
+    <value>Paj Instagram</value>
+  </data>
+  <data name="market.facebook" xml:space="preserve">
+    <value>Paj Facebook</value>
+  </data>
+  <data name="market.noLinkHint" xml:space="preserve">
+    <value>Ou pa gen lyen? Kite l vid epi mete nimewo telefòn ou pi ba a.</value>
+  </data>
+  <data name="market.servesTitle" xml:space="preserve">
+    <value>Ki peyi ki ka achte nan men ou an liy?</value>
+  </data>
+  <data name="market.servesAll" xml:space="preserve">
+    <value>Tout peyi</value>
+  </data>
+  <data name="market.servesSome" xml:space="preserve">
+    <value>Sèlman peyi mwen chwazi yo</value>
+  </data>
+  <data name="market.mainButton" xml:space="preserve">
+    <value>Bouton prensipal ou</value>
+  </data>
+  <data name="market.mainButtonHint" xml:space="preserve">
+    <value>Premye bagay kliyan yo ka peze sou paj ou.</value>
+  </data>
+  <data name="market.badWays" xml:space="preserve">
+    <value>Tanpri chwazi omwen yon fason kliyan yo ka achte nan men ou.</value>
+  </data>
+  <data name="market.badWay.visit" xml:space="preserve">
+    <value>An pèsòn: tanpri mete adrès ou oswa vil ou, oswa yon nimewo telefòn si se ou ki al jwenn kliyan an.</value>
+  </data>
+  <data name="market.badWay.online" xml:space="preserve">
+    <value>Boutik an liy: tanpri mete lyen boutik ou a.</value>
+  </data>
+  <data name="market.badWay.app" xml:space="preserve">
+    <value>Aplikasyon mobil: tanpri mete lyen App Store oswa Google Play li.</value>
+  </data>
+  <data name="market.badWay.book" xml:space="preserve">
+    <value>Rezèvasyon: tanpri mete yon lyen rezèvasyon oswa yon nimewo telefòn.</value>
+  </data>
+  <data name="market.badWay.chat" xml:space="preserve">
+    <value>Mesaj: tanpri mete nimewo WhatsApp ou, oswa paj Instagram oswa Facebook ou.</value>
+  </data>
+  <data name="market.badWay.delivery" xml:space="preserve">
+    <value>Livrezon: tanpri mete yon lyen livrezon oswa yon nimewo telefòn.</value>
+  </data>
+  <data name="market.badWay.remote" xml:space="preserve">
+    <value>Pa apèl videyo: tanpri mete yon lyen pou rezève yon apèl, yon nimewo telefòn oswa yon imèl.</value>
+  </data>
+  <data name="market.badWay.quote" xml:space="preserve">
+    <value>Mande pri: tanpri mete yon adrès imèl oswa yon nimewo telefòn.</value>
+  </data>
+  <data name="market.badApp" xml:space="preserve">
+    <value>Tanpri mete paj aplikasyon an sou App Store (apps.apple.com) oswa Google Play (play.google.com).</value>
+  </data>
+  <data name="market.badSocial" xml:space="preserve">
+    <value>Tanpri antre non oswa lyen yon paj Instagram oswa Facebook.</value>
+  </data>
+  <data name="market.badServes" xml:space="preserve">
+    <value>Tanpri chwazi peyi ki ka achte nan men ou an liy, oswa chwazi tout peyi.</value>
+  </data>
+  <data name="market.hours" xml:space="preserve">
+    <value>Jou ak lè (si ou vle)</value>
+  </data>
+  <data name="market.hoursTitle" xml:space="preserve">
+    <value>Jou ak lè</value>
+  </data>
+  <data name="market.hoursExample" xml:space="preserve">
+    <value>Samdi, 8è dimaten rive 2zè apremidi</value>
   </data>
 </root>
