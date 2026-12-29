@@ -17,14 +17,18 @@ public interface ISocialStore
     Task<bool> ToggleReactionAsync(string targetType, long targetId, Guid memberId, string emoji, DateTimeOffset now,
         CancellationToken ct = default);
 
-    Task<CommunityThread> AddThreadAsync(Guid memberId, int? siteId, string lang, string title, string body,
+    Task<CommunityThread> AddThreadAsync(Guid memberId, int? siteId, string? topicKey, string lang, string title, string body,
         DateTimeOffset now, CancellationToken ct = default);
 
     Task<CommunityThread?> GetThreadAsync(long threadId, CancellationToken ct = default);
 
-    /// <summary>Active threads, most recent activity first, plus the viewer's own inactive ones.</summary>
-    Task<IReadOnlyList<CommunityThread>> ListThreadsAsync(Guid? viewer, int? siteId, int limit, int offset,
+    /// <summary>Active threads, most recent activity first, plus the viewer's own inactive ones;
+    /// optionally for one culture, one topic, or both.</summary>
+    Task<IReadOnlyList<CommunityThread>> ListThreadsAsync(Guid? viewer, int? siteId, string? topicKey, int limit, int offset,
         CancellationToken ct = default);
+
+    /// <summary>Every topic in display order, hidden ones included.</summary>
+    Task<IReadOnlyList<Topic>> ListTopicsAsync(CancellationToken ct = default);
 
     Task<IReadOnlyList<ModerationItem>> ListForModerationAsync(string status, int limit, CancellationToken ct = default);
 

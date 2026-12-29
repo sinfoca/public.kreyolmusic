@@ -313,6 +313,26 @@
     <value>{0} 发布</value>
     <comment>by {0}</comment>
   </data>
+  <data name="community.topic" xml:space="preserve">
+    <value>主题</value>
+    <comment>Topic</comment>
+  </data>
+  <data name="community.chooseTopic" xml:space="preserve">
+    <value>选择主题</value>
+    <comment>Choose a topic</comment>
+  </data>
+  <data name="community.topicInvalid" xml:space="preserve">
+    <value>请为话题选择一个主题。</value>
+    <comment>Please choose a topic for your thread.</comment>
+  </data>
+  <data name="community.show" xml:space="preserve">
+    <value>显示</value>
+    <comment>Show</comment>
+  </data>
+  <data name="community.noMatches" xml:space="preserve">
+    <value>这里还没有话题。来发起第一个吧！</value>
+    <comment>No threads here yet. Start the first one!</comment>
+  </data>
   <data name="moderation.title" xml:space="preserve">
     <value>审核</value>
     <comment>Moderation</comment>

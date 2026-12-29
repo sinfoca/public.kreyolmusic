@@ -7,12 +7,13 @@ namespace KreyolMusic.Web.Pages.Community;
 
 /// <summary>/{lang}/community/{id}/{slug}: one thread with its reactions and replies.
 /// Inactive threads are shown only to their author and to moderators.</summary>
-public sealed class ThreadModel(SocialService social, CurrentFan current, SocialBlockLoader loader) : SitePageModel
+public sealed class ThreadModel(SocialService social, CurrentFan current, SocialBlockLoader loader, ISocialStore store) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
 
     public CommunityThread Thread { get; private set; } = null!;
+    public Topic? Topic { get; private set; }
     public SocialBlock Social { get; private set; } = null!;
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
@@ -25,6 +26,8 @@ public sealed class ThreadModel(SocialService social, CurrentFan current, Social
             return RedirectPermanent(path + Request.QueryString);
 
         Thread = thread;
+        if (thread.TopicKey is not null)
+            Topic = (await store.ListTopicsAsync(ct)).FirstOrDefault(t => t.Key == thread.TopicKey);
         Social = await loader.LoadAsync(Lang, TargetType.Thread, thread.ThreadId, path, "community.replies.title",
             TempData[SocialBlock.FlashKey] as string, ct);
 

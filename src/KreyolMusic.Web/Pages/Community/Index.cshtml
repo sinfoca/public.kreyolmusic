@@ -22,6 +22,17 @@
                 {
                     <p class="error" role="alert">@Model.Error</p>
                 }
+                @if (Model.Topics.Count > 0)
+                {
+                    <label for="TopicKey">@Model.T("community.topic")</label>
+                    <select id="TopicKey" name="TopicKey" required>
+                        <option value="">@Model.T("community.chooseTopic")</option>
+                        @foreach (var topic in Model.Topics)
+                        {
+                            <option value="@topic.Key" selected="@(Model.TopicKey == topic.Key ? "selected" : null)">@topic.Name(Model.Lang)</option>
+                        }
+                    </select>
+                }
                 <label for="Title">@Model.T("community.threadTitle")</label>
                 <input id="Title" name="Title" value="@Model.Title" maxlength="140" required />
                 <label for="Body">@Model.T("community.threadBody")</label>
@@ -47,9 +58,32 @@
         <p><a class="button" href="@SiteUrls.SignIn(Model.Lang)?returnUrl=@Uri.EscapeDataString(SiteUrls.Community(Model.Lang))">@Model.T("social.signinToComment")</a></p>
     }
 
+    @if (Model.Topics.Count > 0)
+    {
+        <nav class="chips" aria-label="@Model.T("community.topic")">
+            <a href="@SiteUrls.Community(Model.Lang, null, Model.CultureFilter)" aria-current="@(Model.TopicFilter is null ? "page" : null)">@Model.T("news.all")</a>
+            @foreach (var topic in Model.Topics)
+            {
+                <a href="@SiteUrls.Community(Model.Lang, topic.Key, Model.CultureFilter)" aria-current="@(Model.TopicFilter == topic.Key ? "page" : null)">@topic.Name(Model.Lang)</a>
+            }
+        </nav>
+    }
+    <form class="culture-filter" method="get" action="@SiteUrls.Community(Model.Lang)">
+        @if (Model.TopicFilter is not null) { <input type="hidden" name="topic" value="@Model.TopicFilter" /> }
+        <label class="visually-hidden" for="culture-filter">@Model.T("market.cultures")</label>
+        <select id="culture-filter" name="culture">
+            <option value="">@Model.T("market.allCultures")</option>
+            @foreach (var s in Model.Sites)
+            {
+                <option value="@s.SiteId" selected="@(Model.CultureFilter == s.SiteId ? "selected" : null)">@s.Name</option>
+            }
+        </select>
+        <button type="submit" class="secondary">@Model.T("community.show")</button>
+    </form>
+
     @if (Model.Threads.Count == 0)
     {
-        <p class="empty">@Model.T("community.empty")</p>
+        <p class="empty">@Model.T(Model.TopicFilter is null && Model.CultureFilter is null ? "community.empty" : "community.noMatches")</p>
     }
     <ul class="threads">
         @foreach (var t in Model.Threads)
@@ -58,6 +92,7 @@
                 <a href="@SiteUrls.Thread(Model.Lang, t.ThreadId, Slug.From(t.Title, "thread"))" lang="@t.Lang">@t.Title</a>
                 <p class="meta">
                     @Model.T("community.by", t.AuthorName)
+                    @if (t.TopicKey is { } key && Model.TopicNames.TryGetValue(key, out var topicName)) { <span class="tag topic">@topicName</span> }
                     @if (t.SiteId is { } sid && siteNames.TryGetValue(sid, out var siteName)) { <span class="tag">@siteName</span> }
                     · @Model.T("community.replies", t.ReplyCount)
                     · <time datetime="@t.LastActivityAt.ToString("O")">@t.LastActivityAt.ToString("d MMM yyyy", culture)</time>
@@ -71,6 +106,6 @@
     </ul>
     @if (Model.HasMore)
     {
-        <p><a href="@SiteUrls.Community(Model.Lang)?page=@(Model.PageNumber + 1)">@Model.T("community.older") →</a></p>
+        <p><a href="@SiteUrls.Community(Model.Lang, Model.TopicFilter, Model.CultureFilter, Model.PageNumber + 1)">@Model.T("community.older") →</a></p>
     }
 </section>

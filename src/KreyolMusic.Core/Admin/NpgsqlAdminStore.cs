@@ -79,6 +79,15 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         return Outcome(await cmd.ExecuteScalarAsync(ct) as string);
     }
 
+    public async Task<AdminOutcome> SaveTopicAsync(Guid actorId, Social.Topic topic, bool isNew, DateTimeOffset now,
+        CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_topic_save", P("p_actor_id", actorId), P("p_topic_key", topic.Key),
+            P("p_is_new", isNew), P("p_names", NpgsqlTypes.NpgsqlDbType.Jsonb, System.Text.Json.JsonSerializer.Serialize(topic.Names)),
+            P("p_sort_order", topic.SortOrder), P("p_is_active", topic.IsActive), P("p_now", now));
+        return Outcome(await cmd.ExecuteScalarAsync(ct) as string);
+    }
+
     public async Task<AdminOutcome> SetBusinessStatusAsync(Guid actorId, long storeId, string status, DateTimeOffset now,
         CancellationToken ct = default)
     {

@@ -80,6 +80,15 @@ public static class SiteUrls
         string.IsNullOrWhiteSpace(query) ? $"/{lang}/search" : $"/{lang}/search?q={Uri.EscapeDataString(query)}";
 
     public static string Community(string lang) => $"/{lang}/community";
+    /// <summary>The community page for one topic, one culture, or both: /{lang}/community?topic=food&amp;culture=1</summary>
+    public static string Community(string lang, string? topic, int? siteId, int page = 1)
+    {
+        var query = string.Join("&", new[]
+        {
+            topic is null ? null : $"topic={topic}", siteId is > 0 ? $"culture={siteId}" : null, page > 1 ? $"page={page}" : null,
+        }.OfType<string>());
+        return Community(lang) + (query.Length > 0 ? "?" + query : "");
+    }
     /// <summary>The Kreyol Music online store (Ecwid).</summary>
     public static string Shop(string lang) => $"/{lang}/store";
     public static string Thread(string lang, long threadId, string slug) => $"/{lang}/community/{threadId}/{slug}";

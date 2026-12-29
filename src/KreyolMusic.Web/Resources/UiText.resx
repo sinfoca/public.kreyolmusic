@@ -236,6 +236,21 @@
   <data name="community.by" xml:space="preserve">
     <value>by {0}</value>
   </data>
+  <data name="community.topic" xml:space="preserve">
+    <value>Topic</value>
+  </data>
+  <data name="community.chooseTopic" xml:space="preserve">
+    <value>Choose a topic</value>
+  </data>
+  <data name="community.topicInvalid" xml:space="preserve">
+    <value>Please choose a topic for your thread.</value>
+  </data>
+  <data name="community.show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="community.noMatches" xml:space="preserve">
+    <value>No threads here yet. Start the first one!</value>
+  </data>
   <data name="moderation.title" xml:space="preserve">
     <value>Moderation</value>
   </data>

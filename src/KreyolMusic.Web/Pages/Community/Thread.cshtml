@@ -11,6 +11,7 @@
         <img class="avatar" src="@SiteUrls.Avatar(t.MemberId)" alt="" width="32" height="32" />
         @Model.T("community.by", t.AuthorName)
         · <time datetime="@t.CreatedAt.ToString("O")">@t.CreatedAt.ToString("d MMM yyyy, HH:mm", culture)</time>
+        @if (Model.Topic is { IsActive: true } topic) { <a class="tag topic" href="@SiteUrls.Community(Model.Lang, topic.Key, null)">@topic.Name(Model.Lang)</a> }
     </p>
     @if (!t.IsActive)
     {

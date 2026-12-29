@@ -157,7 +157,7 @@ public sealed class SocialTests : IAsyncLifetime
     {
         var r = await _fan.SubmitFormAsync("/en/community", new()
         {
-            ["Title"] = "Best konpa album of 2026?", ["Body"] = "Mine is…", ["SiteId"] = "1",
+            ["Title"] = "Best konpa album of 2026?", ["Body"] = "Mine is…", ["SiteId"] = "1", ["TopicKey"] = "music",
         });
         Assert.Equal("/en/community/1/best-konpa-album-of-2026", r.Location());
 
@@ -194,7 +194,7 @@ public sealed class SocialTests : IAsyncLifetime
     [DbFact]
     public async Task Pending_thread_feed_is_hidden_from_the_public()
     {
-        await _fan.SubmitFormAsync("/en/community", new() { ["Title"] = "Pending one", ["Body"] = "b" });
+        await _fan.SubmitFormAsync("/en/community", new() { ["Title"] = "Pending one", ["Body"] = "b", ["TopicKey"] = "help" });
         Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/api/social/thread/1")).StatusCode);
     }
 }

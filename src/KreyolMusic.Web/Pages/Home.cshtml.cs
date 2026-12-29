@@ -58,7 +58,7 @@ public sealed class HomeModel(IContentRepository content, ICultureRepository cul
         ShowTotal = allShows.Count;
         Shows = allShows.Take(ShowCount).ToList();
         Businesses = await stores.SearchAsync(new BusinessQuery(Limit: BusinessCount), now, ct);
-        Threads = (await social.ListThreadsAsync(null, null, ThreadCount, 0, ct)).Where(t => t.IsActive).ToList();
+        Threads = (await social.ListThreadsAsync(null, null, null, ThreadCount, 0, ct)).Where(t => t.IsActive).ToList();
 
         var meta = new PageMeta
         {

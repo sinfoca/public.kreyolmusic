@@ -31,6 +31,14 @@ public static class Reactions
     public static bool IsValid(string? key) => All.Any(r => r.Key == key);
 }
 
+/// <summary>What a community thread is about: one per thread, from the list in fans.topic that admins edit.</summary>
+public sealed record Topic(string Key, IReadOnlyDictionary<string, string> Names, int SortOrder, bool IsActive)
+{
+    /// <summary>The name in a language, or in English when it has none.</summary>
+    public string Name(string lang) =>
+        Names.TryGetValue(lang, out var n) && n.Length > 0 ? n : Names.GetValueOrDefault("en", Key);
+}
+
 public sealed record Comment
 {
     public long CommentId { get; init; }
@@ -50,6 +58,9 @@ public sealed record CommunityThread
     public Guid MemberId { get; init; }
     public required string AuthorName { get; init; }
     public int? SiteId { get; init; }
+
+    /// <summary>Null for threads posted before topics existed.</summary>
+    public string? TopicKey { get; init; }
     public required string Lang { get; init; }
     public required string Title { get; init; }
     public required string Body { get; init; }
