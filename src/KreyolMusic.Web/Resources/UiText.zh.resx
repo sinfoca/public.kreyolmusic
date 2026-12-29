@@ -1566,7 +1566,7 @@
     <comment>All cities</comment>
   </data>
   <data name="market.pinHint" xml:space="preserve">
-    <value>保存时会根据您的地址在地图上标出位置。如需自行设置，请点击地图或拖动标记。</value>
+    <value>保存时我们会查找你的地址。如果你在市场或没有门牌号的街道，请点击地图自行放置图钉，路线会指向那里。</value>
     <comment>Your map pin is found from your address when you save. To place it yourself, click the map or drag the pin.</comment>
   </data>
   <data name="market.view" xml:space="preserve">
@@ -2187,5 +2187,14 @@
   </data>
   <data name="market.badServes" xml:space="preserve">
     <value>请选择可在线购买的国家，或选择所有国家。</value>
+  </data>
+  <data name="market.hours" xml:space="preserve">
+    <value>营业日和时间（可选）</value>
+  </data>
+  <data name="market.hoursTitle" xml:space="preserve">
+    <value>营业日和时间</value>
+  </data>
+  <data name="market.hoursExample" xml:space="preserve">
+    <value>周六 8:00–14:00</value>
   </data>
 </root>

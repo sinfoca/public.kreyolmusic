@@ -1173,7 +1173,7 @@
     <value>Toutes les villes</value>
   </data>
   <data name="market.pinHint" xml:space="preserve">
-    <value>Votre repère sur la carte est trouvé à partir de votre adresse à l’enregistrement. Pour le placer vous-même, cliquez sur la carte ou faites glisser le repère.</value>
+    <value>Nous cherchons votre adresse à l’enregistrement. Au marché ou dans une rue sans numéro, cliquez sur la carte pour placer le repère vous-même : l’itinéraire y mènera.</value>
   </data>
   <data name="market.view" xml:space="preserve">
     <value>Affichage</value>
@@ -1750,5 +1750,14 @@
   </data>
   <data name="market.badServes" xml:space="preserve">
     <value>Choisissez les pays qui peuvent acheter en ligne, ou tous les pays.</value>
+  </data>
+  <data name="market.hours" xml:space="preserve">
+    <value>Jours et heures (facultatif)</value>
+  </data>
+  <data name="market.hoursTitle" xml:space="preserve">
+    <value>Jours et heures</value>
+  </data>
+  <data name="market.hoursExample" xml:space="preserve">
+    <value>Le samedi, de 8 h à 14 h</value>
   </data>
 </root>

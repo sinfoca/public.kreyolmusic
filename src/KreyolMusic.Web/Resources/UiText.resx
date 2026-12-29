@@ -1176,7 +1176,7 @@
     <value>All cities</value>
   </data>
   <data name="market.pinHint" xml:space="preserve">
-    <value>Your map pin is found from your address when you save. To place it yourself, click the map or drag the pin.</value>
+    <value>We look for your address when you save. In a market or on a street with no number, click the map to place the pin yourself: directions will go there.</value>
   </data>
   <data name="market.view" xml:space="preserve">
     <value>View</value>
@@ -1753,5 +1753,14 @@
   </data>
   <data name="market.badServes" xml:space="preserve">
     <value>Please pick the countries that can buy from you online, or choose every country.</value>
+  </data>
+  <data name="market.hours" xml:space="preserve">
+    <value>Days and hours (optional)</value>
+  </data>
+  <data name="market.hoursTitle" xml:space="preserve">
+    <value>Days and hours</value>
+  </data>
+  <data name="market.hoursExample" xml:space="preserve">
+    <value>Saturdays, 8 am to 2 pm</value>
   </data>
 </root>

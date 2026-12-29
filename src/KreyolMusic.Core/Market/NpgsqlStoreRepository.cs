@@ -39,11 +39,11 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
         return await r.ReadAsync(ct) ? new GeoPoint(r.GetDouble(0), r.GetDouble(1)) : null;
     }
 
-    public async Task<bool> SetLocationAsync(long storeId, Guid memberId, GeoPoint? point, CancellationToken ct = default)
+    public async Task<bool> SetPinAsync(long storeId, Guid memberId, GeoPoint? point, bool placed, CancellationToken ct = default)
     {
-        await using var cmd = Call(db, "fans.fn_public_market_business_set_location", P("p_store_id", storeId),
+        await using var cmd = Call(db, "fans.fn_public_market_business_set_pin", P("p_store_id", storeId),
             P("p_member_id", memberId), P("p_latitude", NpgsqlDbType.Double, point?.Latitude),
-            P("p_longitude", NpgsqlDbType.Double, point?.Longitude));
+            P("p_longitude", NpgsqlDbType.Double, point?.Longitude), P("p_placed", placed));
         return await cmd.ExecuteScalarAsync(ct) is true;
     }
 
@@ -133,7 +133,7 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
             P("p_app_store_url", NpgsqlDbType.Text, i.AppStoreUrl), P("p_google_play_url", NpgsqlDbType.Text, i.GooglePlayUrl),
             P("p_delivery_url", NpgsqlDbType.Text, i.DeliveryUrl), P("p_delivery_url2", NpgsqlDbType.Text, i.DeliveryUrl2),
             P("p_remote_url", NpgsqlDbType.Text, i.RemoteUrl), P("p_instagram_url", NpgsqlDbType.Text, i.InstagramUrl),
-            P("p_facebook_url", NpgsqlDbType.Text, i.FacebookUrl), P("p_now", now));
+            P("p_facebook_url", NpgsqlDbType.Text, i.FacebookUrl), P("p_hours", NpgsqlDbType.Text, i.Hours), P("p_now", now));
         return await cmd.ExecuteScalarAsync(ct) is long id ? id : null;
     }
 
@@ -210,7 +210,7 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
                 card = card with
                 {
                     Ways = InOrder(r.GetFieldValue<string[]>(11)), MainWay = r.GetString(12), VisitMode = Str(r, 13),
-                    Worldwide = r.GetBoolean(14), Serves = r.GetFieldValue<string[]>(15), MainLink = Str(r, 16),
+                    Worldwide = r.GetBoolean(14), Serves = r.GetFieldValue<string[]>(15), MainLink = Str(r, 16), Hours = Str(r, 17),
                 };
             list.Add(card);
             total = r.GetInt64(10);
@@ -236,7 +236,7 @@ public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepositor
                 Ways = InOrder(r.GetFieldValue<string[]>(28)), MainWay = r.GetString(29), VisitMode = Str(r, 30),
                 Worldwide = r.GetBoolean(31), Serves = r.GetFieldValue<string[]>(32), AppStoreUrl = Str(r, 33),
                 GooglePlayUrl = Str(r, 34), DeliveryUrl = Str(r, 35), DeliveryUrl2 = Str(r, 36), RemoteUrl = Str(r, 37),
-                InstagramUrl = Str(r, 38), FacebookUrl = Str(r, 39),
+                InstagramUrl = Str(r, 38), FacebookUrl = Str(r, 39), Hours = Str(r, 40), PinPlaced = r.GetBoolean(41),
             });
         return list;
     }

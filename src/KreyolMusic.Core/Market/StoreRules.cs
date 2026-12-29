@@ -25,6 +25,7 @@ public static class StoreRules
     }
 
     public static string? CleanCity(string? s) => Trim(s) is { } t ? t[..Math.Min(t.Length, 80)] : null;
+    public static string? CleanHours(string? s) => Trim(s) is { } t ? t[..Math.Min(t.Length, 120)] : null;
     public static string? CleanAddress(string? s) => Trim(s) is { } t ? t[..Math.Min(t.Length, 200)] : null;
 
     /// <summary>A phone or WhatsApp number as digits with an optional leading +, 6 to 15 digits; null otherwise.

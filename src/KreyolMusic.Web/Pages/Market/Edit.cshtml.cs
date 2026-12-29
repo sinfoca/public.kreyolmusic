@@ -43,6 +43,7 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
     [BindProperty] public string? RemoteUrl { get; set; }
     [BindProperty] public string? InstagramUrl { get; set; }
     [BindProperty] public string? FacebookUrl { get; set; }
+    [BindProperty] public string? Hours { get; set; }
     // The pin as typed by the map script (invariant culture, whatever the page language).
     [BindProperty] public string? Latitude { get; set; }
     [BindProperty] public string? Longitude { get; set; }
@@ -66,7 +67,7 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             (Name, Tagline, Description, ShopUrl, SiteId) = (s.Name, s.Tagline, s.Description, s.ShopUrl, s.SiteId);
             (CategoryId, SubcategoryId, CountryCode, City, Address) = (s.CategoryId ?? 0, s.SubcategoryId, s.CountryCode, s.City, s.Address);
             (Phone, Whatsapp, Email, BookingUrl, MenuUrl) = (s.Phone, s.Whatsapp, s.Email, s.BookingUrl, s.MenuUrl);
-            VideoUrl = s.VideoUrl;
+            (VideoUrl, Hours) = (s.VideoUrl, s.Hours);
             (Ways, MainWay, VisitMode, Worldwide, Serves) = ([.. s.Ways], s.MainWay, s.VisitMode, s.Worldwide, [.. s.Serves]);
             (AppStoreUrl, GooglePlayUrl, DeliveryUrl, DeliveryUrl2) = (s.AppStoreUrl, s.GooglePlayUrl, s.DeliveryUrl, s.DeliveryUrl2);
             (RemoteUrl, InstagramUrl, FacebookUrl) = (s.RemoteUrl, s.InstagramUrl, s.FacebookUrl);
@@ -105,7 +106,7 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             { Pin = GeoPoint.From(Parse(Latitude), Parse(Longitude)), PinMoved = PinMoved,
               Ways = Ways, MainWay = MainWay, VisitMode = VisitMode, Worldwide = Worldwide, Serves = Serves,
               AppStoreUrl = AppStoreUrl, GooglePlayUrl = GooglePlayUrl, DeliveryUrl = DeliveryUrl, DeliveryUrl2 = DeliveryUrl2,
-              RemoteUrl = RemoteUrl, InstagramUrl = InstagramUrl, FacebookUrl = FacebookUrl }, ct);
+              RemoteUrl = RemoteUrl, InstagramUrl = InstagramUrl, FacebookUrl = FacebookUrl, Hours = Hours }, ct);
         switch (result.Outcome)
         {
             case MarketOutcome.Ok:

@@ -1566,7 +1566,7 @@
     <comment>All cities</comment>
   </data>
   <data name="market.pinHint" xml:space="preserve">
-    <value>保存時に住所から地図上のピンを設定します。自分で置くには、地図をクリックするかピンをドラッグしてください。</value>
+    <value>保存時に住所を検索します。市場や番地のない通りの場合は、地図をクリックしてピンを置いてください。道順はそこへ案内します。</value>
     <comment>Your map pin is found from your address when you save. To place it yourself, click the map or drag the pin.</comment>
   </data>
   <data name="market.view" xml:space="preserve">
@@ -2187,5 +2187,14 @@
   </data>
   <data name="market.badServes" xml:space="preserve">
     <value>オンラインで購入できる国を選ぶか、すべての国を選んでください。</value>
+  </data>
+  <data name="market.hours" xml:space="preserve">
+    <value>営業日・時間（任意）</value>
+  </data>
+  <data name="market.hoursTitle" xml:space="preserve">
+    <value>営業日・時間</value>
+  </data>
+  <data name="market.hoursExample" xml:space="preserve">
+    <value>土曜日 8:00〜14:00</value>
   </data>
 </root>

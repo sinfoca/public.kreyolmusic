@@ -116,6 +116,8 @@
                 <label for="address">@Model.T("market.address")</label>
                 <input id="address" name="Address" type="text" maxlength="200" value="@Model.Address" />
             </div>
+            <label for="hours">@Model.T("market.hours")</label>
+            <input id="hours" name="Hours" type="text" maxlength="120" value="@Model.Hours" placeholder="@Model.T("market.hoursExample")" />
             <div class="biz-pin" data-place>
                 <p class="hint">@Model.T("market.pinHint")</p>
                 <div id="pin-map" class="pin-map" data-lat="@Model.Latitude"

@@ -24,6 +24,8 @@ public sealed record StoreCard(long StoreId, int SiteId, string Name, string? Ta
 
     /// <summary>The <see cref="BusinessField"/> its card's button opens, or null when the button opens its page.</summary>
     public string? MainLink { get; init; }
+    /// <summary>When it is open, in the owner's words ("Saturdays, 8 to 2").</summary>
+    public string? Hours { get; init; }
 }
 
 /// <summary>One page of directory results and how many there are in all.</summary>
@@ -56,6 +58,8 @@ public sealed record Store
     public DateTimeOffset? TrialEndsAt { get; init; }
     public DateTimeOffset? PaidUntil { get; init; }
     public bool IsListed { get; init; }
+    /// <summary>Whether the owner put its map pin there by hand; directions then go to the pin.</summary>
+    public bool PinPlaced { get; init; }
     public long ClickCount { get; init; }
     public int? CategoryId { get; init; }
     public int? SubcategoryId { get; init; }
@@ -78,6 +82,8 @@ public sealed record Store
     public string? RemoteUrl { get; init; }
     public string? InstagramUrl { get; init; }
     public string? FacebookUrl { get; init; }
+    /// <summary>When it is open, in the owner's words ("Saturdays, 8 to 2").</summary>
+    public string? Hours { get; init; }
 
     /// <summary>How customers buy from it (see <see cref="BusinessWay"/>), in the directory's order.</summary>
     public IReadOnlyList<string> Ways { get; init; } = [];
@@ -136,6 +142,8 @@ public sealed record StoreInput(int SiteId, string Name, string? Tagline, string
     public string? RemoteUrl { get; init; }
     public string? InstagramUrl { get; init; }
     public string? FacebookUrl { get; init; }
+    /// <summary>When it is open, in the owner's words ("Saturdays, 8 to 2").</summary>
+    public string? Hours { get; init; }
 
     /// <summary>How customers buy from it (see <see cref="BusinessWay"/>), in the directory's order.</summary>
     public IReadOnlyList<string> Ways { get; init; } = [];

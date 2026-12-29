@@ -31,6 +31,7 @@ public sealed record BusinessForm(int SiteId, int CategoryId, int? SubcategoryId
     public string? RemoteUrl { get; init; }
     public string? InstagramUrl { get; init; }
     public string? FacebookUrl { get; init; }
+    public string? Hours { get; init; }
 }
 
 /// <summary>Store owners' and admins' actions on the marketplace, with the checks they need.</summary>
@@ -117,6 +118,7 @@ public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeP
             CategoryId = category.CategoryId, SubcategoryId = subcategoryId, CountryCode = country,
             City = city, Address = address, Phone = Kept(BusinessField.Phone), Whatsapp = Kept(BusinessField.Whatsapp),
             Email = Kept(BusinessField.Email), BookingUrl = Kept(BusinessField.Booking), MenuUrl = Kept(BusinessField.Menu),
+            Hours = ways.All(BusinessWay.IsDistance) ? null : StoreRules.CleanHours(f.Hours),
             VideoUrl = video, AppStoreUrl = Kept(BusinessField.AppStore), GooglePlayUrl = Kept(BusinessField.GooglePlay),
             DeliveryUrl = Kept(BusinessField.Delivery), DeliveryUrl2 = Kept(BusinessField.Delivery2),
             RemoteUrl = Kept(BusinessField.Remote), InstagramUrl = Kept(BusinessField.Instagram),
@@ -135,7 +137,7 @@ public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeP
         static bool Has(string? s) => !string.IsNullOrWhiteSpace(s);
     }
 
-    /// <summary>The owner's own pin wins. Otherwise the pin is found from the address when the business is new,
+    /// <summary>The owner's own pin wins, and stays until the town changes. Otherwise the pin is found from the address when the business is new,
     /// has no pin yet or its location changed; if it can't be found, a changed location clears the old pin.
     /// A business customers can't go to (an app, an online shop, one that travels to them) has no pin.</summary>
     private async Task PlacePinAsync(long storeId, Guid memberId, BusinessForm f, StoreInput input, Store? before,
@@ -143,22 +145,25 @@ public sealed class MarketService(IStoreRepository stores, IFanStore fans, TimeP
     {
         if (!BusinessWay.HasPlace(input.Ways, input.VisitMode))
         {
-            if (before is not null) await stores.SetLocationAsync(storeId, memberId, null, ct);
+            if (before is not null) await stores.SetPinAsync(storeId, memberId, null, false, ct);
             return;
         }
         if (f.PinMoved && f.Pin is { } pin)
         {
-            await stores.SetLocationAsync(storeId, memberId, pin, ct);
+            await stores.SetPinAsync(storeId, memberId, pin, true, ct);
             return;
         }
         var moved = before is null || !Same(before.Address, input.Address) || !Same(before.City, input.City)
             || before.CountryCode != input.CountryCode;
         var current = before is null ? null : await stores.LocationAsync(storeId, ct);
         if (!moved && current is not null) return;
+        // A pin placed by hand stays when only the address is reworded ("Stall 14" to "Stall 15") in the same town.
+        if (current is not null && before is { PinPlaced: true } && Same(before.City, input.City)
+            && before.CountryCode == input.CountryCode) return;
         GeoPoint? found = null;
         try { found = await geocoder.FindAsync(input.Address, input.City, input.CountryCode!, ct); }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested) { }
-        if (found is not null || current is not null) await stores.SetLocationAsync(storeId, memberId, found, ct);
+        if (found is not null || current is not null) await stores.SetPinAsync(storeId, memberId, found, false, ct);
 
         static bool Same(string? a, string? b) => string.Equals(a?.Trim(), b?.Trim(), StringComparison.OrdinalIgnoreCase);
     }

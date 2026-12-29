@@ -111,6 +111,7 @@
                             <strong>@s.Name</strong>
                             <span class="biz-kind">@(Model.SubcategoryName(s.SubcategoryId) ?? Model.CategoryName(s.CategoryId))</span>
                             @if (where.Length > 0) { <span class="biz-where">@where</span> }
+                            @if (s.Hours is not null) { <span class="biz-where">@s.Hours</span> }
                         </span>
                         @if (s.Tagline is not null) { <span class="tagline">@s.Tagline</span> }
                     </a>

@@ -1566,7 +1566,7 @@
     <comment>All cities</comment>
   </data>
   <data name="market.pinHint" xml:space="preserve">
-    <value>Su marcador en el mapa se encuentra a partir de su dirección al guardar. Para colocarlo usted mismo, haga clic en el mapa o arrastre el marcador.</value>
+    <value>Buscamos tu dirección al guardar. En un mercado o una calle sin número, haz clic en el mapa para colocar el marcador: las indicaciones llevarán ahí.</value>
     <comment>Your map pin is found from your address when you save. To place it yourself, click the map or drag the pin.</comment>
   </data>
   <data name="market.view" xml:space="preserve">
@@ -2187,5 +2187,14 @@
   </data>
   <data name="market.badServes" xml:space="preserve">
     <value>Elige los países que pueden comprarte en línea, o todos los países.</value>
+  </data>
+  <data name="market.hours" xml:space="preserve">
+    <value>Días y horarios (opcional)</value>
+  </data>
+  <data name="market.hoursTitle" xml:space="preserve">
+    <value>Días y horarios</value>
+  </data>
+  <data name="market.hoursExample" xml:space="preserve">
+    <value>Sábados, de 8:00 a 14:00</value>
   </data>
 </root>

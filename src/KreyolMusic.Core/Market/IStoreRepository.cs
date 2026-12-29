@@ -10,8 +10,8 @@ public interface IStoreRepository
     /// <summary>A business's map pin, or null.</summary>
     Task<GeoPoint?> LocationAsync(long storeId, CancellationToken ct = default);
 
-    /// <summary>Sets (null clears) the pin of a business the member owns.</summary>
-    Task<bool> SetLocationAsync(long storeId, Guid memberId, GeoPoint? point, CancellationToken ct = default);
+    /// <summary>Sets (null clears) the pin of a business the member owns, and whether they placed it by hand.</summary>
+    Task<bool> SetPinAsync(long storeId, Guid memberId, GeoPoint? point, bool placed, CancellationToken ct = default);
 
     /// <summary>Pins of listed businesses matching the filters (paging ignored), at most 2000.</summary>
     Task<IReadOnlyList<BusinessPin>> MapAsync(BusinessQuery q, DateTimeOffset now, CancellationToken ct = default);

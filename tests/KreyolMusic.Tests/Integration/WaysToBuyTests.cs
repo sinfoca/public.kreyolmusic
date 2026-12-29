@@ -148,6 +148,32 @@ public sealed class WaysToBuyTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task A_market_stall_sends_directions_to_its_pin_and_shows_its_days()
+    {
+        Dictionary<string, string> stall = new()
+        {
+            ["CategoryId"] = "1", ["SubcategoryId"] = "102", ["Name"] = "Atizay Marie", ["Ways"] = "visit", ["CountryCode"] = "HT",
+            ["City"] = "Jacmel", ["Address"] = "Stall 14, Iron Market", ["Hours"] = " Saturdays, 8 to 2 ",
+        };
+        await List(stall);
+        // No pin yet: the address is searched.
+        Assert.StartsWith("https://www.google.com/maps/search/?api=1&query=Stall%2014", (await _anon.GetAsync("/en/marketplace/1/go/address")).Location());
+        Assert.Contains("Saturdays, 8 to 2</span>", await Html("/en/marketplace"));
+        Assert.Contains("<strong>Days and hours:</strong> Saturdays, 8 to 2</p>", await Html("/en/marketplace/1/atizay-marie"));
+
+        const string pin = "https://www.google.com/maps/search/?api=1&query=18.2341%2C-72.5353";
+        await _owner.SubmitBusinessAsync("/en/account/stores/edit/1",
+            new(stall) { ["Latitude"] = "18.2341", ["Longitude"] = "-72.5353", ["PinMoved"] = "true" });
+        Assert.Equal(pin, (await _anon.GetAsync("/en/marketplace/1/go/address")).Location());
+
+        // Moving to another stall in the same market keeps the pin; another town doesn't.
+        await _owner.SubmitBusinessAsync("/en/account/stores/edit/1", new(stall) { ["Address"] = "Stall 15, Iron Market" });
+        Assert.Equal(pin, (await _anon.GetAsync("/en/marketplace/1/go/address")).Location());
+        await _owner.SubmitBusinessAsync("/en/account/stores/edit/1", new(stall) { ["City"] = "Les Cayes" });
+        Assert.Contains("Les%20Cayes", (await _anon.GetAsync("/en/marketplace/1/go/address")).Location());
+    }
+
+    [DbFact]
     public async Task Social_pages_are_accepted_by_name_and_shown_as_chat()
     {
         await List(new()
