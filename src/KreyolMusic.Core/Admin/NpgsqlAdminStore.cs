@@ -270,16 +270,6 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         return list;
     }
 
-    public async Task<IReadOnlyList<TrialEnding>> TrialsEndingAsync(DateTimeOffset now, int days, CancellationToken ct = default)
-    {
-        await using var cmd = Call(db, "fans.fn_public_admin_dash_trials", P("p_now", now), P("p_days", days));
-        await using var r = await cmd.ExecuteReaderAsync(ct);
-        var list = new List<TrialEnding>();
-        while (await r.ReadAsync(ct))
-            list.Add(new TrialEnding(r.GetInt64(0), r.GetString(1), Str(r, 2), r.GetString(3), r.GetFieldValue<DateTimeOffset>(4)));
-        return list;
-    }
-
     public async Task<AdminArticleDraft?> ArticleAsync(long newsId, string? lang, CancellationToken ct = default)
     {
         await using var cmd = Call(db, "fans.fn_public_admin_article_item", P("p_news_id", newsId), P("p_lang", NpgsqlDbType.Text, lang));

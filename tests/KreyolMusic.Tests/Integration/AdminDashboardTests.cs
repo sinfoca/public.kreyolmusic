@@ -59,11 +59,11 @@ public sealed class AdminDashboardTests : IAsyncLifetime
     }
 
     [DbFact]
-    public async Task Owners_see_fans_gaps_events_and_trials()
+    public async Task Owners_see_fans_gaps_and_events()
     {
         await Fans.SignUpAsync(_factory, "fan@example.com", "Fan");
         var home = await (await SignInAsync("owner@example.com", "owner-pass-1")).GetStringAsync("/admin");
-        foreach (var h in new[] { "Fan sign-ups", "Articles to complete", "Coming up", "Free trials ending" })
+        foreach (var h in new[] { "Fan sign-ups", "Articles to complete", "Coming up" })
             Assert.Contains($"<h3>{h}</h3>", home);
         Assert.Contains("<strong>1</strong><span>Fans signed up</span>", home);
         Assert.Contains("<strong>1</strong> sign-ups", home);
@@ -74,11 +74,11 @@ public sealed class AdminDashboardTests : IAsyncLifetime
     [DbFact]
     public async Task Section_admins_only_see_their_figures()
     {
-        // The editor manages News and Community: no business trials, but fans (community) and articles.
+        // The editor manages News and Community: no businesses, but fans (community) and articles.
         var home = await (await SignInAsync("editor@example.com", "editor-pass-1")).GetStringAsync("/admin");
         Assert.Contains("<h3>Fan sign-ups</h3>", home);
         Assert.Contains("<h3>Most read this week</h3>", home);
-        Assert.DoesNotContain("<h3>Free trials ending</h3>", home);
+        Assert.DoesNotContain("<h3>Businesses to approve</h3>", home);
     }
 
     [DbFact]

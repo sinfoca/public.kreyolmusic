@@ -1082,7 +1082,7 @@
     <comment>List your business</comment>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>Gratis pandan 6 mwa, apre sa yon frè chak mwa (anjeneral 30 $).</value>
+    <value>Enskripsyon an gratis.</value>
     <comment>Free for 6 months, then a monthly fee (usually $30).</comment>
   </data>
   <data name="market.cultures" xml:space="preserve">
@@ -1104,10 +1104,6 @@
   <data name="market.notListed.pending" xml:space="preserve">
     <value>Biznis sa a ap tann apwobasyon. Pou kounye a se sèlman ou menm ak ekip Kreyol Music ki ka wè l.</value>
     <comment>This business is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
-  </data>
-  <data name="market.notListed.active" xml:space="preserve">
-    <value>Peryòd gratis oswa peye biznis sa a fini, kidonk li kache pou piblik la.</value>
-    <comment>This business’s free period or paid time is over, so it is hidden from the public.</comment>
   </data>
   <data name="market.notListed.suspended" xml:space="preserve">
     <value>Biznis sa a sispann epi li kache pou piblik la. Tanpri kontakte nou.</value>
@@ -1137,18 +1133,6 @@
     <value>Sispann</value>
     <comment>Suspended</comment>
   </data>
-  <data name="market.status.expired" xml:space="preserve">
-    <value>Kache (tan an fini)</value>
-    <comment>Hidden (time is over)</comment>
-  </data>
-  <data name="market.listedUntil" xml:space="preserve">
-    <value>sou sit la jiska {0}</value>
-    <comment>listed until {0}</comment>
-  </data>
-  <data name="market.endedOn" xml:space="preserve">
-    <value>fini {0}</value>
-    <comment>ended on {0}</comment>
-  </data>
   <data name="market.visits" xml:space="preserve">
     <value>{0} vizit voye</value>
     <comment>{0} visits sent</comment>
@@ -1162,7 +1146,7 @@
     <comment>You haven’t listed a business yet.</comment>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>Mèsi! Biznis ou a ap parèt lè yon administratè apwouve l. 6 mwa gratis ou yo kòmanse lè sa a.</value>
+    <value>Mèsi! Biznis ou a ap parèt lè yon administratè apwouve l.</value>
     <comment>Thanks! Your business will appear once an admin approves it. Your 6 free months start then.</comment>
   </data>
   <data name="market.saved" xml:space="preserve">
@@ -1228,14 +1212,6 @@
   <data name="market.moderation" xml:space="preserve">
     <value>Biznis</value>
     <comment>Businesses</comment>
-  </data>
-  <data name="market.freeUntil" xml:space="preserve">
-    <value>gratis jiska {0}</value>
-    <comment>free until {0}</comment>
-  </data>
-  <data name="market.paidUntil" xml:space="preserve">
-    <value>peye jiska {0}</value>
-    <comment>paid until {0}</comment>
   </data>
   <data name="market.approve" xml:space="preserve">
     <value>Apwouve</value>
@@ -1433,10 +1409,6 @@
     <value>Tanpri antre yon adrès imèl ki valab.</value>
     <comment>Please enter a valid email address.</comment>
   </data>
-  <data name="market.badContact" xml:space="preserve">
-    <value>Tanpri bay omwen yon fason pou moun jwenn biznis ou a.</value>
-    <comment>Please give at least one way to reach your business.</comment>
-  </data>
   <data name="market.category" xml:space="preserve">
     <value>Kategori</value>
     <comment>Category</comment>
@@ -1468,10 +1440,6 @@
   <data name="market.contact" xml:space="preserve">
     <value>Kijan kliyan yo jwenn ou</value>
     <comment>How customers reach you</comment>
-  </data>
-  <data name="market.contactHint" xml:space="preserve">
-    <value>Ranpli sa ou genyen. Chak grenn ap tounen yon bouton sou paj ou; Kreyol Music pa vann ni rezève anyen pou ou.</value>
-    <comment>Fill in what you have. Each one becomes a button on your page; Kreyol Music doesn’t sell or book anything for you.</comment>
   </data>
   <data name="market.phone" xml:space="preserve">
     <value>Telefòn</value>
@@ -1520,10 +1488,6 @@
   <data name="market.results" xml:space="preserve">
     <value>{0} biznis</value>
     <comment>{0} businesses</comment>
-  </data>
-  <data name="market.price" xml:space="preserve">
-    <value>{0} pa mwa apre mwa gratis yo</value>
-    <comment>{0} a month after the free months</comment>
   </data>
   <data name="market.action.website" xml:space="preserve">
     <value>Vizite sit la</value>
@@ -1793,7 +1757,7 @@
     <value>Wè tout {0} yo</value>
   </data>
   <data name="culture.businessInvite" xml:space="preserve">
-    <value>Poko gen biznis {0} ki enskri. Se ou ki ka premye a: enskripsyon an gratis pandan 6 mwa.</value>
+    <value>Poko gen biznis {0} ki enskri. Se ou ki ka premye a: enskripsyon an gratis.</value>
   </data>
   <data name="culture.others" xml:space="preserve">
     <value>Dekouvri lòt kilti</value>

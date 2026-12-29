@@ -27,12 +27,12 @@ public sealed class MarketTests : IAsyncLifetime
     public async Task DisposeAsync() => await _factory.DisposeAsync();
 
     private Task<HttpResponseMessage> Open(string name, string url, int siteId = 0, byte[]? logo = null) =>
-        _owner.SubmitMultipartAsync("/en/account/stores/edit", new()
+        _owner.SubmitBusinessAsync("/en/account/stores/edit", new()
         {
             ["Name"] = name, ["ShopUrl"] = url, ["SiteId"] = siteId.ToString(), ["Tagline"] = "Haitian art and heritage",
             ["CategoryId"] = "1", ["CountryCode"] = "HT", ["City"] = "Jacmel",
-            ["Description"] = "Paintings.\nPrints and gifts.",
-        }, logo is null ? null : ("Logo", "logo.png", logo));
+            ["Description"] = "Paintings.\nPrints and gifts.", ["Ways"] = "online",
+        }, logo is null ? [] : [("Logo", "logo.png", logo)]);
 
     private Task<HttpResponseMessage> SetStatus(long id, string status) =>
         _admin.SubmitFormAsync("/en/account", new() { ["id"] = id.ToString(), ["status"] = status },
@@ -50,11 +50,11 @@ public sealed class MarketTests : IAsyncLifetime
     private static async Task<string> Html(HttpClient c, string url) => await (await c.GetAsync(url)).Content.ReadAsStringAsync();
 
     [DbFact]
-    public async Task A_new_store_waits_for_approval_then_is_listed_for_six_free_months()
+    public async Task A_new_store_waits_for_approval_then_is_listed_for_free()
     {
         var r = await Open("Eritaj Nou Art", "eritajnou.example.com/shop", 1, Png);
         Assert.Equal("/en/account/stores", r.Location());
-        Assert.Contains("Your 6 free months start then", await Html(_owner, "/en/account/stores"));
+        Assert.Contains("will appear once an admin approves it.</p>", await Html(_owner, "/en/account/stores"));
         Assert.Equal("https://eritajnou.example.com/shop", await Fans.ScalarAsync("select shop_url from fans.store"));
 
         // Waiting: the owner sees it with a note, the public doesn't.
@@ -69,8 +69,6 @@ public sealed class MarketTests : IAsyncLifetime
         Assert.Contains("Eritaj Nou Art", queue);
         Assert.Contains("shop@example.com", queue);
         Assert.Equal("/en/moderation/stores?status=pending", (await SetStatus(1, "active")).Location());
-        Assert.Equal(new DateTime(2027, 6, 21, 12, 0, 0, DateTimeKind.Utc),
-            ((DateTime)(await Fans.ScalarAsync("select trial_ends_at at time zone 'utc' from fans.store"))!));
 
         // Listed: marketplace, its culture's list, its own page, the home page banner.
         Assert.Contains("Eritaj Nou Art", await Html(_anon, "/en/marketplace"));
@@ -92,7 +90,7 @@ public sealed class MarketTests : IAsyncLifetime
         Assert.Equal("/1/en/businesses?q=prints", old.Location());
         Assert.Contains("href=\"/1/en/businesses\"", await Html(_anon, "/1/en"));
         var page = await Html(_anon, "/fr/marketplace/1/eritaj-nou-art");
-        Assert.Contains("Visiter le site", page);
+        Assert.Contains(">Acheter ↗</a>", WebUtility.HtmlDecode(page));
         Assert.Contains("<p>Prints and gifts.</p>", page);
         Assert.Contains("Partner business", await Html(_anon, "/en"));
 
@@ -107,16 +105,12 @@ public sealed class MarketTests : IAsyncLifetime
         Assert.Equal("image/png", logo.Content.Headers.ContentType?.MediaType);
         Assert.Equal(Png, await logo.Content.ReadAsByteArrayAsync());
 
-        // Six months later the store is hidden, not deleted, and its owner is told why.
-        _factory.Time.Advance(TimeSpan.FromDays(183));
-        Assert.DoesNotContain("Eritaj Nou Art", await Html(_anon, "/en/marketplace"));
-        Assert.Equal(HttpStatusCode.NotFound, (await _anon.GetAsync("/en/marketplace/1/visit")).StatusCode);
-        var owner = await SignInAsync("shop@example.com"); // the old sign-in has expired by now
-        Assert.Contains("Hidden (time is over)", await Html(owner, "/en/account/stores"));
-
-        // Paying extends it (the payment step comes later; here the date is set directly).
-        await Fans.ExecAsync("update fans.store set paid_until = '2027-08-01'");
+        // Listing is free: a year later it is still there.
+        _factory.Time.Advance(TimeSpan.FromDays(365));
         Assert.Contains("Eritaj Nou Art", await Html(_anon, "/en/marketplace"));
+        Assert.Equal(HttpStatusCode.Redirect, (await _anon.GetAsync("/en/marketplace/1/visit")).StatusCode);
+        var owner = await SignInAsync("shop@example.com"); // the old sign-in has expired by now
+        Assert.Contains("status-active\">Listed</span>", await Html(owner, "/en/account/stores"));
     }
 
     [DbFact]
@@ -148,8 +142,8 @@ public sealed class MarketTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, (await _other.GetAsync("/en/account/stores/edit/1")).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await _owner.GetAsync("/en/moderation/stores")).StatusCode);
 
-        var r = await _owner.SubmitMultipartAsync("/en/account/stores/edit/1", new()
-            { ["Name"] = "Mine Renamed", ["ShopUrl"] = "https://mine.example.com", ["SiteId"] = "0", ["CategoryId"] = "1", ["CountryCode"] = "HT" });
+        var r = await _owner.SubmitBusinessAsync("/en/account/stores/edit/1", new()
+            { ["Ways"] = "online", ["Name"] = "Mine Renamed", ["ShopUrl"] = "https://mine.example.com", ["SiteId"] = "0", ["CategoryId"] = "1", ["CountryCode"] = "HT" });
         Assert.Equal("/en/account/stores", r.Location());
         Assert.Equal("Mine Renamed", await Fans.ScalarAsync("select name from fans.store"));
         Assert.Equal("pending", await Fans.ScalarAsync("select status from fans.store"));

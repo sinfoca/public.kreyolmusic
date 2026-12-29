@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Admin;
 
-/// <summary>/admin/business: approve new businesses (which starts their 6 free months), or suspend them.</summary>
+/// <summary>/admin/business: approve new businesses, or suspend them.</summary>
 public sealed class BusinessModel(CurrentAdmin current, IStoreRepository stores, AdminService admins, SiteRegistry sites,
     BusinessCatalog catalog, TimeProvider time) : AdminPageModel(current)
 {

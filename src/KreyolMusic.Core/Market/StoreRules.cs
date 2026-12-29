@@ -25,6 +25,7 @@ public static class StoreRules
     }
 
     public static string? CleanCity(string? s) => Trim(s) is { } t ? t[..Math.Min(t.Length, 80)] : null;
+    public static string? CleanHours(string? s) => Trim(s) is { } t ? t[..Math.Min(t.Length, 120)] : null;
     public static string? CleanAddress(string? s) => Trim(s) is { } t ? t[..Math.Min(t.Length, 200)] : null;
 
     /// <summary>A phone or WhatsApp number as digits with an optional leading +, 6 to 15 digits; null otherwise.
@@ -46,6 +47,33 @@ public static class StoreRules
         var at = t.IndexOf('@');
         return at > 0 && at == t.LastIndexOf('@') && t.IndexOf('.', at) > at + 1 && !t.EndsWith('.') ? t : null;
     }
+
+    /// <summary>An app's page on the App Store (https://apps.apple.com/…); null for anything else.</summary>
+    public static string? CleanAppStore(string? s) => OnHost(s, "apps.apple.com", "apps.apple.com", "itunes.apple.com");
+
+    /// <summary>An app's page on Google Play (https://play.google.com/…); null for anything else.</summary>
+    public static string? CleanGooglePlay(string? s) => OnHost(s, "play.google.com", "play.google.com");
+
+    /// <summary>An Instagram page from its link, "@name" or "name"; null for anything else.</summary>
+    public static string? CleanInstagram(string? s) => Handle(s) is { } h ? "https://www.instagram.com/" + h
+        : OnHost(s, "www.instagram.com", "www.instagram.com", "instagram.com", "m.instagram.com");
+
+    /// <summary>A Facebook page from its link, "@name" or "name"; null for anything else.</summary>
+    public static string? CleanFacebook(string? s) => Handle(s) is { } h ? "https://www.facebook.com/" + h
+        : OnHost(s, "www.facebook.com", "www.facebook.com", "facebook.com", "m.facebook.com", "web.facebook.com", "fb.com", "www.fb.com");
+
+    /// <summary>"@name" or "name" (letters, digits, dots, underscores and dashes) without the @; null for a link.</summary>
+    private static string? Handle(string? s)
+    {
+        var t = Trim(s)?.TrimStart('@');
+        return t is { Length: >= 2 and <= 50 } && t.All(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '_' or '-')
+               && !t.Contains(".com", StringComparison.OrdinalIgnoreCase) ? t : null;
+    }
+
+    /// <summary>A link to a page of one of these sites, moved to its main host; null for another site or its front page.</summary>
+    private static string? OnHost(string? s, string main, params string[] hosts) =>
+        CleanShopUrl(s) is { } url && new Uri(url) is var u && u.IsDefaultPort && hosts.Contains(u.Host) && u.AbsolutePath.Length > 1
+            ? "https://" + main + u.PathAndQuery : null;
 
     /// <summary>A country the directory knows (see <see cref="Countries"/>), upper-cased; null otherwise.</summary>
     public static string? CleanCountry(string? s) =>
@@ -91,16 +119,6 @@ public static class StoreRules
         if (b.Length >= 12 && b[..4].SequenceEqual("RIFF"u8) && b[8..12].SequenceEqual("WEBP"u8)) return "image/webp";
         return null;
     }
-
-    /// <summary>The end of the visible period: the later of the free period and paid time.</summary>
-    public static DateTimeOffset? ListedUntil(Store s) =>
-        (s.TrialEndsAt, s.PaidUntil) switch
-        {
-            ({ } t, { } p) => t > p ? t : p,
-            ({ } t, null) => t,
-            (null, { } p) => p,
-            _ => null,
-        };
 
     private static string? Trim(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 }

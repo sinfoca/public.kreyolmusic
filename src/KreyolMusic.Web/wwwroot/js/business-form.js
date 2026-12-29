@@ -1,15 +1,45 @@
-// Business form: show only the contact details and subcategories that the chosen category uses.
-// Without this script every field shows, and the server ignores the ones the category doesn't use.
+// Business form: show only what the ticked ways to buy and the chosen category need. Without this script every
+// field shows, and the server ignores the ones the ticked ways don't use.
 (function () {
+    var form = document.querySelector('.biz-form');
     var category = document.getElementById('category');
     var sub = document.getElementById('subcategory');
-    if (!category) return;
+    if (!form || !category) return;
+    var each = function (selector, act) { Array.prototype.forEach.call(form.querySelectorAll(selector), act); };
+
+    function ways() {
+        var picked = [];
+        each('input[name="Ways"]:checked', function (i) { picked.push(i.value); });
+        return picked;
+    }
+    function value(name) {
+        var i = form.querySelector('input[name="' + name + '"]:checked');
+        return i ? i.value : '';
+    }
     function update() {
-        var opt = category.options[category.selectedIndex];
-        var fields = opt && opt.dataset.fields ? opt.dataset.fields.split(' ') : null;
-        document.querySelectorAll('.biz-form [data-field]').forEach(function (el) {
-            el.hidden = fields !== null && fields.indexOf(el.dataset.field) < 0;
+        var picked = ways();
+        each('[data-way]', function (el) {
+            el.hidden = !el.dataset.way.split(' ').some(function (w) { return picked.indexOf(w) >= 0; });
         });
+        // An address and a pin only for a business customers can go to.
+        var place = picked.indexOf('visit') >= 0 && value('VisitMode') !== 'travel';
+        each('[data-place]', function (el) { el.hidden = !place; });
+        each('[data-serves]', function (el) { el.hidden = value('Worldwide') !== 'false'; });
+
+        // The main button: one of the ticked ways, shown when there is a choice.
+        var main = value('MainWay');
+        each('[data-main-way]', function (el) {
+            var on = picked.indexOf(el.dataset.mainWay) >= 0;
+            var input = el.querySelector('input');
+            el.hidden = !on;
+            if (!on) input.checked = false;
+            else if (picked.indexOf(main) < 0) { input.checked = true; main = input.value; }
+        });
+        each('[data-main]', function (el) { el.hidden = picked.length < 2; });
+
+        var opt = category.options[category.selectedIndex];
+        var fields = opt && opt.dataset.fields ? opt.dataset.fields.split(' ') : [];
+        each('[data-field]', function (el) { el.hidden = fields.indexOf(el.dataset.field) < 0; });
         if (sub) {
             var any = false;
             sub.querySelectorAll('optgroup').forEach(function (g) {
@@ -20,7 +50,11 @@
             if (chosen && chosen.parentElement.tagName === 'OPTGROUP' && chosen.parentElement.disabled) sub.value = '';
             sub.disabled = !any;
         }
+        // A map shown for the first time has to measure itself again.
+        window.dispatchEvent(new Event('resize'));
     }
-    category.addEventListener('change', update);
+    form.addEventListener('change', function (e) {
+        if (e.target === category || /^(Ways|VisitMode|Worldwide)$/.test(e.target.name || '')) update();
+    });
     update();
 })();

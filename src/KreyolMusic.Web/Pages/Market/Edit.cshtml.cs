@@ -30,6 +30,20 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
     [BindProperty] public string? BookingUrl { get; set; }
     [BindProperty] public string? MenuUrl { get; set; }
     [BindProperty] public string? VideoUrl { get; set; }
+    // How customers buy: the ticked ways, the main button's, and the details some of them need.
+    [BindProperty] public List<string> Ways { get; set; } = [];
+    [BindProperty] public string? MainWay { get; set; }
+    [BindProperty] public string? VisitMode { get; set; }
+    [BindProperty] public bool Worldwide { get; set; } = true;
+    [BindProperty] public List<string> Serves { get; set; } = [];
+    [BindProperty] public string? AppStoreUrl { get; set; }
+    [BindProperty] public string? GooglePlayUrl { get; set; }
+    [BindProperty] public string? DeliveryUrl { get; set; }
+    [BindProperty] public string? DeliveryUrl2 { get; set; }
+    [BindProperty] public string? RemoteUrl { get; set; }
+    [BindProperty] public string? InstagramUrl { get; set; }
+    [BindProperty] public string? FacebookUrl { get; set; }
+    [BindProperty] public string? Hours { get; set; }
     // The pin as typed by the map script (invariant culture, whatever the page language).
     [BindProperty] public string? Latitude { get; set; }
     [BindProperty] public string? Longitude { get; set; }
@@ -53,7 +67,10 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             (Name, Tagline, Description, ShopUrl, SiteId) = (s.Name, s.Tagline, s.Description, s.ShopUrl, s.SiteId);
             (CategoryId, SubcategoryId, CountryCode, City, Address) = (s.CategoryId ?? 0, s.SubcategoryId, s.CountryCode, s.City, s.Address);
             (Phone, Whatsapp, Email, BookingUrl, MenuUrl) = (s.Phone, s.Whatsapp, s.Email, s.BookingUrl, s.MenuUrl);
-            VideoUrl = s.VideoUrl;
+            (VideoUrl, Hours) = (s.VideoUrl, s.Hours);
+            (Ways, MainWay, VisitMode, Worldwide, Serves) = ([.. s.Ways], s.MainWay, s.VisitMode, s.Worldwide, [.. s.Serves]);
+            (AppStoreUrl, GooglePlayUrl, DeliveryUrl, DeliveryUrl2) = (s.AppStoreUrl, s.GooglePlayUrl, s.DeliveryUrl, s.DeliveryUrl2);
+            (RemoteUrl, InstagramUrl, FacebookUrl) = (s.RemoteUrl, s.InstagramUrl, s.FacebookUrl);
             if (await stores.LocationAsync(s.StoreId, ct) is { } pin) (Latitude, Longitude) = (Num(pin.Latitude), Num(pin.Longitude));
         }
         else if (int.TryParse(Request.Query["category"], out var c)) CategoryId = c;
@@ -86,7 +103,10 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
         var siteId = SiteId > 0 && Sites.Any(s => s.SiteId == SiteId) ? SiteId : 0;
         var result = await market.SaveAsync(User.MemberId()!.Value, id, new BusinessForm(siteId, CategoryId, SubcategoryId, Name,
             Tagline, Description, CountryCode, City, Address, ShopUrl, Phone, Whatsapp, Email, BookingUrl, MenuUrl, logo, RemoveLogo, VideoUrl)
-            { Pin = GeoPoint.From(Parse(Latitude), Parse(Longitude)), PinMoved = PinMoved }, ct);
+            { Pin = GeoPoint.From(Parse(Latitude), Parse(Longitude)), PinMoved = PinMoved,
+              Ways = Ways, MainWay = MainWay, VisitMode = VisitMode, Worldwide = Worldwide, Serves = Serves,
+              AppStoreUrl = AppStoreUrl, GooglePlayUrl = GooglePlayUrl, DeliveryUrl = DeliveryUrl, DeliveryUrl2 = DeliveryUrl2,
+              RemoteUrl = RemoteUrl, InstagramUrl = InstagramUrl, FacebookUrl = FacebookUrl, Hours = Hours }, ct);
         switch (result.Outcome)
         {
             case MarketOutcome.Ok:
@@ -103,10 +123,12 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
         Error = result.Outcome == MarketOutcome.TooMany ? T("market.tooMany", StoreRules.MaxStoresPerMember)
             : result.Field switch
             {
-                "url" or "booking" or "menu" => T("market.badUrl"), "logo" => T("market.badLogo"),
+                "url" or "booking" or "menu" or "delivery" or "remote" => T("market.badUrl"), "logo" => T("market.badLogo"),
                 "category" => T("market.badCategory"), "country" => T("market.badCountry"),
                 "phone" or "whatsapp" => T("market.badPhone"), "email" => T("market.badEmail"),
-                "contact" => T("market.badContact"), "video" => T("market.badVideo"), _ => T("market.badName"),
+                "ways" => T("market.badWays"), "serves" => T("market.badServes"), "social" => T("market.badSocial"),
+                "appstore" or "googleplay" => T("market.badApp"),
+                { } way when way.StartsWith("way.") => T("market.badWay." + way[4..]), "video" => T("market.badVideo"), _ => T("market.badName"),
             };
         return Page();
     }

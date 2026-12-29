@@ -1082,7 +1082,7 @@
     <comment>List your business</comment>
   </data>
   <data name="market.offer" xml:space="preserve">
-    <value>6 か月無料、その後は月額料金（通常 30 ドル）。</value>
+    <value>掲載は無料です。</value>
     <comment>Free for 6 months, then a monthly fee (usually $30).</comment>
   </data>
   <data name="market.cultures" xml:space="preserve">
@@ -1104,10 +1104,6 @@
   <data name="market.notListed.pending" xml:space="preserve">
     <value>このビジネスは承認待ちです。現在はあなたと Kreyol Music チームだけが見られます。</value>
     <comment>This business is waiting for approval. Only you and the Kreyol Music team can see it for now.</comment>
-  </data>
-  <data name="market.notListed.active" xml:space="preserve">
-    <value>このビジネスの無料期間または有料期間が終了したため、公開されていません。</value>
-    <comment>This business’s free period or paid time is over, so it is hidden from the public.</comment>
   </data>
   <data name="market.notListed.suspended" xml:space="preserve">
     <value>このビジネスは停止中で公開されていません。お問い合わせください。</value>
@@ -1137,18 +1133,6 @@
     <value>停止中</value>
     <comment>Suspended</comment>
   </data>
-  <data name="market.status.expired" xml:space="preserve">
-    <value>非表示（期間終了）</value>
-    <comment>Hidden (time is over)</comment>
-  </data>
-  <data name="market.listedUntil" xml:space="preserve">
-    <value>{0} まで掲載</value>
-    <comment>listed until {0}</comment>
-  </data>
-  <data name="market.endedOn" xml:space="preserve">
-    <value>{0} に終了</value>
-    <comment>ended on {0}</comment>
-  </data>
   <data name="market.visits" xml:space="preserve">
     <value>送客 {0} 件</value>
     <comment>{0} visits sent</comment>
@@ -1162,7 +1146,7 @@
     <comment>You haven’t listed a business yet.</comment>
   </data>
   <data name="market.created" xml:space="preserve">
-    <value>ありがとうございます！管理者が承認すると掲載されます。6 か月の無料期間はそこから始まります。</value>
+    <value>ありがとうございます！管理者が承認すると掲載されます。</value>
     <comment>Thanks! Your business will appear once an admin approves it. Your 6 free months start then.</comment>
   </data>
   <data name="market.saved" xml:space="preserve">
@@ -1228,14 +1212,6 @@
   <data name="market.moderation" xml:space="preserve">
     <value>ビジネス</value>
     <comment>Businesses</comment>
-  </data>
-  <data name="market.freeUntil" xml:space="preserve">
-    <value>{0} まで無料</value>
-    <comment>free until {0}</comment>
-  </data>
-  <data name="market.paidUntil" xml:space="preserve">
-    <value>{0} まで支払い済み</value>
-    <comment>paid until {0}</comment>
   </data>
   <data name="market.approve" xml:space="preserve">
     <value>承認</value>
@@ -1433,10 +1409,6 @@
     <value>有効なメールアドレスを入力してください。</value>
     <comment>Please enter a valid email address.</comment>
   </data>
-  <data name="market.badContact" xml:space="preserve">
-    <value>連絡方法を少なくとも 1 つ入力してください。</value>
-    <comment>Please give at least one way to reach your business.</comment>
-  </data>
   <data name="market.category" xml:space="preserve">
     <value>カテゴリー</value>
     <comment>Category</comment>
@@ -1468,10 +1440,6 @@
   <data name="market.contact" xml:space="preserve">
     <value>お客様の連絡方法</value>
     <comment>How customers reach you</comment>
-  </data>
-  <data name="market.contactHint" xml:space="preserve">
-    <value>お持ちの情報を入力してください。それぞれがページ上のボタンになります。Kreyol Music が代わりに販売・予約することはありません。</value>
-    <comment>Fill in what you have. Each one becomes a button on your page; Kreyol Music doesn’t sell or book anything for you.</comment>
   </data>
   <data name="market.phone" xml:space="preserve">
     <value>電話</value>
@@ -1520,10 +1488,6 @@
   <data name="market.results" xml:space="preserve">
     <value>{0} 件</value>
     <comment>{0} businesses</comment>
-  </data>
-  <data name="market.price" xml:space="preserve">
-    <value>無料期間後は月額 {0}</value>
-    <comment>{0} a month after the free months</comment>
   </data>
   <data name="market.action.website" xml:space="preserve">
     <value>ウェブサイトへ</value>
@@ -1602,7 +1566,7 @@
     <comment>All cities</comment>
   </data>
   <data name="market.pinHint" xml:space="preserve">
-    <value>保存時に住所から地図上のピンを設定します。自分で置くには、地図をクリックするかピンをドラッグしてください。</value>
+    <value>保存時に住所を検索します。市場や番地のない通りの場合は、地図をクリックしてピンを置いてください。道順はそこへ案内します。</value>
     <comment>Your map pin is found from your address when you save. To place it yourself, click the map or drag the pin.</comment>
   </data>
   <data name="market.view" xml:space="preserve">
@@ -1793,7 +1757,7 @@
     <value>{0} 件すべて見る</value>
   </data>
   <data name="culture.businessInvite" xml:space="preserve">
-    <value>{0} のビジネスはまだ掲載されていません。最初の掲載者になりましょう：6か月間無料です。</value>
+    <value>{0} のビジネスはまだ掲載されていません。最初の掲載者になりましょう：掲載は無料です。</value>
   </data>
   <data name="culture.others" xml:space="preserve">
     <value>ほかの文化を見る</value>
@@ -2034,5 +1998,203 @@
   </data>
   <data name="store.noscript" xml:space="preserve">
     <value>ストアには JavaScript が必要です。有効にしてください。</value>
+  </data>
+  <data name="market.howBuy" xml:space="preserve">
+    <value>どのように購入しますか？</value>
+  </data>
+  <data name="market.anyWay" xml:space="preserve">
+    <value>すべての方法</value>
+  </data>
+  <data name="market.way.visit" xml:space="preserve">
+    <value>対面</value>
+  </data>
+  <data name="market.way.online" xml:space="preserve">
+    <value>オンラインショップ</value>
+  </data>
+  <data name="market.way.app" xml:space="preserve">
+    <value>モバイルアプリ</value>
+  </data>
+  <data name="market.way.book" xml:space="preserve">
+    <value>予約</value>
+  </data>
+  <data name="market.way.chat" xml:space="preserve">
+    <value>チャット</value>
+  </data>
+  <data name="market.way.delivery" xml:space="preserve">
+    <value>デリバリー</value>
+  </data>
+  <data name="market.way.remote" xml:space="preserve">
+    <value>ビデオ通話</value>
+  </data>
+  <data name="market.way.quote" xml:space="preserve">
+    <value>見積もり</value>
+  </data>
+  <data name="market.do.visit" xml:space="preserve">
+    <value>訪問する</value>
+  </data>
+  <data name="market.do.online" xml:space="preserve">
+    <value>購入する</value>
+  </data>
+  <data name="market.do.app" xml:space="preserve">
+    <value>アプリを入手</value>
+  </data>
+  <data name="market.do.book" xml:space="preserve">
+    <value>予約する</value>
+  </data>
+  <data name="market.do.chat" xml:space="preserve">
+    <value>メッセージを送る</value>
+  </data>
+  <data name="market.do.delivery" xml:space="preserve">
+    <value>デリバリーを注文</value>
+  </data>
+  <data name="market.do.remote" xml:space="preserve">
+    <value>通話を予約</value>
+  </data>
+  <data name="market.do.quote" xml:space="preserve">
+    <value>見積もりを依頼</value>
+  </data>
+  <data name="market.waysTitle" xml:space="preserve">
+    <value>購入方法</value>
+  </data>
+  <data name="market.onlyApp" xml:space="preserve">
+    <value>アプリのみ</value>
+  </data>
+  <data name="market.onlyOnline" xml:space="preserve">
+    <value>オンラインのみ</value>
+  </data>
+  <data name="market.worldwide" xml:space="preserve">
+    <value>世界中で利用可能</value>
+  </data>
+  <data name="market.availableIn" xml:space="preserve">
+    <value>利用可能な地域：{0}</value>
+  </data>
+  <data name="market.countries" xml:space="preserve">
+    <value>{0} か国</value>
+  </data>
+  <data name="market.comesTo" xml:space="preserve">
+    <value>出張対応：{0}</value>
+  </data>
+  <data name="market.action.appstore" xml:space="preserve">
+    <value>App Store</value>
+  </data>
+  <data name="market.action.googleplay" xml:space="preserve">
+    <value>Google Play</value>
+  </data>
+  <data name="market.action.delivery" xml:space="preserve">
+    <value>デリバリーを注文</value>
+  </data>
+  <data name="market.action.delivery2" xml:space="preserve">
+    <value>別のデリバリーサービス</value>
+  </data>
+  <data name="market.action.remote" xml:space="preserve">
+    <value>通話を予約</value>
+  </data>
+  <data name="market.action.instagram" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="market.action.facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="market.formWays" xml:space="preserve">
+    <value>お客様はどのように購入しますか？</value>
+  </data>
+  <data name="market.formWaysHint" xml:space="preserve">
+    <value>1 つ以上選んでください。住所は不要です。</value>
+  </data>
+  <data name="market.visitWhere" xml:space="preserve">
+    <value>お客様とどこで会いますか？</value>
+  </data>
+  <data name="market.visitPlace" xml:space="preserve">
+    <value>自分の住所で</value>
+  </data>
+  <data name="market.visitTravel" xml:space="preserve">
+    <value>お客様のところへ行く</value>
+  </data>
+  <data name="market.visitBoth" xml:space="preserve">
+    <value>両方</value>
+  </data>
+  <data name="market.appStore" xml:space="preserve">
+    <value>App Store のリンク</value>
+  </data>
+  <data name="market.googlePlay" xml:space="preserve">
+    <value>Google Play のリンク</value>
+  </data>
+  <data name="market.deliveryLink" xml:space="preserve">
+    <value>デリバリーのリンク（Uber Eats、自社サイトなど）</value>
+  </data>
+  <data name="market.deliveryLink2" xml:space="preserve">
+    <value>別のデリバリーリンク（任意）</value>
+  </data>
+  <data name="market.remoteLink" xml:space="preserve">
+    <value>ビデオ通話の予約リンク</value>
+  </data>
+  <data name="market.instagram" xml:space="preserve">
+    <value>Instagram ページ</value>
+  </data>
+  <data name="market.facebook" xml:space="preserve">
+    <value>Facebook ページ</value>
+  </data>
+  <data name="market.noLinkHint" xml:space="preserve">
+    <value>リンクがない場合は空欄にして、下に電話番号を入力してください。</value>
+  </data>
+  <data name="market.servesTitle" xml:space="preserve">
+    <value>オンラインで購入できる国は？</value>
+  </data>
+  <data name="market.servesAll" xml:space="preserve">
+    <value>すべての国</value>
+  </data>
+  <data name="market.servesSome" xml:space="preserve">
+    <value>選んだ国のみ</value>
+  </data>
+  <data name="market.mainButton" xml:space="preserve">
+    <value>メインボタン</value>
+  </data>
+  <data name="market.mainButtonHint" xml:space="preserve">
+    <value>お客様が最初にタップするボタンです。</value>
+  </data>
+  <data name="market.badWays" xml:space="preserve">
+    <value>購入方法を 1 つ以上選んでください。</value>
+  </data>
+  <data name="market.badWay.visit" xml:space="preserve">
+    <value>対面：住所か都市、または出張の場合は電話番号を入力してください。</value>
+  </data>
+  <data name="market.badWay.online" xml:space="preserve">
+    <value>オンラインショップ：ショップのリンクを入力してください。</value>
+  </data>
+  <data name="market.badWay.app" xml:space="preserve">
+    <value>モバイルアプリ：App Store または Google Play のリンクを入力してください。</value>
+  </data>
+  <data name="market.badWay.book" xml:space="preserve">
+    <value>予約：予約リンクか電話番号を入力してください。</value>
+  </data>
+  <data name="market.badWay.chat" xml:space="preserve">
+    <value>チャット：WhatsApp 番号、Instagram または Facebook ページを入力してください。</value>
+  </data>
+  <data name="market.badWay.delivery" xml:space="preserve">
+    <value>デリバリー：リンクか電話番号を入力してください。</value>
+  </data>
+  <data name="market.badWay.remote" xml:space="preserve">
+    <value>ビデオ通話：予約リンク、電話番号、またはメールアドレスを入力してください。</value>
+  </data>
+  <data name="market.badWay.quote" xml:space="preserve">
+    <value>見積もり：メールアドレスか電話番号を入力してください。</value>
+  </data>
+  <data name="market.badApp" xml:space="preserve">
+    <value>App Store（apps.apple.com）または Google Play（play.google.com）のアプリページを入力してください。</value>
+  </data>
+  <data name="market.badSocial" xml:space="preserve">
+    <value>Instagram または Facebook のページ名かリンクを入力してください。</value>
+  </data>
+  <data name="market.badServes" xml:space="preserve">
+    <value>オンラインで購入できる国を選ぶか、すべての国を選んでください。</value>
+  </data>
+  <data name="market.hours" xml:space="preserve">
+    <value>営業日・時間（任意）</value>
+  </data>
+  <data name="market.hoursTitle" xml:space="preserve">
+    <value>営業日・時間</value>
+  </data>
+  <data name="market.hoursExample" xml:space="preserve">
+    <value>土曜日 8:00〜14:00</value>
   </data>
 </root>

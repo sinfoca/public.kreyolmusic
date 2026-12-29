@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Market;
 
-/// <summary>/{lang}/account/stores: the signed-in member's stores, with their status, free period and visits.</summary>
+/// <summary>/{lang}/account/stores: the signed-in member's businesses, with their status, ways to buy and visits.</summary>
 [Authorize]
 public sealed class MineModel(IStoreRepository stores, SiteRegistry sites, CurrentFan current, TimeProvider time,
     BusinessCatalog catalog) : SitePageModel
@@ -34,10 +34,6 @@ public sealed class MineModel(IStoreRepository stores, SiteRegistry sites, Curre
 
     public string CategoryName(int? categoryId, int? subcategoryId) =>
         BusinessText.CategoryName(Categories, Lang, categoryId, subcategoryId);
-
-    public string Where(Store s) => BusinessText.Where(Lang, s.City, s.CountryCode) is { Length: > 0 } w ? w : "—";
-
-    public string Money(int cents) => BusinessText.Money(cents, Lang);
 
     public string CultureName(int siteId) => siteId == 0 ? T("market.allCultures") : Sites.FirstOrDefault(s => s.SiteId == siteId)?.Name ?? "—";
 }

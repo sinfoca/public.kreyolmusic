@@ -20,6 +20,16 @@ internal static partial class Http
         return await client.SendAsync(request);
     }
 
+    /// <summary>The business form: like SubmitMultipartAsync, with "Ways" and "Serves" given as "visit chat" and sent
+    /// as one value for each ticked box.</summary>
+    public static Task<HttpResponseMessage> SubmitBusinessAsync(this HttpClient client, string pageUrl,
+        Dictionary<string, string> fields, params (string Field, string FileName, byte[] Bytes)[] files)
+    {
+        string[] boxes = ["Ways", "Serves"];
+        return client.SubmitMultipartAsync(pageUrl, fields.Where(f => !boxes.Contains(f.Key)).ToDictionary(), files,
+            boxes.Where(fields.ContainsKey).SelectMany(b => fields[b].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(v => (b, v))));
+    }
+
     /// <summary>Like SubmitFormAsync, but sends multipart/form-data with an optional file.</summary>
     public static async Task<HttpResponseMessage> SubmitMultipartAsync(this HttpClient client, string pageUrl,
         Dictionary<string, string> fields, (string Field, string FileName, byte[] Bytes)? file = null) =>

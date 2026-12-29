@@ -11,6 +11,61 @@
     @if (e is null) { <p class="lead">@Model.T("market.offer")</p> }
     @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
     <form method="post" enctype="multipart/form-data" class="biz-form">
+        <fieldset class="biz-group">
+            <legend>@Model.T("market.formWays")</legend>
+            <p class="hint">@Model.T("market.formWaysHint")</p>
+            <div class="way-tiles way-pick">
+                @foreach (var w in BusinessWay.All)
+                {
+                    <label><input type="checkbox" name="Ways" value="@w" checked="@Model.Ways.Contains(w)" /> @WayIcons.Svg(w) <span>@Model.T("market.way." + w)</span></label>
+                }
+            </div>
+
+            <div class="way-detail" data-way="visit">
+                <h3 id="visit-title">@WayIcons.Svg("visit") @Model.T("market.visitWhere")</h3>
+                <div class="way-choice" role="radiogroup" aria-labelledby="visit-title">
+                    @foreach (var (mode, key) in new[] { (VisitMode.Place, "market.visitPlace"), (VisitMode.Travel, "market.visitTravel"), (VisitMode.Both, "market.visitBoth") })
+                    {
+                        <label class="check"><input type="radio" name="VisitMode" value="@mode" checked="@((Model.VisitMode ?? VisitMode.Place) == mode)" /> <span>@Model.T(key)</span></label>
+                    }
+                </div>
+            </div>
+            <div class="way-detail" data-way="app">
+                <h3>@WayIcons.Svg("app") @Model.T("market.way.app")</h3>
+                <label for="appstore">@Model.T("market.appStore")</label>
+                <input id="appstore" name="AppStoreUrl" type="url" maxlength="500" placeholder="https://apps.apple.com/…" value="@Model.AppStoreUrl" />
+                <label for="googleplay">@Model.T("market.googlePlay")</label>
+                <input id="googleplay" name="GooglePlayUrl" type="url" maxlength="500" placeholder="https://play.google.com/…" value="@Model.GooglePlayUrl" />
+            </div>
+            <div class="way-detail" data-way="book">
+                <h3>@WayIcons.Svg("book") @Model.T("market.way.book")</h3>
+                <label for="booking">@Model.T("market.booking")</label>
+                <input id="booking" name="BookingUrl" type="url" maxlength="500" placeholder="https://" value="@Model.BookingUrl" />
+                <p class="hint">@Model.T("market.noLinkHint")</p>
+            </div>
+            <div class="way-detail" data-way="chat">
+                <h3>@WayIcons.Svg("chat") @Model.T("market.way.chat")</h3>
+                <label for="instagram">@Model.T("market.instagram")</label>
+                <input id="instagram" name="InstagramUrl" type="text" maxlength="300" placeholder="@@name" value="@Model.InstagramUrl" />
+                <label for="facebook">@Model.T("market.facebook")</label>
+                <input id="facebook" name="FacebookUrl" type="text" maxlength="300" placeholder="https://www.facebook.com/…" value="@Model.FacebookUrl" />
+            </div>
+            <div class="way-detail" data-way="delivery">
+                <h3>@WayIcons.Svg("delivery") @Model.T("market.way.delivery")</h3>
+                <label for="delivery">@Model.T("market.deliveryLink")</label>
+                <input id="delivery" name="DeliveryUrl" type="url" maxlength="500" placeholder="https://" value="@Model.DeliveryUrl" />
+                <label for="delivery2">@Model.T("market.deliveryLink2")</label>
+                <input id="delivery2" name="DeliveryUrl2" type="url" maxlength="500" placeholder="https://" value="@Model.DeliveryUrl2" />
+                <p class="hint">@Model.T("market.noLinkHint")</p>
+            </div>
+            <div class="way-detail" data-way="remote">
+                <h3>@WayIcons.Svg("remote") @Model.T("market.way.remote")</h3>
+                <label for="remote">@Model.T("market.remoteLink")</label>
+                <input id="remote" name="RemoteUrl" type="url" maxlength="500" placeholder="https://" value="@Model.RemoteUrl" />
+                <p class="hint">@Model.T("market.noLinkHint")</p>
+            </div>
+        </fieldset>
+
         <label for="category">@Model.T("market.category")</label>
         <select id="category" name="CategoryId" required>
             <option value="">@Model.T("market.chooseCategory")</option>
@@ -37,10 +92,10 @@
         <label for="name">@Model.T("market.name")</label>
         <input id="name" name="Name" type="text" required minlength="2" maxlength="80" value="@Model.Name" />
 
-        <fieldset class="biz-group">
+        <fieldset class="biz-group" data-way="visit book chat delivery quote">
             <legend>@Model.T("market.location")</legend>
             <label for="country">@Model.T("market.country")</label>
-            <select id="country" name="CountryCode" required>
+            <select id="country" name="CountryCode">
                 <option value="">—</option>
                 @foreach (var (code, name) in Countries.All(lang))
                 {
@@ -57,11 +112,13 @@
                     @foreach (var c in cities) { <option value="@c"></option> }
                 </datalist>
             }
-            <div data-field="address">
+            <div data-place>
                 <label for="address">@Model.T("market.address")</label>
                 <input id="address" name="Address" type="text" maxlength="200" value="@Model.Address" />
             </div>
-            <div class="biz-pin">
+            <label for="hours">@Model.T("market.hours")</label>
+            <input id="hours" name="Hours" type="text" maxlength="120" value="@Model.Hours" placeholder="@Model.T("market.hoursExample")" />
+            <div class="biz-pin" data-place>
                 <p class="hint">@Model.T("market.pinHint")</p>
                 <div id="pin-map" class="pin-map" data-lat="@Model.Latitude"
                      data-lng="@Model.Longitude"></div>
@@ -71,32 +128,42 @@
             </div>
         </fieldset>
 
+        <fieldset class="biz-group" data-way="online app remote">
+            <legend>@Model.T("market.servesTitle")</legend>
+            <label class="check"><input type="radio" name="Worldwide" value="true" checked="@Model.Worldwide" /> <span>@Model.T("market.servesAll")</span></label>
+            <label class="check"><input type="radio" name="Worldwide" value="false" checked="@(!Model.Worldwide)" /> <span>@Model.T("market.servesSome")</span></label>
+            <div class="serves" data-serves role="group" aria-label="@Model.T("market.servesSome")">
+                @foreach (var (code, name) in Countries.All(lang))
+                {
+                    <label class="check"><input type="checkbox" name="Serves" value="@code" checked="@Model.Serves.Contains(code)" /> <span>@name</span></label>
+                }
+            </div>
+        </fieldset>
+
         <fieldset class="biz-group">
             <legend>@Model.T("market.contact")</legend>
-            <p class="hint">@Model.T("market.contactHint")</p>
-            <div data-field="website">
-                <label for="url">@Model.T("market.url")</label>
-                <input id="url" name="ShopUrl" type="url" maxlength="500" placeholder="https://" value="@Model.ShopUrl" />
-            </div>
-            <div data-field="booking">
-                <label for="booking">@Model.T("market.booking")</label>
-                <input id="booking" name="BookingUrl" type="url" maxlength="500" placeholder="https://" value="@Model.BookingUrl" />
-            </div>
+            <label for="url">@Model.T("market.url")</label>
+            <input id="url" name="ShopUrl" type="url" maxlength="500" placeholder="https://" value="@Model.ShopUrl" />
             <div data-field="menu">
                 <label for="menu">@Model.T("market.menu")</label>
                 <input id="menu" name="MenuUrl" type="url" maxlength="500" placeholder="https://" value="@Model.MenuUrl" />
             </div>
-            <div data-field="phone">
-                <label for="phone">@Model.T("market.phone")</label>
-                <input id="phone" name="Phone" type="tel" maxlength="30" placeholder="+509 …" value="@Model.Phone" />
-            </div>
-            <div data-field="whatsapp">
-                <label for="whatsapp">@Model.T("market.whatsapp")</label>
-                <input id="whatsapp" name="Whatsapp" type="tel" maxlength="30" placeholder="+509 …" value="@Model.Whatsapp" />
-            </div>
-            <div data-field="email">
-                <label for="email">@Model.T("market.email")</label>
-                <input id="email" name="Email" type="email" maxlength="254" value="@Model.Email" />
+            <label for="phone">@Model.T("market.phone")</label>
+            <input id="phone" name="Phone" type="tel" maxlength="30" placeholder="+509 …" value="@Model.Phone" />
+            <label for="whatsapp">@Model.T("market.whatsapp")</label>
+            <input id="whatsapp" name="Whatsapp" type="tel" maxlength="30" placeholder="+509 …" value="@Model.Whatsapp" />
+            <label for="email">@Model.T("market.email")</label>
+            <input id="email" name="Email" type="email" maxlength="254" value="@Model.Email" />
+        </fieldset>
+
+        <fieldset class="biz-group" data-main>
+            <legend>@Model.T("market.mainButton")</legend>
+            <p class="hint">@Model.T("market.mainButtonHint")</p>
+            <div class="way-choice">
+                @foreach (var w in BusinessWay.All)
+                {
+                    <label class="check" data-main-way="@w"><input type="radio" name="MainWay" value="@w" checked="@(Model.MainWay == w)" /> <span>@Model.T("market.do." + w)</span></label>
+                }
             </div>
         </fieldset>
 
