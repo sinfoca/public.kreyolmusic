@@ -117,7 +117,8 @@ public sealed class ArtistPageTests : IAsyncLifetime
         // Links: only real pages on the right platform.
         Assert.Contains("href=\"https://www.instagram.com/dugg\"", html);
         Assert.DoesNotContain(">Spotify<", html);
-        Assert.DoesNotContain(">YouTube<", html);
+        // The footer links to Kreyol Music's own YouTube, so look only at the artist's part of the page.
+        Assert.DoesNotContain(">YouTube<", html[..html.IndexOf("<footer class=\"site-footer\"", StringComparison.Ordinal)]);
         Assert.Contains(">Website<", html);
         // Discography: songs grouped by album (cover, year, label), newest album first.
         Assert.Contains("Discography <span class=\"count\">2 albums · 3 songs</span>", html);

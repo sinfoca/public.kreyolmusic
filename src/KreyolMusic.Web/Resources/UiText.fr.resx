@@ -813,6 +813,12 @@
   <data name="footer.tagline" xml:space="preserve">
     <value>La culture créole en mouvement.</value>
   </data>
+  <data name="footer.explore" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>Nous contacter</value>
+  </data>
   <data name="home.featured" xml:space="preserve">
     <value>À la une</value>
   </data>

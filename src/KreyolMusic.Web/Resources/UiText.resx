@@ -788,6 +788,12 @@
   <data name="footer.tagline" xml:space="preserve">
     <value>Creole culture in motion.</value>
   </data>
+  <data name="footer.explore" xml:space="preserve">
+    <value>Explore</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>Contact us</value>
+  </data>
   <data name="home.featured" xml:space="preserve">
     <value>Featured Story</value>
   </data>

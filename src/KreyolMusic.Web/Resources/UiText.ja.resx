@@ -1049,6 +1049,12 @@
     <value>躍動するクレオール文化。</value>
     <comment>Creole culture in motion.</comment>
   </data>
+  <data name="footer.explore" xml:space="preserve">
+    <value>見つける</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>お問い合わせ</value>
+  </data>
   <data name="home.featured" xml:space="preserve">
     <value>注目のストーリー</value>
     <comment>Featured Story</comment>

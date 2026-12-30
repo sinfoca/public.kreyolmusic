@@ -40,4 +40,21 @@ public sealed class HomePageTests : IAsyncLifetime
         Assert.Contains("href=\"/en/account/playlists/edit\"", html);
         Assert.Contains("<li><a href=\"/en/playlists\">Fan playlists</a></li>", html);
     }
+
+    [DbFact]
+    public async Task The_footer_has_link_groups_cultures_contact_and_languages()
+    {
+        var client = _factory.Browser();
+        var html = await client.GetStringAsync("/en/events");
+        var footer = html[html.IndexOf("<footer class=\"site-footer\"", StringComparison.Ordinal)..];
+        foreach (var h in new[] { "Music", "Explore", "Community", "Cultures" })
+            Assert.Contains($">{h}</h2>", footer);
+        foreach (var link in new[] { "/en/music", "/en/artists", "/en/playlists", "/en/radio", "/en/shows", "/en/news", "/en/events",
+                     "/en/marketplace", "/en/store", "/en/search", "/en/community", "/en/account/events/edit", "/en/account/stores/edit",
+                     "/en/contributors", "/en/sign-in", "/en/about", "/1/en", "/fr/events", "mailto:administration@kreyolmusic.com" })
+            Assert.Contains($"href=\"{link}\"", footer);
+        Assert.Contains("https://www.youtube.com/@KreyolMusic", footer);
+        Assert.Contains("https://apps.apple.com/", footer);
+        Assert.Contains(">Kontakte nou</a>", await client.GetStringAsync("/ht/events"));
+    }
 }
