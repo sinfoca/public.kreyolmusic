@@ -2217,4 +2217,172 @@
   <data name="market.hoursExample" xml:space="preserve">
     <value>土曜日 8:00〜14:00</value>
   </data>
+  <data name="playlists.title" xml:space="preserve">
+    <value>プレイリスト</value>
+  </data>
+  <data name="playlists.lead" xml:space="preserve">
+    <value>クレオール音楽のファンが作った曲のリスト。再生したり、自分のリストを作ってシェアしたりできます。</value>
+  </data>
+  <data name="playlists.all" xml:space="preserve">
+    <value>すべてのプレイリスト</value>
+  </data>
+  <data name="playlists.mine" xml:space="preserve">
+    <value>マイプレイリスト</value>
+  </data>
+  <data name="playlists.create" xml:space="preserve">
+    <value>プレイリストを作る</value>
+  </data>
+  <data name="playlists.offer" xml:space="preserve">
+    <value>曲を選び、リストに名前を付けて、友だちに送りましょう。</value>
+  </data>
+  <data name="playlists.none" xml:space="preserve">
+    <value>まだプレイリストがありません。</value>
+  </data>
+  <data name="playlists.empty" xml:space="preserve">
+    <value>まだプレイリストはありません。最初のひとつを作りましょう。</value>
+  </data>
+  <data name="playlists.by" xml:space="preserve">
+    <value>作成：{0}</value>
+  </data>
+  <data name="playlists.songCount" xml:space="preserve">
+    <value>曲数：{0}</value>
+  </data>
+  <data name="playlists.songs" xml:space="preserve">
+    <value>曲</value>
+  </data>
+  <data name="playlists.noSongs" xml:space="preserve">
+    <value>このプレイリストにはまだ曲がありません。</value>
+  </data>
+  <data name="playlists.noSongsYet" xml:space="preserve">
+    <value>まだ曲がありません。下で検索して最初の曲を追加しましょう。</value>
+  </data>
+  <data name="playlists.addSongs" xml:space="preserve">
+    <value>曲を追加</value>
+  </data>
+  <data name="playlists.search" xml:space="preserve">
+    <value>曲やアーティストを検索</value>
+  </data>
+  <data name="playlists.add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="playlists.addTo" xml:space="preserve">
+    <value>プレイリストに追加</value>
+  </data>
+  <data name="playlists.addSong" xml:space="preserve">
+    <value>{0} をプレイリストに追加</value>
+  </data>
+  <data name="playlists.addToNamed" xml:space="preserve">
+    <value>{0} に追加</value>
+  </data>
+  <data name="playlists.added" xml:space="preserve">
+    <value>「{0}」を「{1}」に追加しました。</value>
+  </data>
+  <data name="playlists.inList" xml:space="preserve">
+    <value>追加済み</value>
+  </data>
+  <data name="playlists.newOne" xml:space="preserve">
+    <value>新しいプレイリスト</value>
+  </data>
+  <data name="playlists.name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="playlists.nameHint" xml:space="preserve">
+    <value>日曜の料理に聴くコンパ</value>
+  </data>
+  <data name="playlists.about" xml:space="preserve">
+    <value>説明（任意）</value>
+  </data>
+  <data name="playlists.who" xml:space="preserve">
+    <value>公開範囲</value>
+  </data>
+  <data name="playlists.who.link" xml:space="preserve">
+    <value>リンクを知っている人</value>
+  </data>
+  <data name="playlists.who.me" xml:space="preserve">
+    <value>自分のみ</value>
+  </data>
+  <data name="playlists.nameShown" xml:space="preserve">
+    <value>シェアしたプレイリストには表示名が出ます。</value>
+  </data>
+  <data name="playlists.createAndAdd" xml:space="preserve">
+    <value>作成して曲を追加</value>
+  </data>
+  <data name="playlists.createWithSong" xml:space="preserve">
+    <value>この曲で作成</value>
+  </data>
+  <data name="playlists.save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="playlists.saved" xml:space="preserve">
+    <value>プレイリストを保存しました。</value>
+  </data>
+  <data name="playlists.edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="playlists.open" xml:space="preserve">
+    <value>プレイリストを開く</value>
+  </data>
+  <data name="playlists.details" xml:space="preserve">
+    <value>名前と公開範囲</value>
+  </data>
+  <data name="playlists.up" xml:space="preserve">
+    <value>{0} を上へ</value>
+  </data>
+  <data name="playlists.down" xml:space="preserve">
+    <value>{0} を下へ</value>
+  </data>
+  <data name="playlists.remove" xml:space="preserve">
+    <value>{0} を外す</value>
+  </data>
+  <data name="playlists.delete" xml:space="preserve">
+    <value>このプレイリストを削除</value>
+  </data>
+  <data name="playlists.deleteSure" xml:space="preserve">
+    <value>元に戻せません。シェアしたリンクも使えなくなります。</value>
+  </data>
+  <data name="playlists.deleted" xml:space="preserve">
+    <value>プレイリストを削除しました。</value>
+  </data>
+  <data name="playlists.bad" xml:space="preserve">
+    <value>名前は {0} 文字以内で入力してください。説明は {1} 文字までです。</value>
+  </data>
+  <data name="playlists.tooMany" xml:space="preserve">
+    <value>プレイリストは {0} 個までです。新しく作るには、どれかを削除してください。</value>
+  </data>
+  <data name="playlists.full" xml:space="preserve">
+    <value>1 つのプレイリストに入れられるのは {0} 曲までです。</value>
+  </data>
+  <data name="playlists.privateNote" xml:space="preserve">
+    <value>このプレイリストは自分だけに表示されます。シェアするには、編集して「リンクを知っている人」を選んでください。</value>
+  </data>
+  <data name="playlists.hiddenNote" xml:space="preserve">
+    <value>モデレーターがこのプレイリストを非公開にしたため、他の人は開けません。</value>
+  </data>
+  <data name="playlists.state.shared" xml:space="preserve">
+    <value>リンクを知っている人</value>
+  </data>
+  <data name="playlists.state.private" xml:space="preserve">
+    <value>自分のみ</value>
+  </data>
+  <data name="playlists.state.hidden" xml:space="preserve">
+    <value>非公開にされました</value>
+  </data>
+  <data name="playlists.review.new" xml:space="preserve">
+    <value>確認待ち</value>
+  </data>
+  <data name="playlists.review.listed" xml:space="preserve">
+    <value>一覧に掲載中</value>
+  </data>
+  <data name="playlists.review.hidden" xml:space="preserve">
+    <value>非公開</value>
+  </data>
+  <data name="playlists.do.list" xml:space="preserve">
+    <value>一覧に載せる</value>
+  </data>
+  <data name="playlists.do.unlist" xml:space="preserve">
+    <value>一覧から外す</value>
+  </data>
+  <data name="playlists.do.hide" xml:space="preserve">
+    <value>完全に非公開にする</value>
+  </data>
 </root>

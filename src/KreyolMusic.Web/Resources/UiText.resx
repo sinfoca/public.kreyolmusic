@@ -1778,4 +1778,172 @@
   <data name="market.hoursExample" xml:space="preserve">
     <value>Saturdays, 8 am to 2 pm</value>
   </data>
+  <data name="playlists.title" xml:space="preserve">
+    <value>Playlists</value>
+  </data>
+  <data name="playlists.lead" xml:space="preserve">
+    <value>Song lists made by fans of Creole music. Press play, or make your own and share it.</value>
+  </data>
+  <data name="playlists.all" xml:space="preserve">
+    <value>All playlists</value>
+  </data>
+  <data name="playlists.mine" xml:space="preserve">
+    <value>My playlists</value>
+  </data>
+  <data name="playlists.create" xml:space="preserve">
+    <value>Create a playlist</value>
+  </data>
+  <data name="playlists.offer" xml:space="preserve">
+    <value>Pick your songs, name the list and send it to your friends.</value>
+  </data>
+  <data name="playlists.none" xml:space="preserve">
+    <value>You haven’t made a playlist yet.</value>
+  </data>
+  <data name="playlists.empty" xml:space="preserve">
+    <value>No playlists here yet. Be the first to make one.</value>
+  </data>
+  <data name="playlists.by" xml:space="preserve">
+    <value>By {0}</value>
+  </data>
+  <data name="playlists.songCount" xml:space="preserve">
+    <value>Songs: {0}</value>
+  </data>
+  <data name="playlists.songs" xml:space="preserve">
+    <value>Songs</value>
+  </data>
+  <data name="playlists.noSongs" xml:space="preserve">
+    <value>This playlist has no songs yet.</value>
+  </data>
+  <data name="playlists.noSongsYet" xml:space="preserve">
+    <value>No songs yet. Search below to add the first one.</value>
+  </data>
+  <data name="playlists.addSongs" xml:space="preserve">
+    <value>Add songs</value>
+  </data>
+  <data name="playlists.search" xml:space="preserve">
+    <value>Search songs and artists</value>
+  </data>
+  <data name="playlists.add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="playlists.addTo" xml:space="preserve">
+    <value>Add to a playlist</value>
+  </data>
+  <data name="playlists.addSong" xml:space="preserve">
+    <value>Add {0} to a playlist</value>
+  </data>
+  <data name="playlists.addToNamed" xml:space="preserve">
+    <value>Add to {0}</value>
+  </data>
+  <data name="playlists.added" xml:space="preserve">
+    <value>“{0}” was added to “{1}”.</value>
+  </data>
+  <data name="playlists.inList" xml:space="preserve">
+    <value>In the list</value>
+  </data>
+  <data name="playlists.newOne" xml:space="preserve">
+    <value>New playlist</value>
+  </data>
+  <data name="playlists.name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="playlists.nameHint" xml:space="preserve">
+    <value>Konpa for Sunday cooking</value>
+  </data>
+  <data name="playlists.about" xml:space="preserve">
+    <value>Description (optional)</value>
+  </data>
+  <data name="playlists.who" xml:space="preserve">
+    <value>Who can open it?</value>
+  </data>
+  <data name="playlists.who.link" xml:space="preserve">
+    <value>Anyone with the link</value>
+  </data>
+  <data name="playlists.who.me" xml:space="preserve">
+    <value>Only me</value>
+  </data>
+  <data name="playlists.nameShown" xml:space="preserve">
+    <value>Your display name is shown on playlists you share.</value>
+  </data>
+  <data name="playlists.createAndAdd" xml:space="preserve">
+    <value>Create and add songs</value>
+  </data>
+  <data name="playlists.createWithSong" xml:space="preserve">
+    <value>Create with this song</value>
+  </data>
+  <data name="playlists.save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="playlists.saved" xml:space="preserve">
+    <value>Playlist saved.</value>
+  </data>
+  <data name="playlists.edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="playlists.open" xml:space="preserve">
+    <value>Open the playlist</value>
+  </data>
+  <data name="playlists.details" xml:space="preserve">
+    <value>Name and sharing</value>
+  </data>
+  <data name="playlists.up" xml:space="preserve">
+    <value>Move {0} up</value>
+  </data>
+  <data name="playlists.down" xml:space="preserve">
+    <value>Move {0} down</value>
+  </data>
+  <data name="playlists.remove" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="playlists.delete" xml:space="preserve">
+    <value>Delete this playlist</value>
+  </data>
+  <data name="playlists.deleteSure" xml:space="preserve">
+    <value>This can’t be undone, and links you shared will stop working.</value>
+  </data>
+  <data name="playlists.deleted" xml:space="preserve">
+    <value>Playlist deleted.</value>
+  </data>
+  <data name="playlists.bad" xml:space="preserve">
+    <value>Give the playlist a name of up to {0} characters. The description can have up to {1}.</value>
+  </data>
+  <data name="playlists.tooMany" xml:space="preserve">
+    <value>You can have up to {0} playlists. Delete one to make another.</value>
+  </data>
+  <data name="playlists.full" xml:space="preserve">
+    <value>A playlist can have up to {0} songs.</value>
+  </data>
+  <data name="playlists.privateNote" xml:space="preserve">
+    <value>Only you can see this playlist. To share it, edit it and choose “Anyone with the link”.</value>
+  </data>
+  <data name="playlists.hiddenNote" xml:space="preserve">
+    <value>A moderator took this playlist down, so other people can’t open it.</value>
+  </data>
+  <data name="playlists.state.shared" xml:space="preserve">
+    <value>Anyone with the link</value>
+  </data>
+  <data name="playlists.state.private" xml:space="preserve">
+    <value>Only me</value>
+  </data>
+  <data name="playlists.state.hidden" xml:space="preserve">
+    <value>Taken down</value>
+  </data>
+  <data name="playlists.review.new" xml:space="preserve">
+    <value>To review</value>
+  </data>
+  <data name="playlists.review.listed" xml:space="preserve">
+    <value>On the Playlists page</value>
+  </data>
+  <data name="playlists.review.hidden" xml:space="preserve">
+    <value>Taken down</value>
+  </data>
+  <data name="playlists.do.list" xml:space="preserve">
+    <value>Show on the Playlists page</value>
+  </data>
+  <data name="playlists.do.unlist" xml:space="preserve">
+    <value>Take off the Playlists page</value>
+  </data>
+  <data name="playlists.do.hide" xml:space="preserve">
+    <value>Take down completely</value>
+  </data>
 </root>

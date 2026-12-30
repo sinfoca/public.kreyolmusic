@@ -1,0 +1,11 @@
+@model IReadOnlyList<string>
+@inject StorageOptions Storage
+@{
+    // Four albums make a square of four; with fewer, the first one fills it.
+    var covers = Model.Select(c => MediaUrls.Resolve(Storage, c)).OfType<string>().ToList();
+    var shown = covers.Count >= 4 ? covers.Take(4).ToList() : covers.Take(1).ToList();
+}
+<span class="playlist-cover@(shown.Count == 4 ? " four" : "")" aria-hidden="true">
+    @if (shown.Count == 0) { <span class="initials">♪</span> }
+    @foreach (var c in shown) { <img src="@c" alt="" loading="lazy" width="240" height="240" /> }
+</span>

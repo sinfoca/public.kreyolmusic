@@ -1,0 +1,13 @@
+@model (IReadOnlyList<KreyolMusic.Core.Playlists.Playlist> Items, string Lang)
+<ul class="release-grid playlist-grid">
+    @foreach (var p in Model.Items)
+    {
+        <li>
+            <a href="@SiteUrls.Playlist(Model.Lang, p.PlaylistId, p.Slug)">
+                <partial name="/Pages/Playlists/_PlaylistCover.cshtml" model="p.Covers" />
+                <strong>@p.Title</strong>
+                <span class="count">@UiText.Format(Model.Lang, "playlists.by", p.OwnerName) · @UiText.Format(Model.Lang, "playlists.songCount", p.TrackCount)</span>
+            </a>
+        </li>
+    }
+</ul>

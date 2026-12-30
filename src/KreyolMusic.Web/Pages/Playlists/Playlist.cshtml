@@ -1,0 +1,89 @@
+@page "/{lang:lang}/playlists/{id:long}/{slug?}"
+@model KreyolMusic.Web.Pages.Playlists.PlaylistModel
+@using KreyolMusic.Core.Playlists
+@{
+    var p = Model.Playlist;
+    var lang = Model.Lang;
+}
+<article class="release-page playlist-page">
+    <p class="crumbs">
+        <a href="@SiteUrls.Music(lang)">@Model.T("music.title")</a>
+        <a href="@SiteUrls.Playlists(lang)">@Model.T("playlists.title")</a>
+    </p>
+    @if (p.Review == PlaylistRules.Hidden) { <p class="notice">@Model.T("playlists.hiddenNote")</p> }
+    else if (p.Visibility == PlaylistRules.Private) { <p class="notice">@Model.T("playlists.privateNote")</p> }
+    <header class="release-head">
+        <partial name="_PlaylistCover" model="p.Covers" />
+        <div>
+            <h1>@p.Title</h1>
+            <p class="byline"><span>@Model.T("playlists.by", p.OwnerName)</span> <span>@Model.T("playlists.songCount", Model.Tracks.Count)</span></p>
+            @if (p.Description is not null) { <p class="playlist-about">@p.Description</p> }
+            <p class="actions">
+                @if (Model.FirstPlayable is { } first && Model.Playing is null)
+                {
+                    <a class="button accent" href="@SiteUrls.Playlist(lang, p.PlaylistId, p.Slug, first)#player">▶ @Model.T("music.play")</a>
+                }
+                @if (p.IsMine)
+                {
+                    <a class="button secondary" href="@SiteUrls.PlaylistEdit(lang, p.PlaylistId)">@Model.T("playlists.edit")</a>
+                }
+            </p>
+            @if (p.IsShared && Model.Tracks.Count > 0)
+            {
+                <partial name="_Share" model='(Model.ShareUrl, p.Title + " | Kreyol Music", lang)' />
+            }
+        </div>
+    </header>
+
+    @if (Model.Playing is { } n)
+    {
+        var playing = Model.Tracks[n - 1];
+        <section id="player" class="player" aria-label="@Model.T("music.nowPlaying")">
+            <p><span class="label">@Model.T("music.nowPlaying")</span> <strong>@n. @playing.Title</strong></p>
+            @if (Model.EmbedUrl is not null)
+            {
+                <div class="video"><iframe src="@Model.EmbedUrl" title="@playing.Title"
+                    allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+            }
+            else
+            {
+                <p class="empty">@Model.T("music.notPlayable")</p>
+            }
+        </section>
+    }
+
+    @if (Model.Tracks.Count == 0)
+    {
+        <p class="empty">@Model.T("playlists.noSongs")</p>
+    }
+    else
+    {
+        <ol class="track-list with-add">
+            @for (var i = 0; i < Model.Tracks.Count; i++)
+            {
+                var t = Model.Tracks[i];
+                <li aria-current="@(Model.Playing == i + 1 ? "true" : null)">
+                    <span class="n">@(i + 1)</span>
+                    <span class="t">
+                        <strong>@t.Title</strong>
+                        <span class="credits">@if (t.Artists is not null) { @t.Artists <text> · </text> }<a href="@SiteUrls.Release(lang, t.Release.ReleaseId, t.Release.Slug)">@t.Release.Title</a></span>
+                    </span>
+                    <span class="d">@KreyolMusic.Core.Content.Music.Duration(t.DurationSeconds)</span>
+                    @if (t.YouTubeId is not null)
+                    {
+                        <a class="play add" href="@SiteUrls.PlaylistAdd(lang, t.TrackId, SiteUrls.Playlist(lang, p.PlaylistId, p.Slug))" rel="nofollow" title="@Model.T("playlists.addTo")" aria-label="@Model.T("playlists.addSong", t.Title)">+</a>
+                        <a class="play" href="@SiteUrls.Playlist(lang, p.PlaylistId, p.Slug, i + 1)#player" aria-label="@Model.T("music.playTrack", t.Title)">▶</a>
+                    }
+                    else { <span></span><span class="play" aria-hidden="true"></span> }
+                </li>
+            }
+        </ol>
+    }
+    @if (!p.IsMine)
+    {
+        <p class="market-cta"><a class="button" href="@SiteUrls.PlaylistEdit(lang)">@Model.T("playlists.create")</a></p>
+    }
+</article>
+@section Scripts {
+    <script src="~/js/share.js" asp-append-version="true" defer></script>
+}

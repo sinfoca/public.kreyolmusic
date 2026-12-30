@@ -1,5 +1,6 @@
 using System.Globalization;
 using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Playlists;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
@@ -8,13 +9,14 @@ namespace KreyolMusic.Web.Pages.Music;
 
 /// <summary>/{lang}/music: what's featured now, the labels, and the latest releases.
 /// Also answers the old /music?label=&amp;release=&amp;track= links with a redirect.</summary>
-public sealed class IndexModel(IMusicRepository music, TimeProvider time) : SitePageModel
+public sealed class IndexModel(IMusicRepository music, IPlaylistStore playlists, TimeProvider time) : SitePageModel
 {
     public const int LatestCount = 12;
 
     public IReadOnlyList<ReleaseSummary> Featured { get; private set; } = [];
     public IReadOnlyList<Label> Labels { get; private set; } = [];
     public IReadOnlyList<ReleaseSummary> Latest { get; private set; } = [];
+    public IReadOnlyList<Playlist> Playlists { get; private set; } = [];
     public MusicSearch Search { get; private set; } = null!;
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
@@ -38,6 +40,7 @@ public sealed class IndexModel(IMusicRepository music, TimeProvider time) : Site
         if (langless) return Redirect(SiteUrls.Music(Lang));
 
         Search = await MusicSearch.RunAsync(music, this, SiteUrls.Music(Lang), T("music.search"), q["q"], 0, ct);
+        if (!Search.Active) Playlists = await playlists.ListedAsync(6, ct);
         var today = DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime);
         Featured = await music.GetReleasesAsync(featuredOn: today, limit: 8, ct: ct);
         Labels = (await music.GetLabelsAsync(ct)).Where(l => l.ReleaseCount > 0).ToList();

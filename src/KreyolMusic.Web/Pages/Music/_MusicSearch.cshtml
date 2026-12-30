@@ -21,7 +21,7 @@
         @if (m.Tracks.Count > 0)
         {
             <h3>@m.T("music.trackResults") <span class="count">@m.Tracks.Count</span></h3>
-            <ol class="track-list track-hits">
+            <ol class="track-list track-hits with-add">
                 @foreach (var t in m.Tracks)
                 {
                     var r = t.Release;
@@ -36,8 +36,12 @@
                             <span class="credits">@if (t.Artists is not null) { @t.Artists <text> · </text> }@m.T("music.onAlbum", r.Title)@if (r.ReleaseDate is { } d) { <text> · @d.Year</text> }</span>
                         </span>
                         <span class="d">@KreyolMusic.Core.Content.Music.Duration(t.DurationSeconds)</span>
-                        @if (t.Playable) { <a class="play" href="@(url)#player" aria-label="@m.T("music.playTrack", t.Title)">▶</a> }
-                        else { <span class="play" aria-hidden="true"></span> }
+                        @if (t.Playable)
+                        {
+                            <a class="play add" href="@SiteUrls.PlaylistAdd(lang, t.TrackId, m.Action + "?q=" + Uri.EscapeDataString(m.Query!))" rel="nofollow" title="@m.T("playlists.addTo")" aria-label="@m.T("playlists.addSong", t.Title)">+</a>
+                            <a class="play" href="@(url)#player" aria-label="@m.T("music.playTrack", t.Title)">▶</a>
+                        }
+                        else { <span></span><span class="play" aria-hidden="true"></span> }
                     </li>
                 }
             </ol>
