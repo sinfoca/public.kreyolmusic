@@ -7,16 +7,24 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Music;
 
-/// <summary>/{lang}/music: what's featured now, the labels, and the latest releases.
+/// <summary>/{lang}/music: songs to try and artists for newcomers, what's featured now, the labels, and the latest releases.
 /// Also answers the old /music?label=&amp;release=&amp;track= links with a redirect.</summary>
-public sealed class IndexModel(IMusicRepository music, IPlaylistStore playlists, TimeProvider time) : SitePageModel
+public sealed class IndexModel(IMusicRepository music, SongCatalog catalog, IPlaylistStore playlists, TimeProvider time) : SitePageModel
 {
     public const int LatestCount = 12;
+    public const int IdeaCount = 6;
+    public const int ArtistCount = 12;
 
     public IReadOnlyList<ReleaseSummary> Featured { get; private set; } = [];
     public IReadOnlyList<Label> Labels { get; private set; } = [];
     public IReadOnlyList<ReleaseSummary> Latest { get; private set; } = [];
     public IReadOnlyList<Playlist> Playlists { get; private set; } = [];
+    /// <summary>Songs to press and hear, another mix every day; ?mix=1, 2… for more.</summary>
+    public IReadOnlyList<(TrackHit Song, ArtistSummary? Artist)> Ideas { get; private set; } = [];
+    /// <summary>The ?mix= shown now.</summary>
+    public int Mix { get; private set; }
+    public IReadOnlyList<SongCatalog.SongArtist> Artists { get; private set; } = [];
+    public int ArtistTotal { get; private set; }
     public MusicSearch Search { get; private set; } = null!;
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
@@ -39,9 +47,17 @@ public sealed class IndexModel(IMusicRepository music, IPlaylistStore playlists,
         }
         if (langless) return Redirect(SiteUrls.Music(Lang));
 
-        Search = await MusicSearch.RunAsync(music, this, SiteUrls.Music(Lang), T("music.search"), q["q"], 0, ct);
-        if (!Search.Active) Playlists = await playlists.ListedAsync(6, ct);
+        Search = await MusicSearch.RunAsync(music, catalog, this, SiteUrls.Music(Lang), T("music.search"), q["q"], 0, ct);
         var today = DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime);
+        if (!Search.Active)
+        {
+            Playlists = await playlists.ListedAsync(6, ct);
+            var all = await catalog.GetAsync(ct);
+            Mix = MixOf(q["mix"]);
+            Ideas = all.Mix(MixSeed(today, Mix), IdeaCount).Select(s => (s, (ArtistSummary?)null)).ToList();
+            Artists = all.TopArtists(ArtistCount);
+            ArtistTotal = all.DirectoryCount;
+        }
         Featured = await music.GetReleasesAsync(featuredOn: today, limit: 8, ct: ct);
         Labels = (await music.GetLabelsAsync(ct)).Where(l => l.ReleaseCount > 0).ToList();
         Latest = await music.GetReleasesAsync(limit: LatestCount, ct: ct);
@@ -57,6 +73,11 @@ public sealed class IndexModel(IMusicRepository music, IPlaylistStore playlists,
         Meta = meta;
         return Page();
     }
+
+    internal static int MixOf(string? mix) => Math.Min(Read(mix) ?? 0, 999);
+
+    /// <summary>Another mix every day, and for every press on "Show other songs".</summary>
+    internal static int MixSeed(DateOnly day, int mix) => unchecked(day.DayNumber * 1000003 + mix);
 
     /// <summary>Old links without a language depend on the visitor's language, so they can't be permanent.</summary>
     private IActionResult Moved(string url, bool langless) => langless ? Redirect(url) : RedirectPermanent(url);

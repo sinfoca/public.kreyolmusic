@@ -4,19 +4,20 @@
     var m = Model;
     var lang = m.Lang;
 }
-<form class="music-search" method="get" action="@m.Action" role="search">
-    <label for="music-q" class="visually-hidden">@m.Placeholder</label>
-    <input id="music-q" name="q" type="search" value="@m.Query" placeholder="@m.Placeholder" maxlength="100" autocomplete="off" />
-    <button type="submit">@m.T("music.searchButton")</button>
-    @if (m.Active) { <a class="music-search-clear" href="@m.Action">@m.T("music.clear")</a> }
-</form>
+<partial name="_MusicSearchBox" model="new MusicSearchBox(lang, m.Action, m.Placeholder, m.Query, m.LabelId)" />
 @if (m.Active)
 {
     <section class="music-results" aria-labelledby="music-results-title">
         <h2 id="music-results-title">@m.T("music.results", m.Query!)</h2>
-        @if (m.Tracks.Count == 0 && m.Releases.Count == 0)
+        @if (m.Tracks.Count == 0 && m.Releases.Count == 0 && m.Artists.Count == 0)
         {
             <p class="empty">@m.T("music.noResults", m.Query!)</p>
+        }
+        else if (m.Guessed) { <p class="hint" role="status">@m.T("playlists.closest", m.Query!)</p> }
+        @if (m.Artists.Count > 0)
+        {
+            <h3>@m.T("nav.artists") <span class="count">@m.Artists.Count</span></h3>
+            <partial name="_ArtistPicks" model="(m.Artists, lang)" />
         }
         @if (m.Tracks.Count > 0)
         {

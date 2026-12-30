@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace KreyolMusic.Web.Pages.Music;
 
 /// <summary>/{lang}/music/labels/{id}/{slug}: the label and all its releases.</summary>
-public sealed class LabelModel(IMusicRepository music, StorageOptions storage) : SitePageModel
+public sealed class LabelModel(IMusicRepository music, SongCatalog catalog, StorageOptions storage) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public int Id { get; set; }
 
@@ -23,7 +23,7 @@ public sealed class LabelModel(IMusicRepository music, StorageOptions storage) :
             return RedirectPermanent(canonical + Request.QueryString);
 
         Label = label;
-        Search = await MusicSearch.RunAsync(music, this, canonical, T("music.searchLabel", label.Name), Request.Query["q"],
+        Search = await MusicSearch.RunAsync(music, catalog, this, canonical, T("music.searchLabel", label.Name), Request.Query["q"],
             label.LabelId, ct);
         if (!Search.Active) Releases = await music.GetReleasesAsync(label.LabelId, ct: ct);
         var meta = new PageMeta

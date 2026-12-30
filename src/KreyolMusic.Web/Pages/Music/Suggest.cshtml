@@ -1,0 +1,64 @@
+@page "/{lang:lang}/music/suggest"
+@model KreyolMusic.Web.Pages.Music.SuggestModel
+@inject StorageOptions Storage
+@{
+    Layout = null;
+    var lang = Model.Lang;
+    var f = Model.Found;
+    var n = 0;
+}
+@functions {
+    private string? Photo(string? path) => MediaUrls.ResolveFromStorage(Storage, path);
+}
+@if (f.Empty)
+{
+    <p class="hint" role="status">@Model.T("music.noResults", Model.Query)</p>
+    return;
+}
+@if (f.Guessed) { <p class="hint" role="status">@Model.T("playlists.closest", Model.Query)</p> }
+<div id="suggest-list" role="listbox" aria-label="@Model.T("music.suggestions")">
+    @if (f.Artists.Count > 0)
+    {
+        <div role="group" aria-labelledby="suggest-artists">
+            <p id="suggest-artists" role="presentation">@Model.T("nav.artists")</p>
+            @foreach (var a in f.Artists)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" href="@SiteUrls.Artist(lang, a.Artist.ArtistId, a.Artist.Slug)">
+                    @if (Photo(a.Artist.ImagePath) is { } photo) { <img class="round" src="@photo" alt="" width="44" height="44" /> }
+                    else { <span class="initials round" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(a.Artist.Name)</span> }
+                    <span><strong>@a.Artist.Name</strong>@if (a.Songs.Count > 0) { <small>@Model.T("playlists.songCount", a.Songs.Count)</small> }</span>
+                </a>
+            }
+        </div>
+    }
+    @if (f.Songs.Count > 0)
+    {
+        <div role="group" aria-labelledby="suggest-songs">
+            <p id="suggest-songs" role="presentation">@Model.T("music.trackResults")</p>
+            @foreach (var t in f.Songs)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" href="@SiteUrls.Release(lang, t.Release.ReleaseId, t.Release.Slug, t.Number)#player">
+                    @if (Photo(t.Release.CoverPath) is { } cover) { <img src="@cover" alt="" width="44" height="44" /> }
+                    else { <span class="initials" aria-hidden="true">♪</span> }
+                    <span><strong>@t.Title</strong><small>@(t.Artists ?? t.Release.Title)</small></span>
+                    <span class="go" aria-hidden="true">▶</span>
+                </a>
+            }
+        </div>
+    }
+    @if (f.Albums.Count > 0)
+    {
+        <div role="group" aria-labelledby="suggest-albums">
+            <p id="suggest-albums" role="presentation">@Model.T("music.albumResults")</p>
+            @foreach (var r in f.Albums)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" href="@SiteUrls.Release(lang, r.ReleaseId, r.Slug)">
+                    @if (Photo(r.CoverPath) is { } cover) { <img src="@cover" alt="" width="44" height="44" /> }
+                    else { <span class="initials" aria-hidden="true">♪</span> }
+                    <span><strong>@r.Title</strong>@if (r.ReleaseDate is { } d) { <small>@d.Year</small> }</span>
+                </a>
+            }
+        </div>
+    }
+    <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" class="all" data-all href="@SiteUrls.Music(lang)?q=@Uri.EscapeDataString(Model.Query)">@Model.T("music.seeAll", Model.Query)</a>
+</div>

@@ -1,0 +1,29 @@
+@* Songs to press and hear in place (song-preview.js); without the script the cover opens the album and plays there.
+   With an artist, the row is about them: their name first, opening their page. *@
+@model (IReadOnlyList<(TrackHit Song, ArtistSummary? Artist)> Items, string Lang)
+@inject StorageOptions Storage
+@{
+    var lang = Model.Lang;
+    string T(string key, params object[] args) => UiText.Format(lang, key, args);
+}
+<ul class="track-list song-picks song-ideas">
+    @foreach (var (t, artist) in Model.Items)
+    {
+        var url = SiteUrls.Release(lang, t.Release.ReleaseId, t.Release.Slug, t.Number);
+        <li>
+            <a class="listen" href="@(url)#player" data-video="@t.YouTubeId" aria-label="@T("music.playTrack", t.Title)">
+                @if (MediaUrls.ResolveFromStorage(Storage, t.Release.CoverPath) is { } cover) { <img src="@cover" alt="" width="52" height="52" loading="lazy" /> }
+                <span aria-hidden="true"></span>
+            </a>
+            @if (artist is not null)
+            {
+                <span class="t"><a href="@SiteUrls.Artist(lang, artist.ArtistId, artist.Slug)"><strong>@artist.Name</strong></a><span class="credits">@t.Title</span></span>
+            }
+            else
+            {
+                <span class="t"><a href="@SiteUrls.Release(lang, t.Release.ReleaseId, t.Release.Slug)"><strong>@t.Title</strong></a><span class="credits">@(t.Artists ?? t.Release.Title)</span></span>
+            }
+            @if (artist is null) { <a class="play add" href="@SiteUrls.PlaylistAdd(lang, t.TrackId, SiteUrls.Music(lang))" rel="nofollow" title="@T("playlists.addTo")" aria-label="@T("playlists.addSong", t.Title)">+</a> }
+        </li>
+    }
+</ul>

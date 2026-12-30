@@ -54,6 +54,9 @@ public static class SiteUrls
     public static string ArtistFollow(string lang, int artistId) => $"/{lang}/artists/{artistId}/follow";
 
     public static string Music(string lang) => $"/{lang}/music";
+    /// <summary>What the music search boxes show while someone types. labelId 0 = every label.</summary>
+    public static string MusicSuggest(string lang, int labelId = 0) =>
+        $"/{lang}/music/suggest" + (labelId == 0 ? "" : $"?label={labelId}");
     public static string Label(string lang, int labelId, string slug) => $"/{lang}/music/labels/{labelId}/{slug}";
 
     /// <summary>A release; with a track number the page opens on that track and plays it.</summary>

@@ -936,6 +936,15 @@
     <value>Kalite atis</value>
     <comment>Artist types</comment>
   </data>
+  <data name="artists.ideas" xml:space="preserve">
+    <value>Atis pou dekouvri</value>
+  </data>
+  <data name="artists.otherIdeas" xml:space="preserve">
+    <value>Montre lòt atis</value>
+  </data>
+  <data name="artists.ideasHint" xml:space="preserve">
+    <value>Ou poko konnen non atis yo? Peze yon foto pou tande atis la.</value>
+  </data>
   <data name="artists.search" xml:space="preserve">
     <value>Chèche atis</value>
     <comment>Search artists</comment>
@@ -2048,6 +2057,15 @@
   </data>
   <data name="music.searchLabel" xml:space="preserve">
     <value>Chèche chante ak albòm {0}</value>
+  </data>
+  <data name="music.newHere" xml:space="preserve">
+    <value>Ou fèk rive? Peze yon foto pou tande chante a.</value>
+  </data>
+  <data name="music.seeAll" xml:space="preserve">
+    <value>Gade tout rezilta pou “{0}”</value>
+  </data>
+  <data name="music.suggestions" xml:space="preserve">
+    <value>Sijesyon</value>
   </data>
   <data name="music.searchButton" xml:space="preserve">
     <value>Chèche</value>

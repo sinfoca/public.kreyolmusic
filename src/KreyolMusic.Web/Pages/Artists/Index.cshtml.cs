@@ -8,7 +8,7 @@ namespace KreyolMusic.Web.Pages.Artists;
 
 /// <summary>Artist directory. Every culture: /{lang}/artists. One culture: /{siteId}/{lang}/artists.
 /// Either can narrow to /type/{roleId}. Paging and search stay in the query string (?page=2&amp;q=).</summary>
-public sealed class IndexModel(IArtistRepository artists, SiteRegistry sites) : SitePageModel
+public sealed class IndexModel(IArtistRepository artists, SongCatalog catalog, SiteRegistry sites, TimeProvider time) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public int SiteId { get; set; }
     [BindProperty(SupportsGet = true)] public int? RoleId { get; set; }
@@ -18,6 +18,11 @@ public sealed class IndexModel(IArtistRepository artists, SiteRegistry sites) : 
     public IReadOnlyList<ArtistRole> Roles { get; private set; } = [];
     public ArtistRole? Role { get; private set; }
     public ArtistPage Results { get; private set; } = null!;
+    /// <summary>For visitors who don't know a name yet: a few artists, each with a song to press and hear.</summary>
+    public IReadOnlyList<(TrackHit Song, ArtistSummary? Artist)> Ideas { get; private set; } = [];
+    public int Mix { get; private set; }
+    /// <summary>Artists with a name close to a search that found none.</summary>
+    public IReadOnlyList<SongCatalog.SongArtist> Closest { get; private set; } = [];
     public string? Search { get; private set; }
     public string Heading { get; private set; } = "";
 
@@ -75,6 +80,14 @@ public sealed class IndexModel(IArtistRepository artists, SiteRegistry sites) : 
 
         Results = await artists.GetArtistsPageAsync(new ArtistListQuery(SiteId, Lang, Role?.RoleId, page, Search: Search), ct);
         if (page > 1 && Results.Items.Count == 0) return NotFound();
+        if (page == 1 && Search is null && Site is null && Role is null)
+        {
+            Mix = Music.IndexModel.MixOf(query["mix"]);
+            var seed = Music.IndexModel.MixSeed(DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime), Mix);
+            Ideas = (await catalog.GetAsync(ct)).MixArtists(seed, 4).Select(i => (i.Song, (ArtistSummary?)i.Artist)).ToList();
+        }
+        if (Results.Total == 0 && Search is not null)
+            Closest = (await catalog.GetAsync(ct)).Search(Search, 0, 0, 6, 0).Artists;
 
         var parts = new List<string>();
         if (Site is not null) parts.Add(Site.Name.Trim());
