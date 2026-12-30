@@ -60,16 +60,35 @@ jobs:
           client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_9893CD13E54644479AD0B1A7860EA794 }}
           tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_1C7C3177C7764B7CB7274D076B7F0D94 }}
           subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_3E0F0026AF8744BF905A173464473212 }}
+      # Azure runs the site straight from the zip file. Without this setting it copies the new files over the old ones
+      # while the old version is still running, and pages fail until the restart a minute later.
+      - name: Run the site from its package
+        run: |
+          group=$(az webapp list --query "[?name=='kreyolmusic'].resourceGroup | [0]" -o tsv)
+          test -n "$group"
+          now=$(az webapp config appsettings list -g "$group" -n kreyolmusic --query "[?name=='WEBSITE_RUN_FROM_PACKAGE'].value | [0]" -o tsv)
+          if [ "$now" != "1" ]; then
+            # The first time only. Changing a setting restarts the site and its deployment service: let both come back.
+            az webapp config appsettings set -g "$group" -n kreyolmusic --settings WEBSITE_RUN_FROM_PACKAGE=1 -o none
+            sleep 60
+          fi
+          cd publish && zip -qr ../site.zip .
       - uses: azure/webapps-deploy@v3
         id: deploy
         with:
           app-name: kreyolmusic
           slot-name: Production
-          package: publish
-      - name: Check the site answers
+          package: site.zip
+      # /health alone is not enough: the old version answers it too, until the new one takes over.
+      - name: Check the new version answers
         run: |
-          for i in 1 2 3 4 5 6; do
-            curl -fsS "${{ steps.deploy.outputs.webapp-url }}/health" && exit 0
+          site="${{ steps.deploy.outputs.webapp-url }}"
+          for i in $(seq 40); do
+            if [ "$(curl -fsS -m 20 "$site/version")" = "$GITHUB_SHA" ] && curl -fsS -m 20 -o /dev/null "$site/en"; then
+              echo "Version $GITHUB_SHA is live"
+              exit 0
+            fi
             sleep 10
           done
+          echo "::error::The new version did not answer at $site/en"
           exit 1
