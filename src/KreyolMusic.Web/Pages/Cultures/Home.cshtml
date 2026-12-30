@@ -27,8 +27,14 @@
                 @foreach (var code in p.LanguageCodes) { <span class="lang-chip">@KreyolMusic.Core.Content.Cultures.LanguageName(code, lang)</span> }
             </p>
         }
+        <form method="post" action="@SiteUrls.CultureFollow(site.SiteId, lang)" asp-antiforgery="true" class="follow-form" id="follow">
+            <input type="hidden" name="follow" value="@(Model.Follow.Following ? "false" : "true")" />
+            <button type="submit" class="follow-btn@(Model.Follow.Following ? " following" : "")" aria-pressed="@(Model.Follow.Following ? "true" : "false")">@(Model.Follow.Following ? "✓ " + Model.T("artists.following") : "+ " + Model.T("artists.follow"))</button>
+            <span class="follow-count">@(Model.Follow.Followers == 1 ? Model.T("artists.follower") : Model.T("artists.followers", Model.Follow.Followers))</span>
+        </form>
     </div>
 </section>
+@if (Model.EmailAsk is not null) { <partial name="_EmailAsk" model="Model.EmailAsk" /> }
 
 <ul class="culture-figures" aria-label="@Model.T("culture.atAGlance", site.Name)">
     <li><a href="@SiteUrls.NewsList(lang, site.SiteId)"><strong>@((p?.ArticleCount ?? Model.Latest.Count).ToString("N0", num))</strong> @Model.T("cultures.articles")</a></li>

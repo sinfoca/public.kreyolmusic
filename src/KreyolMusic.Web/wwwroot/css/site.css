@@ -1177,3 +1177,15 @@ button.link { background: none; border: 0; padding: 0; margin: 0; font: inherit;
 /* Automatic translations */
 .auto-translated { font-size: var(--text-sm); color: var(--color-text-muted); }
 .auto-translated summary { cursor: pointer; }
+
+/* ---- Emails: alerts and the weekly email ------------------------------------------------------ */
+.email-ask { max-width: 40rem; margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); background: var(--color-surface-soft); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.email-ask p { margin: 0 0 var(--space-2); }
+.email-ask .hint { margin: var(--space-2) 0 0; }
+.email-ask .email-on { color: var(--color-success); font-weight: 700; }
+.email-ask button.secondary { background: #fff; border: 1px solid var(--color-border-strong); }
+.culture-hero .follow-form { margin-top: var(--space-2); }
+.culture-hero .follow-count { color: #e7eaf7; }
+.new-list { padding-left: 1.2rem; }
+.auth .check small { display: block; }
+#follow, #new { scroll-margin-top: 90px; }

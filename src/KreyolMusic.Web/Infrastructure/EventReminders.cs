@@ -8,7 +8,7 @@ namespace KreyolMusic.Web.Infrastructure;
 
 /// <summary>Emails the fans who asked for it, the day before an event they said they are going to.</summary>
 public sealed class EventReminders(IEventGoingStore going, IEventRepository events, IEmailSender email,
-    StorageOptions storage, TimeProvider time, ILogger<EventReminders> log)
+    EmailLinks links, TimeProvider time, ILogger<EventReminders> log)
 {
     private const int MaxFailures = 5;
 
@@ -28,7 +28,7 @@ public sealed class EventReminders(IEventGoingStore going, IEventRepository even
                 {
                     if (await events.GetEventAsync(reminder.EventId, reminder.Lang, ct) is not { } ev) continue;
                     if (sent + failed.Count > 0) await Task.Delay(Pause, ct);
-                    await email.SendAsync(Build(reminder.Email, ev, reminder.Lang, storage.SiteBaseUrl), ct);
+                    await email.SendAsync(Build(reminder.Email, ev, reminder.Lang, links.BaseUrl), ct);
                     sent++;
                 }
                 catch (Exception e)

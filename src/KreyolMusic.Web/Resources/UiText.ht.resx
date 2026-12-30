@@ -2541,4 +2541,112 @@
   <data name="home.playlistsInvite" xml:space="preserve">
     <value>Chwazi chante ou pi renmen yo, bay lis ou a yon non epi pataje l ak zanmi ou.</value>
   </data>
+  <data name="emails.title" xml:space="preserve">
+    <value>Imèl Kreyol Music</value>
+  </data>
+  <data name="emails.notYet" xml:space="preserve">
+    <value>Nou poko voye imèl sa yo. Tounen byento.</value>
+  </data>
+  <data name="emails.askAlerts" xml:space="preserve">
+    <value>Voye yon imèl ban mwen lè gen nouvo chante, nouvo atik oswa nouvo evènman nan men atis ak kilti mwen swiv yo, yon sèl imèl pa jou omaksimòm.</value>
+  </data>
+  <data name="emails.askWeekly" xml:space="preserve">
+    <value>Voye imèl semèn nan ban mwen: nouvo chante, atik ak evènman sou Kreyol Music, chak vandredi.</value>
+  </data>
+  <data name="emails.smallPrint" xml:space="preserve">
+    <value>Soti nan Kreyol Music, {0}. Ou ka sispann nenpòt lè, isit la oswa ak lyen ki nan chak imèl.</value>
+  </data>
+  <data name="emails.on" xml:space="preserve">
+    <value>Aktive</value>
+  </data>
+  <data name="emails.turnOn" xml:space="preserve">
+    <value>Wi, ekri m</value>
+  </data>
+  <data name="emails.turnOff" xml:space="preserve">
+    <value>Dezaktive</value>
+  </data>
+  <data name="emails.saidYes" xml:space="preserve">
+    <value>Se fè. N ap ekri w.</value>
+  </data>
+  <data name="emails.saidNo" xml:space="preserve">
+    <value>Se fè. Ou p ap resevwa imèl sa a ankò.</value>
+  </data>
+  <data name="emails.songs" xml:space="preserve">
+    <value>Nouvo chante</value>
+  </data>
+  <data name="emails.events" xml:space="preserve">
+    <value>Nouvo evènman</value>
+  </data>
+  <data name="emails.stories" xml:space="preserve">
+    <value>Nouvo atik</value>
+  </data>
+  <data name="emails.comingUp" xml:space="preserve">
+    <value>Sa k ap vini</value>
+  </data>
+  <data name="emails.fromFollows" xml:space="preserve">
+    <value>Nan sa ou swiv</value>
+  </data>
+  <data name="emails.songCount" xml:space="preserve">
+    <value>{0} chante</value>
+  </data>
+  <data name="emails.more" xml:space="preserve">
+    <value>Ak {0} lòt</value>
+  </data>
+  <data name="emails.alertOne" xml:space="preserve">
+    <value>Nouvo, {0}: {1}</value>
+  </data>
+  <data name="emails.alertMany" xml:space="preserve">
+    <value>Nouvo, {0}: {1}, ak {2} lòt</value>
+  </data>
+  <data name="emails.alertIntro" xml:space="preserve">
+    <value>Men sa ki nouvo nan men atis ak kilti ou swiv yo.</value>
+  </data>
+  <data name="emails.weeklySubject" xml:space="preserve">
+    <value>Semèn sa a sou Kreyol Music</value>
+  </data>
+  <data name="emails.weeklyIntro" xml:space="preserve">
+    <value>Chante, atik ak evènman semèn nan.</value>
+  </data>
+  <data name="emails.whyAlerts" xml:space="preserve">
+    <value>Ou resevwa imèl sa a paske ou te mande Kreyol Music fè w konnen sa ki nouvo nan sa ou swiv.</value>
+  </data>
+  <data name="emails.whyWeekly" xml:space="preserve">
+    <value>Ou resevwa imèl sa a paske ou te mande imèl semèn Kreyol Music lan.</value>
+  </data>
+  <data name="emails.stop" xml:space="preserve">
+    <value>Dezabòne</value>
+  </data>
+  <data name="emails.manage" xml:space="preserve">
+    <value>Chwazi imèl ou yo</value>
+  </data>
+  <data name="emails.stopAlerts" xml:space="preserve">
+    <value>Sispann imèl sou sa ki nouvo nan sa ou swiv?</value>
+  </data>
+  <data name="emails.stopWeekly" xml:space="preserve">
+    <value>Sispann imèl semèn Kreyol Music lan?</value>
+  </data>
+  <data name="emails.stopAll" xml:space="preserve">
+    <value>Sispann tou de imèl yo</value>
+  </data>
+  <data name="emails.stopped" xml:space="preserve">
+    <value>Se fè. Ou p ap resevwa imèl sa a ankò.</value>
+  </data>
+  <data name="emails.unknownLink" xml:space="preserve">
+    <value>Lyen sa a pa koresponn ak okenn kont, kidonk pa gen anyen pou sispann.</value>
+  </data>
+  <data name="account.cultures" xml:space="preserve">
+    <value>Kilti ou swiv</value>
+  </data>
+  <data name="account.culturesNone" xml:space="preserve">
+    <value>Ou poko swiv okenn kilti.</value>
+  </data>
+  <data name="account.findCultures" xml:space="preserve">
+    <value>Jwenn kilti</value>
+  </data>
+  <data name="account.new" xml:space="preserve">
+    <value>Sa ki nouvo nan sa ou swiv</value>
+  </data>
+  <data name="account.newNone" xml:space="preserve">
+    <value>Pa gen anyen nouvo nan 30 dènye jou yo.</value>
+  </data>
 </root>

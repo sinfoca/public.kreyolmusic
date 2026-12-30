@@ -12,13 +12,15 @@ namespace KreyolMusic.Web.Pages.Artists;
 /// gets a 301 to the canonical address.</summary>
 public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, HtmlSanitizer sanitizer,
     StorageOptions storage, ReleaseCatalog catalog, IFollowRepository follows, IContentRepository content,
-    ITranslationStore translations) : SitePageModel
+    ITranslationStore translations, KreyolMusic.Core.Alerts.IAlertStore alerts, TimeProvider time) : SitePageModel
 {
 
     /// <summary>Names shorter than this match too many unrelated stories to search the news for.</summary>
     public const int MinNewsNameLength = 4;
 
     public FollowState Follow { get; private set; } = new(0, false);
+    /// <summary>Asks a fan who follows whether to email them what is new.</summary>
+    public EmailAsk? EmailAsk { get; private set; }
     public IReadOnlyList<ArticleSummary> News { get; private set; } = [];
     public IReadOnlyList<Site> Sites { get; private set; } = [];
     public string? Flash { get; private set; }
@@ -129,6 +131,7 @@ public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, 
         ShareUrl = HttpContext.Origin() + canonicalPath;
         Flash = TempData[FollowModel.FlashKey] as string;
         Follow = await follows.GetStateAsync(User.MemberId(), artist.ArtistId, ct);
+        EmailAsk = await EmailAsk.AfterFollowAsync(alerts, User.MemberId(), Follow.Following, urlLang, canonicalPath + "#follow", time.GetUtcNow(), ct);
         var name = artist.Name.Trim();
         if (name.Length >= MinNewsNameLength)
         {

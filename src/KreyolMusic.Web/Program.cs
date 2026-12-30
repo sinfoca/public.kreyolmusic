@@ -137,10 +137,17 @@ builder.Services.AddScoped<KreyolMusic.Core.Admin.ProfileAdminService>();
 builder.Services.AddSingleton<KreyolMusic.Core.Fans.IMemberEventStore, KreyolMusic.Core.Fans.NpgsqlMemberEventStore>();
 builder.Services.AddScoped<KreyolMusic.Core.Fans.MemberEventService>();
 builder.Services.AddSingleton<IEventGoingStore, NpgsqlEventGoingStore>();
+builder.Services.AddSingleton<EmailLinks>();
 builder.Services.AddScoped<EventReminders>();
 // Off in Development, where emails only go to the log: a reminder counted as sent there would never reach the fan.
 if (config.GetValue("Reminders:Enabled", !builder.Environment.IsDevelopment()))
     builder.Services.AddHostedService<EventReminderWorker>();
+// Alerts and the weekly email. The worker also notes what is new for the account page, so it runs even while an owner
+// keeps the emails off at /admin/emails. Off in Development, like the reminders.
+builder.Services.AddSingleton<KreyolMusic.Core.Alerts.IAlertStore, KreyolMusic.Core.Alerts.NpgsqlAlertStore>();
+builder.Services.AddScoped<FanEmails>();
+if (config.GetValue("FanEmails:Enabled", !builder.Environment.IsDevelopment()))
+    builder.Services.AddHostedService<FanEmailWorker>();
 builder.Services.AddScoped<CurrentAdmin>();
 
 // ---- Automatic translation --------------------------------------------------------------------
@@ -318,7 +325,7 @@ app.UseAuthorization();
 
 app.MapHealthChecks("/health");
 app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
-    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
+    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/email/\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
     "text/plain"));
 // Sitemaps: an index, section files (split every 10,000 URLs) and the Google News sitemap.
 const string XmlType = "application/xml; charset=utf-8";

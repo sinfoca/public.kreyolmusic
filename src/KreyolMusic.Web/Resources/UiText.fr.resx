@@ -2099,4 +2099,112 @@
   <data name="home.playlistsInvite" xml:space="preserve">
     <value>Choisissez vos chansons préférées, nommez votre playlist et partagez-la avec vos amis.</value>
   </data>
+  <data name="emails.title" xml:space="preserve">
+    <value>Courriels de Kreyol Music</value>
+  </data>
+  <data name="emails.notYet" xml:space="preserve">
+    <value>Nous n’envoyons pas encore ces courriels. Revenez bientôt.</value>
+  </data>
+  <data name="emails.askAlerts" xml:space="preserve">
+    <value>M’envoyer un courriel quand il y a de nouvelles chansons, de nouveaux articles ou événements des artistes et des cultures que je suis, un courriel par jour au plus.</value>
+  </data>
+  <data name="emails.askWeekly" xml:space="preserve">
+    <value>M’envoyer le courriel de la semaine : les nouvelles chansons, les articles et les événements sur Kreyol Music, chaque vendredi.</value>
+  </data>
+  <data name="emails.smallPrint" xml:space="preserve">
+    <value>De Kreyol Music, {0}. Vous pouvez arrêter à tout moment, ici ou avec le lien dans chaque courriel.</value>
+  </data>
+  <data name="emails.on" xml:space="preserve">
+    <value>Activé</value>
+  </data>
+  <data name="emails.turnOn" xml:space="preserve">
+    <value>Oui, écrivez-moi</value>
+  </data>
+  <data name="emails.turnOff" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="emails.saidYes" xml:space="preserve">
+    <value>C’est fait. Nous vous écrirons.</value>
+  </data>
+  <data name="emails.saidNo" xml:space="preserve">
+    <value>C’est fait. Vous ne recevrez plus ce courriel.</value>
+  </data>
+  <data name="emails.songs" xml:space="preserve">
+    <value>Nouvelles chansons</value>
+  </data>
+  <data name="emails.events" xml:space="preserve">
+    <value>Nouveaux événements</value>
+  </data>
+  <data name="emails.stories" xml:space="preserve">
+    <value>Nouveaux articles</value>
+  </data>
+  <data name="emails.comingUp" xml:space="preserve">
+    <value>À venir</value>
+  </data>
+  <data name="emails.fromFollows" xml:space="preserve">
+    <value>De ce que vous suivez</value>
+  </data>
+  <data name="emails.songCount" xml:space="preserve">
+    <value>{0} chansons</value>
+  </data>
+  <data name="emails.more" xml:space="preserve">
+    <value>Et {0} de plus</value>
+  </data>
+  <data name="emails.alertOne" xml:space="preserve">
+    <value>Nouveau, {0} : {1}</value>
+  </data>
+  <data name="emails.alertMany" xml:space="preserve">
+    <value>Nouveau, {0} : {1}, et {2} de plus</value>
+  </data>
+  <data name="emails.alertIntro" xml:space="preserve">
+    <value>Voici les nouveautés des artistes et des cultures que vous suivez.</value>
+  </data>
+  <data name="emails.weeklySubject" xml:space="preserve">
+    <value>Cette semaine sur Kreyol Music</value>
+  </data>
+  <data name="emails.weeklyIntro" xml:space="preserve">
+    <value>Les chansons, les articles et les événements de la semaine.</value>
+  </data>
+  <data name="emails.whyAlerts" xml:space="preserve">
+    <value>Vous recevez ce courriel parce que vous avez demandé à Kreyol Music de vous signaler les nouveautés de ce que vous suivez.</value>
+  </data>
+  <data name="emails.whyWeekly" xml:space="preserve">
+    <value>Vous recevez ce courriel parce que vous avez demandé le courriel de la semaine de Kreyol Music.</value>
+  </data>
+  <data name="emails.stop" xml:space="preserve">
+    <value>Se désabonner</value>
+  </data>
+  <data name="emails.manage" xml:space="preserve">
+    <value>Choisir vos courriels</value>
+  </data>
+  <data name="emails.stopAlerts" xml:space="preserve">
+    <value>Arrêter les courriels sur les nouveautés de ce que vous suivez ?</value>
+  </data>
+  <data name="emails.stopWeekly" xml:space="preserve">
+    <value>Arrêter le courriel de la semaine de Kreyol Music ?</value>
+  </data>
+  <data name="emails.stopAll" xml:space="preserve">
+    <value>Arrêter les deux courriels</value>
+  </data>
+  <data name="emails.stopped" xml:space="preserve">
+    <value>C’est fait. Vous ne recevrez plus ce courriel.</value>
+  </data>
+  <data name="emails.unknownLink" xml:space="preserve">
+    <value>Ce lien ne correspond à aucun compte : il n’y a rien à arrêter.</value>
+  </data>
+  <data name="account.cultures" xml:space="preserve">
+    <value>Cultures que vous suivez</value>
+  </data>
+  <data name="account.culturesNone" xml:space="preserve">
+    <value>Vous ne suivez encore aucune culture.</value>
+  </data>
+  <data name="account.findCultures" xml:space="preserve">
+    <value>Trouver des cultures</value>
+  </data>
+  <data name="account.new" xml:space="preserve">
+    <value>Nouveautés de vos abonnements</value>
+  </data>
+  <data name="account.newNone" xml:space="preserve">
+    <value>Rien de nouveau ces 30 derniers jours.</value>
+  </data>
 </root>
