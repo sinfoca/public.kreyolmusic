@@ -2508,4 +2508,22 @@
   <data name="social.signinOnPost" xml:space="preserve">
     <value>发布时需要登录，我们会保留你写的内容。</value>
   </data>
+  <data name="question.title" xml:space="preserve">
+    <value>每周一问</value>
+  </data>
+  <data name="question.answer" xml:space="preserve">
+    <value>回答</value>
+  </data>
+  <data name="question.radio" xml:space="preserve">
+    <value>我们会在电台节目中朗读精彩回答。</value>
+  </data>
+  <data name="next.title" xml:space="preserve">
+    <value>接下来看什么</value>
+  </data>
+  <data name="next.song" xml:space="preserve">
+    <value>听一首歌</value>
+  </data>
+  <data name="next.article" xml:space="preserve">
+    <value>读一篇文章</value>
+  </data>
 </root>

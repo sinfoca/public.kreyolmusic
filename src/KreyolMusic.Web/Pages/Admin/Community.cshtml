@@ -1,5 +1,6 @@
 @page "/admin/community"
 @model KreyolMusic.Web.Pages.Admin.CommunityModel
+@using KreyolMusic.Core.Routing
 @using KreyolMusic.Core.Social
 @{ var inactive = Model.Status == ContentStatus.Inactive; }
 <h1>Community</h1>
@@ -8,6 +9,21 @@
     <a href="/admin/community?status=active" aria-current="@(inactive ? null : "page")">Live</a>
     <a href="/admin/community/topics">Topics</a>
 </nav>
+<section class="admin-item admin-question">
+    <h2>Question of the week</h2>
+    @if (Model.Question is { } q)
+    {
+        <p class="title"><strong>@q.Title</strong></p>
+        <p class="meta">@q.AuthorName · <a href="@SiteUrls.Community(Languages.Default)/@q.ThreadId#comments">Read the answers (@q.ReplyCount)</a></p>
+        <form method="post" action="/admin/community?handler=question" asp-antiforgery="true">
+            <button type="submit" class="secondary">Unpin</button>
+        </form>
+    }
+    else
+    {
+        <p class="hint">Nothing is pinned. Open <a href="/admin/community?status=active">Live</a> and choose "Make question of the week" on a thread.</p>
+    }
+</section>
 @if (Model.Items.Count == 0) { <p class="admin-empty">Nothing here.</p> }
 <ul class="admin-items">
     @foreach (var i in Model.Items)
@@ -39,6 +55,12 @@
                     <button type="submit" name="status" value="inactive" class="secondary">Take down</button>
                 }
             </form>
+            @if (!inactive && i.Kind == "thread" && Model.Question?.ThreadId != i.Id)
+            {
+                <form method="post" action="/admin/community?handler=question" asp-antiforgery="true">
+                    <button type="submit" name="id" value="@i.Id">Make question of the week</button>
+                </form>
+            }
         </li>
     }
 </ul>

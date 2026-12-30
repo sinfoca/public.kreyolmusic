@@ -9,6 +9,10 @@
 }
 <p class="crumbs"><a href="@SiteUrls.Community(Model.Lang)">← @Model.T("community.back")</a></p>
 <article class="thread-page" lang="@t.Lang">
+    @if (Model.IsWeeklyQuestion)
+    {
+        <p class="weekly-label" lang="@Model.Lang">@Model.T("question.title")</p>
+    }
     <h1>@t.Title</h1>
     <p class="byline" lang="@Model.Lang">
         <img class="avatar" src="@SiteUrls.Avatar(t.MemberId)" alt="" width="32" height="32" />
@@ -51,3 +55,7 @@
     </div>
 </article>
 <partial name="_Social" model="Model.Social" />
+@if (t.IsActive)
+{
+    <partial name="_ReadNext" model="Model" />
+}

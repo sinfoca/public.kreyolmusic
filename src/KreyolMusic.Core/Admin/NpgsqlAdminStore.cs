@@ -88,6 +88,13 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         return Outcome(await cmd.ExecuteScalarAsync(ct) as string);
     }
 
+    public async Task<AdminOutcome> SetWeeklyQuestionAsync(Guid actorId, long? threadId, DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_question_set", P("p_actor_id", actorId),
+            P("p_thread_id", NpgsqlTypes.NpgsqlDbType.Bigint, threadId), P("p_now", now));
+        return Outcome(await cmd.ExecuteScalarAsync(ct) as string);
+    }
+
     public async Task<AdminOutcome> SetBusinessStatusAsync(Guid actorId, long storeId, string status, DateTimeOffset now,
         CancellationToken ct = default)
     {

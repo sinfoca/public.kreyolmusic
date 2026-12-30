@@ -1,4 +1,5 @@
 using System.Text.Json;
+using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Data;
 using Npgsql;
 using NpgsqlTypes;
@@ -135,6 +136,39 @@ public sealed class NpgsqlSocialStore(NpgsqlDataSource db) : ISocialStore
     {
         await using var cmd = Call(db, "fans.fn_public_social_poll_export", P("p_member_id", memberId));
         return (string)(await cmd.ExecuteScalarAsync(ct))!;
+    }
+
+    public async Task<IReadOnlyList<CommunityThread>> RelatedThreadsAsync(long threadId, int limit, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_social_thread_related_list", P("p_thread_id", threadId), P("p_limit", limit));
+        var list = new List<CommunityThread>();
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        while (await r.ReadAsync(ct)) list.Add(ReadThread(r));
+        return list;
+    }
+
+    public async Task<TrackHit?> RelatedSongAsync(long threadId, CancellationToken ct = default)
+    {
+        // A few, best first: the database can't tell a video link from a playlist link, which has no player.
+        await using var cmd = Call(db, "fans.fn_public_social_thread_song_list", P("p_thread_id", threadId), P("p_limit", 5));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        while (await r.ReadAsync(ct))
+            if (NpgsqlMusicRepository.ReadTrackHit(r) is { Playable: true } hit) return hit;
+        return null;
+    }
+
+    public async Task<ArticleSummary?> RelatedArticleAsync(long threadId, string lang, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_social_thread_article_list", P("p_thread_id", threadId),
+            P("p_lang", lang), P("p_limit", 1));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        return await r.ReadAsync(ct) ? NpgsqlContentRepository.ReadSummary(r, lang) : null;
+    }
+
+    public async Task<CommunityThread?> GetWeeklyQuestionAsync(CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_social_question_current");
+        return await cmd.ExecuteScalarAsync(ct) is long id ? await GetThreadAsync(id, ct) : null;
     }
 
     public async Task<IReadOnlyList<ModerationItem>> ListForModerationAsync(string status, int limit,

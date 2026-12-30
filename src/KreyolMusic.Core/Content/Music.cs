@@ -170,12 +170,16 @@ public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepositor
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<TrackHit>();
         while (await r.ReadAsync(ct))
-            list.Add(new TrackHit(r.GetInt32(0), r.GetString(1), r.GetInt32(2), r.IsDBNull(3) ? null : r.GetInt32(3),
-                Music.YouTubeId(Str(r, 4)) is not null, Str(r, 5),
-                new ReleaseSummary(r.GetInt64(6), r.GetInt32(10), r.GetString(7), Str(r, 8),
-                    Music.CleanDate(r.IsDBNull(9) ? null : r.GetFieldValue<DateOnly>(9)))));
+            list.Add(ReadTrackHit(r));
         return list;
     }
+
+    /// <summary>A row with the columns of fn_public_track_search.</summary>
+    internal static TrackHit ReadTrackHit(NpgsqlDataReader r) =>
+        new(r.GetInt32(0), r.GetString(1), r.GetInt32(2), r.IsDBNull(3) ? null : r.GetInt32(3),
+            Music.YouTubeId(Str(r, 4)) is not null, Str(r, 5),
+            new ReleaseSummary(r.GetInt64(6), r.GetInt32(10), r.GetString(7), Str(r, 8),
+                Music.CleanDate(r.IsDBNull(9) ? null : r.GetFieldValue<DateOnly>(9))));
 
     private static async Task<IReadOnlyList<ReleaseSummary>> ReadSummariesAsync(NpgsqlCommand cmd, CancellationToken ct)
     {

@@ -2066,4 +2066,22 @@
   <data name="social.signinOnPost" xml:space="preserve">
     <value>Vous vous connecterez au moment de publier. Nous gardons votre texte.</value>
   </data>
+  <data name="question.title" xml:space="preserve">
+    <value>La question de la semaine</value>
+  </data>
+  <data name="question.answer" xml:space="preserve">
+    <value>Répondre</value>
+  </data>
+  <data name="question.radio" xml:space="preserve">
+    <value>Nous lisons les meilleures réponses à la radio.</value>
+  </data>
+  <data name="next.title" xml:space="preserve">
+    <value>À lire ensuite</value>
+  </data>
+  <data name="next.song" xml:space="preserve">
+    <value>Écouter une chanson</value>
+  </data>
+  <data name="next.article" xml:space="preserve">
+    <value>Lire un article</value>
+  </data>
 </root>

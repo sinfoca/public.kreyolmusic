@@ -18,6 +18,8 @@ public interface IAdminStore
         CancellationToken ct = default);
     /// <summary>Adds a community topic or changes one. Invalid when a new topic's key is already used.</summary>
     Task<AdminOutcome> SaveTopicAsync(Guid actorId, Social.Topic topic, bool isNew, DateTimeOffset now, CancellationToken ct = default);
+    /// <summary>Pins a live thread as the question of the week, or unpins it (null). Invalid when the thread isn't live.</summary>
+    Task<AdminOutcome> SetWeeklyQuestionAsync(Guid actorId, long? threadId, DateTimeOffset now, CancellationToken ct = default);
     Task<AdminOutcome> SetBusinessStatusAsync(Guid actorId, long storeId, string status, DateTimeOffset now,
         CancellationToken ct = default);
     Task<AdminArticlePage> ArticlesAsync(AdminArticleQuery q, CancellationToken ct = default);

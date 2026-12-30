@@ -2508,4 +2508,22 @@
   <data name="social.signinOnPost" xml:space="preserve">
     <value>W ap konekte lè w ap pibliye. N ap kenbe sa ou ekri a.</value>
   </data>
+  <data name="question.title" xml:space="preserve">
+    <value>Kesyon semèn nan</value>
+  </data>
+  <data name="question.answer" xml:space="preserve">
+    <value>Reponn</value>
+  </data>
+  <data name="question.radio" xml:space="preserve">
+    <value>N ap li pi bon repons yo nan radyo a.</value>
+  </data>
+  <data name="next.title" xml:space="preserve">
+    <value>Yon lòt bagay pou li</value>
+  </data>
+  <data name="next.song" xml:space="preserve">
+    <value>Koute yon chante</value>
+  </data>
+  <data name="next.article" xml:space="preserve">
+    <value>Li yon atik</value>
+  </data>
 </root>
