@@ -2217,4 +2217,82 @@
   <data name="market.hoursExample" xml:space="preserve">
     <value>Sábados, das 8h às 14h</value>
   </data>
+  <data name="events.where" xml:space="preserve">
+    <value>Onde</value>
+  </data>
+  <data name="events.online" xml:space="preserve">
+    <value>Evento online</value>
+  </data>
+  <data name="events.directions" xml:space="preserve">
+    <value>Como chegar</value>
+  </data>
+  <data name="myEvents.online" xml:space="preserve">
+    <value>Este evento é online</value>
+  </data>
+  <data name="myEvents.venue" xml:space="preserve">
+    <value>Local ou sala (opcional)</value>
+  </data>
+  <data name="myEvents.address" xml:space="preserve">
+    <value>Endereço (opcional)</value>
+  </data>
+  <data name="myEvents.addressHint" xml:space="preserve">
+    <value>Com um endereço completo, o seu evento é mais fácil de encontrar, também no Google.</value>
+  </data>
+  <data name="myEvents.bad.place" xml:space="preserve">
+    <value>Escolha o país e a cidade, ou marque “Este evento é online”.</value>
+  </data>
+  <data name="going.button" xml:space="preserve">
+    <value>Eu vou</value>
+  </data>
+  <data name="going.yes" xml:space="preserve">
+    <value>Você vai</value>
+  </data>
+  <data name="going.cancel" xml:space="preserve">
+    <value>Clique se você não vai mais</value>
+  </data>
+  <data name="going.remind" xml:space="preserve">
+    <value>Enviar-me um lembrete por e-mail na véspera</value>
+  </data>
+  <data name="going.one" xml:space="preserve">
+    <value>1 fã vai</value>
+  </data>
+  <data name="going.many" xml:space="preserve">
+    <value>{0} fãs vão</value>
+  </data>
+  <data name="going.reminderOn" xml:space="preserve">
+    <value>Vamos escrever para você na véspera.</value>
+  </data>
+  <data name="going.reminderOff" xml:space="preserve">
+    <value>Sem lembrete por e-mail.</value>
+  </data>
+  <data name="going.reminderStart" xml:space="preserve">
+    <value>Escrever-me na véspera</value>
+  </data>
+  <data name="going.reminderStop" xml:space="preserve">
+    <value>Parar o lembrete</value>
+  </data>
+  <data name="going.failed" xml:space="preserve">
+    <value>Conclua primeiro o seu perfil de fã. Se já estiver completo, este evento já terminou.</value>
+  </data>
+  <data name="account.going" xml:space="preserve">
+    <value>Eventos a que você vai</value>
+  </data>
+  <data name="account.goingNone" xml:space="preserve">
+    <value>Nenhum por enquanto.</value>
+  </data>
+  <data name="account.findEvents" xml:space="preserve">
+    <value>Encontrar eventos</value>
+  </data>
+  <data name="reminder.subject" xml:space="preserve">
+    <value>Amanhã: {0}</value>
+  </data>
+  <data name="reminder.intro" xml:space="preserve">
+    <value>Um lembrete do evento a que você vai amanhã:</value>
+  </data>
+  <data name="reminder.open" xml:space="preserve">
+    <value>Ver o evento</value>
+  </data>
+  <data name="reminder.why" xml:space="preserve">
+    <value>Você recebe este e-mail porque pediu um lembrete no Kreyol Music. Pode pará-lo na página do evento.</value>
+  </data>
 </root>

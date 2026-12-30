@@ -155,6 +155,9 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
             form.Kind == EventKinds.Show && form.ShowId is null ? Fail("Choose the show this episode belongs to.") :
             form.Start is null ? Fail("Add the start date.") :
             form.End is { } end && end < form.Start ? Fail("The end date is before the start date.") :
+            form.PlaceIncomplete ? Fail("Choose the country and the city, or leave the whole place empty.") :
+            form.Place?.Venue?.Length > Content.EventPlace.MaxVenue ? Fail("The venue name is too long (120 characters at most).") :
+            form.Place?.Address?.Length > Content.EventPlace.MaxAddress ? Fail("The address is too long (200 characters at most).") :
             form.ActionText?.Length > 60 ? Fail("The button label is too long (60 characters at most).") :
             BadUrl(form.ActionUrl) ? Fail("The action link must start with https:// or http://.") :
             BadUrl(form.XUrl) || BadUrl(form.InstagramUrl) || BadUrl(form.FacebookUrl) || BadUrl(form.TiktokUrl)
@@ -181,8 +184,11 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
         var now = time.GetUtcNow();
         var (id, outcome) = await store.SaveEventAsync(admin.UserId, eventId, form, body, setMedia, mediaUrl, now, ct);
         if (outcome == AdminOutcome.Ok)
+        {
+            await store.SaveEventPlaceAsync(admin.UserId, id!.Value, form.Place, now, ct);
             await store.LogAsync(admin.UserId, admin.Email, eventId is null ? "event.create" : $"event.{form.Action}",
                 $"event:{id} {form.Lang}", ip, now, ct);
+        }
         return (id, outcome, outcome == AdminOutcome.Invalid ? "Check the culture, category and show." : null);
     }
 

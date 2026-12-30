@@ -135,6 +135,7 @@ public static class SiteUrls
     public static string StoreLogo(long storeId, DateTimeOffset version) => $"/market/logo/{storeId}?v={version.ToUnixTimeSeconds()}";
     public static string StorePhoto(long photoId) => $"/market/photo/{photoId}";
     public static string MyStores(string lang) => $"/{lang}/account/stores";
+    public static string EventGoing(string lang, long eventId) => $"/{lang}/events/{eventId}/going";
     public static string MyEvents(string lang) => $"/{lang}/account/events";
     public static string MyEventEdit(string lang, long? eventId = null) =>
         $"/{lang}/account/events/edit" + (eventId is { } id ? $"/{id}" : "");

@@ -2217,4 +2217,82 @@
   <data name="market.hoursExample" xml:space="preserve">
     <value>周六 8:00–14:00</value>
   </data>
+  <data name="events.where" xml:space="preserve">
+    <value>地点</value>
+  </data>
+  <data name="events.online" xml:space="preserve">
+    <value>线上活动</value>
+  </data>
+  <data name="events.directions" xml:space="preserve">
+    <value>路线</value>
+  </data>
+  <data name="myEvents.online" xml:space="preserve">
+    <value>这是线上活动</value>
+  </data>
+  <data name="myEvents.venue" xml:space="preserve">
+    <value>场地（可选）</value>
+  </data>
+  <data name="myEvents.address" xml:space="preserve">
+    <value>街道地址（可选）</value>
+  </data>
+  <data name="myEvents.addressHint" xml:space="preserve">
+    <value>填写完整地址后，您的活动更容易被找到，在 Google 上也是如此。</value>
+  </data>
+  <data name="myEvents.bad.place" xml:space="preserve">
+    <value>请选择国家和城市，或勾选“这是线上活动”。</value>
+  </data>
+  <data name="going.button" xml:space="preserve">
+    <value>我要参加</value>
+  </data>
+  <data name="going.yes" xml:space="preserve">
+    <value>你会参加</value>
+  </data>
+  <data name="going.cancel" xml:space="preserve">
+    <value>如果不再参加，请点击</value>
+  </data>
+  <data name="going.remind" xml:space="preserve">
+    <value>活动前一天发邮件提醒我</value>
+  </data>
+  <data name="going.one" xml:space="preserve">
+    <value>1 位粉丝会参加</value>
+  </data>
+  <data name="going.many" xml:space="preserve">
+    <value>{0} 位粉丝会参加</value>
+  </data>
+  <data name="going.reminderOn" xml:space="preserve">
+    <value>我们会在前一天给你发邮件。</value>
+  </data>
+  <data name="going.reminderOff" xml:space="preserve">
+    <value>没有邮件提醒。</value>
+  </data>
+  <data name="going.reminderStart" xml:space="preserve">
+    <value>前一天发邮件给我</value>
+  </data>
+  <data name="going.reminderStop" xml:space="preserve">
+    <value>取消提醒</value>
+  </data>
+  <data name="going.failed" xml:space="preserve">
+    <value>请先完成你的粉丝资料。如果已经完成，说明此活动已结束。</value>
+  </data>
+  <data name="account.going" xml:space="preserve">
+    <value>你要参加的活动</value>
+  </data>
+  <data name="account.goingNone" xml:space="preserve">
+    <value>暂时没有。</value>
+  </data>
+  <data name="account.findEvents" xml:space="preserve">
+    <value>查找活动</value>
+  </data>
+  <data name="reminder.subject" xml:space="preserve">
+    <value>明天：{0}</value>
+  </data>
+  <data name="reminder.intro" xml:space="preserve">
+    <value>提醒你明天要参加的活动：</value>
+  </data>
+  <data name="reminder.open" xml:space="preserve">
+    <value>查看活动</value>
+  </data>
+  <data name="reminder.why" xml:space="preserve">
+    <value>你收到这封邮件，是因为你在 Kreyol Music 上设置了提醒。你可以在活动页面取消。</value>
+  </data>
 </root>

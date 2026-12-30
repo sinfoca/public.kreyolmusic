@@ -26,6 +26,10 @@
                     {
                         <time datetime="@e.StartsOn.ToString("yyyy-MM-dd")">@EventDates.Format(e.StartsOn, e.EndsOn, Model.Lang)</time>
                     }
+                    @if (e.Place is { } place)
+                    {
+                        <span class="place">@(place.CityLine(Model.Lang) ?? UiText.Get(Model.Lang, "events.online"))</span>
+                    }
                 </span>
             </a>
         </li>

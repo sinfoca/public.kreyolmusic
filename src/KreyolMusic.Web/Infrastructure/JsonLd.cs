@@ -99,6 +99,38 @@ public static class JsonLd
             ["mainEntityOfPage"] = canonicalUrl,
         }, Options);
 
+    /// <summary>An event with a known place. Null for the others: Google needs a location
+    /// (https://developers.google.com/search/docs/appearance/structured-data/event). Dates carry no time, because
+    /// the site doesn't know it.</summary>
+    public static string? Event(Event e, string canonicalUrl, string? imageUrl, string? description)
+    {
+        if (e.IsHistorical || e.Place is not { IsOnline: false } p) return null;
+        return JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "Event",
+            ["name"] = e.Title,
+            ["description"] = description,
+            ["image"] = imageUrl is null ? null : new[] { imageUrl },
+            ["url"] = canonicalUrl,
+            ["startDate"] = e.StartsOn.ToString("yyyy-MM-dd"),
+            ["endDate"] = e.LastDay.ToString("yyyy-MM-dd"),
+            ["eventStatus"] = "https://schema.org/EventScheduled",
+            ["location"] = new Dictionary<string, object?>
+            {
+                ["@type"] = "Place",
+                ["name"] = p.Venue,
+                ["address"] = new Dictionary<string, object?>
+                {
+                    ["@type"] = "PostalAddress",
+                    ["streetAddress"] = p.Address,
+                    ["addressLocality"] = p.City,
+                    ["addressCountry"] = p.CountryCode,
+                },
+            },
+        }.Where(kv => kv.Value is not null).ToDictionary(kv => kv.Key, kv => kv.Value), Options);
+    }
+
     /// <summary>Person for a solo artist, MusicGroup for a band or group.</summary>
     public static string Artist(KreyolMusic.Core.Content.Artist a, string canonicalUrl, string? imageUrl, string? description) =>
         JsonSerializer.Serialize(new Dictionary<string, object?>

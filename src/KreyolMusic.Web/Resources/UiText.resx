@@ -1778,4 +1778,82 @@
   <data name="market.hoursExample" xml:space="preserve">
     <value>Saturdays, 8 am to 2 pm</value>
   </data>
+  <data name="events.where" xml:space="preserve">
+    <value>Where</value>
+  </data>
+  <data name="events.online" xml:space="preserve">
+    <value>Online event</value>
+  </data>
+  <data name="events.directions" xml:space="preserve">
+    <value>Directions</value>
+  </data>
+  <data name="myEvents.online" xml:space="preserve">
+    <value>This event is online</value>
+  </data>
+  <data name="myEvents.venue" xml:space="preserve">
+    <value>Venue (optional)</value>
+  </data>
+  <data name="myEvents.address" xml:space="preserve">
+    <value>Street address (optional)</value>
+  </data>
+  <data name="myEvents.addressHint" xml:space="preserve">
+    <value>With a full address, your event is easier to find, on Google too.</value>
+  </data>
+  <data name="myEvents.bad.place" xml:space="preserve">
+    <value>Choose the country and the city, or tick “This event is online”.</value>
+  </data>
+  <data name="going.button" xml:space="preserve">
+    <value>I’m going</value>
+  </data>
+  <data name="going.yes" xml:space="preserve">
+    <value>You’re going</value>
+  </data>
+  <data name="going.cancel" xml:space="preserve">
+    <value>Click if you’re no longer going</value>
+  </data>
+  <data name="going.remind" xml:space="preserve">
+    <value>Email me a reminder the day before</value>
+  </data>
+  <data name="going.one" xml:space="preserve">
+    <value>1 fan is going</value>
+  </data>
+  <data name="going.many" xml:space="preserve">
+    <value>{0} fans are going</value>
+  </data>
+  <data name="going.reminderOn" xml:space="preserve">
+    <value>We’ll email you the day before.</value>
+  </data>
+  <data name="going.reminderOff" xml:space="preserve">
+    <value>No email reminder.</value>
+  </data>
+  <data name="going.reminderStart" xml:space="preserve">
+    <value>Email me the day before</value>
+  </data>
+  <data name="going.reminderStop" xml:space="preserve">
+    <value>Stop the reminder</value>
+  </data>
+  <data name="going.failed" xml:space="preserve">
+    <value>Finish your fan profile first. If it’s done, this event is already over.</value>
+  </data>
+  <data name="account.going" xml:space="preserve">
+    <value>Events you’re going to</value>
+  </data>
+  <data name="account.goingNone" xml:space="preserve">
+    <value>None yet.</value>
+  </data>
+  <data name="account.findEvents" xml:space="preserve">
+    <value>Find events</value>
+  </data>
+  <data name="reminder.subject" xml:space="preserve">
+    <value>Tomorrow: {0}</value>
+  </data>
+  <data name="reminder.intro" xml:space="preserve">
+    <value>A reminder of the event you’re going to tomorrow:</value>
+  </data>
+  <data name="reminder.open" xml:space="preserve">
+    <value>See the event</value>
+  </data>
+  <data name="reminder.why" xml:space="preserve">
+    <value>You get this email because you asked for a reminder on Kreyol Music. You can stop it on the event’s page.</value>
+  </data>
 </root>

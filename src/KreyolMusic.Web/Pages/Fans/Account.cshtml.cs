@@ -10,9 +10,11 @@ namespace KreyolMusic.Web.Pages.Fans;
 /// <summary>The fan's portal home. More sections (followed artists, saved stories) come later.</summary>
 [Authorize]
 public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies cookies,
-    KreyolMusic.Core.Follow.IFollowRepository follows) : SitePageModel
+    KreyolMusic.Core.Follow.IFollowRepository follows, IEventGoingStore going, TimeProvider time) : SitePageModel
 {
     public IReadOnlyList<KreyolMusic.Core.Follow.FollowedArtist> Following { get; private set; } = [];
+    /// <summary>Upcoming events the fan said they are going to.</summary>
+    public IReadOnlyList<GoingEvent> Going { get; private set; } = [];
     public Member Member { get; private set; } = null!;
     public Site? Site { get; private set; }
     public MemberLocation Location { get; private set; } = MemberLocation.None;
@@ -33,6 +35,8 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
         Member = member;
         Site = member.SiteId is { } s ? await sites.FindAsync(s, ct) : null;
         Following = await follows.MineAsync(member.MemberId, ct);
+        var today = DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime);
+        Going = (await going.MineAsync(member.MemberId, Lang, ct)).Where(e => e.IsLive && e.LastDay >= today).ToList();
         Location = await store.GetLocationAsync(member.MemberId, ct);
         Genres = await store.GetGenresAsync(member.MemberId, ct);
         Company = await store.GetCompanyAsync(member.MemberId, ct);

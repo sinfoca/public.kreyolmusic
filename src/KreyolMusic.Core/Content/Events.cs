@@ -31,7 +31,11 @@ public sealed record Event
     public IReadOnlyDictionary<string, string> SocialLinks { get; init; } = new Dictionary<string, string>();
     public required IReadOnlyDictionary<string, string> TitlesByLang { get; init; }
 
+    /// <summary>Null when nobody gave it.</summary>
+    public EventPlace? Place { get; init; }
+
     public bool IsHistorical => Kind == EventKind.Historical;
+    public DateOnly LastDay => EndsOn is { } e && e > StartsOn ? e : StartsOn;
     public bool HasLanguage(string lang) => TitlesByLang.ContainsKey(lang);
 
     public string SlugFor(string urlLang) =>
@@ -41,6 +45,7 @@ public sealed record Event
 public sealed record EventSummary(long EventId, int SiteId, string Lang, string Title, string? SummaryHtml,
     string? ImagePath, DateOnly StartsOn, DateOnly? EndsOn, string Kind, string Slug)
 {
+    public EventPlace? Place { get; init; }
     public bool IsHistorical => Kind == EventKind.Historical;
     public DateOnly LastDay => EndsOn is { } e && e > StartsOn ? e : StartsOn;
 }

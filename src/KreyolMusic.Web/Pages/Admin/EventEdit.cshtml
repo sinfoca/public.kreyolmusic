@@ -120,6 +120,21 @@
                 <label>Start date <input type="date" name="Start" value="@Model.Start?.ToString("yyyy-MM-dd")" required /></label>
                 <label>End date <input type="date" name="End" value="@Model.End?.ToString("yyyy-MM-dd")" /></label>
             </div>
+            <fieldset class="event-place">
+                <legend>Place</legend>
+                <label class="check"><input type="checkbox" name="IsOnline" value="true" checked="@Model.IsOnline" /> Online event</label>
+                <label>Country
+                    <select name="CountryCode">
+                        <option value="">—</option>
+                        @foreach (var (code, name) in KreyolMusic.Core.Market.Countries.All("en")) { <option value="@code" selected="@(Model.CountryCode == code)">@name</option> }
+                    </select>
+                </label>
+                <label>City <input type="text" name="City" value="@Model.City" maxlength="80" /></label>
+                <label>Venue <input type="text" name="Venue" value="@Model.Venue" maxlength="120" /></label>
+                <label>Street address <small>Google shows events with a full address more readily.</small>
+                    <input type="text" name="Address" value="@Model.Address" maxlength="200" />
+                </label>
+            </fieldset>
             <p class="hint" id="historical-hint">Historical events come back every year on their date, on the home page and in “Coming up”.</p>
             <label>Hero date <small>Featured on the home page on this day (UTC).</small>
                 <input type="date" name="HeroDate" value="@Model.HeroDate?.ToString("yyyy-MM-dd")" />

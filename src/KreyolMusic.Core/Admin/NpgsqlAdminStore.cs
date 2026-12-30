@@ -199,10 +199,22 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         await using var cmd = Call(db, "fans.fn_public_admin_event_item", P("p_event_id", eventId), P("p_lang", NpgsqlDbType.Text, lang));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         if (!await r.ReadAsync(ct)) return null;
-        return new AdminEventDraft(r.GetInt64(0), r.GetInt32(1), r.GetString(2), r.IsDBNull(3) ? null : r.GetInt32(3), r.GetString(4),
+        var draft = new AdminEventDraft(r.GetInt64(0), r.GetInt32(1), r.GetString(2), r.IsDBNull(3) ? null : r.GetInt32(3), r.GetString(4),
             Date(r, 5), Date(r, 6), Date(r, 7), Str(r, 8), Str(r, 9), Str(r, 10), Str(r, 11), Str(r, 12), Str(r, 13), Str(r, 14),
             r.IsDBNull(15) ? null : r.GetFieldValue<DateTimeOffset>(15), Str(r, 16), Str(r, 17), Str(r, 18), Str(r, 19), Str(r, 20),
             Str(r, 21), r.GetFieldValue<string[]>(22));
+        await r.CloseAsync();
+        return draft with { Place = (await Content.EventPlaces.ReadAsync(db, [eventId], ct)).GetValueOrDefault(eventId) };
+    }
+
+    public async Task<bool> SaveEventPlaceAsync(Guid actorId, long eventId, Content.EventPlace? place, DateTimeOffset now,
+        CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_admin_event_place_save", P("p_actor_id", actorId), P("p_event_id", eventId),
+            P("p_is_online", place?.IsOnline == true), P("p_venue", NpgsqlDbType.Text, place?.Venue),
+            P("p_address", NpgsqlDbType.Text, place?.Address), P("p_city", NpgsqlDbType.Text, place?.City),
+            P("p_country_code", NpgsqlDbType.Text, place?.CountryCode), P("p_now", now));
+        return await cmd.ExecuteScalarAsync(ct) is true;
     }
 
     public async Task<(long? EventId, AdminOutcome Outcome)> SaveEventAsync(Guid actorId, long? eventId, EventForm f, string? body,
