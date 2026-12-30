@@ -2718,4 +2718,25 @@
   <data name="account.newNone" xml:space="preserve">
     <value>最近 30 天没有新内容。</value>
   </data>
+  <data name="playlists.invite" xml:space="preserve">
+    <value>创建你自己的歌单</value>
+  </data>
+  <data name="playlists.startFrom" xml:space="preserve">
+    <value>从这个歌单开始</value>
+  </data>
+  <data name="playlists.pickSongs" xml:space="preserve">
+    <value>保留你喜欢的歌曲，取消勾选其他歌曲。之后还可以添加歌曲和调整顺序。</value>
+  </data>
+  <data name="playlists.pickOne" xml:space="preserve">
+    <value>请至少选择一首歌曲。</value>
+  </data>
+  <data name="playlists.freeToSave" xml:space="preserve">
+    <value>完全免费。保存时再登录，我们会保留你的选择。</value>
+  </data>
+  <data name="playlists.saveMine" xml:space="preserve">
+    <value>保存我的歌单</value>
+  </data>
+  <data name="playlists.ready" xml:space="preserve">
+    <value>你的歌单已准备好。继续添加歌曲，或分享给朋友。</value>
+  </data>
 </root>

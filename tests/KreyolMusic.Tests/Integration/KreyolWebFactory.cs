@@ -182,7 +182,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             // After the seed: what is there already isn't new.
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "029_alerts.sql")),
             // Comments and reactions on playlists.
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "031_playlist_comments.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "031_playlist_comments.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "032_playlist_copy.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

@@ -56,6 +56,7 @@
     <None Include="..\..\database\fans\028_admin_moderators.sql" Link="Database\028_admin_moderators.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\029_alerts.sql" Link="Database\029_alerts.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\031_playlist_comments.sql" Link="Database\031_playlist_comments.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\032_playlist_copy.sql" Link="Database\032_playlist_copy.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\023_playlists.sql" Link="Database\023_playlists.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\001_public_functions.sql" Link="Database\001_public_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\002_search_functions.sql" Link="Database\002_search_functions.sql" CopyToOutputDirectory="PreserveNewest" />

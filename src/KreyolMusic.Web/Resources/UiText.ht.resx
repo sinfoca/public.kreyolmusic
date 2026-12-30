@@ -2718,4 +2718,25 @@
   <data name="account.newNone" xml:space="preserve">
     <value>Pa gen anyen nouvo nan 30 dènye jou yo.</value>
   </data>
+  <data name="playlists.invite" xml:space="preserve">
+    <value>Fè pwòp lis mizik ou</value>
+  </data>
+  <data name="playlists.startFrom" xml:space="preserve">
+    <value>Kòmanse ak lis sa a</value>
+  </data>
+  <data name="playlists.pickSongs" xml:space="preserve">
+    <value>Kenbe chante ou renmen yo epi dekoche lòt yo. Ou ka ajoute lòt chante epi chanje lòd yo apre.</value>
+  </data>
+  <data name="playlists.pickOne" xml:space="preserve">
+    <value>Chwazi omwen yon chante.</value>
+  </data>
+  <data name="playlists.freeToSave" xml:space="preserve">
+    <value>Li gratis. Ou konekte lè w ap anrejistre, epi nou kenbe sa ou chwazi yo.</value>
+  </data>
+  <data name="playlists.saveMine" xml:space="preserve">
+    <value>Anrejistre lis mwen an</value>
+  </data>
+  <data name="playlists.ready" xml:space="preserve">
+    <value>Lis mizik ou a pare. Ajoute lòt chante, oswa pataje l ak zanmi ou.</value>
+  </data>
 </root>
