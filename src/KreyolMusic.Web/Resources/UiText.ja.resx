@@ -685,30 +685,6 @@
     <value>ハイチとクレオールのディアスポラをつなぐ音楽、アート、ストーリー、コミュニティ。</value>
     <comment>Music, art, stories and community across the Haitian and Creole diaspora.</comment>
   </data>
-  <data name="about.sections" xml:space="preserve">
-    <value>このページの内容</value>
-    <comment>On this page</comment>
-  </data>
-  <data name="about.mission" xml:space="preserve">
-    <value>私たちの使命</value>
-    <comment>Our mission</comment>
-  </data>
-  <data name="about.team" xml:space="preserve">
-    <value>チーム</value>
-    <comment>Our team</comment>
-  </data>
-  <data name="about.labels" xml:space="preserve">
-    <value>レーベル</value>
-    <comment>Our labels</comment>
-  </data>
-  <data name="about.archive" xml:space="preserve">
-    <value>ライブ制作</value>
-    <comment>Live productions</comment>
-  </data>
-  <data name="about.contact" xml:space="preserve">
-    <value>お問い合わせ</value>
-    <comment>Get in touch</comment>
-  </data>
   <data name="about.missionTitle" xml:space="preserve">
     <value>クレオール文化をリードするプラットフォーム</value>
     <comment>The leading Creole culture platform</comment>
@@ -718,12 +694,104 @@
     <comment>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</comment>
   </data>
   <data name="about.teamTitle" xml:space="preserve">
-    <value>チーム紹介</value>
-    <comment>Meet our team</comment>
+    <value>私たちのチーム</value>
+    <comment>Our Team</comment>
   </data>
   <data name="about.teamLead" xml:space="preserve">
-    <value>私たちの文化を守り、伝え、広める人々。</value>
-    <comment>The people preserving, sharing and amplifying our culture.</comment>
+    <value>Kreyol Music のチームは、クレオールの文化遺産を称えて守り、アーティストの声を広め、世界中のコミュニティをつなぐという深い情熱で結ばれています。私たちは共に自らのルーツに敬意を払い、次の世代が共通の遺産を誇りをもって受け継いでいけるよう後押しします。</value>
+    <comment>At Kreyol Music, our team is united by a deep passion for celebrating and preserving our Creole cultural heritage, amplifying the voices of our artists, and connecting communities worldwide. Together, we honor our roots and inspire future generations to carry our shared legacy forward with pride.</comment>
+  </data>
+  <data name="about.team" xml:space="preserve">
+    <value>私たちのチーム</value>
+    <comment>Our Team</comment>
+  </data>
+  <data name="about.founder" xml:space="preserve">
+    <value>創設者</value>
+    <comment>Our founder</comment>
+  </data>
+  <data name="about.founderText1" xml:space="preserve">
+    <value>Jeff Wainwright は30年以上にわたり音楽業界で活動し、録音とスタジオ制作、映像制作、音楽出版、アーティストやグループのプロモーション、コンサート制作を手がけてきました。</value>
+    <comment>Jeff Wainwright has spent more than thirty years in the music industry: recording and studio production, video, publishing, promoting artists and groups, and producing live concerts.</comment>
+  </data>
+  <data name="about.founderText2" xml:space="preserve">
+    <value>フロリダ国際大学ビジネススクールを卒業後、Eastern Airlines、続いて Baxter Export Corporation に勤務。その間、セント・トーマス、セント・クロイ、ドミニカ共和国、ハイチをはじめカリブ各地のラジオ局の発展に協力し、自身のレコードプールを通じてアメリカや世界の最新作を届けました。</value>
+    <comment>After graduating from the School of Business at Florida International University, he worked for Eastern Airlines and then for Baxter Export Corporation. During those years he helped develop radio stations in Saint Thomas, Saint Croix, the Dominican Republic, Haiti and across the Caribbean, and his record pool brought them the latest American and international releases.</comment>
+  </data>
+  <data name="about.founderText3" xml:space="preserve">
+    <value>フランス、アメリカ、日本の大手レーベルとアーティストの育成について交渉しました。Sony Music Japan、Watanabe Publishing、Warner Brothers France、Sonodisc、Hibiscus Records、Section Zouk Records、Déclic Communication、BMG などです。</value>
+    <comment>He negotiated the development of artists with major French, American and Japanese labels, including Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication and BMG.</comment>
+  </data>
+  <data name="about.mLabel" xml:space="preserve">
+    <value>{0} を設立</value>
+    <comment>Founds {0}</comment>
+  </data>
+  <data name="about.mMaracas" xml:space="preserve">
+    <value>Skandal のアルバムでパリの Maracas d’Or を受賞</value>
+    <comment>Maracas d’Or in Paris, for the Skandal album</comment>
+  </data>
+  <data name="about.mProducer" xml:space="preserve">
+    <value>Haitian Music Award 最優秀ハイチ音楽プロデューサー賞</value>
+    <comment>Haitian Music Award for best Haitian music producer</comment>
+  </data>
+  <data name="about.mMayor" xml:space="preserve">
+    <value>マイアミ・デイド郡長室より感謝状</value>
+    <comment>Certificate of Appreciation from the Office of the Mayor, Miami-Dade County</comment>
+  </data>
+  <data name="about.factFirst" xml:space="preserve">
+    <value>最初のレーベル設立</value>
+    <comment>First label founded</comment>
+  </data>
+  <data name="about.factLabels" xml:space="preserve">
+    <value>レーベル</value>
+    <comment>Record labels</comment>
+  </data>
+  <data name="about.factShows" xml:space="preserve">
+    <value>ライブ公演</value>
+    <comment>Live productions</comment>
+  </data>
+  <data name="about.factArtists" xml:space="preserve">
+    <value>制作・プロモーションしたアーティスト</value>
+    <comment>Artists produced and promoted</comment>
+  </data>
+  <data name="about.showsLead" xml:space="preserve">
+    <value>コンサート、ダンスナイト、フェスティバルを通じて、私たちの音楽をより多くの人に届け、クレオール語が話される国々のアーティストを結びつけてきました。年を開くと、その年の公演が見られます。</value>
+    <comment>Concerts, dance nights and festivals that brought our music to a wider audience and brought together artists from every country where Creole is spoken. Open a year to see its shows.</comment>
+  </data>
+  <data name="about.photosTitle" xml:space="preserve">
+    <value>写真アーカイブから</value>
+    <comment>From the photo archive</comment>
+  </data>
+  <data name="about.showOne" xml:space="preserve">
+    <value>1公演</value>
+    <comment>1 show</comment>
+  </data>
+  <data name="about.showMany" xml:space="preserve">
+    <value>{0}公演</value>
+    <comment>{0} shows</comment>
+  </data>
+  <data name="about.kind.concert" xml:space="preserve">
+    <value>コンサート</value>
+    <comment>Concert</comment>
+  </data>
+  <data name="about.kind.dance" xml:space="preserve">
+    <value>ダンスナイト</value>
+    <comment>Dance night</comment>
+  </data>
+  <data name="about.kind.festival" xml:space="preserve">
+    <value>フェスティバル</value>
+    <comment>Festival</comment>
+  </data>
+  <data name="about.kind.gala" xml:space="preserve">
+    <value>ガラ</value>
+    <comment>Gala</comment>
+  </data>
+  <data name="about.kind.tv" xml:space="preserve">
+    <value>テレビ番組</value>
+    <comment>TV show</comment>
+  </data>
+  <data name="about.kind.tour" xml:space="preserve">
+    <value>ツアー</value>
+    <comment>Tour</comment>
   </data>
   <data name="about.labelsTitle" xml:space="preserve">
     <value>サウンドをつくる</value>
@@ -749,17 +817,9 @@
     <value>音楽が息づいた場所</value>
     <comment>Where the music came alive</comment>
   </data>
-  <data name="about.archiveLead" xml:space="preserve">
-    <value>私たちは長年にわたり、音楽の夕べ、コンサート、フェスティバルなど数多くのショーを制作し、私たちの音楽をより多くの人に届け、クレオール語が話されるすべての国のアーティストを結びつけてきました。アーカイブからいくつかの瞬間をご紹介します。</value>
-    <comment>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</comment>
-  </data>
   <data name="about.archiveAll" xml:space="preserve">
     <value>{0} 枚の写真をすべて見る</value>
     <comment>Show all {0} photos</comment>
-  </data>
-  <data name="about.stayConnected" xml:space="preserve">
-    <value>つながり続けよう</value>
-    <comment>Stay connected</comment>
   </data>
   <data name="about.contactTitle" xml:space="preserve">
     <value>文化を動かし続けよう</value>

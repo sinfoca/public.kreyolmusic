@@ -685,30 +685,6 @@
     <value>连接海地与克里奥尔海外社群的音乐、艺术、故事与社区。</value>
     <comment>Music, art, stories and community across the Haitian and Creole diaspora.</comment>
   </data>
-  <data name="about.sections" xml:space="preserve">
-    <value>本页内容</value>
-    <comment>On this page</comment>
-  </data>
-  <data name="about.mission" xml:space="preserve">
-    <value>我们的使命</value>
-    <comment>Our mission</comment>
-  </data>
-  <data name="about.team" xml:space="preserve">
-    <value>我们的团队</value>
-    <comment>Our team</comment>
-  </data>
-  <data name="about.labels" xml:space="preserve">
-    <value>我们的厂牌</value>
-    <comment>Our labels</comment>
-  </data>
-  <data name="about.archive" xml:space="preserve">
-    <value>现场制作</value>
-    <comment>Live productions</comment>
-  </data>
-  <data name="about.contact" xml:space="preserve">
-    <value>联系我们</value>
-    <comment>Get in touch</comment>
-  </data>
   <data name="about.missionTitle" xml:space="preserve">
     <value>领先的克里奥尔文化平台</value>
     <comment>The leading Creole culture platform</comment>
@@ -718,12 +694,104 @@
     <comment>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</comment>
   </data>
   <data name="about.teamTitle" xml:space="preserve">
-    <value>认识我们的团队</value>
-    <comment>Meet our team</comment>
+    <value>我们的团队</value>
+    <comment>Our Team</comment>
   </data>
   <data name="about.teamLead" xml:space="preserve">
-    <value>守护、分享并传播我们文化的人们。</value>
-    <comment>The people preserving, sharing and amplifying our culture.</comment>
+    <value>在 Kreyol Music，我们的团队因同一份热情而凝聚：颂扬并守护我们的克里奥尔文化遗产，放大艺术家的声音，连接世界各地的社区。我们共同致敬自己的根，并激励后代自豪地传承我们共同的遗产。</value>
+    <comment>At Kreyol Music, our team is united by a deep passion for celebrating and preserving our Creole cultural heritage, amplifying the voices of our artists, and connecting communities worldwide. Together, we honor our roots and inspire future generations to carry our shared legacy forward with pride.</comment>
+  </data>
+  <data name="about.team" xml:space="preserve">
+    <value>我们的团队</value>
+    <comment>Our Team</comment>
+  </data>
+  <data name="about.founder" xml:space="preserve">
+    <value>我们的创始人</value>
+    <comment>Our founder</comment>
+  </data>
+  <data name="about.founderText1" xml:space="preserve">
+    <value>Jeff Wainwright 从事音乐行业三十多年，涵盖录音与录音室制作、视频制作、音乐出版、艺人与乐队推广以及现场音乐会制作。</value>
+    <comment>Jeff Wainwright has spent more than thirty years in the music industry: recording and studio production, video, publishing, promoting artists and groups, and producing live concerts.</comment>
+  </data>
+  <data name="about.founderText2" xml:space="preserve">
+    <value>从佛罗里达国际大学商学院毕业后，他先后任职于 Eastern Airlines 和 Baxter Export Corporation。在此期间，他协助圣托马斯、圣克罗伊、多米尼加共和国、海地及整个加勒比地区的电台发展，并通过自己的唱片供应网络（record pool）为它们提供最新的美国和国际音乐。</value>
+    <comment>After graduating from the School of Business at Florida International University, he worked for Eastern Airlines and then for Baxter Export Corporation. During those years he helped develop radio stations in Saint Thomas, Saint Croix, the Dominican Republic, Haiti and across the Caribbean, and his record pool brought them the latest American and international releases.</comment>
+  </data>
+  <data name="about.founderText3" xml:space="preserve">
+    <value>他曾与法国、美国和日本的大型厂牌洽谈艺人发展，包括 Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication 和 BMG。</value>
+    <comment>He negotiated the development of artists with major French, American and Japanese labels, including Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication and BMG.</comment>
+  </data>
+  <data name="about.mLabel" xml:space="preserve">
+    <value>创立 {0}</value>
+    <comment>Founds {0}</comment>
+  </data>
+  <data name="about.mMaracas" xml:space="preserve">
+    <value>凭 Skandal 专辑在巴黎获 Maracas d’Or 奖</value>
+    <comment>Maracas d’Or in Paris, for the Skandal album</comment>
+  </data>
+  <data name="about.mProducer" xml:space="preserve">
+    <value>获 Haitian Music Award 最佳海地音乐制作人奖</value>
+    <comment>Haitian Music Award for best Haitian music producer</comment>
+  </data>
+  <data name="about.mMayor" xml:space="preserve">
+    <value>获迈阿密-戴德县县长办公室颁发感谢状</value>
+    <comment>Certificate of Appreciation from the Office of the Mayor, Miami-Dade County</comment>
+  </data>
+  <data name="about.factFirst" xml:space="preserve">
+    <value>首个厂牌创立</value>
+    <comment>First label founded</comment>
+  </data>
+  <data name="about.factLabels" xml:space="preserve">
+    <value>唱片厂牌</value>
+    <comment>Record labels</comment>
+  </data>
+  <data name="about.factShows" xml:space="preserve">
+    <value>现场演出</value>
+    <comment>Live productions</comment>
+  </data>
+  <data name="about.factArtists" xml:space="preserve">
+    <value>制作和推广的艺人</value>
+    <comment>Artists produced and promoted</comment>
+  </data>
+  <data name="about.showsLead" xml:space="preserve">
+    <value>音乐会、舞会和音乐节，把我们的音乐带给更多听众，也让来自各个克里奥尔语国家的艺人相聚。点开年份查看当年的演出。</value>
+    <comment>Concerts, dance nights and festivals that brought our music to a wider audience and brought together artists from every country where Creole is spoken. Open a year to see its shows.</comment>
+  </data>
+  <data name="about.photosTitle" xml:space="preserve">
+    <value>照片档案</value>
+    <comment>From the photo archive</comment>
+  </data>
+  <data name="about.showOne" xml:space="preserve">
+    <value>1 场演出</value>
+    <comment>1 show</comment>
+  </data>
+  <data name="about.showMany" xml:space="preserve">
+    <value>{0} 场演出</value>
+    <comment>{0} shows</comment>
+  </data>
+  <data name="about.kind.concert" xml:space="preserve">
+    <value>音乐会</value>
+    <comment>Concert</comment>
+  </data>
+  <data name="about.kind.dance" xml:space="preserve">
+    <value>舞会</value>
+    <comment>Dance night</comment>
+  </data>
+  <data name="about.kind.festival" xml:space="preserve">
+    <value>音乐节</value>
+    <comment>Festival</comment>
+  </data>
+  <data name="about.kind.gala" xml:space="preserve">
+    <value>盛会</value>
+    <comment>Gala</comment>
+  </data>
+  <data name="about.kind.tv" xml:space="preserve">
+    <value>电视节目</value>
+    <comment>TV show</comment>
+  </data>
+  <data name="about.kind.tour" xml:space="preserve">
+    <value>巡演</value>
+    <comment>Tour</comment>
   </data>
   <data name="about.labelsTitle" xml:space="preserve">
     <value>打造声音</value>
@@ -749,17 +817,9 @@
     <value>音乐绽放的地方</value>
     <comment>Where the music came alive</comment>
   </data>
-  <data name="about.archiveLead" xml:space="preserve">
-    <value>多年来，我们制作了许多演出——音乐晚会、音乐会和音乐节——让我们的音乐走向更广泛的听众，并汇聚来自所有讲克里奥尔语国家的艺人。以下是一些档案中的精彩瞬间。</value>
-    <comment>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</comment>
-  </data>
   <data name="about.archiveAll" xml:space="preserve">
     <value>查看全部 {0} 张照片</value>
     <comment>Show all {0} photos</comment>
-  </data>
-  <data name="about.stayConnected" xml:space="preserve">
-    <value>保持联系</value>
-    <comment>Stay connected</comment>
   </data>
   <data name="about.contactTitle" xml:space="preserve">
     <value>让文化继续流动</value>

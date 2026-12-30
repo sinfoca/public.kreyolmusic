@@ -8,22 +8,38 @@ public sealed class AboutOptions
     /// <summary>News subcategory whose articles are the live-productions photo archive ("Archive", 31).</summary>
     public int ArchiveSubcategoryId { get; set; } = 31;
 
-    /// <summary>How many archive photos show before "Show all".</summary>
-    public int ArchivePreview { get; set; } = 12;
+    /// <summary>Archive photos (article ids) that lead the photo wall; the rest sit behind "Show all".
+    /// Without any of them the first photos of the archive show instead.</summary>
+    public long[] FeaturedPhotoIds { get; set; } = [1204, 1253, 1201, 1252, 1248, 1268, 1238, 1227, 1231];
 
-    public string ContactEmail { get; set; } = "kreyolmusic@yahoo.com";
+    /// <summary>Archive photos beside the page title (a festival crowd) and the mission.</summary>
+    public long HeroPhotoId { get; set; } = 1202;
+    public long MissionPhotoId { get; set; } = 1272;
+
+    /// <summary>The founder's row in tartist: gives the portrait and title, and is left out of the team list.</summary>
+    public int FounderArtistId { get; set; } = 3;
+
+    public string ContactEmail { get; set; } = "administration@kreyolmusic.com";
 }
 
 /// <summary>The About page's fixed content, carried over from the live /connect page. Names and links
 /// that change often (team, archive photos) come from the database instead.</summary>
 public static class AboutContent
 {
+    public const string FounderName = "Jeff Wainwright";
+
     /// <summary>The labels Jeff Wainwright founded, with the years shown on the live page.</summary>
     public static readonly IReadOnlyList<(int LabelId, int From, int? To)> Labels =
     [
         (3, 1988, 2010),
         (2, 1995, null),
         (1, 1999, null),
+    ];
+
+    /// <summary>Awards in the founder's profile: the year and the text label.</summary>
+    public static readonly IReadOnlyList<(int Year, string LabelKey)> Awards =
+    [
+        (1989, "about.mMaracas"), (1996, "about.mProducer"), (2014, "about.mMayor"),
     ];
 
     /// <summary>Artists and groups Jeff Wainwright produced and promoted, in the live page's order.

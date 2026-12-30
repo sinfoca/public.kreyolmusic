@@ -515,24 +515,6 @@
   <data name="about.lead" xml:space="preserve">
     <value>Music, art, stories and community across the Haitian and Creole diaspora.</value>
   </data>
-  <data name="about.sections" xml:space="preserve">
-    <value>On this page</value>
-  </data>
-  <data name="about.mission" xml:space="preserve">
-    <value>Our mission</value>
-  </data>
-  <data name="about.team" xml:space="preserve">
-    <value>Our team</value>
-  </data>
-  <data name="about.labels" xml:space="preserve">
-    <value>Our labels</value>
-  </data>
-  <data name="about.archive" xml:space="preserve">
-    <value>Live productions</value>
-  </data>
-  <data name="about.contact" xml:space="preserve">
-    <value>Get in touch</value>
-  </data>
   <data name="about.missionTitle" xml:space="preserve">
     <value>The leading Creole culture platform</value>
   </data>
@@ -540,10 +522,79 @@
     <value>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</value>
   </data>
   <data name="about.teamTitle" xml:space="preserve">
-    <value>Meet our team</value>
+    <value>Our Team</value>
   </data>
   <data name="about.teamLead" xml:space="preserve">
-    <value>The people preserving, sharing and amplifying our culture.</value>
+    <value>At Kreyol Music, our team is united by a deep passion for celebrating and preserving our Creole cultural heritage, amplifying the voices of our artists, and connecting communities worldwide. Together, we honor our roots and inspire future generations to carry our shared legacy forward with pride.</value>
+  </data>
+  <data name="about.team" xml:space="preserve">
+    <value>Our Team</value>
+  </data>
+  <data name="about.founder" xml:space="preserve">
+    <value>Our founder</value>
+  </data>
+  <data name="about.founderText1" xml:space="preserve">
+    <value>Jeff Wainwright has spent more than thirty years in the music industry: recording and studio production, video, publishing, promoting artists and groups, and producing live concerts.</value>
+  </data>
+  <data name="about.founderText2" xml:space="preserve">
+    <value>After graduating from the School of Business at Florida International University, he worked for Eastern Airlines and then for Baxter Export Corporation. During those years he helped develop radio stations in Saint Thomas, Saint Croix, the Dominican Republic, Haiti and across the Caribbean, and his record pool brought them the latest American and international releases.</value>
+  </data>
+  <data name="about.founderText3" xml:space="preserve">
+    <value>He negotiated the development of artists with major French, American and Japanese labels, including Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication and BMG.</value>
+  </data>
+  <data name="about.mLabel" xml:space="preserve">
+    <value>Founds {0}</value>
+  </data>
+  <data name="about.mMaracas" xml:space="preserve">
+    <value>Maracas d’Or in Paris, for the Skandal album</value>
+  </data>
+  <data name="about.mProducer" xml:space="preserve">
+    <value>Haitian Music Award for best Haitian music producer</value>
+  </data>
+  <data name="about.mMayor" xml:space="preserve">
+    <value>Certificate of Appreciation from the Office of the Mayor, Miami-Dade County</value>
+  </data>
+  <data name="about.factFirst" xml:space="preserve">
+    <value>First label founded</value>
+  </data>
+  <data name="about.factLabels" xml:space="preserve">
+    <value>Record labels</value>
+  </data>
+  <data name="about.factShows" xml:space="preserve">
+    <value>Live productions</value>
+  </data>
+  <data name="about.factArtists" xml:space="preserve">
+    <value>Artists produced and promoted</value>
+  </data>
+  <data name="about.showsLead" xml:space="preserve">
+    <value>Concerts, dance nights and festivals that brought our music to a wider audience and brought together artists from every country where Creole is spoken. Open a year to see its shows.</value>
+  </data>
+  <data name="about.photosTitle" xml:space="preserve">
+    <value>From the photo archive</value>
+  </data>
+  <data name="about.showOne" xml:space="preserve">
+    <value>1 show</value>
+  </data>
+  <data name="about.showMany" xml:space="preserve">
+    <value>{0} shows</value>
+  </data>
+  <data name="about.kind.concert" xml:space="preserve">
+    <value>Concert</value>
+  </data>
+  <data name="about.kind.dance" xml:space="preserve">
+    <value>Dance night</value>
+  </data>
+  <data name="about.kind.festival" xml:space="preserve">
+    <value>Festival</value>
+  </data>
+  <data name="about.kind.gala" xml:space="preserve">
+    <value>Gala</value>
+  </data>
+  <data name="about.kind.tv" xml:space="preserve">
+    <value>TV show</value>
+  </data>
+  <data name="about.kind.tour" xml:space="preserve">
+    <value>Tour</value>
   </data>
   <data name="about.labelsTitle" xml:space="preserve">
     <value>Building the sound</value>
@@ -563,14 +614,8 @@
   <data name="about.archiveTitle" xml:space="preserve">
     <value>Where the music came alive</value>
   </data>
-  <data name="about.archiveLead" xml:space="preserve">
-    <value>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</value>
-  </data>
   <data name="about.archiveAll" xml:space="preserve">
     <value>Show all {0} photos</value>
-  </data>
-  <data name="about.stayConnected" xml:space="preserve">
-    <value>Stay connected</value>
   </data>
   <data name="about.contactTitle" xml:space="preserve">
     <value>Let's keep the culture moving</value>

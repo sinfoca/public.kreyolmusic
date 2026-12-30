@@ -17,4 +17,17 @@ public static class EventDates
 
     /// <summary>Month and day only, e.g. "22 December".</summary>
     public static string DayMonth(DateOnly d, string lang) => d.ToString("d MMMM", CultureInfo.GetCultureInfo(lang));
+
+    private static readonly string[] KreyolMonths =
+        ["janvye", "fevriye", "mas", "avril", "me", "jen", "jiyè", "out", "septanm", "oktòb", "novanm", "desanm"];
+
+    /// <summary>Month name, after the day when there is one: "24 December". .NET has no Kreyòl month names (it gives French ones).</summary>
+    public static string MonthAndDay(int month, int? day, string lang)
+    {
+        if (lang == "ht") return day is null ? KreyolMonths[month - 1] : $"{day} {KreyolMonths[month - 1]}";
+        var c = CultureInfo.GetCultureInfo(lang);
+        return day is { } d
+            ? new DateOnly(2000, month, d).ToString(lang is "zh" or "ja" ? "M月d日" : "d MMMM", c)
+            : c.DateTimeFormat.GetMonthName(month);
+    }
 }
