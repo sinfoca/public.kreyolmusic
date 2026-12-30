@@ -36,9 +36,9 @@ public static class HeroMix
         if (releases.Count > 0) others.Add(new HeroSlide(HeroKind.Album, Release: releases[today.DayNumber % releases.Count]));
 
         var room = Max - others.Count;
-        // Events first, but always a place for an article when there is one.
-        var lead = todayEvents.Take(todayArticles.Count > 0 ? room - 1 : room).Select(e => new HeroSlide(
-            e.IsHistorical ? HeroKind.OnThisDay : HeroKind.Today, Event: e)).ToList();
+        // Events first, but always a place for an article when there is one. This year's before those that come back.
+        var lead = todayEvents.Select(e => new HeroSlide(KindOf(e, today), Event: e)).OrderBy(s => s.Kind == HeroKind.OnThisDay)
+            .Take(todayArticles.Count > 0 ? room - 1 : room).ToList();
         lead.AddRange(Pick(todayArticles, room - lead.Count, turn).Select(a => new HeroSlide(HeroKind.Pick, Article: a)));
 
         var shown = lead.Where(s => s.Article is not null).Select(s => s.Article!.NewsId).ToHashSet();
@@ -55,6 +55,12 @@ public static class HeroMix
         }
         return slides;
     }
+
+    /// <summary>Hero dates come back every year, so a show of an earlier year is a memory, not today's. A greeting such as
+    /// "Happy New Year" can be in the calendar some days before its hero date, hence the months.</summary>
+    private static HeroKind KindOf(EventSummary e, DateOnly today) =>
+        e.IsHistorical || e.LastDay.AddMonths(6) < today ? HeroKind.OnThisDay
+        : e.StartsOn > today ? HeroKind.ComingUp : HeroKind.Today;
 
     /// <summary>Breaking articles first, then others in an order that changes every turn, from different sections and cultures.</summary>
     private static IEnumerable<ArticleSummary> Pick(IReadOnlyList<HeroArticle> articles, int count, int turn)

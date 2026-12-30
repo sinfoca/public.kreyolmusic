@@ -60,6 +60,14 @@ public sealed class HeroMixTests
     }
 
     [Fact]
+    public void A_show_that_comes_back_is_a_memory_and_comes_after_this_years()
+    {
+        var s = Mix([E(1, "2025-12-29", "2025-12-30"), E(2, "2026-12-30"), E(3, "2026-12-29"), E(4, "2026-12-31")]);
+        Assert.Equal([(2L, HeroKind.Today), (3L, HeroKind.Today), (4L, HeroKind.ComingUp), (1L, HeroKind.OnThisDay)],
+            s.Select(x => (x.Event!.EventId, x.Kind)));
+    }
+
+    [Fact]
     public void Only_hero_dates_make_an_event_todays()
     {
         var s = Mix(upcoming: [E(1, "2026-12-01", "2027-02-01"), E(2, "2026-12-29", "2026-12-31"), E(3, "2026-12-30"), E(4, "2027-06-01")]);
