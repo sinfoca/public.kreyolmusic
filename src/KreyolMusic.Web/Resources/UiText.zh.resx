@@ -2778,4 +2778,187 @@
   <data name="playlists.closest" xml:space="preserve">
     <value>没有与“{0}”完全一致的结果。以下是最接近的：</value>
   </data>
+  <data name="contests.title" xml:space="preserve">
+    <value>抽奖活动</value>
+  </data>
+  <data name="contests.lead" xml:space="preserve">
+    <value>免费参加，赢取 Kreyol Music 及其合作伙伴提供的奖品。</value>
+  </data>
+  <data name="contests.empty" xml:space="preserve">
+    <value>目前没有进行中的抽奖活动，请稍后再来。</value>
+  </data>
+  <data name="contests.kicker" xml:space="preserve">
+    <value>抽奖活动 · 免费参加</value>
+  </data>
+  <data name="contests.moment" xml:space="preserve">
+    <value>{0} {1}(蒙特利尔时间)</value>
+  </data>
+  <data name="contests.closes" xml:space="preserve">
+    <value>截止时间:{0}</value>
+  </data>
+  <data name="contests.opens" xml:space="preserve">
+    <value>开始时间:{0}</value>
+  </data>
+  <data name="contests.closed" xml:space="preserve">
+    <value>已于 {0} 截止</value>
+  </data>
+  <data name="contests.cancelled" xml:space="preserve">
+    <value>本次抽奖活动已取消。</value>
+  </data>
+  <data name="contests.entries" xml:space="preserve">
+    <value>已参加人数:{0}</value>
+  </data>
+  <data name="contests.prizes" xml:space="preserve">
+    <value>奖品</value>
+  </data>
+  <data name="contests.value" xml:space="preserve">
+    <value>价值约 {0}</value>
+  </data>
+  <data name="contests.valueEach" xml:space="preserve">
+    <value>每份价值约 {0}</value>
+  </data>
+  <data name="contests.offeredBy" xml:space="preserve">
+    <value>提供方:</value>
+  </data>
+  <data name="contests.enterTitle" xml:space="preserve">
+    <value>参加抽奖</value>
+  </data>
+  <data name="contests.country" xml:space="preserve">
+    <value>您居住的国家</value>
+  </data>
+  <data name="contests.choose" xml:space="preserve">
+    <value>请选择</value>
+  </data>
+  <data name="contests.adult" xml:space="preserve">
+    <value>我在居住地已达到法定成年年龄。</value>
+  </data>
+  <data name="contests.accept" xml:space="preserve">
+    <value>我接受活动规则。本活动并非由 Facebook、Instagram、X 或 YouTube 举办，也与其无关，我免除其一切责任。</value>
+  </data>
+  <data name="contests.enter" xml:space="preserve">
+    <value>免费参加</value>
+  </data>
+  <data name="contests.signIn" xml:space="preserve">
+    <value>登录后参加</value>
+  </data>
+  <data name="contests.small" xml:space="preserve">
+    <value>每人限参加一次，无需购买。欢迎分享，但分享不会增加中奖机会。</value>
+  </data>
+  <data name="contests.entered" xml:space="preserve">
+    <value>您已成功参加，祝您好运!</value>
+  </data>
+  <data name="contests.enteredHow" xml:space="preserve">
+    <value>如果您中奖，我们会发邮件到您账户的邮箱。</value>
+  </data>
+  <data name="contests.how" xml:space="preserve">
+    <value>如何产生中奖者</value>
+  </data>
+  <data name="contests.howText" xml:space="preserve">
+    <value>活动截止后，网站会随机抽取中奖者。中奖机会取决于参加人数。领奖前，中奖者须在无人帮助的情况下正确回答一道数学题。</value>
+  </data>
+  <data name="contests.openTo" xml:space="preserve">
+    <value>仅限居住在以下国家的成年人参加:{0}。</value>
+  </data>
+  <data name="contests.rules" xml:space="preserve">
+    <value>活动规则</value>
+  </data>
+  <data name="contests.readRules" xml:space="preserve">
+    <value>阅读完整规则</value>
+  </data>
+  <data name="contests.rulesLang" xml:space="preserve">
+    <value>活动规则以英文和法文撰写。</value>
+  </data>
+  <data name="contests.winners" xml:space="preserve">
+    <value>中奖者</value>
+  </data>
+  <data name="contests.winnersSoon" xml:space="preserve">
+    <value>活动截止后抽取中奖者并通过邮件通知。同意公开的中奖者姓名会显示在此处。</value>
+  </data>
+  <data name="contests.errClosed" xml:space="preserve">
+    <value>您现在无法参加本次活动。</value>
+  </data>
+  <data name="contests.errChecks" xml:space="preserve">
+    <value>请选择国家并勾选两个选项后再参加。</value>
+  </data>
+  <data name="contests.errTeam" xml:space="preserve">
+    <value>版主和 Kreyol Music 团队成员不能参加抽奖活动。</value>
+  </data>
+  <data name="contests.openPrize" xml:space="preserve">
+    <value>您中奖了!查看我的奖品</value>
+  </data>
+  <data name="contests.prize.mine" xml:space="preserve">
+    <value>我的奖品</value>
+  </data>
+  <data name="contests.prize.drawn" xml:space="preserve">
+    <value>您中奖了!</value>
+  </data>
+  <data name="contests.prize.before" xml:space="preserve">
+    <value>请在 {0} 之前回答。</value>
+  </data>
+  <data name="contests.prize.question" xml:space="preserve">
+    <value>请独立作答</value>
+  </data>
+  <data name="contests.prize.once" xml:space="preserve">
+    <value>只有一次机会，答错将失去奖品。</value>
+  </data>
+  <data name="contests.prize.answer" xml:space="preserve">
+    <value>您的答案</value>
+  </data>
+  <data name="contests.prize.where" xml:space="preserve">
+    <value>寄送到哪里?</value>
+  </data>
+  <data name="contests.prize.size" xml:space="preserve">
+    <value>尺码</value>
+  </data>
+  <data name="contests.prize.fullName" xml:space="preserve">
+    <value>姓名</value>
+  </data>
+  <data name="contests.prize.address" xml:space="preserve">
+    <value>地址(含邮政编码和国家)</value>
+  </data>
+  <data name="contests.prize.use" xml:space="preserve">
+    <value>仅用于寄送本奖品，之后将被删除。</value>
+  </data>
+  <data name="contests.prize.usePartner" xml:space="preserve">
+    <value>本奖品由 {0} 寄送，因此我们会将您的姓名、地址和尺码提供给对方，仅用于寄送。之后我们会从本网站删除您的地址。</value>
+  </data>
+  <data name="contests.prize.show" xml:space="preserve">
+    <value>可以在网站上显示我的名字({0})和城市作为中奖者(可选)。</value>
+  </data>
+  <data name="contests.prize.claim" xml:space="preserve">
+    <value>领取奖品</value>
+  </data>
+  <data name="contests.prize.claimedShip" xml:space="preserve">
+    <value>回答正确!奖品属于您，我们会寄到您提供的地址。</value>
+  </data>
+  <data name="contests.prize.claimedOther" xml:space="preserve">
+    <value>回答正确!奖品属于您，我们会通过邮件告知领取方式。</value>
+  </data>
+  <data name="contests.prize.sent" xml:space="preserve">
+    <value>您的奖品已寄出，祝您喜欢!</value>
+  </data>
+  <data name="contests.prize.lost" xml:space="preserve">
+    <value>回答不正确，该奖品将给予其他人。感谢您的参与。</value>
+  </data>
+  <data name="contests.prize.late" xml:space="preserve">
+    <value>回答时间已过，该奖品将给予其他人。</value>
+  </data>
+  <data name="contests.prize.invalid" xml:space="preserve">
+    <value>请填写所有内容后重试。您的机会尚未使用。</value>
+  </data>
+  <data name="contests.mail.subject" xml:space="preserve">
+    <value>您中奖了:{0}</value>
+  </data>
+  <data name="contests.mail.intro" xml:space="preserve">
+    <value>您在我们的活动“{0}”中被抽中。</value>
+  </data>
+  <data name="contests.mail.steps" xml:space="preserve">
+    <value>请在 {0} 之前登录并回答一道数学题以领取奖品。逾期奖品将给予其他人。</value>
+  </data>
+  <data name="contests.mail.open" xml:space="preserve">
+    <value>查看我的奖品</value>
+  </data>
+  <data name="contests.mail.safe" xml:space="preserve">
+    <value>我们绝不会为了发放奖品而索要金钱、密码或银行卡号。</value>
+  </data>
 </root>

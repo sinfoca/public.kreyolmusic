@@ -50,6 +50,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Music | `/{lang}/music` |
 | Label | `/{lang}/music/labels/{id}/{slug}` e.g. `/en/music/labels/1/kreyol-music` |
 | Release | `/{lang}/music/releases/{id}/{slug}`, a track: `?track={n}` (opens the release and plays track n) |
+| Contests | `/{lang}/contests`, one: `/{lang}/contests/{id}/{slug}`, its rules: `/{lang}/contests/{id}/rules`; a winner's prize: `/{lang}/account/prizes/{id}` |
 | Playlists by fans | `/{lang}/playlists`, one: `/{lang}/playlists/{id}/{slug}`, `?track={n}` plays from song n; a fan's own: `/{lang}/account/playlists` |
 | Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
 | Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
@@ -239,6 +240,22 @@ them to sign in only to save (`database/fans/032_playlist_copy.sql`, run it befo
 song. That page alone allows scripts from www.youtube.com, and only while a song is open.
 
 Share links and `og:url` on playlists, artists and events use the address the visitor is on, like shared threads.
+
+## Contests
+
+Owners create contests at `/admin/contests`; fans enter for free at `/{lang}/contests`, once per account
+(`database/fans/033_contests.sql`, run it before deploying).
+
+- **Rules** are written from the form, in English and French, and kept as they were when the contest was published. Have a
+  lawyer read them before the first contest. Only Canada and the United States can be chosen (`ContestForm.AllowedCountries`).
+- **Prizes** can come from a business partner, with its name, logo and link. When the partner ships the prize, the rules and the
+  winner's page say that it gets the winner's address.
+- **Draw**: at most 10 minutes after the closing (Montréal time) the site draws the winners at random, once, and notes it in the
+  activity log. Moderators, admins and suspended accounts can't win. `Contests__DrawEnabled=false` stops the worker; it is off
+  in Development, where opening the closed contest in the admin draws it.
+- **Winners**: an owner checks them, then sends the emails. A winner has 10 days and one try at a math question; otherwise the
+  owner draws someone else. The address is deleted when the prize is marked as sent.
+- **Social media**: the contest's admin page makes the pictures (`/contests/{id}/{en|fr}-{square|wide}.png`) and the texts to post.
 
 ## Business directory (/{lang}/marketplace)
 

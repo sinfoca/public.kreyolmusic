@@ -11,7 +11,7 @@ namespace KreyolMusic.Web.Pages.Fans;
 [Authorize]
 public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies cookies,
     KreyolMusic.Core.Follow.IFollowRepository follows, IEventGoingStore going,
-    KreyolMusic.Core.Alerts.IAlertStore alerts, TimeProvider time) : SitePageModel
+    KreyolMusic.Core.Alerts.IAlertStore alerts, IContestStore contests, TimeProvider time) : SitePageModel
 {
     public IReadOnlyList<KreyolMusic.Core.Follow.FollowedArtist> Following { get; private set; } = [];
     public IReadOnlyList<KreyolMusic.Core.Follow.FollowedCulture> Cultures { get; private set; } = [];
@@ -19,6 +19,8 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
     public IReadOnlyList<KreyolMusic.Core.Alerts.NewItem> New { get; private set; } = [];
     /// <summary>Upcoming events the fan said they are going to.</summary>
     public IReadOnlyList<GoingEvent> Going { get; private set; } = [];
+    /// <summary>Contest prizes the fan was told about.</summary>
+    public IReadOnlyList<WonPrize> Prizes { get; private set; } = [];
     public Member Member { get; private set; } = null!;
     public Site? Site { get; private set; }
     public MemberLocation Location { get; private set; } = MemberLocation.None;
@@ -44,6 +46,7 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
             New = await alerts.ListNewAsync(member.MemberId, Lang, time.GetUtcNow().AddDays(-30), time.GetUtcNow(), 8, false, ct);
         var today = DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime);
         Going = (await going.MineAsync(member.MemberId, Lang, ct)).Where(e => e.IsLive && e.LastDay >= today).ToList();
+        Prizes = await contests.PrizesAsync(member.MemberId, null, ct);
         Location = await store.GetLocationAsync(member.MemberId, ct);
         Genres = await store.GetGenresAsync(member.MemberId, ct);
         Company = await store.GetCompanyAsync(member.MemberId, ct);

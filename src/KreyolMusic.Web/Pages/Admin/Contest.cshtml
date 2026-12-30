@@ -1,0 +1,129 @@
+@page "/admin/contests/{id:long}"
+@model KreyolMusic.Web.Pages.Admin.ContestModel
+@using KreyolMusic.Core.Fans
+@section Scripts { <script src="~/js/admin-contest.js" asp-append-version="true" defer></script> }
+@{
+    var c = Model.Item;
+    var url = $"/admin/contests/{c.ContestId}";
+    var (label, css) = KreyolMusic.Web.Pages.Admin.ContestsModel.State(c, Model.Now);
+    var toTell = Model.Winners.Count(w => w.Status == "drawn" && w.Email is not null);
+}
+<div class="admin-head">
+    <div>
+        <p class="crumbs"><a href="/admin/contests">Contests</a> /</p>
+        <h1>@c.TitleEn</h1>
+    </div>
+    <p class="article-status"><span class="state state-@css">@label</span>
+        @if (c.Status == "draft") { <a href="@url/edit">Edit</a> }
+        else { <a href="@Model.PublicUrl("en")">View on the site</a> }</p>
+</div>
+<p>Open from @ContestText.Moment(c.OpensAt, "en") to @ContestText.Moment(c.ClosesAt, "en"). @c.PrizeCount @(c.PrizeCount == 1 ? "prize" : "prizes"), total value @ContestText.Money(c.TotalValue, "en"). Entries: @c.Entries.</p>
+
+@if (c.DrawnAt is { } drawn)
+{
+    <section class="contest-panel" id="winners">
+        <h2>Winners</h2>
+        <p>Drawn at random on @ContestText.Moment(drawn, "en") from @c.EntriesDrawn valid @(c.EntriesDrawn == 1 ? "entry" : "entries"). The draw is in the activity log and can't be done again.</p>
+        @if (Model.Winners.Count == 0) { <p class="admin-empty">Nobody could win: there were no valid entries.</p> }
+        else if (Model.Winners.Count(w => w.Status != "replaced") < c.PrizeCount) { <p class="hint">There were fewer valid entries than prizes, so some prizes have no winner.</p> }
+        @if (toTell > 0)
+        {
+            <p>Check the winners below: two accounts can belong to one person or one home, and your team's families can't win. Then send the email. Each winner has @ContestText.ClaimDays days to answer.</p>
+            <form method="post" action="@url?handler=notify" asp-antiforgery="true"><button type="submit">Email @toTell @(toTell == 1 ? "winner" : "winners")</button></form>
+        }
+        <ul class="admin-items">
+            @foreach (var w in Model.Winners)
+            {
+                var (state, stateCss) = Model.State(w);
+                <li class="admin-item article">
+                    <div class="article-main">
+                        <p><strong>@(w.DisplayName ?? "Account deleted")</strong> @if (w.Email is not null) { <text>&lt;@w.Email&gt;</text> }</p>
+                        <p class="meta">@w.Prize@(w.PartnerName is null ? "" : $" · offered by {w.PartnerName}")@(w.CountryCode is null ? "" : " · " + KreyolMusic.Core.Market.Countries.Name(w.CountryCode, "en"))@(w.MemberSince is { } since ? " · account since " + ContestText.Day(since, "en") : "")</p>
+                        <span class="state state-@stateCss">@state</span>
+                        @if (w.Address is not null)
+                        {
+                            <address>@w.FullName<br />@w.Address@if (w.Size is not null) { <br /><text>Size @w.Size</text> }</address>
+                            @if (w.PartnerShips) { <p class="hint">@w.PartnerName ships this prize: send them this name, address and size.</p> }
+                        }
+                    </div>
+                    @if (w.Status == "claimed" && w.Email is not null)
+                    {
+                        <form method="post" action="@url?handler=sent" asp-antiforgery="true"><button type="submit" name="winner" value="@w.WinnerId">Mark as sent</button></form>
+                    }
+                    else if (w.CanReplace(Model.Now))
+                    {
+                        <details class="contest-confirm"><summary>Draw someone else</summary>
+                            <form method="post" action="@url?handler=replace" asp-antiforgery="true"><button type="submit" name="winner" value="@w.WinnerId" class="secondary">Yes, @(w.DisplayName ?? "this winner") loses the prize</button></form></details>
+                    }
+                </li>
+            }
+        </ul>
+        <p class="hint">Addresses show only to owners and are deleted when you mark a prize as sent.</p>
+    </section>
+}
+
+@if (Model.Phase == ContestPhase.Draft)
+{
+    <section class="contest-panel" id="rules">
+        <h2>Rules</h2>
+        <p class="hint">Written from your answers. They can't change once the contest is published. Ask a lawyer to read them before your first contest.</p>
+        @if (Model.NeedsRegistration) { <p class="admin-error">The prizes are worth more than US$@ContestText.RegistrationLimit.ToString("N0"). New York and Florida want such contests registered before they start. Ask a lawyer first, or lower the prizes.</p> }
+        <details class="contest-rules-text"><summary>Read the rules in English</summary><partial name="_ContestRules" model="@Model.Rules("en")" /></details>
+        <details class="contest-rules-text"><summary>Read the rules in French</summary><div lang="fr"><partial name="_ContestRules" model="@Model.Rules("fr")" /></div></details>
+        <form method="post" action="@url?handler=publish" asp-antiforgery="true" class="contest-publish">
+            <input type="hidden" name="version" value="@c.UpdatedAt.ToString("O")" />
+            <label><input type="checkbox" name="read" value="true" required /> I read the rules in both languages and they are right.</label>
+            <button type="submit">Publish the contest</button>
+        </form>
+    </section>
+}
+
+@if (Model.Phase is ContestPhase.Draft or ContestPhase.Upcoming or ContestPhase.Open)
+{
+    <section class="contest-panel" id="post">
+        <h2>Post to social media</h2>
+        <p class="hint">@(Model.Phase == ContestPhase.Draft ? "This is how the post will look. The link works once the contest is published." : "Save the picture, then press a button: it copies the text and opens the network. Paste the text and add the picture.") Keep the short rules in the post: the law wants them there.</p>
+        <div class="contest-kit">
+            @foreach (var l in new[] { "en", "fr" })
+            {
+                var link = Model.PublicUrl(l);
+                var xText = Uri.EscapeDataString(ContestText.ShortPost(c, l));
+                <div>
+                    <h3>@(l == "en" ? "English" : "French")</h3>
+                    <a href="@url?handler=picture&amp;text=@l&amp;shape=square" download="contest-@(c.ContestId)-@(l)-square.png"><img src="@url?handler=picture&amp;text=@l&amp;shape=square" alt="Square picture, @(l == "en" ? "English" : "French")" width="1080" height="1080" loading="lazy" /></a>
+                    <p><a href="@url?handler=picture&amp;text=@l&amp;shape=square" download="contest-@(c.ContestId)-@(l)-square.png">Save the square picture</a> (Instagram) · <a href="@url?handler=picture&amp;text=@l&amp;shape=wide" download="contest-@(c.ContestId)-@(l)-wide.png">Save the wide picture</a> (Facebook, X, YouTube)</p>
+                    <label for="post-@l">Text</label>
+                    <textarea id="post-@l" rows="9" readonly lang="@l">@ContestText.Post(c, l, link)</textarea>
+                    @if (Model.Phase != ContestPhase.Draft)
+                    {
+                        <p class="contest-networks">
+                            @foreach (var (name, page) in AboutContent.OfficialSocial.OrderBy(s => s.Name))
+                            {
+                                <a class="admin-button" data-copy="post-@l" href="@(name == "YouTube" ? page + "/community" : page)" target="_blank" rel="noopener">Copy and open @name</a>
+                            }
+                            <a class="admin-button" href="https://x.com/intent/post?text=@xText&amp;url=@Uri.EscapeDataString(link)" target="_blank" rel="noopener">Write on X</a>
+                        </p>
+                        <p class="hint" data-copied hidden role="status">Text copied.</p>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+    <section class="contest-panel">
+        @if (Model.Phase == ContestPhase.Draft)
+        {
+            <details class="contest-confirm"><summary>Delete this draft</summary>
+                <form method="post" action="@url?handler=delete" asp-antiforgery="true"><button type="submit" class="secondary">Yes, delete it</button></form></details>
+        }
+        else if (c.Entries == 0)
+        {
+            <form method="post" action="@url?handler=draft" asp-antiforgery="true"><button type="submit" class="secondary">Take it off the site and edit it</button></form>
+        }
+        else
+        {
+            <details class="contest-confirm"><summary>Cancel this contest</summary>
+                <p>@c.Entries @(c.Entries == 1 ? "fan has" : "fans have") entered. Cancelling can't be undone, and nobody wins. Ask a lawyer first.</p>
+                <form method="post" action="@url?handler=cancel" asp-antiforgery="true"><button type="submit" class="secondary">Yes, cancel it</button></form></details>
+        }
+    </section>
+}

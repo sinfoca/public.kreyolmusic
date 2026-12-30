@@ -33,6 +33,18 @@
         @if (loc.TimeZone is not null) { <dt>@Model.T("account.timeZone")</dt><dd>@KreyolMusic.Core.Market.TimeZones.Label(loc.TimeZone, Model.Now)</dd> }
     </dl>
     <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a> · <a href="@SiteUrls.MyEvents(Model.Lang)">@Model.T("myEvents.title")</a> · <a href="@SiteUrls.MyPlaylists(Model.Lang)">@Model.T("playlists.mine")</a> · <a href="@SiteUrls.AccountEmails(Model.Lang)">@Model.T("emails.manage")</a></p>
+    @if (Model.Prizes.Count > 0)
+    {
+        <section class="following-list" id="prizes">
+            <h2>@Model.T("contests.prize.mine")</h2>
+            <ul class="going-list">
+                @foreach (var p in Model.Prizes)
+                {
+                    <li><a href="@SiteUrls.Prize(Model.Lang, p.WinnerId)">@p.Prize(Model.Lang)</a> <span class="muted">@p.Title(Model.Lang)</span></li>
+                }
+            </ul>
+        </section>
+    }
     @if (Model.Following.Count + Model.Cultures.Count > 0)
     {
         <section class="following-list" id="new">

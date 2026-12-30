@@ -1,0 +1,17 @@
+@page "/{lang:lang}/contests/{id:long}/rules"
+@model KreyolMusic.Web.Pages.Contests.RulesModel
+@using KreyolMusic.Core.Fans
+@{
+    var c = Model.Item;
+    var other = Model.TextLang == "fr" ? "en" : "fr";
+}
+<article class="article contest">
+    <p class="crumbs"><a href="@SiteUrls.Contests(Model.Lang)">@Model.T("contests.title")</a>
+        <a href="@SiteUrls.Contest(Model.Lang, c.ContestId, c.Slug(Model.Lang))" lang="@ContestLang.For(Model.Lang)">@c.Title(Model.Lang)</a>
+        <span aria-current="page">@Model.T("contests.rules")</span></p>
+    <h1>@Model.T("contests.rules")</h1>
+    <p>@Model.T("contests.rulesLang") <a href="@(SiteUrls.ContestRules(Model.Lang, c.ContestId))?text=@other" lang="@other" hreflang="@other">@Languages.NativeName(other)</a></p>
+    <div class="contest-box" lang="@Model.TextLang">
+        <partial name="_ContestRules" model="@Model.Text" />
+    </div>
+</article>

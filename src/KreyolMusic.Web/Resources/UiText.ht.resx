@@ -2778,4 +2778,187 @@
   <data name="playlists.closest" xml:space="preserve">
     <value>Pa gen anyen ki ekri egzakteman tankou “{0}”. Men sa ki pi pre yo:</value>
   </data>
+  <data name="contests.title" xml:space="preserve">
+    <value>Konkou</value>
+  </data>
+  <data name="contests.lead" xml:space="preserve">
+    <value>Patisipe gratis epi genyen prim Kreyol Music ak patnè li yo ofri.</value>
+  </data>
+  <data name="contests.empty" xml:space="preserve">
+    <value>Pa gen konkou ki louvri kounye a. Tounen byento.</value>
+  </data>
+  <data name="contests.kicker" xml:space="preserve">
+    <value>Konkou · patisipasyon gratis</value>
+  </data>
+  <data name="contests.moment" xml:space="preserve">
+    <value>{0}, {1} (lè Monreyal)</value>
+  </data>
+  <data name="contests.closes" xml:space="preserve">
+    <value>L ap fini {0}</value>
+  </data>
+  <data name="contests.opens" xml:space="preserve">
+    <value>L ap kòmanse {0}</value>
+  </data>
+  <data name="contests.closed" xml:space="preserve">
+    <value>Li fini {0}</value>
+  </data>
+  <data name="contests.cancelled" xml:space="preserve">
+    <value>Konkou sa a anile.</value>
+  </data>
+  <data name="contests.entries" xml:space="preserve">
+    <value>Fanatik ki patisipe: {0}</value>
+  </data>
+  <data name="contests.prizes" xml:space="preserve">
+    <value>Prim yo</value>
+  </data>
+  <data name="contests.value" xml:space="preserve">
+    <value>Valè anviwon {0}</value>
+  </data>
+  <data name="contests.valueEach" xml:space="preserve">
+    <value>Valè anviwon {0} chak</value>
+  </data>
+  <data name="contests.offeredBy" xml:space="preserve">
+    <value>Se</value>
+  </data>
+  <data name="contests.enterTitle" xml:space="preserve">
+    <value>Patisipe nan konkou a</value>
+  </data>
+  <data name="contests.country" xml:space="preserve">
+    <value>Peyi kote w ap viv</value>
+  </data>
+  <data name="contests.choose" xml:space="preserve">
+    <value>Chwazi</value>
+  </data>
+  <data name="contests.adult" xml:space="preserve">
+    <value>Mwen majè kote m ap viv la.</value>
+  </data>
+  <data name="contests.accept" xml:space="preserve">
+    <value>Mwen aksepte règleman konkou a. Se pa Facebook, Instagram, X oswa YouTube ki òganize konkou sa a, li pa asosye ak yo, epi mwen dechaje yo de tout responsablite.</value>
+  </data>
+  <data name="contests.enter" xml:space="preserve">
+    <value>Patisipe gratis</value>
+  </data>
+  <data name="contests.signIn" xml:space="preserve">
+    <value>Konekte pou patisipe</value>
+  </data>
+  <data name="contests.small" xml:space="preserve">
+    <value>Yon sèl patisipasyon pa moun. Ou pa bezwen achte anyen. Ou ka pataje, men sa pa janm ogmante chans ou.</value>
+  </data>
+  <data name="contests.entered" xml:space="preserve">
+    <value>Ou patisipe. Bòn chans!</value>
+  </data>
+  <data name="contests.enteredHow" xml:space="preserve">
+    <value>Si yo tire non w, n ap ekri w nan adrès imèl kont ou a.</value>
+  </data>
+  <data name="contests.how" xml:space="preserve">
+    <value>Kijan yo chwazi gayan yo</value>
+  </data>
+  <data name="contests.howText" xml:space="preserve">
+    <value>Sit la tire gayan yo o aza apre konkou a fini. Chans ou depann de kantite moun ki patisipe. Pou resevwa yon prim, gayan an dwe bay bon repons yon kesyon matematik san èd.</value>
+  </data>
+  <data name="contests.openTo" xml:space="preserve">
+    <value>Pou granmoun ki abite: {0}.</value>
+  </data>
+  <data name="contests.rules" xml:space="preserve">
+    <value>Règleman konkou a</value>
+  </data>
+  <data name="contests.readRules" xml:space="preserve">
+    <value>Li tout règleman an</value>
+  </data>
+  <data name="contests.rulesLang" xml:space="preserve">
+    <value>Règleman an ekri an franse ak angle.</value>
+  </data>
+  <data name="contests.winners" xml:space="preserve">
+    <value>Gayan yo</value>
+  </data>
+  <data name="contests.winnersSoon" xml:space="preserve">
+    <value>Yo tire gayan yo apre konkou a fini epi yo avèti yo pa imèl. Non moun ki dakò yo ap parèt isit la.</value>
+  </data>
+  <data name="contests.errClosed" xml:space="preserve">
+    <value>Ou pa ka patisipe nan konkou sa a kounye a.</value>
+  </data>
+  <data name="contests.errChecks" xml:space="preserve">
+    <value>Chwazi peyi w epi koche toude kare yo pou patisipe.</value>
+  </data>
+  <data name="contests.errTeam" xml:space="preserve">
+    <value>Moderatè yo ak ekip Kreyol Music la pa ka patisipe nan konkou yo.</value>
+  </data>
+  <data name="contests.openPrize" xml:space="preserve">
+    <value>Yo tire non w! Wè prim mwen</value>
+  </data>
+  <data name="contests.prize.mine" xml:space="preserve">
+    <value>Prim mwen yo</value>
+  </data>
+  <data name="contests.prize.drawn" xml:space="preserve">
+    <value>Yo tire non w!</value>
+  </data>
+  <data name="contests.prize.before" xml:space="preserve">
+    <value>Reponn anvan {0}.</value>
+  </data>
+  <data name="contests.prize.question" xml:space="preserve">
+    <value>Reponn san èd</value>
+  </data>
+  <data name="contests.prize.once" xml:space="preserve">
+    <value>Ou gen yon sèl chans. Si repons lan pa bon, ou pèdi prim lan.</value>
+  </data>
+  <data name="contests.prize.answer" xml:space="preserve">
+    <value>Repons ou</value>
+  </data>
+  <data name="contests.prize.where" xml:space="preserve">
+    <value>Ki kote pou n voye li?</value>
+  </data>
+  <data name="contests.prize.size" xml:space="preserve">
+    <value>Gwosè</value>
+  </data>
+  <data name="contests.prize.fullName" xml:space="preserve">
+    <value>Non konplè</value>
+  </data>
+  <data name="contests.prize.address" xml:space="preserve">
+    <value>Adrès, ak kòd postal ak peyi</value>
+  </data>
+  <data name="contests.prize.use" xml:space="preserve">
+    <value>N ap sèvi ak li sèlman pou voye prim sa a, apre sa n ap efase l.</value>
+  </data>
+  <data name="contests.prize.usePartner" xml:space="preserve">
+    <value>Se {0} k ap voye prim sa a, kidonk n ap ba yo non w, adrès ou ak gwosè w sèlman pou sa. Apre sa n ap efase adrès ou sou sit sa a.</value>
+  </data>
+  <data name="contests.prize.show" xml:space="preserve">
+    <value>Nou ka montre non mwen ({0}) ak vil mwen sou sit la kòm gayan (si w vle).</value>
+  </data>
+  <data name="contests.prize.claim" xml:space="preserve">
+    <value>Reklame prim mwen</value>
+  </data>
+  <data name="contests.prize.claimedShip" xml:space="preserve">
+    <value>Bon repons! Prim lan se pou ou. N ap voye li nan adrès ou te bay la.</value>
+  </data>
+  <data name="contests.prize.claimedOther" xml:space="preserve">
+    <value>Bon repons! Prim lan se pou ou. N ap ekri w pa imèl pou di w kijan pou resevwa li.</value>
+  </data>
+  <data name="contests.prize.sent" xml:space="preserve">
+    <value>Yo voye prim ou an. Pwofite!</value>
+  </data>
+  <data name="contests.prize.lost" xml:space="preserve">
+    <value>Repons lan pa t bon, kidonk prim sa a ap al jwenn yon lòt moun. Mèsi paske w te patisipe.</value>
+  </data>
+  <data name="contests.prize.late" xml:space="preserve">
+    <value>Tan pou reponn lan fini, kidonk prim sa a ap al jwenn yon lòt moun.</value>
+  </data>
+  <data name="contests.prize.invalid" xml:space="preserve">
+    <value>Ranpli tout chan yo, epi eseye ankò. Ou poko sèvi ak chans ou a.</value>
+  </data>
+  <data name="contests.mail.subject" xml:space="preserve">
+    <value>Yo tire non w: {0}</value>
+  </data>
+  <data name="contests.mail.intro" xml:space="preserve">
+    <value>Yo tire non w nan konkou nou an « {0} ».</value>
+  </data>
+  <data name="contests.mail.steps" xml:space="preserve">
+    <value>Pou resevwa prim ou an, konekte epi reponn yon kesyon matematik anvan {0}. Apre sa, prim lan ap al jwenn yon lòt moun.</value>
+  </data>
+  <data name="contests.mail.open" xml:space="preserve">
+    <value>Wè prim mwen</value>
+  </data>
+  <data name="contests.mail.safe" xml:space="preserve">
+    <value>Nou pa janm mande lajan, modpas oswa nimewo kat pou ba w yon prim.</value>
+  </data>
 </root>

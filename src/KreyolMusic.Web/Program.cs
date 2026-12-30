@@ -149,6 +149,12 @@ builder.Services.AddSingleton<KreyolMusic.Core.Alerts.IAlertStore, KreyolMusic.C
 builder.Services.AddScoped<FanEmails>();
 if (config.GetValue("FanEmails:Enabled", !builder.Environment.IsDevelopment()))
     builder.Services.AddHostedService<FanEmailWorker>();
+// Contests: the worker draws the winners once a contest closes. Off in Development; opening the contest in the admin draws it too.
+builder.Services.AddSingleton<IContestStore, NpgsqlContestStore>();
+builder.Services.AddScoped<ContestService>();
+builder.Services.AddScoped<ContestEmails>();
+if (config.GetValue("Contests:DrawEnabled", !builder.Environment.IsDevelopment()))
+    builder.Services.AddHostedService<ContestDrawWorker>();
 builder.Services.AddScoped<CurrentAdmin>();
 
 // ---- Automatic translation --------------------------------------------------------------------
@@ -229,6 +235,7 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AllowAnonymousToPage("/Admin/SignIn");
     o.Conventions.AddPageRoute("/Admin/ArticleEdit", "admin/articles/{id:long}");
     o.Conventions.AddPageRoute("/Admin/EventEdit", "admin/events/{id:long}");
+    o.Conventions.AddPageRoute("/Admin/ContestEdit", "admin/contests/{id:long}/edit");
     o.Conventions.AddPageRoute("/Admin/ArtistEdit", "admin/artists/{id:int}");
     o.Conventions.AddPageRoute("/Admin/ReleaseEdit", "admin/music/{id:long}");
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
@@ -379,6 +386,26 @@ app.MapGet("/community/{id:long}/share.png", async (long id, ISocialStore store,
     })!;
     ctx.Response.Headers.CacheControl = "public, max-age=86400";
     return Results.Bytes(png, "image/png");
+}).RequireRateLimiting("feed");
+// A contest's photo or a partner's logo: the address holds an id nobody can guess, and what it shows never changes.
+app.MapGet("/contests/images/{id:guid}", async (Guid id, IContestStore contests, HttpContext ctx, CancellationToken ct) =>
+{
+    if (await contests.ImageAsync(id, ct) is not { } image) return Results.NotFound();
+    ctx.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+    return Results.Bytes(image.Bytes, image.Type);
+});
+// The picture to post for a published contest, also shown when its link is shared.
+app.MapGet("/contests/{id:long}/{lang:regex(^(en|fr)$)}-{shape:regex(^(square|wide)$)}.png", async (long id, string lang, string shape,
+    IContestStore contests, IMemoryCache cache, HttpContext ctx, CancellationToken ct) =>
+{
+    if (await contests.GetAsync(id, ct) is not { } contest) return Results.NotFound();
+    var png = await cache.GetOrCreateAsync($"contest-picture:{id}:{lang}:{shape}:{contest.UpdatedAt.Ticks}", e =>
+    {
+        e.AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1);
+        return ContestPicture.CreateAsync(contests, contest, lang, shape, ct);
+    });
+    ctx.Response.Headers.CacheControl = "public, max-age=86400";
+    return Results.Bytes(png!, "image/png");
 }).RequireRateLimiting("feed");
 // What the radio is playing, polled by the radio page and player. Cached so the stream host sees
 // at most one request every 15 seconds however many people are listening.
