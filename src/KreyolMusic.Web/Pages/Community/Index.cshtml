@@ -13,6 +13,21 @@
         <p class="notice" role="status">@Model.Flash</p>
     }
 
+    @if (Model.Question is { } q)
+    {
+        var link = SiteUrls.Thread(Model.Lang, q.ThreadId, Slug.From(q.Title, "thread"));
+        <article class="weekly-question">
+            <p class="weekly-label">@Model.T("question.title")</p>
+            <h2><a href="@link" lang="@q.Lang">@q.Title</a></h2>
+            <p class="text" lang="@q.Lang">@(q.Body.Length > 280 ? q.Body[..277].TrimEnd() + "…" : q.Body)</p>
+            <p class="actions">
+                <a class="button accent" href="@link#@(Model.Polls.ContainsKey(q.ThreadId) ? "poll" : "comment-body")">@Model.T("question.answer")</a>
+                <span>@Model.T("community.replies", q.ReplyCount)@if (Model.Polls.TryGetValue(q.ThreadId, out var qp)) { <text> · @Model.T("poll.votes", qp.Votes)</text> }</span>
+            </p>
+            <p class="hint"><a href="@SiteUrls.Radio(Model.Lang)">@Model.T("question.radio")</a></p>
+        </article>
+    }
+
     @if (Model.Me?.Status == MemberStatus.Active)
     {
         <details class="start-thread" open="@(Model.Error is not null ? "open" : null)">
@@ -85,7 +100,7 @@
         <button type="submit" class="secondary">@Model.T("community.show")</button>
     </form>
 
-    @if (Model.Threads.Count == 0)
+    @if (Model.Threads.Count == 0 && Model.Question is null)
     {
         <p class="empty">@Model.T(Model.TopicFilter is null && Model.CultureFilter is null ? "community.empty" : "community.noMatches")</p>
     }

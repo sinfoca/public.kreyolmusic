@@ -15,12 +15,16 @@ public sealed class CommunityModel(CurrentAdmin current, ISocialStore social, Ad
     public IReadOnlyList<ModerationItem> Items { get; private set; } = [];
     public IReadOnlyDictionary<long, Poll> Polls { get; private set; } = new Dictionary<long, Poll>();
 
+    /// <summary>The thread pinned to the top of the Community page.</summary>
+    public CommunityThread? Question { get; private set; }
+
     public async Task OnGetAsync(CancellationToken ct)
     {
         Title = "Community";
         if (!ContentStatus.IsValid(Status)) Status = ContentStatus.Inactive;
         Items = await social.ListForModerationAsync(Status, 200, ct);
         Polls = await social.GetPollsAsync(Items.Where(i => i.Kind == "thread").Select(i => i.Id).ToList(), null, ct);
+        Question = await social.GetWeeklyQuestionAsync(ct);
     }
 
     public async Task<IActionResult> OnPostSetAsync(string kind, long id, string status, string? tab, CancellationToken ct)
@@ -30,6 +34,16 @@ public sealed class CommunityModel(CurrentAdmin current, ISocialStore social, Ad
         if (outcome != AdminOutcome.Ok) return BadRequest();
         SetFlash(status == ContentStatus.Active ? "Published." : "Taken down.");
         return Redirect($"/admin/community?status={(tab == ContentStatus.Active ? ContentStatus.Active : ContentStatus.Inactive)}");
+    }
+
+    /// <summary>Pins a live thread as the question of the week; without an id, unpins the current one.</summary>
+    public async Task<IActionResult> OnPostQuestionAsync(long? id, CancellationToken ct)
+    {
+        var outcome = await admins.SetWeeklyQuestionAsync(Admin, id, HttpContext.ClientIp(), ct);
+        if (outcome == AdminOutcome.NotFound) return NotFound();
+        if (outcome != AdminOutcome.Ok) return BadRequest();
+        SetFlash(id is null ? "Unpinned. The Community page has no question of the week now." : "Pinned to the top of the Community page.");
+        return Redirect("/admin/community?status=active");
     }
 
     public string LinkFor(ModerationItem i) => i.TargetType switch

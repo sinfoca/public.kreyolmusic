@@ -155,6 +155,17 @@ Visitors can comment or vote before signing in: what they wrote waits in an encr
 and is posted when they are back. Shared threads get a picture with the question (`ThreadPicture`, SkiaSharp). Their share
 links and `og:url` use the address the visitor is on, so they work before kreyolmusic.com moves to this site.
 
+## Question of the week and what to read next
+
+An admin with the community section pins one live thread on `/admin/community` (Live tab) as the question of the week.
+It stands at the top of the Community page until another one is pinned or it is unpinned; taking the thread down hides
+it too. `fans.weekly_question` keeps every past one (`database/fans/026_related_question.sql`).
+
+Under each live thread: three more threads (same topic first), a song and an article. The song is by an artist the
+thread names, else from its culture. The article is about that artist, else it fits the topic
+(`fans.topic.news_subcategories`; empty means any article) and shares words with the title. The song and article are
+kept for 10 minutes. Run 026 before deploying the site version that uses it.
+
 ## Fan playlists
 
 A signed-in fan picks catalog songs that have a YouTube link, names the list and shares its page

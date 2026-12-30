@@ -2069,4 +2069,22 @@
   <data name="social.signinOnPost" xml:space="preserve">
     <value>You'll sign in when you post. We keep what you wrote.</value>
   </data>
+  <data name="question.title" xml:space="preserve">
+    <value>Question of the week</value>
+  </data>
+  <data name="question.answer" xml:space="preserve">
+    <value>Answer</value>
+  </data>
+  <data name="question.radio" xml:space="preserve">
+    <value>We read the best answers on the radio.</value>
+  </data>
+  <data name="next.title" xml:space="preserve">
+    <value>Something to read next</value>
+  </data>
+  <data name="next.song" xml:space="preserve">
+    <value>Listen to a song</value>
+  </data>
+  <data name="next.article" xml:space="preserve">
+    <value>Read an article</value>
+  </data>
 </root>

@@ -66,18 +66,22 @@ public sealed class NpgsqlContentRepository(NpgsqlDataSource db) : IContentRepos
         long total = 0;
         while (await r.ReadAsync(ct))
         {
-            var textLang = r.GetString(5);
-            var title = r.GetString(6);
-            var english = r.IsDBNull(8) ? null : r.GetString(8);
             total = r.GetInt64(9);
-            list.Add(new ArticleSummary(
-                r.GetInt64(0), r.GetInt16(1), textLang, title,
-                r.IsDBNull(7) ? null : r.GetString(7),
-                ArticleAssembler.HeroPath(r.IsDBNull(2) ? null : r.GetString(2), r.IsDBNull(3) ? null : r.GetString(3)),
-                r.IsDBNull(4) ? null : r.GetFieldValue<DateTimeOffset>(4),
-                ArticleAssembler.SlugFor(q.Lang, title, english)));
+            list.Add(ReadSummary(r, q.Lang));
         }
         return new NewsPage(list, (int)total, page, size);
+    }
+
+    /// <summary>A row with the first nine columns of fn_public_news_page.</summary>
+    internal static ArticleSummary ReadSummary(NpgsqlDataReader r, string lang)
+    {
+        var title = r.GetString(6);
+        return new ArticleSummary(
+            r.GetInt64(0), r.GetInt16(1), r.GetString(5), title,
+            r.IsDBNull(7) ? null : r.GetString(7),
+            ArticleAssembler.HeroPath(r.IsDBNull(2) ? null : r.GetString(2), r.IsDBNull(3) ? null : r.GetString(3)),
+            r.IsDBNull(4) ? null : r.GetFieldValue<DateTimeOffset>(4),
+            ArticleAssembler.SlugFor(lang, title, r.IsDBNull(8) ? null : r.GetString(8)));
     }
 
     public async Task<IReadOnlyList<NewsCategory>> GetCategoriesAsync(int siteId, string lang, CancellationToken ct = default)

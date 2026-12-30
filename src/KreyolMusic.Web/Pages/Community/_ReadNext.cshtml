@@ -1,0 +1,53 @@
+@model KreyolMusic.Web.Pages.Community.ThreadModel
+@inject StorageOptions Storage
+@* What to read next under a thread: more threads, then a song and an article. *@
+@if (Model.NextThreads.Count > 0 || Model.NextSong is not null || Model.NextArticle is not null)
+{
+    <section class="read-next" aria-labelledby="read-next-title">
+        <h2 id="read-next-title">@Model.T("next.title")</h2>
+        @if (Model.NextThreads.Count > 0)
+        {
+            <ul class="threads">
+                @foreach (var t in Model.NextThreads)
+                {
+                    <li class="thread">
+                        <a href="@SiteUrls.Thread(Model.Lang, t.ThreadId, Slug.From(t.Title, "thread"))" lang="@t.Lang">@t.Title</a>
+                        <p class="meta">
+                            @Model.T("community.by", t.AuthorName)
+                            @if (t.TopicKey is { } key && Model.TopicNames.TryGetValue(key, out var topicName)) { <span class="tag topic">@topicName</span> }
+                            @if (Model.Sites.FirstOrDefault(s => s.SiteId == t.SiteId) is { } site) { <span class="tag">@site.Name</span> }
+                            · @Model.T("community.replies", t.ReplyCount)
+                        </p>
+                    </li>
+                }
+            </ul>
+        }
+        <div class="next-picks">
+            @if (Model.NextSong is { } song)
+            {
+                var cover = MediaUrls.Resolve(Storage, song.Release.CoverPath);
+                <a class="next-pick" href="@SiteUrls.Release(Model.Lang, song.Release.ReleaseId, song.Release.Slug, song.Number)">
+                    @if (cover is not null) { <img src="@cover" alt="" loading="lazy" width="96" height="96" /> }
+                    else { <span class="initials" aria-hidden="true">♪</span> }
+                    <span>
+                        <small>@Model.T("next.song")</small>
+                        <strong lang="">@song.Title</strong>
+                        <span class="by" lang="">@(song.Artists ?? song.Release.Title)</span>
+                    </span>
+                </a>
+            }
+            @if (Model.NextArticle is { } article)
+            {
+                var image = MediaUrls.Resolve(Storage, article.HeroImagePath);
+                <a class="next-pick" href="@SiteUrls.Article(Model.Lang, article.NewsId, article.Slug)">
+                    @if (image is not null) { <img src="@image" alt="" loading="lazy" width="96" height="96" /> }
+                    <span>
+                        <small>@Model.T("next.article")</small>
+                        <strong lang="@article.Lang">@article.Title</strong>
+                        @if (Model.Sites.FirstOrDefault(s => s.SiteId == article.SiteId) is { } site) { <span class="by">@site.Name</span> }
+                    </span>
+                </a>
+            }
+        </div>
+    </section>
+}

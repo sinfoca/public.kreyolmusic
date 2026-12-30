@@ -58,6 +58,18 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
         return outcome;
     }
 
+    /// <summary>Pins a live thread to the top of the Community page as the question of the week, or unpins it (null).</summary>
+    public async Task<AdminOutcome> SetWeeklyQuestionAsync(AdminUser admin, long? threadId, IPAddress? ip, CancellationToken ct = default)
+    {
+        if (!admin.Can(AdminSections.Community)) return AdminOutcome.NotAllowed;
+        var now = time.GetUtcNow();
+        var outcome = await store.SetWeeklyQuestionAsync(admin.UserId, threadId, now, ct);
+        if (outcome == AdminOutcome.Ok)
+            await store.LogAsync(admin.UserId, admin.Email, threadId is null ? "question.unpin" : "question.pin",
+                threadId is null ? null : $"thread:{threadId}", ip, now, ct);
+        return outcome;
+    }
+
     public const int TopicNameMaxLength = 40;
 
     /// <summary>Adds a community topic (no key: it is made from the English name) or changes one's names, order and visibility.</summary>

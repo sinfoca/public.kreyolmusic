@@ -1,3 +1,5 @@
+using KreyolMusic.Core.Content;
+
 namespace KreyolMusic.Core.Social;
 
 public interface ISocialStore
@@ -42,6 +44,18 @@ public interface ISocialStore
 
     /// <summary>The fan's votes and the polls they wrote, as JSON, for their data download.</summary>
     Task<string> ExportPollsAsync(Guid memberId, CancellationToken ct = default);
+
+    /// <summary>Other active threads: the same topic first, then the same culture, then the latest activity.</summary>
+    Task<IReadOnlyList<CommunityThread>> RelatedThreadsAsync(long threadId, int limit, CancellationToken ct = default);
+
+    /// <summary>A song for a thread: by an artist it names, else from its culture, else any. Null when none can be played.</summary>
+    Task<TrackHit?> RelatedSongAsync(long threadId, CancellationToken ct = default);
+
+    /// <summary>An article for a thread: about an artist it names, else the closest one that fits its topic.</summary>
+    Task<ArticleSummary?> RelatedArticleAsync(long threadId, string lang, CancellationToken ct = default);
+
+    /// <summary>The thread pinned as the question of the week, or null. Admins pin it (IAdminStore.SetWeeklyQuestionAsync).</summary>
+    Task<CommunityThread?> GetWeeklyQuestionAsync(CancellationToken ct = default);
 
     Task<IReadOnlyList<ModerationItem>> ListForModerationAsync(string status, int limit, CancellationToken ct = default);
 

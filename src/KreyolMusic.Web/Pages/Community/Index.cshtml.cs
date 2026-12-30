@@ -30,6 +30,8 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
     public IReadOnlyDictionary<string, string> TopicNames { get; private set; } = new Dictionary<string, string>();
     /// <summary>The polls of the listed threads, by thread id.</summary>
     public IReadOnlyDictionary<long, Poll> Polls { get; private set; } = new Dictionary<long, Poll>();
+    /// <summary>The pinned question of the week: on the first page of the unfiltered list only.</summary>
+    public CommunityThread? Question { get; private set; }
     public Member? Me { get; private set; }
     public bool HasMore { get; private set; }
     public string? Error { get; private set; }
@@ -83,7 +85,10 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
         var rows = await store.ListThreadsAsync(Me?.MemberId, CultureFilter, TopicFilter, PageSize + 1, (PageNumber - 1) * PageSize, ct);
         HasMore = rows.Count > PageSize;
         Threads = rows.Take(PageSize).ToList();
-        Polls = await store.GetPollsAsync(Threads.Select(t => t.ThreadId).ToList(), Me?.MemberId, ct);
+        if (PageNumber == 1 && TopicFilter is null && CultureFilter is null) Question = await store.GetWeeklyQuestionAsync(ct);
+        // It stands at the top, so the list doesn't show it again.
+        if (Question is { } q) Threads = Threads.Where(t => t.ThreadId != q.ThreadId).ToList();
+        Polls = await store.GetPollsAsync(Threads.Select(t => t.ThreadId).Append(Question?.ThreadId ?? 0).ToList(), Me?.MemberId, ct);
         var about = string.Join(" · ", new[] { TopicFilter is null ? null : TopicNames[TopicFilter],
             Sites.FirstOrDefault(s => s.SiteId == CultureFilter)?.Name }.OfType<string>());
         var meta = new PageMeta

@@ -2508,4 +2508,22 @@
   <data name="social.signinOnPost" xml:space="preserve">
     <value>投稿するときにログインします。書いた内容は保存されます。</value>
   </data>
+  <data name="question.title" xml:space="preserve">
+    <value>今週の質問</value>
+  </data>
+  <data name="question.answer" xml:space="preserve">
+    <value>答える</value>
+  </data>
+  <data name="question.radio" xml:space="preserve">
+    <value>すてきな回答はラジオで紹介します。</value>
+  </data>
+  <data name="next.title" xml:space="preserve">
+    <value>次に読む</value>
+  </data>
+  <data name="next.song" xml:space="preserve">
+    <value>曲を聴く</value>
+  </data>
+  <data name="next.article" xml:space="preserve">
+    <value>記事を読む</value>
+  </data>
 </root>

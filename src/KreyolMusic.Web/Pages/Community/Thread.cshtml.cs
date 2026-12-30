@@ -1,13 +1,16 @@
+using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Core.Social;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace KreyolMusic.Web.Pages.Community;
 
 /// <summary>/{lang}/community/{id}/{slug}: one thread with its poll, reactions and replies.
 /// Inactive threads are shown only to their author and to moderators.</summary>
-public sealed class ThreadModel(SocialService social, CurrentFan current, SocialBlockLoader loader, ISocialStore store) : SitePageModel
+public sealed class ThreadModel(SocialService social, CurrentFan current, SocialBlockLoader loader, ISocialStore store,
+    SiteRegistry sites, IMemoryCache cache) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
@@ -24,6 +27,16 @@ public sealed class ThreadModel(SocialService social, CurrentFan current, Social
 
     /// <summary>Saving the poll takes the thread down until it is approved again.</summary>
     public bool PollNeedsReview { get; private set; }
+
+    /// <summary>This thread is the pinned question of the week.</summary>
+    public bool IsWeeklyQuestion { get; private set; }
+
+    /// <summary>What to read next: more threads, a song and an article. Only under threads everyone can see.</summary>
+    public IReadOnlyList<CommunityThread> NextThreads { get; private set; } = [];
+    public TrackHit? NextSong { get; private set; }
+    public ArticleSummary? NextArticle { get; private set; }
+    public IReadOnlyList<Site> Sites { get; private set; } = [];
+    public IReadOnlyDictionary<string, string> TopicNames { get; private set; } = new Dictionary<string, string>();
     public string Path { get; private set; } = "";
     public string ShareUrl { get; private set; } = "";
 
@@ -67,14 +80,28 @@ public sealed class ThreadModel(SocialService social, CurrentFan current, Social
         var slug = Core.Routing.Slug.From(thread.Title, "thread");
         Path = SiteUrls.Thread(Lang, thread.ThreadId, slug);
         ShareUrl = HttpContext.Origin() + Path;
-        if (thread.TopicKey is not null)
-            Topic = (await store.ListTopicsAsync(ct)).FirstOrDefault(t => t.Key == thread.TopicKey);
+        var topics = await store.ListTopicsAsync(ct);
+        Topic = topics.FirstOrDefault(t => t.Key == thread.TopicKey);
+        TopicNames = topics.ToDictionary(t => t.Key, t => t.Name(Lang));
         Poll = (await store.GetPollsAsync([thread.ThreadId], me?.MemberId, ct)).GetValueOrDefault(thread.ThreadId);
         Social = await loader.LoadAsync(Lang, TargetType.Thread, thread.ThreadId, Path, "community.replies.title",
             HttpMethods.IsGet(Request.Method) ? TempData[SocialBlock.FlashKey] as string : null, ct);
         CanEditPoll = Social.Viewer == ViewerState.CanPost && (me!.CanModerate || me.MemberId == thread.MemberId)
             && Poll is not { Votes: > 0 };
         PollNeedsReview = thread.IsActive && me is { CanModerate: false };
+
+        if (thread.IsActive)
+        {
+            IsWeeklyQuestion = (await store.GetWeeklyQuestionAsync(ct))?.ThreadId == thread.ThreadId;
+            Sites = await sites.AllAsync(ct);
+            NextThreads = await store.RelatedThreadsAsync(thread.ThreadId, 3, ct);
+            // Matching goes through the whole catalog, and its answer rarely changes.
+            (NextSong, NextArticle) = await cache.GetOrCreateAsync(("thread-next", thread.ThreadId, Lang), async e =>
+            {
+                e.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(10);
+                return (await store.RelatedSongAsync(thread.ThreadId, ct), await store.RelatedArticleAsync(thread.ThreadId, Lang, ct));
+            });
+        }
 
         var text = thread.Body.Length > 160 ? thread.Body[..157].TrimEnd() + "…" : thread.Body;
         var picture = thread.IsActive ? ThreadPicture.For(thread, Poll, Topic) : null;
