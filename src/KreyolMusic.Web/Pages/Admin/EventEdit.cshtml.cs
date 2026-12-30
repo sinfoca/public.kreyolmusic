@@ -23,6 +23,11 @@ public sealed class EventEditModel(CurrentAdmin current, IAdminStore store, Admi
     [BindProperty] public int SiteId { get; set; }
     [BindProperty] public string Kind { get; set; } = EventKinds.Concert;
     [BindProperty] public int? ShowId { get; set; }
+    [BindProperty] public bool IsOnline { get; set; }
+    [BindProperty] public string? Venue { get; set; }
+    [BindProperty] public string? Address { get; set; }
+    [BindProperty] public string? City { get; set; }
+    [BindProperty] public string? CountryCode { get; set; }
     [BindProperty] public DateOnly? Start { get; set; }
     [BindProperty] public DateOnly? End { get; set; }
     [BindProperty] public DateOnly? HeroDate { get; set; }
@@ -62,6 +67,8 @@ public sealed class EventEditModel(CurrentAdmin current, IAdminStore store, Admi
                 ActionText = e.ActionText;
             }
             SiteId = e.SiteId; Kind = EventKinds.IsValid(e.Kind) ? e.Kind : EventKinds.Concert; ShowId = e.ShowId;
+            if (e.Place is { } p)
+                (IsOnline, Venue, Address, City, CountryCode) = (p.IsOnline, p.Venue, p.Address, p.City, p.CountryCode);
             Start = e.Start; End = e.End; HeroDate = e.HeroDate; ActionUrl = e.ActionUrl;
             XUrl = e.XUrl; InstagramUrl = e.InstagramUrl; FacebookUrl = e.FacebookUrl; TiktokUrl = e.TiktokUrl;
         }
@@ -84,8 +91,11 @@ public sealed class EventEditModel(CurrentAdmin current, IAdminStore store, Admi
             await Image.CopyToAsync(ms, ct);
             image = ms.ToArray();
         }
+        var place = EventPlace.From(IsOnline, Venue, Address, City, CountryCode);
         var form = new EventForm
         {
+            Place = place,
+            PlaceIncomplete = place is null && new[] { Venue, Address, City, CountryCode }.Any(s => !string.IsNullOrWhiteSpace(s)),
             SiteId = SiteId, Kind = Kind, ShowId = Kind == EventKinds.Show ? ShowId : null, Start = Start, End = End,
             HeroDate = HeroDate, Lang = Language, Title = EventTitle, Summary = Summary?.Trim(), Body = Body,
             ActionText = ActionText?.Trim(), ActionUrl = ActionUrl?.Trim(), XUrl = XUrl?.Trim(), InstagramUrl = InstagramUrl?.Trim(),

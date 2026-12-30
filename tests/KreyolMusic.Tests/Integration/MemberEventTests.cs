@@ -25,7 +25,7 @@ public sealed class MemberEventTests : IAsyncLifetime
     {
         ["Kind"] = "event", ["Title"] = title, ["SiteId"] = "1", ["Start"] = start, ["End"] = end,
         ["Summary"] = "An afternoon of rara bands.", ["Body"] = "Parc Jarry, 2 pm.\nFree.", ["ActionUrl"] = url,
-        ["ActionText"] = "RSVP",
+        ["ActionText"] = "RSVP", ["CountryCode"] = "CA", ["City"] = "Montréal", ["Venue"] = "Parc Jarry",
     };
 
     private static async Task<object?> Q(string sql) => await Fans.ScalarAsync(sql);
@@ -108,6 +108,12 @@ public sealed class MemberEventTests : IAsyncLifetime
         Assert.Contains("Choose a date from today up to two years ahead", await Try(Form(start: "2026-12-01")));
         Assert.Contains("Choose a date from today up to two years ahead", await Try(Form(start: "2030-01-01")));
         Assert.Contains("The end date must be after the start", await Try(Form(end: "2027-03-01")));
+        foreach (var missing in new[] { "City", "CountryCode" })
+        {
+            var f = Form();
+            f[missing] = missing == "City" ? " " : "XX";
+            Assert.Contains("Choose the country and the city", await Try(f));
+        }
         Assert.Contains("Check the link", await Try(Form(url: "javascript:alert(1)")));
         Assert.Contains("Add the event", await Try(Form(title: " ")));
         Assert.Contains("The image must be a JPEG", await (await _fan.SubmitMultipartAsync("/en/account/events/edit", Form(),

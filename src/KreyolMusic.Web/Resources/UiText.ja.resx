@@ -2217,6 +2217,84 @@
   <data name="market.hoursExample" xml:space="preserve">
     <value>土曜日 8:00〜14:00</value>
   </data>
+  <data name="events.where" xml:space="preserve">
+    <value>場所</value>
+  </data>
+  <data name="events.online" xml:space="preserve">
+    <value>オンラインイベント</value>
+  </data>
+  <data name="events.directions" xml:space="preserve">
+    <value>道順</value>
+  </data>
+  <data name="myEvents.online" xml:space="preserve">
+    <value>オンラインで開催します</value>
+  </data>
+  <data name="myEvents.venue" xml:space="preserve">
+    <value>会場（任意）</value>
+  </data>
+  <data name="myEvents.address" xml:space="preserve">
+    <value>住所（任意）</value>
+  </data>
+  <data name="myEvents.addressHint" xml:space="preserve">
+    <value>正確な住所があると、Googleでもイベントが見つけやすくなります。</value>
+  </data>
+  <data name="myEvents.bad.place" xml:space="preserve">
+    <value>国と都市を選ぶか、「オンラインで開催します」にチェックを入れてください。</value>
+  </data>
+  <data name="going.button" xml:space="preserve">
+    <value>参加します</value>
+  </data>
+  <data name="going.yes" xml:space="preserve">
+    <value>参加予定です</value>
+  </data>
+  <data name="going.cancel" xml:space="preserve">
+    <value>参加をやめる場合はクリック</value>
+  </data>
+  <data name="going.remind" xml:space="preserve">
+    <value>前日にメールで知らせる</value>
+  </data>
+  <data name="going.one" xml:space="preserve">
+    <value>1人のファンが参加予定</value>
+  </data>
+  <data name="going.many" xml:space="preserve">
+    <value>{0}人のファンが参加予定</value>
+  </data>
+  <data name="going.reminderOn" xml:space="preserve">
+    <value>前日にメールでお知らせします。</value>
+  </data>
+  <data name="going.reminderOff" xml:space="preserve">
+    <value>メールのお知らせはありません。</value>
+  </data>
+  <data name="going.reminderStart" xml:space="preserve">
+    <value>前日にメールで知らせる</value>
+  </data>
+  <data name="going.reminderStop" xml:space="preserve">
+    <value>お知らせを止める</value>
+  </data>
+  <data name="going.failed" xml:space="preserve">
+    <value>先にファンプロフィールを完成させてください。完成している場合、このイベントは終了しています。</value>
+  </data>
+  <data name="account.going" xml:space="preserve">
+    <value>参加予定のイベント</value>
+  </data>
+  <data name="account.goingNone" xml:space="preserve">
+    <value>まだありません。</value>
+  </data>
+  <data name="account.findEvents" xml:space="preserve">
+    <value>イベントを探す</value>
+  </data>
+  <data name="reminder.subject" xml:space="preserve">
+    <value>明日：{0}</value>
+  </data>
+  <data name="reminder.intro" xml:space="preserve">
+    <value>明日参加予定のイベントのお知らせです：</value>
+  </data>
+  <data name="reminder.open" xml:space="preserve">
+    <value>イベントを見る</value>
+  </data>
+  <data name="reminder.why" xml:space="preserve">
+    <value>Kreyol Musicでお知らせを希望されたため、このメールをお送りしています。イベントのページで停止できます。</value>
+  </data>
   <data name="playlists.title" xml:space="preserve">
     <value>プレイリスト</value>
   </data>

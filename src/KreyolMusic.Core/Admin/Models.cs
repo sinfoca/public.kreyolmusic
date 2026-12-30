@@ -202,7 +202,10 @@ public sealed record ShowOption(int ShowId, int SiteId, string Title);
 public sealed record AdminEventDraft(long EventId, int SiteId, string Kind, int? ShowId, string State, DateOnly? Start,
     DateOnly? End, DateOnly? HeroDate, string? MediaUrl, string? ActionUrl, string? XUrl, string? InstagramUrl,
     string? FacebookUrl, string? TiktokUrl, string? AuthorName, DateTimeOffset? CreatedAt, string? Lang, string? Title,
-    string? Summary, string? Body, string? ActionText, string? OriginalLang, IReadOnlyList<string> Langs);
+    string? Summary, string? Body, string? ActionText, string? OriginalLang, IReadOnlyList<string> Langs)
+{
+    public Content.EventPlace? Place { get; init; }
+}
 
 /// <summary>What the event editor saves. Action: publish, review, offline or keep (see ArticleActions).</summary>
 public sealed record EventForm
@@ -210,6 +213,10 @@ public sealed record EventForm
     public int SiteId { get; init; }
     public string Kind { get; init; } = EventKinds.Concert;
     public int? ShowId { get; init; }
+
+    /// <summary>Optional here, unlike in the fan's form. PlaceIncomplete: something was typed, but not both a city and a country.</summary>
+    public Content.EventPlace? Place { get; init; }
+    public bool PlaceIncomplete { get; init; }
     public DateOnly? Start { get; init; }
     public DateOnly? End { get; init; }
     public DateOnly? HeroDate { get; init; }

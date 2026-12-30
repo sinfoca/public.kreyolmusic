@@ -49,6 +49,22 @@
             </ul>
         }
     </section>
+    <section class="following-list">
+        <h2>@Model.T("account.going")</h2>
+        @if (Model.Going.Count == 0)
+        {
+            <p class="muted">@Model.T("account.goingNone") <a href="@SiteUrls.Events(Model.Lang)">@Model.T("account.findEvents")</a></p>
+        }
+        else
+        {
+            <ul class="going-list">
+                @foreach (var e in Model.Going)
+                {
+                    <li><a href="@SiteUrls.Event(Model.Lang, e.EventId, Slug.From(e.Title, "event"))">@e.Title</a> <span class="muted">@EventDates.Format(e.Start, e.End, Model.Lang)</span></li>
+                }
+            </ul>
+        }
+    </section>
     <section class="privacy-links">
         <h2>@Model.T("account.privacy")</h2>
         <p><a href="@SiteUrls.AccountData(Model.Lang)">@Model.T("account.download")</a> · <a href="@SiteUrls.AccountDelete(Model.Lang)">@Model.T("account.delete")</a></p>

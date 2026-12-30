@@ -31,6 +31,8 @@ public interface IAdminStore
     Task<int> OfflineStaleEventsAsync(Guid actorId, DateOnly today, CancellationToken ct = default);
     Task<IReadOnlyList<ShowOption>> ShowOptionsAsync(CancellationToken ct = default);
     Task<AdminEventDraft?> EventAsync(long eventId, string? lang, CancellationToken ct = default);
+    /// <summary>Sets where an event takes place, or clears it when null. False when not allowed.</summary>
+    Task<bool> SaveEventPlaceAsync(Guid actorId, long eventId, Content.EventPlace? place, DateTimeOffset now, CancellationToken ct = default);
     Task<(long? EventId, AdminOutcome Outcome)> SaveEventAsync(Guid actorId, long? eventId, EventForm form, string? body,
         bool setMedia, string? mediaUrl, DateTimeOffset now, CancellationToken ct = default);
     Task<FanStats> FanStatsAsync(DateTimeOffset now, CancellationToken ct = default);

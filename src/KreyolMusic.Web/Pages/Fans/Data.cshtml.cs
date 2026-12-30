@@ -12,7 +12,7 @@ namespace KreyolMusic.Web.Pages.Fans;
 
 /// <summary>/{lang}/account/data: downloads everything the site keeps about the signed-in fan, as a JSON file.</summary>
 [Authorize]
-public sealed class DataModel(IFanStore store, IPlaylistStore playlists, TimeProvider time) : SitePageModel
+public sealed class DataModel(IFanStore store, IEventGoingStore going, IPlaylistStore playlists, TimeProvider time) : SitePageModel
 {
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -23,6 +23,8 @@ public sealed class DataModel(IFanStore store, IPlaylistStore playlists, TimePro
         await store.AuditAsync(new AuditEntry("member.export", member.MemberId, member.Email, HttpContext.ClientIp(),
             HttpContext.UserAgent()), time.GetUtcNow(), ct);
         var doc = JsonNode.Parse(json)!.AsObject();
+        doc["events_going"] = JsonSerializer.SerializeToNode((await going.MineAsync(member.MemberId, Lang, ct))
+            .Select(e => new { event_id = e.EventId, title = e.Title, date = e.Start, reminder = e.Remind, since = e.Since }));
         doc["playlists"] = JsonNode.Parse(await playlists.ExportAsync(member.MemberId, ct));
         var pretty = JsonSerializer.SerializeToUtf8Bytes(doc, new JsonSerializerOptions { WriteIndented = true });
         Response.Headers.CacheControl = "no-store";

@@ -1,0 +1,36 @@
+@* The country and city of an event, for the fan's form. city-pick.js turns the towns into a menu; event-form.js
+   hides the fields for an online event and asks for the country and city otherwise. *@
+@model (bool Online, string? Venue, string? Address, string? City, string? CountryCode, string Lang)
+@using KreyolMusic.Core.Market
+@{
+    var lang = Model.Lang;
+}
+<fieldset class="biz-group event-place">
+    <legend>@UiText.Get(lang, "events.where")</legend>
+    <label class="check"><input type="checkbox" id="online" name="IsOnline" value="true" checked="@Model.Online" /> <span>@UiText.Get(lang, "myEvents.online")</span></label>
+    <div id="place-fields">
+        <label for="country">@UiText.Get(lang, "market.country")</label>
+        <select id="country" name="CountryCode">
+            <option value="">—</option>
+            @foreach (var (code, name) in Countries.All(lang))
+            {
+                <option value="@code" selected="@(code == Model.CountryCode)">@name</option>
+            }
+        </select>
+        <label for="city">@UiText.Get(lang, "market.city")</label>
+        <input id="city" name="City" type="text" maxlength="80" value="@Model.City"
+               data-other="@UiText.Get(lang, "market.otherCity")" data-label="@UiText.Get(lang, "market.city")"
+               list="@(Countries.WithCities().Any(c => c.Code == Model.CountryCode) ? "cities-" + Model.CountryCode : null)" />
+        @foreach (var (code, cities) in Countries.WithCities())
+        {
+            <datalist id="cities-@code">
+                @foreach (var c in cities) { <option value="@c"></option> }
+            </datalist>
+        }
+        <label for="venue">@UiText.Get(lang, "myEvents.venue")</label>
+        <input id="venue" name="Venue" type="text" maxlength="@EventPlace.MaxVenue" value="@Model.Venue" />
+        <label for="address">@UiText.Get(lang, "myEvents.address")</label>
+        <input id="address" name="Address" type="text" maxlength="@EventPlace.MaxAddress" value="@Model.Address" />
+        <p class="hint">@UiText.Get(lang, "myEvents.addressHint")</p>
+    </div>
+</fieldset>

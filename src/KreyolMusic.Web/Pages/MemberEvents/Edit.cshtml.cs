@@ -12,12 +12,17 @@ namespace KreyolMusic.Web.Pages.MemberEvents;
 [RequestFormLimits(MultipartBodyLengthLimit = 6 * 1024 * 1024)]
 [RequestSizeLimit(6 * 1024 * 1024)]
 public sealed class EditModel(IMemberEventStore events, MemberEventService service, SiteRegistry sites, CurrentFan current,
-    TimeProvider time) : SitePageModel
+    IFanStore fans, TimeProvider time) : SitePageModel
 {
     [BindProperty] public string Kind { get; set; } = MemberEventRules.Event;
     [BindProperty] public int SiteId { get; set; }
     [BindProperty] public DateOnly? Start { get; set; }
     [BindProperty] public DateOnly? End { get; set; }
+    [BindProperty] public bool IsOnline { get; set; }
+    [BindProperty] public string? Venue { get; set; }
+    [BindProperty] public string? Address { get; set; }
+    [BindProperty] public string? City { get; set; }
+    [BindProperty] public string? CountryCode { get; set; }
     [BindProperty] public string? Title { get; set; }
     [BindProperty] public string? Summary { get; set; }
     [BindProperty] public string? Body { get; set; }
@@ -35,10 +40,20 @@ public sealed class EditModel(IMemberEventStore events, MemberEventService servi
     {
         if (await GuardAsync(id, ct) is { } stop) return stop;
         if (Existing is { } e)
+        {
             (Kind, SiteId, Start, End, Title, Summary, Body, ActionText, ActionUrl) =
                 (e.Kind == MemberEventRules.Cultural ? e.Kind : MemberEventRules.Event, e.SiteId, e.Start, e.End, e.Title, e.Summary,
                  e.Body, e.ActionText, e.ActionUrl);
-        else if (await current.GetAsync(ct) is { SiteId: { } home }) SiteId = home;
+            if (e.Place is { } p)
+                (IsOnline, Venue, Address, City, CountryCode) = (p.IsOnline, p.Venue, p.Address, p.City, p.CountryCode);
+        }
+        else if (await current.GetAsync(ct) is { } me)
+        {
+            // A new event starts with the fan's own culture and town.
+            SiteId = me.SiteId ?? 0;
+            var home = await fans.GetLocationAsync(me.MemberId, ct);
+            (City, CountryCode) = (home.City, home.CountryCode);
+        }
         return Page();
     }
 
@@ -58,7 +73,8 @@ public sealed class EditModel(IMemberEventStore events, MemberEventService servi
         var (_, outcome, field) = await service.SaveAsync(User.MemberId()!.Value, id, new MemberEventForm
         {
             SiteId = siteId, Kind = Kind, Start = Start, End = End, Lang = lang, Title = Title, Summary = Summary, Body = Body,
-            ActionText = ActionText, ActionUrl = ActionUrl, Image = image, RemoveImage = RemoveImage,
+            ActionText = ActionText, ActionUrl = ActionUrl,
+            Place = EventPlace.From(IsOnline, Venue, Address, City, CountryCode), Image = image, RemoveImage = RemoveImage,
         }, ct);
         switch (outcome)
         {

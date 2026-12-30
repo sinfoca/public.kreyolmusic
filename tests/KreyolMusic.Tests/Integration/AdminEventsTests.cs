@@ -72,6 +72,24 @@ public sealed class AdminEventsTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task The_place_is_optional_but_never_half_filled()
+    {
+        const string place = "select concat_ws('|', is_online, venue, city, country_code) from fans.event_place where event_id = 70";
+        var form = Form("keep");
+        form["City"] = "Montréal";
+        Assert.Contains("Choose the country and the city", await (await _owner.SubmitMultipartAsync("/admin/events/70", form)).Content.ReadAsStringAsync());
+        Assert.Null(await Q(place));
+
+        (form["CountryCode"], form["Venue"]) = ("CA", "Parc Jarry");
+        Assert.Equal("/admin/events/70", (await _owner.SubmitMultipartAsync("/admin/events/70", form)).Location());
+        Assert.Equal("f|Parc Jarry|Montréal|CA", await Q(place));
+        Assert.Contains("value=\"Parc Jarry\"", await _owner.GetStringAsync("/admin/events/70"));
+
+        await _owner.SubmitMultipartAsync("/admin/events/70", Form("keep"));
+        Assert.Null(await Q(place));
+    }
+
+    [DbFact]
     public async Task Translations_review_and_offline()
     {
         var fr = Form("keep", "Saison Makaya", "cultural");

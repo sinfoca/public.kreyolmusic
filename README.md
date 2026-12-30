@@ -56,6 +56,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
 | Events | `/{lang}/events`, culture: `/{siteId}/{lang}/events` |
 | Event | `/{lang}/events/{id}/{slug}` e.g. `/en/events/67/kilti-lakay-show` |
+| "I'm going" (form post) | `/{lang}/events/{id}/going` |
 | Community (fan threads) | `/{lang}/community`, by topic and culture: `?topic=food&culture=1`, thread: `/{lang}/community/{id}/{slug}` |
 | Moderation (admins only) | `/{lang}/moderation` |
 | Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
@@ -186,6 +187,16 @@ Read from `tevent` / `tevent_localized`. An event is public when `review_status 
 4. **More from history**: the other historical events, by next anniversary.
 
 Event links (`event_action_url`, social URLs) are shown only if they are http(s).
+
+**Place, "I'm going" and reminders** (`database/fans/024_event_place_going.sql`; run it before deploying the site version that uses it):
+
+- A fan's event needs a country and a city, or "online"; the venue and street address are optional. Admins can add a
+  place to any event. It is kept in `fans.event_place`, not in the shared `tevent` table. Only events with a place get
+  the `Event` JSON-LD, because Google requires a location.
+- Signed-in fans say "I'm going" on upcoming events (`fans.event_going`). The page shows how many are going, never who.
+- Fans who tick the box get one email the day before, between 9 am and 9 pm in their profile's time zone (Eastern time
+  without one). `EventReminderWorker` looks for due reminders every 15 minutes, so App Service needs **Always on**.
+  Set `Reminders__Enabled=false` to turn it off; it is off in Development.
 
 ## Comments, reactions and the community page
 

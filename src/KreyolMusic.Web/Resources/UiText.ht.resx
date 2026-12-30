@@ -2217,6 +2217,84 @@
   <data name="market.hoursExample" xml:space="preserve">
     <value>Samdi, 8è dimaten rive 2zè apremidi</value>
   </data>
+  <data name="events.where" xml:space="preserve">
+    <value>Ki kote</value>
+  </data>
+  <data name="events.online" xml:space="preserve">
+    <value>Evènman sou entènèt</value>
+  </data>
+  <data name="events.directions" xml:space="preserve">
+    <value>Direksyon</value>
+  </data>
+  <data name="myEvents.online" xml:space="preserve">
+    <value>Evènman sa a ap fèt sou entènèt</value>
+  </data>
+  <data name="myEvents.venue" xml:space="preserve">
+    <value>Sal oswa kote (si ou vle)</value>
+  </data>
+  <data name="myEvents.address" xml:space="preserve">
+    <value>Adrès (si ou vle)</value>
+  </data>
+  <data name="myEvents.addressHint" xml:space="preserve">
+    <value>Ak yon adrès konplè, li pi fasil pou moun jwenn evènman ou an, sou Google tou.</value>
+  </data>
+  <data name="myEvents.bad.place" xml:space="preserve">
+    <value>Chwazi peyi a ak vil la, oswa koche « Evènman sa a ap fèt sou entènèt ».</value>
+  </data>
+  <data name="going.button" xml:space="preserve">
+    <value>M ap ale</value>
+  </data>
+  <data name="going.yes" xml:space="preserve">
+    <value>W ap ale</value>
+  </data>
+  <data name="going.cancel" xml:space="preserve">
+    <value>Klike si ou pa prale ankò</value>
+  </data>
+  <data name="going.remind" xml:space="preserve">
+    <value>Voye yon rapèl ban mwen pa imèl lavèy</value>
+  </data>
+  <data name="going.one" xml:space="preserve">
+    <value>1 fanatik ap ale</value>
+  </data>
+  <data name="going.many" xml:space="preserve">
+    <value>{0} fanatik ap ale</value>
+  </data>
+  <data name="going.reminderOn" xml:space="preserve">
+    <value>N ap ekri ou lavèy.</value>
+  </data>
+  <data name="going.reminderOff" xml:space="preserve">
+    <value>Pa gen rapèl pa imèl.</value>
+  </data>
+  <data name="going.reminderStart" xml:space="preserve">
+    <value>Ekri m lavèy</value>
+  </data>
+  <data name="going.reminderStop" xml:space="preserve">
+    <value>Sispann rapèl la</value>
+  </data>
+  <data name="going.failed" xml:space="preserve">
+    <value>Fini pwofil fanatik ou anvan. Si li fini deja, evènman sa a pase.</value>
+  </data>
+  <data name="account.going" xml:space="preserve">
+    <value>Evènman kote ou prale</value>
+  </data>
+  <data name="account.goingNone" xml:space="preserve">
+    <value>Poko genyen.</value>
+  </data>
+  <data name="account.findEvents" xml:space="preserve">
+    <value>Jwenn evènman</value>
+  </data>
+  <data name="reminder.subject" xml:space="preserve">
+    <value>Demen: {0}</value>
+  </data>
+  <data name="reminder.intro" xml:space="preserve">
+    <value>Yon ti rapèl pou evènman ou prale demen an:</value>
+  </data>
+  <data name="reminder.open" xml:space="preserve">
+    <value>Gade evènman an</value>
+  </data>
+  <data name="reminder.why" xml:space="preserve">
+    <value>Ou resevwa imèl sa a paske ou te mande yon rapèl sou Kreyol Music. Ou ka sispann li sou paj evènman an.</value>
+  </data>
   <data name="playlists.title" xml:space="preserve">
     <value>Lis mizik</value>
   </data>

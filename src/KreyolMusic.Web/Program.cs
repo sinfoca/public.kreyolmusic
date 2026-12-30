@@ -132,6 +132,11 @@ builder.Services.AddScoped<KreyolMusic.Core.Admin.CatalogAdminService>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.ProfileAdminService>();
 builder.Services.AddSingleton<KreyolMusic.Core.Fans.IMemberEventStore, KreyolMusic.Core.Fans.NpgsqlMemberEventStore>();
 builder.Services.AddScoped<KreyolMusic.Core.Fans.MemberEventService>();
+builder.Services.AddSingleton<IEventGoingStore, NpgsqlEventGoingStore>();
+builder.Services.AddScoped<EventReminders>();
+// Off in Development, where emails only go to the log: a reminder counted as sent there would never reach the fan.
+if (config.GetValue("Reminders:Enabled", !builder.Environment.IsDevelopment()))
+    builder.Services.AddHostedService<EventReminderWorker>();
 builder.Services.AddScoped<CurrentAdmin>();
 if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteSpace(config["Supabase:PublishableKey"]))
     builder.Services.AddHttpClient<KreyolMusic.Core.Admin.IPasswordAuth, SupabasePasswordAuth>(c =>

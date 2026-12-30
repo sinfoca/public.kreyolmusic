@@ -50,6 +50,8 @@ public sealed class NpgsqlEventRepository(NpgsqlDataSource db) : IEventRepositor
             rows.Add((r.GetString(12), r.GetString(13).Trim(), Str(r, 14), Str(r, 15), Str(r, 16), r.GetBoolean(17)));
         }
         if (head is null) return null;
+        await r.CloseAsync();
+        var places = await EventPlaces.ReadAsync(db, [eventId], ct);
 
         static int Find<T>(List<T> list, Predicate<T> match) => list.FindIndex(match);
         var oi = Find(rows, x => x.Original);
@@ -69,6 +71,7 @@ public sealed class NpgsqlEventRepository(NpgsqlDataSource db) : IEventRepositor
             OriginalLang = original.Lang,
             EnglishTitle = titles.GetValueOrDefault(Languages.Default),
             TitlesByLang = titles,
+            Place = places.GetValueOrDefault(eventId),
         };
     }
 
@@ -94,7 +97,7 @@ public sealed class NpgsqlEventRepository(NpgsqlDataSource db) : IEventRepositor
         return await ReadSummariesAsync(cmd, lang, ct);
     }
 
-    private static async Task<IReadOnlyList<EventSummary>> ReadSummariesAsync(NpgsqlCommand cmd, string lang,
+    private async Task<IReadOnlyList<EventSummary>> ReadSummariesAsync(NpgsqlCommand cmd, string lang,
         CancellationToken ct)
     {
         await using var r = await cmd.ExecuteReaderAsync(ct);
@@ -110,7 +113,9 @@ public sealed class NpgsqlEventRepository(NpgsqlDataSource db) : IEventRepositor
                 r.GetString(4),
                 EventSlugs.For(lang, title, Str(r, 10))));
         }
-        return list;
+        await r.CloseAsync();
+        var places = await EventPlaces.ReadAsync(db, list.Select(e => e.EventId), ct);
+        return places.Count == 0 ? list : list.ConvertAll(e => e with { Place = places.GetValueOrDefault(e.EventId) });
     }
 
     private static string? Str(NpgsqlDataReader r, int i) => r.IsDBNull(i) ? null : r.GetString(i);

@@ -1,5 +1,6 @@
 using Ganss.Xss;
 using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Fans;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Core.Social;
 using KreyolMusic.Web.Infrastructure;
@@ -14,7 +15,9 @@ public sealed class EventModel(
     SiteRegistry sites,
     HtmlSanitizer sanitizer,
     StorageOptions storage,
-    SocialBlockLoader socialLoader) : SitePageModel
+    SocialBlockLoader socialLoader,
+    IEventGoingStore goingStore,
+    TimeProvider time) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
@@ -24,6 +27,10 @@ public sealed class EventModel(
     public string? SafeSummary { get; private set; }
     public string SafeBody { get; private set; } = "";
     public bool IsFallback { get; private set; }
+    /// <summary>Null when the event is over or historical, and nobody can go any more.</summary>
+    public GoingState? Going { get; private set; }
+    public string? GoingFlash { get; private set; }
+    public string ShareUrl { get; private set; } = "";
     public SocialBlock Social { get; private set; } = null!;
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
@@ -49,6 +56,10 @@ public sealed class EventModel(
             SafeSummary = sanitizer.Sanitize(ev.SummaryHtml!);
 
         var originalPath = SiteUrls.Event(ev.OriginalLang, ev.EventId, ev.SlugFor(ev.OriginalLang));
+        ShareUrl = SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath);
+        if (!ev.IsHistorical && ev.LastDay >= DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime))
+            Going = await goingStore.GetStateAsync(User.MemberId(), ev.EventId, ct);
+        GoingFlash = TempData[GoingModel.FlashKey] as string;
         var meta = new PageMeta
         {
             Title = $"{ev.Title} | Kreyol Music",
@@ -59,6 +70,7 @@ public sealed class EventModel(
             ImageAlt = ev.Title,
             XDefaultPath = originalPath,
         };
+        meta.JsonLd = JsonLd.Event(ev, SiteUrls.Absolute(storage.SiteBaseUrl, meta.CanonicalPath), meta.ImageUrl, meta.Description);
         foreach (var l in Languages.All.Where(ev.HasLanguage))
             meta.Alternates[l] = SiteUrls.Event(l, ev.EventId, ev.SlugFor(l));
         Meta = meta;

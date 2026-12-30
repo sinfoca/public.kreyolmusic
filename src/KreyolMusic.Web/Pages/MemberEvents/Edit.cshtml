@@ -40,6 +40,8 @@
             </div>
         </div>
 
+        <partial name="_EventPlaceFields" model="(Model.IsOnline, Model.Venue, Model.Address, Model.City, Model.CountryCode, lang)" />
+
         <label for="summary">@Model.T("myEvents.summary")</label>
         <textarea id="summary" name="Summary" required maxlength="400" rows="3">@Model.Summary</textarea>
         <p class="hint">@Model.T("myEvents.summaryHint")</p>
@@ -70,3 +72,7 @@
         <button type="submit">@Model.T(e is null ? "myEvents.submit" : "myEvents.resubmit")</button>
     </form>
 </section>
+@section Scripts {
+    <script src="~/js/city-pick.js" asp-append-version="true" defer></script>
+    <script src="~/js/event-form.js" asp-append-version="true" defer></script>
+}

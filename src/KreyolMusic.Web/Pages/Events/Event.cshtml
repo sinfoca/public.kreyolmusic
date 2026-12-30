@@ -22,6 +22,48 @@
     <p class="byline event-date" lang="@Model.Lang">
         <time datetime="@e.StartsOn.ToString("yyyy-MM-dd")">@EventDates.Format(e.StartsOn, e.EndsOn, Model.Lang, longMonth: true)</time>
     </p>
+    @if (e.Place is { IsOnline: true })
+    {
+        <p class="event-where" lang="@Model.Lang">@Model.T("events.online")</p>
+    }
+    else if (e.Place is { } place)
+    {
+        <p class="event-where" lang="@Model.Lang">
+            @if (place.Venue is not null) { <strong>@place.Venue</strong> }
+            <span>@((place with { Venue = null }).FullLine(Model.Lang))</span>
+            <a href="@BusinessLinks.Target(KreyolMusic.Core.Market.BusinessField.Address, place.FullLine("en")!)" rel="noopener noreferrer" target="_blank">@Model.T("events.directions")</a>
+        </p>
+    }
+    <div class="event-actions" id="going" lang="@Model.Lang">
+        @if (Model.Going is { } going)
+        {
+            <form method="post" action="@SiteUrls.EventGoing(Model.Lang, e.EventId)" asp-antiforgery="true" class="going-form">
+                @if (going.Going)
+                {
+                    <button type="submit" name="isGoing" value="false" class="secondary follow-btn following" aria-pressed="true" title="@Model.T("going.cancel")">✓ @Model.T("going.yes")</button>
+                }
+                else
+                {
+                    <button type="submit" name="isGoing" value="true" class="follow-btn" aria-pressed="false">@Model.T("going.button")</button>
+                    <label class="check"><input type="checkbox" name="remind" value="true" /> <span>@Model.T("going.remind")</span></label>
+                }
+                @if (going.Count > 0)
+                {
+                    <span class="follow-count">@(going.Count == 1 ? Model.T("going.one") : Model.T("going.many", going.Count))</span>
+                }
+            </form>
+            @if (going.Going)
+            {
+                <form method="post" action="@SiteUrls.EventGoing(Model.Lang, e.EventId)" asp-antiforgery="true" class="going-form">
+                    <input type="hidden" name="isGoing" value="true" />
+                    <span>@Model.T(going.Remind ? "going.reminderOn" : "going.reminderOff")</span>
+                    <button type="submit" name="remind" value="@(going.Remind ? "false" : "true")" class="link">@Model.T(going.Remind ? "going.reminderStop" : "going.reminderStart")</button>
+                </form>
+            }
+        }
+        @if (Model.GoingFlash is not null) { <p class="notice" role="status">@Model.GoingFlash</p> }
+        <partial name="_Share" model="(Model.ShareUrl, e.Title, Model.Lang)" />
+    </div>
     @if (img is not null)
     {
         <img class="hero" src="@img" alt="" width="1200" height="675" fetchpriority="high" />
