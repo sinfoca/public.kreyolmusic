@@ -1,9 +1,8 @@
 -- What the home page hero shows today: articles and events whose hero dates fall on today's month and day.
 -- Run before deploying the site version that uses it. Safe to run twice. Undo: 009_hero_functions.down.sql.
 --
--- hero_date to hero_date_end is the period; an empty hero_date_end means one day. Articles and historical events come
--- back every year (the year of hero_date doesn't matter). Other events (a show, a party) show in their own year only,
--- so last year's show never looks like a new one. Nothing shows without a hero_date.
+-- hero_date to hero_date_end is the period; an empty hero_date_end means one day. Only month and day count: every article
+-- and every event comes back each year. Nothing shows without a hero_date.
 
 begin;
 
@@ -44,9 +43,7 @@ language sql stable security definer set search_path = '' as $$
     where e.review_status = 'published' and lower(e.event_status) in ('ac', 'published')
       and e.event_date_start is not null
       and e.hero_date is not null
-      and case when lower(e.object_category) = 'historical'
-               then public.fn_public_hero_in_season(e.hero_date, e.hero_date_end, p_today)
-               else p_today between e.hero_date and greatest(e.hero_date_end, e.hero_date) end
+      and public.fn_public_hero_in_season(e.hero_date, e.hero_date_end, p_today)
     union all
     select 'news'::text, n.news_id::bigint, n.site_id::smallint, n.news_media::text, n.news_media_content::text,
            t.nl_lang::text, t.nl_title::text, t.nl_short_description::text, en.nl_title::text,

@@ -140,7 +140,7 @@
                 <label>Hero start date <input type="date" name="HeroDate" value="@Model.HeroDate?.ToString("yyyy-MM-dd")" /></label>
                 <label>Hero end date <input type="date" name="HeroEnd" value="@Model.HeroEnd?.ToString("yyyy-MM-dd")" /></label>
             </div>
-            <p class="hint">Featured on the home page from the start date through the end date (Montréal time). Leave the end date empty for one day only. Historical events come back every year; others show in the year of their hero date only.</p>
+            <p class="hint">Featured on the home page from the start date through the end date (Montréal time). Leave the end date empty for one day only. Only the month and day count: the event comes back on these days every year.</p>
             <fieldset class="image-field">
                 <legend>Image</legend>
                 @if (Model.ImageUrl is { } img)

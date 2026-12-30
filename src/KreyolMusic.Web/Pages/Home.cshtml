@@ -17,7 +17,7 @@
     @if (Model.Slides.Count > 0) { <partial name="_HomeHero" model="(Model.Slides, lang, Model.Sites)" /> }
 
     <section class="home-today" aria-labelledby="h-today">
-        <h2 id="h-today">@Model.T("home.today") <time datetime="@Model.Today.ToString("yyyy-MM-dd")">@EventDates.DayMonth(Model.Today, lang)</time></h2>
+        <h2 id="h-today">@Model.T("home.today") <time datetime="@Model.Today.ToString("yyyy-MM-dd")">@EventDates.MonthAndDay(Model.Today.Month, Model.Today.Day, lang)</time></h2>
         @if (Model.Song is { } song)
         {
             var album = SiteUrls.Release(lang, song.Release.ReleaseId, song.Release.Slug, song.Number);
@@ -157,7 +157,7 @@
                     <a href="@SiteUrls.Event(lang, e.EventId, e.Slug)">
                         @if (MediaUrls.Resolve(Storage, e.ImagePath) is { } img) { <img src="@img" alt="" loading="lazy" width="72" height="72" /> }
                         <span>
-                            <span class="muted"><time datetime="@day.ToString("yyyy-MM-dd")">@EventDates.DayMonth(day, lang)</time> (@e.StartsOn.Year)</span>
+                            <span class="muted"><time datetime="@day.ToString("yyyy-MM-dd")">@EventDates.MonthAndDay(day.Month, day.Day, lang)</time> (@e.StartsOn.Year)</span>
                             <strong lang="@e.Lang">@e.Title</strong>
                         </span>
                     </a>

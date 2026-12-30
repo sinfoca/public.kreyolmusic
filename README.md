@@ -158,8 +158,8 @@ Run `database/fans/028_admin_moderators.sql` before deploying the site version t
 Up to six slides, chosen by `HeroMix` and never empty. `fn_public_hero_list` (`database/public/009_hero_functions.sql`, run it before
 deploying) returns today's events and articles in one union: those whose `hero_date` to `hero_date_end` holds today's month and day,
 in any year. An empty `hero_date_end` means one day. Both are set in the admin's article and event
-editors (`database/fans/034_admin_hero_end.sql`, run it before deploying). Articles and historical events come back every year; shows and other events
-only in the year of their hero date. Without a hero date nothing shows. "Today" is Montréal's day.
+editors (`database/fans/034_admin_hero_end.sql`, run it before deploying). Articles and events come back every year;
+a show of an earlier year then says "On this day" with its date. Without a hero date nothing shows. "Today" is Montréal's day.
 
 - A day with many articles shows different ones every hour, from different sections and cultures. Breaking articles go first.
 - An event that is on, but outside its hero dates, is left to "This week" below.

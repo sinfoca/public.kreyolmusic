@@ -160,7 +160,7 @@ public sealed class HomePageTests : IAsyncLifetime
     }
 
     [DbFact]
-    public async Task Shows_do_not_come_back_every_year_but_history_does()
+    public async Task Every_event_comes_back_each_year_on_its_hero_dates()
     {
         await RunAsync("""
             update public.tevent set hero_date = '2026-12-10', hero_date_end = '2026-12-12', object_category = 'show' where event_id = 65;
@@ -168,7 +168,18 @@ public sealed class HomePageTests : IAsyncLifetime
             """);
         var hero = _factory.Services.GetRequiredService<IHeroRepository>();
         Assert.Contains((await hero.GetTodayAsync("en", new(2026, 12, 12))).Events, e => e.EventId == 65);
-        Assert.DoesNotContain((await hero.GetTodayAsync("en", new(2027, 12, 12))).Events, e => e.EventId == 65);
+        Assert.Contains((await hero.GetTodayAsync("en", new(2027, 12, 12))).Events, e => e.EventId == 65);
+        Assert.DoesNotContain((await hero.GetTodayAsync("en", new(2027, 12, 13))).Events, e => e.EventId == 65);
+        // Last year's show says when it was, and isn't called today's.
+        _factory.Time.SetUtcNow(new DateTimeOffset(2027, 12, 12, 17, 0, 0, TimeSpan.Zero));
+        var html = await _factory.Browser().GetStringAsync("/en");
+        var slider = html[html.IndexOf("class=\"hero-slider\"", StringComparison.Ordinal)..html.IndexOf("class=\"home-today\"", StringComparison.Ordinal)];
+        Assert.Contains("On this day", slider);
+        Assert.Contains("9 December, 2026", slider);
+        // Over New Year.
+        await RunAsync("update public.tevent set hero_date = '2026-12-30', hero_date_end = '2027-01-02' where event_id = 65");
+        Assert.Contains((await hero.GetTodayAsync("en", new(2029, 1, 1))).Events, e => e.EventId == 65);
+        Assert.DoesNotContain((await hero.GetTodayAsync("en", new(2029, 1, 3))).Events, e => e.EventId == 65);
         // Pending articles stay out.
         Assert.Empty((await hero.GetTodayAsync("en", new(2026, 12, 11))).Articles);
         // History comes back every year, but nothing shows without a hero date.
