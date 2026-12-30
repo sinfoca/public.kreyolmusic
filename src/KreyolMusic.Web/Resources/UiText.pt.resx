@@ -1049,6 +1049,12 @@
     <value>A cultura crioula em movimento.</value>
     <comment>Creole culture in motion.</comment>
   </data>
+  <data name="footer.explore" xml:space="preserve">
+    <value>Explorar</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>Fale conosco</value>
+  </data>
   <data name="home.featured" xml:space="preserve">
     <value>História em destaque</value>
     <comment>Featured Story</comment>

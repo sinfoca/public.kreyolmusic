@@ -1049,6 +1049,12 @@
     <value>Kilti kreyòl la ap bouje.</value>
     <comment>Creole culture in motion.</comment>
   </data>
+  <data name="footer.explore" xml:space="preserve">
+    <value>Eksplore</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>Kontakte nou</value>
+  </data>
   <data name="home.featured" xml:space="preserve">
     <value>Istwa an vedèt</value>
     <comment>Featured Story</comment>

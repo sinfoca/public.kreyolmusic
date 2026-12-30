@@ -1049,6 +1049,12 @@
     <value>流动的克里奥尔文化。</value>
     <comment>Creole culture in motion.</comment>
   </data>
+  <data name="footer.explore" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>联系我们</value>
+  </data>
   <data name="home.featured" xml:space="preserve">
     <value>精选故事</value>
     <comment>Featured Story</comment>

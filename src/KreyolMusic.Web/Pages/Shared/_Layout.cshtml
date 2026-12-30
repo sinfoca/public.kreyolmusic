@@ -1,5 +1,7 @@
 @inject StorageOptions Storage
 @inject SiteRegistry Sites
+@inject RadioOptions Radio
+@inject AboutOptions About
 @{
     var meta = ViewData[PageMeta.ViewDataKey] as PageMeta;
     var lang = Context.CurrentLang();
@@ -201,16 +203,98 @@
     </main>
     <footer class="site-footer">
         <div class="wrap">
-            <p><strong>KREYOL MUSIC</strong> · @T("footer.tagline")</p>
-            <p class="footer-links">
-                <a href="@SiteUrls.About(lang)">@T("nav.about")</a>
-                <a href="@SiteUrls.Radio(lang)">@T("nav.radio")</a>
-                <a href="@SiteUrls.Shows(lang)">@T("nav.shows")</a>
-                <a href="@SiteUrls.Contributors(lang)">@T("nav.contributors")</a>
-                <a href="@SiteUrls.Marketplace(lang)">@T("nav.marketplace")</a>
-                <a href="@SiteUrls.Search(lang)">@T("nav.search")</a>
-            </p>
-            <p>© @DateTime.UtcNow.Year Kreyol Music</p>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="footer-logo" href="@SiteUrls.Home(lang)">
+                        @if (logo is not null) { <img src="@logo" alt="" width="60" height="46" loading="lazy" /> }
+                        <strong>KREYOL MUSIC</strong>
+                    </a>
+                    <p class="footer-tagline">@T("footer.tagline")</p>
+                    <p>@T("about.lead")</p>
+                    <div class="social-icons" role="group" aria-label="@T("home.follow")">
+                        @foreach (var (name, url) in AboutContent.OfficialSocial)
+                        {
+                            <a class="social-@name.ToLowerInvariant()" href="@url" rel="noopener me" target="_blank" title="@name">
+                                <partial name="_SocialIcon" model="name" />
+                                <span class="visually-hidden">@name</span>
+                            </a>
+                        }
+                    </div>
+                </div>
+                <nav class="footer-col" aria-labelledby="footer-music">
+                    <h2 id="footer-music">@T("nav.music")</h2>
+                    <ul>
+                        <li><a href="@SiteUrls.Music(lang)">@T("music.all")</a></li>
+                        <li><a href="@SiteUrls.Artists(lang)">@T("nav.artists")</a></li>
+                        <li><a href="@SiteUrls.Playlists(lang)">@T("home.playlists")</a></li>
+                        <li><a href="@SiteUrls.Radio(lang)">@T("nav.radio")</a></li>
+                        <li><a href="@SiteUrls.Shows(lang)">@T("nav.shows")</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer-col" aria-labelledby="footer-explore">
+                    <h2 id="footer-explore">@T("footer.explore")</h2>
+                    <ul>
+                        <li><a href="@SiteUrls.NewsList(lang)">@T("nav.news")</a></li>
+                        <li><a href="@SiteUrls.Events(lang)">@T("nav.events")</a></li>
+                        <li><a href="@SiteUrls.Marketplace(lang)">@T("nav.marketplace")</a></li>
+                        <li><a href="@SiteUrls.Shop(lang)">@T("nav.store")</a></li>
+                        <li><a href="@SiteUrls.Search(lang)">@T("nav.search")</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer-col" aria-labelledby="footer-community">
+                    <h2 id="footer-community">@T("nav.community")</h2>
+                    <ul>
+                        <li><a href="@SiteUrls.Community(lang)">@T("home.involved.talk")</a></li>
+                        <li><a href="@SiteUrls.MyEventEdit(lang)">@T("home.involved.event")</a></li>
+                        <li><a href="@SiteUrls.StoreEdit(lang)">@T("market.open")</a></li>
+                        <li><a href="@SiteUrls.Contributors(lang)">@T("nav.contributors")</a></li>
+                        @if (signedIn)
+                        {
+                            <li><a href="@SiteUrls.Account(lang)">@T("nav.account")</a></li>
+                        }
+                        else
+                        {
+                            <li><a href="@SiteUrls.SignIn(lang)">@T("home.join")</a></li>
+                        }
+                    </ul>
+                </nav>
+                <div class="footer-col footer-contact">
+                    <h2>Kreyol Music</h2>
+                    <ul>
+                        <li><a href="@SiteUrls.About(lang)">@T("nav.about")</a></li>
+                        <li><a href="mailto:@About.ContactEmail">@T("footer.contact")</a></li>
+                    </ul>
+                    @if (Radio.AppleAppUrl is not null || Radio.GooglePlayUrl is not null)
+                    {
+                        <h2>@T("home.app")</h2>
+                        <div class="store-badges">
+                            @if (Radio.AppleAppUrl is not null) { <a href="@Radio.AppleAppUrl" rel="noopener" target="_blank"><small>@T("home.appleSmall")</small> App Store</a> }
+                            @if (Radio.GooglePlayUrl is not null) { <a href="@Radio.GooglePlayUrl" rel="noopener" target="_blank"><small>@T("home.googleSmall")</small> Google Play</a> }
+                        </div>
+                    }
+                </div>
+            </div>
+            @if (sites.Count > 0)
+            {
+                <nav class="footer-cultures" aria-labelledby="footer-cultures">
+                    <h2 id="footer-cultures">@T("nav.cultures")</h2>
+                    <ul>
+                        @foreach (var s in sites)
+                        {
+                            <li><a href="@SiteUrls.CultureHome(s.SiteId, lang)">@s.Name</a></li>
+                        }
+                    </ul>
+                </nav>
+            }
+            <div class="footer-bottom">
+                <p>© @DateTime.UtcNow.Year Kreyol Music</p>
+                <ul aria-label="@T("account.lang")">
+                    @foreach (var l in Languages.All)
+                    {
+                        <li><a href="@SwitchTo(l)" hreflang="@l" lang="@l" aria-current="@(l == lang ? "true" : null)">@Languages.NativeName(l)</a></li>
+                    }
+                </ul>
+            </div>
         </div>
     </footer>
 </body>
