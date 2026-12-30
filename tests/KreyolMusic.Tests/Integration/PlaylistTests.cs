@@ -183,8 +183,10 @@ public sealed class PlaylistTests : IAsyncLifetime
         Task<HttpResponseMessage> Set(string tab, string to) => mod.SubmitFormAsync("/en/moderation/playlists?review=" + tab,
             new() { ["id"] = "1", ["to"] = to }, "/en/moderation/playlists?handler=set&tab=" + tab);
 
-        await Set("new", "listed");
         var anon = _factory.Browser();
+        Assert.DoesNotContain(List, await Html(anon, "/en"));
+        await Set("new", "listed");
+        Assert.Contains(List, await Html(anon, "/en"));
         Assert.Contains(List, await Html(anon, "/en/playlists"));
         Assert.Contains(List, await Html(anon, "/en/music"));
         Assert.DoesNotContain("noindex", await Html(anon, List));

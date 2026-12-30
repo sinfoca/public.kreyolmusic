@@ -2093,4 +2093,13 @@
   <data name="translation.original" xml:space="preserve">
     <value>Read the original</value>
   </data>
+  <data name="music.all" xml:space="preserve">
+    <value>All music</value>
+  </data>
+  <data name="home.playlists" xml:space="preserve">
+    <value>Fan playlists</value>
+  </data>
+  <data name="home.playlistsInvite" xml:space="preserve">
+    <value>Pick your favorite songs, name your playlist and share it with friends.</value>
+  </data>
 </root>

@@ -127,6 +127,7 @@
     @if (cultureList.Count > 0) { <a href="#h-cultures">@Model.T("nav.cultures")</a> }
     <a href="#h-events">@Model.T("nav.events")</a>
     @if (Model.Releases.Count > 0) { <a href="#h-music">@Model.T("nav.music")</a> }
+    <a href="#h-playlists">@Model.T("home.playlists")</a>
     @if (Model.ArtistPage is { Items.Count: > 0 }) { <a href="#h-artists">@Model.T("nav.artists")</a> }
     @if (Model.Shows.Count > 0) { <a href="#h-shows">@Model.T("nav.shows")</a> }
     <a href="#h-business">@Model.T("market.title")</a>
@@ -221,6 +222,25 @@
         <partial name="~/Pages/Music/_ReleaseGrid.cshtml" model="(Model.Releases, lang)" />
     </section>
 }
+
+<section class="culture-block" aria-labelledby="h-playlists">
+    <div class="block-head">
+        <h2 id="h-playlists">@Model.T("home.playlists")</h2>
+        <a href="@SiteUrls.Playlists(lang)">@Model.T("culture.seeAll") →</a>
+    </div>
+    @if (Model.Playlists.Count > 0)
+    {
+        <partial name="~/Pages/Playlists/_PlaylistGrid.cshtml" model="(Model.Playlists, lang)" />
+        <p class="home-add"><a class="button secondary" href="@SiteUrls.PlaylistEdit(lang)">@Model.T("playlists.create") →</a></p>
+    }
+    else
+    {
+        <div class="culture-invite">
+            <p>@Model.T("home.playlistsInvite")</p>
+            <a class="button" href="@SiteUrls.PlaylistEdit(lang)">@Model.T("playlists.create")</a>
+        </div>
+    }
+</section>
 
 @if (Model.ArtistPage is { Items.Count: > 0 } ap)
 {
