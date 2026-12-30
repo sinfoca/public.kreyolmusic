@@ -685,30 +685,6 @@
     <value>Música, arte, histórias e comunidade em toda a diáspora haitiana e crioula.</value>
     <comment>Music, art, stories and community across the Haitian and Creole diaspora.</comment>
   </data>
-  <data name="about.sections" xml:space="preserve">
-    <value>Nesta página</value>
-    <comment>On this page</comment>
-  </data>
-  <data name="about.mission" xml:space="preserve">
-    <value>Nossa missão</value>
-    <comment>Our mission</comment>
-  </data>
-  <data name="about.team" xml:space="preserve">
-    <value>Nossa equipe</value>
-    <comment>Our team</comment>
-  </data>
-  <data name="about.labels" xml:space="preserve">
-    <value>Nossos selos</value>
-    <comment>Our labels</comment>
-  </data>
-  <data name="about.archive" xml:space="preserve">
-    <value>Produções ao vivo</value>
-    <comment>Live productions</comment>
-  </data>
-  <data name="about.contact" xml:space="preserve">
-    <value>Contato</value>
-    <comment>Get in touch</comment>
-  </data>
   <data name="about.missionTitle" xml:space="preserve">
     <value>A principal plataforma da cultura crioula</value>
     <comment>The leading Creole culture platform</comment>
@@ -718,12 +694,104 @@
     <comment>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</comment>
   </data>
   <data name="about.teamTitle" xml:space="preserve">
-    <value>Conheça nossa equipe</value>
-    <comment>Meet our team</comment>
+    <value>Nossa equipe</value>
+    <comment>Our Team</comment>
   </data>
   <data name="about.teamLead" xml:space="preserve">
-    <value>As pessoas que preservam, compartilham e amplificam nossa cultura.</value>
-    <comment>The people preserving, sharing and amplifying our culture.</comment>
+    <value>Na Kreyol Music, nossa equipe é unida por uma profunda paixão por celebrar e preservar nosso patrimônio cultural crioulo, amplificar as vozes de nossos artistas e conectar comunidades no mundo todo. Juntos, honramos nossas raízes e inspiramos as futuras gerações a levar adiante, com orgulho, nosso legado comum.</value>
+    <comment>At Kreyol Music, our team is united by a deep passion for celebrating and preserving our Creole cultural heritage, amplifying the voices of our artists, and connecting communities worldwide. Together, we honor our roots and inspire future generations to carry our shared legacy forward with pride.</comment>
+  </data>
+  <data name="about.team" xml:space="preserve">
+    <value>Nossa equipe</value>
+    <comment>Our Team</comment>
+  </data>
+  <data name="about.founder" xml:space="preserve">
+    <value>Nosso fundador</value>
+    <comment>Our founder</comment>
+  </data>
+  <data name="about.founderText1" xml:space="preserve">
+    <value>Jeff Wainwright tem mais de trinta anos na indústria da música: gravação e produção em estúdio, vídeo, edição musical, promoção de artistas e grupos e produção de shows.</value>
+    <comment>Jeff Wainwright has spent more than thirty years in the music industry: recording and studio production, video, publishing, promoting artists and groups, and producing live concerts.</comment>
+  </data>
+  <data name="about.founderText2" xml:space="preserve">
+    <value>Depois de se formar na Escola de Negócios da Florida International University, trabalhou para a Eastern Airlines e depois para a Baxter Export Corporation. Nesses anos, ajudou a desenvolver estações de rádio em Saint Thomas, Saint Croix, República Dominicana, Haiti e em todo o Caribe, e seu “record pool” levava a elas os últimos lançamentos americanos e internacionais.</value>
+    <comment>After graduating from the School of Business at Florida International University, he worked for Eastern Airlines and then for Baxter Export Corporation. During those years he helped develop radio stations in Saint Thomas, Saint Croix, the Dominican Republic, Haiti and across the Caribbean, and his record pool brought them the latest American and international releases.</comment>
+  </data>
+  <data name="about.founderText3" xml:space="preserve">
+    <value>Negociou o desenvolvimento de artistas com grandes selos franceses, americanos e japoneses, entre eles Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication e BMG.</value>
+    <comment>He negotiated the development of artists with major French, American and Japanese labels, including Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication and BMG.</comment>
+  </data>
+  <data name="about.mLabel" xml:space="preserve">
+    <value>Funda a {0}</value>
+    <comment>Founds {0}</comment>
+  </data>
+  <data name="about.mMaracas" xml:space="preserve">
+    <value>Maracas d’Or em Paris, pelo álbum do Skandal</value>
+    <comment>Maracas d’Or in Paris, for the Skandal album</comment>
+  </data>
+  <data name="about.mProducer" xml:space="preserve">
+    <value>Haitian Music Award de melhor produtor de música haitiana</value>
+    <comment>Haitian Music Award for best Haitian music producer</comment>
+  </data>
+  <data name="about.mMayor" xml:space="preserve">
+    <value>Certificado de reconhecimento do Gabinete do Prefeito, condado de Miami-Dade</value>
+    <comment>Certificate of Appreciation from the Office of the Mayor, Miami-Dade County</comment>
+  </data>
+  <data name="about.factFirst" xml:space="preserve">
+    <value>Primeiro selo fundado</value>
+    <comment>First label founded</comment>
+  </data>
+  <data name="about.factLabels" xml:space="preserve">
+    <value>Selos musicais</value>
+    <comment>Record labels</comment>
+  </data>
+  <data name="about.factShows" xml:space="preserve">
+    <value>Produções ao vivo</value>
+    <comment>Live productions</comment>
+  </data>
+  <data name="about.factArtists" xml:space="preserve">
+    <value>Artistas produzidos e promovidos</value>
+    <comment>Artists produced and promoted</comment>
+  </data>
+  <data name="about.showsLead" xml:space="preserve">
+    <value>Shows, noites dançantes e festivais que levaram nossa música a um público maior e reuniram artistas de todos os países onde se fala crioulo. Abra um ano para ver seus espetáculos.</value>
+    <comment>Concerts, dance nights and festivals that brought our music to a wider audience and brought together artists from every country where Creole is spoken. Open a year to see its shows.</comment>
+  </data>
+  <data name="about.photosTitle" xml:space="preserve">
+    <value>Do arquivo de fotos</value>
+    <comment>From the photo archive</comment>
+  </data>
+  <data name="about.showOne" xml:space="preserve">
+    <value>1 espetáculo</value>
+    <comment>1 show</comment>
+  </data>
+  <data name="about.showMany" xml:space="preserve">
+    <value>{0} espetáculos</value>
+    <comment>{0} shows</comment>
+  </data>
+  <data name="about.kind.concert" xml:space="preserve">
+    <value>Show</value>
+    <comment>Concert</comment>
+  </data>
+  <data name="about.kind.dance" xml:space="preserve">
+    <value>Noite dançante</value>
+    <comment>Dance night</comment>
+  </data>
+  <data name="about.kind.festival" xml:space="preserve">
+    <value>Festival</value>
+    <comment>Festival</comment>
+  </data>
+  <data name="about.kind.gala" xml:space="preserve">
+    <value>Gala</value>
+    <comment>Gala</comment>
+  </data>
+  <data name="about.kind.tv" xml:space="preserve">
+    <value>Programa de TV</value>
+    <comment>TV show</comment>
+  </data>
+  <data name="about.kind.tour" xml:space="preserve">
+    <value>Turnê</value>
+    <comment>Tour</comment>
   </data>
   <data name="about.labelsTitle" xml:space="preserve">
     <value>Construindo o som</value>
@@ -749,17 +817,9 @@
     <value>Onde a música ganhou vida</value>
     <comment>Where the music came alive</comment>
   </data>
-  <data name="about.archiveLead" xml:space="preserve">
-    <value>Ao longo dos anos, produzimos muitos espetáculos — noites musicais, shows e festivais — para levar nossa música a um público maior e reunir artistas de todos os países onde se fala crioulo. Aqui estão alguns momentos do arquivo.</value>
-    <comment>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</comment>
-  </data>
   <data name="about.archiveAll" xml:space="preserve">
     <value>Ver todas as {0} fotos</value>
     <comment>Show all {0} photos</comment>
-  </data>
-  <data name="about.stayConnected" xml:space="preserve">
-    <value>Fique conectado</value>
-    <comment>Stay connected</comment>
   </data>
   <data name="about.contactTitle" xml:space="preserve">
     <value>Vamos manter a cultura em movimento</value>

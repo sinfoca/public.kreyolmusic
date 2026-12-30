@@ -85,9 +85,11 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
   server's status page (`Radio:StatusUrl`), read by the app and cached for 15 seconds at
   `/api/radio/now-playing`. Pages are server-rendered, so leaving a page stops the sound; the pop-out
   player window keeps playing while the visitor browses. Radio shows are active `tshow` rows of type "Radio Show".
-- About: the team is every active artist with a staff role (in role order); the live-productions photo archive is
-  the published articles of news subcategory 31 (`About:ArchiveSubcategoryId`) that have an image, each photo
-  opening its article. The first 12 show, the rest behind "Show all". `/connect` and `/about` redirect (302).
+- About: the founder (`About:FounderArtistId`) has a section of their own; the team is every other active artist with a
+  staff role, in role order. The timeline combines the labels and awards in `AboutContent` with the 65 past shows in
+  `AboutShows`, grouped by year. The photo archive is the published articles of news subcategory 31
+  (`About:ArchiveSubcategoryId`) that have an image, each photo opening its article; `About:FeaturedPhotoIds` show
+  first and the rest sit behind "Show all". `/connect` and `/about` redirect (302).
 - Contributors: `tprofile` rows with role `contributor` or `admin` and a display name (as on the live site). Only the name, photo, bio and types are shown; a profile lists its published articles (`tnews.author_id`), and article bylines link to it.
 - Shows: active `tshow` rows (radio shows and podcasts). A show page lists its published `tshow_episode` rows
   (YouTube embed or audio player), its host (linked only when the profile is public) and its events

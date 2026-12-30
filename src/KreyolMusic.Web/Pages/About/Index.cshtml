@@ -3,60 +3,77 @@
 @inject StorageOptions Storage
 @{
     var lang = Model.Lang;
-    IReadOnlyList<GalleryPhoto> preview = Model.Archive.Photos.Take(Model.Options.ArchivePreview).ToList();
-    IReadOnlyList<GalleryPhoto> rest = Model.Archive.Photos.Skip(Model.Options.ArchivePreview).ToList();
+    var founderPhoto = MediaUrls.Resolve(Storage, Model.Founder?.ImagePath);
 }
 <article class="about-page">
-    <header class="about-hero">
-        <p class="eyebrow">@Model.T("about.eyebrow")</p>
-        <h1 class="page-title">@Model.T("about.heading")</h1>
-        <p class="lead">@Model.T("about.lead")</p>
-        <nav class="chips" aria-label="@Model.T("about.sections")">
-            <a href="#our-mission">@Model.T("about.mission")</a>
-            @if (Model.Team.Count > 0) { <a href="#our-team">@Model.T("about.team")</a> }
-            @if (Model.Labels.Count > 0) { <a href="#our-labels">@Model.T("about.labels")</a> }
-            @if (Model.Archive.Photos.Count > 0) { <a href="#live-productions">@Model.T("about.archive")</a> }
-            <a href="#contact-us">@Model.T("about.contact")</a>
-        </nav>
+    <header class="ab-hero ab-band">
+        <div class="ab-hero-text">
+            <p class="eyebrow">@Model.T("about.eyebrow")</p>
+            <h1>@Model.T("about.heading")</h1>
+            <p class="lead">@Model.T("about.lead")</p>
+        </div>
+        @if (Model.HeroPhoto is { } hero)
+        {
+            <figure class="ab-hero-photo">
+                <img src="@MediaUrls.Resolve(Storage, hero.ImagePath)" alt="@hero.Caption" width="1600" height="900" fetchpriority="high" />
+                <figcaption>@hero.Caption</figcaption>
+            </figure>
+        }
     </header>
 
-    <section id="our-mission" class="about-section">
-        <h2>@Model.T("about.missionTitle")</h2>
-        <p class="about-mission">@Model.T("about.missionText")</p>
+    <dl class="ab-facts ab-band">
+        <div><dt>@Model.T("about.factFirst")</dt><dd>@AboutContent.Labels.Min(l => l.From)</dd></div>
+        <div><dt>@Model.T("about.factLabels")</dt><dd>@AboutContent.Labels.Count</dd></div>
+        <div><dt>@Model.T("about.factShows")</dt><dd>@AboutShows.All.Count</dd></div>
+        <div><dt>@Model.T("about.factArtists")</dt><dd>@AboutContent.ProducedArtists.Count+</dd></div>
+    </dl>
+
+    <section id="our-mission" class="ab-section ab-mission">
+        <div>
+            <h2>@Model.T("about.missionTitle")</h2>
+            <p>@Model.T("about.missionText")</p>
+        </div>
+        @if (Model.MissionPhoto is { } mission)
+        {
+            <figure>
+                <img src="@MediaUrls.Resolve(Storage, mission.ImagePath)" alt="@mission.Caption" loading="lazy" width="1600" height="900" />
+                <figcaption>@mission.Caption</figcaption>
+            </figure>
+        }
     </section>
 
-    @if (Model.Team.Count > 0)
-    {
-        <section id="our-team" class="about-section">
-            <h2>@Model.T("about.teamTitle")</h2>
-            <p>@Model.T("about.teamLead")</p>
-            <ul class="team-grid">
-                @foreach (var m in Model.Team)
+    <section id="our-founder" class="ab-band ab-founder">
+        @if (founderPhoto is not null)
+        {
+            <img src="@founderPhoto" alt="@AboutContent.FounderName" loading="lazy" width="900" height="900" />
+        }
+        <div>
+            <p class="eyebrow">@(Model.Founder?.RoleTitle ?? Model.T("about.founder"))</p>
+            <h2>@AboutContent.FounderName</h2>
+            <p class="ab-founder-lead">@Model.T("about.founderText1")</p>
+            <p>@Model.T("about.founderText2")</p>
+            <p>@Model.T("about.founderText3")</p>
+            <ul class="ab-awards">
+                @foreach (var (year, key) in AboutContent.Awards)
                 {
-                    var img = MediaUrls.Resolve(Storage, m.ImagePath);
-                    <li>
-                        @if (img is not null) { <img src="@img" alt="" loading="lazy" width="200" height="200" /> }
-                        else { <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(m.Name)</span> }
-                        <span class="role">@m.RoleTitle</span>
-                        <strong>@m.Name</strong>
-                    </li>
+                    <li><strong>@year</strong> <span>@Model.T(key)</span></li>
                 }
             </ul>
-        </section>
-    }
+        </div>
+    </section>
 
     @if (Model.Labels.Count > 0)
     {
-        <section id="our-labels" class="about-section">
+        <section id="our-labels" class="ab-section">
             <h2>@Model.T("about.labelsTitle")</h2>
-            <p>@Model.T("about.labelsLead")</p>
-            <ul class="about-labels">
+            <p class="ab-intro">@Model.T("about.labelsLead")</p>
+            <ul class="ab-labels">
                 @foreach (var (label, from, to) in Model.Labels)
                 {
                     var logo = MediaUrls.Resolve(Storage, label.LogoPath);
                     <li>
                         <a href="@SiteUrls.Label(lang, label.LabelId, label.Slug)">
-                            @if (logo is not null) { <img src="@logo" alt="" loading="lazy" width="96" height="96" /> }
+                            @if (logo is not null) { <img src="@logo" alt="" loading="lazy" width="160" height="160" /> }
                             <strong>@label.Name</strong>
                             <span>@(to is null ? Model.T("about.founded", from) : $"{from} – {to}")</span>
                         </a>
@@ -66,10 +83,53 @@
         </section>
     }
 
-    <section id="our-artists" class="about-section">
+    <section id="live-productions" class="ab-section">
+        <h2>@Model.T("about.archiveTitle")</h2>
+        <p class="ab-intro">@Model.T("about.showsLead")</p>
+        <ol class="ab-years">
+            @foreach (var y in Model.Timeline)
+            {
+                <li>
+                    @if (y.Shows.Count == 0)
+                    {
+                        <div class="ab-year">
+                            <span class="ab-num">@y.Year</span>
+                            <span class="ab-sum">@foreach (var m in y.Milestones) { <b>@m</b> }</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <details>
+                            <summary class="ab-year">
+                                <span class="ab-num">@y.Year</span>
+                                <span class="ab-sum">
+                                    @foreach (var m in y.Milestones) { <b>@m</b> }
+                                    <span class="ab-who">@(y.Artists.Length > 0 ? y.Artists : y.Shows[0].Name)</span>
+                                </span>
+                                <span class="ab-count">@(y.Shows.Count == 1 ? Model.T("about.showOne") : Model.T("about.showMany", y.Shows.Count))</span>
+                            </summary>
+                            <ul class="ab-shows">
+                                @foreach (var s in y.Shows)
+                                {
+                                    var facts = new[] { Model.When(s), Model.T("about.kind." + s.Kind), s.Place }.Where(x => !string.IsNullOrEmpty(x));
+                                    <li>
+                                        <strong>@(s.Name ?? s.Artists)</strong>
+                                        @if (s.Name is not null && s.Artists.Length > 0) { <span>@s.Artists</span> }
+                                        <small>@string.Join(" · ", facts)</small>
+                                    </li>
+                                }
+                            </ul>
+                        </details>
+                    }
+                </li>
+            }
+        </ol>
+    </section>
+
+    <section id="our-artists" class="ab-band ab-artists">
         <h2>@Model.T("about.artistsTitle")</h2>
         <p>@Model.T("about.artistsLead")</p>
-        <ul class="name-cloud">
+        <ul>
             @foreach (var (name, url) in Model.Produced)
             {
                 <li>@if (url is not null) { <a href="@url">@name</a> } else { @name }</li>
@@ -77,24 +137,42 @@
         </ul>
     </section>
 
-    @if (Model.Archive.Photos.Count > 0)
+    @if (Model.Featured.Count > 0)
     {
-        <section id="live-productions" class="about-section">
-            <h2>@Model.T("about.archiveTitle")</h2>
-            <p>@Model.T("about.archiveLead")</p>
-            <partial name="_PhotoGrid" model="(preview, lang)" />
-            @if (rest.Count > 0)
+        <section id="photos" class="ab-section">
+            <h2>@Model.T("about.photosTitle")</h2>
+            <partial name="_PhotoGrid" model="(Model.Featured, lang)" />
+            @if (Model.MorePhotos.Count > 0)
             {
                 <details class="more-photos">
                     <summary>@Model.T("about.archiveAll", Model.Archive.Total)</summary>
-                    <partial name="_PhotoGrid" model="(rest, lang)" />
+                    <partial name="_PhotoGrid" model="(Model.MorePhotos, lang)" />
                 </details>
             }
         </section>
     }
 
-    <section id="contact-us" class="about-section about-contact">
-        <p class="eyebrow">@Model.T("about.stayConnected")</p>
+    @if (Model.Team.Count > 0)
+    {
+        <section id="our-team" class="ab-section">
+            <h2>@Model.T("about.teamTitle")</h2>
+            <p class="ab-intro">@Model.T("about.teamLead")</p>
+            <ul class="ab-team">
+                @foreach (var m in Model.Team)
+                {
+                    var img = MediaUrls.Resolve(Storage, m.ImagePath);
+                    <li>
+                        @if (img is not null) { <img src="@img" alt="" loading="lazy" width="600" height="600" /> }
+                        else { <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(m.Name)</span> }
+                        <strong>@m.Name</strong>
+                        <span class="role">@m.RoleTitle</span>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
+    <section id="contact-us" class="ab-band ab-contact">
         <h2>@Model.T("about.contactTitle")</h2>
         <p><a class="contact-email" href="mailto:@Model.Options.ContactEmail">@Model.Options.ContactEmail</a></p>
         <ul class="social-links" aria-label="@Model.T("about.findUs")">

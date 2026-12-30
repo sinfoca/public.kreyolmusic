@@ -1,4 +1,6 @@
 using System.Net;
+using System.Text.RegularExpressions;
+using KreyolMusic.Web.Infrastructure;
 using Npgsql;
 
 namespace KreyolMusic.Tests.Integration;
@@ -54,11 +56,12 @@ public sealed class AboutPageTests : IAsyncLifetime
         Assert.Contains("<link rel=\"canonical\" href=\"http://localhost:5162/en/about\" />", html);
         Assert.Contains("<link rel=\"alternate\" hreflang=\"fr\" href=\"http://localhost:5162/fr/about\" />", html);
         Assert.Contains("The leading Creole culture platform", html);
-        // Team in role order, from the staff roles.
-        var jeff = html.IndexOf("<strong>JEFF WAINWRIGHT</strong>", StringComparison.Ordinal);
-        var sego = html.IndexOf("<strong>Serge Morisseau (SÈGO)</strong>", StringComparison.Ordinal);
-        Assert.True(jeff > 0 && sego > jeff);
-        Assert.Contains("<span class=\"role\">Founder &amp; President</span>", html);
+        // The team comes from the staff roles.
+        Assert.Contains("<strong>Serge Morisseau (SÈGO)</strong>", html);
+        // The founder has a section of their own and isn't repeated in the team.
+        Assert.Contains("<p class=\"eyebrow\">Founder &amp; President</p>", html);
+        Assert.Contains("<h2>Jeff Wainwright</h2>", html);
+        Assert.DoesNotContain("JEFF WAINWRIGHT", html);
         // Labels link to their pages.
         Assert.Contains("href=\"/en/music/labels/1/kreyol-music\"", html);
         Assert.Contains("Founded 1999", html);
@@ -74,6 +77,30 @@ public sealed class AboutPageTests : IAsyncLifetime
         Assert.Contains("<a href=\"/en/artists/5/dug-g\">Dug G</a>", html);
         Assert.Contains("<li>Skandal</li>", html); // artist 30 has no public profile here
         Assert.Contains("<li>Jimmy Cliff</li>", html);
+    }
+
+    [DbFact]
+    public async Task Timeline_groups_past_shows_by_year_with_labels_and_awards()
+    {
+        Assert.Equal(65, AboutShows.All.Count);
+        var html = WebUtility.HtmlDecode(await Html("/en/about"));
+        Assert.Equal(1, Regex.Count(html, "<span class=\"ab-num\">2001</span>"));
+        Assert.Contains("<b>Founds Melodie Makers</b>", html);
+        Assert.Contains("<b>Maracas d’Or in Paris, for the Skandal album</b>", html);
+        Assert.Contains("15 shows", html); // 2001
+        Assert.Contains("1 show<", html);  // 1992
+        Assert.Contains("24 December · Dance night · Djumbala Night Club, Port-au-Prince, Haiti", html);
+        Assert.DoesNotContain("about.", html.Replace("/about", "")); // every label has a text
+    }
+
+    [DbTheory, InlineData("ht"), InlineData("es"), InlineData("pt"), InlineData("zh"), InlineData("ja")]
+    public async Task Every_language_has_its_own_text(string lang)
+    {
+        var html = WebUtility.HtmlDecode(await Html($"/{lang}/about"));
+        Assert.DoesNotContain("about.kind", html);
+        Assert.DoesNotContain("has spent more than thirty years", html);
+        Assert.DoesNotContain("Dance night", html);
+        if (lang == "ht") Assert.Contains("24 desanm · Sware dansan", html);
     }
 
     [DbFact]
@@ -95,7 +122,7 @@ public sealed class AboutPageTests : IAsyncLifetime
     {
         var html = await Html("/fr/about");
         Assert.Contains("La plateforme de référence de la culture créole", html);
-        Assert.Contains("<span class=\"role\">Fondateur et Président</span>", html);
+        Assert.Contains("<p class=\"eyebrow\">Fondateur et Président</p>", html);
         Assert.Contains("Fondé en 1999", html);
         Assert.Contains("href=\"/fr/news/1199/yainer-studio-2014\"", html);
     }
