@@ -1,0 +1,67 @@
+@page "/admin/moderators"
+@model KreyolMusic.Web.Pages.Admin.ModeratorsModel
+@using KreyolMusic.Core.Fans
+@using KreyolMusic.Web.Pages.Admin
+<h1>Moderators</h1>
+<p class="hint">Moderators are fans who help approve posts. They can approve or take down comments, community threads, businesses
+    and playlists on the site. They can't open this admin.</p>
+
+<section class="admin-moderators">
+    <h2>Add a moderator</h2>
+    <form method="get" action="/admin/moderators" class="admin-filters" role="search">
+        <label class="wide">Fan's name or email
+            <input type="search" name="q" value="@Model.Query" minlength="@ModeratorsModel.MinQueryLength" maxlength="100" required /></label>
+        <div class="actions"><button type="submit">Search</button>
+            @if (Model.Query is not null) { <a href="/admin/moderators">Clear</a> }</div>
+    </form>
+    @if (Model.Results is { Count: 0 })
+    {
+        <p class="admin-empty">No fan found for "@Model.Query". They need to sign in to the site once and finish joining first.</p>
+    }
+    else if (Model.Results is { } results)
+    {
+        <ul class="admin-items" aria-label="Fans found">
+            @foreach (var m in results)
+            {
+                <li class="admin-item moderator">
+                    <div>
+                        <p class="title"><strong>@m.DisplayName</strong> &lt;@m.Email&gt;</p>
+                        <p class="meta">Joined @m.CreatedAt.ToString("d MMM yyyy")</p>
+                    </div>
+                    @if (m.CanModerate) { <span class="state state-live">Already a moderator</span> }
+                    else
+                    {
+                        <form method="post" action="/admin/moderators" asp-antiforgery="true">
+                            <input type="hidden" name="memberId" value="@m.MemberId" />
+                            <input type="hidden" name="q" value="@Model.Query" />
+                            <button type="submit" name="moderator" value="true" aria-label="Make @m.DisplayName a moderator">Make moderator</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+        @if (Model.HasMore) { <p class="hint">Only the first @ModeratorsModel.MaxResults are shown. Type more of the name or email.</p> }
+    }
+</section>
+
+<section class="admin-moderators">
+    <h2>Current moderators (@Model.Moderators.Count)</h2>
+    @if (Model.Moderators.Count == 0) { <p class="admin-empty">No moderators yet.</p> }
+    <ul class="admin-items" aria-label="Current moderators">
+        @foreach (var m in Model.Moderators)
+        {
+            <li class="admin-item moderator">
+                <div>
+                    <p class="title"><strong>@(m.DisplayName ?? "No name yet")</strong> &lt;@m.Email&gt;
+                        @if (m.Status != MemberStatus.Active) { <span class="state state-offline">@(m.Status == MemberStatus.Suspended ? "Suspended" : "Not finished joining")</span> }</p>
+                    <p class="meta">Joined @m.CreatedAt.ToString("d MMM yyyy")@(m.LastLoginAt is { } last ? " · Last sign-in " + last.ToString("d MMM yyyy") : "")</p>
+                </div>
+                <form method="post" action="/admin/moderators" asp-antiforgery="true">
+                    <input type="hidden" name="memberId" value="@m.MemberId" />
+                    <input type="hidden" name="q" value="@Model.Query" />
+                    <button type="submit" name="moderator" value="false" class="secondary" aria-label="Remove @(m.DisplayName ?? m.Email) as a moderator">Remove</button>
+                </form>
+            </li>
+        }
+    </ul>
+</section>

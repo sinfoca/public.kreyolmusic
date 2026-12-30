@@ -176,7 +176,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             // After the seed: it looks up the food articles' subcategories.
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "026_related_question.sql")),
             "drop table if exists fans.translation, fans.translation_spend, fans.translation_setting cascade;",
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "027_translation.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "027_translation.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "028_admin_moderators.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);
