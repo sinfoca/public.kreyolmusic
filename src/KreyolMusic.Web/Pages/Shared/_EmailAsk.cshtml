@@ -1,0 +1,16 @@
+@model KreyolMusic.Web.Infrastructure.EmailAsk
+<form method="post" action="@SiteUrls.AccountEmails(Model.Lang)" asp-antiforgery="true" class="email-ask">
+    <input type="hidden" name="list" value="@Model.List" />
+    <input type="hidden" name="back" value="@Model.Back" />
+    <p>@Model.Question</p>
+    @if (Model.IsOn)
+    {
+        <p class="email-on">✓ @UiText.Get(Model.Lang, "emails.on")</p>
+        <button type="submit" name="on" value="false" class="secondary">@UiText.Get(Model.Lang, "emails.turnOff")</button>
+    }
+    else
+    {
+        <button type="submit" name="on" value="true">@UiText.Get(Model.Lang, "emails.turnOn")</button>
+    }
+    <p class="hint">@Model.SmallPrint</p>
+</form>

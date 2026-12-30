@@ -13,7 +13,7 @@ namespace KreyolMusic.Web.Pages.Fans;
 [RequestFormLimits(MultipartBodyLengthLimit = 2 * 1024 * 1024)]
 [RequestSizeLimit(2 * 1024 * 1024)]
 public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies cookies, SiteRegistry sites,
-    TimeProvider time) : SitePageModel
+    KreyolMusic.Core.Alerts.IAlertStore alerts, TimeProvider time) : SitePageModel
 {
     [BindProperty] public string? DisplayName { get; set; }
     [BindProperty] public string? PreferredLang { get; set; }
@@ -32,6 +32,9 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
     [BindProperty] public string? BillingAddress { get; set; }
     [BindProperty] public string? BillingEmail { get; set; }
     public bool IsBusiness => AccountKind == AccountType.Business;
+    /// <summary>Asked once, when joining, apart from the terms and never ticked in advance.</summary>
+    [BindProperty] public bool Weekly { get; set; }
+    public EmailAsk? WeeklyAsk { get; private set; }
     public Guid MemberId { get; private set; }
     public bool HasPhoto { get; private set; }
     /// <summary>True once the fan has accepted the terms, so the edit form doesn't ask again.</summary>
@@ -91,6 +94,8 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
 
         var lang = Languages.IsSupported(PreferredLang) ? PreferredLang! : Lang;
         await store.CompleteProfileAsync(member.MemberId, name!, lang, site?.SiteId, time.GetUtcNow(), ct);
+        if (Weekly && await WeeklyAskAsync(member, ct) is { } ask)
+            await alerts.SetPreferenceAsync(member.MemberId, ask.List, true, ask.Wording, SiteUrls.Join(Lang), HttpContext.ClientIp(), time.GetUtcNow(), ct);
         // Where they live is optional; anything not recognized is left out rather than refused.
         var country = StoreRules.CleanCountry(CountryCode);
         await store.SaveLocationAsync(member.MemberId, new MemberLocation(country, Regions.Clean(country, Region),
@@ -116,6 +121,10 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
         return Redirect(SiteUrls.SignIn(Lang));
     }
 
+    private async Task<EmailAsk?> WeeklyAskAsync(Member member, CancellationToken ct) =>
+        member.TermsAcceptedAt is null && await alerts.GetSettingsAsync(time.GetUtcNow(), ct) is { IsOpen: true } s
+            ? new EmailAsk(Lang, KreyolMusic.Core.Alerts.EmailList.Weekly, false, s.MailingAddress!, SiteUrls.Join(Lang)) : null;
+
     private static string? Clean(string? s, int max)
     {
         var t = s?.Trim();
@@ -126,6 +135,7 @@ public sealed class JoinModel(IFanStore store, FanAuthService auth, FanCookies c
     {
         MemberId = member.MemberId;
         HasPhoto = (await store.GetAvatarAsync(member.MemberId, ct))?.Image is not null;
+        WeeklyAsk = await WeeklyAskAsync(member, ct);
         Sites = await sites.AllAsync(ct);
         Meta = new PageMeta { Title = T("join.title") + " | Kreyol Music", CanonicalPath = SiteUrls.Join(Lang), NoIndex = true };
     }

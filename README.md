@@ -55,6 +55,8 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
 | Events | `/{lang}/events`, culture: `/{siteId}/{lang}/events` |
+| Follow a culture (form post) | `/{siteId}/{lang}/follow` |
+| Emails a fan gets | `/{lang}/account/emails`; unsubscribe: `/{lang}/email/stop/{key}/{alerts or weekly}` |
 | Event | `/{lang}/events/{id}/{slug}` e.g. `/en/events/67/kilti-lakay-show` |
 | "I'm going" (form post) | `/{lang}/events/{id}/going` |
 | Community (fan threads) | `/{lang}/community`, by topic and culture: `?topic=food&culture=1`, thread: `/{lang}/community/{id}/{slug}` |
@@ -144,6 +146,27 @@ A moderator is a fan account whose `fans.member.role` is `moderator`. They appro
 businesses and playlists on the site, and can't open the admin. Owners search for a fan by name or email and add or
 remove moderators at `/admin/moderators`; it applies at once and is written to `fans.admin_log`.
 Run `database/fans/028_admin_moderators.sql` before deploying the site version that uses it.
+
+## Alerts and the weekly email
+
+Fans follow artists and cultures (`/{siteId}/{lang}/follow`). Their account page lists what is new from them, and they can ask
+for two emails at `/{lang}/account/emails` (also offered after a follow and when joining): **alerts**, one a day at most, from
+9 am their time, and a **weekly email** on Fridays (`database/fans/029_alerts.sql`).
+
+- Both are off for every fan until they say yes. `fans.email_consent` keeps what they were shown, when and where, and every
+  change of mind (Canada's anti-spam law puts the proof on the sender). Never import addresses into `fans.email_pref`.
+- Nothing is asked or sent until an owner adds a mailing address and switches emails on at `/admin/emails`. That page also
+  sets the daily limit (Resend's free plan stops at 100 a day, sign-in codes included) and sends the owner a sample.
+- `FanEmailWorker` runs every 15 minutes, so App Service needs **Always on**. It notes when each song, article and event first
+  became public (`fans.alert_item`), because drafts can wait for weeks and their own dates don't say. Nothing is announced twice.
+  `FanEmails__Enabled=false` stops it; it is off in Development.
+- Each email has a one-click unsubscribe link that needs no sign-in (`/{lang}/email/stop/{key}/{list}`, RFC 8058). Those links must
+  keep working for at least 60 days after an email is sent.
+- Links in emails, event reminders included, open `Email__SiteUrl`; without it, the app's own Azure address. Set it to
+  `https://kreyolmusic.com` once that domain shows this site.
+
+A Development run sends real email if `Resend__ApiKey` is set: unset it to have emails written to the log.
+Run 029 before deploying the site version that uses it.
 
 ## Community topics
 

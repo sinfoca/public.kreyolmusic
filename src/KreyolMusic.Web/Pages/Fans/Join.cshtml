@@ -131,6 +131,13 @@
                 <input type="checkbox" name="AcceptTerms" value="true" required />
                 <span>@Model.T("join.terms")</span>
             </label>
+            @if (Model.WeeklyAsk is { } ask)
+            {
+                <label class="check">
+                    <input type="checkbox" name="Weekly" value="true" checked="@Model.Weekly" />
+                    <span>@ask.Question <small class="hint">@ask.SmallPrint</small></span>
+                </label>
+            }
         }
         <button type="submit">@Model.T("join.submit")</button>
     </form>

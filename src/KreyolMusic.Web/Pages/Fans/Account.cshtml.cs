@@ -10,9 +10,13 @@ namespace KreyolMusic.Web.Pages.Fans;
 /// <summary>The fan's portal home. More sections (followed artists, saved stories) come later.</summary>
 [Authorize]
 public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies cookies,
-    KreyolMusic.Core.Follow.IFollowRepository follows, IEventGoingStore going, TimeProvider time) : SitePageModel
+    KreyolMusic.Core.Follow.IFollowRepository follows, IEventGoingStore going,
+    KreyolMusic.Core.Alerts.IAlertStore alerts, TimeProvider time) : SitePageModel
 {
     public IReadOnlyList<KreyolMusic.Core.Follow.FollowedArtist> Following { get; private set; } = [];
+    public IReadOnlyList<KreyolMusic.Core.Follow.FollowedCulture> Cultures { get; private set; } = [];
+    /// <summary>What became public in the last 30 days from the artists and cultures the fan follows.</summary>
+    public IReadOnlyList<KreyolMusic.Core.Alerts.NewItem> New { get; private set; } = [];
     /// <summary>Upcoming events the fan said they are going to.</summary>
     public IReadOnlyList<GoingEvent> Going { get; private set; } = [];
     public Member Member { get; private set; } = null!;
@@ -35,6 +39,9 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
         Member = member;
         Site = member.SiteId is { } s ? await sites.FindAsync(s, ct) : null;
         Following = await follows.MineAsync(member.MemberId, ct);
+        Cultures = await follows.MyCulturesAsync(member.MemberId, ct);
+        if (Following.Count + Cultures.Count > 0)
+            New = await alerts.ListNewAsync(member.MemberId, Lang, time.GetUtcNow().AddDays(-30), time.GetUtcNow(), 8, false, ct);
         var today = DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime);
         Going = (await going.MineAsync(member.MemberId, Lang, ct)).Where(e => e.IsLive && e.LastDay >= today).ToList();
         Location = await store.GetLocationAsync(member.MemberId, ct);

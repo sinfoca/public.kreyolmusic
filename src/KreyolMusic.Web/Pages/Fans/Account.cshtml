@@ -32,7 +32,25 @@
         }
         @if (loc.TimeZone is not null) { <dt>@Model.T("account.timeZone")</dt><dd>@KreyolMusic.Core.Market.TimeZones.Label(loc.TimeZone, Model.Now)</dd> }
     </dl>
-    <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a> · <a href="@SiteUrls.MyEvents(Model.Lang)">@Model.T("myEvents.title")</a> · <a href="@SiteUrls.MyPlaylists(Model.Lang)">@Model.T("playlists.mine")</a></p>
+    <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a> · <a href="@SiteUrls.MyEvents(Model.Lang)">@Model.T("myEvents.title")</a> · <a href="@SiteUrls.MyPlaylists(Model.Lang)">@Model.T("playlists.mine")</a> · <a href="@SiteUrls.AccountEmails(Model.Lang)">@Model.T("emails.manage")</a></p>
+    @if (Model.Following.Count + Model.Cultures.Count > 0)
+    {
+        <section class="following-list" id="new">
+            <h2>@Model.T("account.new")</h2>
+            @if (Model.New.Count == 0) { <p class="muted">@Model.T("account.newNone")</p> }
+            @foreach (var g in Model.New.GroupBy(i => i.Kind))
+            {
+                <h3>@Model.T(g.Key switch { "song" => "emails.songs", "event" => "emails.events", _ => "emails.stories" })</h3>
+                <ul class="new-list">
+                    @foreach (var i in g)
+                    {
+                        <li><a href="@i.Path(Model.Lang)">@i.ShownTitle()</a> <span class="muted">@i.Detail(Model.Lang)</span></li>
+                    }
+                </ul>
+                @if (g.First().Total > g.Count()) { <p class="muted">@Model.T("emails.more", g.First().Total - g.Count())</p> }
+            }
+        </section>
+    }
     <section class="following-list">
         <h2>@Model.T("account.following")</h2>
         @if (Model.Following.Count == 0)
@@ -46,6 +64,19 @@
                 {
                     <li><a href="@SiteUrls.Artist(Model.Lang, f.ArtistId, f.Slug)">@f.Name</a></li>
                 }
+            </ul>
+        }
+    </section>
+    <section class="following-list">
+        <h2>@Model.T("account.cultures")</h2>
+        @if (Model.Cultures.Count == 0)
+        {
+            <p class="muted">@Model.T("account.culturesNone") <a href="@SiteUrls.Cultures(Model.Lang)">@Model.T("account.findCultures")</a></p>
+        }
+        else
+        {
+            <ul class="collab-list">
+                @foreach (var c in Model.Cultures) { <li><a href="@SiteUrls.CultureHome(c.SiteId, Model.Lang)">@c.Name</a></li> }
             </ul>
         }
     </section>

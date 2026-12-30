@@ -75,6 +75,7 @@
                     </span>
                 }
             </div>
+            @if (Model.EmailAsk is not null) { <partial name="_EmailAsk" model="Model.EmailAsk" /> }
             @if (Model.Flash is not null) { <p class="notice">@Model.Flash</p> }
             <partial name="_Share" model='(Model.ShareUrl, a.Name + " | Kreyol Music", lang)' />
         </div>

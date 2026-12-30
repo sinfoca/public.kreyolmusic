@@ -2541,4 +2541,112 @@
   <data name="home.playlistsInvite" xml:space="preserve">
     <value>お気に入りの曲を選び、名前を付けて、友だちにシェアしよう。</value>
   </data>
+  <data name="emails.title" xml:space="preserve">
+    <value>Kreyol Musicからのメール</value>
+  </data>
+  <data name="emails.notYet" xml:space="preserve">
+    <value>このメールの配信はまだ始まっていません。またお越しください。</value>
+  </data>
+  <data name="emails.askAlerts" xml:space="preserve">
+    <value>フォロー中のアーティストや文化の新しい曲・記事・イベントをメールで受け取る（1日1通まで）。</value>
+  </data>
+  <data name="emails.askWeekly" xml:space="preserve">
+    <value>毎週金曜日に、Kreyol Musicの新しい曲・記事・イベントをまとめたメールを受け取る。</value>
+  </data>
+  <data name="emails.smallPrint" xml:space="preserve">
+    <value>送信者：Kreyol Music、{0}。ここ、または各メールのリンクからいつでも停止できます。</value>
+  </data>
+  <data name="emails.on" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="emails.turnOn" xml:space="preserve">
+    <value>はい、受け取る</value>
+  </data>
+  <data name="emails.turnOff" xml:space="preserve">
+    <value>オフにする</value>
+  </data>
+  <data name="emails.saidYes" xml:space="preserve">
+    <value>設定しました。メールをお送りします。</value>
+  </data>
+  <data name="emails.saidNo" xml:space="preserve">
+    <value>設定しました。今後このメールは届きません。</value>
+  </data>
+  <data name="emails.songs" xml:space="preserve">
+    <value>新しい曲</value>
+  </data>
+  <data name="emails.events" xml:space="preserve">
+    <value>新しいイベント</value>
+  </data>
+  <data name="emails.stories" xml:space="preserve">
+    <value>新しい記事</value>
+  </data>
+  <data name="emails.comingUp" xml:space="preserve">
+    <value>今後のイベント</value>
+  </data>
+  <data name="emails.fromFollows" xml:space="preserve">
+    <value>フォロー中の新着</value>
+  </data>
+  <data name="emails.songCount" xml:space="preserve">
+    <value>{0}曲</value>
+  </data>
+  <data name="emails.more" xml:space="preserve">
+    <value>ほか{0}件</value>
+  </data>
+  <data name="emails.alertOne" xml:space="preserve">
+    <value>{0}の新着：{1}</value>
+  </data>
+  <data name="emails.alertMany" xml:space="preserve">
+    <value>{0}の新着：{1}、ほか{2}件</value>
+  </data>
+  <data name="emails.alertIntro" xml:space="preserve">
+    <value>フォロー中のアーティストと文化の新着をお届けします。</value>
+  </data>
+  <data name="emails.weeklySubject" xml:space="preserve">
+    <value>今週のKreyol Music</value>
+  </data>
+  <data name="emails.weeklyIntro" xml:space="preserve">
+    <value>今週の曲・記事・イベントです。</value>
+  </data>
+  <data name="emails.whyAlerts" xml:space="preserve">
+    <value>フォロー中の新着のお知らせを希望されたため、このメールをお送りしています。</value>
+  </data>
+  <data name="emails.whyWeekly" xml:space="preserve">
+    <value>Kreyol Musicの週刊メールを希望されたため、このメールをお送りしています。</value>
+  </data>
+  <data name="emails.stop" xml:space="preserve">
+    <value>配信停止</value>
+  </data>
+  <data name="emails.manage" xml:space="preserve">
+    <value>メールの設定</value>
+  </data>
+  <data name="emails.stopAlerts" xml:space="preserve">
+    <value>フォロー中の新着メールを停止しますか？</value>
+  </data>
+  <data name="emails.stopWeekly" xml:space="preserve">
+    <value>Kreyol Musicの週刊メールを停止しますか？</value>
+  </data>
+  <data name="emails.stopAll" xml:space="preserve">
+    <value>両方のメールを停止する</value>
+  </data>
+  <data name="emails.stopped" xml:space="preserve">
+    <value>停止しました。今後このメールは届きません。</value>
+  </data>
+  <data name="emails.unknownLink" xml:space="preserve">
+    <value>このリンクに該当するアカウントはありません。停止するものはありません。</value>
+  </data>
+  <data name="account.cultures" xml:space="preserve">
+    <value>フォロー中の文化</value>
+  </data>
+  <data name="account.culturesNone" xml:space="preserve">
+    <value>まだ文化をフォローしていません。</value>
+  </data>
+  <data name="account.findCultures" xml:space="preserve">
+    <value>文化を探す</value>
+  </data>
+  <data name="account.new" xml:space="preserve">
+    <value>フォロー中の新着</value>
+  </data>
+  <data name="account.newNone" xml:space="preserve">
+    <value>過去30日間の新着はありません。</value>
+  </data>
 </root>

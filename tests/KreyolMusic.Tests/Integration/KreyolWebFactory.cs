@@ -171,13 +171,16 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "023_playlists.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "024_event_place_going.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "025_polls.sql")),
+            "drop table if exists fans.email_setting, fans.email_sent, fans.email_consent, fans.email_pref, fans.alert_item, fans.site_follow cascade;",
             "truncate fans.poll_vote, fans.poll_option, fans.playlist_track, fans.playlist, fans.event_going, fans.event_place, fans.member_event, fans.member_photo, fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member, fans.article_view restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")),
             // After the seed: it looks up the food articles' subcategories.
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "026_related_question.sql")),
             "drop table if exists fans.translation, fans.translation_spend, fans.translation_setting cascade;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "027_translation.sql")),
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "028_admin_moderators.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "028_admin_moderators.sql")),
+            // After the seed: what is there already isn't new.
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "029_alerts.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

@@ -298,3 +298,10 @@ button.plain { background: var(--surface); color: var(--primary); border: 1px so
 .admin-item.moderator { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: center; }
 .admin-item.moderator > div { min-width: 0; }
 .admin-item.moderator p:last-child, .admin-item.moderator form { margin: 0; }
+
+/* Emails to fans */
+.admin-item form.email-settings { display: grid; gap: .5rem; justify-items: start; }
+.email-settings label:not(.inline) { display: grid; gap: .3rem; width: 100%; max-width: 32rem; font-weight: 600; }
+.email-settings textarea, .email-settings input[type=number] { padding: .5rem .6rem; font: inherit; border: 1px solid var(--border); border-radius: 8px; }
+.email-settings input[type=number] { width: 8rem; }
+.admin-item + .admin-item { margin-top: 1rem; }

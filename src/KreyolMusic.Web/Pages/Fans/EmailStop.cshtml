@@ -1,0 +1,24 @@
+@page "/{lang:lang}/email/stop/{key:guid}/{list:regex(^(alerts|weekly)$)}"
+@model KreyolMusic.Web.Pages.Fans.EmailStopModel
+<section class="auth">
+    <h1 class="page-title">@Model.T("emails.stop")</h1>
+    @if (Model.Prefs is null) { <p>@Model.T("emails.unknownLink")</p> }
+    else if (!Model.Prefs.IsOn(Model.List))
+    {
+        <p class="notice" role="status">@Model.T("emails.stopped")</p>
+        @if (Model.Prefs is { Alerts: true } or { Weekly: true })
+        {
+            <form method="post"><button type="submit" name="all" value="true" class="secondary">@Model.T("emails.stopAll")</button></form>
+        }
+    }
+    else
+    {
+        <p>@Model.T(Model.List == KreyolMusic.Core.Alerts.EmailList.Weekly ? "emails.stopWeekly" : "emails.stopAlerts")</p>
+        <form method="post"><button type="submit">@Model.T("emails.stop")</button></form>
+        @if (Model.Prefs is { Alerts: true, Weekly: true })
+        {
+            <form method="post"><button type="submit" name="all" value="true" class="secondary">@Model.T("emails.stopAll")</button></form>
+        }
+    }
+    <p><a href="@SiteUrls.AccountEmails(Model.Lang)">@Model.T("emails.manage")</a></p>
+</section>

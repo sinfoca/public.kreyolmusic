@@ -1,0 +1,35 @@
+@page "/admin/emails"
+@model KreyolMusic.Web.Pages.Admin.EmailsModel
+@{ var s = Model.Settings; }
+<h1>Emails to fans</h1>
+<p class="hint">Fans who ask for it get <strong>alerts</strong> (what is new from the artists and cultures they follow, one email a day at most)
+    and a <strong>weekly email</strong> on Fridays. Nobody gets either without asking, and every email has an unsubscribe link.</p>
+@if (s.Enabled && s.LastError is not null)
+{
+    <p class="admin-error">Last problem, @s.LastErrorAt?.UtcDateTime.ToString("d MMM yyyy HH:mm") UTC: @s.LastError</p>
+}
+<section class="admin-item">
+    <h2>@(s.IsOpen ? "On" : "Off")</h2>
+    <p>Fans getting alerts: <strong>@s.AlertsFans</strong> · Fans getting the weekly email: <strong>@s.WeeklyFans</strong></p>
+    <p>Sent today: <strong>@s.SentToday</strong> of @s.DailyCap · Last 7 days: <strong>@s.SentWeek</strong></p>
+    <p class="meta">Last check for something new: @(s.LastRunAt is { } run ? run.UtcDateTime.ToString("d MMM yyyy HH:mm") + " UTC" : "never")
+        · links in emails open @Model.LinksOpen</p>
+    <form method="post" action="/admin/emails" asp-antiforgery="true" class="email-settings">
+        <label>Mailing address
+            <textarea name="address" rows="3" maxlength="300" placeholder="Street or PO box, city, province, postal code, country">@s.MailingAddress</textarea></label>
+        <p class="hint">Shown at the bottom of every email and where fans say yes. Canada's anti-spam law requires it; a PO box is fine.</p>
+        <label>Most emails a day
+            <input type="number" name="cap" value="@s.DailyCap" min="0" max="100000" required /></label>
+        <p class="hint">Resend's free plan stops at 100 a day, and sign-in codes and event reminders count too. When the limit is reached, alerts wait for the next day.</p>
+        <label class="inline"><input type="checkbox" name="enabled" value="true" checked="@s.Enabled" /> Send emails to the fans who ask</label>
+        <button type="submit">Save</button>
+    </form>
+</section>
+<section class="admin-item">
+    <h2>See one first</h2>
+    <p>Sends you a sample at <strong>@Model.Admin.Email</strong>, made from the last 7 days on the site. No fan gets it.</p>
+    <form method="post" action="/admin/emails?handler=sample" asp-antiforgery="true">
+        <button type="submit" name="list" value="weekly">Send me a weekly email</button>
+        <button type="submit" name="list" value="alerts" class="secondary">Send me an alert</button>
+    </form>
+</section>

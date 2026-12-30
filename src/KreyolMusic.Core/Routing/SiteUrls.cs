@@ -29,6 +29,11 @@ public static class SiteUrls
     public static string SignInVerify(string lang) => $"/{lang}/sign-in/verify";
     public static string Join(string lang) => $"/{lang}/join";
     public static string Account(string lang) => $"/{lang}/account";
+    /// <summary>The emails a fan gets, on or off.</summary>
+    public static string AccountEmails(string lang) => $"/{lang}/account/emails";
+    /// <summary>The unsubscribe link in an email: works without signing in. list: "alerts" or "weekly".</summary>
+    public static string EmailStop(string lang, Guid key, string list) => $"/{lang}/email/stop/{key}/{list}";
+    public static string CultureFollow(int siteId, string lang) => $"/{siteId}/{lang}/follow";
     public static string AccountData(string lang) => $"/{lang}/account/data";
     /// <summary>A fan's avatar: their photo, or a circle with their initial.</summary>
     public static string Avatar(Guid memberId) => $"/fans/avatar/{memberId:N}";

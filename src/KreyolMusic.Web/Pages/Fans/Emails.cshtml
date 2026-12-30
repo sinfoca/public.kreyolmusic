@@ -1,0 +1,11 @@
+@page "/{lang:lang}/account/emails"
+@model KreyolMusic.Web.Pages.Fans.EmailsModel
+<section class="auth">
+    <p><a href="@SiteUrls.Account(Model.Lang)">@Model.T("account.title")</a></p>
+    <h1 class="page-title">@Model.T("emails.title")</h1>
+    @if (Model.Asks.Count == 0)
+    {
+        <p class="muted">@Model.T("emails.notYet")</p>
+    }
+    @foreach (var ask in Model.Asks) { <partial name="_EmailAsk" model="ask" /> }
+</section>

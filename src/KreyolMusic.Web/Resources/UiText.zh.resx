@@ -2541,4 +2541,112 @@
   <data name="home.playlistsInvite" xml:space="preserve">
     <value>挑选你喜欢的歌曲，为歌单命名，并与朋友分享。</value>
   </data>
+  <data name="emails.title" xml:space="preserve">
+    <value>Kreyol Music 邮件</value>
+  </data>
+  <data name="emails.notYet" xml:space="preserve">
+    <value>我们尚未开始发送这些邮件，请稍后再来。</value>
+  </data>
+  <data name="emails.askAlerts" xml:space="preserve">
+    <value>当我关注的艺人和文化有新歌曲、文章或活动时，给我发邮件，每天最多一封。</value>
+  </data>
+  <data name="emails.askWeekly" xml:space="preserve">
+    <value>每周五给我发送周报：Kreyol Music 上的新歌曲、文章和活动。</value>
+  </data>
+  <data name="emails.smallPrint" xml:space="preserve">
+    <value>发件人：Kreyol Music，{0}。你可以随时在此处或通过每封邮件中的链接取消。</value>
+  </data>
+  <data name="emails.on" xml:space="preserve">
+    <value>已开启</value>
+  </data>
+  <data name="emails.turnOn" xml:space="preserve">
+    <value>好的，给我发邮件</value>
+  </data>
+  <data name="emails.turnOff" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="emails.saidYes" xml:space="preserve">
+    <value>已设置，我们会给你发邮件。</value>
+  </data>
+  <data name="emails.saidNo" xml:space="preserve">
+    <value>已设置，你不会再收到该邮件。</value>
+  </data>
+  <data name="emails.songs" xml:space="preserve">
+    <value>新歌曲</value>
+  </data>
+  <data name="emails.events" xml:space="preserve">
+    <value>新活动</value>
+  </data>
+  <data name="emails.stories" xml:space="preserve">
+    <value>新文章</value>
+  </data>
+  <data name="emails.comingUp" xml:space="preserve">
+    <value>即将举行</value>
+  </data>
+  <data name="emails.fromFollows" xml:space="preserve">
+    <value>来自你的关注</value>
+  </data>
+  <data name="emails.songCount" xml:space="preserve">
+    <value>{0} 首歌曲</value>
+  </data>
+  <data name="emails.more" xml:space="preserve">
+    <value>还有 {0} 项</value>
+  </data>
+  <data name="emails.alertOne" xml:space="preserve">
+    <value>{0} 新动态：{1}</value>
+  </data>
+  <data name="emails.alertMany" xml:space="preserve">
+    <value>{0} 新动态：{1}，还有 {2} 项</value>
+  </data>
+  <data name="emails.alertIntro" xml:space="preserve">
+    <value>以下是你关注的艺人和文化的最新动态。</value>
+  </data>
+  <data name="emails.weeklySubject" xml:space="preserve">
+    <value>本周 Kreyol Music</value>
+  </data>
+  <data name="emails.weeklyIntro" xml:space="preserve">
+    <value>本周的歌曲、文章和活动。</value>
+  </data>
+  <data name="emails.whyAlerts" xml:space="preserve">
+    <value>你收到这封邮件，是因为你要求 Kreyol Music 通知你所关注内容的新动态。</value>
+  </data>
+  <data name="emails.whyWeekly" xml:space="preserve">
+    <value>你收到这封邮件，是因为你订阅了 Kreyol Music 周报。</value>
+  </data>
+  <data name="emails.stop" xml:space="preserve">
+    <value>退订</value>
+  </data>
+  <data name="emails.manage" xml:space="preserve">
+    <value>管理邮件设置</value>
+  </data>
+  <data name="emails.stopAlerts" xml:space="preserve">
+    <value>停止接收你所关注内容的新动态邮件？</value>
+  </data>
+  <data name="emails.stopWeekly" xml:space="preserve">
+    <value>停止接收 Kreyol Music 周报？</value>
+  </data>
+  <data name="emails.stopAll" xml:space="preserve">
+    <value>停止这两种邮件</value>
+  </data>
+  <data name="emails.stopped" xml:space="preserve">
+    <value>已退订，你不会再收到此邮件。</value>
+  </data>
+  <data name="emails.unknownLink" xml:space="preserve">
+    <value>此链接不对应任何账户，无需退订。</value>
+  </data>
+  <data name="account.cultures" xml:space="preserve">
+    <value>你关注的文化</value>
+  </data>
+  <data name="account.culturesNone" xml:space="preserve">
+    <value>你还没有关注任何文化。</value>
+  </data>
+  <data name="account.findCultures" xml:space="preserve">
+    <value>查找文化</value>
+  </data>
+  <data name="account.new" xml:space="preserve">
+    <value>你关注的最新动态</value>
+  </data>
+  <data name="account.newNone" xml:space="preserve">
+    <value>最近 30 天没有新内容。</value>
+  </data>
 </root>
