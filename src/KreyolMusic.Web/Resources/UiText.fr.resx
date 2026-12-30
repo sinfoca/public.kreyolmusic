@@ -2021,4 +2021,49 @@
   <data name="playlists.do.hide" xml:space="preserve">
     <value>Retirer complètement</value>
   </data>
+  <data name="poll.title" xml:space="preserve">
+    <value>Sondage</value>
+  </data>
+  <data name="poll.add" xml:space="preserve">
+    <value>Ajouter un sondage</value>
+  </data>
+  <data name="poll.change" xml:space="preserve">
+    <value>Modifier le sondage</value>
+  </data>
+  <data name="poll.hint" xml:space="preserve">
+    <value>Écrivez de 2 à 6 réponses. Votre titre est la question, et chaque fan choisit une réponse.</value>
+  </data>
+  <data name="poll.answer" xml:space="preserve">
+    <value>Réponse {0}</value>
+  </data>
+  <data name="poll.invalid" xml:space="preserve">
+    <value>Un sondage a besoin de 2 à 6 réponses différentes, de {0} caractères au maximum chacune.</value>
+  </data>
+  <data name="poll.save" xml:space="preserve">
+    <value>Enregistrer le sondage</value>
+  </data>
+  <data name="poll.review" xml:space="preserve">
+    <value>Votre message sera masqué jusqu'à ce qu'un modérateur approuve le sondage.</value>
+  </data>
+  <data name="poll.voted" xml:space="preserve">
+    <value>Quelqu'un a déjà voté : le sondage ne peut plus être modifié.</value>
+  </data>
+  <data name="poll.votes" xml:space="preserve">
+    <value>Votes : {0}</value>
+  </data>
+  <data name="poll.results" xml:space="preserve">
+    <value>Voir les résultats</value>
+  </data>
+  <data name="poll.changeHint" xml:space="preserve">
+    <value>Touchez une autre réponse pour changer votre vote.</value>
+  </data>
+  <data name="poll.signin" xml:space="preserve">
+    <value>Touchez votre réponse. Vous vous connecterez, puis votre vote comptera.</value>
+  </data>
+  <data name="poll.mine" xml:space="preserve">
+    <value>Votre réponse</value>
+  </data>
+  <data name="social.signinOnPost" xml:space="preserve">
+    <value>Vous vous connecterez au moment de publier. Nous gardons votre texte.</value>
+  </data>
 </root>

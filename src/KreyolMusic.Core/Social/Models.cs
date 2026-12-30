@@ -73,6 +73,21 @@ public sealed record CommunityThread
     public bool IsActive => Status == ContentStatus.Active;
 }
 
+/// <summary>One answer of a poll, how many fans picked it, and whether the viewer did.</summary>
+public sealed record PollOption(long OptionId, string Label, int Votes, bool IsMine);
+
+/// <summary>The answers on a thread whose title is the question. A fan picks one and can change it.</summary>
+public sealed record Poll(IReadOnlyList<PollOption> Options)
+{
+    public const int MinOptions = 2;
+    public const int MaxOptions = 6;
+    public const int LabelMaxLength = 80;
+
+    public int Votes => Options.Sum(o => o.Votes);
+    public bool HasVoted => Options.Any(o => o.IsMine);
+    public int PercentOf(PollOption o) => Votes == 0 ? 0 : (int)Math.Round(100.0 * o.Votes / Votes, MidpointRounding.AwayFromZero);
+}
+
 /// <summary>Reaction counts on one target, and which ones the current fan has added.</summary>
 public sealed record ReactionSummary(IReadOnlyDictionary<string, int> Counts, IReadOnlySet<string> Mine)
 {

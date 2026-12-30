@@ -1,0 +1,36 @@
+@using KreyolMusic.Core.Social
+@model (Poll Poll, SocialBlock Block)
+@* A poll: tap an answer to vote. Once you have voted, each answer shows its share of the votes.
+   Bars are SVG because the site's security policy doesn't allow style="". *@
+@{
+    var (poll, block) = Model;
+    var lang = block.Lang;
+    string T(string key) => UiText.Get(lang, key);
+    var canVote = block.Viewer is not ViewerState.Suspended;
+}
+<section class="poll" id="poll" aria-label="@T("poll.title")">
+    <form method="post" action="@SiteUrls.SocialAction(lang, TargetType.Thread, block.TargetId, "vote")" asp-antiforgery="true">
+        <input type="hidden" name="returnUrl" value="@block.ReturnPath" />
+        @foreach (var o in poll.Options)
+        {
+            <button type="submit" name="optionId" value="@o.OptionId" class="poll-option" aria-pressed="@(o.IsMine ? "true" : "false")" disabled="@(!canVote)">
+                @if (poll.HasVoted)
+                {
+                    <svg class="poll-bar" aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="@poll.PercentOf(o)" height="10" /></svg>
+                }
+                <span class="poll-label" lang="">@o.Label@if (o.IsMine) { <span aria-hidden="true"> ✓</span><span class="visually-hidden"> (@T("poll.mine"))</span> }</span>
+                @if (poll.HasVoted) { <span class="poll-share">@poll.PercentOf(o)%</span> }
+            </button>
+        }
+    </form>
+    <p class="hint">@UiText.Format(lang, "poll.votes", poll.Votes)@if (poll.HasVoted) { <text> · @T("poll.changeHint")</text> } else if (block.Viewer == ViewerState.Anonymous) { <text> · @T("poll.signin")</text> }</p>
+    @if (!poll.HasVoted && poll.Votes > 0)
+    {
+        <details>
+            <summary>@T("poll.results")</summary>
+            <ul class="poll-results">
+                @foreach (var o in poll.Options) { <li><span lang="">@o.Label</span> <strong>@poll.PercentOf(o)%</strong></li> }
+            </ul>
+        </details>
+    }
+</section>

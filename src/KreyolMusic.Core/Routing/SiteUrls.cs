@@ -106,6 +106,9 @@ public static class SiteUrls
     public static string Shop(string lang) => $"/{lang}/store";
     public static string Thread(string lang, long threadId, string slug) => $"/{lang}/community/{threadId}/{slug}";
 
+    /// <summary>The picture shown when a thread is shared. The version only makes apps fetch a changed one.</summary>
+    public static string ThreadPicture(long threadId, string version) => $"/community/{threadId}/share.png?v={version}";
+
     /// <summary>Where comment and reaction forms post to (a news article, event or thread).</summary>
     public static string SocialAction(string lang, string targetType, long targetId, string action) =>
         $"/{lang}/social/{targetType}/{targetId}/{action}";

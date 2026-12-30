@@ -22,6 +22,11 @@
             </p>
             @if (i.Title is not null) { <p class="title"><strong>@i.Title</strong></p> }
             <p class="text">@i.Body</p>
+            @if (i.Kind == "thread" && Model.Polls.TryGetValue(i.Id, out var poll))
+            {
+                <p class="meta"><strong>Poll</strong></p>
+                <ul>@foreach (var o in poll.Options) { <li>@o.Label (@o.Votes)</li> }</ul>
+            }
             <form method="post" action="/admin/community?handler=set&amp;tab=@Model.Status" asp-antiforgery="true">
                 <input type="hidden" name="kind" value="@i.Kind" />
                 <input type="hidden" name="id" value="@i.Id" />

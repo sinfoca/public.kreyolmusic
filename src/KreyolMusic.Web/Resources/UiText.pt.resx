@@ -2463,4 +2463,49 @@
   <data name="playlists.do.hide" xml:space="preserve">
     <value>Tirar do ar completamente</value>
   </data>
+  <data name="poll.title" xml:space="preserve">
+    <value>Enquete</value>
+  </data>
+  <data name="poll.add" xml:space="preserve">
+    <value>Adicionar uma enquete</value>
+  </data>
+  <data name="poll.change" xml:space="preserve">
+    <value>Alterar a enquete</value>
+  </data>
+  <data name="poll.hint" xml:space="preserve">
+    <value>Escreva de 2 a 6 respostas. Seu título é a pergunta, e cada fã escolhe uma resposta.</value>
+  </data>
+  <data name="poll.answer" xml:space="preserve">
+    <value>Resposta {0}</value>
+  </data>
+  <data name="poll.invalid" xml:space="preserve">
+    <value>Uma enquete precisa de 2 a 6 respostas diferentes, com até {0} caracteres cada.</value>
+  </data>
+  <data name="poll.save" xml:space="preserve">
+    <value>Salvar a enquete</value>
+  </data>
+  <data name="poll.review" xml:space="preserve">
+    <value>Sua publicação ficará oculta até um moderador aprovar a enquete.</value>
+  </data>
+  <data name="poll.voted" xml:space="preserve">
+    <value>Alguém já votou, então a enquete não pode ser alterada.</value>
+  </data>
+  <data name="poll.votes" xml:space="preserve">
+    <value>Votos: {0}</value>
+  </data>
+  <data name="poll.results" xml:space="preserve">
+    <value>Ver os resultados</value>
+  </data>
+  <data name="poll.changeHint" xml:space="preserve">
+    <value>Toque em outra resposta para mudar seu voto.</value>
+  </data>
+  <data name="poll.signin" xml:space="preserve">
+    <value>Toque na sua resposta. Você vai entrar e seu voto será contado.</value>
+  </data>
+  <data name="poll.mine" xml:space="preserve">
+    <value>Sua resposta</value>
+  </data>
+  <data name="social.signinOnPost" xml:space="preserve">
+    <value>Você vai entrar na hora de publicar. Guardamos o que você escreveu.</value>
+  </data>
 </root>

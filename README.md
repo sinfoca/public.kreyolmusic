@@ -144,6 +144,17 @@ Each community thread has one topic. The list, with its names in every language,
 Admins with the community section add, rename, order and hide topics on `/admin/community/topics`.
 Run 022 before deploying the site version that uses it.
 
+## Community polls
+
+A thread can carry a poll: its title is the question, with 2 to 6 answers (`database/fans/025_polls.sql`). Fans add one
+while writing a thread, or later on the thread's page while nobody has voted. Votes count at once and can be changed;
+only totals are ever shown. The answers are public text, so they are approved with the thread, and an author who adds a
+poll to an approved thread sends it back for review. Run 025 before deploying the site version that uses it.
+
+Visitors can comment or vote before signing in: what they wrote waits in an encrypted cookie (`PendingPosts`, one hour)
+and is posted when they are back. Shared threads get a picture with the question (`ThreadPicture`, SkiaSharp). Their share
+links and `og:url` use the address the visitor is on, so they work before kreyolmusic.com moves to this site.
+
 ## Fan playlists
 
 A signed-in fan picks catalog songs that have a YouTube link, names the list and shares its page
@@ -210,6 +221,7 @@ Tables: `fans.comment`, `fans.reaction`, `fans.thread` (`database/fans/002_socia
   in `fans.audit_log`.
 - Reactions have no text, so they count immediately and need no approval.
 - Comments are plain text (no HTML). A fan can post 10 comments or threads per 10 minutes.
+- Times are written in UTC; `social.js` shows them in the visitor's own time zone (`<time data-local>`).
 - Live updates: `wwwroot/js/social.js` polls `/api/social/{type}/{id}` every 20 seconds while the
   tab is visible, adds newly approved comments, removes deactivated ones and refreshes reaction counts.
   Everything also works without JavaScript.

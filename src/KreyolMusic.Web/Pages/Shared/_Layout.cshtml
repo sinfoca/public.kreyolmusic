@@ -57,7 +57,7 @@
         <meta property="og:site_name" content="Kreyol Music" />
         <meta property="og:type" content="@meta.OgType" />
         <meta property="og:title" content="@meta.Title" />
-        <meta property="og:url" content="@Abs(meta.CanonicalPath)" />
+        <meta property="og:url" content="@(meta.ShareUrl ?? Abs(meta.CanonicalPath))" />
         <meta property="og:locale" content="@Languages.OgLocale(lang)" />
         @foreach (var l in meta.Alternates.Keys.Where(l => l != lang))
         {
@@ -70,6 +70,11 @@
         @if (image is not null)
         {
             <meta property="og:image" content="@image" />
+            @if (meta.ImageSize is { } size)
+            {
+                <meta property="og:image:width" content="@size.Width" />
+                <meta property="og:image:height" content="@size.Height" />
+            }
             <meta property="og:image:alt" content="@(meta.ImageAlt ?? meta.Title)" />
         }
         @if (meta.PublishedAt is not null)

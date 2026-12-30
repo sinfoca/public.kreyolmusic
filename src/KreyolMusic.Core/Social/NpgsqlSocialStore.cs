@@ -62,11 +62,11 @@ public sealed class NpgsqlSocialStore(NpgsqlDataSource db) : ISocialStore
     }
 
     public async Task<CommunityThread> AddThreadAsync(Guid memberId, int? siteId, string? topicKey, string lang,
-        string title, string body, DateTimeOffset now, CancellationToken ct = default)
+        string title, string body, IReadOnlyList<string> pollOptions, DateTimeOffset now, CancellationToken ct = default)
     {
         await using var cmd = Call(db, "fans.fn_public_social_thread_insert", P("p_member_id", memberId),
             P("p_site_id", NpgsqlDbType.Integer, siteId), P("p_topic_key", NpgsqlDbType.Text, topicKey), P("p_lang", lang),
-            P("p_title", title), P("p_body", body), P("p_now", now));
+            P("p_title", title), P("p_body", body), P("p_poll_options", pollOptions.ToArray()), P("p_now", now));
         var id = (long)(await cmd.ExecuteScalarAsync(ct))!;
         return (await GetThreadAsync(id, ct))!;
     }
@@ -98,6 +98,43 @@ public sealed class NpgsqlSocialStore(NpgsqlDataSource db) : ISocialStore
             list.Add(new Topic(r.GetString(0), JsonSerializer.Deserialize<Dictionary<string, string>>(r.GetString(1))!,
                 r.GetInt32(2), r.GetBoolean(3)));
         return list;
+    }
+
+    public async Task<IReadOnlyDictionary<long, Poll>> GetPollsAsync(IReadOnlyCollection<long> threadIds, Guid? viewer,
+        CancellationToken ct = default)
+    {
+        var options = new Dictionary<long, List<PollOption>>();
+        if (threadIds.Count == 0) return new Dictionary<long, Poll>();
+        await using var cmd = Call(db, "fans.fn_public_social_poll_list", P("p_thread_ids", threadIds.ToArray()),
+            P("p_viewer", NpgsqlDbType.Uuid, viewer));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        while (await r.ReadAsync(ct))
+        {
+            if (!options.TryGetValue(r.GetInt64(0), out var list)) options[r.GetInt64(0)] = list = [];
+            list.Add(new PollOption(r.GetInt64(1), r.GetString(2), r.GetInt32(3), r.GetBoolean(4)));
+        }
+        return options.ToDictionary(o => o.Key, o => new Poll(o.Value));
+    }
+
+    public async Task<string> SavePollAsync(long threadId, Guid memberId, IReadOnlyList<string> options, DateTimeOffset now,
+        CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_social_poll_save", P("p_thread_id", threadId),
+            P("p_member_id", memberId), P("p_options", options.ToArray()), P("p_now", now));
+        return (string)(await cmd.ExecuteScalarAsync(ct))!;
+    }
+
+    public async Task<bool> VoteAsync(long threadId, Guid memberId, long optionId, DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_social_poll_vote", P("p_thread_id", threadId),
+            P("p_member_id", memberId), P("p_option_id", optionId), P("p_now", now));
+        return (bool)(await cmd.ExecuteScalarAsync(ct))!;
+    }
+
+    public async Task<string> ExportPollsAsync(Guid memberId, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_social_poll_export", P("p_member_id", memberId));
+        return (string)(await cmd.ExecuteScalarAsync(ct))!;
     }
 
     public async Task<IReadOnlyList<ModerationItem>> ListForModerationAsync(string status, int limit,

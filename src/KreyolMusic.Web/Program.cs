@@ -52,6 +52,7 @@ builder.Services.AddScoped<SocialService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<CurrentFan>();
 builder.Services.AddScoped<SocialBlockLoader>();
+builder.Services.AddSingleton<PendingPosts>();
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<SiteRegistry>();
 builder.Services.AddSingleton<NewsCategories>();
@@ -324,6 +325,22 @@ app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialS
         counts = reactions.Counts,
         mine = reactions.Mine,
     });
+}).RequireRateLimiting("feed");
+// The picture apps show when a community thread is shared: its question and, for a poll, the answers.
+app.MapGet("/community/{id:long}/share.png", async (long id, ISocialStore store, IMemoryCache cache, HttpContext ctx,
+    CancellationToken ct) =>
+{
+    if (await store.GetThreadAsync(id, ct) is not { IsActive: true } thread) return Results.NotFound();
+    var poll = (await store.GetPollsAsync([id], null, ct)).GetValueOrDefault(id);
+    var topic = thread.TopicKey is null ? null : (await store.ListTopicsAsync(ct)).FirstOrDefault(t => t.Key == thread.TopicKey);
+    if (ThreadPicture.For(thread, poll, topic) is not { } picture) return Results.NotFound();
+    var png = cache.GetOrCreate($"thread-picture:{id}:{picture.Version}", e =>
+    {
+        e.AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1);
+        return picture.ToPng();
+    })!;
+    ctx.Response.Headers.CacheControl = "public, max-age=86400";
+    return Results.Bytes(png, "image/png");
 }).RequireRateLimiting("feed");
 // What the radio is playing, polled by the radio page and player. Cached so the stream host sees
 // at most one request every 15 seconds however many people are listening.

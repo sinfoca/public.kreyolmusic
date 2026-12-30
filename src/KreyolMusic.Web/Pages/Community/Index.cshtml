@@ -37,6 +37,10 @@
                 <input id="Title" name="Title" value="@Model.Title" maxlength="140" required />
                 <label for="Body">@Model.T("community.threadBody")</label>
                 <textarea id="Body" name="Body" rows="6" maxlength="5000" required>@Model.Body</textarea>
+                <details class="poll-fields" open="@(Model.PollOptions.Any(o => !string.IsNullOrWhiteSpace(o)) ? "open" : null)">
+                    <summary>@Model.T("poll.add")</summary>
+                    <partial name="_PollFields" model="(Model.PollOptions, Model.Lang)" />
+                </details>
                 <label for="SiteId">@Model.T("community.culture")</label>
                 <select id="SiteId" name="SiteId">
                     <option value="">—</option>
@@ -94,8 +98,9 @@
                     @Model.T("community.by", t.AuthorName)
                     @if (t.TopicKey is { } key && Model.TopicNames.TryGetValue(key, out var topicName)) { <span class="tag topic">@topicName</span> }
                     @if (t.SiteId is { } sid && siteNames.TryGetValue(sid, out var siteName)) { <span class="tag">@siteName</span> }
+                    @if (Model.Polls.TryGetValue(t.ThreadId, out var poll)) { <span class="tag">@Model.T("poll.title") · @Model.T("poll.votes", poll.Votes)</span> }
                     · @Model.T("community.replies", t.ReplyCount)
-                    · <time datetime="@t.LastActivityAt.ToString("O")">@t.LastActivityAt.ToString("d MMM yyyy", culture)</time>
+                    · <time datetime="@t.LastActivityAt.ToString("O")" data-local="date">@t.LastActivityAt.ToString("d MMM yyyy", culture)</time>
                 </p>
                 @if (!t.IsActive)
                 {

@@ -20,6 +20,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
     [BindProperty] public string? Title { get; set; }
     [BindProperty] public string? Body { get; set; }
     [BindProperty] public int? SiteId { get; set; }
+    [BindProperty] public List<string?> PollOptions { get; set; } = [];
 
     public int PageNumber { get; private set; } = 1;
     public IReadOnlyList<CommunityThread> Threads { get; private set; } = [];
@@ -27,6 +28,8 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
     /// <summary>The topics on offer, in the admins' order.</summary>
     public IReadOnlyList<Topic> Topics { get; private set; } = [];
     public IReadOnlyDictionary<string, string> TopicNames { get; private set; } = new Dictionary<string, string>();
+    /// <summary>The polls of the listed threads, by thread id.</summary>
+    public IReadOnlyDictionary<long, Poll> Polls { get; private set; } = new Dictionary<long, Poll>();
     public Member? Me { get; private set; }
     public bool HasMore { get; private set; }
     public string? Error { get; private set; }
@@ -43,7 +46,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
     {
         if (User.MemberId() is not { } memberId) return Challenge();
         var siteId = SiteId is > 0 && await sites.FindAsync(SiteId.Value, ct) is not null ? SiteId : null;
-        var result = await social.StartThreadAsync(memberId, Title, Body, Lang, siteId, TopicKey, ct);
+        var result = await social.StartThreadAsync(memberId, Title, Body, Lang, siteId, TopicKey, PollOptions, ct);
         if (result.Ok)
         {
             TempData[SocialBlock.FlashKey] = T("social.sentForReview");
@@ -54,6 +57,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
         {
             SocialOutcome.Invalid => T("community.titleInvalid"),
             SocialOutcome.NoTopic => T("community.topicInvalid"),
+            SocialOutcome.BadPoll => T("poll.invalid", Poll.LabelMaxLength),
             SocialOutcome.TooMany => T("social.tooMany"),
             SocialOutcome.Suspended => T("social.suspended"),
             _ => T("social.completeProfile"),
@@ -79,6 +83,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
         var rows = await store.ListThreadsAsync(Me?.MemberId, CultureFilter, TopicFilter, PageSize + 1, (PageNumber - 1) * PageSize, ct);
         HasMore = rows.Count > PageSize;
         Threads = rows.Take(PageSize).ToList();
+        Polls = await store.GetPollsAsync(Threads.Select(t => t.ThreadId).ToList(), Me?.MemberId, ct);
         var about = string.Join(" · ", new[] { TopicFilter is null ? null : TopicNames[TopicFilter],
             Sites.FirstOrDefault(s => s.SiteId == CultureFilter)?.Name }.OfType<string>());
         var meta = new PageMeta

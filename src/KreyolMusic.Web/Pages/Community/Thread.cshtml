@@ -4,13 +4,16 @@
     var t = Model.Thread;
     var culture = System.Globalization.CultureInfo.GetCultureInfo(Model.Lang);
 }
+@section Scripts {
+    <script src="~/js/share.js" asp-append-version="true" defer></script>
+}
 <p class="crumbs"><a href="@SiteUrls.Community(Model.Lang)">← @Model.T("community.back")</a></p>
 <article class="thread-page" lang="@t.Lang">
     <h1>@t.Title</h1>
     <p class="byline" lang="@Model.Lang">
         <img class="avatar" src="@SiteUrls.Avatar(t.MemberId)" alt="" width="32" height="32" />
         @Model.T("community.by", t.AuthorName)
-        · <time datetime="@t.CreatedAt.ToString("O")">@t.CreatedAt.ToString("d MMM yyyy, HH:mm", culture)</time>
+        · <time datetime="@t.CreatedAt.ToString("O")" data-local>@t.CreatedAt.ToString("d MMM yyyy, HH:mm", culture) UTC</time>
         @if (Model.Topic is { IsActive: true } topic) { <a class="tag topic" href="@SiteUrls.Community(Model.Lang, topic.Key, null)">@topic.Name(Model.Lang)</a> }
     </p>
     @if (!t.IsActive)
@@ -18,5 +21,33 @@
         <p class="pending-note" lang="@Model.Lang">@Model.T("social.pending")</p>
     }
     <p class="text">@t.Body</p>
+    <div lang="@Model.Lang">
+        @if (Model.Poll is not null)
+        {
+            <partial name="_Poll" model="(Model.Poll, Model.Social)" />
+        }
+        @if (Model.CanEditPoll)
+        {
+            <details class="start-thread poll-fields" open="@(Model.PollError is not null ? "open" : null)">
+                <summary>@Model.T(Model.Poll is null ? "poll.add" : "poll.change")</summary>
+                <form method="post" action="@Model.Path?handler=poll" asp-antiforgery="true">
+                    @if (Model.PollError is not null)
+                    {
+                        <p class="error" role="alert">@Model.PollError</p>
+                    }
+                    <partial name="_PollFields" model="(Model.PollOptions, Model.Lang)" />
+                    @if (Model.PollNeedsReview)
+                    {
+                        <p class="hint">@Model.T("poll.review")</p>
+                    }
+                    <button type="submit">@Model.T("poll.save")</button>
+                </form>
+            </details>
+        }
+        @if (t.IsActive)
+        {
+            <partial name="_Share" model="(Model.ShareUrl, t.Title, Model.Lang)" />
+        }
+    </div>
 </article>
 <partial name="_Social" model="Model.Social" />

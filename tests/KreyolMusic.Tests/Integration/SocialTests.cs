@@ -125,8 +125,8 @@ public sealed class SocialTests : IAsyncLifetime
     public async Task Visitors_must_sign_in_to_comment()
     {
         var html = await Html(_anon, Article);
-        Assert.Contains("Sign in to comment and react", html);
-        Assert.DoesNotContain("comment-form", html);
+        Assert.Contains("comment-form", html); // they can write first
+        Assert.Contains("sign in when you post", html);
         var r = await _anon.PostAsync("/en/social/news/1538/comment", new FormUrlEncodedContent([]));
         Assert.Equal(HttpStatusCode.Redirect, r.StatusCode);
         Assert.StartsWith("/en/sign-in?returnUrl=", r.Location());

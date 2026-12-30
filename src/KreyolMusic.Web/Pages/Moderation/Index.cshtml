@@ -25,11 +25,16 @@
                     <strong>@Model.T(i.Kind == "thread" ? "moderation.thread" : "moderation.comment")</strong>
                     @if (i.Kind == "comment") { <span>@Model.T("moderation.on", $"{i.TargetType} #{i.TargetId}")</span> }
                     · @i.AuthorName &lt;@i.AuthorEmail&gt;
-                    · <time datetime="@i.CreatedAt.ToString("O")">@i.CreatedAt.ToString("d MMM yyyy, HH:mm", culture)</time>
+                    · <time datetime="@i.CreatedAt.ToString("O")" data-local>@i.CreatedAt.ToString("d MMM yyyy, HH:mm", culture) UTC</time>
                     · <a href="@Model.LinkFor(i)">@Model.T("moderation.view")</a>
                 </p>
                 @if (i.Title is not null) { <p class="title"><strong>@i.Title</strong></p> }
                 <p class="text">@i.Body</p>
+                @if (i.Kind == "thread" && Model.Polls.TryGetValue(i.Id, out var poll))
+                {
+                    <p class="meta"><strong>@Model.T("poll.title")</strong></p>
+                    <ul>@foreach (var o in poll.Options) { <li>@o.Label (@o.Votes)</li> }</ul>
+                }
                 <form method="post" action="@SiteUrls.Moderation(Model.Lang)?handler=set&amp;tab=@Model.Status" asp-antiforgery="true">
                     <input type="hidden" name="kind" value="@i.Kind" />
                     <input type="hidden" name="id" value="@i.Id" />

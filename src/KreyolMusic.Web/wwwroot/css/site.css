@@ -309,6 +309,23 @@ button.reaction[aria-pressed=true] { background: var(--color-accent-soft); borde
 .community, .thread-page, .moderation { width: min(100%, 860px); margin: 0 auto; }
 .start-thread { background: var(--color-surface); border: 1px solid var(--color-border); padding: var(--space-4) var(--space-5); margin: var(--space-5) 0; }
 .start-thread summary { font-family: var(--font-display); font-weight: 700; cursor: pointer; color: var(--color-primary); }
+.poll-fields input { margin-top: var(--space-2); }
+.start-thread .poll-fields { margin-top: var(--space-4); }
+.poll { margin: var(--space-5) 0; scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+.poll form { display: grid; gap: var(--space-2); }
+.poll-option { position: relative; overflow: hidden; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: 52px; margin: 0;
+  padding: 10px 18px; font-size: 16px; text-align: left; background: var(--color-surface); color: var(--color-primary);
+  border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); }
+.poll-option:hover { background: var(--color-surface-soft); color: var(--color-primary); }
+.poll-option[aria-pressed=true] { border-color: var(--color-accent); }
+.poll-option:disabled { cursor: default; }
+.poll-bar { position: absolute; inset: 0; width: 100%; height: 100%; fill: #e2e7f8; }
+.poll-option[aria-pressed=true] .poll-bar { fill: var(--color-accent-soft); }
+.poll-label, .poll-share { position: relative; }
+.poll-label { min-width: 0; overflow-wrap: anywhere; }
+.poll details summary { cursor: pointer; font-size: var(--text-sm); font-weight: 700; color: var(--color-primary); }
+.poll-results { list-style: none; padding: 0; margin: var(--space-2) 0 0; }
+.poll-results li { display: flex; justify-content: space-between; gap: var(--space-3); padding: 6px 0; border-bottom: 1px solid var(--color-border); }
 .threads, .mod-items { list-style: none; padding: 0; }
 .thread, .mod-item { background: var(--color-surface); border: 1px solid var(--color-border); padding: var(--space-4) var(--space-5); margin-bottom: var(--space-3); }
 .thread > a { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--color-primary); text-decoration: none; letter-spacing: -.01em; }
