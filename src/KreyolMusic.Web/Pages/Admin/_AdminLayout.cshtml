@@ -36,6 +36,7 @@
                 <a href="/admin" aria-current="@Current("/admin")">Overview</a>
                 @if (admin.Can(AdminSections.News)) { <a href="/admin/articles" aria-current="@(path.StartsWith("/admin/articles") ? "page" : null)">Articles</a> }
                 @if (admin.Can(AdminSections.Events)) { <a href="/admin/events" aria-current="@(path.StartsWith("/admin/events") ? "page" : null)">Events</a> }
+                @if (admin.IsOwner) { <a href="/admin/contests" aria-current="@(path.StartsWith("/admin/contests") ? "page" : null)">Contests</a> }
                 @if (admin.Can(AdminSections.Music)) { <a href="/admin/music" aria-current="@(path.StartsWith("/admin/music") ? "page" : null)">Music</a> }
                 @if (admin.Can(AdminSections.Artists)) { <a href="/admin/artists" aria-current="@(path.StartsWith("/admin/artists") ? "page" : null)">Artists</a> }
                 @if (admin.Can(AdminSections.Community)) { <a href="/admin/community" aria-current="@(path.StartsWith("/admin/community") ? "page" : null)">Community</a> }

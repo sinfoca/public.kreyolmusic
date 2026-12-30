@@ -1,0 +1,10 @@
+@model string
+@* The rules' own small format: "# " starts a heading, "- " a list item (ContestText.Rules). *@
+<div class="contest-rules">
+    @foreach (var line in Model.Split('\n'))
+    {
+        if (line.StartsWith("# ")) { <h2>@line[2..]</h2> }
+        else if (line.StartsWith("- ")) { <p class="item">@line[2..]</p> }
+        else { <p>@line</p> }
+    }
+</div>

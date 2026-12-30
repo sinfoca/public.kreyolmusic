@@ -1,0 +1,109 @@
+@page "/{lang:lang}/contests/{id:long}/{slug?}"
+@model KreyolMusic.Web.Pages.Contests.ContestModel
+@using KreyolMusic.Core.Fans
+@{
+    var c = Model.Item;
+    var lang = Model.Lang;
+    var textLang = ContestLang.For(lang);
+    var rules = SiteUrls.ContestRules(lang, c.ContestId);
+}
+@section Scripts { <script src="~/js/share.js" asp-append-version="true" defer></script> }
+<article class="article contest">
+    <p class="crumbs"><a href="@SiteUrls.Contests(lang)">@Model.T("contests.title")</a> <span aria-current="page" lang="@textLang">@c.Title(lang)</span></p>
+    <header class="contest-hero">
+        @if (c.ImageId is { } img) { <img src="@SiteUrls.ContestImage(img)" alt="" width="1600" height="900" fetchpriority="high" /> }
+        <div>
+            <p class="contest-kicker">@Model.T("contests.kicker")</p>
+            <h1 lang="@textLang">@c.Title(lang)</h1>
+            <p>@if (Model.Phase == ContestPhase.Upcoming) { <span>@Model.T("contests.opens", ContestText.Moment(c.OpensAt, lang))</span><br /> }
+                @Model.T(Model.Phase == ContestPhase.Closed ? "contests.closed" : "contests.closes", ContestText.Moment(c.ClosesAt, lang))</p>
+            @if (c.Entries > 0) { <p class="contest-kicker">@Model.T("contests.entries", c.Entries)</p> }
+        </div>
+    </header>
+    @if (Model.Error is { } error) { <p class="error" role="alert">@error</p> }
+    @if (Model.Phase == ContestPhase.Cancelled) { <p class="notice">@Model.T("contests.cancelled")</p> }
+    @if (c.Intro(lang) is { } intro) { <p class="contest-intro" lang="@textLang">@intro</p> }
+
+    @if (Model.Mine?.WinnerId is { } won)
+    {
+        <p class="contest-box contest-won"><a class="button accent" href="@SiteUrls.Prize(lang, won)">@Model.T("contests.openPrize")</a></p>
+    }
+    else if (Model.Mine is not null && Model.Phase != ContestPhase.Cancelled)
+    {
+        <section class="contest-box" id="enter">
+            <h2>✓ @Model.T("contests.entered")</h2>
+            <p>@Model.T("contests.enteredHow")</p>
+            @if (Model.WeeklyAsk is not null) { <partial name="_EmailAsk" model="Model.WeeklyAsk" /> }
+        </section>
+    }
+    else if (Model.Phase == ContestPhase.Open)
+    {
+        <section class="contest-box" id="enter">
+            <h2>@Model.T("contests.enterTitle")</h2>
+            @if (Model.Fan is null)
+            {
+                <p>@Model.T("contests.openTo", ContestText.CountryList(c, lang))</p>
+                <a class="button accent contest-enter" href="@(SiteUrls.SignIn(lang))?returnUrl=@Uri.EscapeDataString(Model.PagePath)">@Model.T("contests.signIn")</a>
+            }
+            else
+            {
+                <form method="post" action="@SiteUrls.ContestEnter(lang, c.ContestId)" asp-antiforgery="true">
+                    <label for="contest-country">@Model.T("contests.country")</label>
+                    <select name="country" id="contest-country" required>
+                        <option value="">@Model.T("contests.choose")</option>
+                        @foreach (var code in c.Countries) { <option value="@code" selected="@(code == Model.Country)">@KreyolMusic.Core.Market.Countries.Name(code, lang)</option> }
+                    </select>
+                    <label class="contest-check"><input type="checkbox" name="adult" value="true" required /> <span>@Model.T("contests.adult")</span></label>
+                    <label class="contest-check"><input type="checkbox" name="rules" value="true" required /> <span>@Model.T("contests.accept") <a href="@rules" target="_blank">@Model.T("contests.readRules")</a></span></label>
+                    <button type="submit" class="accent contest-enter">@Model.T("contests.enter")</button>
+                </form>
+            }
+            <p class="hint">@Model.T("contests.small")</p>
+        </section>
+    }
+
+    <section class="contest-box">
+        <h2>@Model.T("contests.prizes")</h2>
+        <ul class="contest-prizes">
+            @foreach (var p in c.Prizes)
+            {
+                <li>
+                    <span class="contest-num">@p.Quantity ×</span>
+                    <div>
+                        <strong lang="@textLang">@p.Name(lang)</strong>
+                        <small>@Model.T(p.Quantity > 1 ? "contests.valueEach" : "contests.value", ContestText.Money(p.ValueUsd, lang))</small>
+                        @if (p.PartnerName is not null)
+                        {
+                            <span class="contest-partner">
+                                @if (p.PartnerLogo is { } logo) { <img src="@SiteUrls.ContestImage(logo)" alt="" width="40" height="40" loading="lazy" /> }
+                                <span>@Model.T("contests.offeredBy")
+                                    @if (p.PartnerUrl is not null) { <a href="@p.PartnerUrl" rel="noopener sponsored" target="_blank">@p.PartnerName</a> } else { <b>@p.PartnerName</b> }</span>
+                            </span>
+                        }
+                    </div>
+                </li>
+            }
+        </ul>
+    </section>
+    <section class="contest-box">
+        <h2>@Model.T("contests.how")</h2>
+        <p>@Model.T("contests.howText")</p>
+        <p>@Model.T("contests.openTo", ContestText.CountryList(c, lang))</p>
+        <p><a href="@rules">@Model.T("contests.readRules")</a></p>
+    </section>
+    @if (Model.Phase == ContestPhase.Closed)
+    {
+        <section class="contest-box" id="winners">
+            <h2>@Model.T("contests.winners")</h2>
+            @if (Model.Winners.Count == 0) { <p>@Model.T("contests.winnersSoon")</p> }
+            <ul class="contest-winners">
+                @foreach (var w in Model.Winners)
+                {
+                    <li><strong>@w.DisplayName</strong>, @(w.City is null ? "" : w.City + ", ")@KreyolMusic.Core.Market.Countries.Name(w.CountryCode, lang)
+                        <span class="muted" lang="@textLang">@(textLang == "fr" ? w.PrizeFr : w.PrizeEn)</span></li>
+                }
+            </ul>
+        </section>
+    }
+    @if (Model.Phase is ContestPhase.Open or ContestPhase.Upcoming) { <partial name="_Share" model="(Model.ShareUrl, c.Title(lang), lang)" /> }
+</article>

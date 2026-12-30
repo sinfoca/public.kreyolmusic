@@ -1,0 +1,20 @@
+@page "/admin/contests"
+@model KreyolMusic.Web.Pages.Admin.ContestsModel
+<div class="admin-head">
+    <h1>Contests</h1>
+    <a class="admin-button" href="/admin/contests/new">New contest</a>
+</div>
+<p class="hint">Fans enter for free on the site. When a contest closes, the site draws the winners at random, and you check them before they get an email.</p>
+@if (Model.Items.Count == 0) { <p class="admin-empty">No contests yet.</p> }
+<ul class="admin-items">
+    @foreach (var c in Model.Items)
+    {
+        var (label, css) = KreyolMusic.Web.Pages.Admin.ContestsModel.State(c, Model.Now);
+        <li class="admin-item article">
+            <div class="article-main">
+                <p><a href="/admin/contests/@c.ContestId"><strong>@c.TitleEn</strong></a> <span class="state state-@css">@label</span></p>
+                <p class="meta">@ContestText.Day(c.OpensAt, "en") to @ContestText.Day(c.ClosesAt, "en") · @c.PrizeCount @(c.PrizeCount == 1 ? "prize" : "prizes") · @c.Entries @(c.Entries == 1 ? "entry" : "entries")@(c.Partners.Count > 0 ? " · with " + string.Join(", ", c.Partners.Select(p => p.PartnerName)) : "")</p>
+            </div>
+        </li>
+    }
+</ul>

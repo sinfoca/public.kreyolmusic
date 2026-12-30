@@ -2778,4 +2778,187 @@
   <data name="playlists.closest" xml:space="preserve">
     <value>「{0}」と完全に一致するものはありません。近いものはこちらです：</value>
   </data>
+  <data name="contests.title" xml:space="preserve">
+    <value>プレゼント企画</value>
+  </data>
+  <data name="contests.lead" xml:space="preserve">
+    <value>無料で参加して、Kreyol Music とパートナーからの賞品を当てましょう。</value>
+  </data>
+  <data name="contests.empty" xml:space="preserve">
+    <value>現在募集中の企画はありません。またお越しください。</value>
+  </data>
+  <data name="contests.kicker" xml:space="preserve">
+    <value>プレゼント企画 · 参加無料</value>
+  </data>
+  <data name="contests.moment" xml:space="preserve">
+    <value>{0} {1}(モントリオール時間)</value>
+  </data>
+  <data name="contests.closes" xml:space="preserve">
+    <value>締め切り:{0}</value>
+  </data>
+  <data name="contests.opens" xml:space="preserve">
+    <value>開始:{0}</value>
+  </data>
+  <data name="contests.closed" xml:space="preserve">
+    <value>終了:{0}</value>
+  </data>
+  <data name="contests.cancelled" xml:space="preserve">
+    <value>この企画は中止になりました。</value>
+  </data>
+  <data name="contests.entries" xml:space="preserve">
+    <value>参加したファン:{0}人</value>
+  </data>
+  <data name="contests.prizes" xml:space="preserve">
+    <value>賞品</value>
+  </data>
+  <data name="contests.value" xml:space="preserve">
+    <value>約{0}相当</value>
+  </data>
+  <data name="contests.valueEach" xml:space="preserve">
+    <value>1つ約{0}相当</value>
+  </data>
+  <data name="contests.offeredBy" xml:space="preserve">
+    <value>提供:</value>
+  </data>
+  <data name="contests.enterTitle" xml:space="preserve">
+    <value>参加する</value>
+  </data>
+  <data name="contests.country" xml:space="preserve">
+    <value>お住まいの国</value>
+  </data>
+  <data name="contests.choose" xml:space="preserve">
+    <value>選択してください</value>
+  </data>
+  <data name="contests.adult" xml:space="preserve">
+    <value>私は居住地の法律で成人です。</value>
+  </data>
+  <data name="contests.accept" xml:space="preserve">
+    <value>企画の規約に同意します。この企画は Facebook、Instagram、X、YouTube が運営するものではなく、関係もありません。私は各社の責任を問いません。</value>
+  </data>
+  <data name="contests.enter" xml:space="preserve">
+    <value>無料で参加する</value>
+  </data>
+  <data name="contests.signIn" xml:space="preserve">
+    <value>サインインして参加する</value>
+  </data>
+  <data name="contests.small" xml:space="preserve">
+    <value>参加は1人1回です。購入は必要ありません。シェアは歓迎ですが、当選確率は変わりません。</value>
+  </data>
+  <data name="contests.entered" xml:space="preserve">
+    <value>参加を受け付けました。幸運を祈ります!</value>
+  </data>
+  <data name="contests.enteredHow" xml:space="preserve">
+    <value>当選した場合は、アカウントのメールアドレスにご連絡します。</value>
+  </data>
+  <data name="contests.how" xml:space="preserve">
+    <value>当選者の決め方</value>
+  </data>
+  <data name="contests.howText" xml:space="preserve">
+    <value>締め切り後、サイトが無作為に抽選します。当選確率は参加者数によって変わります。賞品を受け取るには、計算問題に自力で正しく答える必要があります。</value>
+  </data>
+  <data name="contests.openTo" xml:space="preserve">
+    <value>対象:次の国にお住まいの成人の方({0})。</value>
+  </data>
+  <data name="contests.rules" xml:space="preserve">
+    <value>企画の規約</value>
+  </data>
+  <data name="contests.readRules" xml:space="preserve">
+    <value>規約の全文を読む</value>
+  </data>
+  <data name="contests.rulesLang" xml:space="preserve">
+    <value>規約は英語とフランス語で書かれています。</value>
+  </data>
+  <data name="contests.winners" xml:space="preserve">
+    <value>当選者</value>
+  </data>
+  <data name="contests.winnersSoon" xml:space="preserve">
+    <value>締め切り後に抽選し、メールでお知らせします。公開に同意した方の名前をここに表示します。</value>
+  </data>
+  <data name="contests.errClosed" xml:space="preserve">
+    <value>現在この企画には参加できません。</value>
+  </data>
+  <data name="contests.errChecks" xml:space="preserve">
+    <value>国を選び、2つのチェックを入れてください。</value>
+  </data>
+  <data name="contests.errTeam" xml:space="preserve">
+    <value>モデレーターと Kreyol Music のスタッフは参加できません。</value>
+  </data>
+  <data name="contests.openPrize" xml:space="preserve">
+    <value>当選しました!賞品を見る</value>
+  </data>
+  <data name="contests.prize.mine" xml:space="preserve">
+    <value>当選した賞品</value>
+  </data>
+  <data name="contests.prize.drawn" xml:space="preserve">
+    <value>当選しました!</value>
+  </data>
+  <data name="contests.prize.before" xml:space="preserve">
+    <value>{0}までにお答えください。</value>
+  </data>
+  <data name="contests.prize.question" xml:space="preserve">
+    <value>自力でお答えください</value>
+  </data>
+  <data name="contests.prize.once" xml:space="preserve">
+    <value>回答は1回だけです。間違えると賞品を受け取れません。</value>
+  </data>
+  <data name="contests.prize.answer" xml:space="preserve">
+    <value>答え</value>
+  </data>
+  <data name="contests.prize.where" xml:space="preserve">
+    <value>お届け先</value>
+  </data>
+  <data name="contests.prize.size" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="contests.prize.fullName" xml:space="preserve">
+    <value>氏名</value>
+  </data>
+  <data name="contests.prize.address" xml:space="preserve">
+    <value>住所(郵便番号と国名を含む)</value>
+  </data>
+  <data name="contests.prize.use" xml:space="preserve">
+    <value>この賞品の発送にのみ使い、その後削除します。</value>
+  </data>
+  <data name="contests.prize.usePartner" xml:space="preserve">
+    <value>この賞品は {0} が発送するため、発送の目的に限り、氏名・住所・サイズをお伝えします。その後、このサイトから住所を削除します。</value>
+  </data>
+  <data name="contests.prize.show" xml:space="preserve">
+    <value>当選者として名前({0})と都市をサイトに表示してもかまいません(任意)。</value>
+  </data>
+  <data name="contests.prize.claim" xml:space="preserve">
+    <value>賞品を受け取る</value>
+  </data>
+  <data name="contests.prize.claimedShip" xml:space="preserve">
+    <value>正解です!賞品はあなたのものです。ご記入の住所にお送りします。</value>
+  </data>
+  <data name="contests.prize.claimedOther" xml:space="preserve">
+    <value>正解です!賞品はあなたのものです。受け取り方法をメールでお知らせします。</value>
+  </data>
+  <data name="contests.prize.sent" xml:space="preserve">
+    <value>賞品を発送しました。お楽しみください!</value>
+  </data>
+  <data name="contests.prize.lost" xml:space="preserve">
+    <value>答えが正しくなかったため、賞品は別の方に渡ります。ご参加ありがとうございました。</value>
+  </data>
+  <data name="contests.prize.late" xml:space="preserve">
+    <value>回答期限が過ぎたため、賞品は別の方に渡ります。</value>
+  </data>
+  <data name="contests.prize.invalid" xml:space="preserve">
+    <value>すべての項目を入力して、もう一度お試しください。回答の機会は使われていません。</value>
+  </data>
+  <data name="contests.mail.subject" xml:space="preserve">
+    <value>当選のお知らせ:{0}</value>
+  </data>
+  <data name="contests.mail.intro" xml:space="preserve">
+    <value>企画「{0}」の抽選であなたが選ばれました。</value>
+  </data>
+  <data name="contests.mail.steps" xml:space="preserve">
+    <value>賞品を受け取るには、{0}までにサインインして計算問題にお答えください。期限を過ぎると、賞品は別の方に渡ります。</value>
+  </data>
+  <data name="contests.mail.open" xml:space="preserve">
+    <value>賞品を見る</value>
+  </data>
+  <data name="contests.mail.safe" xml:space="preserve">
+    <value>賞品をお渡しするために、お金やパスワード、カード番号をお聞きすることはありません。</value>
+  </data>
 </root>

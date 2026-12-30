@@ -2324,4 +2324,187 @@
   <data name="playlists.closest" xml:space="preserve">
     <value>Nothing is written exactly like “{0}”. These are the closest:</value>
   </data>
+  <data name="contests.title" xml:space="preserve">
+    <value>Contests</value>
+  </data>
+  <data name="contests.lead" xml:space="preserve">
+    <value>Enter for free and win prizes from Kreyol Music and its partners.</value>
+  </data>
+  <data name="contests.empty" xml:space="preserve">
+    <value>No contest is open right now. Come back soon.</value>
+  </data>
+  <data name="contests.kicker" xml:space="preserve">
+    <value>Contest · free to enter</value>
+  </data>
+  <data name="contests.moment" xml:space="preserve">
+    <value>{0}, {1} (Montréal time)</value>
+  </data>
+  <data name="contests.closes" xml:space="preserve">
+    <value>Closes {0}</value>
+  </data>
+  <data name="contests.opens" xml:space="preserve">
+    <value>Opens {0}</value>
+  </data>
+  <data name="contests.closed" xml:space="preserve">
+    <value>Closed {0}</value>
+  </data>
+  <data name="contests.cancelled" xml:space="preserve">
+    <value>This contest was cancelled.</value>
+  </data>
+  <data name="contests.entries" xml:space="preserve">
+    <value>Fans entered: {0}</value>
+  </data>
+  <data name="contests.prizes" xml:space="preserve">
+    <value>Prizes</value>
+  </data>
+  <data name="contests.value" xml:space="preserve">
+    <value>Value about {0}</value>
+  </data>
+  <data name="contests.valueEach" xml:space="preserve">
+    <value>Value about {0} each</value>
+  </data>
+  <data name="contests.offeredBy" xml:space="preserve">
+    <value>Offered by</value>
+  </data>
+  <data name="contests.enterTitle" xml:space="preserve">
+    <value>Enter the contest</value>
+  </data>
+  <data name="contests.country" xml:space="preserve">
+    <value>Country where you live</value>
+  </data>
+  <data name="contests.choose" xml:space="preserve">
+    <value>Choose</value>
+  </data>
+  <data name="contests.adult" xml:space="preserve">
+    <value>I have reached the age of majority where I live.</value>
+  </data>
+  <data name="contests.accept" xml:space="preserve">
+    <value>I accept the contest rules. This contest is not run by or associated with Facebook, Instagram, X or YouTube, and I release them from any responsibility.</value>
+  </data>
+  <data name="contests.enter" xml:space="preserve">
+    <value>Enter for free</value>
+  </data>
+  <data name="contests.signIn" xml:space="preserve">
+    <value>Sign in to enter</value>
+  </data>
+  <data name="contests.small" xml:space="preserve">
+    <value>One entry per person. No purchase necessary. Sharing is welcome but never improves your chances.</value>
+  </data>
+  <data name="contests.entered" xml:space="preserve">
+    <value>You are in. Good luck!</value>
+  </data>
+  <data name="contests.enteredHow" xml:space="preserve">
+    <value>If you are drawn, we write to the email address of your account.</value>
+  </data>
+  <data name="contests.how" xml:space="preserve">
+    <value>How winners are chosen</value>
+  </data>
+  <data name="contests.howText" xml:space="preserve">
+    <value>The site draws the winners at random after the contest closes. Your chances depend on the number of entries. To receive a prize, a winner must correctly answer a math question without help.</value>
+  </data>
+  <data name="contests.openTo" xml:space="preserve">
+    <value>Open to adults who live in: {0}.</value>
+  </data>
+  <data name="contests.rules" xml:space="preserve">
+    <value>Contest rules</value>
+  </data>
+  <data name="contests.readRules" xml:space="preserve">
+    <value>Read the full rules</value>
+  </data>
+  <data name="contests.rulesLang" xml:space="preserve">
+    <value>The rules are written in English and French.</value>
+  </data>
+  <data name="contests.winners" xml:space="preserve">
+    <value>Winners</value>
+  </data>
+  <data name="contests.winnersSoon" xml:space="preserve">
+    <value>Winners are drawn after the contest closes and told by email. The names of those who agree show here.</value>
+  </data>
+  <data name="contests.errClosed" xml:space="preserve">
+    <value>You can’t enter this contest now.</value>
+  </data>
+  <data name="contests.errChecks" xml:space="preserve">
+    <value>Choose your country and check both boxes to enter.</value>
+  </data>
+  <data name="contests.errTeam" xml:space="preserve">
+    <value>Moderators and the Kreyol Music team can’t enter contests.</value>
+  </data>
+  <data name="contests.openPrize" xml:space="preserve">
+    <value>You were drawn! Open my prize</value>
+  </data>
+  <data name="contests.prize.mine" xml:space="preserve">
+    <value>My prizes</value>
+  </data>
+  <data name="contests.prize.drawn" xml:space="preserve">
+    <value>You were drawn!</value>
+  </data>
+  <data name="contests.prize.before" xml:space="preserve">
+    <value>Answer before {0}.</value>
+  </data>
+  <data name="contests.prize.question" xml:space="preserve">
+    <value>Answer without help</value>
+  </data>
+  <data name="contests.prize.once" xml:space="preserve">
+    <value>You have one try. A wrong answer loses the prize.</value>
+  </data>
+  <data name="contests.prize.answer" xml:space="preserve">
+    <value>Your answer</value>
+  </data>
+  <data name="contests.prize.where" xml:space="preserve">
+    <value>Where should we send it?</value>
+  </data>
+  <data name="contests.prize.size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="contests.prize.fullName" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="contests.prize.address" xml:space="preserve">
+    <value>Address, with postal code and country</value>
+  </data>
+  <data name="contests.prize.use" xml:space="preserve">
+    <value>Used only to send this prize, then deleted.</value>
+  </data>
+  <data name="contests.prize.usePartner" xml:space="preserve">
+    <value>{0} sends this prize, so we give them your name, address and size for that only. We then delete your address from this site.</value>
+  </data>
+  <data name="contests.prize.show" xml:space="preserve">
+    <value>You may show my name ({0}) and city on the site as a winner (optional).</value>
+  </data>
+  <data name="contests.prize.claim" xml:space="preserve">
+    <value>Claim my prize</value>
+  </data>
+  <data name="contests.prize.claimedShip" xml:space="preserve">
+    <value>Right answer! The prize is yours. We will send it to the address you gave.</value>
+  </data>
+  <data name="contests.prize.claimedOther" xml:space="preserve">
+    <value>Right answer! The prize is yours. We will write to you by email about how to receive it.</value>
+  </data>
+  <data name="contests.prize.sent" xml:space="preserve">
+    <value>Your prize was sent. Enjoy it!</value>
+  </data>
+  <data name="contests.prize.lost" xml:space="preserve">
+    <value>The answer was not right, so this prize goes to someone else. Thank you for taking part.</value>
+  </data>
+  <data name="contests.prize.late" xml:space="preserve">
+    <value>The time to answer is over, so this prize goes to someone else.</value>
+  </data>
+  <data name="contests.prize.invalid" xml:space="preserve">
+    <value>Fill in every field, then try again. Your try was not used.</value>
+  </data>
+  <data name="contests.mail.subject" xml:space="preserve">
+    <value>You were drawn: {0}</value>
+  </data>
+  <data name="contests.mail.intro" xml:space="preserve">
+    <value>Your name was drawn in our contest “{0}”.</value>
+  </data>
+  <data name="contests.mail.steps" xml:space="preserve">
+    <value>To receive your prize, sign in and answer a math question before {0}. After that, the prize goes to someone else.</value>
+  </data>
+  <data name="contests.mail.open" xml:space="preserve">
+    <value>Open my prize</value>
+  </data>
+  <data name="contests.mail.safe" xml:space="preserve">
+    <value>We never ask for money, a password or a card number to give you a prize.</value>
+  </data>
 </root>

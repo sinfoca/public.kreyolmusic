@@ -1,0 +1,28 @@
+-- Rollback of 033_contests.sql: removes the contests, their entries, winners and pictures. Deploy the site's previous version first.
+begin;
+drop function if exists fans.fn_public_admin_contest_sent(uuid, uuid, timestamptz);
+drop function if exists fans.fn_public_admin_contest_replace(uuid, uuid, timestamptz);
+drop function if exists fans.fn_public_admin_contest_notify_release(uuid, uuid);
+drop function if exists fans.fn_public_admin_contest_notify_claim(uuid, bigint, timestamptz, uuid[], timestamptz);
+drop function if exists fans.fn_public_admin_contest_winner_list(uuid, bigint);
+drop function if exists fans.fn_public_admin_contest_status(uuid, bigint, text, timestamptz);
+drop function if exists fans.fn_public_admin_contest_publish(uuid, bigint, timestamptz, text, text, timestamptz);
+drop function if exists fans.fn_public_admin_contest_save(uuid, bigint, text, text, text, text, text, timestamptz, timestamptz, text[], text, uuid, timestamptz);
+drop function if exists fans.fn_public_admin_contest_image_add(uuid, bytea, text, timestamptz);
+drop function if exists fans.fn_public_admin_contest_item(uuid, bigint);
+drop function if exists fans.fn_public_admin_contest_list(uuid);
+drop function if exists fans.fn_public_contest_draw_due(timestamptz);
+drop function if exists fans.fn_public_contest_export(uuid);
+drop function if exists fans.fn_public_contest_prize_claim(uuid, uuid, integer, text, text, text, boolean, timestamptz);
+drop function if exists fans.fn_public_contest_prize_list(uuid, uuid);
+drop function if exists fans.fn_public_contest_winner_names(bigint);
+drop function if exists fans.fn_public_contest_enter(uuid, bigint, text, text, timestamptz);
+drop function if exists fans.fn_public_contest_mine(uuid, bigint);
+drop function if exists fans.fn_public_contest_image(uuid);
+drop function if exists fans.fn_public_contest_item(bigint);
+drop function if exists fans.fn_public_contest_list(timestamptz);
+drop function if exists fans.contest_pick(bigint, bigint, uuid, timestamptz);
+drop function if exists fans.contest_eligible(uuid);
+drop view if exists fans.contest_full;
+drop table if exists fans.contest_delivery, fans.contest_winner, fans.contest_entry, fans.contest_prize, fans.contest, fans.contest_image;
+commit;

@@ -163,6 +163,17 @@ public static class SiteUrls
     public static string StoreLogo(long storeId, DateTimeOffset version) => $"/market/logo/{storeId}?v={version.ToUnixTimeSeconds()}";
     public static string StorePhoto(long photoId) => $"/market/photo/{photoId}";
     public static string MyStores(string lang) => $"/{lang}/account/stores";
+    public static string Contests(string lang) => $"/{lang}/contests";
+    public static string Contest(string lang, long contestId, string slug) => $"/{lang}/contests/{contestId}/{slug}";
+    public static string ContestEnter(string lang, long contestId) => $"/{lang}/contests/{contestId}/enter";
+    public static string ContestRules(string lang, long contestId) => $"/{lang}/contests/{contestId}/rules";
+    /// <summary>A contest's photo or a partner's logo.</summary>
+    public static string ContestImage(Guid imageId) => $"/contests/images/{imageId:N}";
+    /// <summary>The picture to post on social media. shape: "square" or "wide". The version only makes apps fetch a changed one.</summary>
+    public static string ContestPicture(long contestId, string lang, string shape, DateTimeOffset version) =>
+        $"/contests/{contestId}/{lang}-{shape}.png?v={version.ToUnixTimeSeconds()}";
+    /// <summary>Where a winner answers the question and gives their address.</summary>
+    public static string Prize(string lang, Guid winnerId) => $"/{lang}/account/prizes/{winnerId:N}";
     public static string EventGoing(string lang, long eventId) => $"/{lang}/events/{eventId}/going";
     public static string MyEvents(string lang) => $"/{lang}/account/events";
     public static string MyEventEdit(string lang, long? eventId = null) =>

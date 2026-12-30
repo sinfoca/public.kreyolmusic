@@ -171,6 +171,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "023_playlists.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "024_event_place_going.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "025_polls.sql")),
+            "drop view if exists fans.contest_full cascade; drop table if exists fans.contest_delivery, fans.contest_winner, fans.contest_entry, fans.contest_prize, fans.contest, fans.contest_image cascade;",
             "drop table if exists fans.email_setting, fans.email_sent, fans.email_consent, fans.email_pref, fans.alert_item, fans.site_follow cascade;",
             "truncate fans.poll_vote, fans.poll_option, fans.playlist_track, fans.playlist, fans.event_going, fans.event_place, fans.member_event, fans.member_photo, fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member, fans.article_view restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")),
@@ -183,7 +184,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "029_alerts.sql")),
             // Comments and reactions on playlists.
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "031_playlist_comments.sql")),
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "032_playlist_copy.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "032_playlist_copy.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "033_contests.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

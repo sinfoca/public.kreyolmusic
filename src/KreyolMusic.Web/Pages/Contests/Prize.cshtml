@@ -1,0 +1,69 @@
+@page "/{lang:lang}/account/prizes/{id:guid}"
+@model KreyolMusic.Web.Pages.Contests.PrizeModel
+@using KreyolMusic.Core.Fans
+@{
+    var p = Model.Prize;
+    var textLang = ContestLang.For(Model.Lang);
+    var isProduct = p.Kind == ContestPrize.Product;
+    var waiting = p.Status == "notified" && !Model.IsLate;
+}
+<article class="article contest">
+    <p class="crumbs"><a href="@SiteUrls.Account(Model.Lang)">@Model.T("nav.account")</a> <span aria-current="page" lang="@textLang">@p.Title(Model.Lang)</span></p>
+    <header class="contest-hero">
+        <div>
+            <p class="contest-kicker">@Model.T("contests.prize.drawn")</p>
+            <h1 lang="@textLang">@p.Prize(Model.Lang)</h1>
+            @if (p.PartnerName is not null) { <p>@Model.T("contests.offeredBy") @p.PartnerName</p> }
+            @if (waiting) { <p>@Model.T("contests.prize.before", ContestText.Moment(p.ClaimBy!.Value, Model.Lang))</p> }
+        </div>
+    </header>
+    @if (Model.Error is { } error) { <p class="error" role="alert">@error</p> }
+    @if (!waiting)
+    {
+        <p class="contest-box" role="status">@Model.T(p.Status switch
+        {
+            "claimed" => isProduct ? "contests.prize.claimedShip" : "contests.prize.claimedOther",
+            "sent" => "contests.prize.sent",
+            "lost" => "contests.prize.lost",
+            _ => "contests.prize.late",
+        })</p>
+    }
+    else
+    {
+        <form method="post" action="@SiteUrls.Prize(Model.Lang, p.WinnerId)" asp-antiforgery="true">
+            <section class="contest-box">
+                <h2>@Model.T("contests.prize.question")</h2>
+                <p class="contest-question">@p.Question = ?</p>
+                <p>@Model.T("contests.prize.once")</p>
+                <label for="answer">@Model.T("contests.prize.answer")</label>
+                <input type="text" id="answer" name="Answer" value="@Model.Answer" inputmode="numeric" pattern="\s*[0-9]{1,5}\s*" maxlength="8" autocomplete="off" required class="contest-answer" />
+            </section>
+            @if (isProduct)
+            {
+                <section class="contest-box">
+                    <h2>@Model.T("contests.prize.where")</h2>
+                    @if (p.NeedsSize)
+                    {
+                        <label for="size">@Model.T("contests.prize.size")</label>
+                        <select id="size" name="Size" required>
+                            <option value="">@Model.T("contests.choose")</option>
+                            @foreach (var s in ContestPrize.Sizes) { <option value="@s" selected="@(s == Model.Size)">@s</option> }
+                        </select>
+                    }
+                    <label for="full-name">@Model.T("contests.prize.fullName")</label>
+                    <input type="text" id="full-name" name="FullName" value="@Model.FullName" minlength="2" maxlength="100" autocomplete="name" required />
+                    <label for="address">@Model.T("contests.prize.address")</label>
+                    <textarea id="address" name="Address" rows="4" minlength="8" maxlength="400" autocomplete="street-address" required>@Model.Address</textarea>
+                    <p class="hint">@(p is { PartnerShips: true, PartnerName: { } partner } ? Model.T("contests.prize.usePartner", partner) : Model.T("contests.prize.use"))</p>
+                </section>
+            }
+            <section class="contest-box">
+                @if (Model.DisplayName is { } name)
+                {
+                    <label class="contest-check"><input type="checkbox" name="ShowName" value="true" checked="@Model.ShowName" /> <span>@Model.T("contests.prize.show", name)</span></label>
+                }
+                <button type="submit" class="accent contest-enter">@Model.T("contests.prize.claim")</button>
+            </section>
+        </form>
+    }
+</article>
