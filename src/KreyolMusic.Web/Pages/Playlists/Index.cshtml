@@ -1,0 +1,19 @@
+@page "/{lang:lang}/playlists"
+@model KreyolMusic.Web.Pages.Playlists.IndexModel
+<section class="playlists">
+    <p class="crumbs"><a href="@SiteUrls.Music(Model.Lang)">@Model.T("music.title")</a></p>
+    <h1 class="page-title">@Model.T("playlists.title")</h1>
+    <p class="lead">@Model.T("playlists.lead")</p>
+    <p class="market-cta">
+        <a class="button" href="@SiteUrls.PlaylistEdit(Model.Lang)">@Model.T("playlists.create")</a>
+        <a href="@SiteUrls.MyPlaylists(Model.Lang)">@Model.T("playlists.mine")</a>
+    </p>
+    @if (Model.Items.Count == 0)
+    {
+        <p class="empty">@Model.T("playlists.empty")</p>
+    }
+    else
+    {
+        <partial name="_PlaylistGrid" model="(Model.Items, Model.Lang)" />
+    }
+</section>

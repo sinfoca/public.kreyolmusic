@@ -64,6 +64,7 @@ builder.Services.AddSingleton<ICultureRepository, NpgsqlCultureRepository>();
 builder.Services.AddSingleton<IStoreRepository, NpgsqlStoreRepository>();
 builder.Services.AddSingleton<BusinessCatalog>();
 builder.Services.AddSingleton<KreyolMusic.Core.Follow.IFollowRepository, KreyolMusic.Core.Follow.NpgsqlFollowRepository>();
+builder.Services.AddSingleton<KreyolMusic.Core.Playlists.IPlaylistStore, KreyolMusic.Core.Playlists.NpgsqlPlaylistStore>();
 builder.Services.AddScoped<MarketService>();
 // Map pins for businesses: found from their address with OpenStreetMap's Nominatim when saved.
 // Set Geocoding:Enabled=false to turn it off (owners can still place their pin by hand).

@@ -17,6 +17,14 @@
         <partial name="_ReleaseGrid" model="(Model.Featured, lang)" />
     }
 
+    <h2>@Model.T("playlists.title")</h2>
+    <p class="market-cta"><a class="button" href="@SiteUrls.PlaylistEdit(lang)">@Model.T("playlists.create")</a> <span>@Model.T("playlists.lead")</span></p>
+    @if (Model.Playlists.Count > 0)
+    {
+        <partial name="/Pages/Playlists/_PlaylistGrid.cshtml" model="(Model.Playlists, lang)" />
+        <p class="more"><a href="@SiteUrls.Playlists(lang)">@Model.T("playlists.all") →</a></p>
+    }
+
     @if (Model.Labels.Count > 0)
     {
         <h2>@Model.T("music.labels")</h2>

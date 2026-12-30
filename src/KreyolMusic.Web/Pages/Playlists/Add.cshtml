@@ -1,0 +1,40 @@
+@page "/{lang:lang}/playlists/add"
+@model KreyolMusic.Web.Pages.Playlists.AddModel
+@using KreyolMusic.Core.Playlists
+@{
+    var lang = Model.Lang;
+    var t = Model.Song;
+}
+<section class="playlist-edit">
+    <p class="crumbs"><a href="@SiteUrls.Release(lang, t.Release.ReleaseId, t.Release.Slug)">@t.Release.Title</a></p>
+    <h1 class="page-title">@Model.T("playlists.addTo")</h1>
+    <p class="lead"><strong>@t.Title</strong>@if (t.Artists is not null) { <text> · </text> @t.Artists }</p>
+    @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+    @if (Model.Mine.Count > 0)
+    {
+        <ul class="track-list edit-list pick-list">
+            @foreach (var p in Model.Mine)
+            {
+                <li>
+                    <partial name="_PlaylistCover" model="p.Covers" />
+                    <span class="t"><strong>@p.Title</strong><span class="credits">@Model.T("playlists.songCount", p.TrackCount)</span></span>
+                    @if (p.HasTrack) { <span class="d">✓ @Model.T("playlists.inList")</span> }
+                    else
+                    {
+                        <form method="post" action="@SiteUrls.PlaylistAdd(lang, t.TrackId, Model.Back)" asp-antiforgery="true">
+                            <input type="hidden" name="playlist" value="@p.PlaylistId" />
+                            <button type="submit" class="add-song" aria-label="@Model.T("playlists.addToNamed", p.Title)">+ @Model.T("playlists.add")</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+    }
+    <h2>@Model.T("playlists.newOne")</h2>
+    <form method="post" action="@SiteUrls.PlaylistAdd(lang, t.TrackId, Model.Back)" asp-antiforgery="true" class="playlist-form">
+        <label for="title">@Model.T("playlists.name")</label>
+        <input id="title" name="title" type="text" required maxlength="@PlaylistRules.MaxTitle" placeholder="@Model.T("playlists.nameHint")" value="@Model.NewTitle" />
+        <p class="hint">@Model.T("playlists.nameShown")</p>
+        <button type="submit">@Model.T("playlists.createWithSong")</button>
+    </form>
+</section>

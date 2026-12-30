@@ -2295,4 +2295,172 @@
   <data name="reminder.why" xml:space="preserve">
     <value>Ou resevwa imèl sa a paske ou te mande yon rapèl sou Kreyol Music. Ou ka sispann li sou paj evènman an.</value>
   </data>
+  <data name="playlists.title" xml:space="preserve">
+    <value>Lis mizik</value>
+  </data>
+  <data name="playlists.lead" xml:space="preserve">
+    <value>Lis chante fanatik mizik kreyòl yo fè. Koute yo, oswa fè pa w epi pataje l.</value>
+  </data>
+  <data name="playlists.all" xml:space="preserve">
+    <value>Tout lis mizik yo</value>
+  </data>
+  <data name="playlists.mine" xml:space="preserve">
+    <value>Lis mizik mwen yo</value>
+  </data>
+  <data name="playlists.create" xml:space="preserve">
+    <value>Kreye yon lis mizik</value>
+  </data>
+  <data name="playlists.offer" xml:space="preserve">
+    <value>Chwazi chante ou yo, bay lis la yon non epi voye l bay zanmi w.</value>
+  </data>
+  <data name="playlists.none" xml:space="preserve">
+    <value>Ou poko fè okenn lis mizik.</value>
+  </data>
+  <data name="playlists.empty" xml:space="preserve">
+    <value>Poko gen lis mizik isit la. Fè premye a.</value>
+  </data>
+  <data name="playlists.by" xml:space="preserve">
+    <value>Pa {0}</value>
+  </data>
+  <data name="playlists.songCount" xml:space="preserve">
+    <value>Chante: {0}</value>
+  </data>
+  <data name="playlists.songs" xml:space="preserve">
+    <value>Chante yo</value>
+  </data>
+  <data name="playlists.noSongs" xml:space="preserve">
+    <value>Lis sa a poko gen chante.</value>
+  </data>
+  <data name="playlists.noSongsYet" xml:space="preserve">
+    <value>Poko gen chante. Chèche anba a pou ajoute premye a.</value>
+  </data>
+  <data name="playlists.addSongs" xml:space="preserve">
+    <value>Ajoute chante</value>
+  </data>
+  <data name="playlists.search" xml:space="preserve">
+    <value>Chèche chante ak atis</value>
+  </data>
+  <data name="playlists.add" xml:space="preserve">
+    <value>Ajoute</value>
+  </data>
+  <data name="playlists.addTo" xml:space="preserve">
+    <value>Ajoute nan yon lis mizik</value>
+  </data>
+  <data name="playlists.addSong" xml:space="preserve">
+    <value>Ajoute {0} nan yon lis mizik</value>
+  </data>
+  <data name="playlists.addToNamed" xml:space="preserve">
+    <value>Ajoute nan {0}</value>
+  </data>
+  <data name="playlists.added" xml:space="preserve">
+    <value>Nou ajoute “{0}” nan “{1}”.</value>
+  </data>
+  <data name="playlists.inList" xml:space="preserve">
+    <value>Nan lis la</value>
+  </data>
+  <data name="playlists.newOne" xml:space="preserve">
+    <value>Nouvo lis mizik</value>
+  </data>
+  <data name="playlists.name" xml:space="preserve">
+    <value>Non</value>
+  </data>
+  <data name="playlists.nameHint" xml:space="preserve">
+    <value>Konpa pou kwit manje dimanch</value>
+  </data>
+  <data name="playlists.about" xml:space="preserve">
+    <value>Deskripsyon (si w vle)</value>
+  </data>
+  <data name="playlists.who" xml:space="preserve">
+    <value>Ki moun ki ka louvri l?</value>
+  </data>
+  <data name="playlists.who.link" xml:space="preserve">
+    <value>Nenpòt moun ki gen lyen an</value>
+  </data>
+  <data name="playlists.who.me" xml:space="preserve">
+    <value>Mwen sèlman</value>
+  </data>
+  <data name="playlists.nameShown" xml:space="preserve">
+    <value>Non ou parèt sou lis mizik ou pataje yo.</value>
+  </data>
+  <data name="playlists.createAndAdd" xml:space="preserve">
+    <value>Kreye l epi ajoute chante</value>
+  </data>
+  <data name="playlists.createWithSong" xml:space="preserve">
+    <value>Kreye l ak chante sa a</value>
+  </data>
+  <data name="playlists.save" xml:space="preserve">
+    <value>Anrejistre</value>
+  </data>
+  <data name="playlists.saved" xml:space="preserve">
+    <value>Lis mizik la anrejistre.</value>
+  </data>
+  <data name="playlists.edit" xml:space="preserve">
+    <value>Modifye</value>
+  </data>
+  <data name="playlists.open" xml:space="preserve">
+    <value>Louvri lis mizik la</value>
+  </data>
+  <data name="playlists.details" xml:space="preserve">
+    <value>Non ak pataj</value>
+  </data>
+  <data name="playlists.up" xml:space="preserve">
+    <value>Monte {0}</value>
+  </data>
+  <data name="playlists.down" xml:space="preserve">
+    <value>Desann {0}</value>
+  </data>
+  <data name="playlists.remove" xml:space="preserve">
+    <value>Retire {0}</value>
+  </data>
+  <data name="playlists.delete" xml:space="preserve">
+    <value>Efase lis mizik sa a</value>
+  </data>
+  <data name="playlists.deleteSure" xml:space="preserve">
+    <value>Ou pap ka defè sa, epi lyen ou te pataje yo pap mache ankò.</value>
+  </data>
+  <data name="playlists.deleted" xml:space="preserve">
+    <value>Lis mizik la efase.</value>
+  </data>
+  <data name="playlists.bad" xml:space="preserve">
+    <value>Bay lis la yon non ki pa depase {0} karaktè. Deskripsyon an ka gen jiska {1}.</value>
+  </data>
+  <data name="playlists.tooMany" xml:space="preserve">
+    <value>Ou ka gen jiska {0} lis mizik. Efase youn pou fè yon lòt.</value>
+  </data>
+  <data name="playlists.full" xml:space="preserve">
+    <value>Yon lis mizik ka gen jiska {0} chante.</value>
+  </data>
+  <data name="playlists.privateNote" xml:space="preserve">
+    <value>Se ou sèl ki ka wè lis sa a. Pou pataje l, modifye l epi chwazi “Nenpòt moun ki gen lyen an”.</value>
+  </data>
+  <data name="playlists.hiddenNote" xml:space="preserve">
+    <value>Yon moderatè retire lis sa a, kidonk lòt moun pa ka louvri l.</value>
+  </data>
+  <data name="playlists.state.shared" xml:space="preserve">
+    <value>Nenpòt moun ki gen lyen an</value>
+  </data>
+  <data name="playlists.state.private" xml:space="preserve">
+    <value>Mwen sèlman</value>
+  </data>
+  <data name="playlists.state.hidden" xml:space="preserve">
+    <value>Yo retire l</value>
+  </data>
+  <data name="playlists.review.new" xml:space="preserve">
+    <value>Pou revize</value>
+  </data>
+  <data name="playlists.review.listed" xml:space="preserve">
+    <value>Sou paj Lis mizik la</value>
+  </data>
+  <data name="playlists.review.hidden" xml:space="preserve">
+    <value>Yo retire yo</value>
+  </data>
+  <data name="playlists.do.list" xml:space="preserve">
+    <value>Mete l sou paj Lis mizik la</value>
+  </data>
+  <data name="playlists.do.unlist" xml:space="preserve">
+    <value>Retire l sou paj Lis mizik la</value>
+  </data>
+  <data name="playlists.do.hide" xml:space="preserve">
+    <value>Retire l nèt</value>
+  </data>
 </root>
