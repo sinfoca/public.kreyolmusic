@@ -68,6 +68,8 @@ public static class SiteUrls
     /// <summary>Asks which playlist a song goes into. back: the page to return to (its album when left out).</summary>
     public static string PlaylistAdd(string lang, int trackId, string? back = null) =>
         $"/{lang}/playlists/add?track={trackId}" + (back is null ? "" : $"&back={Uri.EscapeDataString(back)}");
+    /// <summary>"Start from this playlist": a visitor picks its songs for a list of their own.</summary>
+    public static string PlaylistCopy(string lang, long playlistId) => $"/{lang}/playlists/copy?from={playlistId}";
     public static string MyPlaylists(string lang) => $"/{lang}/account/playlists";
     public static string PlaylistEdit(string lang, long? playlistId = null) =>
         $"/{lang}/account/playlists/edit" + (playlistId is { } id ? $"/{id}" : "");

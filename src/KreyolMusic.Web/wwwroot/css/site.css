@@ -1108,6 +1108,16 @@ a.card-store:hover { color: var(--color-accent-ink); }
 .culture-invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);
   padding: var(--space-5); border-radius: var(--radius-lg); background: var(--color-accent-soft); color: var(--color-accent-ink); }
 .culture-invite p { margin: 0; max-width: 40rem; }
+.playlist-invite { margin: var(--space-5) 0; }
+.playlist-invite h2 { margin: 0 0 var(--space-2); font-size: 1.5rem; color: inherit; }
+.playlist-invite .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.copy-form fieldset { border: 0; padding: 0; margin: var(--space-4) 0; }
+.copy-form legend { padding: 0; font-weight: 700; margin-bottom: var(--space-2); }
+.copy-form .pick-song { display: flex; align-items: center; gap: var(--space-3); padding: 10px 4px; margin: 0; border-bottom: 1px solid var(--color-border);
+  font-weight: 400; cursor: pointer; }
+.copy-form .pick-song input { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--color-primary); }
+.copy-form .pick-song strong { display: block; }
+.copy-form .credits { font-size: var(--text-sm); color: var(--color-text-muted); }
 .culture-others { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .culture-others a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: var(--radius-pill);
   background: var(--color-surface); border: 1px solid var(--color-border); text-decoration: none; color: var(--color-text); font-weight: 600; }

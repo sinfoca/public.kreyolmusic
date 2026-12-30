@@ -299,4 +299,48 @@ public sealed class PlaylistTests : IAsyncLifetime
         Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.comment"));
         Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.reaction"));
     }
+
+    [DbFact]
+    public async Task A_visitor_starts_a_playlist_from_a_shared_one_and_signs_up_to_save_it()
+    {
+        const string Copy = "/en/playlists/copy?from=1";
+        var owner = await FanWithPlaylistAsync();
+        var visitor = _factory.Browser();
+        var html = await Html(visitor, List);
+        Assert.Contains("Make your own playlist", html);
+        Assert.Contains($"href=\"{Copy}\"", html);
+        Assert.DoesNotContain("Make your own playlist", await Html(owner, List));
+
+        html = await Html(visitor, Copy);
+        Assert.Contains("You sign in when you save", html);
+        Assert.Contains("name=\"tracks\" value=\"1160\" checked", html);
+        var r = await visitor.SubmitFormAsync(Copy, new() { ["title"] = "Mine" });
+        Assert.Contains("Choose at least one song.", await r.Content.ReadAsStringAsync());
+        Assert.Contains("Give the playlist a name", await (await visitor.SubmitFormAsync(Copy, new() { ["title"] = " ", ["tracks"] = "1160" }))
+            .Content.ReadAsStringAsync());
+
+        // Saved after signing up and choosing a name: only the song that was kept.
+        r = await visitor.SubmitFormAsync(Copy, new() { ["title"] = "Mine", ["tracks"] = "1161" });
+        Assert.StartsWith("/en/sign-in?returnUrl=", r.Location());
+        await visitor.SubmitFormAsync(r.Location()!, new() { ["Email"] = "new@example.com", ["ReturnUrl"] = Uri.UnescapeDataString(r.Location()!.Split('=', 2)[1]) }, "/en/sign-in");
+        r = await visitor.SubmitFormAsync("/en/sign-in/verify", new() { ["Code"] = _factory.Email.LastCodeFor("new@example.com") });
+        for (var hops = 0; r.Location() is { } to && to != "/en/join" && hops < 3; hops++) r = await visitor.GetAsync(to);
+        r = await visitor.SubmitFormAsync("/en/join", new() { ["DisplayName"] = "Newcomer", ["PreferredLang"] = "en", ["SiteId"] = "", ["AcceptTerms"] = "true" });
+        Assert.Equal(Copy + "&handler=resume", r.Location());
+        r = await visitor.GetAsync(r.Location());
+        Assert.Equal("/en/account/playlists/edit/2", r.Location());
+        Assert.Contains("Your playlist is ready.", await Html(visitor, r.Location()!));
+        Assert.Equal("1161", await Fans.ScalarAsync("select string_agg(track_id::text, ',') from fans.playlist_track where playlist_id = 2"));
+        Assert.Equal("new", await Fans.ScalarAsync("select review from fans.playlist where playlist_id = 2"));
+        // Going back to that address doesn't save it twice.
+        Assert.Equal(Copy, (await visitor.GetAsync(Copy + "&handler=resume")).Location());
+        Assert.Equal(2L, await Fans.ScalarAsync("select count(*) from fans.playlist"));
+
+        // Signed in it saves at once; a private or unknown playlist can't be copied.
+        Assert.Equal("/en/account/playlists/edit/3", (await visitor.SubmitFormAsync(Copy, new() { ["title"] = "Two", ["tracks"] = "1160" })).Location());
+        await Save(owner, Edit, "Sunday Konpa", shared: false);
+        Assert.Equal(HttpStatusCode.NotFound, await Status(visitor, Copy));
+        Assert.Equal(HttpStatusCode.NotFound, await Status(visitor, "/en/playlists/copy?from=99"));
+        Assert.Equal("not_found", await Fans.ScalarAsync("select outcome from fans.fn_public_playlist_copy((select member_id from fans.member where email = 'new@example.com'), 1, 'x', array[1160], now())"));
+    }
 }

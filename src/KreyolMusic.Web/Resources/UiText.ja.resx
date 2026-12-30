@@ -2718,4 +2718,25 @@
   <data name="account.newNone" xml:space="preserve">
     <value>過去30日間の新着はありません。</value>
   </data>
+  <data name="playlists.invite" xml:space="preserve">
+    <value>自分のプレイリストを作ろう</value>
+  </data>
+  <data name="playlists.startFrom" xml:space="preserve">
+    <value>このプレイリストから始める</value>
+  </data>
+  <data name="playlists.pickSongs" xml:space="preserve">
+    <value>好きな曲を残して、ほかの曲のチェックを外してください。あとで曲を追加したり、順番を変えたりできます。</value>
+  </data>
+  <data name="playlists.pickOne" xml:space="preserve">
+    <value>曲を1曲以上選んでください。</value>
+  </data>
+  <data name="playlists.freeToSave" xml:space="preserve">
+    <value>無料です。保存するときにログインします。選んだ内容はそのまま残ります。</value>
+  </data>
+  <data name="playlists.saveMine" xml:space="preserve">
+    <value>プレイリストを保存</value>
+  </data>
+  <data name="playlists.ready" xml:space="preserve">
+    <value>プレイリストができました。曲を追加したり、友だちにシェアしたりしましょう。</value>
+  </data>
 </root>

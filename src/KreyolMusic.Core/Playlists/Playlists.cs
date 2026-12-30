@@ -66,6 +66,9 @@ public interface IPlaylistStore
 
     Task<(long? PlaylistId, PlaylistOutcome Outcome)> SaveAsync(Guid memberId, long? playlistId, string? title,
         string? description, bool shared, DateTimeOffset now, CancellationToken ct = default);
+    /// <summary>Makes the member a new playlist from the songs they picked on one they can open.</summary>
+    Task<(long? PlaylistId, PlaylistOutcome Outcome)> CopyAsync(Guid memberId, long sourceId, string? title, int[] trackIds,
+        DateTimeOffset now, CancellationToken ct = default);
     Task<bool> DeleteAsync(Guid memberId, long playlistId, CancellationToken ct = default);
     Task<PlaylistOutcome> AddTrackAsync(Guid memberId, long playlistId, int trackId, DateTimeOffset now, CancellationToken ct = default);
     Task<bool> RemoveTrackAsync(Guid memberId, long playlistId, int trackId, DateTimeOffset now, CancellationToken ct = default);
@@ -129,6 +132,16 @@ public sealed class NpgsqlPlaylistStore(NpgsqlDataSource db) : IPlaylistStore
             // Browsers send line breaks as two characters, which would count twice against the limit.
             P("p_description", NpgsqlDbType.Text, description?.ReplaceLineEndings("\n")),
             P("p_visibility", shared ? PlaylistRules.Shared : PlaylistRules.Private), P("p_now", now));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        if (!await r.ReadAsync(ct)) return (null, PlaylistOutcome.Invalid);
+        return (r.IsDBNull(0) ? null : r.GetInt64(0), Outcome(r.GetString(1)));
+    }
+
+    public async Task<(long? PlaylistId, PlaylistOutcome Outcome)> CopyAsync(Guid memberId, long sourceId, string? title,
+        int[] trackIds, DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_playlist_copy", P("p_member_id", memberId), P("p_source_id", sourceId),
+            P("p_title", NpgsqlDbType.Text, title), P("p_track_ids", trackIds), P("p_now", now));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         if (!await r.ReadAsync(ct)) return (null, PlaylistOutcome.Invalid);
         return (r.IsDBNull(0) ? null : r.GetInt64(0), Outcome(r.GetString(1)));

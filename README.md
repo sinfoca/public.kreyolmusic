@@ -224,6 +224,9 @@ it: the Music page reads it.
 The newest approved lists show on the home page, which invites fans to make one while there are none. The menu links to
 the full list under Music.
 
+A playlist invites its visitors to make their own: `/{lang}/playlists/copy?from={id}` starts one from its songs, and asks
+them to sign in only to save (`database/fans/032_playlist_copy.sql`, run it before deploying).
+
 `playlist-player.js` plays the songs in order with YouTube's IFrame API: YouTube's own `playlist` setting could skip the first
 song. That page alone allows scripts from www.youtube.com, and only while a song is open.
 

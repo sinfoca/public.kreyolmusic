@@ -1,0 +1,30 @@
+@page "/{lang:lang}/playlists/copy"
+@model KreyolMusic.Web.Pages.Playlists.CopyModel
+@using KreyolMusic.Core.Playlists
+@{
+    var lang = Model.Lang;
+    var p = Model.Source;
+}
+<section class="playlist-edit">
+    <partial name="_MusicCrumbs" model='new MusicCrumbs(lang, Model.T("playlists.invite"), (p.Title, SiteUrls.Playlist(lang, p.PlaylistId, p.Slug)))' />
+    <h1 class="page-title">@Model.T("playlists.invite")</h1>
+    <p class="lead">@Model.T("playlists.pickSongs")</p>
+    @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+    <form method="post" action="@SiteUrls.PlaylistCopy(lang, p.PlaylistId)" asp-antiforgery="true" class="playlist-form copy-form">
+        <label for="title">@Model.T("playlists.name")</label>
+        <input id="title" name="title" type="text" required maxlength="@PlaylistRules.MaxTitle" placeholder="@Model.T("playlists.nameHint")" value="@Model.NewTitle" />
+        <p class="hint">@Model.T("playlists.nameShown")</p>
+        <fieldset>
+            <legend>@Model.T("playlists.songs")</legend>
+            @foreach (var t in Model.Songs)
+            {
+                <label class="pick-song">
+                    <input type="checkbox" name="tracks" value="@t.TrackId" checked="@Model.Picked(t.TrackId)" />
+                    <span class="t"><strong>@t.Title</strong><span class="credits">@(t.Artists ?? t.Release.Title)</span></span>
+                </label>
+            }
+        </fieldset>
+        @if (!Model.SignedIn) { <p class="hint">@Model.T("playlists.freeToSave")</p> }
+        <button type="submit">@Model.T("playlists.saveMine")</button>
+    </form>
+</section>

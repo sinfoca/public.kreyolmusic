@@ -4,12 +4,12 @@ using Microsoft.AspNetCore.DataProtection;
 
 namespace KreyolMusic.Web.Infrastructure;
 
-/// <summary>What a visitor wrote or picked before signing in: a comment's text or a poll answer.</summary>
+/// <summary>What a visitor wrote or picked before signing in: a comment's text, a poll answer or the songs for a playlist.</summary>
 public sealed record PendingPost(string Action, string Value, string? ReturnUrl);
 
-/// <summary>Keeps a visitor's comment or vote while they sign in, so it can be posted as soon as they are back.
-/// It travels in an encrypted cookie that lasts an hour and is only sent to that one article's, event's or thread's
-/// own address, so nothing is stored for people who never finish signing in.</summary>
+/// <summary>Keeps a visitor's comment, vote or new playlist while they sign in, so it can be saved as soon as they are back.
+/// It travels in an encrypted cookie that lasts an hour and is only sent to the one
+/// address that needs it, so nothing is stored for people who never finish signing in.</summary>
 public sealed class PendingPosts(IDataProtectionProvider protection)
 {
     private const string Cookie = "km_pending";

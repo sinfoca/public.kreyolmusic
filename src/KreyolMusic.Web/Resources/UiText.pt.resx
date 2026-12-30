@@ -2718,4 +2718,25 @@
   <data name="account.newNone" xml:space="preserve">
     <value>Nada de novo nos últimos 30 dias.</value>
   </data>
+  <data name="playlists.invite" xml:space="preserve">
+    <value>Crie a sua própria playlist</value>
+  </data>
+  <data name="playlists.startFrom" xml:space="preserve">
+    <value>Começar com esta playlist</value>
+  </data>
+  <data name="playlists.pickSongs" xml:space="preserve">
+    <value>Fique com as músicas de que gosta e desmarque as outras. Depois pode adicionar mais e mudar a ordem.</value>
+  </data>
+  <data name="playlists.pickOne" xml:space="preserve">
+    <value>Escolha pelo menos uma música.</value>
+  </data>
+  <data name="playlists.freeToSave" xml:space="preserve">
+    <value>É grátis. Você entra na conta ao salvar, e guardamos as suas escolhas.</value>
+  </data>
+  <data name="playlists.saveMine" xml:space="preserve">
+    <value>Salvar a minha playlist</value>
+  </data>
+  <data name="playlists.ready" xml:space="preserve">
+    <value>A sua playlist está pronta. Adicione mais músicas ou compartilhe com os amigos.</value>
+  </data>
 </root>

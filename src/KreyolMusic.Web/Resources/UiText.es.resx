@@ -2718,4 +2718,25 @@
   <data name="account.newNone" xml:space="preserve">
     <value>Nada nuevo en los últimos 30 días.</value>
   </data>
+  <data name="playlists.invite" xml:space="preserve">
+    <value>Crea tu propia lista</value>
+  </data>
+  <data name="playlists.startFrom" xml:space="preserve">
+    <value>Empezar con esta lista</value>
+  </data>
+  <data name="playlists.pickSongs" xml:space="preserve">
+    <value>Quédate con las canciones que te gustan y desmarca las demás. Después puedes añadir más y cambiar el orden.</value>
+  </data>
+  <data name="playlists.pickOne" xml:space="preserve">
+    <value>Elige al menos una canción.</value>
+  </data>
+  <data name="playlists.freeToSave" xml:space="preserve">
+    <value>Es gratis. Inicias sesión al guardar y conservamos lo que elegiste.</value>
+  </data>
+  <data name="playlists.saveMine" xml:space="preserve">
+    <value>Guardar mi lista</value>
+  </data>
+  <data name="playlists.ready" xml:space="preserve">
+    <value>Tu lista ya está creada. Añade más canciones o compártela con tus amigos.</value>
+  </data>
 </root>

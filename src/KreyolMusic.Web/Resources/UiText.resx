@@ -2264,4 +2264,25 @@
   <data name="account.newNone" xml:space="preserve">
     <value>Nothing new in the last 30 days.</value>
   </data>
+  <data name="playlists.invite" xml:space="preserve">
+    <value>Make your own playlist</value>
+  </data>
+  <data name="playlists.startFrom" xml:space="preserve">
+    <value>Start from this playlist</value>
+  </data>
+  <data name="playlists.pickSongs" xml:space="preserve">
+    <value>Keep the songs you love and untick the others. You can add more songs and change the order afterwards.</value>
+  </data>
+  <data name="playlists.pickOne" xml:space="preserve">
+    <value>Choose at least one song.</value>
+  </data>
+  <data name="playlists.freeToSave" xml:space="preserve">
+    <value>It's free. You sign in when you save, and we keep your choices.</value>
+  </data>
+  <data name="playlists.saveMine" xml:space="preserve">
+    <value>Save my playlist</value>
+  </data>
+  <data name="playlists.ready" xml:space="preserve">
+    <value>Your playlist is ready. Add more songs, or share it with friends.</value>
+  </data>
 </root>
