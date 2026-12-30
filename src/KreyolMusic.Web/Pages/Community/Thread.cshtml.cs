@@ -1,6 +1,7 @@
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Core.Social;
+using KreyolMusic.Core.Translation;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
@@ -10,7 +11,7 @@ namespace KreyolMusic.Web.Pages.Community;
 /// <summary>/{lang}/community/{id}/{slug}: one thread with its poll, reactions and replies.
 /// Inactive threads are shown only to their author and to moderators.</summary>
 public sealed class ThreadModel(SocialService social, CurrentFan current, SocialBlockLoader loader, ISocialStore store,
-    SiteRegistry sites, IMemoryCache cache) : SitePageModel
+    SiteRegistry sites, IMemoryCache cache, ITranslationStore translations) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
@@ -76,7 +77,7 @@ public sealed class ThreadModel(SocialService social, CurrentFan current, Social
         var thread = await social.GetVisibleThreadAsync(Id, me, ct);
         if (thread is null) return false;
 
-        Thread = thread;
+        Thread = thread = (await translations.InLanguageAsync([thread], Lang, ct))[0];
         var slug = Core.Routing.Slug.From(thread.Title, "thread");
         Path = SiteUrls.Thread(Lang, thread.ThreadId, slug);
         ShareUrl = HttpContext.Origin() + Path;
@@ -94,7 +95,7 @@ public sealed class ThreadModel(SocialService social, CurrentFan current, Social
         {
             IsWeeklyQuestion = (await store.GetWeeklyQuestionAsync(ct))?.ThreadId == thread.ThreadId;
             Sites = await sites.AllAsync(ct);
-            NextThreads = await store.RelatedThreadsAsync(thread.ThreadId, 3, ct);
+            NextThreads = await translations.InLanguageAsync(await store.RelatedThreadsAsync(thread.ThreadId, 3, ct), Lang, ct);
             // Matching goes through the whole catalog, and its answer rarely changes.
             (NextSong, NextArticle) = await cache.GetOrCreateAsync(("thread-next", thread.ThreadId, Lang), async e =>
             {
@@ -103,11 +104,11 @@ public sealed class ThreadModel(SocialService social, CurrentFan current, Social
             });
         }
 
-        var text = thread.Body.Length > 160 ? thread.Body[..157].TrimEnd() + "…" : thread.Body;
+        var text = thread.ShownBody.Length > 160 ? thread.ShownBody[..157].TrimEnd() + "…" : thread.ShownBody;
         var picture = thread.IsActive ? ThreadPicture.For(thread, Poll, Topic) : null;
         Meta = new PageMeta
         {
-            Title = $"{thread.Title} | {T("community.title")} | Kreyol Music",
+            Title = $"{thread.ShownTitle} | {T("community.title")} | Kreyol Music",
             Description = text.ReplaceLineEndings(" "),
             // The thread is written in one language; that version is the one to index.
             CanonicalPath = SiteUrls.Thread(thread.Lang, thread.ThreadId, slug),

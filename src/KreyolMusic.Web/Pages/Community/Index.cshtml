@@ -18,8 +18,8 @@
         var link = SiteUrls.Thread(Model.Lang, q.ThreadId, Slug.From(q.Title, "thread"));
         <article class="weekly-question">
             <p class="weekly-label">@Model.T("question.title")</p>
-            <h2><a href="@link" lang="@q.Lang">@q.Title</a></h2>
-            <p class="text" lang="@q.Lang">@(q.Body.Length > 280 ? q.Body[..277].TrimEnd() + "…" : q.Body)</p>
+            <h2><a href="@link" lang="@q.ShownLang">@q.ShownTitle</a></h2>
+            <p class="text" lang="@q.ShownLang">@(q.ShownBody.Length > 280 ? q.ShownBody[..277].TrimEnd() + "…" : q.ShownBody)</p>
             <p class="actions">
                 <a class="button accent" href="@link#@(Model.Polls.ContainsKey(q.ThreadId) ? "poll" : "comment-body")">@Model.T("question.answer")</a>
                 <span>@Model.T("community.replies", q.ReplyCount)@if (Model.Polls.TryGetValue(q.ThreadId, out var qp)) { <text> · @Model.T("poll.votes", qp.Votes)</text> }</span>
@@ -108,7 +108,7 @@
         @foreach (var t in Model.Threads)
         {
             <li class="thread@(t.IsActive ? "" : " pending")">
-                <a href="@SiteUrls.Thread(Model.Lang, t.ThreadId, Slug.From(t.Title, "thread"))" lang="@t.Lang">@t.Title</a>
+                <a href="@SiteUrls.Thread(Model.Lang, t.ThreadId, Slug.From(t.Title, "thread"))" lang="@t.ShownLang">@t.ShownTitle</a>
                 <p class="meta">
                     @Model.T("community.by", t.AuthorName)
                     @if (t.TopicKey is { } key && Model.TopicNames.TryGetValue(key, out var topicName)) { <span class="tag topic">@topicName</span> }

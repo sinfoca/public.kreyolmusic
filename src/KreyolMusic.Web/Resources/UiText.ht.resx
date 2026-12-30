@@ -2526,4 +2526,10 @@
   <data name="next.article" xml:space="preserve">
     <value>Li yon atik</value>
   </data>
+  <data name="translation.auto" xml:space="preserve">
+    <value>Tradiksyon otomatik.</value>
+  </data>
+  <data name="translation.original" xml:space="preserve">
+    <value>Li orijinal la</value>
+  </data>
 </root>

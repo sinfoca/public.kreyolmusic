@@ -109,6 +109,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
     public FakePasswordAuth Passwords { get; } = new();
     public FakeArticleImages ArticleImages { get; } = new();
     public FakeRadioStatus Radio { get; } = new();
+    public FakeTranslator Translator { get; } = new();
     public FakeTimeProvider Time { get; } = new(new DateTimeOffset(2026, 12, 21, 12, 0, 0, TimeSpan.Zero));
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -126,6 +127,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             s.AddSingleton<KreyolMusic.Core.Admin.IArticleImageStore>(ArticleImages);
             s.AddSingleton<TimeProvider>(Time);
             s.AddSingleton<IRadioStatusSource>(Radio);
+            s.AddSingleton<KreyolMusic.Core.Translation.ITranslator>(Translator);
         });
     }
 
@@ -172,7 +174,9 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             "truncate fans.poll_vote, fans.poll_option, fans.playlist_track, fans.playlist, fans.event_going, fans.event_place, fans.member_event, fans.member_photo, fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member, fans.article_view restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")),
             // After the seed: it looks up the food articles' subcategories.
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "026_related_question.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "026_related_question.sql")),
+            "drop table if exists fans.translation, fans.translation_spend, fans.translation_setting cascade;",
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "027_translation.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

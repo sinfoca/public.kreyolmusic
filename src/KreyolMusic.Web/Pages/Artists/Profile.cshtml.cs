@@ -2,6 +2,7 @@ using Ganss.Xss;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Follow;
 using KreyolMusic.Core.Routing;
+using KreyolMusic.Core.Translation;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,7 +11,8 @@ namespace KreyolMusic.Web.Pages.Artists;
 /// <summary>/{lang}/artists/{id}/{slug}. A wrong or missing slug, or the legacy /artists/{id},
 /// gets a 301 to the canonical address.</summary>
 public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, HtmlSanitizer sanitizer,
-    StorageOptions storage, ReleaseCatalog catalog, IFollowRepository follows, IContentRepository content) : SitePageModel
+    StorageOptions storage, ReleaseCatalog catalog, IFollowRepository follows, IContentRepository content,
+    ITranslationStore translations) : SitePageModel
 {
 
     /// <summary>Names shorter than this match too many unrelated stories to search the news for.</summary>
@@ -92,6 +94,9 @@ public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, 
     /// <summary>The biography is shown in another language than the page's.</summary>
     public bool BioIsFallback => SafeBio is not null && Artist.BioLang is not null && Artist.BioLang != Lang;
 
+    /// <summary>The biography shown is an automatic translation.</summary>
+    public bool BioIsAutomatic { get; private set; }
+
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
         var urlLang = Languages.IsSupported(RouteLang) ? RouteLang! : Languages.Default;
@@ -118,6 +123,8 @@ public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, 
         }
         var bio = artist.BioHtml is null ? null : sanitizer.Sanitize(artist.BioHtml);
         SafeBio = string.IsNullOrWhiteSpace(TextSummary.StripTags(bio)) ? null : bio;
+        if (SafeBio is not null && artist.BioLang == urlLang)
+            BioIsAutomatic = await translations.IsAutomaticAsync(TranslationKind.Artist, artist.ArtistId, urlLang, ct);
 
         ShareUrl = SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath);
         Flash = TempData[FollowModel.FlashKey] as string;

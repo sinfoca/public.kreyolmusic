@@ -1172,3 +1172,7 @@ button.link { background: none; border: 0; padding: 0; margin: 0; font: inherit;
   .track-list.with-add li { grid-template-columns: 1.6em minmax(0, 1fr) 40px 40px; }
   .track-list.track-hits.with-add li { grid-template-columns: 48px minmax(0, 1fr) 40px 40px; }
 }
+
+/* Automatic translations */
+.auto-translated { font-size: var(--text-sm); color: var(--color-text-muted); }
+.auto-translated summary { cursor: pointer; }

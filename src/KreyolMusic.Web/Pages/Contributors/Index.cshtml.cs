@@ -1,5 +1,6 @@
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Routing;
+using KreyolMusic.Core.Translation;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,7 +8,7 @@ namespace KreyolMusic.Web.Pages.Contributors;
 
 /// <summary>Contributors: /{lang}/contributors, filtered with ?type=journalist|dj|podcaster|musician
 /// (the live site's filter). The live site's /contributors redirects here.</summary>
-public sealed class IndexModel(IContributorRepository contributors) : SitePageModel
+public sealed class IndexModel(IContributorRepository contributors, ITranslationStore translations) : SitePageModel
 {
     [BindProperty(SupportsGet = true, Name = "type")] public string? Type { get; set; }
 
@@ -35,7 +36,7 @@ public sealed class IndexModel(IContributorRepository contributors) : SitePageMo
             .Where(t => t.Item2 > 0)
             .ToList();
         Type = type;
-        Items = type is null ? all : all.Where(c => c.Types.Contains(type)).ToList();
+        Items = await translations.InLanguageAsync(type is null ? all : all.Where(c => c.Types.Contains(type)).ToList(), Lang, ct);
 
         var meta = new PageMeta
         {

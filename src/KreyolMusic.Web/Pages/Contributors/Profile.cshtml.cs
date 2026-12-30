@@ -1,5 +1,6 @@
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Routing;
+using KreyolMusic.Core.Translation;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,7 +8,8 @@ namespace KreyolMusic.Web.Pages.Contributors;
 
 /// <summary>One contributor: /{lang}/contributors/{profile id}/{slug}, with their published articles
 /// (?page=2…). A wrong slug gets a 301; the live site's /contributors/{id} (no language) gets a 302.</summary>
-public sealed class ProfileModel(IContributorRepository contributors, SiteRegistry sites, StorageOptions storage)
+public sealed class ProfileModel(IContributorRepository contributors, SiteRegistry sites, StorageOptions storage,
+    ITranslationStore translations)
     : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public Guid Id { get; set; }
@@ -40,7 +42,7 @@ public sealed class ProfileModel(IContributorRepository contributors, SiteRegist
             PageNumber = page;
         }
 
-        Contributor = contributor;
+        Contributor = contributor = (await translations.InLanguageAsync([contributor], Lang, ct))[0];
         Articles = await contributors.GetArticlesAsync(contributor.ProfileId, Lang, PageNumber, Core.Content.Contributors.PageSize, ct);
         if (PageNumber > 1 && Articles.Items.Count == 0) return NotFound();
         Sites = await sites.AllAsync(ct);
@@ -49,7 +51,7 @@ public sealed class ProfileModel(IContributorRepository contributors, SiteRegist
         var meta = new PageMeta
         {
             Title = $"{contributor.Name} | {T("contributors.title")} | Kreyol Music",
-            Description = TextSummary.Describe(contributor.Bio, null) ?? T("contributors.lead"),
+            Description = TextSummary.Describe(contributor.ShownBio, null) ?? T("contributors.lead"),
             CanonicalPath = PageUrl(PageNumber),
             OgType = "profile",
             ImageUrl = image,

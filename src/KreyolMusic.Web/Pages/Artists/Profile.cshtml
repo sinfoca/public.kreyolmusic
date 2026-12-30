@@ -88,6 +88,7 @@
             {
                 <p class="notice">@Model.T("artists.bioNotTranslated", Languages.NativeName(lang), Languages.NativeName(a.BioLang!))</p>
             }
+            @if (Model.BioIsAutomatic) { <p class="auto-translated">@Model.T("translation.auto")</p> }
             <div class="body" lang="@(a.BioLang ?? "")">@Html.Raw(Model.SafeBio)</div>
         </section>
     }

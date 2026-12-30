@@ -3,6 +3,7 @@ using KreyolMusic.Core.Admin;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Core.Social;
+using KreyolMusic.Core.Translation;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,6 +20,7 @@ public sealed class ArticleModel(
     NewsCategories taxonomy,
     IContributorRepository contributors,
     IArticleViews views,
+    ITranslationStore translations,
     TimeProvider time,
     ILogger<ArticleModel> log) : SitePageModel
 {
@@ -39,6 +41,9 @@ public sealed class ArticleModel(
 
     /// <summary>The article has no text in the URL's language and is shown in its original one.</summary>
     public bool IsFallback { get; private set; }
+
+    /// <summary>The original's address, when the text shown is an automatic translation.</summary>
+    public string? TranslatedFrom { get; private set; }
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -70,6 +75,8 @@ public sealed class ArticleModel(
 
         // A fallback page is a copy of the original: point search engines at the original.
         var originalPath = SiteUrls.Article(article.OriginalLang, article.NewsId, article.SlugFor(article.OriginalLang));
+        if (article.Lang != article.OriginalLang && await translations.IsAutomaticAsync(TranslationKind.News, article.NewsId, article.Lang, ct))
+            TranslatedFrom = originalPath;
         var description = Describe(article);
         var image = MediaUrls.Resolve(storage, article.HeroImagePath);
         var meta = new PageMeta

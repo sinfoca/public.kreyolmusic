@@ -119,6 +119,7 @@ Set them as environment variables (double underscore = section separator):
 | `Fans__CodePepper` | Base64, at least 32 bytes. Mixed into login-code hashes. `openssl rand -base64 32` |
 | `Resend__ApiKey` | Resend API key (send-only is enough) for the sign-in emails |
 | `Supabase__PublishableKey` | Supabase publishable (anon) key, for the admin portal's password check. Without it, admin sign-in says it is unavailable |
+| `Ai__DeepSeek__ApiKey` | DeepSeek API key, for automatic translation. Without it nothing is translated |
 | `DataProtection__KeysPath` | Folder where ASP.NET keeps its anti-forgery keys, so they survive restarts |
 
 Changing `Fans__SigningKey` signs every fan out of their current 15-minute token (they are silently
@@ -165,6 +166,19 @@ Under each live thread: three more threads (same topic first), a song and an art
 thread names, else from its culture. The article is about that artist, else it fits the topic
 (`fans.topic.news_subcategories`; empty means any article) and shares words with the title. The song and article are
 kept for 10 minutes. Run 026 before deploying the site version that uses it.
+
+## Automatic translation
+
+`TranslationWorker` runs every 2 minutes and translates up to 15 texts that have no translation yet: published articles,
+events and artist biographies (saved in their `public.*_localized` tables, so the old site shows them too), contributor
+bios and live community threads (kept in `fans.translation`). It never changes a translation that exists. Text goes to
+DeepSeek without its author's name, account or email. Pages show "Translated automatically" until someone edits the text.
+
+An owner switches it on, picks what to translate and sets the monthly limit in US dollars at `/admin/translations`; it
+starts switched off. Before each request the most it can cost is set aside in `fans.translation_spend`, and the request is
+not sent if that could pass the limit. Costs are counted at DeepSeek's peak rate (`Ai:DeepSeek:InputPrice` and the
+others): update those when the model or the prices change. On Azure, turn on "Always On" so the timer keeps running.
+Run `database/fans/027_translation.sql` before deploying the site version that uses it.
 
 ## Fan playlists
 

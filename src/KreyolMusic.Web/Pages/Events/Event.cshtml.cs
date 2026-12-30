@@ -3,6 +3,7 @@ using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Fans;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Core.Social;
+using KreyolMusic.Core.Translation;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -17,6 +18,7 @@ public sealed class EventModel(
     StorageOptions storage,
     SocialBlockLoader socialLoader,
     IEventGoingStore goingStore,
+    ITranslationStore translations,
     TimeProvider time) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
@@ -27,6 +29,8 @@ public sealed class EventModel(
     public string? SafeSummary { get; private set; }
     public string SafeBody { get; private set; } = "";
     public bool IsFallback { get; private set; }
+    /// <summary>The original's address, when the text shown is an automatic translation.</summary>
+    public string? TranslatedFrom { get; private set; }
     /// <summary>Null when the event is over or historical, and nobody can go any more.</summary>
     public GoingState? Going { get; private set; }
     public string? GoingFlash { get; private set; }
@@ -56,6 +60,8 @@ public sealed class EventModel(
             SafeSummary = sanitizer.Sanitize(ev.SummaryHtml!);
 
         var originalPath = SiteUrls.Event(ev.OriginalLang, ev.EventId, ev.SlugFor(ev.OriginalLang));
+        if (ev.Lang != ev.OriginalLang && await translations.IsAutomaticAsync(TranslationKind.Event, ev.EventId, ev.Lang, ct))
+            TranslatedFrom = originalPath;
         ShareUrl = SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath);
         if (!ev.IsHistorical && ev.LastDay >= DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime))
             Going = await goingStore.GetStateAsync(User.MemberId(), ev.EventId, ct);

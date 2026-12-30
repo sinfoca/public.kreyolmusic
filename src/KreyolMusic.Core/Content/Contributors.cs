@@ -10,6 +10,10 @@ public sealed record Contributor(Guid ProfileId, string Name, string? AvatarUrl,
     IReadOnlyList<string> Types, int ArticleCount)
 {
     public string Slug => Contributors.SlugFor(Name);
+
+    /// <summary>The bio translated automatically into the page's language, when there is one.</summary>
+    public string? TranslatedBio { get; init; }
+    public string? ShownBio => TranslatedBio ?? Bio;
 }
 
 /// <summary>The article's author when the author has a contributor profile.</summary>
