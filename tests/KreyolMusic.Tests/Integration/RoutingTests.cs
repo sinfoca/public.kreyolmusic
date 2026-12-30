@@ -26,6 +26,13 @@ public sealed class RoutingTests : IAsyncLifetime
         Assert.Equal("/fr", r.Location());
     }
 
+    // The deployment compares this with the commit it just deployed.
+    [DbFact]
+    public async Task Version_is_the_commit_that_was_built()
+    {
+        Assert.Matches("^[0-9a-f]{40}$", await _client.GetStringAsync("/version"));
+    }
+
     [DbFact]
     public async Task Language_cookie_wins_over_the_browser()
     {

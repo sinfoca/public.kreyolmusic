@@ -322,6 +322,11 @@ One-time setup:
 6. Add `kreyolmusic.com` and `www.kreyolmusic.com` under *Custom domains* with a free managed
    certificate, then point DNS at the app.
 
+The site runs straight from the deployed zip file (`WEBSITE_RUN_FROM_PACKAGE=1`, which the workflow sets), so its own
+folder is read-only: the app may write only under `/home/data`. The old version keeps its files until Azure restarts
+the site on the new ones. `/version` shows the commit that is running; the workflow waits for the new one to answer.
+To go back to copied files, delete the setting in Azure and the workflow step that sets it, then deploy again.
+
 What the app does differently on App Service (it detects `WEBSITE_SITE_NAME`):
 
 - It trusts App Service's front end for the visitor's IP address (used by the rate limits) and for HTTPS.
