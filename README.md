@@ -81,6 +81,9 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - Search looks through artists (name), music (release title, track titles, credited artists), events and
   stories (title and summary in the page language, else the original), showing a few of each with a link to the
   full list. It needs 2 letters, is never indexed, and `/search?q=` without a language redirects (302).
+- The Music, label and artist search boxes list artists, songs and albums while someone types (`/{lang}/music/suggest?q=`,
+  answered from the `SongCatalog` cache of ten minutes). When nothing is written as typed they, and the results pages, show the
+  closest spellings. For newcomers, Music offers songs to try and Artists a few artists to hear: another mix every day, `?mix=1`, `2`… for more.
 - Radio plays the station's Shoutcast stream (`Radio:StreamUrl`). "Now playing" comes from the stream
   server's status page (`Radio:StatusUrl`), read by the app and cached for 15 seconds at
   `/api/radio/now-playing`. Pages are server-rendered, so leaving a page stops the sound; the pop-out

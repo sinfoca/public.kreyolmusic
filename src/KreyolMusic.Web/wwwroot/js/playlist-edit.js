@@ -1,5 +1,5 @@
 // The playlist edit page without reloads: songs are found while the fan types, adding or moving one keeps the page where
-// it is, and a song's cover plays it right there. Without this script every link and form on the page still works.
+// it is (song-preview.js plays a song from its cover). Without this script every link and form on the page still works.
 (function () {
   var form = document.getElementById("song-search");
   var picker = document.getElementById("song-picker");
@@ -45,27 +45,7 @@
         var first = picker.querySelector("a, button");
         if (first) first.focus({ preventScroll: true });
       }).catch(function () { location.href = link.href; });
-      return;
     }
-    var listen = e.target.closest("a.listen[data-video]");
-    if (!listen) return;
-    e.preventDefault();
-    var open = picker.querySelector(".preview");
-    var row = listen.closest("li");
-    var same = open && open.parentNode === row;
-    if (open) { open.parentNode.classList.remove("playing"); open.remove(); }
-    if (same) return;
-    var box = document.createElement("div");
-    box.className = "preview video";
-    var frame = document.createElement("iframe");
-    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(listen.dataset.video) + "?autoplay=1&rel=0";
-    frame.title = row.querySelector("strong").textContent;
-    frame.allow = "autoplay; encrypted-media; picture-in-picture";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.allowFullscreen = true;
-    box.appendChild(frame);
-    row.appendChild(box);
-    row.classList.add("playing");
   });
 
   // Add, remove and move: send the form, then put the new songs in place from the page that comes back.

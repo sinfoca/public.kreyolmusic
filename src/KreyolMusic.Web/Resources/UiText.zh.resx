@@ -936,6 +936,15 @@
     <value>艺人类型</value>
     <comment>Artist types</comment>
   </data>
+  <data name="artists.ideas" xml:space="preserve">
+    <value>发现艺人</value>
+  </data>
+  <data name="artists.otherIdeas" xml:space="preserve">
+    <value>换一批艺人</value>
+  </data>
+  <data name="artists.ideasHint" xml:space="preserve">
+    <value>还不认识这些艺人？点按封面即可试听。</value>
+  </data>
   <data name="artists.search" xml:space="preserve">
     <value>搜索艺人</value>
     <comment>Search artists</comment>
@@ -2048,6 +2057,15 @@
   </data>
   <data name="music.searchLabel" xml:space="preserve">
     <value>搜索 {0} 的歌曲和专辑</value>
+  </data>
+  <data name="music.newHere" xml:space="preserve">
+    <value>第一次来？点按封面即可试听歌曲。</value>
+  </data>
+  <data name="music.seeAll" xml:space="preserve">
+    <value>查看“{0}”的所有结果</value>
+  </data>
+  <data name="music.suggestions" xml:space="preserve">
+    <value>建议</value>
   </data>
   <data name="music.searchButton" xml:space="preserve">
     <value>搜索</value>

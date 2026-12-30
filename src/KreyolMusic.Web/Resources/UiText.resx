@@ -704,6 +704,15 @@
   <data name="artists.types" xml:space="preserve">
     <value>Artist types</value>
   </data>
+  <data name="artists.ideas" xml:space="preserve">
+    <value>Artists to discover</value>
+  </data>
+  <data name="artists.otherIdeas" xml:space="preserve">
+    <value>Show other artists</value>
+  </data>
+  <data name="artists.ideasHint" xml:space="preserve">
+    <value>Don’t know a name yet? Press a cover to hear the artist.</value>
+  </data>
   <data name="artists.search" xml:space="preserve">
     <value>Search artists</value>
   </data>
@@ -1594,6 +1603,15 @@
   </data>
   <data name="music.searchLabel" xml:space="preserve">
     <value>Search {0} songs and albums</value>
+  </data>
+  <data name="music.newHere" xml:space="preserve">
+    <value>New here? Press a cover to hear the song.</value>
+  </data>
+  <data name="music.seeAll" xml:space="preserve">
+    <value>See all results for “{0}”</value>
+  </data>
+  <data name="music.suggestions" xml:space="preserve">
+    <value>Suggestions</value>
   </data>
   <data name="music.searchButton" xml:space="preserve">
     <value>Search</value>

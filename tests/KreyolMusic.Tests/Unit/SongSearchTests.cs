@@ -21,6 +21,7 @@ public sealed class SongSearchTests
     [Theory]
     [InlineData("miti jan", "MISTY JEAN")]
     [InlineData("koupe kloue", "COUPE CLOUE")]
+    [InlineData("koupe kl", "COUPE CLOUE")]
     [InlineData("magnom", "MAGNUM BAND")]
     [InlineData("nesesite", "TOTO NECESSITE")]
     [InlineData("flamn", "FLANM")]

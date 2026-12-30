@@ -936,6 +936,15 @@
     <value>アーティストの種類</value>
     <comment>Artist types</comment>
   </data>
+  <data name="artists.ideas" xml:space="preserve">
+    <value>アーティストを見つける</value>
+  </data>
+  <data name="artists.otherIdeas" xml:space="preserve">
+    <value>ほかのアーティストを表示</value>
+  </data>
+  <data name="artists.ideasHint" xml:space="preserve">
+    <value>まだ名前を知らない方は、ジャケットを押すと曲を聴けます。</value>
+  </data>
   <data name="artists.search" xml:space="preserve">
     <value>アーティストを検索</value>
     <comment>Search artists</comment>
@@ -2048,6 +2057,15 @@
   </data>
   <data name="music.searchLabel" xml:space="preserve">
     <value>{0} の曲とアルバムを検索</value>
+  </data>
+  <data name="music.newHere" xml:space="preserve">
+    <value>はじめての方は、ジャケットを押すと曲を聴けます。</value>
+  </data>
+  <data name="music.seeAll" xml:space="preserve">
+    <value>「{0}」のすべての結果を見る</value>
+  </data>
+  <data name="music.suggestions" xml:space="preserve">
+    <value>候補</value>
   </data>
   <data name="music.searchButton" xml:space="preserve">
     <value>検索</value>

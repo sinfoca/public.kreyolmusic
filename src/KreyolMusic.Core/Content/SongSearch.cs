@@ -47,6 +47,8 @@ public static class SongSearch
         if (q.Length > 2 && word.Contains(q, StringComparison.Ordinal)) return 3;
         // Another spelling. Three letters are too few to be off by one, unless the first one is right ("jan", "jean").
         (q, word) = (Sound(q), Sound(word));
+        // The start of a word written another way: "kl" while typing "kloue" for "Cloué".
+        if (q.Length > 1 && word.StartsWith(q, StringComparison.Ordinal)) return Guess;
         var allowed = q.Length < 3 || (q.Length == 3 && word[0] != q[0]) ? 0 : q.Length < 7 ? 1 : 2;
         var wrong = Distance(q, word);
         // Against the start of the word too, while the fan is still typing it.
