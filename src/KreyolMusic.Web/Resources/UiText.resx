@@ -285,7 +285,7 @@
     <value>Events</value>
   </data>
   <data name="nav.news" xml:space="preserve">
-    <value>News</value>
+    <value>Articles</value>
   </data>
   <data name="nav.music" xml:space="preserve">
     <value>Music</value>
@@ -744,7 +744,7 @@
     <value>{0}, an artist from {1} on Kreyol Music.</value>
   </data>
   <data name="news.title" xml:space="preserve">
-    <value>News</value>
+    <value>Articles</value>
   </data>
   <data name="news.lead" xml:space="preserve">
     <value>Stories, music and history from across the Kreyol world.</value>
@@ -753,7 +753,7 @@
     <value>All</value>
   </data>
   <data name="news.allNews" xml:space="preserve">
-    <value>All news</value>
+    <value>All articles</value>
   </data>
   <data name="news.categories" xml:space="preserve">
     <value>Categories</value>
@@ -1089,10 +1089,10 @@
     <value>Finish your fan profile to follow artists.</value>
   </data>
   <data name="artists.inTheNews" xml:space="preserve">
-    <value>In the news</value>
+    <value>Articles</value>
   </data>
   <data name="artists.moreNews" xml:space="preserve">
-    <value>More news</value>
+    <value>More articles</value>
   </data>
   <data name="account.following" xml:space="preserve">
     <value>Artists you follow</value>
@@ -1560,7 +1560,7 @@
     <value>Follow your artists</value>
   </data>
   <data name="home.involved.followText" xml:space="preserve">
-    <value>Get their news and releases first.</value>
+    <value>Get their articles and releases first.</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>Add your event</value>

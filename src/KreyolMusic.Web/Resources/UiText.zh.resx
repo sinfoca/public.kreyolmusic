@@ -378,7 +378,7 @@
     <comment>Events</comment>
   </data>
   <data name="nav.news" xml:space="preserve">
-    <value>新闻</value>
+    <value>文章</value>
     <comment>News</comment>
   </data>
   <data name="nav.music" xml:space="preserve">
@@ -990,7 +990,7 @@
     <comment>{0}, an artist from {1} on Kreyol Music.</comment>
   </data>
   <data name="news.title" xml:space="preserve">
-    <value>新闻</value>
+    <value>文章</value>
     <comment>News</comment>
   </data>
   <data name="news.lead" xml:space="preserve">
@@ -1002,7 +1002,7 @@
     <comment>All</comment>
   </data>
   <data name="news.allNews" xml:space="preserve">
-    <value>全部新闻</value>
+    <value>全部文章</value>
     <comment>All news</comment>
   </data>
   <data name="news.categories" xml:space="preserve">
@@ -1450,11 +1450,11 @@
     <comment>Finish your fan profile to follow artists.</comment>
   </data>
   <data name="artists.inTheNews" xml:space="preserve">
-    <value>相关新闻</value>
+    <value>相关文章</value>
     <comment>In the news</comment>
   </data>
   <data name="artists.moreNews" xml:space="preserve">
-    <value>更多新闻</value>
+    <value>更多文章</value>
     <comment>More news</comment>
   </data>
   <data name="account.following" xml:space="preserve">
@@ -2014,7 +2014,7 @@
     <value>关注你的艺术家</value>
   </data>
   <data name="home.involved.followText" xml:space="preserve">
-    <value>第一时间获取他们的动态和新作。</value>
+    <value>第一时间获取他们的文章和新作。</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>添加你的活动</value>
