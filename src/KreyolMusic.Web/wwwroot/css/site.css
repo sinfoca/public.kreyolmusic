@@ -124,19 +124,21 @@ h3 { font-size: var(--text-lg); }
 .menu li a:hover, .menu li a[aria-current] { background: var(--color-surface-soft); }
 .lang-menu ul { right: 0; }
 .nav-toggle { display: none; }
-/* Desktop header: plain text links with a red underline for the current section, tools on the right. */
-@media (min-width: 761px) {
+/* Desktop header: plain text links with a red underline for the current section, tools on the right.
+   Below 1241px the links don't fit in every language, so the menu button takes over. */
+@media (min-width: 1241px) {
+  .site-header .header-row { width: min(100% - 4rem, 1800px); }
   .site-header { background: #fffffff5; box-shadow: 0 1px 0 var(--color-border), 0 6px 20px -16px #101a5940; border-bottom: 0; }
   .header-row { flex-wrap: nowrap; min-height: 68px; padding: 0; gap: var(--space-5); }
   .brand img { width: 46px; }
   #main-nav { flex-wrap: nowrap; gap: 2px; align-self: stretch; }
   #main-nav > a, #main-nav .menu summary, .lang-menu summary {
-    background: none; border-radius: 0; padding: 0 11px; font-size: 14.5px; font-weight: 600; letter-spacing: 0; white-space: nowrap;
+    background: none; border-radius: 0; padding: 0 14px; font-size: 15px; font-weight: 600; letter-spacing: 0; white-space: nowrap;
     color: var(--color-primary); display: inline-flex; align-items: center; gap: 6px; height: 100%; position: relative; }
   #main-nav > a, #main-nav .menu, #main-nav .menu summary { height: 100%; }
   #main-nav .menu { display: flex; }
   #main-nav > a::after, #main-nav .menu summary::before {
-    content: ""; position: absolute; left: 11px; right: 11px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
     background: var(--color-secondary); transform: scaleX(0); transition: transform var(--duration-fast); }
   #main-nav > a:hover, #main-nav .menu summary:hover, .lang-menu summary:hover { background: none; color: var(--color-secondary); }
   #main-nav > a[aria-current="page"] { background: none; color: var(--color-primary); }
@@ -146,10 +148,16 @@ h3 { font-size: var(--text-lg); }
   #main-nav > a[aria-current="page"]:hover::after { background: var(--color-secondary); }
   .menu summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.6px 1.6px 0;
     transform: translateY(-2px) rotate(45deg); margin-left: 2px; }
-  #main-nav .menu ul { top: 100%; margin-top: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); }
-  /* Search, sign in and language sit apart on the right. */
+  #main-nav .menu ul { top: 100%; left: 0; margin-top: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); }
+  #main-nav > .nav-home { display: none; }
+  /* Search, live radio, sign in and language sit apart on the right. */
   #main-nav > .nav-search { margin-left: auto; padding: 0 10px; }
   #main-nav > .nav-search::after { display: none; }
+  #main-nav > .nav-radio { align-self: center; height: auto; margin-left: 6px; padding: 6px 14px; font-size: 14px;
+    border: 1.5px solid var(--color-border); border-radius: var(--radius-pill); }
+  #main-nav > .nav-radio:hover, #main-nav > .nav-radio[aria-current="page"] { border-color: var(--color-secondary); }
+  #main-nav > .nav-radio::after { display: none; }
+  .nav-radio .live-dot { margin-right: 0; }
   #main-nav > .nav-cta { align-self: center; height: auto; margin-left: 6px; padding: 8px 16px; border-radius: var(--radius-pill);
     background: var(--color-primary); color: #fff; font-size: 14px; }
   #main-nav > .nav-cta:hover { background: var(--color-primary-hover); color: #fff; }
@@ -159,10 +167,18 @@ h3 { font-size: var(--text-lg); }
   .lang-menu summary { font-size: 13.5px; color: var(--color-text-muted); padding: 0 4px; }
   .lang-menu ul { top: 100%; margin-top: 0; }
 }
-@media (min-width: 761px) and (max-width: 1180px) {
-  .header-row { gap: var(--space-3); }
+@media (min-width: 1241px) and (max-width: 1600px) {
+  .site-header .header-row { width: calc(100% - 3rem); gap: var(--space-4); }
+  #main-nav > a, #main-nav .menu summary { padding: 0 10px; font-size: 14.5px; }
+  #main-nav > a::after, #main-nav .menu summary::before { left: 10px; right: 10px; }
+}
+/* Tighter on the smallest desktops, so moderators' extra link fits in Japanese too. */
+@media (min-width: 1241px) and (max-width: 1340px) {
+  .site-header .header-row { gap: var(--space-3); }
   #main-nav > a, #main-nav .menu summary { padding: 0 7px; font-size: 13.5px; }
   #main-nav > a::after, #main-nav .menu summary::before { left: 7px; right: 7px; }
+  #main-nav > .nav-radio { padding: 5px 11px; font-size: 13px; }
+  #main-nav > .nav-cta { padding: 7px 13px; font-size: 13px; }
 }
 /* Inside a culture: its name and its own menu, in a slim bar under the main header. */
 .culture-bar { border-top: 1px solid var(--color-border); background: var(--color-surface-soft); }
@@ -176,8 +192,8 @@ h3 { font-size: var(--text-lg); }
   font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--color-primary); }
 .culture-nav a:hover { background: #e2e7f8; }
 .culture-nav a[aria-current="page"] { background: var(--color-primary); color: #fff; }
-@media (max-width: 760px) {
-  /* Phones: one line (logo, language, menu button); the menu opens below it as a list. */
+@media (max-width: 1240px) {
+  /* Phones, tablets and small windows: one line (logo, language, menu button); the menu opens below it as a list. */
   .header-row { gap: var(--space-2) var(--space-3); min-height: 60px; padding: 6px 0; }
   .brand { flex: 1; }
   .brand img { width: 44px; }
@@ -199,6 +215,8 @@ h3 { font-size: var(--text-lg); }
   .js .nav-open #main-nav .menu ul { position: static; box-shadow: none; border: 0; border-left: 3px solid var(--color-border);
     border-radius: 0; margin: 0 0 var(--space-2) 14px; max-height: none; min-width: 0; padding: 0; }
   .js .nav-open .nav-search-label { position: static; width: auto; height: auto; clip: auto; }
+}
+@media (max-width: 760px) {
   /* Less space above the content and between the title and the lead. */
   main { padding: var(--space-4) 0 var(--space-7); }
   .page-title { margin: 0 0 var(--space-2); }
@@ -494,7 +512,7 @@ a.button.secondary:hover { background: #e2e7f8; color: var(--color-primary); }
 /* Site search */
 .nav-search { display: inline-flex; align-items: center; gap: 6px; }
 .nav-search svg { flex: none; }
-@media (min-width: 761px) { .nav-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (min-width: 1241px) { .nav-search-label, .nav-radio-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .search-page h2 .count { font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-text-muted); letter-spacing: 0; margin-left: var(--space-2); }
 .search-page .more { margin: var(--space-3) 0 var(--space-6); font-weight: 600; }
 .search-browse { display: flex; flex-wrap: wrap; gap: var(--space-4); }
