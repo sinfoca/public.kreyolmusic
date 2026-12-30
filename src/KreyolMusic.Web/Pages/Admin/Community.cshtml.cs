@@ -51,6 +51,7 @@ public sealed class CommunityModel(CurrentAdmin current, ISocialStore social, Ad
         TargetType.Thread => $"{SiteUrls.Community(Languages.Default)}/{i.TargetId}" + (i.Kind == "comment" ? $"#comment-{i.Id}" : ""),
         TargetType.News => $"/{Languages.Default}/news/{i.TargetId}#comment-{i.Id}",
         TargetType.Event => $"/{Languages.Default}/events/{i.TargetId}#comment-{i.Id}",
+        TargetType.Playlist => $"{SiteUrls.Playlists(Languages.Default)}/{i.TargetId}#comment-{i.Id}",
         _ => "#",
     };
 }

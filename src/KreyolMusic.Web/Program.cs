@@ -345,13 +345,14 @@ app.MapGet("/news-sitemap.xml", async (Sitemaps maps, CancellationToken ct) =>
     Results.Text(await maps.NewsAsync(ct), XmlType));
 app.MapGet("/error", () => Results.Problem(statusCode: 500));
 
-// Live updates: approved comments and reaction counts for one article, event or thread.
+// Live updates: approved comments and reaction counts for one article, event, thread or playlist.
 app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialStore store, SocialService social,
     CurrentFan current, HttpContext ctx, CancellationToken ct) =>
 {
     if (!TargetType.IsValid(type)) return Results.NotFound();
     var me = await current.GetAsync(ct);
     if (type == TargetType.Thread && await social.GetVisibleThreadAsync(id, me, ct) is null) return Results.NotFound();
+    if (type == TargetType.Playlist && !await social.IsPlaylistOpenAsync(id, me, ct)) return Results.NotFound();
     var comments = await store.GetCommentsAsync(type, id, viewer: null, ct: ct); // active only
     var reactions = await store.GetReactionsAsync(type, id, me?.MemberId, ct);
     ctx.Response.Headers.CacheControl = "no-store";
