@@ -2961,4 +2961,28 @@
   <data name="contests.mail.safe" xml:space="preserve">
     <value>我们绝不会为了发放奖品而索要金钱、密码或银行卡号。</value>
   </data>
+  <data name="account.overview" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="account.start" xml:space="preserve">
+    <value>打造属于你的页面</value>
+  </data>
+  <data name="account.startText" xml:space="preserve">
+    <value>关注你喜欢的艺人和文化，他们的新歌、文章和活动会显示在这里。</value>
+  </data>
+  <data name="account.artistIdeas" xml:space="preserve">
+    <value>发现艺人</value>
+  </data>
+  <data name="account.newSite" xml:space="preserve">
+    <value>Kreyol Music 最新内容</value>
+  </data>
+  <data name="account.newMeanwhile" xml:space="preserve">
+    <value>以下是网站上的最新内容。</value>
+  </data>
+  <data name="account.details" xml:space="preserve">
+    <value>你的资料</value>
+  </data>
+  <data name="account.cultureIdeas" xml:space="preserve">
+    <value>发现文化</value>
+  </data>
 </root>

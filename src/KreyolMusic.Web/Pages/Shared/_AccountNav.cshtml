@@ -1,0 +1,16 @@
+@* Beside the page on wide screens. On phones: big buttons on the overview, one row that scrolls sideways elsewhere. *@
+@model AccountNav
+<nav class="account-nav@(Model.Current == AccountMenu.Overview ? " account-nav-home" : "")" aria-label="@UiText.Get(Model.Lang, "account.title")">
+    <ul>
+        @foreach (var item in AccountMenu.Items)
+        {
+            <li class="account-nav-@item.Id">
+                <a href="@item.Url(Model.Lang)" aria-current="@(item.Id == Model.Current ? "page" : null)">
+                    @item.Svg
+                    <span>@UiText.Get(Model.Lang, item.LabelKey)</span>
+                    @if (Model.Counts?.GetValueOrDefault(item.Id) is > 0 and var n) { <span class="account-nav-count">@n</span> }
+                </a>
+            </li>
+        }
+    </ul>
+</nav>

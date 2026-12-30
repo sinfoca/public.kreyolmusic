@@ -2,8 +2,9 @@
 @model KreyolMusic.Web.Pages.Playlists.MineModel
 @using KreyolMusic.Core.Playlists
 @{ var lang = Model.Lang; }
+<div class="account-page">
+<partial name="_AccountNav" model="new AccountNav(Model.Lang, AccountMenu.Playlists)" />
 <section class="my-stores my-playlists">
-    <p class="crumbs"><a href="@SiteUrls.Account(lang)">@Model.T("account.title")</a></p>
     <h1 class="page-title">@Model.T("playlists.mine")</h1>
     <p class="market-cta"><a class="button" href="@SiteUrls.PlaylistEdit(lang)">@Model.T("playlists.create")</a> <span>@Model.T("playlists.offer")</span></p>
     @if (Model.Items.Count == 0) { <p class="empty">@Model.T("playlists.none")</p> }
@@ -21,3 +22,4 @@
         }
     </ul>
 </section>
+</div>
