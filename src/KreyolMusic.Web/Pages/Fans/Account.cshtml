@@ -1,121 +1,229 @@
 @page "/{lang:lang}/account"
 @model KreyolMusic.Web.Pages.Fans.AccountModel
+@using KreyolMusic.Core.Fans
+@inject StorageOptions Storage
 @{
     var m = Model.Member;
-}
-<section class="auth">
-    <div class="account-head">
-        <img class="avatar avatar-lg" src="@SiteUrls.Avatar(m.MemberId)" alt="" width="72" height="72" />
-        <h1 class="page-title">@Model.T("account.welcome", m.DisplayName ?? m.Email)</h1>
-    </div>
-    <dl class="facts">
-        <dt>@Model.T("join.accountType")</dt><dd>@Model.T(Model.Company.IsBusiness ? "join.business" : "join.personal")</dd>
-        @if (Model.Company.IsBusiness)
-        {
-            <dt>@Model.T("join.companyName")</dt><dd>@Model.Company.CompanyName</dd>
-            @if (Model.Company.TaxNumber is not null) { <dt>@Model.T("join.taxNumber")</dt><dd>@Model.Company.TaxNumber</dd> }
-            @if (Model.Company.BillingAddress is not null) { <dt>@Model.T("join.billingAddress")</dt><dd class="pre">@Model.Company.BillingAddress</dd> }
-            @if (Model.Company.BillingEmail is not null) { <dt>@Model.T("join.billingEmail")</dt><dd>@Model.Company.BillingEmail</dd> }
-        }
-        <dt>@Model.T("account.email")</dt><dd>@m.Email</dd>
-        <dt>@Model.T("account.lang")</dt><dd>@Languages.NativeName(m.Lang)</dd>
-        <dt>@Model.T("account.community")</dt><dd>@(Model.Site?.Name ?? "—")</dd>
-        @{
-            var loc = Model.Location;
-            var where = string.Join(", ", new[] { loc.City, loc.Region,
-                loc.CountryCode is null ? null : KreyolMusic.Core.Market.Countries.Name(loc.CountryCode, Model.Lang) }.OfType<string>());
-        }
-        @if (where.Length > 0) { <dt>@Model.T("account.location")</dt><dd>@where</dd> }
-        @if (Model.Genres.Count > 0)
-        {
-            <dt>@Model.T("account.genres")</dt><dd>@string.Join(", ", Model.Genres.Select(g => KreyolMusic.Core.Fans.Genres.Name(g)).OfType<string>())</dd>
-        }
-        @if (loc.TimeZone is not null) { <dt>@Model.T("account.timeZone")</dt><dd>@KreyolMusic.Core.Market.TimeZones.Label(loc.TimeZone, Model.Now)</dd> }
-    </dl>
-    <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a> · <a href="@SiteUrls.MyEvents(Model.Lang)">@Model.T("myEvents.title")</a> · <a href="@SiteUrls.MyPlaylists(Model.Lang)">@Model.T("playlists.mine")</a> · <a href="@SiteUrls.AccountEmails(Model.Lang)">@Model.T("emails.manage")</a></p>
-    @if (Model.Prizes.Count > 0)
+    var lang = Model.Lang;
+    var textLang = ContestLang.For(lang);
+    var loc = Model.Location;
+    var where = string.Join(", ", new[] { loc.City, loc.Region,
+        loc.CountryCode is null ? null : KreyolMusic.Core.Market.Countries.Name(loc.CountryCode, lang) }.OfType<string>());
+    var genres = string.Join(", ", Model.Genres.Select(g => Genres.Name(g)).OfType<string>());
+    // Someone who follows nobody yet starts with whom to follow; for the others what is new comes first.
+    var isNew = Model.Following.Count + Model.Cultures.Count == 0;
+    string? Photo(string? path) => MediaUrls.ResolveFromStorage(Storage, path);
+    string? Flag(int siteId) => Photo(Model.Sites.FirstOrDefault(s => s.SiteId == siteId)?.FlagPath);
+
+    void ArtistFace(string name, string? image)
     {
-        <section class="following-list" id="prizes">
-            <h2>@Model.T("contests.prize.mine")</h2>
-            <ul class="going-list">
-                @foreach (var p in Model.Prizes)
-                {
-                    <li><a href="@SiteUrls.Prize(Model.Lang, p.WinnerId)">@p.Prize(Model.Lang)</a> <span class="muted">@p.Title(Model.Lang)</span></li>
-                }
-            </ul>
-        </section>
+        if (Photo(image) is { } photo) { <img src="@photo" alt="" width="96" height="96" loading="lazy" /> }
+        else { <span class="initials" aria-hidden="true">@Artists.Initials(name)</span> }
     }
-    @if (Model.Following.Count + Model.Cultures.Count > 0)
+    void CultureFlag(int siteId, string name)
     {
-        <section class="following-list" id="new">
-            <h2>@Model.T("account.new")</h2>
-            @if (Model.New.Count == 0) { <p class="muted">@Model.T("account.newNone")</p> }
-            @foreach (var g in Model.New.GroupBy(i => i.Kind))
+        if (Flag(siteId) is { } flag) { <img src="@flag" alt="" width="40" height="40" loading="lazy" /> }
+        else { <span class="initials" aria-hidden="true">@name[..1]</span> }
+    }
+    void ArtistLinks(IEnumerable<KreyolMusic.Core.Follow.FollowedArtist> list)
+    {
+        <ul class="account-artists">
+            @foreach (var f in list)
             {
-                <h3>@Model.T(g.Key switch { "song" => "emails.songs", "event" => "emails.events", _ => "emails.stories" })</h3>
-                <ul class="new-list">
-                    @foreach (var i in g)
+                <li><a href="@SiteUrls.Artist(lang, f.ArtistId, f.Slug)">@{ ArtistFace(f.Name, f.ImagePath); }<strong>@f.Name</strong></a></li>
+            }
+        </ul>
+    }
+}
+<header class="account-hero">
+    <img class="avatar" src="@SiteUrls.Avatar(m.MemberId)" alt="" width="96" height="96" />
+    <div class="account-hello">
+        <h1>@Model.T("account.welcome", m.DisplayName ?? m.Email)</h1>
+        @if (Model.Site is not null || where.Length > 0)
+        {
+            <p>
+                @if (Model.Site is not null) { <span>@if (Flag(Model.Site.SiteId) is { } flag) { <img src="@flag" alt="" width="20" height="20" /> }@Model.Site.Name</span> }
+                @if (where.Length > 0) { <span>@where</span> }
+            </p>
+        }
+    </div>
+    <form method="post" action="@SiteUrls.SignOut(lang)" asp-antiforgery="true">
+        <button type="submit" class="account-signout">@Model.T("account.signout")</button>
+    </form>
+</header>
+
+<div class="account-page">
+    <partial name="_AccountNav" model="new AccountNav(lang, AccountMenu.Overview, Model.Counts)" />
+    <div class="account-main">
+        @if (Model.Prizes.Count > 0)
+        {
+            <section class="account-block" id="prizes" aria-labelledby="h-prizes">
+                <div class="block-head"><h2 id="h-prizes">@Model.T("contests.prize.mine")</h2></div>
+                <ul class="account-prizes">
+                    @foreach (var p in Model.Prizes)
                     {
-                        <li><a href="@i.Path(Model.Lang)">@i.ShownTitle()</a> <span class="muted">@i.Detail(Model.Lang)</span></li>
+                        var waiting = p.Status == "notified" && p.ClaimBy > Model.Now;
+                        <li class="@(waiting ? "waiting" : null)">
+                            <div>
+                                @if (waiting) { <span class="account-kind-tag">@Model.T("contests.prize.drawn")</span> }
+                                <strong lang="@textLang">@p.Prize(lang)</strong>
+                                <span class="muted" lang="@textLang">@p.Title(lang)</span>
+                                @if (waiting) { <span>@Model.T("contests.prize.before", ContestText.Moment(p.ClaimBy!.Value, lang))</span> }
+                            </div>
+                            <a class="button@(waiting ? " accent" : " secondary")" href="@SiteUrls.Prize(lang, p.WinnerId)">@Model.T(waiting ? "contests.prize.claim" : "moderation.view")<span class="visually-hidden"> @p.Prize(lang)</span></a>
+                        </li>
                     }
                 </ul>
-                @if (g.First().Total > g.Count()) { <p class="muted">@Model.T("emails.more", g.First().Total - g.Count())</p> }
+            </section>
+        }
+
+        @if (Model.OpenContest is { } c)
+        {
+            var contestUrl = SiteUrls.Contest(lang, c.ContestId, c.Slug(lang));
+            <section class="account-contest" aria-labelledby="h-contest">
+                @if (c.ImageId is { } img) { <img src="@SiteUrls.ContestImage(img)" alt="" width="200" height="112" /> }
+                <div>
+                    <p class="contest-kicker">@Model.T("contests.kicker")</p>
+                    <h2 id="h-contest" lang="@textLang"><a href="@contestUrl">@c.Title(lang)</a></h2>
+                    <p>@Model.T("contests.closes", ContestText.Day(c.ClosesAt, lang))</p>
+                </div>
+                @if (Model.ContestEntered) { <p class="account-entered">✓ @Model.T("contests.entered")</p> }
+                else { <a class="button accent" href="@contestUrl">@Model.T("contests.enter")</a> }
+            </section>
+        }
+
+        @if (isNew)
+        {
+            <section class="account-start">
+                <h2>@Model.T("account.start")</h2>
+                <p>@Model.T("account.startText")</p>
+            </section>
+        }
+        else { <partial name="_AccountNew" model="Model" /> }
+
+        <section class="account-block" id="artists" aria-labelledby="h-artists">
+            <div class="block-head"><h2 id="h-artists">@Model.T("account.following")</h2><a href="@SiteUrls.Artists(lang)">@Model.T("account.findArtists") →</a></div>
+            @if (Model.Following.Count == 0) { <p class="muted">@Model.T("account.followingNone")</p> }
+            else
+            {
+                ArtistLinks(Model.Following.Take(AccountModel.ArtistCount));
+                if (Model.Following.Count > AccountModel.ArtistCount)
+                {
+                    <details class="account-more">
+                        <summary>@Model.T("emails.more", Model.Following.Count - AccountModel.ArtistCount)</summary>
+                        @{ ArtistLinks(Model.Following.Skip(AccountModel.ArtistCount)); }
+                    </details>
+                }
+            }
+            @if (Model.ArtistIdeas.Count > 0)
+            {
+                <h3>@Model.T("account.artistIdeas")</h3>
+                <ul class="account-artists">
+                    @foreach (var a in Model.ArtistIdeas)
+                    {
+                        <li>
+                            <a href="@SiteUrls.Artist(lang, a.ArtistId, a.Slug)">@{ ArtistFace(a.Name, a.ImagePath); }<strong>@a.Name</strong></a>
+                            <form method="post" action="@SiteUrls.ArtistFollow(lang, a.ArtistId)" asp-antiforgery="true" class="follow-form">
+                                <input type="hidden" name="follow" value="true" /><input type="hidden" name="back" value="account" />
+                                <button type="submit" class="follow-btn">+ @Model.T("artists.follow")<span class="visually-hidden"> @a.Name</span></button>
+                            </form>
+                        </li>
+                    }
+                </ul>
             }
         </section>
-    }
-    <section class="following-list">
-        <h2>@Model.T("account.following")</h2>
-        @if (Model.Following.Count == 0)
-        {
-            <p class="muted">@Model.T("account.followingNone") <a href="@SiteUrls.Artists(Model.Lang)">@Model.T("account.findArtists")</a></p>
-        }
-        else
-        {
-            <ul class="collab-list">
-                @foreach (var f in Model.Following)
+
+        <section class="account-block" id="cultures" aria-labelledby="h-cultures">
+            <div class="block-head"><h2 id="h-cultures">@Model.T("account.cultures")</h2><a href="@SiteUrls.Cultures(lang)">@Model.T("account.findCultures") →</a></div>
+            @if (Model.Cultures.Count == 0) { <p class="muted">@Model.T("account.culturesNone")</p> }
+            <ul class="account-cultures">
+                @foreach (var f in Model.Cultures)
                 {
-                    <li><a href="@SiteUrls.Artist(Model.Lang, f.ArtistId, f.Slug)">@f.Name</a></li>
+                    <li><a href="@SiteUrls.CultureHome(f.SiteId, lang)">@{ CultureFlag(f.SiteId, f.Name); }<strong>@f.Name</strong></a></li>
                 }
             </ul>
-        }
-    </section>
-    <section class="following-list">
-        <h2>@Model.T("account.cultures")</h2>
-        @if (Model.Cultures.Count == 0)
-        {
-            <p class="muted">@Model.T("account.culturesNone") <a href="@SiteUrls.Cultures(Model.Lang)">@Model.T("account.findCultures")</a></p>
-        }
-        else
-        {
-            <ul class="collab-list">
-                @foreach (var c in Model.Cultures) { <li><a href="@SiteUrls.CultureHome(c.SiteId, Model.Lang)">@c.Name</a></li> }
-            </ul>
-        }
-    </section>
-    <section class="following-list">
-        <h2>@Model.T("account.going")</h2>
-        @if (Model.Going.Count == 0)
-        {
-            <p class="muted">@Model.T("account.goingNone") <a href="@SiteUrls.Events(Model.Lang)">@Model.T("account.findEvents")</a></p>
-        }
-        else
-        {
-            <ul class="going-list">
-                @foreach (var e in Model.Going)
+            @if (Model.CultureIdeas.Count > 0)
+            {
+                <h3>@Model.T("account.cultureIdeas")</h3>
+                <ul class="account-cultures">
+                    @foreach (var s in Model.CultureIdeas)
+                    {
+                        <li>
+                            <a href="@SiteUrls.CultureHome(s.SiteId, lang)">@{ CultureFlag(s.SiteId, s.Name); }<strong>@s.Name</strong></a>
+                            <form method="post" action="@SiteUrls.CultureFollow(s.SiteId, lang)" asp-antiforgery="true" class="follow-form">
+                                <input type="hidden" name="follow" value="true" /><input type="hidden" name="back" value="account" />
+                                <button type="submit" class="follow-btn">+ @Model.T("artists.follow")<span class="visually-hidden"> @s.Name</span></button>
+                            </form>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+
+        <section class="account-block" id="going" aria-labelledby="h-going">
+            <div class="block-head"><h2 id="h-going">@Model.T("account.going")</h2><a href="@SiteUrls.Events(lang)">@Model.T("account.findEvents") →</a></div>
+            @if (Model.Going.Count == 0)
+            {
+                <p class="muted">@Model.T("account.goingNone")</p>
+                if (Model.EventIdeas.Count > 0) { <h3>@Model.T("emails.comingUp")</h3> }
+            }
+            <ul class="account-events">
+                @foreach (var e in Model.Going.Select(g => (Url: SiteUrls.Event(lang, g.EventId, Slug.From(g.Title, "event")), g.Title, g.Start, g.End))
+                    .Concat(Model.EventIdeas.Select(i => (Url: SiteUrls.Event(lang, i.EventId, i.Slug), Title: (string?)i.Title, Start: i.StartsOn, End: i.EndsOn))))
                 {
-                    <li><a href="@SiteUrls.Event(Model.Lang, e.EventId, Slug.From(e.Title, "event"))">@e.Title</a> <span class="muted">@EventDates.Format(e.Start, e.End, Model.Lang)</span></li>
+                    <li><a href="@e.Url">
+                        <span class="account-day" aria-hidden="true"><strong>@e.Start.Day</strong>@EventDates.ShortMonth(e.Start, lang)</span>
+                        <span><strong>@e.Title</strong><span class="muted">@EventDates.Format(e.Start, e.End, lang)</span></span>
+                    </a></li>
                 }
             </ul>
-        }
-    </section>
-    <section class="privacy-links">
-        <h2>@Model.T("account.privacy")</h2>
-        <p><a href="@SiteUrls.AccountData(Model.Lang)">@Model.T("account.download")</a> · <a href="@SiteUrls.AccountDelete(Model.Lang)">@Model.T("account.delete")</a></p>
-    </section>
-    <form method="post" action="@SiteUrls.SignOut(Model.Lang)" asp-antiforgery="true" class="inline">
-        <button type="submit">@Model.T("account.signout")</button>
-    </form>
-    <form method="post" action="@(SiteUrls.SignOut(Model.Lang))?everywhere=true" asp-antiforgery="true" class="inline">
-        <button type="submit" class="secondary">@Model.T("account.signoutAll")</button>
-    </form>
-</section>
+        </section>
+
+        <section class="account-block" id="playlists" aria-labelledby="h-playlists">
+            <div class="block-head"><h2 id="h-playlists">@Model.T("playlists.mine")</h2>@if (Model.Playlists.Count > 0) { <a href="@SiteUrls.MyPlaylists(lang)">@Model.T("culture.seeAll") →</a> }</div>
+            @if (Model.Playlists.Count > 0)
+            {
+                <ul class="account-playlists">
+                    @foreach (var p in Model.Playlists.Take(AccountModel.PlaylistCount))
+                    {
+                        <li><a href="@SiteUrls.Playlist(lang, p.PlaylistId, p.Slug)"><partial name="/Pages/Playlists/_PlaylistCover.cshtml" model="p.Covers" /><strong>@p.Title</strong><span class="muted">@Model.T("playlists.songCount", p.TrackCount)</span></a></li>
+                    }
+                </ul>
+            }
+            else { <p class="muted">@Model.T("playlists.offer")</p> }
+            <a class="button secondary" href="@SiteUrls.PlaylistEdit(lang)">+ @Model.T("playlists.create")</a>
+        </section>
+
+        @if (isNew) { <partial name="_AccountNew" model="Model" /> }
+
+        <section class="account-block" id="details" aria-labelledby="h-details">
+            <div class="block-head"><h2 id="h-details">@Model.T("account.details")</h2><a href="@SiteUrls.Join(lang)">@Model.T("account.edit") →</a></div>
+            <div class="account-card">
+                <dl class="facts">
+                    <dt>@Model.T("join.accountType")</dt><dd>@Model.T(Model.Company.IsBusiness ? "join.business" : "join.personal")</dd>
+                    @if (Model.Company.IsBusiness)
+                    {
+                        <dt>@Model.T("join.companyName")</dt><dd>@Model.Company.CompanyName</dd>
+                        @if (Model.Company.TaxNumber is not null) { <dt>@Model.T("join.taxNumber")</dt><dd>@Model.Company.TaxNumber</dd> }
+                        @if (Model.Company.BillingAddress is not null) { <dt>@Model.T("join.billingAddress")</dt><dd class="pre">@Model.Company.BillingAddress</dd> }
+                        @if (Model.Company.BillingEmail is not null) { <dt>@Model.T("join.billingEmail")</dt><dd>@Model.Company.BillingEmail</dd> }
+                    }
+                    <dt>@Model.T("account.email")</dt><dd>@m.Email</dd>
+                    <dt>@Model.T("account.lang")</dt><dd>@Languages.NativeName(m.Lang)</dd>
+                    <dt>@Model.T("account.community")</dt><dd>@(Model.Site?.Name ?? "—")</dd>
+                    @if (where.Length > 0) { <dt>@Model.T("account.location")</dt><dd>@where</dd> }
+                    @if (genres.Length > 0) { <dt>@Model.T("account.genres")</dt><dd>@genres</dd> }
+                    @if (loc.TimeZone is not null) { <dt>@Model.T("account.timeZone")</dt><dd>@KreyolMusic.Core.Market.TimeZones.Label(loc.TimeZone, Model.Now)</dd> }
+                </dl>
+                <div class="account-privacy">
+                    <h3>@Model.T("account.privacy")</h3>
+                    <p><a href="@SiteUrls.AccountData(lang)">@Model.T("account.download")</a></p>
+                    <p><a href="@SiteUrls.AccountDelete(lang)">@Model.T("account.delete")</a></p>
+                    <form method="post" action="@(SiteUrls.SignOut(lang))?everywhere=true" asp-antiforgery="true">
+                        <button type="submit" class="secondary">@Model.T("account.signoutAll")</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

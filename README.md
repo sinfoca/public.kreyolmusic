@@ -174,6 +174,12 @@ for two emails at `/{lang}/account/emails` (also offered after a follow and when
 A Development run sends real email if `Resend__ApiKey` is set: unset it to have emails written to the log.
 Run 029 before deploying the site version that uses it.
 
+## A member's account
+
+`/{lang}/account` shows what is new from who the member follows, their artists, cultures, events and playlists, and an open contest.
+Empty parts offer something to start with: artists and cultures to follow in one press, coming events, and what is new on the
+site. The menu beside it, on every account page, is the list in `AccountMenu`: add an entry there for a new page.
+
 ## Community topics
 
 Each community thread has one topic. The list, with its names in every language, is in `fans.topic`

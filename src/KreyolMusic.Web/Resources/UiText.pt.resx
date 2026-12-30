@@ -2961,4 +2961,28 @@
   <data name="contests.mail.safe" xml:space="preserve">
     <value>Nunca pedimos dinheiro, senha ou número de cartão para entregar um prêmio.</value>
   </data>
+  <data name="account.overview" xml:space="preserve">
+    <value>Visão geral</value>
+  </data>
+  <data name="account.start" xml:space="preserve">
+    <value>Deixe esta página com a sua cara</value>
+  </data>
+  <data name="account.startText" xml:space="preserve">
+    <value>Siga os artistas e as culturas de que você gosta. As novas músicas, matérias e eventos deles aparecerão aqui.</value>
+  </data>
+  <data name="account.artistIdeas" xml:space="preserve">
+    <value>Artistas para descobrir</value>
+  </data>
+  <data name="account.newSite" xml:space="preserve">
+    <value>Novidades no Kreyol Music</value>
+  </data>
+  <data name="account.newMeanwhile" xml:space="preserve">
+    <value>Veja as novidades do site.</value>
+  </data>
+  <data name="account.details" xml:space="preserve">
+    <value>Seus dados</value>
+  </data>
+  <data name="account.cultureIdeas" xml:space="preserve">
+    <value>Culturas para descobrir</value>
+  </data>
 </root>

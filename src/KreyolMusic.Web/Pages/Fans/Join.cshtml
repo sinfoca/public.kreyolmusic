@@ -4,6 +4,9 @@
 @{
     var lang = Model.Lang;
 }
+@* Someone who is still joining has no account pages to go to yet. *@
+<div class="@(Model.TermsAccepted ? "account-page" : null)">
+@if (Model.TermsAccepted) { <partial name="_AccountNav" model="new AccountNav(lang, AccountMenu.Profile)" /> }
 <section class="auth">
     <h1 class="page-title">@Model.T(Model.TermsAccepted ? "account.edit" : "join.title")</h1>
     @if (Model.Error is not null)
@@ -142,6 +145,7 @@
         <button type="submit">@Model.T("join.submit")</button>
     </form>
 </section>
+</div>
 @section Scripts {
     <script src="~/js/profile-form.js" asp-append-version="true" defer></script>
     <script src="~/js/city-pick.js" asp-append-version="true" defer></script>

@@ -30,4 +30,11 @@ public static class EventDates
             ? new DateOnly(2000, month, d).ToString(lang is "zh" or "ja" ? "M月d日" : "d MMMM", c)
             : c.DateTimeFormat.GetMonthName(month);
     }
+
+    /// <summary>"Dec", for the small calendar page beside an event.</summary>
+    public static string ShortMonth(DateOnly d, string lang)
+    {
+        if (lang == "ht") return KreyolMonths[d.Month - 1] is { Length: > 4 } name ? name[..3] : KreyolMonths[d.Month - 1];
+        return d.ToString("MMM", CultureInfo.GetCultureInfo(lang)).TrimEnd('.');
+    }
 }

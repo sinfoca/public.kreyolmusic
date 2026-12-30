@@ -2961,4 +2961,28 @@
   <data name="contests.mail.safe" xml:space="preserve">
     <value>賞品をお渡しするために、お金やパスワード、カード番号をお聞きすることはありません。</value>
   </data>
+  <data name="account.overview" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="account.start" xml:space="preserve">
+    <value>このページを自分好みに</value>
+  </data>
+  <data name="account.startText" xml:space="preserve">
+    <value>好きなアーティストや文化をフォローすると、新しい曲、記事、イベントがここに表示されます。</value>
+  </data>
+  <data name="account.artistIdeas" xml:space="preserve">
+    <value>おすすめのアーティスト</value>
+  </data>
+  <data name="account.newSite" xml:space="preserve">
+    <value>Kreyol Music の新着</value>
+  </data>
+  <data name="account.newMeanwhile" xml:space="preserve">
+    <value>サイトの新着はこちらです。</value>
+  </data>
+  <data name="account.details" xml:space="preserve">
+    <value>登録情報</value>
+  </data>
+  <data name="account.cultureIdeas" xml:space="preserve">
+    <value>おすすめの文化</value>
+  </data>
 </root>

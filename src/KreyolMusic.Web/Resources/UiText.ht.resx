@@ -2961,4 +2961,28 @@
   <data name="contests.mail.safe" xml:space="preserve">
     <value>Nou pa janm mande lajan, modpas oswa nimewo kat pou ba w yon prim.</value>
   </data>
+  <data name="account.overview" xml:space="preserve">
+    <value>Rezime</value>
+  </data>
+  <data name="account.start" xml:space="preserve">
+    <value>Fè paj sa a vin pa w</value>
+  </data>
+  <data name="account.startText" xml:space="preserve">
+    <value>Swiv atis ak kilti ou renmen. Nouvo chante, atik ak evènman yo ap parèt isit la.</value>
+  </data>
+  <data name="account.artistIdeas" xml:space="preserve">
+    <value>Atis pou w dekouvri</value>
+  </data>
+  <data name="account.newSite" xml:space="preserve">
+    <value>Sa ki nouvo sou Kreyol Music</value>
+  </data>
+  <data name="account.newMeanwhile" xml:space="preserve">
+    <value>Men sa ki nouvo sou sit la.</value>
+  </data>
+  <data name="account.details" xml:space="preserve">
+    <value>Enfòmasyon ou yo</value>
+  </data>
+  <data name="account.cultureIdeas" xml:space="preserve">
+    <value>Kilti pou w dekouvri</value>
+  </data>
 </root>

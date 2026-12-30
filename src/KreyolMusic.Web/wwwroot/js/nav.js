@@ -3,6 +3,9 @@
 (function () {
   document.documentElement.classList.add("js");
   document.addEventListener("DOMContentLoaded", function () {
+    // On phones the account menu is a row that scrolls sideways: show the page it is on.
+    var here = document.querySelector(".account-nav [aria-current]");
+    if (here) { var row = here.closest("ul"); row.scrollLeft = here.offsetLeft - row.offsetLeft - 48; }
     var header = document.querySelector(".site-header");
     var button = header && header.querySelector(".nav-toggle");
     if (!button) return;
