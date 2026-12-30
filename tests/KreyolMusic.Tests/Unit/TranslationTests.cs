@@ -103,6 +103,24 @@ public sealed class TranslationTests
         Assert.NotNull(problem);
     }
 
+    [Theory]
+    [InlineData("Passionnate about the kreyol culture. Want to get more people to understand what unite us.",
+        "Passionate about the kreyol culture. Want to get more people to understand what unites us.", true)]
+    [InlineData("Aly est un éducateur et un passionné de culture.les valeurs humanistes son leitmotiv !",
+        "Aly est un éducateur et un passionné de culture. Les valeurs humanistes sont son leitmotiv !", true)]
+    [InlineData("クレオール文化が大好きです。", "クレオール文化が大好きです！", true)]
+    [InlineData("How many languages do y'all speak?", "Combien de langues parlez-vous ?", false)]
+    [InlineData("¿Cuántos idiomas habla la gente de la comunidad criolla?", "Quantas línguas as pessoas da comunidade crioula falam?", false)]
+    [InlineData("Amazing beat https://example.com/en/music/releases/16/larose-missile-727", "Un rythme incroyable https://example.com/en/music/releases/16/larose-missile-727", false)]
+    public void A_corrected_copy_in_the_writers_own_language_is_not_a_translation(string original, string answer, bool same)
+    {
+        var source = new Dictionary<string, string> { ["body"] = original };
+        var json = JsonSerializer.Serialize(new { fields = new { body = answer } });
+        Assert.Equal(same, TranslationCheck.Read(source, json, ownLanguage: true).Fields is null);
+        Assert.Null(TranslationCheck.Read(source, json, ownLanguage: true).Problem);
+        Assert.NotNull(TranslationCheck.Read(source, json).Fields);
+    }
+
     [Fact]
     public void Text_already_in_the_language_has_no_translation_and_no_problem() =>
         Assert.Equal((null, null), TranslationCheck.Read(Job.Fields, """{"same_language": true}"""));
