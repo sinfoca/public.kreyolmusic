@@ -1,0 +1,100 @@
+@page "/{lang:lang}/account/playlists/edit/{id:long?}"
+@model KreyolMusic.Web.Pages.Playlists.EditModel
+@using KreyolMusic.Core.Playlists
+@{
+    var lang = Model.Lang;
+    var p = Model.Existing;
+    var edit = SiteUrls.PlaylistEdit(lang, p?.PlaylistId);
+    var keepSearch = Model.Query is null ? "" : "&q=" + Uri.EscapeDataString(Model.Query);
+}
+<section class="playlist-edit">
+    <p class="crumbs"><a href="@SiteUrls.MyPlaylists(lang)">@Model.T("playlists.mine")</a></p>
+    <h1 class="page-title">@(p?.Title ?? Model.T("playlists.create"))</h1>
+    @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+    @if (p is { Review: PlaylistRules.Hidden }) { <p class="notice">@Model.T("playlists.hiddenNote")</p> }
+
+    @if (p is not null)
+    {
+        <p class="market-cta"><a class="button" href="@SiteUrls.Playlist(lang, p.PlaylistId, p.Slug)">@Model.T("playlists.open")</a></p>
+        @if (p.IsShared && Model.Tracks.Count > 0)
+        {
+            <partial name="_Share" model='(Model.ShareUrl, p.Title + " | Kreyol Music", lang)' />
+        }
+
+        <h2 id="songs">@Model.T("playlists.songs") <span class="count">@Model.Tracks.Count</span></h2>
+        @if (Model.Tracks.Count == 0) { <p class="empty">@Model.T("playlists.noSongsYet")</p> }
+        <ol class="track-list edit-list">
+            @for (var i = 0; i < Model.Tracks.Count; i++)
+            {
+                var t = Model.Tracks[i];
+                <li>
+                    <span class="n">@(i + 1)</span>
+                    <span class="t"><strong>@t.Title</strong><span class="credits">@(t.Artists ?? t.Release.Title)</span></span>
+                    <form method="post" action="@(edit)?handler=song@(keepSearch)" asp-antiforgery="true">
+                        <input type="hidden" name="track" value="@t.TrackId" />
+                        <button type="submit" name="action" value="up" disabled="@(i == 0)" aria-label="@Model.T("playlists.up", t.Title)">↑</button>
+                        <button type="submit" name="action" value="down" disabled="@(i == Model.Tracks.Count - 1)" aria-label="@Model.T("playlists.down", t.Title)">↓</button>
+                        <button type="submit" name="action" value="remove" aria-label="@Model.T("playlists.remove", t.Title)">✕</button>
+                    </form>
+                </li>
+            }
+        </ol>
+
+        <h2 id="add">@Model.T("playlists.addSongs")</h2>
+        <form class="music-search" method="get" action="@(edit)#add" role="search">
+            <label for="song-q" class="visually-hidden">@Model.T("playlists.search")</label>
+            <input id="song-q" name="q" type="search" value="@Model.Query" placeholder="@Model.T("playlists.search")" maxlength="100" autocomplete="off" />
+            <button type="submit">@Model.T("music.searchButton")</button>
+        </form>
+        @if (Model.Query is not null && Model.Found.Count == 0) { <p class="empty">@Model.T("music.noResults", Model.Query)</p> }
+        @if (Model.Found.Count > 0)
+        {
+            <ul class="track-list edit-list found">
+                @foreach (var t in Model.Found)
+                {
+                    <li>
+                        <span class="n" aria-hidden="true">♪</span>
+                        <span class="t"><strong>@t.Title</strong><span class="credits">@if (t.Artists is not null) { @t.Artists <text> · </text> }@t.Release.Title</span></span>
+                        @if (Model.Has(t.TrackId)) { <span class="d">✓ @Model.T("playlists.inList")</span> }
+                        else
+                        {
+                            <form method="post" action="@(edit)?handler=song@(keepSearch)" asp-antiforgery="true">
+                                <input type="hidden" name="track" value="@t.TrackId" />
+                                <button type="submit" name="action" value="add" class="add-song" aria-label="@Model.T("playlists.addSong", t.Title)">+ @Model.T("playlists.add")</button>
+                            </form>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        <h2>@Model.T("playlists.details")</h2>
+    }
+
+    <form method="post" action="@edit" asp-antiforgery="true" class="playlist-form">
+        <label for="title">@Model.T("playlists.name")</label>
+        <input id="title" name="Title" type="text" required maxlength="@PlaylistRules.MaxTitle" value="@Model.Title" placeholder="@Model.T("playlists.nameHint")" />
+        <label for="description">@Model.T("playlists.about")</label>
+        <textarea id="description" name="Description" rows="3" maxlength="@PlaylistRules.MaxDescription">@Model.Description</textarea>
+        <fieldset>
+            <legend>@Model.T("playlists.who")</legend>
+            <label><input type="radio" name="Shared" value="true" checked="@Model.Shared" /> @Model.T("playlists.who.link")</label>
+            <label><input type="radio" name="Shared" value="false" checked="@(!Model.Shared)" /> @Model.T("playlists.who.me")</label>
+        </fieldset>
+        <p class="hint">@Model.T("playlists.nameShown")</p>
+        <button type="submit">@Model.T(p is null ? "playlists.createAndAdd" : "playlists.save")</button>
+    </form>
+
+    @if (p is not null)
+    {
+        <details class="playlist-delete">
+            <summary>@Model.T("playlists.delete")</summary>
+            <form method="post" action="@(edit)?handler=delete" asp-antiforgery="true">
+                <p>@Model.T("playlists.deleteSure")</p>
+                <button type="submit" class="secondary">@Model.T("playlists.delete")</button>
+            </form>
+        </details>
+    }
+</section>
+@section Scripts {
+    <script src="~/js/share.js" asp-append-version="true" defer></script>
+}

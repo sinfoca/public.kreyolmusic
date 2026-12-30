@@ -50,6 +50,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Music | `/{lang}/music` |
 | Label | `/{lang}/music/labels/{id}/{slug}` e.g. `/en/music/labels/1/kreyol-music` |
 | Release | `/{lang}/music/releases/{id}/{slug}`, a track: `?track={n}` (opens the release and plays track n) |
+| Playlists by fans | `/{lang}/playlists`, one: `/{lang}/playlists/{id}/{slug}`, `?track={n}` plays from song n; a fan's own: `/{lang}/account/playlists` |
 | Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
 | Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
@@ -141,6 +142,15 @@ Each community thread has one topic. The list, with its names in every language,
 (`database/fans/022_thread_topics.sql`), so another app can read the same one through `fans.fn_public_social_topic_list()`.
 Admins with the community section add, rename, order and hide topics on `/admin/community/topics`.
 Run 022 before deploying the site version that uses it.
+
+## Fan playlists
+
+A signed-in fan picks catalog songs that have a YouTube link, names the list and shares its page
+(`database/fans/023_playlists.sql`). Anyone with the link can open and play it at once, unless the fan chose
+"Only me". Until a moderator approves it on `/{lang}/moderation/playlists` it stays off the public Playlists page and
+out of search engines; a moderator can also take it down. Changing the name or description of an approved list sends
+it back for review. Limits: 100 songs per list, 50 lists per fan. Run 023 before deploying the site version that uses
+it: the Music page reads it.
 
 ## Business directory (/{lang}/marketplace)
 

@@ -1,0 +1,258 @@
+using System.Net;
+using KreyolMusic.Web.Pages.Playlists;
+
+namespace KreyolMusic.Tests.Integration;
+
+public sealed class PlaylistTests : IAsyncLifetime
+{
+    private const string Flanm = "FLANM / Dug G"; // track 1160, plays nwZRQkga9vE
+    private const string List = "/en/playlists/1/sunday-konpa";
+    private const string Edit = "/en/account/playlists/edit/1";
+    private readonly KreyolWebFactory _factory = new();
+
+    public async Task InitializeAsync()
+    {
+        if (KreyolWebFactory.ConnectionString is null) return;
+        await KreyolWebFactory.ResetDatabaseAsync();
+    }
+
+    public async Task DisposeAsync() => await _factory.DisposeAsync();
+
+    private static async Task<string> Html(HttpClient c, string url)
+    {
+        var r = await c.GetAsync(url);
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        return await r.Content.ReadAsStringAsync();
+    }
+
+    private static async Task<HttpStatusCode> Status(HttpClient c, string url) => (await c.GetAsync(url)).StatusCode;
+
+    private static Task<HttpResponseMessage> Song(HttpClient c, int track, string action) =>
+        c.SubmitFormAsync(Edit, new() { ["track"] = track.ToString(), ["action"] = action }, Edit + "?handler=song");
+
+    private static Task<HttpResponseMessage> Save(HttpClient c, string url, string title, bool shared = true, string about = "") =>
+        c.SubmitFormAsync(url, new() { ["Title"] = title, ["Description"] = about, ["Shared"] = shared ? "true" : "false" });
+
+    /// <summary>A fan with the playlist "Sunday Konpa": FLANM, then POU 2022.</summary>
+    private async Task<HttpClient> FanWithPlaylistAsync()
+    {
+        var fan = await Fans.SignUpAsync(_factory, "fan@example.com", "Fan One");
+        var r = await Save(fan, "/en/account/playlists/edit", "Sunday Konpa");
+        Assert.Equal(Edit, r.Location());
+        await Song(fan, 1160, "add");
+        await Song(fan, 1161, "add");
+        return fan;
+    }
+
+    [DbFact]
+    public async Task A_fan_makes_a_playlist_and_anyone_with_the_link_can_play_it()
+    {
+        await FanWithPlaylistAsync();
+        var anon = _factory.Browser();
+        var html = await Html(anon, List);
+        Assert.Contains("<title>Sunday Konpa | Kreyol Music</title>", html);
+        Assert.Contains("By Fan One", html);
+        Assert.Contains("Songs: 2", html);
+        Assert.DoesNotContain("fan@example.com", html);
+        Assert.DoesNotContain("<iframe", html); // nothing plays until asked
+        Assert.Contains("https://wa.me/?text=Sunday%20Konpa", html);
+        Assert.Contains("covers/127.jpg", html);
+        // Works by link at once, but stays out of search engines and off the public list until approved.
+        Assert.Contains("<meta name=\"robots\" content=\"noindex", html);
+        Assert.DoesNotContain("Sunday Konpa", await Html(anon, "/en/playlists"));
+
+        // Playing the first song goes on to the next one.
+        html = await Html(anon, List + "?track=1");
+        Assert.Contains("embed/nwZRQkga9vE?autoplay=1", html);
+        Assert.Contains("playlist=89ArHGMqHS0", html);
+        Assert.Contains("<li aria-current=\"true\">", html);
+    }
+
+    [DbFact]
+    public async Task Old_names_and_bad_song_numbers_redirect()
+    {
+        await FanWithPlaylistAsync();
+        var anon = _factory.Browser();
+        Assert.Equal(List, (await anon.GetAsync("/en/playlists/1")).Location());
+        Assert.Equal(List + "?track=2", (await anon.GetAsync("/en/playlists/1/old-name?track=2")).Location());
+        Assert.Equal(List, (await anon.GetAsync(List + "?track=9")).Location());
+        Assert.Equal(HttpStatusCode.NotFound, await Status(anon, "/en/playlists/99/x"));
+    }
+
+    [DbFact]
+    public async Task The_owner_reorders_and_removes_songs()
+    {
+        var fan = await FanWithPlaylistAsync();
+        static bool FlanmFirst(string html) => html.IndexOf($"<strong>{Flanm}", StringComparison.Ordinal)
+            < html.IndexOf("<strong>POU 2022", StringComparison.Ordinal);
+        Assert.True(FlanmFirst(await Html(fan, List)));
+        await Song(fan, 1161, "up");
+        Assert.False(FlanmFirst(await Html(fan, List)));
+        await Song(fan, 1161, "up"); // already first: nothing changes
+        Assert.False(FlanmFirst(await Html(fan, List)));
+        await Song(fan, 1161, "down");
+        Assert.True(FlanmFirst(await Html(fan, List)));
+        await Song(fan, 1160, "add"); // twice is once
+        await Song(fan, 1161, "remove");
+        var html = await Html(fan, List);
+        Assert.Contains("Songs: 1", html);
+        Assert.DoesNotContain("POU 2022", html);
+    }
+
+    [DbFact]
+    public async Task The_edit_page_finds_songs_that_can_be_played()
+    {
+        var fan = await FanWithPlaylistAsync();
+        var html = await Html(fan, Edit + "?q=flanm");
+        Assert.Contains("In the list", html);
+        html = await Html(fan, Edit + "?q=lawon"); // 2 LAWON has no YouTube link
+        Assert.Contains("Nothing found for", html);
+        foreach (var track in new[] { 1002, 1003, 1004, 9999 }) // unplayable, unreleased, removed, unknown
+            Assert.Equal(HttpStatusCode.NotFound, (await Song(fan, track, "add")).StatusCode);
+    }
+
+    [DbFact]
+    public async Task The_plus_beside_a_song_adds_it_and_returns_to_the_music()
+    {
+        var fan = await FanWithPlaylistAsync();
+        await Song(fan, 1160, "remove");
+        const string album = "/en/music/releases/127/kreyol-music-25th-year-vol-2";
+        Assert.Contains("href=\"/en/playlists/add?track=1160\"", await Html(fan, album));
+        Assert.Contains("/en/playlists/add?track=1160&amp;back=%2Fen%2Fmusic%3Fq%3Dflanm", await Html(fan, "/en/music?q=flanm"));
+
+        var r = await fan.SubmitFormAsync("/en/playlists/add?track=1160", new() { ["playlist"] = "1" });
+        Assert.Equal(album, r.Location());
+        Assert.Contains("was added to", await Html(fan, album));
+        Assert.Contains("Songs: 2", await Html(fan, List));
+
+        // Into a new playlist, which then opens for editing.
+        r = await fan.SubmitFormAsync("/en/playlists/add?track=1160&back=%2Fen%2Fmusic", new() { ["title"] = "Second" });
+        Assert.Equal("/en/account/playlists/edit/2", r.Location());
+        Assert.Contains("Songs: 1", await Html(fan, "/en/playlists/2/second"));
+        // Never sends anyone to another site.
+        await Song(fan, 1160, "remove");
+        r = await fan.SubmitFormAsync("/en/playlists/add?track=1160&back=https%3A%2F%2Fevil.example", new() { ["playlist"] = "1" });
+        Assert.Equal(album, r.Location());
+    }
+
+    [DbFact]
+    public async Task Signed_out_visitors_sign_in_first()
+    {
+        var anon = _factory.Browser();
+        var r = await anon.GetAsync("/en/playlists/add?track=1160");
+        Assert.Equal("/en/sign-in?returnUrl=%2Fen%2Fplaylists%2Fadd%3Ftrack%3D1160", r.Location());
+        Assert.StartsWith("/en/sign-in", (await anon.GetAsync("/en/account/playlists")).Location());
+    }
+
+    [DbFact]
+    public async Task Other_fans_cannot_change_a_playlist_or_open_a_private_one()
+    {
+        var fan = await FanWithPlaylistAsync();
+        var other = await Fans.SignUpAsync(_factory, "other@example.com", "Fan Two");
+        Assert.Equal(HttpStatusCode.NotFound, await Status(other, Edit));
+        const string mine = "/en/account/playlists/edit"; // a page of theirs, for its form token
+        foreach (var handler in new[] { "?handler=song", "?handler=delete", "" })
+        {
+            var r = await other.SubmitFormAsync(mine, new() { ["track"] = "1160", ["action"] = "remove", ["Title"] = "Stolen" }, Edit + handler);
+            Assert.Equal(HttpStatusCode.NotFound, r.StatusCode);
+        }
+        // The same post to /playlists/add, naming someone else's playlist.
+        await other.SubmitFormAsync("/en/playlists/add?track=1160", new() { ["playlist"] = "1" });
+        Assert.Contains("Songs: 2", await Html(other, List));
+
+        await Save(fan, Edit, "Sunday Konpa", shared: false);
+        Assert.Equal(HttpStatusCode.NotFound, await Status(other, List));
+        Assert.Equal(HttpStatusCode.NotFound, await Status(_factory.Browser(), List));
+        var html = await Html(fan, List);
+        Assert.Contains("Only you can see this playlist.", html);
+        Assert.DoesNotContain("wa.me", html);
+    }
+
+    [DbFact]
+    public async Task Moderators_list_playlists_and_take_them_down()
+    {
+        var fan = await FanWithPlaylistAsync();
+        var mod = await Fans.SignUpAsync(_factory, "mod@example.com", "Mod");
+        Assert.NotEqual(HttpStatusCode.OK, await Status(mod, "/en/moderation/playlists"));
+        await Fans.SetRoleAsync("mod@example.com", "moderator");
+        Task<HttpResponseMessage> Set(string tab, string to) => mod.SubmitFormAsync("/en/moderation/playlists?review=" + tab,
+            new() { ["id"] = "1", ["to"] = to }, "/en/moderation/playlists?handler=set&tab=" + tab);
+
+        await Set("new", "listed");
+        var anon = _factory.Browser();
+        Assert.Contains(List, await Html(anon, "/en/playlists"));
+        Assert.Contains(List, await Html(anon, "/en/music"));
+        Assert.DoesNotContain("noindex", await Html(anon, List));
+
+        // A new name needs a new look; a new song doesn't.
+        await Song(fan, 1161, "remove");
+        Assert.Contains(List, await Html(anon, "/en/playlists"));
+        await Save(fan, Edit, "Sunday Konpa", about: "Changed");
+        Assert.DoesNotContain(List, await Html(anon, "/en/playlists"));
+
+        await Set("new", "hidden");
+        Assert.Equal(HttpStatusCode.NotFound, await Status(anon, List));
+        Assert.Contains("A moderator took this playlist down", await Html(fan, List));
+        // Editing it doesn't bring it back.
+        await Save(fan, Edit, "Sunday Konpa", about: "Again");
+        Assert.Equal(HttpStatusCode.NotFound, await Status(anon, List));
+        await Set("hidden", "new");
+        Assert.Equal(HttpStatusCode.OK, await Status(anon, List));
+    }
+
+    [DbFact]
+    public async Task Names_are_checked_and_shown_as_text()
+    {
+        var fan = await Fans.SignUpAsync(_factory, "fan@example.com", "Fan One");
+        var r = await Save(fan, "/en/account/playlists/edit", "   ");
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        Assert.Contains("Give the playlist a name", await r.Content.ReadAsStringAsync());
+        Assert.Contains("Give the playlist a name",
+            await (await Save(fan, "/en/account/playlists/edit", new string('a', 81))).Content.ReadAsStringAsync());
+        await Save(fan, "/en/account/playlists/edit", "<script>alert(1)</script>", about: "<b>x</b>");
+        var html = await Html(_factory.Browser(), "/en/playlists/1/script-alert-1-script");
+        Assert.DoesNotContain("<script>alert", html);
+        Assert.DoesNotContain("<b>x</b>", html);
+    }
+
+    [DbFact]
+    public async Task A_playlist_holds_100_songs_and_a_fan_50_playlists()
+    {
+        var fan = await FanWithPlaylistAsync();
+        await Fans.ExecAsync("insert into fans.playlist_track (playlist_id, track_id, position) select 1, 90000 + i, 10 + i from generate_series(1, 98) i");
+        await Song(fan, 1161, "remove");
+        await Fans.ExecAsync("insert into fans.playlist_track (playlist_id, track_id, position) values (1, 99999, 500)");
+        await Song(fan, 1161, "add");
+        Assert.Contains("A playlist can have up to 100 songs.", await Html(fan, Edit));
+
+        await Fans.ExecAsync("insert into fans.playlist (member_id, title) select member_id, 'x' from fans.member, generate_series(1, 49)");
+        var r = await Save(fan, "/en/account/playlists/edit", "One more");
+        Assert.Contains("You can have up to 50 playlists.", await r.Content.ReadAsStringAsync());
+    }
+
+    [DbFact]
+    public async Task Deleting_and_the_data_download_cover_playlists()
+    {
+        var fan = await FanWithPlaylistAsync();
+        var json = await Html(fan, "/en/account/data");
+        Assert.Contains("\"Sunday Konpa\"", json);
+        Assert.Contains("1161", json);
+        var r = await fan.SubmitFormAsync(Edit, new(), Edit + "?handler=delete");
+        Assert.Equal("/en/account/playlists", r.Location());
+        Assert.Equal(HttpStatusCode.NotFound, await Status(_factory.Browser(), List));
+        Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.playlist_track"));
+
+        await Save(fan, "/en/account/playlists/edit", "Again");
+        await Fans.ExecAsync("select fans.fn_public_fan_member_delete((select member_id from fans.member limit 1))");
+        Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.playlist"));
+    }
+
+    [Fact]
+    public void The_player_skips_songs_that_cannot_be_played()
+    {
+        Assert.Equal("https://www.youtube-nocookie.com/embed/a?autoplay=1&rel=0&playlist=b,c", PlaylistModel.Embed(["a", null, "b", "c"]));
+        Assert.Equal("https://www.youtube-nocookie.com/embed/a?autoplay=1&rel=0", PlaylistModel.Embed(["a"]));
+        Assert.Null(PlaylistModel.Embed([null, "b"]));
+        Assert.Null(PlaylistModel.Embed([]));
+    }
+}

@@ -1,0 +1,36 @@
+@page "/{lang:lang}/moderation/playlists"
+@model KreyolMusic.Web.Pages.Moderation.PlaylistsModel
+@using KreyolMusic.Core.Playlists
+@{
+    var lang = Model.Lang;
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
+    string[] tabs = [PlaylistRules.New, PlaylistRules.Listed, PlaylistRules.Hidden];
+}
+<section class="moderation">
+    <h1 class="page-title">@Model.T("playlists.title")</h1>
+    <nav class="tabs" aria-label="@Model.T("moderation.title")">
+        <a href="@SiteUrls.Moderation(lang)">@Model.T("moderation.title")</a>
+        @foreach (var t in tabs)
+        {
+            <a href="@SiteUrls.PlaylistModeration(lang)?review=@t" aria-current="@(Model.Review == t ? "page" : null)">@Model.T("playlists.review." + t)</a>
+        }
+    </nav>
+    @if (Model.Items.Count == 0) { <p class="empty">@Model.T("moderation.empty")</p> }
+    <ul class="mod-items">
+        @foreach (var p in Model.Items)
+        {
+            <li class="mod-item">
+                <p class="title"><strong>@p.Title</strong> · @Model.T("playlists.songCount", p.TrackCount)</p>
+                <p class="meta">@p.OwnerName &lt;@p.OwnerEmail&gt; · <time datetime="@p.UpdatedAt.ToString("O")">@p.UpdatedAt.ToString("d MMM yyyy", culture)</time>
+                    · <a href="@SiteUrls.Playlist(lang, p.PlaylistId, p.Slug)">@Model.T("moderation.view")</a></p>
+                @if (p.Description is not null) { <p class="text">@p.Description</p> }
+                <form method="post" action="@SiteUrls.PlaylistModeration(lang)?handler=set&amp;tab=@Model.Review" asp-antiforgery="true">
+                    <input type="hidden" name="id" value="@p.PlaylistId" />
+                    @if (p.Review != PlaylistRules.Listed) { <button type="submit" name="to" value="listed">@Model.T("playlists.do.list")</button> }
+                    @if (p.Review != PlaylistRules.New) { <button type="submit" name="to" value="new" class="secondary">@Model.T("playlists.do.unlist")</button> }
+                    @if (p.Review != PlaylistRules.Hidden) { <button type="submit" name="to" value="hidden" class="secondary">@Model.T("playlists.do.hide")</button> }
+                </form>
+            </li>
+        }
+    </ul>
+</section>

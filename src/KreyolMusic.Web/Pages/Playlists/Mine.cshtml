@@ -1,0 +1,23 @@
+@page "/{lang:lang}/account/playlists"
+@model KreyolMusic.Web.Pages.Playlists.MineModel
+@using KreyolMusic.Core.Playlists
+@{ var lang = Model.Lang; }
+<section class="my-stores my-playlists">
+    <p class="crumbs"><a href="@SiteUrls.Account(lang)">@Model.T("account.title")</a></p>
+    <h1 class="page-title">@Model.T("playlists.mine")</h1>
+    <p class="market-cta"><a class="button" href="@SiteUrls.PlaylistEdit(lang)">@Model.T("playlists.create")</a> <span>@Model.T("playlists.offer")</span></p>
+    @if (Model.Items.Count == 0) { <p class="empty">@Model.T("playlists.none")</p> }
+    <ul class="mod-items">
+        @foreach (var p in Model.Items)
+        {
+            <li class="mod-item my-playlist">
+                <partial name="_PlaylistCover" model="p.Covers" />
+                <div>
+                    <p class="title"><a href="@SiteUrls.Playlist(lang, p.PlaylistId, p.Slug)"><strong>@p.Title</strong></a></p>
+                    <p class="meta">@Model.T("playlists.songCount", p.TrackCount) · @Model.T(p.Review == PlaylistRules.Hidden ? "playlists.state.hidden" : p.Visibility == PlaylistRules.Private ? "playlists.state.private" : "playlists.state.shared")</p>
+                    <p class="meta"><a href="@SiteUrls.PlaylistEdit(lang, p.PlaylistId)">@Model.T("playlists.edit")</a></p>
+                </div>
+            </li>
+        }
+    </ul>
+</section>

@@ -1,6 +1,8 @@
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Playlists;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Authorization;
@@ -10,7 +12,7 @@ namespace KreyolMusic.Web.Pages.Fans;
 
 /// <summary>/{lang}/account/data: downloads everything the site keeps about the signed-in fan, as a JSON file.</summary>
 [Authorize]
-public sealed class DataModel(IFanStore store, TimeProvider time) : SitePageModel
+public sealed class DataModel(IFanStore store, IPlaylistStore playlists, TimeProvider time) : SitePageModel
 {
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -20,8 +22,9 @@ public sealed class DataModel(IFanStore store, TimeProvider time) : SitePageMode
         if (json is null) return NotFound();
         await store.AuditAsync(new AuditEntry("member.export", member.MemberId, member.Email, HttpContext.ClientIp(),
             HttpContext.UserAgent()), time.GetUtcNow(), ct);
-        using var doc = JsonDocument.Parse(json);
-        var pretty = JsonSerializer.SerializeToUtf8Bytes(doc.RootElement, new JsonSerializerOptions { WriteIndented = true });
+        var doc = JsonNode.Parse(json)!.AsObject();
+        doc["playlists"] = JsonNode.Parse(await playlists.ExportAsync(member.MemberId, ct));
+        var pretty = JsonSerializer.SerializeToUtf8Bytes(doc, new JsonSerializerOptions { WriteIndented = true });
         Response.Headers.CacheControl = "no-store";
         return File(pretty, "application/json; charset=utf-8", $"kreyolmusic-my-data-{time.GetUtcNow():yyyy-MM-dd}.json");
     }

@@ -2217,4 +2217,172 @@
   <data name="market.hoursExample" xml:space="preserve">
     <value>周六 8:00–14:00</value>
   </data>
+  <data name="playlists.title" xml:space="preserve">
+    <value>歌单</value>
+  </data>
+  <data name="playlists.lead" xml:space="preserve">
+    <value>由克里奥尔音乐乐迷创建的歌单。点击播放，或创建并分享你自己的歌单。</value>
+  </data>
+  <data name="playlists.all" xml:space="preserve">
+    <value>全部歌单</value>
+  </data>
+  <data name="playlists.mine" xml:space="preserve">
+    <value>我的歌单</value>
+  </data>
+  <data name="playlists.create" xml:space="preserve">
+    <value>创建歌单</value>
+  </data>
+  <data name="playlists.offer" xml:space="preserve">
+    <value>挑选歌曲，为歌单命名，然后发给朋友。</value>
+  </data>
+  <data name="playlists.none" xml:space="preserve">
+    <value>你还没有创建歌单。</value>
+  </data>
+  <data name="playlists.empty" xml:space="preserve">
+    <value>这里还没有歌单。来创建第一个吧。</value>
+  </data>
+  <data name="playlists.by" xml:space="preserve">
+    <value>创建者：{0}</value>
+  </data>
+  <data name="playlists.songCount" xml:space="preserve">
+    <value>歌曲：{0}</value>
+  </data>
+  <data name="playlists.songs" xml:space="preserve">
+    <value>歌曲</value>
+  </data>
+  <data name="playlists.noSongs" xml:space="preserve">
+    <value>这个歌单还没有歌曲。</value>
+  </data>
+  <data name="playlists.noSongsYet" xml:space="preserve">
+    <value>还没有歌曲。在下方搜索并添加第一首。</value>
+  </data>
+  <data name="playlists.addSongs" xml:space="preserve">
+    <value>添加歌曲</value>
+  </data>
+  <data name="playlists.search" xml:space="preserve">
+    <value>搜索歌曲和艺人</value>
+  </data>
+  <data name="playlists.add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="playlists.addTo" xml:space="preserve">
+    <value>添加到歌单</value>
+  </data>
+  <data name="playlists.addSong" xml:space="preserve">
+    <value>将 {0} 添加到歌单</value>
+  </data>
+  <data name="playlists.addToNamed" xml:space="preserve">
+    <value>添加到 {0}</value>
+  </data>
+  <data name="playlists.added" xml:space="preserve">
+    <value>已将“{0}”添加到“{1}”。</value>
+  </data>
+  <data name="playlists.inList" xml:space="preserve">
+    <value>已在歌单中</value>
+  </data>
+  <data name="playlists.newOne" xml:space="preserve">
+    <value>新歌单</value>
+  </data>
+  <data name="playlists.name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="playlists.nameHint" xml:space="preserve">
+    <value>周日下厨听的孔帕</value>
+  </data>
+  <data name="playlists.about" xml:space="preserve">
+    <value>简介（可选）</value>
+  </data>
+  <data name="playlists.who" xml:space="preserve">
+    <value>谁可以打开？</value>
+  </data>
+  <data name="playlists.who.link" xml:space="preserve">
+    <value>任何拥有链接的人</value>
+  </data>
+  <data name="playlists.who.me" xml:space="preserve">
+    <value>仅自己</value>
+  </data>
+  <data name="playlists.nameShown" xml:space="preserve">
+    <value>你的显示名称会出现在你分享的歌单上。</value>
+  </data>
+  <data name="playlists.createAndAdd" xml:space="preserve">
+    <value>创建并添加歌曲</value>
+  </data>
+  <data name="playlists.createWithSong" xml:space="preserve">
+    <value>用这首歌创建</value>
+  </data>
+  <data name="playlists.save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="playlists.saved" xml:space="preserve">
+    <value>歌单已保存。</value>
+  </data>
+  <data name="playlists.edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="playlists.open" xml:space="preserve">
+    <value>打开歌单</value>
+  </data>
+  <data name="playlists.details" xml:space="preserve">
+    <value>名称和分享</value>
+  </data>
+  <data name="playlists.up" xml:space="preserve">
+    <value>上移 {0}</value>
+  </data>
+  <data name="playlists.down" xml:space="preserve">
+    <value>下移 {0}</value>
+  </data>
+  <data name="playlists.remove" xml:space="preserve">
+    <value>移除 {0}</value>
+  </data>
+  <data name="playlists.delete" xml:space="preserve">
+    <value>删除此歌单</value>
+  </data>
+  <data name="playlists.deleteSure" xml:space="preserve">
+    <value>此操作无法撤销，你分享过的链接也将失效。</value>
+  </data>
+  <data name="playlists.deleted" xml:space="preserve">
+    <value>歌单已删除。</value>
+  </data>
+  <data name="playlists.bad" xml:space="preserve">
+    <value>请为歌单取一个不超过 {0} 个字符的名称。简介最多 {1} 个字符。</value>
+  </data>
+  <data name="playlists.tooMany" xml:space="preserve">
+    <value>你最多可以有 {0} 个歌单。请先删除一个再创建。</value>
+  </data>
+  <data name="playlists.full" xml:space="preserve">
+    <value>每个歌单最多 {0} 首歌曲。</value>
+  </data>
+  <data name="playlists.privateNote" xml:space="preserve">
+    <value>只有你能看到这个歌单。要分享，请编辑并选择“任何拥有链接的人”。</value>
+  </data>
+  <data name="playlists.hiddenNote" xml:space="preserve">
+    <value>管理员已下架此歌单，其他人无法打开。</value>
+  </data>
+  <data name="playlists.state.shared" xml:space="preserve">
+    <value>任何拥有链接的人</value>
+  </data>
+  <data name="playlists.state.private" xml:space="preserve">
+    <value>仅自己</value>
+  </data>
+  <data name="playlists.state.hidden" xml:space="preserve">
+    <value>已下架</value>
+  </data>
+  <data name="playlists.review.new" xml:space="preserve">
+    <value>待审核</value>
+  </data>
+  <data name="playlists.review.listed" xml:space="preserve">
+    <value>已在歌单页面</value>
+  </data>
+  <data name="playlists.review.hidden" xml:space="preserve">
+    <value>已下架</value>
+  </data>
+  <data name="playlists.do.list" xml:space="preserve">
+    <value>显示在歌单页面</value>
+  </data>
+  <data name="playlists.do.unlist" xml:space="preserve">
+    <value>从歌单页面移除</value>
+  </data>
+  <data name="playlists.do.hide" xml:space="preserve">
+    <value>完全下架</value>
+  </data>
 </root>

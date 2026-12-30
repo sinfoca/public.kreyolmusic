@@ -55,6 +55,19 @@ public static class SiteUrls
     public static string Release(string lang, long releaseId, string slug, int? track = null) =>
         $"/{lang}/music/releases/{releaseId}/{slug}" + (track is null ? "" : $"?track={track}");
 
+    /// <summary>The fans' playlists that were approved for everyone.</summary>
+    public static string Playlists(string lang) => $"/{lang}/playlists";
+    /// <summary>A playlist; with a number the page opens on that song and plays on from there.</summary>
+    public static string Playlist(string lang, long playlistId, string slug, int? track = null) =>
+        $"/{lang}/playlists/{playlistId}/{slug}" + (track is null ? "" : $"?track={track}");
+    /// <summary>Asks which playlist a song goes into. back: the page to return to (its album when left out).</summary>
+    public static string PlaylistAdd(string lang, int trackId, string? back = null) =>
+        $"/{lang}/playlists/add?track={trackId}" + (back is null ? "" : $"&back={Uri.EscapeDataString(back)}");
+    public static string MyPlaylists(string lang) => $"/{lang}/account/playlists";
+    public static string PlaylistEdit(string lang, long? playlistId = null) =>
+        $"/{lang}/account/playlists/edit" + (playlistId is { } id ? $"/{id}" : "");
+    public static string PlaylistModeration(string lang) => $"/{lang}/moderation/playlists";
+
     /// <summary>/{lang}/shows, or one culture's: /{siteId}/{lang}/shows.</summary>
     public static string Shows(string lang, int siteId = GlobalSiteId) =>
         siteId == GlobalSiteId ? $"/{lang}/shows" : $"/{siteId}/{lang}/shows";

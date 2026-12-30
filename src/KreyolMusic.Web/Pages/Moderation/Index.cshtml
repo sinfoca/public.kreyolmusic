@@ -11,6 +11,7 @@
         <a href="@SiteUrls.Moderation(Model.Lang)?status=inactive" aria-current="@(showingInactive ? "page" : null)">@Model.T("moderation.inactive")</a>
         <a href="@SiteUrls.Moderation(Model.Lang)?status=active" aria-current="@(showingInactive ? null : "page")">@Model.T("moderation.active")</a>
         <a href="@SiteUrls.StoreModeration(Model.Lang)">@Model.T("market.moderation")</a>
+        <a href="@SiteUrls.PlaylistModeration(Model.Lang)">@Model.T("playlists.title")</a>
     </nav>
     @if (Model.Items.Count == 0)
     {
