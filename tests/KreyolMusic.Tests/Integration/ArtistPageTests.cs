@@ -147,7 +147,8 @@ public sealed class ArtistPageTests : IAsyncLifetime
         Assert.Contains("class=\"social-instagram\" href=\"https://www.instagram.com/dugg\"", html);
         // Share bar with the absolute address.
         Assert.Contains("https://wa.me/?text=DUG%20G%20%7C%20Kreyol%20Music%20", html);
-        Assert.Contains("sharer.php?u=" + Uri.EscapeDataString("http://localhost:5162/en/artists/5/dug-g"), html);
+        Assert.Contains("sharer.php?u=" + Uri.EscapeDataString("http://localhost/en/artists/5/dug-g"), html);
+        Assert.Contains("og:url\" content=\"http://localhost/en/artists/5/dug-g", html);
         Assert.Contains("/js/share.js", html);
         // Collaborators: artists credited on the same tracks.
         Assert.Contains("<span class=\"collab-name\">DIXIE BAND</span>", html);

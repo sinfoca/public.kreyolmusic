@@ -44,7 +44,7 @@ public sealed class PlaylistModel(IPlaylistStore playlists, StorageOptions stora
         var first = Tracks.ToList().FindIndex(t => t.YouTubeId is not null);
         FirstPlayable = first < 0 ? null : first + 1;
         if (track is { } at) EmbedUrl = Embed(Tracks.Skip(at - 1).Select(t => t.YouTubeId).ToList());
-        ShareUrl = SiteUrls.Absolute(storage.SiteBaseUrl, canonical);
+        ShareUrl = HttpContext.Origin() + canonical;
 
         var songs = string.Join(", ", Tracks.Take(5).Select(t => t.Title));
         var meta = new PageMeta
@@ -53,6 +53,7 @@ public sealed class PlaylistModel(IPlaylistStore playlists, StorageOptions stora
             Description = playlist.Description is { } about ? TextSummary.Describe(about, null)
                 : T("playlists.by", playlist.OwnerName) + (songs.Length == 0 ? "" : ": " + songs),
             CanonicalPath = canonical,
+            ShareUrl = ShareUrl,
             OgType = "music.playlist",
             ImageUrl = playlist.Covers.Select(c => MediaUrls.Resolve(storage, c)).FirstOrDefault(c => c is not null),
             ImageAlt = playlist.Title,
