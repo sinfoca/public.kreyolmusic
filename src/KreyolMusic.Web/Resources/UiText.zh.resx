@@ -1343,10 +1343,6 @@
     <value>下一项</value>
     <comment>Next</comment>
   </data>
-  <data name="home.cards" xml:space="preserve">
-    <value>Kreyol Music 快捷入口</value>
-    <comment>Kreyol Music shortcuts</comment>
-  </data>
   <data name="home.store" xml:space="preserve">
     <value>访问商店</value>
     <comment>Visit the store</comment>
@@ -2013,26 +2009,11 @@
   <data name="events.addYours" xml:space="preserve">
     <value>有即将举办的活动？添加吧</value>
   </data>
-  <data name="home.atAGlance" xml:space="preserve">
-    <value>Kreyol Music 一览</value>
-  </data>
   <data name="home.jump" xml:space="preserve">
     <value>本页内容</value>
   </data>
   <data name="home.cultures" xml:space="preserve">
     <value>探索各个文化</value>
-  </data>
-  <data name="home.community" xml:space="preserve">
-    <value>来自社区</value>
-  </data>
-  <data name="home.involved" xml:space="preserve">
-    <value>加入 Kreyol Music</value>
-  </data>
-  <data name="home.involved.follow" xml:space="preserve">
-    <value>关注你的艺术家</value>
-  </data>
-  <data name="home.involved.followText" xml:space="preserve">
-    <value>第一时间获取他们的文章和新作。</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>添加你的活动</value>
@@ -3012,13 +2993,37 @@
   <data name="hero.Contest" xml:space="preserve">
     <value>抽奖活动</value>
   </data>
-  <data name="hero.Story" xml:space="preserve">
-    <value>最新文章</value>
-  </data>
   <data name="hero.seeEvent" xml:space="preserve">
     <value>查看活动</value>
   </data>
   <data name="hero.listen" xml:space="preserve">
     <value>收听专辑</value>
+  </data>
+  <data name="home.today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="home.songDay" xml:space="preserve">
+    <value>今日歌曲</value>
+  </data>
+  <data name="home.forYou" xml:space="preserve">
+    <value>为你推荐</value>
+  </data>
+  <data name="home.thisWeek" xml:space="preserve">
+    <value>本周</value>
+  </data>
+  <data name="home.listen" xml:space="preserve">
+    <value>聆听</value>
+  </data>
+  <data name="home.services" xml:space="preserve">
+    <value>服务</value>
+  </data>
+  <data name="home.explore" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>值得一读的故事</value>
+  </data>
+  <data name="home.albums" xml:space="preserve">
+    <value>专辑</value>
   </data>
 </root>

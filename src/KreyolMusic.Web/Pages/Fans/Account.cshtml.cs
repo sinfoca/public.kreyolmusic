@@ -72,9 +72,9 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
         Following = await follows.MineAsync(me, ct);
         Cultures = await follows.MyCulturesAsync(me, ct);
         if (Following.Count + Cultures.Count > 0)
-            New = InTurn(await alerts.ListNewAsync(me, Lang, Now.AddDays(-30), Now, 8, false, ct));
+            New = (await alerts.ListNewAsync(me, Lang, Now.AddDays(-30), Now, 8, false, ct)).InTurn();
         if (New.Count == 0)
-            NewOnSite = InTurn(await alerts.ListNewAsync(null, Lang, Now.AddDays(-30), Now, FeedCount, false, ct)).Take(FeedCount).ToList();
+            NewOnSite = (await alerts.ListNewAsync(null, Lang, Now.AddDays(-30), Now, FeedCount, false, ct)).InTurn().Take(FeedCount).ToList();
         Going = (await going.MineAsync(me, Lang, ct)).Where(e => e.IsLive && e.LastDay >= today).ToList();
         Prizes = await contests.PrizesAsync(me, null, ct);
         Location = await store.GetLocationAsync(me, ct);
@@ -92,10 +92,6 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
         Meta = new PageMeta { Title = T("account.title") + " | Kreyol Music", CanonicalPath = SiteUrls.Account(Lang), NoIndex = true };
         return Page();
     }
-
-    /// <summary>A song, an event and a story in turn, so many new songs at once don't hide the rest.</summary>
-    private static List<KreyolMusic.Core.Alerts.NewItem> InTurn(IEnumerable<KreyolMusic.Core.Alerts.NewItem> items) =>
-        items.GroupBy(i => i.Kind).SelectMany(g => g.Select((item, n) => (Item: item, n))).OrderBy(x => x.n).Select(x => x.Item).ToList();
 
     private async Task FindContestAsync(CancellationToken ct)
     {

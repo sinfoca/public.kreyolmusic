@@ -21,7 +21,7 @@
                 : EventDates.Format(e.StartsOn, e.EndsOn, lang);
             // A greeting such as "Happy New Year" is put on the calendar before its day: its own dates would confuse.
             var place = e.Place is null ? null : e.Place.CityLine(lang) ?? T("events.online");
-            return new View(s.Kind == HeroKind.Event ? T("kind." + e.Kind) : label, e.Title, e.Lang, TextSummary.Describe(Lines(e.SummaryHtml), null),
+            return new View(label, e.Title, e.Lang, TextSummary.Describe(Lines(e.SummaryHtml), null),
                 SiteUrls.Event(lang, e.EventId, e.Slug), T("hero.seeEvent"), MediaUrls.Resolve(Storage, e.ImagePath), e.SiteId,
                 e.Kind == EventKind.Cultural && s.Kind == HeroKind.Today ? place : place is null ? date : $"{date} · {place}");
         }

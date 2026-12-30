@@ -3,7 +3,7 @@
 --
 -- hero_date to hero_date_end is the period; an empty hero_date_end means one day. Articles and historical events come
 -- back every year (the year of hero_date doesn't matter). Other events (a show, a party) show in their own year only,
--- so last year's show never looks like a new one.
+-- so last year's show never looks like a new one. Nothing shows without a hero_date.
 
 begin;
 
@@ -20,7 +20,7 @@ returns boolean language sql immutable set search_path = '' as $$
 $$;
 
 -- Today's events and articles in one list, in p_lang (else the original). source is 'event' or 'news'; the columns that only
--- one of them has are null for the other. A historical event without a hero date shows on its own day.
+-- one of them has are null for the other.
 create or replace function public.fn_public_hero_list(p_lang text, p_today date)
 returns table (source text, item_id bigint, site_id smallint, media text, media_content text,
                lang text, title text, summary text, english_title text,
@@ -43,9 +43,9 @@ language sql stable security definer set search_path = '' as $$
         where x.event_id = e.event_id and x.el_lang = 'en' order by x.el_id limit 1) en on true
     where e.review_status = 'published' and lower(e.event_status) in ('ac', 'published')
       and e.event_date_start is not null
+      and e.hero_date is not null
       and case when lower(e.object_category) = 'historical'
-               then public.fn_public_hero_in_season(coalesce(e.hero_date, e.event_date_start::date),
-                                                    case when e.hero_date is not null then e.hero_date_end end, p_today)
+               then public.fn_public_hero_in_season(e.hero_date, e.hero_date_end, p_today)
                else p_today between e.hero_date and greatest(e.hero_date_end, e.hero_date) end
     union all
     select 'news'::text, n.news_id::bigint, n.site_id::smallint, n.news_media::text, n.news_media_content::text,

@@ -158,12 +158,26 @@ Run `database/fans/028_admin_moderators.sql` before deploying the site version t
 Up to six slides, chosen by `HeroMix` and never empty. `fn_public_hero_list` (`database/public/009_hero_functions.sql`, run it before
 deploying) returns today's events and articles in one union: those whose `hero_date` to `hero_date_end` holds today's month and day,
 in any year. An empty `hero_date_end` means one day. Articles and historical events come back every year; shows and other events
-only in the year of their hero date. A historical event without a hero date shows on its own day. "Today" is Montréal's day.
+only in the year of their hero date. Without a hero date nothing shows. "Today" is Montréal's day.
 
 - A day with many articles shows different ones every hour, from different sections and cultures. Breaking articles go first.
+- An event that is on, but outside its hero dates, is left to "This week" below.
 - They alternate with a coming event (30 days ahead at most), an open contest and one of the albums "now featuring", another every day.
-- Days with little fill up to five slides with recent stories, one per culture.
+- Days with little fill up to five slides with stories from different cultures (`StoryMix`, below).
 - Pictures are shown whole and nothing is written on them, because event posters carry their own text. 16:9 fits best.
+
+## Home page below the hero
+
+Most of the page changes every day, so there is a reason to come back. Next to the hero: today's song and the question of the week.
+Then five parts, each with a jump link:
+
+- **For you:** what is new from who the fan follows (the last 30 days), or an invitation to follow or join.
+- **This week:** events of the next seven days with "I'm going", or the first ones after, and anniversaries.
+- **Listen:** the radio, six artists a day with a song to play, albums (those featured first) and fans' playlists.
+- **Services:** the business directory, the store, the app, and adding an event, a business or a conversation.
+- **Explore:** stories from `StoryMix`: one per culture in turn, others each day. A culture with a story from the last seven days goes
+  first. Articles are often added dozens at a time for one culture, so "the newest" would all be about one place. The lists are
+  cached for ten minutes per language (`HomeStories`), as is the song catalog.
 
 ## Alerts and the weekly email
 
