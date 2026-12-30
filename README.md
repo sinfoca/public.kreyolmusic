@@ -153,6 +153,18 @@ businesses and playlists on the site, and can't open the admin. Owners search fo
 remove moderators at `/admin/moderators`; it applies at once and is written to `fans.admin_log`.
 Run `database/fans/028_admin_moderators.sql` before deploying the site version that uses it.
 
+## Home page hero
+
+Up to six slides, chosen by `HeroMix` and never empty. `fn_public_hero_list` (`database/public/009_hero_functions.sql`, run it before
+deploying) returns today's events and articles in one union: those whose `hero_date` to `hero_date_end` holds today's month and day,
+in any year. An empty `hero_date_end` means one day. Articles and historical events come back every year; shows and other events
+only in the year of their hero date. A historical event without a hero date shows on its own day. "Today" is Montréal's day.
+
+- A day with many articles shows different ones every hour, from different sections and cultures. Breaking articles go first.
+- They alternate with a coming event (30 days ahead at most), an open contest and one of the albums "now featuring", another every day.
+- Days with little fill up to five slides with recent stories, one per culture.
+- Pictures are shown whole and nothing is written on them, because event posters carry their own text. 16:9 fits best.
+
 ## Alerts and the weekly email
 
 Fans follow artists and cultures (`/{siteId}/{lang}/follow`). Their account page lists what is new from them, and they can ask
@@ -389,7 +401,8 @@ with an empty `search_path`, so the web role needs no rights on the tables thems
    ```
 3. Apply `database/public/001_public_functions.sql`, `database/public/002_search_functions.sql`,
    `database/public/003_radio_functions.sql`, `database/public/004_about_functions.sql`,
-   `database/public/005_show_functions.sql`, `database/public/006_contributor_functions.sql`, `database/public/007_culture_functions.sql` and
+   `database/public/005_show_functions.sql`, `database/public/006_contributor_functions.sql`, `database/public/007_culture_functions.sql`,
+   `database/public/008_music_search_functions.sql`, `database/public/009_hero_functions.sql` and
    `database/fans/003_functions.sql`. Each ends by
    revoking the functions from `public`, `anon` and `authenticated` (so they are not reachable through
    the Supabase REST API) and granting `execute` to `kreyol_web`. Safe to run again after any change.

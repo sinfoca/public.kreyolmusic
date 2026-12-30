@@ -1332,16 +1332,16 @@
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
   <data name="home.slide" xml:space="preserve">
-    <value>{1} 件中 {0} 件目の記事</value>
-    <comment>Story {0} of {1}</comment>
+    <value>{1} 件中 {0} 件目</value>
+    <comment>{0} of {1}</comment>
   </data>
   <data name="home.prev" xml:space="preserve">
-    <value>前の記事</value>
-    <comment>Previous story</comment>
+    <value>前へ</value>
+    <comment>Previous</comment>
   </data>
   <data name="home.next" xml:space="preserve">
-    <value>次の記事</value>
-    <comment>Next story</comment>
+    <value>次へ</value>
+    <comment>Next</comment>
   </data>
   <data name="home.cards" xml:space="preserve">
     <value>Kreyol Music ショートカット</value>
@@ -2984,5 +2984,41 @@
   </data>
   <data name="account.cultureIdeas" xml:space="preserve">
     <value>おすすめの文化</value>
+  </data>
+  <data name="home.pause" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="home.play" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="home.hero" xml:space="preserve">
+    <value>今日の Kreyol Music</value>
+  </data>
+  <data name="hero.OnThisDay" xml:space="preserve">
+    <value>今日は何の日</value>
+  </data>
+  <data name="hero.Today" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="hero.ComingUp" xml:space="preserve">
+    <value>まもなく開催</value>
+  </data>
+  <data name="hero.Pick" xml:space="preserve">
+    <value>今日のおすすめ</value>
+  </data>
+  <data name="hero.Album" xml:space="preserve">
+    <value>注目のアルバム</value>
+  </data>
+  <data name="hero.Contest" xml:space="preserve">
+    <value>コンテスト</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>新着記事</value>
+  </data>
+  <data name="hero.seeEvent" xml:space="preserve">
+    <value>イベントを見る</value>
+  </data>
+  <data name="hero.listen" xml:space="preserve">
+    <value>アルバムを聴く</value>
   </data>
 </root>

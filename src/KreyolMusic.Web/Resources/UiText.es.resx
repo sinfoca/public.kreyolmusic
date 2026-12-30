@@ -1332,16 +1332,16 @@
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
   <data name="home.slide" xml:space="preserve">
-    <value>Artículo {0} de {1}</value>
-    <comment>Story {0} of {1}</comment>
+    <value>{0} de {1}</value>
+    <comment>{0} of {1}</comment>
   </data>
   <data name="home.prev" xml:space="preserve">
-    <value>Artículo anterior</value>
-    <comment>Previous story</comment>
+    <value>Anterior</value>
+    <comment>Previous</comment>
   </data>
   <data name="home.next" xml:space="preserve">
-    <value>Artículo siguiente</value>
-    <comment>Next story</comment>
+    <value>Siguiente</value>
+    <comment>Next</comment>
   </data>
   <data name="home.cards" xml:space="preserve">
     <value>Accesos de Kreyol Music</value>
@@ -2984,5 +2984,41 @@
   </data>
   <data name="account.cultureIdeas" xml:space="preserve">
     <value>Culturas por descubrir</value>
+  </data>
+  <data name="home.pause" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="home.play" xml:space="preserve">
+    <value>Reproducir</value>
+  </data>
+  <data name="home.hero" xml:space="preserve">
+    <value>Hoy en Kreyol Music</value>
+  </data>
+  <data name="hero.OnThisDay" xml:space="preserve">
+    <value>Un día como hoy</value>
+  </data>
+  <data name="hero.Today" xml:space="preserve">
+    <value>Hoy</value>
+  </data>
+  <data name="hero.ComingUp" xml:space="preserve">
+    <value>Próximamente</value>
+  </data>
+  <data name="hero.Pick" xml:space="preserve">
+    <value>La selección de hoy</value>
+  </data>
+  <data name="hero.Album" xml:space="preserve">
+    <value>Álbum destacado</value>
+  </data>
+  <data name="hero.Contest" xml:space="preserve">
+    <value>Concurso</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>Nuevo artículo</value>
+  </data>
+  <data name="hero.seeEvent" xml:space="preserve">
+    <value>Ver el evento</value>
+  </data>
+  <data name="hero.listen" xml:space="preserve">
+    <value>Escuchar el álbum</value>
   </data>
 </root>

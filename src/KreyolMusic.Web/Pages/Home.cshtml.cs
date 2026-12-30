@@ -1,4 +1,5 @@
 using KreyolMusic.Core.Content;
+using KreyolMusic.Core.Fans;
 using KreyolMusic.Core.Market;
 using KreyolMusic.Core.Playlists;
 using KreyolMusic.Core.Routing;
@@ -8,16 +9,16 @@ using KreyolMusic.Web.Infrastructure;
 
 namespace KreyolMusic.Web.Pages;
 
-/// <summary>Global site (site_id 0) home: /{lang}. The featured stories and quick links, then a dashboard of
+/// <summary>Global site (site_id 0) home: /{lang}. A hero of what today brings (<see cref="HeroMix"/>) and quick links, then a dashboard of
 /// everything on Kreyol Music: figures, latest stories, the cultures, what's coming up, new music, fans' playlists,
 /// artists, shows, businesses and the community, and ways to take part. A block with nothing in it is left out.</summary>
 public sealed class HomeModel(IContentRepository content, ICultureRepository cultures, IEventRepository events,
     IMusicRepository music, IArtistRepository artists, IShowRepository shows, IStoreRepository stores, ISocialStore social,
     SiteRegistry sites, TimeProvider time, ITranslationStore translations,
-    IPlaylistStore playlists) : SitePageModel
+    IPlaylistStore playlists, IHeroRepository hero, IContestStore contests) : SitePageModel
 {
-    /// <summary>Stories in the hero slider; the rest go in the list below.</summary>
-    public const int SlideCount = 4;
+    /// <summary>Recent stories in the list below the hero.</summary>
+    public const int StoryCount = 9;
     public const int EventCount = 5;
     public const int ReleaseCount = 8;
     public const int PlaylistCount = 4;
@@ -26,6 +27,9 @@ public sealed class HomeModel(IContentRepository content, ICultureRepository cul
     public const int BusinessCount = 4;
     public const int ThreadCount = 5;
 
+    public IReadOnlyList<HeroSlide> Slides { get; private set; } = [];
+    public DateOnly Today { get; private set; }
+    /// <summary>Recent stories that the hero doesn't show.</summary>
     public IReadOnlyList<ArticleSummary> Latest { get; private set; } = [];
     public IReadOnlyList<Site> Sites { get; private set; } = [];
     public IReadOnlyList<CultureProfile> Cultures { get; private set; } = [];
@@ -45,8 +49,10 @@ public sealed class HomeModel(IContentRepository content, ICultureRepository cul
     public async Task OnGetAsync(CancellationToken ct)
     {
         var now = time.GetUtcNow();
-        var today = DateOnly.FromDateTime(now.UtcDateTime);
-        Latest = await content.GetLatestArticlesAsync(SiteUrls.GlobalSiteId, Lang, 12, ct);
+        // The day changes at midnight in Montréal, as for contests, not in the evening as in UTC.
+        var today = Today = DateOnly.FromDateTime(ContestText.Local(now));
+        // More than the page shows, so that quiet days can pick stories from different cultures.
+        var recent = await content.GetLatestArticlesAsync(SiteUrls.GlobalSiteId, Lang, 60, ct);
         Sites = await sites.AllAsync(ct);
         Cultures = await cultures.GetCulturesAsync(Lang, today, ct);
 
@@ -58,6 +64,13 @@ public sealed class HomeModel(IContentRepository content, ICultureRepository cul
         var featured = await music.GetReleasesAsync(featuredOn: today, limit: ReleaseCount, ct: ct);
         ReleasesFeatured = featured.Count > 0;
         Releases = ReleasesFeatured ? featured : await music.GetReleasesAsync(limit: ReleaseCount, ct: ct);
+
+        var days = await hero.GetTodayAsync(Lang, today, ct);
+        var contest = (await contests.ListAsync(now, ct)).Where(c => c.Phase(now) == ContestPhase.Open).MinBy(c => c.ClosesAt);
+        Slides = HeroMix.Compose(today, (int)(now.ToUnixTimeSeconds() / 3600), days.Events, days.Articles, groups.Upcoming,
+            Releases, contest, recent);
+        var inHero = Slides.Where(s => s.Article is not null).Select(s => s.Article!.NewsId).ToHashSet();
+        Latest = recent.Where(a => !inHero.Contains(a.NewsId)).Take(StoryCount).ToList();
 
         Playlists = await playlists.ListedAsync(PlaylistCount, ct);
         ArtistPage = await artists.GetArtistsPageAsync(new ArtistListQuery(SiteUrls.GlobalSiteId, Lang, PageSize: ArtistCount), ct);

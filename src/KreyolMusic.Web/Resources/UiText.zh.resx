@@ -1332,16 +1332,16 @@
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
   <data name="home.slide" xml:space="preserve">
-    <value>第 {0} 篇，共 {1} 篇</value>
-    <comment>Story {0} of {1}</comment>
+    <value>第 {0} 项，共 {1} 项</value>
+    <comment>{0} of {1}</comment>
   </data>
   <data name="home.prev" xml:space="preserve">
-    <value>上一篇</value>
-    <comment>Previous story</comment>
+    <value>上一项</value>
+    <comment>Previous</comment>
   </data>
   <data name="home.next" xml:space="preserve">
-    <value>下一篇</value>
-    <comment>Next story</comment>
+    <value>下一项</value>
+    <comment>Next</comment>
   </data>
   <data name="home.cards" xml:space="preserve">
     <value>Kreyol Music 快捷入口</value>
@@ -2984,5 +2984,41 @@
   </data>
   <data name="account.cultureIdeas" xml:space="preserve">
     <value>发现文化</value>
+  </data>
+  <data name="home.pause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="home.play" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="home.hero" xml:space="preserve">
+    <value>今日 Kreyol Music</value>
+  </data>
+  <data name="hero.OnThisDay" xml:space="preserve">
+    <value>历史上的今天</value>
+  </data>
+  <data name="hero.Today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="hero.ComingUp" xml:space="preserve">
+    <value>即将到来</value>
+  </data>
+  <data name="hero.Pick" xml:space="preserve">
+    <value>今日推荐</value>
+  </data>
+  <data name="hero.Album" xml:space="preserve">
+    <value>精选专辑</value>
+  </data>
+  <data name="hero.Contest" xml:space="preserve">
+    <value>抽奖活动</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>最新文章</value>
+  </data>
+  <data name="hero.seeEvent" xml:space="preserve">
+    <value>查看活动</value>
+  </data>
+  <data name="hero.listen" xml:space="preserve">
+    <value>收听专辑</value>
   </data>
 </root>

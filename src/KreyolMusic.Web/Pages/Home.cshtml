@@ -5,65 +5,21 @@
 @{
     var lang = Model.Lang;
     var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
-    var slides = Model.Latest.Take(HomeModel.SlideCount).ToList();
-    var more = Model.Latest.Skip(slides.Count).ToList();
+    var slides = Model.Slides;
+    var more = Model.Latest;
     var signedIn = User.Identity?.IsAuthenticated == true;
     var cultureList = Model.Cultures;
     var artistTotal = Model.ArtistPage?.Total ?? 0;
     var businessTotal = Model.Businesses?.Total ?? 0;
     var siteNames = Model.Sites.ToDictionary(s => s.SiteId, s => s.Name);
 }
-<h1 class="page-title">Kreyol Music</h1>
-<p class="lead">@Model.T("home.description")</p>
+<div class="home-intro">
+    <h1 class="page-title">Kreyol Music</h1>
+    <p>@Model.T("home.description")</p>
+</div>
 
 <div class="home-top">
-    @if (slides.Count > 0)
-    {
-        <section class="hero-slider" aria-roledescription="carousel" aria-label="@Model.T("home.featured")">
-            <div class="slides" id="hero-slides" aria-live="off">
-                @for (var i = 0; i < slides.Count; i++)
-                {
-                    var a = slides[i];
-                    var img = MediaUrls.Resolve(Storage, a.HeroImagePath);
-                    var site = Model.Sites.FirstOrDefault(s => s.SiteId == a.SiteId);
-                    var flag = site is null ? null : MediaUrls.Resolve(Storage, site.FlagPath);
-                    var url = SiteUrls.Article(lang, a.NewsId, a.Slug);
-                    <article class="feature slide" id="slide-@(i + 1)" aria-roledescription="slide" aria-label="@Model.T("home.slide", i + 1, slides.Count)">
-                        <span class="num" aria-hidden="true">@((i + 1).ToString("00"))</span>
-                        <div>
-                            @if (img is not null)
-                            {
-                                if (i == 0) { <img src="@img" alt="" width="600" height="450" fetchpriority="high" /> }
-                                else { <img src="@img" alt="" width="600" height="450" loading="lazy" /> }
-                            }
-                        </div>
-                        <div>
-                            <p>
-                                @if (flag is not null) { <img class="slide-flag" src="@flag" alt="" width="28" height="20" /> }
-                                <span class="label">@(i == 0 ? Model.T("home.featured") : site?.Name ?? Model.T("home.featured"))</span>
-                                @if (a.PublishedAt is not null) { <time datetime="@a.PublishedAt.Value.ToString("yyyy-MM-dd")">@a.PublishedAt.Value.ToString("d MMM yyyy", culture)</time> }
-                            </p>
-                            @if (i == 0) { <h2 lang="@a.Lang"><a href="@url">@a.Title</a></h2> }
-                            else { <h3 class="slide-title" lang="@a.Lang"><a href="@url">@a.Title</a></h3> }
-                            @if (!string.IsNullOrWhiteSpace(a.Summary))
-                            {
-                                <p class="slide-summary" lang="@a.Lang">@TextSummary.Describe(a.Summary, null)</p>
-                            }
-                            <a class="button" href="@url">@Model.T("home.read") →</a>
-                        </div>
-                    </article>
-                }
-            </div>
-            @if (slides.Count > 1)
-            {
-                <div class="slider-controls">
-                    <button type="button" class="slider-prev" aria-controls="hero-slides" aria-label="@Model.T("home.prev")">←</button>
-                    <span class="slider-count" aria-hidden="true"><span class="slider-current">01</span> / @slides.Count.ToString("00")</span>
-                    <button type="button" class="slider-next" aria-controls="hero-slides" aria-label="@Model.T("home.next")">→</button>
-                </div>
-            }
-        </section>
-    }
+    @if (slides.Count > 0) { <partial name="_HomeHero" model="(slides, lang, Model.Sites)" /> }
 
     <aside class="home-cards" aria-label="@Model.T("home.cards")">
         <nav class="home-card card-social" aria-label="@Model.T("home.follow")">
@@ -151,7 +107,7 @@
                 var flag = site is null ? null : MediaUrls.Resolve(Storage, site.FlagPath);
                 <li>
                     <a href="@SiteUrls.Article(lang, a.NewsId, a.Slug)">
-                        <span class="n">@((i + slides.Count + 1).ToString("00"))</span>
+                        <span class="n">@((i + 1).ToString("00"))</span>
                         @if (img is not null) { <img src="@img" alt="" loading="lazy" width="88" height="55" /> } else { <span class="ph"></span> }
                         <span>
                             @if (a.PublishedAt is not null) { <time datetime="@a.PublishedAt.Value.ToString("yyyy-MM-dd")">@a.PublishedAt.Value.ToString("d MMM yyyy", culture)</time> }

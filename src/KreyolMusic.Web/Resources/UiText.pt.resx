@@ -1332,16 +1332,16 @@
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
   <data name="home.slide" xml:space="preserve">
-    <value>Matéria {0} de {1}</value>
-    <comment>Story {0} of {1}</comment>
+    <value>{0} de {1}</value>
+    <comment>{0} of {1}</comment>
   </data>
   <data name="home.prev" xml:space="preserve">
-    <value>Matéria anterior</value>
-    <comment>Previous story</comment>
+    <value>Anterior</value>
+    <comment>Previous</comment>
   </data>
   <data name="home.next" xml:space="preserve">
-    <value>Próxima matéria</value>
-    <comment>Next story</comment>
+    <value>Próximo</value>
+    <comment>Next</comment>
   </data>
   <data name="home.cards" xml:space="preserve">
     <value>Atalhos Kreyol Music</value>
@@ -2984,5 +2984,41 @@
   </data>
   <data name="account.cultureIdeas" xml:space="preserve">
     <value>Culturas para descobrir</value>
+  </data>
+  <data name="home.pause" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="home.play" xml:space="preserve">
+    <value>Reproduzir</value>
+  </data>
+  <data name="home.hero" xml:space="preserve">
+    <value>Hoje no Kreyol Music</value>
+  </data>
+  <data name="hero.OnThisDay" xml:space="preserve">
+    <value>Neste dia</value>
+  </data>
+  <data name="hero.Today" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="hero.ComingUp" xml:space="preserve">
+    <value>Em breve</value>
+  </data>
+  <data name="hero.Pick" xml:space="preserve">
+    <value>Escolha do dia</value>
+  </data>
+  <data name="hero.Album" xml:space="preserve">
+    <value>Álbum em destaque</value>
+  </data>
+  <data name="hero.Contest" xml:space="preserve">
+    <value>Concurso</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>Novo artigo</value>
+  </data>
+  <data name="hero.seeEvent" xml:space="preserve">
+    <value>Ver o evento</value>
+  </data>
+  <data name="hero.listen" xml:space="preserve">
+    <value>Ouvir o álbum</value>
   </data>
 </root>
