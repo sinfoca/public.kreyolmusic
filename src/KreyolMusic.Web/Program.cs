@@ -58,6 +58,7 @@ builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<SiteRegistry>();
 builder.Services.AddSingleton<NewsCategories>();
 builder.Services.AddSingleton<ReleaseCatalog>();
+builder.Services.AddSingleton<SongCatalog>();
 builder.Services.AddSingleton<IRadioShowRepository, NpgsqlRadioShowRepository>();
 builder.Services.AddSingleton<IAboutRepository, NpgsqlAboutRepository>();
 builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();

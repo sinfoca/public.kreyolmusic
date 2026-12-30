@@ -73,6 +73,8 @@ public static class SiteUrls
     public static string MyPlaylists(string lang) => $"/{lang}/account/playlists";
     public static string PlaylistEdit(string lang, long? playlistId = null) =>
         $"/{lang}/account/playlists/edit" + (playlistId is { } id ? $"/{id}" : "");
+    /// <summary>The songs to choose from on the edit page, alone: playlist-edit.js loads them while the fan types.</summary>
+    public static string PlaylistSongs(string lang, long playlistId) => $"/{lang}/account/playlists/songs/{playlistId}";
     public static string PlaylistModeration(string lang) => $"/{lang}/moderation/playlists";
 
     /// <summary>/{lang}/shows, or one culture's: /{siteId}/{lang}/shows.</summary>

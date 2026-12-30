@@ -2401,7 +2401,7 @@
     <value>このプレイリストにはまだ曲がありません。</value>
   </data>
   <data name="playlists.noSongsYet" xml:space="preserve">
-    <value>まだ曲がありません。下で検索して最初の曲を追加しましょう。</value>
+    <value>まだ曲がありません。下から1曲選んで始めましょう。</value>
   </data>
   <data name="playlists.addSongs" xml:space="preserve">
     <value>曲を追加</value>
@@ -2738,5 +2738,26 @@
   </data>
   <data name="playlists.ready" xml:space="preserve">
     <value>プレイリストができました。曲を追加したり、友だちにシェアしたりしましょう。</value>
+  </data>
+  <data name="playlists.searchHint" xml:space="preserve">
+    <value>数文字だけで大丈夫です。つづりが正確でなくても見つかります。</value>
+  </data>
+  <data name="playlists.ideas" xml:space="preserve">
+    <value>おすすめの曲</value>
+  </data>
+  <data name="playlists.otherIdeas" xml:space="preserve">
+    <value>ほかの曲を表示</value>
+  </data>
+  <data name="playlists.byArtist" xml:space="preserve">
+    <value>アーティストから選ぶ</value>
+  </data>
+  <data name="playlists.allArtists" xml:space="preserve">
+    <value>全{0}組のアーティスト</value>
+  </data>
+  <data name="playlists.allIdeas" xml:space="preserve">
+    <value>おすすめの曲に戻る</value>
+  </data>
+  <data name="playlists.closest" xml:space="preserve">
+    <value>「{0}」と完全に一致するものはありません。近いものはこちらです：</value>
   </data>
 </root>

@@ -2401,7 +2401,7 @@
     <value>这个歌单还没有歌曲。</value>
   </data>
   <data name="playlists.noSongsYet" xml:space="preserve">
-    <value>还没有歌曲。在下方搜索并添加第一首。</value>
+    <value>还没有歌曲。从下面选一首开始吧。</value>
   </data>
   <data name="playlists.addSongs" xml:space="preserve">
     <value>添加歌曲</value>
@@ -2738,5 +2738,26 @@
   </data>
   <data name="playlists.ready" xml:space="preserve">
     <value>你的歌单已准备好。继续添加歌曲，或分享给朋友。</value>
+  </data>
+  <data name="playlists.searchHint" xml:space="preserve">
+    <value>输入几个字母即可，拼写不必完全正确。</value>
+  </data>
+  <data name="playlists.ideas" xml:space="preserve">
+    <value>推荐试听</value>
+  </data>
+  <data name="playlists.otherIdeas" xml:space="preserve">
+    <value>换一批歌曲</value>
+  </data>
+  <data name="playlists.byArtist" xml:space="preserve">
+    <value>选择艺人</value>
+  </data>
+  <data name="playlists.allArtists" xml:space="preserve">
+    <value>全部 {0} 位艺人</value>
+  </data>
+  <data name="playlists.allIdeas" xml:space="preserve">
+    <value>返回推荐歌曲</value>
+  </data>
+  <data name="playlists.closest" xml:space="preserve">
+    <value>没有与“{0}”完全一致的结果。以下是最接近的：</value>
   </data>
 </root>

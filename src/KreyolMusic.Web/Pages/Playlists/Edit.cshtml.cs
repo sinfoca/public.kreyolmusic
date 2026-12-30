@@ -1,9 +1,7 @@
-using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Fans;
 using KreyolMusic.Core.Playlists;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Web.Infrastructure;
-using KreyolMusic.Web.Pages.Music;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
@@ -11,37 +9,28 @@ using Microsoft.AspNetCore.RateLimiting;
 namespace KreyolMusic.Web.Pages.Playlists;
 
 /// <summary>/{lang}/account/playlists/edit[/{id}]: names a new playlist, or changes one: its name, who can open it,
-/// its songs and their order. ?q= searches the catalog for songs to add.</summary>
+/// its songs and their order. ?q=, ?artist=, ?artists=all and ?mix= choose the songs offered (SongPicker).</summary>
 [Authorize]
 [EnableRateLimiting("fan-write")]
-public sealed class EditModel(IPlaylistStore playlists, IMusicRepository music, CurrentFan current,
+public sealed class EditModel(IPlaylistStore playlists, SongCatalog catalog, CurrentFan current,
     TimeProvider time) : SitePageModel
 {
-    public const int SearchLimit = 30;
-
     [BindProperty] public string? Title { get; set; }
     [BindProperty] public string? Description { get; set; }
     [BindProperty] public bool Shared { get; set; } = true;
 
     public Playlist? Existing { get; private set; }
     public IReadOnlyList<PlaylistTrack> Tracks { get; private set; } = [];
-    public string? Query { get; private set; }
-    public IReadOnlyList<TrackHit> Found { get; private set; } = [];
+    /// <summary>The songs to choose from; null while the playlist has no name yet.</summary>
+    public SongPicker? Picker { get; private set; }
     public string? Error { get; private set; }
     public string ShareUrl { get; private set; } = "";
 
-    public bool Has(int trackId) => Tracks.Any(t => t.TrackId == trackId);
-
-    public async Task<IActionResult> OnGetAsync(long? id, string? q, CancellationToken ct)
+    public async Task<IActionResult> OnGetAsync(long? id, CancellationToken ct)
     {
         if (await GuardAsync(id, ct) is { } stop) return stop;
         if (Existing is { } p)
-        {
             (Title, Description, Shared) = (p.Title, p.Description, p.Visibility == PlaylistRules.Shared);
-            Query = MusicSearch.Clean(q);
-            if (Query is not null)
-                Found = (await music.SearchTracksAsync(Query, 0, SearchLimit * 2, ct)).Where(t => t.Playable).Take(SearchLimit).ToList();
-        }
         return Page();
     }
 
@@ -63,7 +52,7 @@ public sealed class EditModel(IPlaylistStore playlists, IMusicRepository music, 
     }
 
     /// <summary>The buttons beside each song: add, remove, up, down.</summary>
-    public async Task<IActionResult> OnPostSongAsync(long id, int track, string? action, string? q, CancellationToken ct)
+    public async Task<IActionResult> OnPostSongAsync(long id, int track, string? action, CancellationToken ct)
     {
         if (await GuardAsync(id, ct) is { } stop) return stop;
         var (me, now) = (User.MemberId()!.Value, time.GetUtcNow());
@@ -79,9 +68,8 @@ public sealed class EditModel(IPlaylistStore playlists, IMusicRepository music, 
             case "down": await playlists.MoveTrackAsync(me, id, track, up: false, now, ct); break;
             default: return BadRequest();
         }
-        // Back to where the fan was: still searching after adding, else at the songs.
-        var search = MusicSearch.Clean(q) is { } query ? "?q=" + Uri.EscapeDataString(query) : "";
-        return Redirect(SiteUrls.PlaylistEdit(Lang, id) + search + (action == "add" ? "#add" : "#songs"));
+        // Back to where the fan was: still choosing songs after adding, else at the playlist's songs.
+        return Redirect(SiteUrls.PlaylistEdit(Lang, id) + Picker!.Here + (action == "add" ? "#add" : "#songs"));
     }
 
     public async Task<IActionResult> OnPostDeleteAsync(long id, CancellationToken ct)
@@ -101,6 +89,7 @@ public sealed class EditModel(IPlaylistStore playlists, IMusicRepository music, 
             Existing = await playlists.GetAsync(playlistId, me.MemberId, ct);
             if (Existing is not { IsMine: true }) return NotFound();
             Tracks = await playlists.TracksAsync(playlistId, ct);
+            Picker = await SongPicker.LoadAsync(catalog, this, playlistId, Tracks, time.GetUtcNow(), ct);
             ShareUrl = HttpContext.Origin() + SiteUrls.Playlist(Lang, playlistId, Existing.Slug);
         }
         Meta = new PageMeta

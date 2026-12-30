@@ -1947,7 +1947,7 @@
     <value>This playlist has no songs yet.</value>
   </data>
   <data name="playlists.noSongsYet" xml:space="preserve">
-    <value>No songs yet. Search below to add the first one.</value>
+    <value>No songs yet. Choose one below to start.</value>
   </data>
   <data name="playlists.addSongs" xml:space="preserve">
     <value>Add songs</value>
@@ -2284,5 +2284,26 @@
   </data>
   <data name="playlists.ready" xml:space="preserve">
     <value>Your playlist is ready. Add more songs, or share it with friends.</value>
+  </data>
+  <data name="playlists.searchHint" xml:space="preserve">
+    <value>A few letters are enough, and the spelling doesn’t have to be exact.</value>
+  </data>
+  <data name="playlists.ideas" xml:space="preserve">
+    <value>Songs to try</value>
+  </data>
+  <data name="playlists.otherIdeas" xml:space="preserve">
+    <value>Show other songs</value>
+  </data>
+  <data name="playlists.byArtist" xml:space="preserve">
+    <value>Choose an artist</value>
+  </data>
+  <data name="playlists.allArtists" xml:space="preserve">
+    <value>All {0} artists</value>
+  </data>
+  <data name="playlists.allIdeas" xml:space="preserve">
+    <value>Back to song ideas</value>
+  </data>
+  <data name="playlists.closest" xml:space="preserve">
+    <value>Nothing is written exactly like “{0}”. These are the closest:</value>
   </data>
 </root>

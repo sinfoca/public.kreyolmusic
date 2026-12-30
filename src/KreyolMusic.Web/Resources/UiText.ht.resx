@@ -2401,7 +2401,7 @@
     <value>Lis sa a poko gen chante.</value>
   </data>
   <data name="playlists.noSongsYet" xml:space="preserve">
-    <value>Poko gen chante. Chèche anba a pou ajoute premye a.</value>
+    <value>Poko gen chante. Chwazi youn anba a pou kòmanse.</value>
   </data>
   <data name="playlists.addSongs" xml:space="preserve">
     <value>Ajoute chante</value>
@@ -2738,5 +2738,26 @@
   </data>
   <data name="playlists.ready" xml:space="preserve">
     <value>Lis mizik ou a pare. Ajoute lòt chante, oswa pataje l ak zanmi ou.</value>
+  </data>
+  <data name="playlists.searchHint" xml:space="preserve">
+    <value>Kèk lèt sifi, epi ou pa bezwen ekri l egzakteman.</value>
+  </data>
+  <data name="playlists.ideas" xml:space="preserve">
+    <value>Chante pou eseye</value>
+  </data>
+  <data name="playlists.otherIdeas" xml:space="preserve">
+    <value>Montre lòt chante</value>
+  </data>
+  <data name="playlists.byArtist" xml:space="preserve">
+    <value>Chwazi yon atis</value>
+  </data>
+  <data name="playlists.allArtists" xml:space="preserve">
+    <value>Tout {0} atis yo</value>
+  </data>
+  <data name="playlists.allIdeas" xml:space="preserve">
+    <value>Retounen nan lide chante yo</value>
+  </data>
+  <data name="playlists.closest" xml:space="preserve">
+    <value>Pa gen anyen ki ekri egzakteman tankou “{0}”. Men sa ki pi pre yo:</value>
   </data>
 </root>
