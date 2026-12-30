@@ -407,6 +407,9 @@
   <data name="nav.contributors" xml:space="preserve">
     <value>Contributeurs</value>
   </data>
+  <data name="nav.crumbs" xml:space="preserve">
+    <value>Où vous êtes</value>
+  </data>
   <data name="nav.menu" xml:space="preserve">
     <value>Menu</value>
   </data>

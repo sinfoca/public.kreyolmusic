@@ -1,7 +1,7 @@
 @page "/{lang:lang}/playlists"
 @model KreyolMusic.Web.Pages.Playlists.IndexModel
 <section class="playlists">
-    <p class="crumbs"><a href="@SiteUrls.Music(Model.Lang)">@Model.T("music.title")</a></p>
+    <partial name="_MusicCrumbs" model='new MusicCrumbs(Model.Lang, Model.T("home.playlists"))' />
     <h1 class="page-title">@Model.T("playlists.title")</h1>
     <p class="lead">@Model.T("playlists.lead")</p>
     <p class="market-cta">

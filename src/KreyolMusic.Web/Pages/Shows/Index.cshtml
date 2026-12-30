@@ -6,9 +6,13 @@
     var flag = Model.Site is null ? null : MediaUrls.Resolve(Storage, Model.Site.FlagPath);
 }
 <section class="shows">
-    @if (Model.Site is not null)
+    @if (Model.Site is null)
     {
-        <p class="crumbs"><a href="@SiteUrls.Shows(lang)">@Model.T("shows.title")</a></p>
+        <partial name="_MusicCrumbs" model='new MusicCrumbs(lang, Model.T("nav.shows"))' />
+    }
+    else
+    {
+        <partial name="_MusicCrumbs" model='new MusicCrumbs(lang, Model.Site.Name.Trim(), (Model.T("nav.shows"), SiteUrls.Shows(lang)))' />
     }
     <h1 class="page-title">
         @if (flag is not null) { <img class="flag" src="@flag" alt="" width="32" height="32" /> }

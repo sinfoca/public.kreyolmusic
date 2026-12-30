@@ -19,7 +19,7 @@ public static class AdminSections
         Music => "Music",
         Artists => "Artists",
         Events => "Events",
-        News => "News",
+        News => "Articles",
         Community => "Community",
         Business => "Business",
         _ => section,

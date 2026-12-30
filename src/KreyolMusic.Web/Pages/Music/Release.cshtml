@@ -8,10 +8,7 @@
     var first = Model.FirstPlayable;
 }
 <article class="release-page">
-    <p class="crumbs">
-        <a href="@SiteUrls.Music(lang)">@Model.T("music.title")</a>
-        <a href="@SiteUrls.Label(lang, r.Label.LabelId, r.Label.Slug)">@r.Label.Name</a>
-    </p>
+    <partial name="_MusicCrumbs" model="new MusicCrumbs(lang, r.Title, (r.Label.Name, SiteUrls.Label(lang, r.Label.LabelId, r.Label.Slug)))" />
     <header class="release-head">
         @if (cover is not null) { <img class="release-cover" src="@cover" alt="" width="320" height="320" fetchpriority="high" /> }
         else { <span class="release-cover initials" aria-hidden="true">♪</span> }

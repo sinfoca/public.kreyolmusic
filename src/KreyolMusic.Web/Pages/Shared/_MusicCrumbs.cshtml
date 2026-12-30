@@ -1,0 +1,6 @@
+@model MusicCrumbs
+<nav class="crumbs" aria-label="@UiText.Get(Model.Lang, "nav.crumbs")">
+    <a href="@SiteUrls.Music(Model.Lang)">@UiText.Get(Model.Lang, "music.title")</a>
+    @foreach (var (title, url) in Model.Trail) { <a href="@url">@title</a> }
+    <span aria-current="page">@Model.Here</span>
+</nav>
