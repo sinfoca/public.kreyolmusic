@@ -35,7 +35,7 @@ public sealed class NewsListTests : IAsyncLifetime
     public async Task All_news_lists_every_culture_with_active_categories()
     {
         var html = await Html("/en/news");
-        Assert.Contains("<title>News | Kreyol Music</title>", html);
+        Assert.Contains("<title>Articles | Kreyol Music</title>", html);
         Assert.Contains("Makaya: The Sacred Power of Leaves", html);
         Assert.Contains("Gordon Henderson", html);
         Assert.Contains("Poulet aux noix de cajou", html);   // shown in its original language
@@ -48,14 +48,14 @@ public sealed class NewsListTests : IAsyncLifetime
         Assert.DoesNotContain("/en/news/category/2", html);
         Assert.Contains(Canonical + "/en/news\"", html);
         Assert.Contains("hreflang=\"fr\" href=\"http://localhost:5162/fr/news\"", html);
-        Assert.Contains("href=\"/en/news\" aria-current=\"page\">News</a>", html); // main nav
+        Assert.Contains("href=\"/en/news\" aria-current=\"page\">Articles</a>", html); // main nav
     }
 
     [DbFact]
     public async Task Culture_news_only_shows_that_culture()
     {
         var html = await Html("/1/en/news");
-        Assert.Contains("<title>Haiti · News | Kreyol Music</title>", html);
+        Assert.Contains("<title>Haiti · Articles | Kreyol Music</title>", html);
         Assert.Contains("Makaya: The Sacred Power of Leaves", html);
         Assert.DoesNotContain("Gordon Henderson", html);
         Assert.Contains("href=\"/1/en/news/category/3\"", html);

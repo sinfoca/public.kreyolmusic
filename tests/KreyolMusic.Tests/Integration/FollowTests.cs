@@ -86,10 +86,10 @@ public sealed class FollowTests : IAsyncLifetime
     public async Task The_artist_page_shows_news_that_mention_the_artist()
     {
         var anon = _factory.Browser();
-        Assert.DoesNotContain("In the news", await Html(anon, Woklo));
+        Assert.DoesNotContain("class=\"artist-news\"", await Html(anon, Woklo));
         await Fans.ExecAsync("update public.tnews_localized set nl_short_description = 'Woklo returns to the stage.' where news_id = 1701");
         var html = await Html(anon, Woklo);
-        Assert.Contains("In the news", html);
+        Assert.Contains("class=\"artist-news\"", html);
         Assert.Contains("Community notice", html);
         Assert.Contains("/en/news?q=Woklo", html);
     }

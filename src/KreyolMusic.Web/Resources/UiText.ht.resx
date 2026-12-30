@@ -378,7 +378,7 @@
     <comment>Events</comment>
   </data>
   <data name="nav.news" xml:space="preserve">
-    <value>Nouvèl</value>
+    <value>Atik</value>
     <comment>News</comment>
   </data>
   <data name="nav.music" xml:space="preserve">
@@ -990,7 +990,7 @@
     <comment>{0}, an artist from {1} on Kreyol Music.</comment>
   </data>
   <data name="news.title" xml:space="preserve">
-    <value>Nouvèl</value>
+    <value>Atik</value>
     <comment>News</comment>
   </data>
   <data name="news.lead" xml:space="preserve">
@@ -1002,7 +1002,7 @@
     <comment>All</comment>
   </data>
   <data name="news.allNews" xml:space="preserve">
-    <value>Tout nouvèl yo</value>
+    <value>Tout atik yo</value>
     <comment>All news</comment>
   </data>
   <data name="news.categories" xml:space="preserve">
@@ -1450,11 +1450,11 @@
     <comment>Finish your fan profile to follow artists.</comment>
   </data>
   <data name="artists.inTheNews" xml:space="preserve">
-    <value>Nan nouvèl yo</value>
+    <value>Atik</value>
     <comment>In the news</comment>
   </data>
   <data name="artists.moreNews" xml:space="preserve">
-    <value>Plis nouvèl</value>
+    <value>Plis atik</value>
     <comment>More news</comment>
   </data>
   <data name="account.following" xml:space="preserve">
@@ -2014,7 +2014,7 @@
     <value>Swiv atis ou yo</value>
   </data>
   <data name="home.involved.followText" xml:space="preserve">
-    <value>Resevwa nouvèl ak nouvo mizik yo an premye.</value>
+    <value>Resevwa atik ak nouvo mizik yo an premye.</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>Ajoute evènman ou</value>

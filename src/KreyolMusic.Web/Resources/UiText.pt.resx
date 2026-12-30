@@ -378,7 +378,7 @@
     <comment>Events</comment>
   </data>
   <data name="nav.news" xml:space="preserve">
-    <value>Notícias</value>
+    <value>Artigos</value>
     <comment>News</comment>
   </data>
   <data name="nav.music" xml:space="preserve">
@@ -990,7 +990,7 @@
     <comment>{0}, an artist from {1} on Kreyol Music.</comment>
   </data>
   <data name="news.title" xml:space="preserve">
-    <value>Notícias</value>
+    <value>Artigos</value>
     <comment>News</comment>
   </data>
   <data name="news.lead" xml:space="preserve">
@@ -1002,7 +1002,7 @@
     <comment>All</comment>
   </data>
   <data name="news.allNews" xml:space="preserve">
-    <value>Todas as notícias</value>
+    <value>Todos os artigos</value>
     <comment>All news</comment>
   </data>
   <data name="news.categories" xml:space="preserve">
@@ -1450,11 +1450,11 @@
     <comment>Finish your fan profile to follow artists.</comment>
   </data>
   <data name="artists.inTheNews" xml:space="preserve">
-    <value>Nas notícias</value>
+    <value>Artigos</value>
     <comment>In the news</comment>
   </data>
   <data name="artists.moreNews" xml:space="preserve">
-    <value>Mais notícias</value>
+    <value>Mais artigos</value>
     <comment>More news</comment>
   </data>
   <data name="account.following" xml:space="preserve">
@@ -2014,7 +2014,7 @@
     <value>Siga os seus artistas</value>
   </data>
   <data name="home.involved.followText" xml:space="preserve">
-    <value>Receba as notícias e lançamentos primeiro.</value>
+    <value>Receba os artigos e lançamentos primeiro.</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>Adicione o seu evento</value>
