@@ -83,7 +83,8 @@ public sealed record AdminArticlePage(IReadOnlyList<AdminArticle> Items, long To
 /// <summary>An article as the editor shows it, with its text in one language.</summary>
 public sealed record AdminArticleDraft(long NewsId, int SiteId, int? SubcategoryId, string State, string? MediaPath,
     DateOnly? HeroDate, bool IsBreaking, string? AuthorName, DateTimeOffset? CreatedAt, DateTimeOffset? PublishedAt,
-    string? Lang, string? Title, string? Summary, string? Body, string? OriginalLang, IReadOnlyList<string> Langs);
+    string? Lang, string? Title, string? Summary, string? Body, string? OriginalLang, IReadOnlyList<string> Langs,
+    DateOnly? HeroEnd);
 
 /// <summary>What the editor saves. Action: publish, review, offline or keep.</summary>
 public sealed record ArticleForm
@@ -95,6 +96,9 @@ public sealed record ArticleForm
     public string? Summary { get; init; }
     public string? Body { get; init; }
     public DateOnly? HeroDate { get; init; }
+
+    /// <summary>The last day on the home page. Null: HeroDate only.</summary>
+    public DateOnly? HeroEnd { get; init; }
     public bool IsBreaking { get; init; }
     public string Action { get; init; } = ArticleActions.Keep;
     public bool RefreshTranslations { get; init; }
@@ -202,7 +206,8 @@ public sealed record ShowOption(int ShowId, int SiteId, string Title);
 public sealed record AdminEventDraft(long EventId, int SiteId, string Kind, int? ShowId, string State, DateOnly? Start,
     DateOnly? End, DateOnly? HeroDate, string? MediaUrl, string? ActionUrl, string? XUrl, string? InstagramUrl,
     string? FacebookUrl, string? TiktokUrl, string? AuthorName, DateTimeOffset? CreatedAt, string? Lang, string? Title,
-    string? Summary, string? Body, string? ActionText, string? OriginalLang, IReadOnlyList<string> Langs)
+    string? Summary, string? Body, string? ActionText, string? OriginalLang, IReadOnlyList<string> Langs,
+    DateOnly? HeroEnd)
 {
     public Content.EventPlace? Place { get; init; }
 }
@@ -220,6 +225,9 @@ public sealed record EventForm
     public DateOnly? Start { get; init; }
     public DateOnly? End { get; init; }
     public DateOnly? HeroDate { get; init; }
+
+    /// <summary>The last day on the home page. Null: HeroDate only.</summary>
+    public DateOnly? HeroEnd { get; init; }
     public string Lang { get; init; } = "en";
     public string? Title { get; init; }
     public string? Summary { get; init; }
