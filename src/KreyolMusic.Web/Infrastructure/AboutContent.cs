@@ -11,7 +11,7 @@ public sealed class AboutOptions
     /// <summary>How many archive photos show before "Show all".</summary>
     public int ArchivePreview { get; set; } = 12;
 
-    public string ContactEmail { get; set; } = "kreyolmusic@yahoo.com";
+    public string ContactEmail { get; set; } = "administration@kreyolmusic.com";
 }
 
 /// <summary>The About page's fixed content, carried over from the live /connect page. Names and links

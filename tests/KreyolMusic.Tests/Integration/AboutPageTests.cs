@@ -63,7 +63,7 @@ public sealed class AboutPageTests : IAsyncLifetime
         Assert.Contains("href=\"/en/music/labels/1/kreyol-music\"", html);
         Assert.Contains("Founded 1999", html);
         Assert.Contains("1988 – 2010", html);
-        Assert.Contains("href=\"mailto:kreyolmusic@yahoo.com\"", html);
+        Assert.Contains("href=\"mailto:administration@kreyolmusic.com\"", html);
         Assert.Contains("href=\"/en/about\"", html); // footer link
     }
 
