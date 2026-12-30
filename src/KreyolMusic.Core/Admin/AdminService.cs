@@ -167,7 +167,7 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
             !EventKinds.IsValid(form.Kind) ? Fail("Choose a category.") :
             form.Kind == EventKinds.Show && form.ShowId is null ? Fail("Choose the show this episode belongs to.") :
             form.Start is null ? Fail("Add the start date.") :
-            form.End is { } end && end < form.Start ? Fail("The end date is before the start date.") :
+            EventDatesProblem(form.Start, form.End) is { } dates ? Fail(dates) :
             HeroProblem(form.HeroDate, form.HeroEnd) is { } hero ? Fail(hero) :
             form.PlaceIncomplete ? Fail("Choose the country and the city, or leave the whole place empty.") :
             form.Place?.Venue?.Length > Content.EventPlace.MaxVenue ? Fail("The venue name is too long (120 characters at most).") :
@@ -217,10 +217,17 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
         return count;
     }
 
-    private static string? HeroProblem(DateOnly? from, DateOnly? to) =>
+    /// <summary>What is wrong with an event's own dates, naming them: the hero dates sit on the same form. Null when fine.</summary>
+    public static string? EventDatesProblem(DateOnly? start, DateOnly? end) =>
+        end < start ? $"The event's end date ({Day(end)}) is before the event's start date ({Day(start)})." : null;
+
+    /// <summary>What is wrong with the days on the home page. Null when fine.</summary>
+    public static string? HeroProblem(DateOnly? from, DateOnly? to) =>
         to is null ? null :
         from is null ? "Add the hero start date, or leave the hero end date empty." :
-        to < from ? "The hero end date is before the hero start date." : null;
+        to < from ? $"The hero end date ({Day(to)}) is before the hero start date ({Day(from)})." : null;
+
+    private static string? Day(DateOnly? d) => d?.ToString("d MMM yyyy", System.Globalization.CultureInfo.InvariantCulture);
 
     private static bool BadUrl(string? url) =>
         !string.IsNullOrWhiteSpace(url) && (url.Trim().Length > 500

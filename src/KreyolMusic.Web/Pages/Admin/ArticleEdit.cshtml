@@ -100,7 +100,9 @@
             </label>
             <div class="two">
                 <label>Hero start date <input type="date" name="HeroDate" value="@Model.HeroDate?.ToString("yyyy-MM-dd")" /></label>
-                <label>Hero end date <input type="date" name="HeroEnd" value="@Model.HeroEnd?.ToString("yyyy-MM-dd")" /></label>
+                <label>Hero end date <input type="date" name="HeroEnd" value="@Model.HeroEnd?.ToString("yyyy-MM-dd")" aria-invalid="@(Model.HeroEndError is null ? null : "true")" aria-describedby="@(Model.HeroEndError is null ? null : "hero-end-error")" />
+                    @if (Model.HeroEndError is { } heroEndError) { <small class="field-error" id="hero-end-error">@heroEndError</small> }
+                </label>
             </div>
             <p class="hint">Featured on the home page from the start date through the end date (Montréal time). Leave the end date empty for one day only. Articles come back on these days every year.</p>
             <label class="check"><input type="checkbox" name="IsBreaking" value="true" checked="@Model.IsBreaking" /> Breaking news</label>

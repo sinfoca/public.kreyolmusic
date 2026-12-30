@@ -65,7 +65,7 @@ public sealed class AdminArticleEditorTests : IAsyncLifetime
         Assert.Contains("name=\"HeroEnd\" value=\"2027-02-15\"", await _editor.GetStringAsync("/admin/articles/1372"));
 
         form["HeroEnd"] = "2027-02-09";
-        Assert.Contains("The hero end date is before", await (await _editor.SubmitMultipartAsync("/admin/articles/1372", form, [])).Content.ReadAsStringAsync());
+        Assert.Contains("id=\"hero-end-error\">The hero end date (9 Feb 2027) is before", await (await _editor.SubmitMultipartAsync("/admin/articles/1372", form, [])).Content.ReadAsStringAsync());
         (form["HeroDate"], form["HeroEnd"]) = ("", "2027-02-15");
         Assert.Contains("Add the hero start date", await (await _editor.SubmitMultipartAsync("/admin/articles/1372", form, [])).Content.ReadAsStringAsync());
         Assert.Equal("2027-02-10|2027-02-15", await Q(saved));

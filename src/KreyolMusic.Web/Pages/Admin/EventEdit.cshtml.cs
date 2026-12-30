@@ -48,6 +48,10 @@ public sealed class EventEditModel(CurrentAdmin current, IAdminStore store, Admi
     public IReadOnlyList<Site> Sites { get; private set; } = [];
     public IReadOnlyList<ShowOption> Shows { get; private set; } = [];
     public string? Error { get; private set; }
+
+    /// <summary>Shown under the field they are about, after a save was refused.</summary>
+    public string? EndError => Error is null ? null : AdminService.EventDatesProblem(Start, End);
+    public string? HeroEndError => Error is null ? null : AdminService.HeroProblem(HeroDate, HeroEnd);
     public bool IsNew => Id is null;
     public string? ImageUrl => MediaUrls.ResolveFromStorage(storage, Existing?.MediaUrl);
     public bool EditingOriginal => Existing is null || Existing.OriginalLang is null || Existing.OriginalLang == Language;
