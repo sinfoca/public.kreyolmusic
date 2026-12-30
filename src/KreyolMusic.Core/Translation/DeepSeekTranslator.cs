@@ -94,7 +94,8 @@ public sealed class DeepSeekTranslator(HttpClient http, DeepSeekOptions options)
         var choice = root["choices"]?[0];
         if (choice?["finish_reason"]?.GetValue<string>() is var reason and not "stop")
             return new(null, $"The answer was incomplete ({reason}).", usd, input, output);
-        var (fields, problem) = TranslationCheck.Read(request.Job.Fields, choice["message"]?["content"]?.GetValue<string>());
+        var (fields, problem) = TranslationCheck.Read(request.Job.Fields, choice["message"]?["content"]?.GetValue<string>(),
+            request.Job.SourceLang == request.Job.Lang);
         return new(fields, problem, usd, input, output);
     }
 
