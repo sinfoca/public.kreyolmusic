@@ -25,6 +25,9 @@ public sealed class PlaylistTests : IAsyncLifetime
         return await r.Content.ReadAsStringAsync();
     }
 
+    private static async Task<string> Csp(HttpClient c, string url) =>
+        (await c.GetAsync(url)).Headers.GetValues("Content-Security-Policy").Single();
+
     private static async Task<HttpStatusCode> Status(HttpClient c, string url) => (await c.GetAsync(url)).StatusCode;
 
     private static Task<HttpResponseMessage> Song(HttpClient c, int track, string action) =>
@@ -66,11 +69,16 @@ public sealed class PlaylistTests : IAsyncLifetime
         Assert.Contains("<meta name=\"robots\" content=\"noindex", html);
         Assert.DoesNotContain("Sunday Konpa", await Html(anon, "/en/playlists"));
 
-        // Playing the first song goes on to the next one.
+        // Playing the first song.
         html = await Html(anon, List + "?track=1");
         Assert.Contains("embed/nwZRQkga9vE?autoplay=1", html);
-        Assert.Contains("playlist=89ArHGMqHS0", html);
-        Assert.Contains("<li aria-current=\"true\">", html);
+        // Only the chosen song is in the player; playlist-player.js starts the next one, told by YouTube's player script.
+        Assert.DoesNotContain("playlist=", html);
+        Assert.Contains("data-video=\"nwZRQkga9vE\"", html);
+        Assert.Contains("/js/playlist-player.js", html);
+        Assert.Contains("script-src 'self' https://www.youtube.com;", await Csp(anon, List + "?track=1"));
+        Assert.Contains("script-src 'self';", await Csp(anon, List));
+        Assert.Contains("<li aria-current=\"true\" data-video=\"nwZRQkga9vE\"", html);
     }
 
     [DbFact]
@@ -290,14 +298,5 @@ public sealed class PlaylistTests : IAsyncLifetime
         await owner.SubmitFormAsync(Edit, new(), Edit + "?handler=delete");
         Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.comment"));
         Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.reaction"));
-    }
-
-    [Fact]
-    public void The_player_skips_songs_that_cannot_be_played()
-    {
-        Assert.Equal("https://www.youtube-nocookie.com/embed/a?autoplay=1&rel=0&playlist=b,c", PlaylistModel.Embed(["a", null, "b", "c"]));
-        Assert.Equal("https://www.youtube-nocookie.com/embed/a?autoplay=1&rel=0", PlaylistModel.Embed(["a"]));
-        Assert.Null(PlaylistModel.Embed([null, "b"]));
-        Assert.Null(PlaylistModel.Embed([]));
     }
 }

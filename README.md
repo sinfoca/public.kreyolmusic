@@ -224,6 +224,9 @@ it: the Music page reads it.
 The newest approved lists show on the home page, which invites fans to make one while there are none. The menu links to
 the full list under Music.
 
+`playlist-player.js` plays the songs in order with YouTube's IFrame API: YouTube's own `playlist` setting could skip the first
+song. That page alone allows scripts from www.youtube.com, and only while a song is open.
+
 Share links and `og:url` on playlists, artists and events use the address the visitor is on, like shared threads.
 
 ## Business directory (/{lang}/marketplace)
