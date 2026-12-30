@@ -1332,16 +1332,16 @@
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
   <data name="home.slide" xml:space="preserve">
-    <value>Atik {0} sou {1}</value>
-    <comment>Story {0} of {1}</comment>
+    <value>{0} sou {1}</value>
+    <comment>{0} of {1}</comment>
   </data>
   <data name="home.prev" xml:space="preserve">
-    <value>Atik anvan an</value>
-    <comment>Previous story</comment>
+    <value>Anvan</value>
+    <comment>Previous</comment>
   </data>
   <data name="home.next" xml:space="preserve">
-    <value>Pwochen atik</value>
-    <comment>Next story</comment>
+    <value>Pwochen</value>
+    <comment>Next</comment>
   </data>
   <data name="home.cards" xml:space="preserve">
     <value>Rakousi Kreyol Music</value>
@@ -2984,5 +2984,41 @@
   </data>
   <data name="account.cultureIdeas" xml:space="preserve">
     <value>Kilti pou w dekouvri</value>
+  </data>
+  <data name="home.pause" xml:space="preserve">
+    <value>Poz</value>
+  </data>
+  <data name="home.play" xml:space="preserve">
+    <value>Jwe</value>
+  </data>
+  <data name="home.hero" xml:space="preserve">
+    <value>Jodi a sou Kreyol Music</value>
+  </data>
+  <data name="hero.OnThisDay" xml:space="preserve">
+    <value>Jou sa a nan listwa</value>
+  </data>
+  <data name="hero.Today" xml:space="preserve">
+    <value>Jodi a</value>
+  </data>
+  <data name="hero.ComingUp" xml:space="preserve">
+    <value>K ap vini</value>
+  </data>
+  <data name="hero.Pick" xml:space="preserve">
+    <value>Chwa jodi a</value>
+  </data>
+  <data name="hero.Album" xml:space="preserve">
+    <value>Albòm an vedèt</value>
+  </data>
+  <data name="hero.Contest" xml:space="preserve">
+    <value>Konkou</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>Nouvo atik</value>
+  </data>
+  <data name="hero.seeEvent" xml:space="preserve">
+    <value>Wè evènman an</value>
+  </data>
+  <data name="hero.listen" xml:space="preserve">
+    <value>Koute albòm nan</value>
   </data>
 </root>

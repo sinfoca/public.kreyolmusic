@@ -1005,13 +1005,13 @@
     <value>We couldn't send your code right now. Please try again in a few minutes.</value>
   </data>
   <data name="home.slide" xml:space="preserve">
-    <value>Story {0} of {1}</value>
+    <value>{0} of {1}</value>
   </data>
   <data name="home.prev" xml:space="preserve">
-    <value>Previous story</value>
+    <value>Previous</value>
   </data>
   <data name="home.next" xml:space="preserve">
-    <value>Next story</value>
+    <value>Next</value>
   </data>
   <data name="home.cards" xml:space="preserve">
     <value>Kreyol Music shortcuts</value>
@@ -2530,5 +2530,41 @@
   </data>
   <data name="account.cultureIdeas" xml:space="preserve">
     <value>Cultures to discover</value>
+  </data>
+  <data name="home.pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="home.play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="home.hero" xml:space="preserve">
+    <value>Today on Kreyol Music</value>
+  </data>
+  <data name="hero.OnThisDay" xml:space="preserve">
+    <value>On this day</value>
+  </data>
+  <data name="hero.Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="hero.ComingUp" xml:space="preserve">
+    <value>Coming up</value>
+  </data>
+  <data name="hero.Pick" xml:space="preserve">
+    <value>Today's pick</value>
+  </data>
+  <data name="hero.Album" xml:space="preserve">
+    <value>Featured album</value>
+  </data>
+  <data name="hero.Contest" xml:space="preserve">
+    <value>Contest</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>New story</value>
+  </data>
+  <data name="hero.seeEvent" xml:space="preserve">
+    <value>See the event</value>
+  </data>
+  <data name="hero.listen" xml:space="preserve">
+    <value>Listen to the album</value>
   </data>
 </root>

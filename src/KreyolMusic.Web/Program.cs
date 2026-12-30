@@ -43,6 +43,7 @@ builder.Services.AddSingleton(_ =>
 });
 builder.Services.AddSingleton<IContentRepository, NpgsqlContentRepository>();
 builder.Services.AddSingleton<IEventRepository, NpgsqlEventRepository>();
+builder.Services.AddSingleton<IHeroRepository, NpgsqlHeroRepository>();
 builder.Services.AddSingleton<IArtistRepository, NpgsqlArtistRepository>();
 builder.Services.AddSingleton<IMusicRepository, NpgsqlMusicRepository>();
 builder.Services.AddSingleton<ISitemapSource, NpgsqlSitemapSource>();
