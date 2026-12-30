@@ -47,7 +47,12 @@ public sealed class PlaylistModel(IPlaylistStore playlists, StorageOptions stora
         Playing = track;
         var first = Tracks.ToList().FindIndex(t => t.YouTubeId is not null);
         FirstPlayable = first < 0 ? null : first + 1;
-        if (track is { } at) EmbedUrl = Embed(Tracks.Skip(at - 1).Select(t => t.YouTubeId).ToList());
+        // Only the chosen song: playlist-player.js goes on to the next ones.
+        if (track is { } at && Tracks[at - 1].YouTubeId is { } video)
+        {
+            EmbedUrl = $"https://www.youtube-nocookie.com/embed/{video}?autoplay=1&rel=0&enablejsapi=1&origin={Uri.EscapeDataString(HttpContext.Origin())}";
+            HttpContext.Items[SecurityHeadersMiddleware.YouTubePlayerPage] = true;
+        }
         ShareUrl = HttpContext.Origin() + canonical;
 
         var songs = string.Join(", ", Tracks.Take(5).Select(t => t.Title));
@@ -69,13 +74,5 @@ public sealed class PlaylistModel(IPlaylistStore playlists, StorageOptions stora
             Social = await socialLoader.LoadAsync(Lang, TargetType.Playlist, playlist.PlaylistId, canonical, "social.comments",
                 TempData[SocialBlock.FlashKey] as string, ct);
         return Page();
-    }
-
-    /// <summary>YouTube's player for the first song, followed by the others that can be played.</summary>
-    public static string? Embed(IReadOnlyList<string?> videoIds)
-    {
-        if (videoIds.Count == 0 || videoIds[0] is not { } current) return null;
-        var next = string.Join(',', videoIds.Skip(1).OfType<string>());
-        return $"https://www.youtube-nocookie.com/embed/{current}?autoplay=1&rel=0" + (next.Length > 0 ? $"&playlist={next}" : "");
     }
 }
