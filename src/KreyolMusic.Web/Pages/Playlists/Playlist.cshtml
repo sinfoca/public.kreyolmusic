@@ -81,6 +81,7 @@
         <p class="market-cta"><a class="button" href="@SiteUrls.PlaylistEdit(lang)">@Model.T("playlists.create")</a></p>
     }
 </article>
+@if (Model.Social is not null) { <partial name="_Social" model="Model.Social" /> }
 @section Scripts {
     <script src="~/js/share.js" asp-append-version="true" defer></script>
 }

@@ -1,6 +1,7 @@
 using System.Globalization;
 using KreyolMusic.Core.Playlists;
 using KreyolMusic.Core.Routing;
+using KreyolMusic.Core.Social;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,7 +9,7 @@ namespace KreyolMusic.Web.Pages.Playlists;
 
 /// <summary>/{lang}/playlists/{id}/{slug}[?track=n]: a fan's playlist. With a number it opens on that song and
 /// plays on to the end of the list. Works by link at once; search engines may list it only when approved.</summary>
-public sealed class PlaylistModel(IPlaylistStore playlists, StorageOptions storage) : SitePageModel
+public sealed class PlaylistModel(IPlaylistStore playlists, StorageOptions storage, SocialBlockLoader socialLoader) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
 
@@ -20,6 +21,9 @@ public sealed class PlaylistModel(IPlaylistStore playlists, StorageOptions stora
     public int? FirstPlayable { get; private set; }
     public string? EmbedUrl { get; private set; }
     public string ShareUrl { get; private set; } = "";
+
+    /// <summary>Comments and reactions; null while the list is private or taken down.</summary>
+    public SocialBlock? Social { get; private set; }
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -61,6 +65,9 @@ public sealed class PlaylistModel(IPlaylistStore playlists, StorageOptions stora
         };
         AddLanguageAlternates(meta, l => SiteUrls.Playlist(l, playlist.PlaylistId, playlist.Slug));
         Meta = meta;
+        if (playlist.IsShared)
+            Social = await socialLoader.LoadAsync(Lang, TargetType.Playlist, playlist.PlaylistId, canonical, "social.comments",
+                TempData[SocialBlock.FlashKey] as string, ct);
         return Page();
     }
 

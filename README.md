@@ -275,7 +275,7 @@ Event links (`event_action_url`, social URLs) are shown only if they are http(s)
 
 Tables: `fans.comment`, `fans.reaction`, `fans.thread` (`database/fans/002_social.sql`).
 
-- Signed-in fans can comment on articles and events and react with 👍 ❤️ 🔥 👏 😂.
+- Signed-in fans can comment on articles, events and shared playlists (`031_playlist_comments.sql`, run it before deploying) and react with 👍 ❤️ 🔥 👏 😂.
 - **Every comment, thread and reply is stored as `inactive`.** The public sees only `active` ones.
   The author sees their own inactive posts, marked "waiting for approval".
 - Admins and moderators open `/{lang}/moderation`, which lists inactive (or active) items with an

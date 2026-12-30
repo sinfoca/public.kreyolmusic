@@ -254,6 +254,44 @@ public sealed class PlaylistTests : IAsyncLifetime
         Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.playlist"));
     }
 
+    [DbFact]
+    public async Task Fans_comment_on_a_shared_playlist_and_a_moderator_approves_it()
+    {
+        const string Feed = "/api/social/playlist/1";
+        var owner = await FanWithPlaylistAsync();
+        var fan = await Fans.SignUpAsync(_factory, "two@example.com", "Fan Two");
+        var anon = _factory.Browser();
+        var r = await fan.SubmitFormAsync(List, new() { ["body"] = "Bon seleksyon!", ["returnUrl"] = List },
+            "/en/social/playlist/1/comment");
+        Assert.Equal(List + "#comment-1", r.Location());
+        Assert.Contains("Waiting for approval", await Html(fan, List));
+        Assert.DoesNotContain("Bon seleksyon!", await Html(anon, List));
+        Assert.DoesNotContain("Bon seleksyon!", await Html(owner, List));
+        Assert.DoesNotContain("Bon seleksyon!", await Html(anon, Feed));
+
+        var mod = await Fans.SignUpAsync(_factory, "mod@example.com", "Mod");
+        await Fans.SetRoleAsync("mod@example.com", "moderator");
+        Assert.Contains("href=\"/en/playlists/1#comment-1\"", await Html(mod, "/en/moderation"));
+        await mod.SubmitFormAsync("/en/moderation", new() { ["kind"] = "comment", ["id"] = "1", ["status"] = "active" },
+            "/en/moderation?handler=set&tab=inactive");
+        Assert.Contains("Bon seleksyon!", await Html(anon, List));
+        Assert.Contains("Bon seleksyon!", await Html(anon, Feed));
+        await fan.SubmitFormAsync(List, new() { ["emoji"] = "fire", ["returnUrl"] = List }, "/en/social/playlist/1/react");
+        Assert.Contains("\"fire\":1", await Html(anon, Feed));
+
+        // A private list has no comments, not even for its owner, and takes no new ones.
+        await Save(owner, Edit, "Sunday Konpa", shared: false);
+        Assert.DoesNotContain("id=\"comments\"", await Html(owner, List));
+        Assert.Equal(HttpStatusCode.NotFound, await Status(anon, Feed));
+        r = await fan.SubmitFormAsync("/en/community", new() { ["body"] = "Hello?" }, "/en/social/playlist/1/comment");
+        Assert.Equal(HttpStatusCode.NotFound, r.StatusCode);
+
+        // They go with the playlist.
+        await owner.SubmitFormAsync(Edit, new(), Edit + "?handler=delete");
+        Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.comment"));
+        Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.reaction"));
+    }
+
     [Fact]
     public void The_player_skips_songs_that_cannot_be_played()
     {
