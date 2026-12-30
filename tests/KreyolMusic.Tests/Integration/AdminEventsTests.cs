@@ -72,6 +72,28 @@ public sealed class AdminEventsTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task The_hero_dates_can_be_a_range()
+    {
+        const string saved = "select concat_ws('|', hero_date, hero_date_end) from public.tevent where event_id = 70";
+        var form = Form("keep");
+        (form["HeroDate"], form["HeroEnd"]) = ("2027-02-10", "2027-02-15");
+        Assert.Equal("/admin/events/70", (await _owner.SubmitMultipartAsync("/admin/events/70", form, [])).Location());
+        Assert.Equal("2027-02-10|2027-02-15", await Q(saved));
+        Assert.Contains("name=\"HeroEnd\" value=\"2027-02-15\"", await _owner.GetStringAsync("/admin/events/70"));
+
+        form["HeroEnd"] = "2027-02-09";
+        Assert.Contains("The hero end date is before", await (await _owner.SubmitMultipartAsync("/admin/events/70", form, [])).Content.ReadAsStringAsync());
+        (form["HeroDate"], form["HeroEnd"]) = ("", "2027-02-15");
+        Assert.Contains("Add the hero start date", await (await _owner.SubmitMultipartAsync("/admin/events/70", form, [])).Content.ReadAsStringAsync());
+        Assert.Equal("2027-02-10|2027-02-15", await Q(saved));
+
+        // Empty means one day.
+        (form["HeroDate"], form["HeroEnd"]) = ("2027-02-10", "");
+        await _owner.SubmitMultipartAsync("/admin/events/70", form, []);
+        Assert.Equal("2027-02-10", await Q(saved));
+    }
+
+    [DbFact]
     public async Task The_place_is_optional_but_never_half_filled()
     {
         const string place = "select concat_ws('|', is_online, venue, city, country_code) from fans.event_place where event_id = 70";

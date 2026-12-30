@@ -159,6 +159,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "011_member_business.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "012_admin.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "013_admin_articles.sql")),
+            // 034 gives these more columns, which 014, 016 and 020 can't take back.
+            "drop function if exists fans.fn_public_admin_article_item(bigint, text); drop function if exists fans.fn_public_admin_event_item(bigint, text);",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "014_admin_article_editor.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "015_admin_dashboard.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "016_admin_events.sql")),
@@ -186,7 +188,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             // Comments and reactions on playlists.
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "031_playlist_comments.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "032_playlist_copy.sql")),
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "033_contests.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "033_contests.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "034_admin_hero_end.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

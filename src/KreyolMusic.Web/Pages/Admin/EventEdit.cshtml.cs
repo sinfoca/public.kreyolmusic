@@ -31,6 +31,7 @@ public sealed class EventEditModel(CurrentAdmin current, IAdminStore store, Admi
     [BindProperty] public DateOnly? Start { get; set; }
     [BindProperty] public DateOnly? End { get; set; }
     [BindProperty] public DateOnly? HeroDate { get; set; }
+    [BindProperty] public DateOnly? HeroEnd { get; set; }
     [BindProperty] public string? Summary { get; set; }
     [BindProperty] public string? Body { get; set; }
     [BindProperty] public string? ActionText { get; set; }
@@ -69,7 +70,7 @@ public sealed class EventEditModel(CurrentAdmin current, IAdminStore store, Admi
             SiteId = e.SiteId; Kind = EventKinds.IsValid(e.Kind) ? e.Kind : EventKinds.Concert; ShowId = e.ShowId;
             if (e.Place is { } p)
                 (IsOnline, Venue, Address, City, CountryCode) = (p.IsOnline, p.Venue, p.Address, p.City, p.CountryCode);
-            Start = e.Start; End = e.End; HeroDate = e.HeroDate; ActionUrl = e.ActionUrl;
+            Start = e.Start; End = e.End; HeroDate = e.HeroDate; HeroEnd = e.HeroEnd; ActionUrl = e.ActionUrl;
             XUrl = e.XUrl; InstagramUrl = e.InstagramUrl; FacebookUrl = e.FacebookUrl; TiktokUrl = e.TiktokUrl;
         }
         await LoadAsync(ct);
@@ -97,7 +98,7 @@ public sealed class EventEditModel(CurrentAdmin current, IAdminStore store, Admi
             Place = place,
             PlaceIncomplete = place is null && new[] { Venue, Address, City, CountryCode }.Any(s => !string.IsNullOrWhiteSpace(s)),
             SiteId = SiteId, Kind = Kind, ShowId = Kind == EventKinds.Show ? ShowId : null, Start = Start, End = End,
-            HeroDate = HeroDate, Lang = Language, Title = EventTitle, Summary = Summary?.Trim(), Body = Body,
+            HeroDate = HeroDate, HeroEnd = HeroEnd, Lang = Language, Title = EventTitle, Summary = Summary?.Trim(), Body = Body,
             ActionText = ActionText?.Trim(), ActionUrl = ActionUrl?.Trim(), XUrl = XUrl?.Trim(), InstagramUrl = InstagramUrl?.Trim(),
             FacebookUrl = FacebookUrl?.Trim(), TiktokUrl = TiktokUrl?.Trim(),
             Action = ArticleActions.IsValid(intent) ? intent! : ArticleActions.Keep,

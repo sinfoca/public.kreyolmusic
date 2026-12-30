@@ -23,6 +23,7 @@ public sealed class ArticleEditModel(CurrentAdmin current, IAdminStore store, Ad
     [BindProperty] public int SiteId { get; set; }
     [BindProperty] public int? SubcategoryId { get; set; }
     [BindProperty] public DateOnly? HeroDate { get; set; }
+    [BindProperty] public DateOnly? HeroEnd { get; set; }
     [BindProperty] public string? Summary { get; set; }
     [BindProperty] public string? Body { get; set; }
     [BindProperty] public bool IsBreaking { get; set; }
@@ -54,6 +55,7 @@ public sealed class ArticleEditModel(CurrentAdmin current, IAdminStore store, Ad
             SiteId = Existing.SiteId;
             SubcategoryId = Existing.SubcategoryId;
             HeroDate = Existing.HeroDate;
+            HeroEnd = Existing.HeroEnd;
             IsBreaking = Existing.IsBreaking;
         }
         await LoadAsync(ct);
@@ -78,7 +80,7 @@ public sealed class ArticleEditModel(CurrentAdmin current, IAdminStore store, Ad
         var form = new ArticleForm
         {
             SiteId = SiteId, SubcategoryId = SubcategoryId, Lang = Language, Title = ArticleTitle, Summary = Summary?.Trim(),
-            Body = Body, HeroDate = HeroDate, IsBreaking = IsBreaking, Action = ArticleActions.IsValid(intent) ? intent! : ArticleActions.Keep,
+            Body = Body, HeroDate = HeroDate, HeroEnd = HeroEnd, IsBreaking = IsBreaking, Action = ArticleActions.IsValid(intent) ? intent! : ArticleActions.Keep,
             RefreshTranslations = RefreshTranslations && EditingOriginal, RemoveImage = RemoveImage, Image = image,
         };
         var (newsId, outcome, problem) = await admins.SaveArticleAsync(Admin, Id, form, HttpContext.ClientIp(), ct);
