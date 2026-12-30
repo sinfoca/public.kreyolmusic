@@ -52,6 +52,20 @@ public sealed class TranslationTests
     }
 
     [Fact]
+    public void A_text_checked_in_its_own_language_is_sent_with_its_language_unknown()
+    {
+        var (t, _) = Make(HttpStatusCode.OK, "{}");
+        string Sent(TranslationJob job)
+        {
+            using var sent = JsonDocument.Parse(t.Prepare(job).RequestJson);
+            using var text = JsonDocument.Parse(sent.RootElement.GetProperty("messages")[1].GetProperty("content").GetString()!);
+            return text.RootElement.GetProperty("believed_source_language").GetString()!;
+        }
+        Assert.Equal("English", Sent(Job));
+        Assert.Equal("unknown", Sent(Job with { Kind = "thread", SourceLang = "fr" }));
+    }
+
+    [Fact]
     public async Task A_cut_off_answer_is_paid_for_but_not_used()
     {
         var (t, _) = Make(HttpStatusCode.OK, Answer(new { fields = new { title = "Bonjour" } }, "length"));

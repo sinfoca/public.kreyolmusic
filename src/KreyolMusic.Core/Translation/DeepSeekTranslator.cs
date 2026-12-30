@@ -33,7 +33,8 @@ public sealed class DeepSeekTranslator(HttpClient http, DeepSeekOptions options)
         You translate texts for Kreyol Music, a website about Creole music and culture. The user message is a JSON object with
         the target language, the language the text is believed to be in, and the text's fields. Reply with a JSON object only.
 
-        If the text is already written in the target language, reply {"same_language": true}.
+        First look at the text itself to see which language it is written in; the stated language can be wrong.
+        Only if the text itself is already written in the target language, reply {"same_language": true}.
         Otherwise reply {"fields": {...}} with exactly the same field names, each value translated in full.
 
         Rules:
@@ -53,7 +54,9 @@ public sealed class DeepSeekTranslator(HttpClient http, DeepSeekOptions options)
         var text = JsonSerializer.Serialize(new
         {
             target_language = LanguageName(job.Lang),
-            believed_source_language = LanguageName(job.SourceLang),
+            // A thread's or a bio's language is only the page it was written on. Naming the target language here
+            // would make the service take an English thread posted on the French page for French.
+            believed_source_language = job.SourceLang == job.Lang ? "unknown" : LanguageName(job.SourceLang),
             fields = job.Fields,
         }, Json);
         var maxOutput = (int)Math.Min(MaxOutputTokens, 1000L + job.Fields.Values.Sum(v => (long)v.Length) * 3 / 2);
