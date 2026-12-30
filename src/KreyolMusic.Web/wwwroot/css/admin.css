@@ -292,3 +292,9 @@ button.plain { background: var(--surface); color: var(--primary); border: 1px so
 .translation-form input[type=number] { width: 7rem; padding: .45rem .6rem; font: inherit; border: 1px solid var(--border); border-radius: 8px; }
 .admin-item progress { width: 100%; height: .7rem; accent-color: var(--primary); }
 .admin-item + .admin-table, .admin-table + form { margin-top: 1rem; }
+
+/* Moderators */
+.admin-moderators { margin-top: 1.5rem; }
+.admin-item.moderator { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: center; }
+.admin-item.moderator > div { min-width: 0; }
+.admin-item.moderator p:last-child, .admin-item.moderator form { margin: 0; }

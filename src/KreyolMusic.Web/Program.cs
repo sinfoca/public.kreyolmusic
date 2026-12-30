@@ -130,6 +130,8 @@ builder.Services.AddSingleton<KreyolMusic.Core.Admin.IArticleViews, KreyolMusic.
 builder.Services.AddScoped<KreyolMusic.Core.Admin.AdminService>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.ICatalogAdminStore, KreyolMusic.Core.Admin.NpgsqlCatalogAdminStore>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IProfileAdminStore, KreyolMusic.Core.Admin.NpgsqlProfileAdminStore>();
+builder.Services.AddSingleton<KreyolMusic.Core.Admin.IModeratorStore, KreyolMusic.Core.Admin.NpgsqlModeratorStore>();
+builder.Services.AddScoped<KreyolMusic.Core.Admin.ModeratorService>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.CatalogAdminService>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.ProfileAdminService>();
 builder.Services.AddSingleton<KreyolMusic.Core.Fans.IMemberEventStore, KreyolMusic.Core.Fans.NpgsqlMemberEventStore>();

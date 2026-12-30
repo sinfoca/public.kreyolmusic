@@ -138,6 +138,13 @@ activity log. Five wrong passwords lock an email for 15 minutes. Every sign-in a
 `fans.admin_log`. The role and access are read again on every page, so removing someone applies at once.
 Music, artists, events and news still link to the current admin for now.
 
+## Moderators
+
+A moderator is a fan account whose `fans.member.role` is `moderator`. They approve or take down comments, threads,
+businesses and playlists on the site, and can't open the admin. Owners search for a fan by name or email and add or
+remove moderators at `/admin/moderators`; it applies at once and is written to `fans.admin_log`.
+Run `database/fans/028_admin_moderators.sql` before deploying the site version that uses it.
+
 ## Community topics
 
 Each community thread has one topic. The list, with its names in every language, is in `fans.topic`
@@ -256,11 +263,7 @@ Tables: `fans.comment`, `fans.reaction`, `fans.thread` (`database/fans/002_socia
   tab is visible, adds newly approved comments, removes deactivated ones and refreshes reaction counts.
   Everything also works without JavaScript.
 
-To make someone a moderator or admin (they must have signed in once):
-
-```sql
-update fans.member set role = 'admin' where email = 'someone@example.com';
-```
+To make someone a moderator, an owner uses `/admin/moderators` (see Moderators above).
 
 ## Tests
 
