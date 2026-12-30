@@ -72,6 +72,24 @@ public sealed class AboutPageTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task Main_menu_groups_music_links_and_keeps_businesses_and_store_visible()
+    {
+        var html = await _client.GetStringAsync("/en/about");
+        var nav = html[html.IndexOf("<nav id=\"main-nav\"")..];
+        nav = nav[..nav.IndexOf("</nav>")];
+        string Group(string label) => nav[nav.IndexOf($"<summary>{label}</summary>")..].Split("</details>")[0];
+
+        foreach (var path in new[] { "music", "artists", "playlists", "shows" })
+            Assert.Contains($"href=\"/en/{path}\"", Group("Music"));
+        // Businesses and Store are links of their own, never inside a dropdown.
+        var visible = System.Text.RegularExpressions.Regex.Replace(nav, "<details.*?</details>", "",
+            System.Text.RegularExpressions.RegexOptions.Singleline);
+        Assert.Contains("<a href=\"/en/marketplace\">Businesses</a>", visible);
+        Assert.Contains("<a href=\"/en/store\">Store</a>", visible);
+        Assert.Contains("class=\"nav-radio\" href=\"/en/radio\"", nav);
+    }
+
+    [DbFact]
     public async Task Produced_artists_link_only_to_public_profiles()
     {
         var html = await Html("/en/about");

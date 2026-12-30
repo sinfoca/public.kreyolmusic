@@ -117,7 +117,8 @@
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="bar1" d="M4 7h16" /><path class="bar2" d="M4 12h16" /><path class="bar3" d="M4 17h16" /></svg>
             </button>
             <nav id="main-nav" aria-label="Main">
-                <a href="@SiteUrls.Home(lang)" aria-current="@(section == "" && pathSegs.Length <= 1 ? "page" : null)">@T("nav.home")</a>
+                @* Desktop hides this one: the logo already leads home. *@
+                <a class="nav-home" href="@SiteUrls.Home(lang)" aria-current="@(section == "" && pathSegs.Length <= 1 ? "page" : null)">@T("nav.home")</a>
                 <details class="menu" name="main-menu">
                     <summary>@T("nav.cultures")</summary>
                     <ul>
@@ -128,17 +129,17 @@
                         }
                     </ul>
                 </details>
-                <a href="@SiteUrls.NewsList(lang)" aria-current="@Current("news")">@T("nav.news")</a>
                 <details class="menu" name="main-menu">
                     <summary>@T("nav.music")</summary>
                     <ul>
                         <li class="menu-all"><a href="@SiteUrls.Music(lang)" aria-current="@Current("music")">@T("music.all")</a></li>
+                        <li><a href="@SiteUrls.Artists(lang)" aria-current="@Current("artists")">@T("nav.artists")</a></li>
                         <li><a href="@SiteUrls.Playlists(lang)" aria-current="@Current("playlists")">@T("home.playlists")</a></li>
+                        <li><a href="@SiteUrls.Shows(lang)" aria-current="@Current("shows")">@T("nav.shows")</a></li>
                     </ul>
                 </details>
-                <a href="@SiteUrls.Artists(lang)" aria-current="@Current("artists")">@T("nav.artists")</a>
+                <a href="@SiteUrls.NewsList(lang)" aria-current="@Current("news")">@T("nav.news")</a>
                 <a href="@SiteUrls.Events(lang)" aria-current="@Current("events")">@T("nav.events")</a>
-                <a class="nav-radio" href="@SiteUrls.Radio(lang)" aria-current="@Current("radio")"><span class="live-dot" aria-hidden="true"></span>@T("nav.radio")</a>
                 <a href="@SiteUrls.Community(lang)" aria-current="@Current("community")">@T("nav.community")</a>
                 <a href="@SiteUrls.Marketplace(lang)" aria-current="@Current("marketplace")">@T("nav.marketplace")</a>
                 <a href="@SiteUrls.Shop(lang)" aria-current="@Current("store")">@T("nav.store")</a>
@@ -151,6 +152,7 @@
                 {
                     <a href="@SiteUrls.Moderation(lang)" aria-current="@Current("moderation")">@T("nav.moderation")</a>
                 }
+                <a class="nav-radio" href="@SiteUrls.Radio(lang)" aria-current="@Current("radio")"><span class="live-dot" aria-hidden="true"></span>@T("radio.live") <span class="nav-radio-label">@T("nav.radio")</span></a>
                 @if (signedIn)
                 {
                     <a class="nav-cta" href="@SiteUrls.Account(lang)" aria-current="@Current("account")">@T("nav.account")</a>
