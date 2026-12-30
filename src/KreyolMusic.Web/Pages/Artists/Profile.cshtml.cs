@@ -126,7 +126,7 @@ public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, 
         if (SafeBio is not null && artist.BioLang == urlLang)
             BioIsAutomatic = await translations.IsAutomaticAsync(TranslationKind.Artist, artist.ArtistId, urlLang, ct);
 
-        ShareUrl = SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath);
+        ShareUrl = HttpContext.Origin() + canonicalPath;
         Flash = TempData[FollowModel.FlashKey] as string;
         Follow = await follows.GetStateAsync(User.MemberId(), artist.ArtistId, ct);
         var name = artist.Name.Trim();
@@ -143,6 +143,7 @@ public sealed class ProfileModel(IArtistRepository artists, SiteRegistry sites, 
             Title = $"{artist.Name} | Kreyol Music",
             Description = description,
             CanonicalPath = canonicalPath,
+            ShareUrl = ShareUrl,
             OgType = "profile",
             ImageUrl = image,
             ImageAlt = artist.Name,

@@ -62,7 +62,7 @@ public sealed class EventModel(
         var originalPath = SiteUrls.Event(ev.OriginalLang, ev.EventId, ev.SlugFor(ev.OriginalLang));
         if (ev.Lang != ev.OriginalLang && await translations.IsAutomaticAsync(TranslationKind.Event, ev.EventId, ev.Lang, ct))
             TranslatedFrom = originalPath;
-        ShareUrl = SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath);
+        ShareUrl = HttpContext.Origin() + canonicalPath;
         if (!ev.IsHistorical && ev.LastDay >= DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime))
             Going = await goingStore.GetStateAsync(User.MemberId(), ev.EventId, ct);
         GoingFlash = TempData[GoingModel.FlashKey] as string;
@@ -71,6 +71,7 @@ public sealed class EventModel(
             Title = $"{ev.Title} | Kreyol Music",
             Description = TextSummary.Describe(ev.SummaryHtml, ev.BodyHtml),
             CanonicalPath = IsFallback ? originalPath : canonicalPath,
+            ShareUrl = ShareUrl,
             OgType = "article",
             ImageUrl = MediaUrls.Resolve(storage, ev.ImagePath),
             ImageAlt = ev.Title,

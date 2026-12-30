@@ -189,6 +189,8 @@ out of search engines; a moderator can also take it down. Changing the name or d
 it back for review. Limits: 100 songs per list, 50 lists per fan. Run 023 before deploying the site version that uses
 it: the Music page reads it.
 
+Share links and `og:url` on playlists, artists and events use the address the visitor is on, like shared threads.
+
 ## Business directory (/{lang}/marketplace)
 
 A business picks one or more ways to buy (`fans.store.ways`: in person, online shop, mobile app, booking, chat,

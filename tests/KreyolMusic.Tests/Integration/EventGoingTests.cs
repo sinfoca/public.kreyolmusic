@@ -52,7 +52,8 @@ public sealed class EventGoingTests : IAsyncLifetime
         Assert.Contains("\"startDate\":\"2026-12-28\"", html);
         Assert.Contains("\"streetAddress\":\"285 rue Gary-Carter\"", html);
         Assert.Contains("\"addressCountry\":\"CA\"", html);
-        Assert.Contains("https://wa.me/?text=Kilti%20Lakay%20Show%20http", html);
+        Assert.Contains("https://wa.me/?text=Kilti%20Lakay%20Show%20http%3A%2F%2Flocalhost%2Fen%2Fevents%2F", html);
+        Assert.Contains("og:url\" content=\"http://localhost/en/events/", html);
         Assert.Contains("Montréal, Canada", await _fan.GetStringAsync("/en/events"));
 
         await Fans.ExecAsync("delete from fans.event_place; insert into fans.event_place (event_id, is_online) values (70, true)");

@@ -14,7 +14,7 @@ namespace KreyolMusic.Web.Pages.Playlists;
 /// its songs and their order. ?q= searches the catalog for songs to add.</summary>
 [Authorize]
 [EnableRateLimiting("fan-write")]
-public sealed class EditModel(IPlaylistStore playlists, IMusicRepository music, CurrentFan current, StorageOptions storage,
+public sealed class EditModel(IPlaylistStore playlists, IMusicRepository music, CurrentFan current,
     TimeProvider time) : SitePageModel
 {
     public const int SearchLimit = 30;
@@ -101,7 +101,7 @@ public sealed class EditModel(IPlaylistStore playlists, IMusicRepository music, 
             Existing = await playlists.GetAsync(playlistId, me.MemberId, ct);
             if (Existing is not { IsMine: true }) return NotFound();
             Tracks = await playlists.TracksAsync(playlistId, ct);
-            ShareUrl = SiteUrls.Absolute(storage.SiteBaseUrl, SiteUrls.Playlist(Lang, playlistId, Existing.Slug));
+            ShareUrl = HttpContext.Origin() + SiteUrls.Playlist(Lang, playlistId, Existing.Slug);
         }
         Meta = new PageMeta
         {

@@ -47,7 +47,8 @@ public sealed class PlaylistTests : IAsyncLifetime
     [DbFact]
     public async Task A_fan_makes_a_playlist_and_anyone_with_the_link_can_play_it()
     {
-        await FanWithPlaylistAsync();
+        var fan = await FanWithPlaylistAsync();
+        Assert.Contains("data-url=\"http://localhost" + List + "\"", await Html(fan, Edit));
         var anon = _factory.Browser();
         var html = await Html(anon, List);
         Assert.Contains("<title>Sunday Konpa | Kreyol Music</title>", html);
@@ -55,7 +56,11 @@ public sealed class PlaylistTests : IAsyncLifetime
         Assert.Contains("Songs: 2", html);
         Assert.DoesNotContain("fan@example.com", html);
         Assert.DoesNotContain("<iframe", html); // nothing plays until asked
-        Assert.Contains("https://wa.me/?text=Sunday%20Konpa", html);
+        // Shared with the address the visitor is on, while the canonical one stays kreyolmusic.com's.
+        Assert.Contains("https://wa.me/?text=Sunday%20Konpa%20%7C%20Kreyol%20Music%20http%3A%2F%2Flocalhost%2Fen%2Fplaylists%2F1%2Fsunday-konpa", html);
+        Assert.Contains("data-url=\"http://localhost" + List + "\"", html);
+        Assert.Contains("og:url\" content=\"http://localhost" + List + "\"", html);
+        Assert.Contains("<link rel=\"canonical\" href=\"http://localhost:5162" + List + "\"", html);
         Assert.Contains("covers/127.jpg", html);
         // Works by link at once, but stays out of search engines and off the public list until approved.
         Assert.Contains("<meta name=\"robots\" content=\"noindex", html);
