@@ -50,7 +50,7 @@ public sealed class MusicPageTests : IAsyncLifetime
         // Year 7 is not shown as a date.
         Assert.Contains("Koudjay Tribute", html);
         Assert.DoesNotContain(">7<", html);
-        Assert.Contains("href=\"/en/music\" aria-current=\"page\">Music</a>", html);
+        Assert.Contains("href=\"/en/music\" aria-current=\"page\">All music</a>", html);
     }
 
     [DbFact]

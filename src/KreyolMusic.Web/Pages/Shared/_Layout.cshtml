@@ -118,7 +118,7 @@
             </button>
             <nav id="main-nav" aria-label="Main">
                 <a href="@SiteUrls.Home(lang)" aria-current="@(section == "" && pathSegs.Length <= 1 ? "page" : null)">@T("nav.home")</a>
-                <details class="menu">
+                <details class="menu" name="main-menu">
                     <summary>@T("nav.cultures")</summary>
                     <ul>
                         <li class="menu-all"><a href="@SiteUrls.Cultures(lang)">@T("cultures.all")</a></li>
@@ -129,7 +129,13 @@
                     </ul>
                 </details>
                 <a href="@SiteUrls.NewsList(lang)" aria-current="@Current("news")">@T("nav.news")</a>
-                <a href="@SiteUrls.Music(lang)" aria-current="@Current("music")">@T("nav.music")</a>
+                <details class="menu" name="main-menu">
+                    <summary>@T("nav.music")</summary>
+                    <ul>
+                        <li class="menu-all"><a href="@SiteUrls.Music(lang)" aria-current="@Current("music")">@T("music.all")</a></li>
+                        <li><a href="@SiteUrls.Playlists(lang)" aria-current="@Current("playlists")">@T("home.playlists")</a></li>
+                    </ul>
+                </details>
                 <a href="@SiteUrls.Artists(lang)" aria-current="@Current("artists")">@T("nav.artists")</a>
                 <a href="@SiteUrls.Events(lang)" aria-current="@Current("events")">@T("nav.events")</a>
                 <a class="nav-radio" href="@SiteUrls.Radio(lang)" aria-current="@Current("radio")"><span class="live-dot" aria-hidden="true"></span>@T("nav.radio")</a>

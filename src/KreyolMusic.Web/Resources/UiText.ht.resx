@@ -2532,4 +2532,13 @@
   <data name="translation.original" xml:space="preserve">
     <value>Li orijinal la</value>
   </data>
+  <data name="music.all" xml:space="preserve">
+    <value>Tout mizik yo</value>
+  </data>
+  <data name="home.playlists" xml:space="preserve">
+    <value>Lis mizik fanatik yo</value>
+  </data>
+  <data name="home.playlistsInvite" xml:space="preserve">
+    <value>Chwazi chante ou pi renmen yo, bay lis ou a yon non epi pataje l ak zanmi ou.</value>
+  </data>
 </root>

@@ -2532,4 +2532,13 @@
   <data name="translation.original" xml:space="preserve">
     <value>原文を読む</value>
   </data>
+  <data name="music.all" xml:space="preserve">
+    <value>すべての音楽</value>
+  </data>
+  <data name="home.playlists" xml:space="preserve">
+    <value>ファンのプレイリスト</value>
+  </data>
+  <data name="home.playlistsInvite" xml:space="preserve">
+    <value>お気に入りの曲を選び、名前を付けて、友だちにシェアしよう。</value>
+  </data>
 </root>

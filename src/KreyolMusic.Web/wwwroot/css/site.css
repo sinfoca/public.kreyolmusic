@@ -121,7 +121,7 @@ h3 { font-size: var(--text-lg); }
 .menu ul { position: absolute; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft); list-style: none; margin: 6px 0 0; padding: var(--space-2) 0; min-width: 230px; max-height: 70vh; overflow: auto; z-index: 30; }
 .menu li a { display: block; padding: 8px 16px; text-decoration: none; }
-.menu li a:hover, .menu li a[aria-current="true"] { background: var(--color-surface-soft); }
+.menu li a:hover, .menu li a[aria-current] { background: var(--color-surface-soft); }
 .lang-menu ul { right: 0; }
 .nav-toggle { display: none; }
 /* Desktop header: plain text links with a red underline for the current section, tools on the right. */
@@ -141,6 +141,7 @@ h3 { font-size: var(--text-lg); }
   #main-nav > a:hover, #main-nav .menu summary:hover, .lang-menu summary:hover { background: none; color: var(--color-secondary); }
   #main-nav > a[aria-current="page"] { background: none; color: var(--color-primary); }
   #main-nav > a[aria-current="page"]::after, #main-nav > a:hover::after { transform: scaleX(1); }
+  #main-nav .menu:has(a[aria-current="page"]) summary::before { transform: scaleX(1); }
   #main-nav > a:hover::after { background: #d8010055; }
   #main-nav > a[aria-current="page"]:hover::after { background: var(--color-secondary); }
   .menu summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.6px 1.6px 0;

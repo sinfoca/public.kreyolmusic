@@ -18,11 +18,11 @@ public sealed class HomePageTests : IAsyncLifetime
         var html = await _factory.Browser().GetStringAsync("/en");
         Assert.Contains("class=\"hero-slider\"", html);
         Assert.Contains("class=\"culture-figures home-figures\"", html);
-        foreach (var h in new[] { "Latest stories", "Explore the cultures", "Upcoming and happening now", "Business directory",
+        foreach (var h in new[] { "Latest stories", "Explore the cultures", "Upcoming and happening now", "Fan playlists", "Business directory",
                      "From the community", "Be part of Kreyol Music" })
             Assert.Contains($">{h}</h2>", html);
         // Jump links match the sections.
-        foreach (var id in new[] { "h-stories", "h-cultures", "h-events", "h-business", "h-community" })
+        foreach (var id in new[] { "h-stories", "h-cultures", "h-events", "h-playlists", "h-business", "h-community" })
         {
             Assert.Contains($"href=\"#{id}\"", html);
             Assert.Contains($"id=\"{id}\"", html);
@@ -35,5 +35,9 @@ public sealed class HomePageTests : IAsyncLifetime
             Assert.Contains($"href=\"{link}\"", html);
         Assert.Contains("Have an upcoming event? Add it", html);
         Assert.Contains("Join the conversation", html);
+        // Nobody has an approved playlist yet: the row invites fans to make one. The menu has the list under Music.
+        Assert.Contains("name your playlist and share it", html);
+        Assert.Contains("href=\"/en/account/playlists/edit\"", html);
+        Assert.Contains("<li><a href=\"/en/playlists\">Fan playlists</a></li>", html);
     }
 }
