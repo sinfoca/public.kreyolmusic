@@ -8,6 +8,7 @@ using KreyolMusic.Core.Email;
 using KreyolMusic.Core.Fans;
 using KreyolMusic.Core.Radio;
 using KreyolMusic.Core.Social;
+using KreyolMusic.Core.Translation;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.Caching.Memory;
@@ -139,6 +140,24 @@ builder.Services.AddScoped<EventReminders>();
 if (config.GetValue("Reminders:Enabled", !builder.Environment.IsDevelopment()))
     builder.Services.AddHostedService<EventReminderWorker>();
 builder.Services.AddScoped<CurrentAdmin>();
+
+// ---- Automatic translation --------------------------------------------------------------------
+// Texts without a translation are sent to DeepSeek every 2 minutes, within the monthly limit set at
+// /admin/translations. Off without an API key, and in Development unless Translation:Enabled is true.
+builder.Services.AddSingleton<ITranslationStore, NpgsqlTranslationStore>();
+builder.Services.AddSingleton<TranslationRunner>();
+var deepSeek = config.GetSection(DeepSeekOptions.Section).Get<DeepSeekOptions>() ?? new DeepSeekOptions();
+if (string.IsNullOrWhiteSpace(deepSeek.ApiKey))
+    builder.Services.AddSingleton<ITranslator, NoTranslator>();
+else
+    builder.Services.AddSingleton<ITranslator>(_ => new DeepSeekTranslator(new HttpClient(
+        new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(10), AllowAutoRedirect = false })
+    {
+        BaseAddress = new Uri("https://api.deepseek.com/"),
+        Timeout = TimeSpan.FromMinutes(4),
+    }, deepSeek));
+if (config.GetValue("Translation:Enabled", !builder.Environment.IsDevelopment()))
+    builder.Services.AddHostedService<TranslationWorker>();
 if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteSpace(config["Supabase:PublishableKey"]))
     builder.Services.AddHttpClient<KreyolMusic.Core.Admin.IPasswordAuth, SupabasePasswordAuth>(c =>
     {

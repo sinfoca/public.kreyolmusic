@@ -2,6 +2,7 @@ using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Market;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Core.Social;
+using KreyolMusic.Core.Translation;
 using KreyolMusic.Web.Infrastructure;
 
 namespace KreyolMusic.Web.Pages;
@@ -11,7 +12,7 @@ namespace KreyolMusic.Web.Pages;
 /// shows, businesses and the community, and ways to take part. A block with nothing in it is left out.</summary>
 public sealed class HomeModel(IContentRepository content, ICultureRepository cultures, IEventRepository events,
     IMusicRepository music, IArtistRepository artists, IShowRepository shows, IStoreRepository stores, ISocialStore social,
-    SiteRegistry sites, TimeProvider time) : SitePageModel
+    SiteRegistry sites, TimeProvider time, ITranslationStore translations) : SitePageModel
 {
     /// <summary>Stories in the hero slider; the rest go in the list below.</summary>
     public const int SlideCount = 4;
@@ -58,7 +59,8 @@ public sealed class HomeModel(IContentRepository content, ICultureRepository cul
         ShowTotal = allShows.Count;
         Shows = allShows.Take(ShowCount).ToList();
         Businesses = await stores.SearchAsync(new BusinessQuery(Limit: BusinessCount), now, ct);
-        Threads = (await social.ListThreadsAsync(null, null, null, ThreadCount, 0, ct)).Where(t => t.IsActive).ToList();
+        Threads = await translations.InLanguageAsync(
+            (await social.ListThreadsAsync(null, null, null, ThreadCount, 0, ct)).Where(t => t.IsActive).ToList(), Lang, ct);
 
         var meta = new PageMeta
         {

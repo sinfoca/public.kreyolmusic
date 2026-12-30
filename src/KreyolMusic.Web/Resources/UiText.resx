@@ -2087,4 +2087,10 @@
   <data name="next.article" xml:space="preserve">
     <value>Read an article</value>
   </data>
+  <data name="translation.auto" xml:space="preserve">
+    <value>Translated automatically.</value>
+  </data>
+  <data name="translation.original" xml:space="preserve">
+    <value>Read the original</value>
+  </data>
 </root>

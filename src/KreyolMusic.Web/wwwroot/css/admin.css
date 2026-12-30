@@ -285,3 +285,10 @@ button.plain { background: var(--surface); color: var(--primary); border: 1px so
 .admin-topic .order input { width: 5.5rem; }
 .admin-topic .check { display: inline-flex; align-items: center; gap: .35rem; margin-right: auto; }
 .admin-question { margin-bottom: 1rem; }
+
+/* Translations */
+.translation-form label { display: flex; gap: .4rem; align-items: center; }
+.translation-form fieldset { display: flex; flex-wrap: wrap; gap: .5rem 1rem; width: 100%; margin: 0; border: 1px solid var(--border); border-radius: 8px; }
+.translation-form input[type=number] { width: 7rem; padding: .45rem .6rem; font: inherit; border: 1px solid var(--border); border-radius: 8px; }
+.admin-item progress { width: 100%; height: .7rem; accent-color: var(--primary); }
+.admin-item + .admin-table, .admin-table + form { margin-top: 1rem; }

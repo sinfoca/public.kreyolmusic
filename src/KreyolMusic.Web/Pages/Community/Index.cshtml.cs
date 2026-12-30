@@ -2,6 +2,7 @@ using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Fans;
 using KreyolMusic.Core.Routing;
 using KreyolMusic.Core.Social;
+using KreyolMusic.Core.Translation;
 using KreyolMusic.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,7 +10,8 @@ namespace KreyolMusic.Web.Pages.Community;
 
 /// <summary>/{lang}/community: the fans' social page. Anyone can read active threads; signed-in
 /// fans can start one, in one topic. ?topic= and ?culture= narrow the list, together or apart. New threads stay inactive until a moderator activates them.</summary>
-public sealed class IndexModel(ISocialStore store, SocialService social, CurrentFan current, SiteRegistry sites)
+public sealed class IndexModel(ISocialStore store, SocialService social, CurrentFan current, SiteRegistry sites,
+    ITranslationStore translations)
     : SitePageModel
 {
     public const int PageSize = 30;
@@ -88,6 +90,8 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
         if (PageNumber == 1 && TopicFilter is null && CultureFilter is null) Question = await store.GetWeeklyQuestionAsync(ct);
         // It stands at the top, so the list doesn't show it again.
         if (Question is { } q) Threads = Threads.Where(t => t.ThreadId != q.ThreadId).ToList();
+        Threads = await translations.InLanguageAsync(Threads, Lang, ct);
+        if (Question is not null) Question = (await translations.InLanguageAsync([Question], Lang, ct))[0];
         Polls = await store.GetPollsAsync(Threads.Select(t => t.ThreadId).Append(Question?.ThreadId ?? 0).ToList(), Me?.MemberId, ct);
         var about = string.Join(" · ", new[] { TopicFilter is null ? null : TopicNames[TopicFilter],
             Sites.FirstOrDefault(s => s.SiteId == CultureFilter)?.Name }.OfType<string>());

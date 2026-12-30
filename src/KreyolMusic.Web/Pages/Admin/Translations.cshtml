@@ -1,0 +1,58 @@
+@page "/admin/translations"
+@model KreyolMusic.Web.Pages.Admin.TranslationsModel
+@using System.Globalization
+@using KreyolMusic.Core.Translation
+@{
+    var s = Model.Settings;
+    var capText = s.MonthlyCapUsd.ToString("0.00", CultureInfo.InvariantCulture);
+}
+<h1>Translations</h1>
+<p class="hint">Every 2 minutes, up to @TranslationRunner.MaxPerRun texts that are missing a language are translated by DeepSeek. Translations
+    that already exist are never changed.</p>
+@if (!Model.HasKey)
+{
+    <p class="admin-error">No DeepSeek key was found. Add <code>Ai__DeepSeek__ApiKey</code> in Azure (Settings &gt; Environment variables), with two underscores in each gap.</p>
+}
+@if (s.Enabled && s.LastError is not null)
+{
+    <p class="admin-error">The last run stopped: @s.LastError</p>
+}
+<section class="admin-item">
+    <h2>@(s.Enabled ? "On" : "Off")</h2>
+    <p>Spent this month: <strong>@TranslationsModel.Usd(s.MonthUsd)</strong> of @TranslationsModel.Usd(s.MonthlyCapUsd) (@s.MonthRequests requests)</p>
+    <progress value="@Math.Min(s.MonthUsd, s.MonthlyCapUsd).ToString(CultureInfo.InvariantCulture)" max="@Math.Max(s.MonthlyCapUsd, 0.01m).ToString(CultureInfo.InvariantCulture)" aria-label="Spent this month"></progress>
+    <p class="hint">Counted at DeepSeek's highest rate, so your real bill should be lower. The month starts on the 1st, UTC.
+        @if (Model.EstimateUsd is { } estimate) { <text>What is still waiting may cost about @TranslationsModel.Usd(estimate).</text> }</p>
+    <p class="meta">Last run: @(s.LastRunAt is { } run ? run.UtcDateTime.ToString("yyyy-MM-dd HH:mm") + " UTC" : "never")@(Model.HasKey ? " · model " + Model.Model : "")</p>
+    <form method="post" action="/admin/translations" asp-antiforgery="true" class="translation-form">
+        <label><input type="checkbox" name="enabled" value="true" checked="@s.Enabled" /> Translate automatically</label>
+        <label>Monthly limit (US$) <input type="number" name="cap" value="@capText" min="0" max="@TranslationsModel.MaxCap" step="0.01" required /></label>
+        <fieldset>
+            <legend>What to translate</legend>
+            @foreach (var k in TranslationKind.All)
+            {
+                <label><input type="checkbox" name="kinds" value="@k" checked="@s.Kinds.Contains(k)" /> @TranslationKind.Label(k)</label>
+            }
+        </fieldset>
+        <button type="submit">Save</button>
+    </form>
+</section>
+<table class="admin-table">
+    <thead><tr><th>What</th><th>Translated automatically</th><th>Waiting</th><th>Failed 3 times</th></tr></thead>
+    <tbody>
+        @foreach (var p in Model.Progress)
+        {
+            <tr>
+                <td>@TranslationKind.Label(p.Kind)</td>
+                <td>@p.Done</td>
+                <td>@p.Waiting</td>
+                <td>@p.Failed@(p.LastError is null ? "" : " · " + p.LastError)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p class="hint">Each text counts once for every language it is missing.</p>
+@if (Model.Progress.Any(p => p.Failed > 0))
+{
+    <form method="post" action="/admin/translations?handler=retry" asp-antiforgery="true"><button type="submit">Try the failed ones again</button></form>
+}

@@ -24,6 +24,10 @@
     {
         <p class="notice" lang="@Model.Lang">@Model.T("article.notTranslated", Languages.NativeName(Model.Lang), Languages.NativeName(a.Lang))</p>
     }
+    @if (Model.TranslatedFrom is not null)
+    {
+        <p class="auto-translated" lang="@Model.Lang">@Model.T("translation.auto") <a href="@Model.TranslatedFrom" hreflang="@a.OriginalLang">@Model.T("translation.original")</a></p>
+    }
     <h1>@a.Title</h1>
     @if (!string.IsNullOrWhiteSpace(a.Summary))
     {

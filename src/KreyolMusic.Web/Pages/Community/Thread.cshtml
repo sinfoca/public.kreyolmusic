@@ -8,12 +8,12 @@
     <script src="~/js/share.js" asp-append-version="true" defer></script>
 }
 <p class="crumbs"><a href="@SiteUrls.Community(Model.Lang)">← @Model.T("community.back")</a></p>
-<article class="thread-page" lang="@t.Lang">
+<article class="thread-page" lang="@t.ShownLang">
     @if (Model.IsWeeklyQuestion)
     {
         <p class="weekly-label" lang="@Model.Lang">@Model.T("question.title")</p>
     }
-    <h1>@t.Title</h1>
+    <h1>@t.ShownTitle</h1>
     <p class="byline" lang="@Model.Lang">
         <img class="avatar" src="@SiteUrls.Avatar(t.MemberId)" alt="" width="32" height="32" />
         @Model.T("community.by", t.AuthorName)
@@ -24,7 +24,15 @@
     {
         <p class="pending-note" lang="@Model.Lang">@Model.T("social.pending")</p>
     }
-    <p class="text">@t.Body</p>
+    <p class="text">@t.ShownBody</p>
+    @if (t.Translation is not null)
+    {
+        <details class="auto-translated">
+            <summary>@Model.T("translation.auto") @Model.T("translation.original")</summary>
+            <p lang=""><strong>@t.Title</strong></p>
+            <p class="text" lang="">@t.Body</p>
+        </details>
+    }
     <div lang="@Model.Lang">
         @if (Model.Poll is not null)
         {

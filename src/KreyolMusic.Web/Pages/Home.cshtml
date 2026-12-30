@@ -288,7 +288,7 @@
             @foreach (var t in Model.Threads)
             {
                 <li class="thread">
-                    <a href="@SiteUrls.Thread(lang, t.ThreadId, Slug.From(t.Title, "thread"))" lang="@t.Lang">@t.Title</a>
+                    <a href="@SiteUrls.Thread(lang, t.ThreadId, Slug.From(t.Title, "thread"))" lang="@t.ShownLang">@t.ShownTitle</a>
                     <p class="meta">
                         @Model.T("community.by", t.AuthorName)
                         @if (t.SiteId is { } sid && siteNames.TryGetValue(sid, out var siteName)) { <span class="tag">@siteName</span> }

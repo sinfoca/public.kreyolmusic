@@ -71,7 +71,15 @@ public sealed record CommunityThread
     public int ReplyCount { get; init; }
     public DateTimeOffset LastActivityAt { get; init; }
     public bool IsActive => Status == ContentStatus.Active;
+
+    /// <summary>The automatic translation into the page's language, when there is one. Addresses keep the original title.</summary>
+    public ThreadTranslation? Translation { get; init; }
+    public string ShownTitle => Translation?.Title ?? Title;
+    public string ShownBody => Translation?.Body ?? Body;
+    public string ShownLang => Translation?.Lang ?? Lang;
 }
+
+public sealed record ThreadTranslation(string Lang, string Title, string Body);
 
 /// <summary>One answer of a poll, how many fans picked it, and whether the viewer did.</summary>
 public sealed record PollOption(long OptionId, string Label, int Votes, bool IsMine);
