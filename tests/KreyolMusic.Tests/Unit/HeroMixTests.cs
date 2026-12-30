@@ -60,10 +60,10 @@ public sealed class HeroMixTests
     }
 
     [Fact]
-    public void Shows_that_are_on_come_with_today_but_long_runs_and_far_events_do_not()
+    public void Only_hero_dates_make_an_event_todays()
     {
         var s = Mix(upcoming: [E(1, "2026-12-01", "2027-02-01"), E(2, "2026-12-29", "2026-12-31"), E(3, "2026-12-30"), E(4, "2027-06-01")]);
-        Assert.Equal([(2L, HeroKind.Event), (3L, HeroKind.Today)], s.Select(x => (x.Event!.EventId, x.Kind)));
+        Assert.Empty(s); // on today, or too far ahead, but not in its hero dates
         // The same show in both lists appears once, as today's.
         var show = E(2, "2026-12-29", "2026-12-31");
         Assert.Equal(HeroKind.Today, Assert.Single(Mix([show], upcoming: [show])).Kind);

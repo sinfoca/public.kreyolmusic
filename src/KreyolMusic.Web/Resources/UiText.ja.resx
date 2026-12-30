@@ -1343,10 +1343,6 @@
     <value>次へ</value>
     <comment>Next</comment>
   </data>
-  <data name="home.cards" xml:space="preserve">
-    <value>Kreyol Music ショートカット</value>
-    <comment>Kreyol Music shortcuts</comment>
-  </data>
   <data name="home.store" xml:space="preserve">
     <value>ストアへ</value>
     <comment>Visit the store</comment>
@@ -2013,26 +2009,11 @@
   <data name="events.addYours" xml:space="preserve">
     <value>近日開催のイベントがありますか？追加しましょう</value>
   </data>
-  <data name="home.atAGlance" xml:space="preserve">
-    <value>Kreyol Music の概要</value>
-  </data>
   <data name="home.jump" xml:space="preserve">
     <value>このページ</value>
   </data>
   <data name="home.cultures" xml:space="preserve">
     <value>文化を探る</value>
-  </data>
-  <data name="home.community" xml:space="preserve">
-    <value>コミュニティから</value>
-  </data>
-  <data name="home.involved" xml:space="preserve">
-    <value>Kreyol Music に参加しよう</value>
-  </data>
-  <data name="home.involved.follow" xml:space="preserve">
-    <value>アーティストをフォロー</value>
-  </data>
-  <data name="home.involved.followText" xml:space="preserve">
-    <value>最新の記事やリリースをいち早く。</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>イベントを追加</value>
@@ -3012,13 +2993,37 @@
   <data name="hero.Contest" xml:space="preserve">
     <value>コンテスト</value>
   </data>
-  <data name="hero.Story" xml:space="preserve">
-    <value>新着記事</value>
-  </data>
   <data name="hero.seeEvent" xml:space="preserve">
     <value>イベントを見る</value>
   </data>
   <data name="hero.listen" xml:space="preserve">
     <value>アルバムを聴く</value>
+  </data>
+  <data name="home.today" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="home.songDay" xml:space="preserve">
+    <value>今日の一曲</value>
+  </data>
+  <data name="home.forYou" xml:space="preserve">
+    <value>あなたへ</value>
+  </data>
+  <data name="home.thisWeek" xml:space="preserve">
+    <value>今週</value>
+  </data>
+  <data name="home.listen" xml:space="preserve">
+    <value>聴く</value>
+  </data>
+  <data name="home.services" xml:space="preserve">
+    <value>サービス</value>
+  </data>
+  <data name="home.explore" xml:space="preserve">
+    <value>見つける</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>注目のストーリー</value>
+  </data>
+  <data name="home.albums" xml:space="preserve">
+    <value>アルバム</value>
   </data>
 </root>

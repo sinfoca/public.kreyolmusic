@@ -7,8 +7,7 @@ namespace KreyolMusic.Core.Content;
 /// <summary>An article whose hero dates fall on today's month and day.</summary>
 public sealed record HeroArticle(ArticleSummary Article, int SubcategoryId, bool IsBreaking);
 
-/// <summary>Event: one that is on but whose own hero day is another one (a show often starts the day before in the calendar).</summary>
-public enum HeroKind { OnThisDay, Today, Event, ComingUp, Pick, Album, Contest, Story }
+public enum HeroKind { OnThisDay, Today, ComingUp, Pick, Album, Contest, Story }
 
 /// <summary>One slide of the home page hero. Exactly one of the four is set.</summary>
 public sealed record HeroSlide(HeroKind Kind, EventSummary? Event = null, ArticleSummary? Article = null,
@@ -22,21 +21,14 @@ public static class HeroMix
     public const int Min = 5;
     /// <summary>A coming event shows this many days ahead.</summary>
     public const int ComingDays = 30;
-    /// <summary>Something that runs longer than this (a season, an exhibition) isn't news every day.</summary>
-    public const int RunningDays = 14;
 
     /// <param name="turn">Goes up by one every hour: days with many articles show others each time.</param>
     public static IReadOnlyList<HeroSlide> Compose(DateOnly today, int turn, IReadOnlyList<EventSummary> todayEvents,
         IReadOnlyList<HeroArticle> todayArticles, IReadOnlyList<EventSummary> upcoming, IReadOnlyList<ReleaseSummary> releases,
         Contest? contest, IReadOnlyList<ArticleSummary> latest)
     {
-        bool Running(EventSummary e) => !e.IsHistorical && e.StartsOn <= today && e.LastDay >= today;
-        bool Short(EventSummary e) => e.LastDay.DayNumber - e.StartsOn.DayNumber < RunningDays;
-
-        var now = todayEvents.Concat(upcoming.Where(e => Running(e) && Short(e))).DistinctBy(e => e.EventId)
-            .ToList();
         var coming = upcoming.FirstOrDefault(e => e.StartsOn > today && e.StartsOn.DayNumber - today.DayNumber <= ComingDays
-                                                  && now.All(n => n.EventId != e.EventId));
+                                                  && todayEvents.All(n => n.EventId != e.EventId));
 
         var others = new List<HeroSlide>();
         if (coming is not null) others.Add(new HeroSlide(HeroKind.ComingUp, Event: coming));
@@ -45,9 +37,8 @@ public static class HeroMix
 
         var room = Max - others.Count;
         // Events first, but always a place for an article when there is one.
-        var lead = now.Take(todayArticles.Count > 0 ? room - 1 : room).Select(e => new HeroSlide(
-            e.IsHistorical ? HeroKind.OnThisDay
-            : todayEvents.Contains(e) || e.LastDay == e.StartsOn ? HeroKind.Today : HeroKind.Event, Event: e)).ToList();
+        var lead = todayEvents.Take(todayArticles.Count > 0 ? room - 1 : room).Select(e => new HeroSlide(
+            e.IsHistorical ? HeroKind.OnThisDay : HeroKind.Today, Event: e)).ToList();
         lead.AddRange(Pick(todayArticles, room - lead.Count, turn).Select(a => new HeroSlide(HeroKind.Pick, Article: a)));
 
         var shown = lead.Where(s => s.Article is not null).Select(s => s.Article!.NewsId).ToHashSet();

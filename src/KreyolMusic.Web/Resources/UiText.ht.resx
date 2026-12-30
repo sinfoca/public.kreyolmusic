@@ -1343,10 +1343,6 @@
     <value>Pwochen</value>
     <comment>Next</comment>
   </data>
-  <data name="home.cards" xml:space="preserve">
-    <value>Rakousi Kreyol Music</value>
-    <comment>Kreyol Music shortcuts</comment>
-  </data>
   <data name="home.store" xml:space="preserve">
     <value>Vizite boutik la</value>
     <comment>Visit the store</comment>
@@ -2013,26 +2009,11 @@
   <data name="events.addYours" xml:space="preserve">
     <value>Ou gen yon evènman k ap vini? Ajoute l</value>
   </data>
-  <data name="home.atAGlance" xml:space="preserve">
-    <value>Kreyol Music an yon koudèy</value>
-  </data>
   <data name="home.jump" xml:space="preserve">
     <value>Sou paj sa a</value>
   </data>
   <data name="home.cultures" xml:space="preserve">
     <value>Eksplore kilti yo</value>
-  </data>
-  <data name="home.community" xml:space="preserve">
-    <value>Nan kominote a</value>
-  </data>
-  <data name="home.involved" xml:space="preserve">
-    <value>Fè pati Kreyol Music</value>
-  </data>
-  <data name="home.involved.follow" xml:space="preserve">
-    <value>Swiv atis ou yo</value>
-  </data>
-  <data name="home.involved.followText" xml:space="preserve">
-    <value>Resevwa atik ak nouvo mizik yo an premye.</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>Ajoute evènman ou</value>
@@ -3012,13 +2993,37 @@
   <data name="hero.Contest" xml:space="preserve">
     <value>Konkou</value>
   </data>
-  <data name="hero.Story" xml:space="preserve">
-    <value>Nouvo atik</value>
-  </data>
   <data name="hero.seeEvent" xml:space="preserve">
     <value>Wè evènman an</value>
   </data>
   <data name="hero.listen" xml:space="preserve">
     <value>Koute albòm nan</value>
+  </data>
+  <data name="home.today" xml:space="preserve">
+    <value>Jodi a</value>
+  </data>
+  <data name="home.songDay" xml:space="preserve">
+    <value>Chante jou a</value>
+  </data>
+  <data name="home.forYou" xml:space="preserve">
+    <value>Pou ou</value>
+  </data>
+  <data name="home.thisWeek" xml:space="preserve">
+    <value>Semèn sa a</value>
+  </data>
+  <data name="home.listen" xml:space="preserve">
+    <value>Koute</value>
+  </data>
+  <data name="home.services" xml:space="preserve">
+    <value>Sèvis</value>
+  </data>
+  <data name="home.explore" xml:space="preserve">
+    <value>Eksplore</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>Yon istwa pou dekouvri</value>
+  </data>
+  <data name="home.albums" xml:space="preserve">
+    <value>Albòm</value>
   </data>
 </root>

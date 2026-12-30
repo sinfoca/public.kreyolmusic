@@ -1,31 +1,10 @@
 @* What is new from the artists and cultures the member follows or, when there is nothing, on the whole site. *@
 @model KreyolMusic.Web.Pages.Fans.AccountModel
-@inject StorageOptions Storage
 @{
     var lang = Model.Lang;
     var follows = Model.Following.Count + Model.Cultures.Count > 0;
     var items = Model.New.Count > 0 ? Model.New : Model.NewOnSite;
     var hidden = Model.New.GroupBy(i => i.Kind).Sum(g => g.First().Total) - Model.New.Count;
-
-    void Cards(IEnumerable<KreyolMusic.Core.Alerts.NewItem> list)
-    {
-        <ul class="account-feed">
-            @foreach (var i in list)
-            {
-                <li>
-                    <a href="@i.Path(lang)">
-                        @if (MediaUrls.ResolveFromStorage(Storage, i.ImagePath) is { } img) { <img src="@img" alt="" width="88" height="88" loading="lazy" /> }
-                        else { <span class="initials" aria-hidden="true">@(i.Kind == "song" ? "♪" : "KM")</span> }
-                        <span>
-                            <span class="account-kind-tag">@Model.T(i.Kind switch { "song" => "nav.music", "event" => "nav.events", _ => "nav.news" })</span>
-                            <strong>@i.ShownTitle()</strong>
-                            <span class="muted">@i.Detail(lang)</span>
-                        </span>
-                    </a>
-                </li>
-            }
-        </ul>
-    }
 }
 @if (follows || items.Count > 0)
 {
@@ -35,12 +14,12 @@
         {
             <p class="muted">@Model.T("account.newNone")@(items.Count > 0 ? " " + Model.T("account.newMeanwhile") : "")</p>
         }
-        @if (items.Count > 0) { Cards(items.Take(AccountModel.FeedCount)); }
+        @if (items.Count > 0) { <partial name="_NewFeed" model="(items.Take(AccountModel.FeedCount), lang)" /> }
         @if (items.Count > AccountModel.FeedCount)
         {
             <details class="account-more">
                 <summary>@Model.T("emails.more", items.Count - AccountModel.FeedCount)</summary>
-                @{ Cards(items.Skip(AccountModel.FeedCount)); }
+                <partial name="_NewFeed" model="(items.Skip(AccountModel.FeedCount), lang)" />
                 @if (hidden > 0) { <p class="muted">@Model.T("emails.more", hidden)</p> }
             </details>
         }

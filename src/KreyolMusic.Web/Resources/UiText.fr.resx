@@ -1035,9 +1035,6 @@
   <data name="home.next" xml:space="preserve">
     <value>Suivant</value>
   </data>
-  <data name="home.cards" xml:space="preserve">
-    <value>Raccourcis Kreyol Music</value>
-  </data>
   <data name="home.store" xml:space="preserve">
     <value>Visitez la boutique</value>
   </data>
@@ -1581,26 +1578,11 @@
   <data name="events.addYours" xml:space="preserve">
     <value>Un événement à venir ? Ajoutez-le</value>
   </data>
-  <data name="home.atAGlance" xml:space="preserve">
-    <value>Kreyol Music en un coup d’œil</value>
-  </data>
   <data name="home.jump" xml:space="preserve">
     <value>Sur cette page</value>
   </data>
   <data name="home.cultures" xml:space="preserve">
     <value>Explorer les cultures</value>
-  </data>
-  <data name="home.community" xml:space="preserve">
-    <value>De la communauté</value>
-  </data>
-  <data name="home.involved" xml:space="preserve">
-    <value>Participez à Kreyol Music</value>
-  </data>
-  <data name="home.involved.follow" xml:space="preserve">
-    <value>Suivez vos artistes</value>
-  </data>
-  <data name="home.involved.followText" xml:space="preserve">
-    <value>Recevez leurs articles et sorties en premier.</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>Ajoutez votre événement</value>
@@ -2580,13 +2562,37 @@
   <data name="hero.Contest" xml:space="preserve">
     <value>Concours</value>
   </data>
-  <data name="hero.Story" xml:space="preserve">
-    <value>Nouvel article</value>
-  </data>
   <data name="hero.seeEvent" xml:space="preserve">
     <value>Voir l'événement</value>
   </data>
   <data name="hero.listen" xml:space="preserve">
     <value>Écouter l'album</value>
+  </data>
+  <data name="home.today" xml:space="preserve">
+    <value>Aujourd’hui</value>
+  </data>
+  <data name="home.songDay" xml:space="preserve">
+    <value>La chanson du jour</value>
+  </data>
+  <data name="home.forYou" xml:space="preserve">
+    <value>Pour vous</value>
+  </data>
+  <data name="home.thisWeek" xml:space="preserve">
+    <value>Cette semaine</value>
+  </data>
+  <data name="home.listen" xml:space="preserve">
+    <value>Écouter</value>
+  </data>
+  <data name="home.services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="home.explore" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>Une histoire à découvrir</value>
+  </data>
+  <data name="home.albums" xml:space="preserve">
+    <value>Albums</value>
   </data>
 </root>

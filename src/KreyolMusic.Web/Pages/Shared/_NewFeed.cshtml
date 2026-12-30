@@ -1,0 +1,22 @@
+@* New songs, events and stories, as on the account page and the home page. *@
+@model (IEnumerable<KreyolMusic.Core.Alerts.NewItem> Items, string Lang)
+@inject StorageOptions Storage
+@{
+    var lang = Model.Lang;
+}
+<ul class="account-feed">
+    @foreach (var i in Model.Items)
+    {
+        <li>
+            <a href="@i.Path(lang)">
+                @if (MediaUrls.ResolveFromStorage(Storage, i.ImagePath) is { } img) { <img src="@img" alt="" width="88" height="88" loading="lazy" /> }
+                else { <span class="initials" aria-hidden="true">@(i.Kind == "song" ? "♪" : "KM")</span> }
+                <span>
+                    <span class="account-kind-tag">@UiText.Get(lang, i.Kind switch { "song" => "nav.music", "event" => "nav.events", _ => "nav.news" })</span>
+                    <strong>@i.ShownTitle()</strong>
+                    <span class="muted">@i.Detail(lang)</span>
+                </span>
+            </a>
+        </li>
+    }
+</ul>

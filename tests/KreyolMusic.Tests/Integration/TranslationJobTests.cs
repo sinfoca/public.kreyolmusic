@@ -142,7 +142,9 @@ public sealed class TranslationJobTests : IAsyncLifetime
         Assert.Contains("Traduit automatiquement. Lire l'original", page);
         Assert.Contains("<strong>Best konpa song</strong>", page);
         Assert.Contains("[fr] Best konpa song", await Html("/fr/community"));
+        await Fans.ExecAsync("insert into fans.weekly_question (thread_id) select thread_id from fans.thread");
         Assert.Contains("[fr] Best konpa song", await Html("/fr"));
+        await Fans.ExecAsync("delete from fans.weekly_question");
         Assert.DoesNotContain("Translated automatically", await Html($"/en/community/{id}/best-konpa-song"));
         Assert.Contains("[fr] Journalist covering kompa.", await Html("/fr/contributors/00000000-0000-0000-0000-000000000002/joel-bertrand"));
         Assert.DoesNotContain(Ai.Sent, j => j.Fields.Values.Any(v => v.Contains("Ti Fan") || v.Contains("fan@example.com")));
