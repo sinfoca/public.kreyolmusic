@@ -1,5 +1,6 @@
 // Live comments and reactions. The page works without this script; it only adds:
 //  - reactions that toggle without reloading the page
+//  - times in the visitor's own time zone (the server writes them in UTC)
 //  - newly approved comments and fresh reaction counts every 20 seconds while the tab is visible
 (() => {
   "use strict";
@@ -14,9 +15,12 @@
     });
   }
 
-  function formatDate(iso, lang) {
+  function formatDate(iso, lang, dateOnly) {
     try {
-      return new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+      // Browsers don't know Kreyòl dates; French is closer than whatever the browser's own language is.
+      const locale = Intl.DateTimeFormat.supportedLocalesOf(lang).length ? lang : "fr";
+      const style = dateOnly ? { dateStyle: "medium" } : { dateStyle: "medium", timeStyle: "short" };
+      return new Intl.DateTimeFormat(locale, style).format(new Date(iso));
     } catch {
       return iso;
     }
@@ -120,10 +124,10 @@
   }
 
   function start() {
+    document.querySelectorAll("time[data-local]").forEach((t) => {
+      t.textContent = formatDate(t.dateTime, document.documentElement.lang, t.dataset.local === "date");
+    });
     document.querySelectorAll("section.social[data-feed]").forEach((section) => {
-      // Show every comment time in the reader's own time zone, the same way as live ones.
-      const lang = section.dataset.lang || document.documentElement.lang;
-      section.querySelectorAll(".comment time[datetime]").forEach((t) => (t.textContent = formatDate(t.dateTime, lang)));
       wireReactions(section);
       setInterval(() => poll(section), POLL_MS);
       document.addEventListener("visibilitychange", () => {

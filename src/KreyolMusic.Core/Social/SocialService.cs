@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 
 namespace KreyolMusic.Core.Social;
 
-public enum SocialOutcome { Ok, NotAllowed, Suspended, NotFound, Invalid, TooMany, NoTopic }
+public enum SocialOutcome { Ok, NotAllowed, Suspended, NotFound, Invalid, TooMany, NoTopic, BadPoll, PollHasVotes }
 
 public sealed record SocialResult<T>(SocialOutcome Outcome, T? Value = default)
 {
@@ -64,7 +64,7 @@ public sealed partial class SocialService(
     }
 
     public async Task<SocialResult<CommunityThread>> StartThreadAsync(Guid memberId, string? title, string? body,
-        string lang, int? siteId, string? topicKey, CancellationToken ct = default)
+        string lang, int? siteId, string? topicKey, IEnumerable<string?>? pollOptions = null, CancellationToken ct = default)
     {
         var (author, problem) = await AuthorAsync(memberId, ct);
         if (author is null) return new(problem);
@@ -75,10 +75,49 @@ public sealed partial class SocialService(
         var topics = (await social.ListTopicsAsync(ct)).Where(t => t.IsActive).ToList();
         var topic = topics.FirstOrDefault(t => t.Key == topicKey);
         if (topic is null && topics.Count > 0) return new(SocialOutcome.NoTopic);
+        var poll = CleanPoll(pollOptions);
+        if (poll is null) return new(SocialOutcome.BadPoll);
         if (await OverPostLimitAsync(memberId, ct)) return new(SocialOutcome.TooMany);
 
         return new(SocialOutcome.Ok,
-            await social.AddThreadAsync(memberId, siteId, topic?.Key, lang, cleanTitle, cleanBody, time.GetUtcNow(), ct));
+            await social.AddThreadAsync(memberId, siteId, topic?.Key, lang, cleanTitle, cleanBody, poll, time.GetUtcNow(), ct));
+    }
+
+    /// <summary>Adds a poll to a thread, or changes its answers while nobody has voted. The author's thread then waits
+    /// for approval again, because the answers are text the public will see.</summary>
+    public async Task<SocialOutcome> SavePollAsync(Guid memberId, long threadId, IEnumerable<string?>? options, CancellationToken ct = default)
+    {
+        var (author, problem) = await AuthorAsync(memberId, ct);
+        if (author is null) return problem;
+        if (CleanPoll(options) is not { Count: > 0 } poll) return SocialOutcome.BadPoll;
+        return await social.SavePollAsync(threadId, memberId, poll, time.GetUtcNow(), ct) switch
+        {
+            "ok" => SocialOutcome.Ok,
+            "voted" => SocialOutcome.PollHasVotes,
+            "invalid" => SocialOutcome.BadPoll,
+            "not_found" => SocialOutcome.NotFound,
+            _ => SocialOutcome.NotAllowed,
+        };
+    }
+
+    /// <summary>One vote per fan; voting again moves it to the other answer.</summary>
+    public async Task<SocialOutcome> VoteAsync(Guid memberId, long threadId, long optionId, CancellationToken ct = default)
+    {
+        var (author, problem) = await AuthorAsync(memberId, ct);
+        if (author is null) return problem;
+        if (await GetVisibleThreadAsync(threadId, author, ct) is null) return SocialOutcome.NotFound;
+        return await social.VoteAsync(threadId, memberId, optionId, time.GetUtcNow(), ct) ? SocialOutcome.Ok : SocialOutcome.NotFound;
+    }
+
+    /// <summary>The filled-in answers, cleaned. Empty when none were given; null when they don't make a poll
+    /// (one answer, too many, too long, or the same one twice).</summary>
+    internal static IReadOnlyList<string>? CleanPoll(IEnumerable<string?>? options)
+    {
+        var given = (options ?? []).Where(o => !string.IsNullOrWhiteSpace(o)).ToList();
+        if (given.Count == 0) return [];
+        var clean = given.Select(o => CleanText(o, Poll.LabelMaxLength, singleLine: true)).OfType<string>().ToList();
+        return clean.Count == given.Count && clean.Count is >= Poll.MinOptions and <= Poll.MaxOptions
+            && clean.Distinct(StringComparer.OrdinalIgnoreCase).Count() == clean.Count ? clean : null;
     }
 
     /// <summary>A thread page is visible when the thread is active, or to its author and moderators.</summary>

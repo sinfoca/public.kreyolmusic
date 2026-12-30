@@ -2463,4 +2463,49 @@
   <data name="playlists.do.hide" xml:space="preserve">
     <value>完全に非公開にする</value>
   </data>
+  <data name="poll.title" xml:space="preserve">
+    <value>アンケート</value>
+  </data>
+  <data name="poll.add" xml:space="preserve">
+    <value>アンケートを追加</value>
+  </data>
+  <data name="poll.change" xml:space="preserve">
+    <value>アンケートを変更</value>
+  </data>
+  <data name="poll.hint" xml:space="preserve">
+    <value>回答を2〜6個入力してください。タイトルが質問になり、ファンは1つ選びます。</value>
+  </data>
+  <data name="poll.answer" xml:space="preserve">
+    <value>回答 {0}</value>
+  </data>
+  <data name="poll.invalid" xml:space="preserve">
+    <value>アンケートには異なる回答が2〜6個必要です（各{0}文字まで）。</value>
+  </data>
+  <data name="poll.save" xml:space="preserve">
+    <value>アンケートを保存</value>
+  </data>
+  <data name="poll.review" xml:space="preserve">
+    <value>モデレーターがアンケートを承認するまで、投稿は非表示になります。</value>
+  </data>
+  <data name="poll.voted" xml:space="preserve">
+    <value>すでに投票があるため、アンケートは変更できません。</value>
+  </data>
+  <data name="poll.votes" xml:space="preserve">
+    <value>投票数：{0}</value>
+  </data>
+  <data name="poll.results" xml:space="preserve">
+    <value>結果を見る</value>
+  </data>
+  <data name="poll.changeHint" xml:space="preserve">
+    <value>別の回答をタップすると投票を変更できます。</value>
+  </data>
+  <data name="poll.signin" xml:space="preserve">
+    <value>回答をタップしてください。ログインすると投票が反映されます。</value>
+  </data>
+  <data name="poll.mine" xml:space="preserve">
+    <value>あなたの回答</value>
+  </data>
+  <data name="social.signinOnPost" xml:space="preserve">
+    <value>投稿するときにログインします。書いた内容は保存されます。</value>
+  </data>
 </root>

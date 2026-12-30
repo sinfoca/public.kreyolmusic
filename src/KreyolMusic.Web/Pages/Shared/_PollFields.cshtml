@@ -1,0 +1,10 @@
+@using KreyolMusic.Core.Social
+@model (List<string?> Values, string Lang)
+@* The six answer boxes of a poll, in the new-thread form and on the thread page. Empty ones are ignored. *@
+<p class="hint">@UiText.Get(Model.Lang, "poll.hint")</p>
+@for (var i = 0; i < Poll.MaxOptions; i++)
+{
+    <label class="visually-hidden" for="poll-option-@i">@UiText.Format(Model.Lang, "poll.answer", i + 1)</label>
+    <input type="text" id="poll-option-@i" name="PollOptions" value="@Model.Values.ElementAtOrDefault(i)" maxlength="@Poll.LabelMaxLength"
+           placeholder="@UiText.Format(Model.Lang, "poll.answer", i + 1)" autocomplete="off" />
+}

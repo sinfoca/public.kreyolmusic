@@ -2024,4 +2024,49 @@
   <data name="playlists.do.hide" xml:space="preserve">
     <value>Take down completely</value>
   </data>
+  <data name="poll.title" xml:space="preserve">
+    <value>Poll</value>
+  </data>
+  <data name="poll.add" xml:space="preserve">
+    <value>Add a poll</value>
+  </data>
+  <data name="poll.change" xml:space="preserve">
+    <value>Change the poll</value>
+  </data>
+  <data name="poll.hint" xml:space="preserve">
+    <value>Write 2 to 6 answers. Your title is the question, and each fan picks one answer.</value>
+  </data>
+  <data name="poll.answer" xml:space="preserve">
+    <value>Answer {0}</value>
+  </data>
+  <data name="poll.invalid" xml:space="preserve">
+    <value>A poll needs 2 to 6 different answers, up to {0} characters each.</value>
+  </data>
+  <data name="poll.save" xml:space="preserve">
+    <value>Save the poll</value>
+  </data>
+  <data name="poll.review" xml:space="preserve">
+    <value>Your post will be hidden until a moderator approves the poll.</value>
+  </data>
+  <data name="poll.voted" xml:space="preserve">
+    <value>Someone has already voted, so the poll can't be changed.</value>
+  </data>
+  <data name="poll.votes" xml:space="preserve">
+    <value>Votes: {0}</value>
+  </data>
+  <data name="poll.results" xml:space="preserve">
+    <value>See the results</value>
+  </data>
+  <data name="poll.changeHint" xml:space="preserve">
+    <value>Tap another answer to change your vote.</value>
+  </data>
+  <data name="poll.signin" xml:space="preserve">
+    <value>Tap your answer. You'll sign in, then your vote counts.</value>
+  </data>
+  <data name="poll.mine" xml:space="preserve">
+    <value>Your answer</value>
+  </data>
+  <data name="social.signinOnPost" xml:space="preserve">
+    <value>You'll sign in when you post. We keep what you wrote.</value>
+  </data>
 </root>

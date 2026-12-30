@@ -14,6 +14,8 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
     [BindProperty(SupportsGet = true, Name = "status")] public string Status { get; set; } = ContentStatus.Inactive;
 
     public IReadOnlyList<ModerationItem> Items { get; private set; } = [];
+    /// <summary>The answers of each listed thread's poll: they are approved together with the thread.</summary>
+    public IReadOnlyDictionary<long, Poll> Polls { get; private set; } = new Dictionary<long, Poll>();
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -21,6 +23,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
         if (me is null || !me.CanModerate) return Forbid();
         if (!ContentStatus.IsValid(Status)) Status = ContentStatus.Inactive;
         Items = await store.ListForModerationAsync(Status, 200, ct);
+        Polls = await store.GetPollsAsync(Items.Where(i => i.Kind == "thread").Select(i => i.Id).ToList(), null, ct);
         Meta = new PageMeta { Title = T("moderation.title") + " | Kreyol Music", CanonicalPath = SiteUrls.Moderation(Lang), NoIndex = true };
         return Page();
     }

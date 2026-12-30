@@ -13,12 +13,14 @@ public sealed class CommunityModel(CurrentAdmin current, ISocialStore social, Ad
 
     [BindProperty(SupportsGet = true, Name = "status")] public string Status { get; set; } = ContentStatus.Inactive;
     public IReadOnlyList<ModerationItem> Items { get; private set; } = [];
+    public IReadOnlyDictionary<long, Poll> Polls { get; private set; } = new Dictionary<long, Poll>();
 
     public async Task OnGetAsync(CancellationToken ct)
     {
         Title = "Community";
         if (!ContentStatus.IsValid(Status)) Status = ContentStatus.Inactive;
         Items = await social.ListForModerationAsync(Status, 200, ct);
+        Polls = await social.GetPollsAsync(Items.Where(i => i.Kind == "thread").Select(i => i.Id).ToList(), null, ct);
     }
 
     public async Task<IActionResult> OnPostSetAsync(string kind, long id, string status, string? tab, CancellationToken ct)

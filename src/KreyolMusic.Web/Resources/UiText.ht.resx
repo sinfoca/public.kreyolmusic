@@ -2463,4 +2463,49 @@
   <data name="playlists.do.hide" xml:space="preserve">
     <value>Retire l nèt</value>
   </data>
+  <data name="poll.title" xml:space="preserve">
+    <value>Sondaj</value>
+  </data>
+  <data name="poll.add" xml:space="preserve">
+    <value>Ajoute yon sondaj</value>
+  </data>
+  <data name="poll.change" xml:space="preserve">
+    <value>Chanje sondaj la</value>
+  </data>
+  <data name="poll.hint" xml:space="preserve">
+    <value>Ekri 2 a 6 repons. Tit ou a se kesyon an, epi chak fanatik chwazi yon sèl repons.</value>
+  </data>
+  <data name="poll.answer" xml:space="preserve">
+    <value>Repons {0}</value>
+  </data>
+  <data name="poll.invalid" xml:space="preserve">
+    <value>Yon sondaj bezwen 2 a 6 repons diferan, {0} karaktè pou pi plis chak.</value>
+  </data>
+  <data name="poll.save" xml:space="preserve">
+    <value>Anrejistre sondaj la</value>
+  </data>
+  <data name="poll.review" xml:space="preserve">
+    <value>Piblikasyon ou ap kache jiskaske yon moderatè apwouve sondaj la.</value>
+  </data>
+  <data name="poll.voted" xml:space="preserve">
+    <value>Gen moun ki vote deja, kidonk sondaj la pa ka chanje.</value>
+  </data>
+  <data name="poll.votes" xml:space="preserve">
+    <value>Vòt: {0}</value>
+  </data>
+  <data name="poll.results" xml:space="preserve">
+    <value>Gade rezilta yo</value>
+  </data>
+  <data name="poll.changeHint" xml:space="preserve">
+    <value>Peze yon lòt repons pou w chanje vòt ou.</value>
+  </data>
+  <data name="poll.signin" xml:space="preserve">
+    <value>Peze repons ou. W ap konekte, epi vòt ou ap konte.</value>
+  </data>
+  <data name="poll.mine" xml:space="preserve">
+    <value>Repons ou</value>
+  </data>
+  <data name="social.signinOnPost" xml:space="preserve">
+    <value>W ap konekte lè w ap pibliye. N ap kenbe sa ou ekri a.</value>
+  </data>
 </root>

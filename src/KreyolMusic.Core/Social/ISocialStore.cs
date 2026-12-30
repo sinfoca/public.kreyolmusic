@@ -18,7 +18,7 @@ public interface ISocialStore
         CancellationToken ct = default);
 
     Task<CommunityThread> AddThreadAsync(Guid memberId, int? siteId, string? topicKey, string lang, string title, string body,
-        DateTimeOffset now, CancellationToken ct = default);
+        IReadOnlyList<string> pollOptions, DateTimeOffset now, CancellationToken ct = default);
 
     Task<CommunityThread?> GetThreadAsync(long threadId, CancellationToken ct = default);
 
@@ -29,6 +29,19 @@ public interface ISocialStore
 
     /// <summary>Every topic in display order, hidden ones included.</summary>
     Task<IReadOnlyList<Topic>> ListTopicsAsync(CancellationToken ct = default);
+
+    /// <summary>The polls of these threads, by thread id, with the viewer's own answer. Threads without one are left out.</summary>
+    Task<IReadOnlyDictionary<long, Poll>> GetPollsAsync(IReadOnlyCollection<long> threadIds, Guid? viewer, CancellationToken ct = default);
+
+    /// <summary>Adds or replaces a thread's poll: ok, invalid, not_found, not_allowed or voted.</summary>
+    Task<string> SavePollAsync(long threadId, Guid memberId, IReadOnlyList<string> options, DateTimeOffset now,
+        CancellationToken ct = default);
+
+    /// <summary>Records or changes a fan's answer. False when it isn't one of that thread's answers.</summary>
+    Task<bool> VoteAsync(long threadId, Guid memberId, long optionId, DateTimeOffset now, CancellationToken ct = default);
+
+    /// <summary>The fan's votes and the polls they wrote, as JSON, for their data download.</summary>
+    Task<string> ExportPollsAsync(Guid memberId, CancellationToken ct = default);
 
     Task<IReadOnlyList<ModerationItem>> ListForModerationAsync(string status, int limit, CancellationToken ct = default);
 

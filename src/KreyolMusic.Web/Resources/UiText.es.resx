@@ -2463,4 +2463,49 @@
   <data name="playlists.do.hide" xml:space="preserve">
     <value>Retirar por completo</value>
   </data>
+  <data name="poll.title" xml:space="preserve">
+    <value>Encuesta</value>
+  </data>
+  <data name="poll.add" xml:space="preserve">
+    <value>Añadir una encuesta</value>
+  </data>
+  <data name="poll.change" xml:space="preserve">
+    <value>Cambiar la encuesta</value>
+  </data>
+  <data name="poll.hint" xml:space="preserve">
+    <value>Escribe de 2 a 6 respuestas. Tu título es la pregunta y cada fan elige una respuesta.</value>
+  </data>
+  <data name="poll.answer" xml:space="preserve">
+    <value>Respuesta {0}</value>
+  </data>
+  <data name="poll.invalid" xml:space="preserve">
+    <value>Una encuesta necesita de 2 a 6 respuestas distintas, de {0} caracteres como máximo cada una.</value>
+  </data>
+  <data name="poll.save" xml:space="preserve">
+    <value>Guardar la encuesta</value>
+  </data>
+  <data name="poll.review" xml:space="preserve">
+    <value>Tu publicación quedará oculta hasta que un moderador apruebe la encuesta.</value>
+  </data>
+  <data name="poll.voted" xml:space="preserve">
+    <value>Alguien ya votó, así que la encuesta no se puede cambiar.</value>
+  </data>
+  <data name="poll.votes" xml:space="preserve">
+    <value>Votos: {0}</value>
+  </data>
+  <data name="poll.results" xml:space="preserve">
+    <value>Ver los resultados</value>
+  </data>
+  <data name="poll.changeHint" xml:space="preserve">
+    <value>Toca otra respuesta para cambiar tu voto.</value>
+  </data>
+  <data name="poll.signin" xml:space="preserve">
+    <value>Toca tu respuesta. Iniciarás sesión y tu voto contará.</value>
+  </data>
+  <data name="poll.mine" xml:space="preserve">
+    <value>Tu respuesta</value>
+  </data>
+  <data name="social.signinOnPost" xml:space="preserve">
+    <value>Iniciarás sesión al publicar. Guardamos lo que escribiste.</value>
+  </data>
 </root>

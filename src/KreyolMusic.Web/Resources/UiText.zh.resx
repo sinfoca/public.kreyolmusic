@@ -2463,4 +2463,49 @@
   <data name="playlists.do.hide" xml:space="preserve">
     <value>完全下架</value>
   </data>
+  <data name="poll.title" xml:space="preserve">
+    <value>投票</value>
+  </data>
+  <data name="poll.add" xml:space="preserve">
+    <value>添加投票</value>
+  </data>
+  <data name="poll.change" xml:space="preserve">
+    <value>修改投票</value>
+  </data>
+  <data name="poll.hint" xml:space="preserve">
+    <value>填写 2 到 6 个选项。标题就是问题，每位乐迷选一个答案。</value>
+  </data>
+  <data name="poll.answer" xml:space="preserve">
+    <value>选项 {0}</value>
+  </data>
+  <data name="poll.invalid" xml:space="preserve">
+    <value>投票需要 2 到 6 个不同的选项，每个最多 {0} 个字符。</value>
+  </data>
+  <data name="poll.save" xml:space="preserve">
+    <value>保存投票</value>
+  </data>
+  <data name="poll.review" xml:space="preserve">
+    <value>在审核员批准投票之前，你的话题将被隐藏。</value>
+  </data>
+  <data name="poll.voted" xml:space="preserve">
+    <value>已经有人投票，无法再修改。</value>
+  </data>
+  <data name="poll.votes" xml:space="preserve">
+    <value>票数：{0}</value>
+  </data>
+  <data name="poll.results" xml:space="preserve">
+    <value>查看结果</value>
+  </data>
+  <data name="poll.changeHint" xml:space="preserve">
+    <value>点击其他选项即可更改你的投票。</value>
+  </data>
+  <data name="poll.signin" xml:space="preserve">
+    <value>点击你的答案，登录后投票即生效。</value>
+  </data>
+  <data name="poll.mine" xml:space="preserve">
+    <value>你的选择</value>
+  </data>
+  <data name="social.signinOnPost" xml:space="preserve">
+    <value>发布时需要登录，我们会保留你写的内容。</value>
+  </data>
 </root>

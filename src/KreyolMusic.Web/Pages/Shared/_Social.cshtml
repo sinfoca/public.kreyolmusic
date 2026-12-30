@@ -5,7 +5,6 @@
     string T(string key) => UiText.Get(lang, key);
     string Tf(string key, params object[] a) => UiText.Format(lang, key, a);
     var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
-    var signInUrl = $"{SiteUrls.SignIn(lang)}?returnUrl={Uri.EscapeDataString(Model.ReturnPath + "#comments")}";
     var active = Model.Comments.Count(c => c.IsActive);
 }
 <section class="social" id="comments" data-feed="@SiteUrls.SocialFeed(Model.TargetType, Model.TargetId)"
@@ -41,7 +40,7 @@
         @foreach (var c in Model.Comments)
         {
             <li id="comment-@c.CommentId" class="comment@(c.IsActive ? "" : " pending")" data-id="@c.CommentId">
-                <p class="who"><img class="avatar" src="@SiteUrls.Avatar(c.MemberId)" alt="" width="32" height="32" loading="lazy" /> <strong>@c.AuthorName</strong> <time datetime="@c.CreatedAt.ToString("O")">@c.CreatedAt.ToString("d MMM yyyy, HH:mm", culture)</time></p>
+                <p class="who"><img class="avatar" src="@SiteUrls.Avatar(c.MemberId)" alt="" width="32" height="32" loading="lazy" /> <strong>@c.AuthorName</strong> <time datetime="@c.CreatedAt.ToString("O")" data-local>@c.CreatedAt.ToString("d MMM yyyy, HH:mm", culture) UTC</time></p>
                 <p class="text">@c.Body</p>
                 @if (!c.IsActive)
                 {
@@ -54,11 +53,16 @@
 
     @switch (Model.Viewer)
     {
-        case ViewerState.CanPost:
+        // Visitors can write first; posting asks them to sign in and then sends what they wrote (Pages/Social/Act).
+        case ViewerState.CanPost or ViewerState.Anonymous:
             <form method="post" action="@SiteUrls.SocialAction(lang, Model.TargetType, Model.TargetId, "comment")" asp-antiforgery="true" class="comment-form">
                 <input type="hidden" name="returnUrl" value="@Model.ReturnPath" />
                 <label for="comment-body">@T(Model.TargetType == TargetType.Thread ? "community.reply" : "social.add")</label>
                 <textarea id="comment-body" name="body" rows="4" maxlength="2000" required></textarea>
+                @if (Model.Viewer == ViewerState.Anonymous)
+                {
+                    <p class="hint">@T("social.signinOnPost")</p>
+                }
                 <button type="submit">@T(Model.TargetType == TargetType.Thread ? "community.reply" : "social.post")</button>
             </form>
             break;
@@ -67,9 +71,6 @@
             break;
         case ViewerState.Suspended:
             <p class="error">@T("social.suspended")</p>
-            break;
-        default:
-            <p><a class="button" href="@signInUrl">@T("social.signinToComment")</a></p>
             break;
     }
 </section>
