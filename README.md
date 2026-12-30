@@ -122,6 +122,7 @@ Set them as environment variables (double underscore = section separator):
 | `Resend__ApiKey` | Resend API key (send-only is enough) for the sign-in emails |
 | `Supabase__PublishableKey` | Supabase publishable (anon) key, for the admin portal's password check. Without it, admin sign-in says it is unavailable |
 | `Ai__DeepSeek__ApiKey` | DeepSeek API key, for automatic translation. Without it nothing is translated |
+| `Stripe__SecretKey`, `Stripe__WebhookSecret` | Stripe keys, for buying credit packs. Without them packs are not offered |
 | `DataProtection__KeysPath` | Folder where ASP.NET keeps its anti-forgery keys, so they survive restarts |
 
 Changing `Fans__SigningKey` signs every fan out of their current 15-minute token (they are silently
@@ -229,8 +230,27 @@ Share links and `og:url` on playlists, artists and events use the address the vi
 A business picks one or more ways to buy (`fans.store.ways`: in person, online shop, mobile app, booking, chat,
 delivery, video call, quote) and one of them for its main button, so an app or an online shop needs no address.
 `?way=` filters the directory. A country also finds the online shops, apps and video-call services that serve it.
-Listing is free for now: an approved business stays listed (`database/fans/021_ways_to_buy.sql`). The older free
-period and monthly price are still stored but not used or shown.
+An approved business stays listed. The older free period and monthly price are still stored but not used or shown.
+Until credits are switched on, everything in a listing is free.
+
+## Credits (/{lang}/account/credits, /admin/credits)
+
+Fans use credits to add more to a listing or to promote a business or an event. Prices, packs (US dollars) and the
+welcome credits are stored in the database and changed at `/admin/credits`, owners only.
+
+- **Off by default.** Run `database/fans/030_credits.sql` before deploying; nothing changes for anyone until an owner
+  switches credits on. Switching on gives businesses already listed 30 free days and every active fan the welcome credits.
+- One way to buy is free. Extra ways, photos and video are paid by the month, up to the price of a full listing, and
+  only once the business is approved. Without enough credits, a listing stays online with its main way to buy; nothing
+  is deleted, and the rest comes back when there are credits again.
+- Promotions (first in category, top of the events page, weekly email, homepage) have a limited number of places. The
+  weekly email mention is offered only while that email is switched on at `/admin/emails`.
+- Every movement is a row in `fans.credit_entry`. A background job renews listings every 15 minutes and emails a
+  reminder a week before credits run short. `Credits__Enabled=false` stops the job; it is off in Development.
+- Packs are paid on Stripe Checkout, so no card number reaches this site. Set `Stripe__SecretKey` and
+  `Stripe__WebhookSecret`; without them packs are not offered. In Stripe, send `checkout.session.completed` and
+  `checkout.session.async_payment_succeeded` to `/api/stripe/webhook`. A pack is credited once, however often Stripe calls.
+- A refund made in Stripe does not take the credits back: do that by hand at `/admin/credits`.
 
 ## Fan sign-in, how it works
 

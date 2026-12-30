@@ -34,7 +34,7 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
         "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com",
         "object-src 'none'",
         "base-uri 'self'",
-        "form-action 'self'",
+        "form-action 'self' https://checkout.stripe.com",
         "frame-ancestors 'none'");
 
     public Task InvokeAsync(HttpContext ctx)

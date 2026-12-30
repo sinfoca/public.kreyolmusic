@@ -2649,4 +2649,187 @@
   <data name="account.newNone" xml:space="preserve">
     <value>最近 30 天没有新内容。</value>
   </data>
+  <data name="credits.title" xml:space="preserve">
+    <value>积分</value>
+  </data>
+  <data name="credits.balance" xml:space="preserve">
+    <value>积分，可用于你的所有商家</value>
+  </data>
+  <data name="credits.lead" xml:space="preserve">
+    <value>用积分丰富商家页面，并推广你的商家和活动。</value>
+  </data>
+  <data name="credits.buy" xml:space="preserve">
+    <value>购买积分</value>
+  </data>
+  <data name="credits.listings" xml:space="preserve">
+    <value>你的商家</value>
+  </data>
+  <data name="credits.rule" xml:space="preserve">
+    <value>一种购买方式免费。每增加一种每月 {0} 积分，照片和视频每月 {1} 积分。每个商家每月最多 {2} 积分。</value>
+  </data>
+  <data name="credits.onceApproved" xml:space="preserve">
+    <value>等待审核。通过审核后才会使用积分。</value>
+  </data>
+  <data name="credits.waiting" xml:space="preserve">
+    <value>部分内容尚未显示：积分不足。积分足够后会自动显示。</value>
+  </data>
+  <data name="credits.paidUntil" xml:space="preserve">
+    <value>已付至 {0}，之后免费</value>
+  </data>
+  <data name="credits.renews" xml:space="preserve">
+    <value>{0} 续期</value>
+  </data>
+  <data name="credits.freeListing" xml:space="preserve">
+    <value>已在网站上，免费</value>
+  </data>
+  <data name="credits.free" xml:space="preserve">
+    <value>免费</value>
+  </data>
+  <data name="credits.perMonth" xml:space="preserve">
+    <value>每月 {0} 积分</value>
+  </data>
+  <data name="credits.runOut" xml:space="preserve">
+    <value>积分用完后，商家仍会在线，只显示一种购买方式。内容不会被删除，有积分后会恢复显示。</value>
+  </data>
+  <data name="credits.promote" xml:space="preserve">
+    <value>推广</value>
+  </data>
+  <data name="credits.service.featured" xml:space="preserve">
+    <value>分类置顶</value>
+  </data>
+  <data name="credits.service.event" xml:space="preserve">
+    <value>活动页置顶</value>
+  </data>
+  <data name="credits.service.newsletter" xml:space="preserve">
+    <value>每周邮件推荐</value>
+  </data>
+  <data name="credits.service.home" xml:space="preserve">
+    <value>首页横幅</value>
+  </data>
+  <data name="credits.about.featured" xml:space="preserve">
+    <value>你的商家在所属分类中优先显示 {0} 天。</value>
+  </data>
+  <data name="credits.about.event" xml:space="preserve">
+    <value>你的活动在其他活动上方显示 {0} 天。</value>
+  </data>
+  <data name="credits.about.newsletter" xml:space="preserve">
+    <value>在下一封发给粉丝的每周邮件中提及一次。</value>
+  </data>
+  <data name="credits.about.home" xml:space="preserve">
+    <value>你的商家在首页顶部显示 {0} 天。</value>
+  </data>
+  <data name="credits.amount" xml:space="preserve">
+    <value>{0} 积分</value>
+  </data>
+  <data name="credits.needEvent" xml:space="preserve">
+    <value>你需要先在网站上有一个即将举行的活动。</value>
+  </data>
+  <data name="credits.needListing" xml:space="preserve">
+    <value>你需要先有一个已通过审核的商家。</value>
+  </data>
+  <data name="credits.whichEvent" xml:space="preserve">
+    <value>哪个活动？</value>
+  </data>
+  <data name="credits.whichListing" xml:space="preserve">
+    <value>哪个商家？</value>
+  </data>
+  <data name="credits.use" xml:space="preserve">
+    <value>使用 {0} 积分</value>
+  </data>
+  <data name="credits.notEnough" xml:space="preserve">
+    <value>积分不足。</value>
+  </data>
+  <data name="credits.running" xml:space="preserve">
+    <value>进行中和即将开始</value>
+  </data>
+  <data name="credits.packFor" xml:space="preserve">
+    <value>售价 {0}</value>
+  </data>
+  <data name="credits.bonus" xml:space="preserve">
+    <value>赠送 {0} 积分</value>
+  </data>
+  <data name="credits.packNote" xml:space="preserve">
+    <value>在安全页面用银行卡付款。购买的积分不会过期，只能用于 Kreyol Music 的服务，不能兑换现金。</value>
+  </data>
+  <data name="credits.history" xml:space="preserve">
+    <value>积分记录</value>
+  </data>
+  <data name="credits.noHistory" xml:space="preserve">
+    <value>暂无记录。</value>
+  </data>
+  <data name="credits.date" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="credits.what" xml:space="preserve">
+    <value>用途</value>
+  </data>
+  <data name="credits.left" xml:space="preserve">
+    <value>余额</value>
+  </data>
+  <data name="credits.kind.welcome" xml:space="preserve">
+    <value>欢迎积分</value>
+  </data>
+  <data name="credits.kind.purchase" xml:space="preserve">
+    <value>购买积分</value>
+  </data>
+  <data name="credits.kind.listing" xml:space="preserve">
+    <value>商家页面</value>
+  </data>
+  <data name="credits.kind.admin" xml:space="preserve">
+    <value>来自 Kreyol Music</value>
+  </data>
+  <data name="credits.offer" xml:space="preserve">
+    <value>一种购买方式免费。使用积分可添加更多。</value>
+  </data>
+  <data name="credits.thisListing" xml:space="preserve">
+    <value>此商家：</value>
+  </data>
+  <data name="credits.formNote" xml:space="preserve">
+    <value>你有 {0} 积分。商家通过审核后才会使用，之后每月使用。</value>
+  </data>
+  <data name="credits.sponsored" xml:space="preserve">
+    <value>赞助</value>
+  </data>
+  <data name="credits.topEvents" xml:space="preserve">
+    <value>精选活动</value>
+  </data>
+  <data name="credits.deleteLoses" xml:space="preserve">
+    <value>你的 {0} 积分将会失去，无法恢复。</value>
+  </data>
+  <data name="credits.bought" xml:space="preserve">
+    <value>谢谢！积分已到账。</value>
+  </data>
+  <data name="credits.paymentWaits" xml:space="preserve">
+    <value>付款尚未确认。确认后积分会显示在这里。</value>
+  </data>
+  <data name="credits.paymentDown" xml:space="preserve">
+    <value>付款页面暂时无法打开，未扣款。请几分钟后再试。</value>
+  </data>
+  <data name="credits.promoted" xml:space="preserve">
+    <value>完成！从 {0} 到 {1}。</value>
+  </data>
+  <data name="credits.promotedNews" xml:space="preserve">
+    <value>完成！将出现在 {0} 的每周邮件中。</value>
+  </data>
+  <data name="credits.full" xml:space="preserve">
+    <value>目前名额已满，未使用积分。请过几天再试。</value>
+  </data>
+  <data name="credits.noNewsletter" xml:space="preserve">
+    <value>目前未发送每周邮件，未使用积分。</value>
+  </data>
+  <data name="credits.notReady" xml:space="preserve">
+    <value>必须先在网站上发布，且活动尚未结束。未使用积分。</value>
+  </data>
+  <data name="credits.pickOne" xml:space="preserve">
+    <value>请选择你的一个商家或活动。</value>
+  </data>
+  <data name="credits.mailSubject" xml:space="preserve">
+    <value>你的 Kreyol Music 积分即将用完</value>
+  </data>
+  <data name="credits.mailText" xml:space="preserve">
+    <value>你的商家将从 {0} 起续期，需要 {1} 积分，你有 {2} 积分。</value>
+  </data>
+  <data name="credits.mailOpen" xml:space="preserve">
+    <value>查看我的积分</value>
+  </data>
 </root>

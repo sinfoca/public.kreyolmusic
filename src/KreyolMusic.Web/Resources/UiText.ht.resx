@@ -2649,4 +2649,187 @@
   <data name="account.newNone" xml:space="preserve">
     <value>Pa gen anyen nouvo nan 30 dènye jou yo.</value>
   </data>
+  <data name="credits.title" xml:space="preserve">
+    <value>Kredi</value>
+  </data>
+  <data name="credits.balance" xml:space="preserve">
+    <value>kredi pou tout biznis ou yo</value>
+  </data>
+  <data name="credits.lead" xml:space="preserve">
+    <value>Sèvi ak yo pou ajoute plis bagay sou paj biznis ou yo epi fè piblisite pou biznis ak evènman ou yo.</value>
+  </data>
+  <data name="credits.buy" xml:space="preserve">
+    <value>Achte kredi</value>
+  </data>
+  <data name="credits.listings" xml:space="preserve">
+    <value>Biznis ou yo nan lis la</value>
+  </data>
+  <data name="credits.rule" xml:space="preserve">
+    <value>Yon fason pou achte gratis. Chak lòt fason se {0} kredi pa mwa, epi foto ak videyo se {1}. Ou pa janm peye plis pase {2} pa mwa pou yon biznis.</value>
+  </data>
+  <data name="credits.onceApproved" xml:space="preserve">
+    <value>Ap tann apwobasyon. Kredi yo sèvi sèlman lè biznis la apwouve.</value>
+  </data>
+  <data name="credits.waiting" xml:space="preserve">
+    <value>Gen yon pati ki poko parèt: ou bezwen plis kredi. L ap parèt poukont li lè ou gen ase.</value>
+  </data>
+  <data name="credits.paidUntil" xml:space="preserve">
+    <value>Peye jiska {0}, apre sa li gratis</value>
+  </data>
+  <data name="credits.renews" xml:space="preserve">
+    <value>Ap renouvle {0}</value>
+  </data>
+  <data name="credits.freeListing" xml:space="preserve">
+    <value>Sou sit la, gratis</value>
+  </data>
+  <data name="credits.free" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="credits.perMonth" xml:space="preserve">
+    <value>{0} kredi pa mwa</value>
+  </data>
+  <data name="credits.runOut" xml:space="preserve">
+    <value>Si ou pa gen kredi ankò, biznis ou yo ap rete sou sit la ak yon sèl fason pou achte. Anyen p ap efase, epi rès la ap tounen lè ou gen kredi ankò.</value>
+  </data>
+  <data name="credits.promote" xml:space="preserve">
+    <value>Fè piblisite</value>
+  </data>
+  <data name="credits.service.featured" xml:space="preserve">
+    <value>Premye nan kategori li</value>
+  </data>
+  <data name="credits.service.event" xml:space="preserve">
+    <value>Anlè paj evènman yo</value>
+  </data>
+  <data name="credits.service.newsletter" xml:space="preserve">
+    <value>Mansyon nan imèl chak semèn nan</value>
+  </data>
+  <data name="credits.service.home" xml:space="preserve">
+    <value>Bànyè sou paj akèy la</value>
+  </data>
+  <data name="credits.about.featured" xml:space="preserve">
+    <value>Biznis ou ap parèt anvan lòt yo nan kategori li pandan {0} jou.</value>
+  </data>
+  <data name="credits.about.event" xml:space="preserve">
+    <value>Evènman ou ap parèt anlè lòt yo pandan {0} jou.</value>
+  </data>
+  <data name="credits.about.newsletter" xml:space="preserve">
+    <value>Yon mansyon nan pwochen imèl chak semèn pou fanatik yo.</value>
+  </data>
+  <data name="credits.about.home" xml:space="preserve">
+    <value>Biznis ou ap parèt anlè paj akèy la pandan {0} jou.</value>
+  </data>
+  <data name="credits.amount" xml:space="preserve">
+    <value>{0} kredi</value>
+  </data>
+  <data name="credits.needEvent" xml:space="preserve">
+    <value>Fòk ou gen yon evènman k ap vini sou sit la anvan.</value>
+  </data>
+  <data name="credits.needListing" xml:space="preserve">
+    <value>Fòk ou gen yon biznis ki apwouve anvan.</value>
+  </data>
+  <data name="credits.whichEvent" xml:space="preserve">
+    <value>Ki evènman?</value>
+  </data>
+  <data name="credits.whichListing" xml:space="preserve">
+    <value>Ki biznis?</value>
+  </data>
+  <data name="credits.use" xml:space="preserve">
+    <value>Sèvi ak {0} kredi</value>
+  </data>
+  <data name="credits.notEnough" xml:space="preserve">
+    <value>Ou pa gen ase kredi pou sa.</value>
+  </data>
+  <data name="credits.running" xml:space="preserve">
+    <value>K ap fèt kounye a ak sa k ap vini</value>
+  </data>
+  <data name="credits.packFor" xml:space="preserve">
+    <value>pou {0}</value>
+  </data>
+  <data name="credits.bonus" xml:space="preserve">
+    <value>{0} kredi anplis</value>
+  </data>
+  <data name="credits.packNote" xml:space="preserve">
+    <value>Ou peye ak kat sou yon paj ki an sekirite. Kredi ou achte pa janm ekspire. Yo sèvi sèlman pou sèvis Kreyol Music epi ou pa ka chanje yo pou lajan.</value>
+  </data>
+  <data name="credits.history" xml:space="preserve">
+    <value>Istwa kredi yo</value>
+  </data>
+  <data name="credits.noHistory" xml:space="preserve">
+    <value>Poko gen anyen.</value>
+  </data>
+  <data name="credits.date" xml:space="preserve">
+    <value>Dat</value>
+  </data>
+  <data name="credits.what" xml:space="preserve">
+    <value>Pou kisa</value>
+  </data>
+  <data name="credits.left" xml:space="preserve">
+    <value>Rès</value>
+  </data>
+  <data name="credits.kind.welcome" xml:space="preserve">
+    <value>Kredi byenvini</value>
+  </data>
+  <data name="credits.kind.purchase" xml:space="preserve">
+    <value>Kredi ou achte</value>
+  </data>
+  <data name="credits.kind.listing" xml:space="preserve">
+    <value>Biznis nan lis la</value>
+  </data>
+  <data name="credits.kind.admin" xml:space="preserve">
+    <value>Nan men Kreyol Music</value>
+  </data>
+  <data name="credits.offer" xml:space="preserve">
+    <value>Gratis ak yon fason pou achte. Sèvi ak kredi pou ajoute plis.</value>
+  </data>
+  <data name="credits.thisListing" xml:space="preserve">
+    <value>Biznis sa a:</value>
+  </data>
+  <data name="credits.formNote" xml:space="preserve">
+    <value>Ou gen {0} kredi. Yo sèvi sèlman lè biznis ou apwouve, epi chak mwa apre sa.</value>
+  </data>
+  <data name="credits.sponsored" xml:space="preserve">
+    <value>Esponsorize</value>
+  </data>
+  <data name="credits.topEvents" xml:space="preserve">
+    <value>Evènman an vedèt</value>
+  </data>
+  <data name="credits.deleteLoses" xml:space="preserve">
+    <value>W ap pèdi {0} kredi ou yo, epi yo pa ka remèt ou yo.</value>
+  </data>
+  <data name="credits.bought" xml:space="preserve">
+    <value>Mèsi! Kredi ou yo rive.</value>
+  </data>
+  <data name="credits.paymentWaits" xml:space="preserve">
+    <value>Peman ou poko konfime. Kredi ou yo ap parèt isit la kou li konfime.</value>
+  </data>
+  <data name="credits.paymentDown" xml:space="preserve">
+    <value>Paj peman an pa ka louvri kounye a. Nou pa pran okenn lajan. Tanpri eseye ankò nan kèk minit.</value>
+  </data>
+  <data name="credits.promoted" xml:space="preserve">
+    <value>Sa fèt! Soti {0} rive {1}.</value>
+  </data>
+  <data name="credits.promotedNews" xml:space="preserve">
+    <value>Sa fèt! L ap nan imèl semèn {0} la.</value>
+  </data>
+  <data name="credits.full" xml:space="preserve">
+    <value>Tout plas yo pran kounye a. Nou pa sèvi ak okenn kredi. Tanpri eseye ankò nan kèk jou.</value>
+  </data>
+  <data name="credits.noNewsletter" xml:space="preserve">
+    <value>Nou pa voye imèl chak semèn nan kounye a. Nou pa sèvi ak okenn kredi.</value>
+  </data>
+  <data name="credits.notReady" xml:space="preserve">
+    <value>Fòk li sou sit la anvan, epi yon evènman pa dwe fini deja. Nou pa sèvi ak okenn kredi.</value>
+  </data>
+  <data name="credits.pickOne" xml:space="preserve">
+    <value>Tanpri chwazi youn nan biznis oswa evènman ou yo.</value>
+  </data>
+  <data name="credits.mailSubject" xml:space="preserve">
+    <value>Kredi Kreyol Music ou yo prèske fini</value>
+  </data>
+  <data name="credits.mailText" xml:space="preserve">
+    <value>Biznis ou yo ap renouvle apati {0}. Yo bezwen {1} kredi, epi ou gen {2}.</value>
+  </data>
+  <data name="credits.mailOpen" xml:space="preserve">
+    <value>Gade kredi mwen yo</value>
+  </data>
 </root>

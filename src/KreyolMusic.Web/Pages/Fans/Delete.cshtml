@@ -15,6 +15,7 @@
         {
             <li><strong>@Model.T("delete.whatBusinesses", Model.BusinessCount)</strong></li>
         }
+        @if (Model.Credits > 0) { <li><strong>@Model.T("credits.deleteLoses", Model.Credits)</strong></li> }
     </ul>
     <p><a href="@SiteUrls.AccountData(Model.Lang)">@Model.T("delete.downloadFirst")</a></p>
     <form method="post">

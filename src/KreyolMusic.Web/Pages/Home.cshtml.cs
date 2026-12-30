@@ -14,7 +14,7 @@ namespace KreyolMusic.Web.Pages;
 public sealed class HomeModel(IContentRepository content, ICultureRepository cultures, IEventRepository events,
     IMusicRepository music, IArtistRepository artists, IShowRepository shows, IStoreRepository stores, ISocialStore social,
     SiteRegistry sites, TimeProvider time, ITranslationStore translations,
-    IPlaylistStore playlists) : SitePageModel
+    IPlaylistStore playlists, KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
 {
     /// <summary>Stories in the hero slider; the rest go in the list below.</summary>
     public const int SlideCount = 4;
@@ -40,6 +40,8 @@ public sealed class HomeModel(IContentRepository content, ICultureRepository cul
     public IReadOnlyList<ShowSummary> Shows { get; private set; } = [];
     public int ShowTotal { get; private set; }
     public StorePage? Businesses { get; private set; }
+    /// <summary>Businesses that paid for the homepage banner.</summary>
+    public IReadOnlyList<Store> Banners { get; private set; } = [];
     public IReadOnlyList<CommunityThread> Threads { get; private set; } = [];
 
     public async Task OnGetAsync(CancellationToken ct)
@@ -65,6 +67,10 @@ public sealed class HomeModel(IContentRepository content, ICultureRepository cul
         ShowTotal = allShows.Count;
         Shows = allShows.Take(ShowCount).ToList();
         Businesses = await stores.SearchAsync(new BusinessQuery(Limit: BusinessCount), now, ct);
+        var banners = new List<Store>();
+        foreach (var id in await credits.PromotedAsync(KreyolMusic.Core.Credits.CreditService.Home, now, ct))
+            if (await stores.GetAsync(id, now, ct) is { IsListed: true } s) banners.Add(s);
+        Banners = banners;
         Threads = await translations.InLanguageAsync(
             (await social.ListThreadsAsync(null, null, null, ThreadCount, 0, ct)).Where(t => t.IsActive).ToList(), Lang, ct);
 

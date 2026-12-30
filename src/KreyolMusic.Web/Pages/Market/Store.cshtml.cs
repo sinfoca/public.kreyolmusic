@@ -9,7 +9,7 @@ namespace KreyolMusic.Web.Pages.Market;
 /// <summary>/{lang}/marketplace/{id}/{slug}, or /{siteId}/{lang}/businesses/{id}/{slug} from a culture's directory: one business, with its ways to buy. The public sees it only while it is listed;
 /// its owner and admins always can (with a note saying why it isn't public).</summary>
 public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog, SiteRegistry sites, CurrentFan current,
-    TimeProvider time) : SitePageModel
+    TimeProvider time, KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
 {
     public BusinessCategory? Category { get; private set; }
     public BusinessSubcategory? Subcategory { get; private set; }
@@ -49,6 +49,16 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
         var expected = Slug.From(store.Name, "store");
         if (slug != expected) return RedirectPermanent(SiteUrls.Store(Lang, store.StoreId, expected, BrowseSiteId));
 
+        // Visitors see the ways to buy, photos and video that are free or paid for.
+        var shown = await credits.ShownAsync(id, time.GetUtcNow(), ct);
+        if (shown is not null)
+        {
+            var hidden = store.Ways.Except(shown.Ways).ToArray();
+            if (hidden.Contains(BusinessWay.Online)) store = store with { ShopUrl = null };
+            if (hidden.Contains(BusinessWay.Chat)) store = store with { Whatsapp = null };
+            if (hidden.Contains(BusinessWay.Visit)) store = store with { Address = null };
+            store = store with { Ways = store.Ways.Except(hidden).ToArray(), VideoUrl = shown.Media ? store.VideoUrl : null };
+        }
         Store = store;
         Culture = store.SiteId > 0 ? await sites.FindAsync(store.SiteId, ct) : null;
         Category = (await catalog.AllAsync(ct)).FirstOrDefault(c => c.CategoryId == store.CategoryId);
@@ -57,7 +67,7 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
         MainField = ButtonsFor(store, store.MainWay) is [var only] ? only : null;
         More = new[] { BusinessField.Website, BusinessField.Menu, BusinessField.Phone, BusinessField.Whatsapp, BusinessField.Email }
             .Where(f => !string.IsNullOrEmpty(store.Field(f)) && !Ways.Any(w => w.Fields.Contains(f))).ToArray();
-        Photos = await stores.PhotosAsync(store.StoreId, ct);
+        Photos = shown is { Media: false } ? [] : await stores.PhotosAsync(store.StoreId, ct);
         Company = await stores.CompanyAsync(store.StoreId, ct);
         Paragraphs = (store.Description ?? "").Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         var meta = new PageMeta

@@ -16,6 +16,22 @@
 <h1 class="page-title">Kreyol Music</h1>
 <p class="lead">@Model.T("home.description")</p>
 
+@if (Model.Banners.Count > 0)
+{
+    <section class="home-banners" aria-label="@Model.T("credits.sponsored")">
+        @foreach (var b in Model.Banners)
+        {
+            <a href="@SiteUrls.Store(lang, b.StoreId, Slug.From(b.Name, "store"))">
+                <partial name="_StoreLogo" model="(b.StoreId, b.Name, b.HasLogo, b.UpdatedAt, 72)" />
+                <span>
+                    <span class="sponsored">@Model.T("credits.sponsored")</span>
+                    <strong>@b.Name</strong>
+                    @if (b.Tagline is not null) { <span>@b.Tagline</span> }
+                </span>
+            </a>
+        }
+    </section>
+}
 <div class="home-top">
     @if (slides.Count > 0)
     {

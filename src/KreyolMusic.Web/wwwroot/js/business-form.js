@@ -16,6 +16,18 @@
         var i = form.querySelector('input[name="' + name + '"]:checked');
         return i ? i.value : '';
     }
+    // What the listing would cost a month, as it is filled in now (the server has the last word).
+    function cost(count) {
+        var box = form.querySelector('[data-credit-cost]');
+        if (!box) return;
+        var d = box.dataset, video = document.getElementById('video'), files = document.getElementById('photos');
+        var photos = Number(d.photos) - form.querySelectorAll('input[name="RemovePhotos"]:checked').length + (files ? files.files.length : 0);
+        var media = photos > 0 || (video && video.value.trim() !== '');
+        var price = Math.min(Math.max(count - 1, 0) * Number(d.wayPrice) + (media ? Number(d.mediaPrice) : 0), Number(d.fullPrice));
+        var line = box.querySelector('.credit-cost-now');
+        line.hidden = false;
+        line.querySelector('strong').textContent = price === 0 ? d.free : d.month.replace('#', price);
+    }
     function update() {
         var picked = ways();
         each('[data-way]', function (el) {
@@ -36,6 +48,7 @@
             else if (picked.indexOf(main) < 0) { input.checked = true; main = input.value; }
         });
         each('[data-main]', function (el) { el.hidden = picked.length < 2; });
+        cost(picked.length);
 
         var opt = category.options[category.selectedIndex];
         var fields = opt && opt.dataset.fields ? opt.dataset.fields.split(' ') : [];

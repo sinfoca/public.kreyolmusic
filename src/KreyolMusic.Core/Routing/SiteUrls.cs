@@ -30,6 +30,8 @@ public static class SiteUrls
     public static string Join(string lang) => $"/{lang}/join";
     public static string Account(string lang) => $"/{lang}/account";
     /// <summary>The emails a fan gets, on or off.</summary>
+    /// <summary>The fan's credits: balance, promotions, packs and history.</summary>
+    public static string Credits(string lang) => $"/{lang}/account/credits";
     public static string AccountEmails(string lang) => $"/{lang}/account/emails";
     /// <summary>The unsubscribe link in an email: works without signing in. list: "alerts" or "weekly".</summary>
     public static string EmailStop(string lang, Guid key, string list) => $"/{lang}/email/stop/{key}/{list}";

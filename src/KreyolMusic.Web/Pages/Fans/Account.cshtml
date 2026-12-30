@@ -32,7 +32,7 @@
         }
         @if (loc.TimeZone is not null) { <dt>@Model.T("account.timeZone")</dt><dd>@KreyolMusic.Core.Market.TimeZones.Label(loc.TimeZone, Model.Now)</dd> }
     </dl>
-    <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a> · <a href="@SiteUrls.MyEvents(Model.Lang)">@Model.T("myEvents.title")</a> · <a href="@SiteUrls.MyPlaylists(Model.Lang)">@Model.T("playlists.mine")</a> · <a href="@SiteUrls.AccountEmails(Model.Lang)">@Model.T("emails.manage")</a></p>
+    <p><a href="@SiteUrls.Join(Model.Lang)">@Model.T("account.edit")</a> · <a href="@SiteUrls.MyStores(Model.Lang)">@Model.T("market.mine")</a> · @if (Model.Credits is { } credits) { <a href="@SiteUrls.Credits(Model.Lang)">@Model.T("credits.title"): @credits</a> <text>·</text> } <a href="@SiteUrls.MyEvents(Model.Lang)">@Model.T("myEvents.title")</a> · <a href="@SiteUrls.MyPlaylists(Model.Lang)">@Model.T("playlists.mine")</a> · <a href="@SiteUrls.AccountEmails(Model.Lang)">@Model.T("emails.manage")</a></p>
     @if (Model.Following.Count + Model.Cultures.Count > 0)
     {
         <section class="following-list" id="new">

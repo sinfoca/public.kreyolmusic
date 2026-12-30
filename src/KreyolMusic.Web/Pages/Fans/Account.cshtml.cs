@@ -11,7 +11,7 @@ namespace KreyolMusic.Web.Pages.Fans;
 [Authorize]
 public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies cookies,
     KreyolMusic.Core.Follow.IFollowRepository follows, IEventGoingStore going,
-    KreyolMusic.Core.Alerts.IAlertStore alerts, TimeProvider time) : SitePageModel
+    KreyolMusic.Core.Alerts.IAlertStore alerts, TimeProvider time, KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
 {
     public IReadOnlyList<KreyolMusic.Core.Follow.FollowedArtist> Following { get; private set; } = [];
     public IReadOnlyList<KreyolMusic.Core.Follow.FollowedCulture> Cultures { get; private set; } = [];
@@ -19,6 +19,8 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
     public IReadOnlyList<KreyolMusic.Core.Alerts.NewItem> New { get; private set; } = [];
     /// <summary>Upcoming events the fan said they are going to.</summary>
     public IReadOnlyList<GoingEvent> Going { get; private set; } = [];
+    /// <summary>Null while credits are switched off.</summary>
+    public int? Credits { get; private set; }
     public Member Member { get; private set; } = null!;
     public Site? Site { get; private set; }
     public MemberLocation Location { get; private set; } = MemberLocation.None;
@@ -47,6 +49,7 @@ public sealed class AccountModel(IFanStore store, SiteRegistry sites, FanCookies
         Location = await store.GetLocationAsync(member.MemberId, ct);
         Genres = await store.GetGenresAsync(member.MemberId, ct);
         Company = await store.GetCompanyAsync(member.MemberId, ct);
+        Credits = await credits.BalanceAsync(Member.MemberId, time.GetUtcNow(), ct);
         Meta = new PageMeta { Title = T("account.title") + " | Kreyol Music", CanonicalPath = SiteUrls.Account(Lang), NoIndex = true };
         return Page();
     }
