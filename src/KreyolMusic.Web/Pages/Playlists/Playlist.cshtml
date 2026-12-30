@@ -6,10 +6,7 @@
     var lang = Model.Lang;
 }
 <article class="release-page playlist-page">
-    <p class="crumbs">
-        <a href="@SiteUrls.Music(lang)">@Model.T("music.title")</a>
-        <a href="@SiteUrls.Playlists(lang)">@Model.T("playlists.title")</a>
-    </p>
+    <partial name="_MusicCrumbs" model='new MusicCrumbs(lang, p.Title, (Model.T("home.playlists"), SiteUrls.Playlists(lang)))' />
     @if (p.Review == PlaylistRules.Hidden) { <p class="notice">@Model.T("playlists.hiddenNote")</p> }
     else if (p.Visibility == PlaylistRules.Private) { <p class="notice">@Model.T("playlists.privateNote")</p> }
     <header class="release-head">

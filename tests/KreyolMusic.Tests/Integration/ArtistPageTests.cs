@@ -32,6 +32,22 @@ public sealed class ArtistPageTests : IAsyncLifetime
         Assert.Equal(to, r.Location());
     }
 
+    [DbTheory]
+    [InlineData("/en/artists", null)]
+    [InlineData("/1/en/artists", "/en/artists")]
+    [InlineData("/en/artists/5/dug-g", "/en/artists")]
+    [InlineData("/en/playlists", null)]
+    [InlineData("/en/shows", null)]
+    [InlineData("/1/en/shows", "/en/shows")]
+    public async Task Pages_in_the_music_menu_link_back_to_music(string path, string? parent)
+    {
+        var html = await _client.GetStringAsync(path);
+        var crumbs = html[html.IndexOf("<nav class=\"crumbs\"")..].Split("</nav>")[0];
+        Assert.Contains("<a href=\"/en/music\">Music</a>", crumbs);
+        if (parent is not null) Assert.Contains($"<a href=\"{parent}\">", crumbs);
+        Assert.Contains("<span aria-current=\"page\">", crumbs);
+    }
+
     [DbFact]
     public async Task Directory_lists_only_public_artists()
     {

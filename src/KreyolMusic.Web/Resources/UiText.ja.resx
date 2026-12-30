@@ -541,6 +541,9 @@
     <value>コントリビューター</value>
     <comment>Contributors</comment>
   </data>
+  <data name="nav.crumbs" xml:space="preserve">
+    <value>現在地</value>
+  </data>
   <data name="nav.menu" xml:space="preserve">
     <value>メニュー</value>
     <comment>Menu</comment>

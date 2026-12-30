@@ -541,6 +541,9 @@
     <value>Colaboradores</value>
     <comment>Contributors</comment>
   </data>
+  <data name="nav.crumbs" xml:space="preserve">
+    <value>Dónde estás</value>
+  </data>
   <data name="nav.menu" xml:space="preserve">
     <value>Menú</value>
     <comment>Menu</comment>

@@ -10,7 +10,7 @@
     var host = Model.Show.Host;
 }
 <article class="show-page">
-    <p class="crumbs"><a href="@SiteUrls.Shows(lang)">@Model.T("shows.title")</a></p>
+    <partial name="_MusicCrumbs" model='new MusicCrumbs(lang, s.Title, (Model.T("nav.shows"), SiteUrls.Shows(lang)))' />
     <header class="show-hero">
         @if (cover is not null) { <img class="show-hero-cover" src="@cover" alt="" width="280" height="280" /> }
         <div>
