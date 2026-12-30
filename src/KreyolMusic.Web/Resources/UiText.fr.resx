@@ -1969,7 +1969,7 @@
     <value>Cette playlist n’a pas encore de chansons.</value>
   </data>
   <data name="playlists.noSongsYet" xml:space="preserve">
-    <value>Pas encore de chansons. Cherchez ci-dessous pour ajouter la première.</value>
+    <value>Pas encore de chansons. Choisissez-en une ci-dessous pour commencer.</value>
   </data>
   <data name="playlists.addSongs" xml:space="preserve">
     <value>Ajouter des chansons</value>
@@ -2306,5 +2306,26 @@
   </data>
   <data name="playlists.ready" xml:space="preserve">
     <value>Votre playlist est prête. Ajoutez des chansons ou partagez-la avec vos amis.</value>
+  </data>
+  <data name="playlists.searchHint" xml:space="preserve">
+    <value>Quelques lettres suffisent, et l’orthographe n’a pas besoin d’être exacte.</value>
+  </data>
+  <data name="playlists.ideas" xml:space="preserve">
+    <value>Chansons à essayer</value>
+  </data>
+  <data name="playlists.otherIdeas" xml:space="preserve">
+    <value>Voir d’autres chansons</value>
+  </data>
+  <data name="playlists.byArtist" xml:space="preserve">
+    <value>Choisir un artiste</value>
+  </data>
+  <data name="playlists.allArtists" xml:space="preserve">
+    <value>Les {0} artistes</value>
+  </data>
+  <data name="playlists.allIdeas" xml:space="preserve">
+    <value>Retour aux idées de chansons</value>
+  </data>
+  <data name="playlists.closest" xml:space="preserve">
+    <value>Rien ne s’écrit exactement comme « {0} ». Voici ce qui s’en approche le plus :</value>
   </data>
 </root>

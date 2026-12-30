@@ -5,7 +5,8 @@
     var lang = Model.Lang;
     var p = Model.Existing;
     var edit = SiteUrls.PlaylistEdit(lang, p?.PlaylistId);
-    var keepSearch = Model.Query is null ? "" : "&q=" + Uri.EscapeDataString(Model.Query);
+    var here = Model.Picker?.Here ?? "";
+    var post = edit + here + (here.Length == 0 ? "?" : "&") + "handler=song";
 }
 <section class="playlist-edit">
     <p class="crumbs"><a href="@SiteUrls.MyPlaylists(lang)">@Model.T("playlists.mine")</a></p>
@@ -21,6 +22,7 @@
             <partial name="_Share" model='(Model.ShareUrl, p.Title + " | Kreyol Music", lang)' />
         }
 
+        <div id="playlist-songs">
         <h2 id="songs">@Model.T("playlists.songs") <span class="count">@Model.Tracks.Count</span></h2>
         @if (Model.Tracks.Count == 0) { <p class="empty">@Model.T("playlists.noSongsYet")</p> }
         <ol class="track-list edit-list">
@@ -30,7 +32,7 @@
                 <li>
                     <span class="n">@(i + 1)</span>
                     <span class="t"><strong>@t.Title</strong><span class="credits">@(t.Artists ?? t.Release.Title)</span></span>
-                    <form method="post" action="@(edit)?handler=song@(keepSearch)" asp-antiforgery="true">
+                    <form method="post" action="@post" asp-antiforgery="true">
                         <input type="hidden" name="track" value="@t.TrackId" />
                         <button type="submit" name="action" value="up" disabled="@(i == 0)" aria-label="@Model.T("playlists.up", t.Title)">↑</button>
                         <button type="submit" name="action" value="down" disabled="@(i == Model.Tracks.Count - 1)" aria-label="@Model.T("playlists.down", t.Title)">↓</button>
@@ -39,34 +41,18 @@
                 </li>
             }
         </ol>
+        </div>
 
         <h2 id="add">@Model.T("playlists.addSongs")</h2>
-        <form class="music-search" method="get" action="@(edit)#add" role="search">
+        <form class="music-search" id="song-search" method="get" action="@(edit)#add" role="search" data-songs="@SiteUrls.PlaylistSongs(lang, p.PlaylistId)">
             <label for="song-q" class="visually-hidden">@Model.T("playlists.search")</label>
-            <input id="song-q" name="q" type="search" value="@Model.Query" placeholder="@Model.T("playlists.search")" maxlength="100" autocomplete="off" />
+            <input id="song-q" name="q" type="search" value="@Model.Picker!.Query" placeholder="@Model.T("playlists.search")" maxlength="100" autocomplete="off" aria-describedby="song-q-hint" />
             <button type="submit">@Model.T("music.searchButton")</button>
+            <p id="song-q-hint" class="hint">@Model.T("playlists.searchHint")</p>
         </form>
-        @if (Model.Query is not null && Model.Found.Count == 0) { <p class="empty">@Model.T("music.noResults", Model.Query)</p> }
-        @if (Model.Found.Count > 0)
-        {
-            <ul class="track-list edit-list found">
-                @foreach (var t in Model.Found)
-                {
-                    <li>
-                        <span class="n" aria-hidden="true">♪</span>
-                        <span class="t"><strong>@t.Title</strong><span class="credits">@if (t.Artists is not null) { @t.Artists <text> · </text> }@t.Release.Title</span></span>
-                        @if (Model.Has(t.TrackId)) { <span class="d">✓ @Model.T("playlists.inList")</span> }
-                        else
-                        {
-                            <form method="post" action="@(edit)?handler=song@(keepSearch)" asp-antiforgery="true">
-                                <input type="hidden" name="track" value="@t.TrackId" />
-                                <button type="submit" name="action" value="add" class="add-song" aria-label="@Model.T("playlists.addSong", t.Title)">+ @Model.T("playlists.add")</button>
-                            </form>
-                        }
-                    </li>
-                }
-            </ul>
-        }
+        <div id="song-picker">
+            <partial name="_SongPicker" model="Model.Picker" />
+        </div>
         <h2>@Model.T("playlists.details")</h2>
     }
 
@@ -97,4 +83,5 @@
 </section>
 @section Scripts {
     <script src="~/js/share.js" asp-append-version="true" defer></script>
+    <script src="~/js/playlist-edit.js" asp-append-version="true" defer></script>
 }

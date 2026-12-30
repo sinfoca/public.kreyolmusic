@@ -1,0 +1,86 @@
+@model KreyolMusic.Web.Pages.Playlists.SongPicker
+@inject StorageOptions Storage
+@using KreyolMusic.Core.Content
+@{
+    var m = Model;
+    var site = m.Page;
+    var lang = site.Lang;
+    var edit = SiteUrls.PlaylistEdit(lang, m.PlaylistId);
+    var ideas = m.Query is null && m.Artist is null && !m.AllArtists;
+    var post = edit + m.Here + (m.Here.Length == 0 ? "?" : "&") + "handler=song";
+}
+@functions {
+    private string? Photo(string? path) => MediaUrls.ResolveFromStorage(Storage, path);
+}
+@if (!ideas) { <p class="pick-back"><a href="@(edit)#add" data-pick>← @site.T("playlists.allIdeas")</a></p> }
+@if (m.Query is not null && m.Songs.Count == 0 && m.Artists.Count == 0)
+{
+    <p class="empty" role="status">@site.T("music.noResults", m.Query)</p>
+}
+else if (m.Guessed) { <p class="hint" role="status">@site.T("playlists.closest", m.Query!)</p> }
+
+@if (m.Query is not null) { await Artists(); await Songs(); }
+else
+{
+    if (ideas)
+    {
+        <div class="pick-head"><h3>@site.T("playlists.ideas")</h3><a href="@(edit)?mix=@(m.Mix + 1)#add" data-pick rel="nofollow">↻ @site.T("playlists.otherIdeas")</a></div>
+    }
+    if (m.Artist is { } one)
+    {
+        <div class="pick-head"><h3>@one.Artist.Name <span class="count">@one.Songs.Count</span></h3></div>
+    }
+    await Songs();
+    if (ideas || m.AllArtists)
+    {
+        <div class="pick-head"><h3>@site.T("playlists.byArtist")</h3>
+            @if (ideas && m.ArtistTotal > m.Artists.Count) { <a href="@(edit)?artists=all#add" data-pick>@site.T("playlists.allArtists", m.ArtistTotal)</a> }
+        </div>
+    }
+    await Artists();
+}
+@{
+    async Task Artists()
+    {
+        if (m.Artists.Count == 0) { return; }
+        <ul class="artist-picks">
+            @foreach (var a in m.Artists)
+            {
+                <li><a href="@(edit)?artist=@(a.Artist.ArtistId)#add" data-pick>
+                    @if (Photo(a.Artist.ImagePath) is { } photo) { <img src="@photo" alt="" width="96" height="96" loading="lazy" /> }
+                    else { <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(a.Artist.Name)</span> }
+                    <strong>@a.Artist.Name</strong>
+                    <span class="count">@site.T("playlists.songCount", a.Songs.Count)</span>
+                </a></li>
+            }
+        </ul>
+        await Task.CompletedTask;
+    }
+
+    async Task Songs()
+    {
+        if (m.Songs.Count == 0) { return; }
+        <ul class="track-list edit-list song-picks">
+            @foreach (var t in m.Songs)
+            {
+                var cover = Photo(t.Release.CoverPath);
+                <li>
+                    <a class="listen" href="@SiteUrls.Release(lang, t.Release.ReleaseId, t.Release.Slug, t.Number)#player" target="_blank" data-video="@t.YouTubeId" aria-label="@site.T("music.playTrack", t.Title)">
+                        @if (cover is not null) { <img src="@cover" alt="" width="52" height="52" loading="lazy" /> }
+                        <span aria-hidden="true"></span>
+                    </a>
+                    <span class="t"><strong>@t.Title</strong><span class="credits">@(t.Artists ?? t.Release.Title)</span></span>
+                    @if (m.Chosen.Contains(t.TrackId)) { <span class="d">✓ @site.T("playlists.inList")</span> }
+                    else
+                    {
+                        <form method="post" action="@post" asp-antiforgery="true">
+                            <input type="hidden" name="track" value="@t.TrackId" />
+                            <button type="submit" name="action" value="add" class="add-song" aria-label="@site.T("playlists.addSong", t.Title)">+ @site.T("playlists.add")</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+        await Task.CompletedTask;
+    }
+}

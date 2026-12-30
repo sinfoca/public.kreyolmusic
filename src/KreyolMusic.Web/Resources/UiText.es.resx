@@ -2401,7 +2401,7 @@
     <value>Esta lista aún no tiene canciones.</value>
   </data>
   <data name="playlists.noSongsYet" xml:space="preserve">
-    <value>Aún no hay canciones. Busca abajo para añadir la primera.</value>
+    <value>Aún no hay canciones. Elige una abajo para empezar.</value>
   </data>
   <data name="playlists.addSongs" xml:space="preserve">
     <value>Añadir canciones</value>
@@ -2738,5 +2738,26 @@
   </data>
   <data name="playlists.ready" xml:space="preserve">
     <value>Tu lista ya está creada. Añade más canciones o compártela con tus amigos.</value>
+  </data>
+  <data name="playlists.searchHint" xml:space="preserve">
+    <value>Bastan unas pocas letras, y no hace falta escribirlo exactamente.</value>
+  </data>
+  <data name="playlists.ideas" xml:space="preserve">
+    <value>Canciones para probar</value>
+  </data>
+  <data name="playlists.otherIdeas" xml:space="preserve">
+    <value>Ver otras canciones</value>
+  </data>
+  <data name="playlists.byArtist" xml:space="preserve">
+    <value>Elige un artista</value>
+  </data>
+  <data name="playlists.allArtists" xml:space="preserve">
+    <value>Los {0} artistas</value>
+  </data>
+  <data name="playlists.allIdeas" xml:space="preserve">
+    <value>Volver a las ideas de canciones</value>
+  </data>
+  <data name="playlists.closest" xml:space="preserve">
+    <value>Nada se escribe exactamente como “{0}”. Esto es lo más parecido:</value>
   </data>
 </root>

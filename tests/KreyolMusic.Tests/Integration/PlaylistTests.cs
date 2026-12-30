@@ -120,8 +120,42 @@ public sealed class PlaylistTests : IAsyncLifetime
         Assert.Contains("In the list", html);
         html = await Html(fan, Edit + "?q=lawon"); // 2 LAWON has no YouTube link
         Assert.Contains("Nothing found for", html);
+        Assert.DoesNotContain("2 LAWON", await Html(fan, Edit));
         foreach (var track in new[] { 1002, 1003, 1004, 9999 }) // unplayable, unreleased, removed, unknown
             Assert.Equal(HttpStatusCode.NotFound, (await Song(fan, track, "add")).StatusCode);
+    }
+
+    [DbFact]
+    public async Task The_edit_page_offers_songs_and_artists_to_start_from()
+    {
+        const string Songs = "/en/account/playlists/songs/1";
+        var fan = await FanWithPlaylistAsync();
+        await Song(fan, 1160, "remove");
+        var html = await Html(fan, Edit);
+        Assert.Contains("Songs to try", html);
+        Assert.Contains("data-video=\"nwZRQkga9vE\"", html);
+        Assert.Contains($"href=\"{Edit}?artist=5#add\"", html); // DUG G
+        Assert.DoesNotContain("Hidden Artist", html);
+        Assert.DoesNotContain("Woklo", html); // public, but without a song to add
+
+        // One artist's songs. Adding one comes back to them.
+        html = await Html(fan, Edit + "?artist=5");
+        Assert.Contains($"action=\"{Edit}?artist=5&amp;handler=song\"", html);
+        var r = await fan.SubmitFormAsync(Edit, new() { ["track"] = "1160", ["action"] = "add" }, Edit + "?artist=5&handler=song");
+        Assert.Equal(Edit + "?artist=5#add", r.Location());
+        Assert.Contains("DUG G", await Html(fan, Edit + "?artists=all"));
+
+        // Misspelled, with a note that it is a guess; the script asks for this part of the page alone.
+        html = await Html(fan, Songs + "?q=flamn");
+        Assert.Contains("These are the closest", html);
+        Assert.Contains(Flanm, html);
+        Assert.DoesNotContain("<html", html);
+        Assert.DoesNotContain("These are the closest", await Html(fan, Songs + "?q=flan"));
+        Assert.DoesNotContain("<script>", await Html(fan, Songs + "?q=%3Cscript%3E"));
+
+        var other = await Fans.SignUpAsync(_factory, "other@example.com", "Fan Two");
+        Assert.Equal(HttpStatusCode.NotFound, await Status(other, Songs));
+        Assert.StartsWith("/en/sign-in", (await _factory.Browser().GetAsync(Songs)).Location());
     }
 
     [DbFact]

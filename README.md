@@ -224,6 +224,11 @@ it: the Music page reads it.
 The newest approved lists show on the home page, which invites fans to make one while there are none. The menu links to
 the full list under Music.
 
+The edit page helps fans who don't know the catalog: it offers a mix of songs that changes daily, the artists with their
+photos, a preview of each song, and a search that forgives spelling (`SongCatalog`, `SongSearch`). All of it comes from the
+songs and artists cached for ten minutes, so a new song takes that long to show there. Songs have no genre or culture in the
+catalog, so there is no way to browse by those.
+
 A playlist invites its visitors to make their own: `/{lang}/playlists/copy?from={id}` starts one from its songs, and asks
 them to sign in only to save (`database/fans/032_playlist_copy.sql`, run it before deploying).
 
