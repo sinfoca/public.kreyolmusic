@@ -1,0 +1,132 @@
+@page "/{lang:lang}/account/credits"
+@model KreyolMusic.Web.Pages.Credits.IndexModel
+@using KreyolMusic.Core.Credits
+@using KreyolMusic.Core.Market
+@{
+    var lang = Model.Lang;
+    int Price(string code) => Model.Prices[code].Credits;
+    var active = Model.Listings.Where(l => l.Status == StoreStatus.Active).ToList();
+}
+<div class="account-page">
+<partial name="_AccountNav" model="new AccountNav(lang, AccountMenu.Credits)" />
+<section class="credits-page">
+    <h1 class="page-title">@Model.T("credits.title")</h1>
+    @if (Model.Flash is not null) { <p class="notice" role="status">@Model.Flash</p> }
+    @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+    <div class="credit-balance">
+        <p><strong>@Model.Balance</strong> <span>@Model.T("credits.balance")</span></p>
+        <p>@Model.T("credits.lead")</p>
+        @if (Model.CanBuy) { <a class="button accent" href="#buy">@Model.T("credits.buy")</a> }
+    </div>
+
+    <section aria-labelledby="c-listings">
+        <h2 id="c-listings">@Model.T("credits.listings")</h2>
+        <p>@Model.T("credits.rule", Price(CreditService.Way), Price(CreditService.Media), Price(CreditService.Full))</p>
+        @if (Model.Listings.Count == 0)
+        {
+            <p><a class="button secondary" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a></p>
+        }
+        <ul class="credit-rows">
+            @foreach (var l in Model.Listings)
+            {
+                <li>
+                    <div>
+                        <strong>@l.Name</strong>
+                        <span>
+                            @if (l.Status != StoreStatus.Active) { @Model.T(l.Monthly == 0 ? "market.status." + l.Status : "credits.onceApproved") }
+                            else if (l.Waiting) { <em class="waiting">@Model.T("credits.waiting")</em> }
+                            else if (l.PaidUntil is { } until) { @Model.T(l.Monthly == 0 ? "credits.paidUntil" : "credits.renews", Model.Day(until)) }
+                            else { @Model.T("credits.freeListing") }
+                        </span>
+                    </div>
+                    <span class="credit-price">@(l.Monthly == 0 ? Model.T("credits.free") : Model.T("credits.perMonth", l.Monthly))</span>
+                    <a href="@SiteUrls.StoreEdit(lang, l.StoreId)">@Model.T("market.edit")<span class="visually-hidden"> @l.Name</span></a>
+                </li>
+            }
+        </ul>
+        <p class="hint">@Model.T("credits.runOut")</p>
+    </section>
+
+    <section aria-labelledby="c-promote">
+        <h2 id="c-promote">@Model.T("credits.promote")</h2>
+        <ul class="credit-services">
+            @foreach (var code in CreditService.Promotions.Where(c => c != CreditService.Newsletter || Model.NewsletterOpen))
+            {
+                var targets = Model.Targets(code);
+                <li>
+                    <h3>@Model.T("credits.service." + code)</h3>
+                    <p>@Model.T("credits.about." + code, Model.Prices[code].Days ?? 0)</p>
+                    <p class="credit-price">@Model.T("credits.amount", Price(code))</p>
+                    @if (targets.Count == 0)
+                    {
+                        <p class="hint">@Model.T(code == CreditService.Event ? "credits.needEvent" : "credits.needListing")</p>
+                    }
+                    else
+                    {
+                        <form method="post" asp-page-handler="Promote" asp-antiforgery="true">
+                            <input type="hidden" name="service" value="@code" />
+                            <label class="visually-hidden" for="t-@code">@Model.T(code == CreditService.Event ? "credits.whichEvent" : "credits.whichListing")</label>
+                            <select id="t-@code" name="target">
+                                @foreach (var (id, name) in targets) { <option value="@id">@name</option> }
+                            </select>
+                            <button type="submit" disabled="@(Model.Balance < Price(code))">@Model.T("credits.use", Price(code))</button>
+                            @if (Model.Balance < Price(code)) { <p class="hint">@Model.T("credits.notEnough")</p> }
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+        @if (Model.Promotions.Count > 0)
+        {
+            <h3>@Model.T("credits.running")</h3>
+            <ul class="credit-rows">
+                @foreach (var p in Model.Promotions)
+                {
+                    <li><div><strong>@Model.TargetName(p)</strong> <span>@Model.T("credits.service." + p.Service)</span></div>
+                        <span>@(p.Service == CreditService.Newsletter ? Model.Day(p.StartsAt.AddDays(1)) : Model.Day(p.StartsAt) + " – " + Model.Day(p.EndsAt))</span></li>
+                }
+            </ul>
+        }
+    </section>
+
+    @if (Model.CanBuy)
+    {
+        <section id="buy" aria-labelledby="c-buy">
+            <h2 id="c-buy">@Model.T("credits.buy")</h2>
+            <form method="post" asp-page-handler="Buy" asp-antiforgery="true" class="credit-packs">
+                @foreach (var p in Model.Packs)
+                {
+                    <button type="submit" name="pack" value="@p.PackId" class="secondary">
+                        <strong>@p.Credits</strong>
+                        <span>@Model.T("credits.packFor", KreyolMusic.Web.Pages.Credits.IndexModel.Dollars(p.UsdCents))</span>
+                        @if (p.Credits * 100 > p.UsdCents) { <em>@Model.T("credits.bonus", p.Credits - p.UsdCents / 100)</em> }
+                    </button>
+                }
+            </form>
+            <p class="hint">@Model.T("credits.packNote")</p>
+        </section>
+    }
+
+    <section aria-labelledby="c-history">
+        <h2 id="c-history">@Model.T("credits.history")</h2>
+        @if (Model.History.Count == 0) { <p>@Model.T("credits.noHistory")</p> }
+        else
+        {
+            <table class="credit-history">
+                <thead><tr><th scope="col">@Model.T("credits.date")</th><th scope="col">@Model.T("credits.what")</th><th scope="col">@Model.T("credits.title")</th><th scope="col">@Model.T("credits.left")</th></tr></thead>
+                <tbody>
+                    @foreach (var h in Model.History)
+                    {
+                        <tr>
+                            <td>@Model.Day(h.At)</td>
+                            <td>@Model.T(h.Kind == "promotion" ? "credits.service." + h.Service : "credits.kind." + h.Kind)@(h.Subject is null ? "" : ": " + h.Subject)</td>
+                            <td>@(h.Delta > 0 ? "+" : "−")@Math.Abs(h.Delta)</td>
+                            <td>@h.Balance</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+</section>
+</div>

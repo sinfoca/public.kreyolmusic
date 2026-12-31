@@ -41,12 +41,14 @@
                 @if (admin.Can(AdminSections.Music)) { <a href="/admin/music" aria-current="@(path.StartsWith("/admin/music") ? "page" : null)">Music</a> }
                 @if (admin.Can(AdminSections.Artists)) { <a href="/admin/artists" aria-current="@(path.StartsWith("/admin/artists") ? "page" : null)">Artists</a> }
                 @if (admin.Can(AdminSections.Community)) { <a href="/admin/community" aria-current="@(path.StartsWith("/admin/community") ? "page" : null)">Community</a> }
+                @if (admin.Can(AdminSections.Community)) { <a href="/admin/quiz" aria-current="@(path.StartsWith("/admin/quiz") ? "page" : null)">Quiz</a> }
                 @if (admin.Can(AdminSections.Business)) { <a href="/admin/business" aria-current="@Current("/admin/business")">Business</a> }
                 @if (admin.IsOwner)
                 {
                     <a href="/admin/admins" aria-current="@Current("/admin/admins")">Admins</a>
                     <a href="/admin/moderators" aria-current="@Current("/admin/moderators")">Moderators</a>
                     <a href="/admin/emails" aria-current="@Current("/admin/emails")">Emails to fans</a>
+                    <a href="/admin/credits" aria-current="@Current("/admin/credits")">Credits</a>
                     <a href="/admin/translations" aria-current="@Current("/admin/translations")">Translations</a>
                     <a href="/admin/log" aria-current="@Current("/admin/log")">Activity log</a>
                 }

@@ -10,12 +10,16 @@ namespace KreyolMusic.Web.Pages.Market;
 /// /{siteId}/{lang}/businesses[/…] (that culture's businesses plus the all-cultures ones, under the culture's menu;
 /// the older ?culture= address redirects there). Optional filters: ?country=, ?q= (words in the name,
 /// description or city), ?city= (with a country), ?way= (a way to buy) and ?page=. The search form also sends ?category=, which is turned into the path.</summary>
-public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog, SiteRegistry sites, TimeProvider time) : SitePageModel
+public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog, SiteRegistry sites, TimeProvider time,
+    KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
 {
     public const int PageSize = 48;
 
     public IReadOnlyList<StoreCard> Items { get; private set; } = [];
     public long Total { get; private set; }
+    /// <summary>Businesses shown first in this category because they paid for it.</summary>
+    public IReadOnlyList<long> Featured { get; private set; } = [];
+    public bool CreditsOn { get; private set; }
     public IReadOnlyList<Site> Sites { get; private set; } = [];
     public IReadOnlyList<BusinessCategory> Categories { get; private set; } = [];
     public Site? Culture { get; private set; }
@@ -37,6 +41,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
     {
         Sites = await sites.AllAsync(ct);
         Categories = await catalog.AllAsync(ct);
+        CreditsOn = await credits.IsEnabledAsync(ct);
         Way = BusinessWay.IsValid(Request.Query["way"]) ? Request.Query["way"].ToString() : null;
         if (siteId is > 0)
         {
@@ -96,6 +101,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
             var result = await stores.SearchAsync(query, time.GetUtcNow(), ct);
             Items = result.Items;
             Total = result.Total;
+            if (Category is not null) Featured = await credits.PromotedAsync(KreyolMusic.Core.Credits.CreditService.Featured, time.GetUtcNow(), ct);
         }
 
         var heading = Heading();

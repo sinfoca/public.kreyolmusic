@@ -30,6 +30,8 @@ public static class SiteUrls
     public static string Join(string lang) => $"/{lang}/join";
     public static string Account(string lang) => $"/{lang}/account";
     /// <summary>The emails a fan gets, on or off.</summary>
+    /// <summary>The fan's credits: balance, promotions, packs and history.</summary>
+    public static string Credits(string lang) => $"/{lang}/account/credits";
     public static string AccountEmails(string lang) => $"/{lang}/account/emails";
     /// <summary>The unsubscribe link in an email: works without signing in. list: "alerts" or "weekly".</summary>
     public static string EmailStop(string lang, Guid key, string list) => $"/{lang}/email/stop/{key}/{list}";
@@ -167,6 +169,8 @@ public static class SiteUrls
     public static string StoreLogo(long storeId, DateTimeOffset version) => $"/market/logo/{storeId}?v={version.ToUnixTimeSeconds()}";
     public static string StorePhoto(long photoId) => $"/market/photo/{photoId}";
     public static string MyStores(string lang) => $"/{lang}/account/stores";
+    /// <summary>The daily culture quiz.</summary>
+    public static string Quiz(string lang) => $"/{lang}/quiz";
     public static string Contests(string lang) => $"/{lang}/contests";
     public static string Contest(string lang, long contestId, string slug) => $"/{lang}/contests/{contestId}/{slug}";
     public static string ContestEnter(string lang, long contestId) => $"/{lang}/contests/{contestId}/enter";

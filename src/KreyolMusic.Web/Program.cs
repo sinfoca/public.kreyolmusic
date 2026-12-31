@@ -6,6 +6,7 @@ using Ganss.Xss;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Email;
 using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Quiz;
 using KreyolMusic.Core.Radio;
 using KreyolMusic.Core.Social;
 using KreyolMusic.Core.Translation;
@@ -163,21 +164,48 @@ builder.Services.AddScoped<KreyolMusic.Core.Links.ShortLinkService>();
 builder.Services.AddSingleton<ShortLinkPages>();
 builder.Services.AddScoped<CurrentAdmin>();
 
+// ---- Credits ------------------------------------------------------------------------------------
+// Off until an owner switches them on at /admin/credits. Packs are for sale once both Stripe keys are set.
+builder.Services.AddSingleton<KreyolMusic.Core.Credits.ICreditStore, KreyolMusic.Core.Credits.NpgsqlCreditStore>();
+builder.Services.AddScoped<CreditRounds>();
+if (config.GetValue("Credits:Enabled", !builder.Environment.IsDevelopment()))
+    builder.Services.AddHostedService<CreditWorker>();
+var stripe = config.GetSection(KreyolMusic.Core.Credits.StripeOptions.Section).Get<KreyolMusic.Core.Credits.StripeOptions>() ?? new();
+builder.Services.AddSingleton(stripe);
+if (stripe.IsSet)
+    builder.Services.AddHttpClient<KreyolMusic.Core.Credits.IPackPayments, KreyolMusic.Core.Credits.StripePayments>(c =>
+    {
+        c.BaseAddress = new Uri("https://api.stripe.com/");
+        c.Timeout = TimeSpan.FromSeconds(15);
+    });
+else
+    builder.Services.AddSingleton<KreyolMusic.Core.Credits.IPackPayments, KreyolMusic.Core.Credits.NoPackPayments>();
+
 // ---- Automatic translation --------------------------------------------------------------------
 // Texts without a translation are sent to DeepSeek every 2 minutes, within the monthly limit set at
 // /admin/translations. Off without an API key, and in Development unless Translation:Enabled is true.
 builder.Services.AddSingleton<ITranslationStore, NpgsqlTranslationStore>();
 builder.Services.AddSingleton<TranslationRunner>();
 var deepSeek = config.GetSection(DeepSeekOptions.Section).Get<DeepSeekOptions>() ?? new DeepSeekOptions();
+// The daily quiz: questions are drafted by the same service, under the same switch and limit, and approved at /admin/quiz.
+builder.Services.AddSingleton<IQuizStore, NpgsqlQuizStore>();
+builder.Services.AddSingleton<QuizDrafter>();
+builder.Services.AddScoped<QuizDay>();
 if (string.IsNullOrWhiteSpace(deepSeek.ApiKey))
+{
     builder.Services.AddSingleton<ITranslator, NoTranslator>();
+    builder.Services.AddSingleton<IQuizWriter, NoQuizWriter>();
+}
 else
-    builder.Services.AddSingleton<ITranslator>(_ => new DeepSeekTranslator(new HttpClient(
-        new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(10), AllowAutoRedirect = false })
+{
+    var deepSeekHttp = new HttpClient(new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(10), AllowAutoRedirect = false })
     {
         BaseAddress = new Uri("https://api.deepseek.com/"),
         Timeout = TimeSpan.FromMinutes(4),
-    }, deepSeek));
+    };
+    builder.Services.AddSingleton<ITranslator>(_ => new DeepSeekTranslator(deepSeekHttp, deepSeek));
+    builder.Services.AddSingleton<IQuizWriter>(_ => new DeepSeekQuizWriter(deepSeekHttp, deepSeek));
+}
 if (config.GetValue("Translation:Enabled", !builder.Environment.IsDevelopment()))
     builder.Services.AddHostedService<TranslationWorker>();
 if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteSpace(config["Supabase:PublishableKey"]))
@@ -245,6 +273,7 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AddPageRoute("/Admin/QrCodeEdit", "admin/qr-codes/{code:regex(^[a-z0-9]{{4,20}}$)}/edit");
     o.Conventions.AddPageRoute("/Admin/ArtistEdit", "admin/artists/{id:int}");
     o.Conventions.AddPageRoute("/Admin/ReleaseEdit", "admin/music/{id:long}");
+    o.Conventions.AddPageRoute("/Admin/QuizEdit", "admin/quiz/{id:long}");
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
     o.Conventions.AddPageRoute("/News/Article", "news/{id:long}");
     o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");
@@ -365,6 +394,24 @@ app.MapGet("/sitemaps/{section:regex(^[a-z]+$)}-{part:int}.xml", async (string s
 app.MapGet("/news-sitemap.xml", async (Sitemaps maps, CancellationToken ct) =>
     Results.Text(await maps.NewsAsync(ct), XmlType));
 app.MapGet("/error", () => Results.Problem(statusCode: 500));
+
+// Stripe says a pack was paid. Anyone can call this address, so only messages signed with the secret count.
+app.MapPost("/api/stripe/webhook", async (HttpContext ctx, KreyolMusic.Core.Credits.IPackPayments payments,
+    KreyolMusic.Core.Credits.ICreditStore credits, TimeProvider time, ILogger<Program> log, CancellationToken ct) =>
+{
+    if (!payments.IsReady) return Results.NotFound();
+    if (ctx.Request.ContentLength is null or > 256 * 1024) return Results.BadRequest();
+    using var reader = new StreamReader(ctx.Request.Body);
+    var body = await reader.ReadToEndAsync(ct);
+    if (!payments.TryReadMessage(body, ctx.Request.Headers["Stripe-Signature"], time.GetUtcNow(), out var paid)) return Results.BadRequest();
+    if (paid is not null)
+    {
+        var outcome = await credits.OrderPaidAsync(paid.OrderId, paid.AmountCents, paid.Currency, paid.Reference, time.GetUtcNow(), ct);
+        if (outcome is not ("ok" or "already"))
+            log.LogError("Payment {Reference} for order {OrderId} gave no credits: {Outcome}", paid.Reference, paid.OrderId, outcome);
+    }
+    return Results.Ok();
+});
 
 // Live updates: approved comments and reaction counts for one article, event, thread or playlist.
 app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialStore store, SocialService social,

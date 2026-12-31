@@ -11,12 +11,13 @@ using KreyolMusic.Web.Infrastructure;
 
 namespace KreyolMusic.Web.Pages;
 
-/// <summary>Global site (site_id 0) home: /{lang}. A hero of what today brings (<see cref="HeroMix"/>) with today's song and
-/// the question of the week, then: for you, this week, listen, services and explore. Most of it changes every day.</summary>
+/// <summary>Global site (site_id 0) home: /{lang}. A hero of what today brings (<see cref="HeroMix"/>) with today's song,
+/// the quiz and the question of the week, then: for you, this week, listen, services and explore. Most of it changes every day.</summary>
 public sealed class HomeModel(IEventRepository events, IMusicRepository music,
     IStoreRepository stores, ISocialStore social, SiteRegistry sites, TimeProvider time, ITranslationStore translations,
     IPlaylistStore playlists, IHeroRepository hero, IContestStore contests, IFollowRepository follows, IAlertStore alerts,
-    IEventGoingStore going, SongCatalog catalog, HomeStories homeStories) : SitePageModel
+    IEventGoingStore going, SongCatalog catalog, HomeStories homeStories, QuizDay quizDay,
+    KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
 {
     public const int StoryCount = 8;
     public const int EventCount = 4;
@@ -31,6 +32,7 @@ public sealed class HomeModel(IEventRepository events, IMusicRepository music,
     public IReadOnlyList<HeroSlide> Slides { get; private set; } = [];
     public DateOnly Today { get; private set; }
     public TrackHit? Song { get; private set; }
+    public QuizToday? Quiz { get; private set; }
     public CommunityThread? Question { get; private set; }
     public Poll? QuestionPoll { get; private set; }
 
@@ -57,6 +59,9 @@ public sealed class HomeModel(IEventRepository events, IMusicRepository music,
     public IReadOnlyList<ArticleSummary> Stories { get; private set; } = [];
     public IReadOnlyList<Site> Sites { get; private set; } = [];
 
+    /// <summary>Businesses that paid for the homepage banner.</summary>
+    public IReadOnlyList<Store> Banners { get; private set; } = [];
+
     public async Task OnGetAsync(CancellationToken ct)
     {
         var now = time.GetUtcNow();
@@ -81,11 +86,16 @@ public sealed class HomeModel(IEventRepository events, IMusicRepository music,
         Stories = stories.Where(a => !inHero.Contains(a.NewsId)).Take(StoryCount).ToList();
 
         await FindSongsAsync(today, ct);
+        Quiz = await quizDay.GetAsync(HttpContext, Lang, ct);
         await FindQuestionAsync(ct);
         await FindFeedAsync(now, ct);
         await FindWeekAsync(groups.Upcoming, today, ct);
         Playlists = await playlists.ListedAsync(PlaylistCount, ct);
         Businesses = (await stores.SearchAsync(new BusinessQuery(Limit: BusinessCount), now, ct)).Items;
+        var banners = new List<Store>();
+        foreach (var id in await credits.PromotedAsync(KreyolMusic.Core.Credits.CreditService.Home, now, ct))
+            if (await stores.GetAsync(id, now, ct) is { IsListed: true } s) banners.Add(s);
+        Banners = banners;
 
         var meta = new PageMeta
         {

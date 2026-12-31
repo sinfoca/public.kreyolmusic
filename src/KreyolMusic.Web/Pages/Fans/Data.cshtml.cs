@@ -14,7 +14,8 @@ namespace KreyolMusic.Web.Pages.Fans;
 /// <summary>/{lang}/account/data: downloads everything the site keeps about the signed-in fan, as a JSON file.</summary>
 [Authorize]
 public sealed class DataModel(IFanStore store, IEventGoingStore going, IPlaylistStore playlists, ISocialStore social,
-    KreyolMusic.Core.Alerts.IAlertStore alerts, IContestStore contests, TimeProvider time) : SitePageModel
+    KreyolMusic.Core.Alerts.IAlertStore alerts, IContestStore contests, KreyolMusic.Core.Quiz.IQuizStore quiz,
+    KreyolMusic.Core.Credits.ICreditStore credits, TimeProvider time) : SitePageModel
 {
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -30,7 +31,9 @@ public sealed class DataModel(IFanStore store, IEventGoingStore going, IPlaylist
         doc["playlists"] = JsonNode.Parse(await playlists.ExportAsync(member.MemberId, ct));
         doc["community_polls"] = JsonNode.Parse(await social.ExportPollsAsync(member.MemberId, ct));
         doc["emails_and_cultures"] = JsonNode.Parse(await alerts.ExportAsync(member.MemberId, ct));
+        doc["credits"] = JsonNode.Parse(await credits.ExportAsync(member.MemberId, ct));
         doc["contests"] = JsonNode.Parse(await contests.ExportAsync(member.MemberId, ct));
+        doc["quiz"] = JsonNode.Parse(await quiz.ExportAsync(member.MemberId, ct));
         var pretty = JsonSerializer.SerializeToUtf8Bytes(doc, new JsonSerializerOptions { WriteIndented = true });
         Response.Headers.CacheControl = "no-store";
         return File(pretty, "application/json; charset=utf-8", $"kreyolmusic-my-data-{time.GetUtcNow():yyyy-MM-dd}.json");

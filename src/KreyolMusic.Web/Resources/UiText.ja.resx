@@ -3162,4 +3162,238 @@
   <data name="bridge.links.site" xml:space="preserve">
     <value>サイト全体を見る</value>
   </data>
+  <data name="quiz.title" xml:space="preserve">
+    <value>今日のカルチャークイズ</value>
+  </data>
+  <data name="quiz.lead" xml:space="preserve">
+    <value>クレオールの音楽と文化について、毎日1問。明日もまた挑戦してください。</value>
+  </data>
+  <data name="quiz.none" xml:space="preserve">
+    <value>今日の問題はありません。また明日お越しください。</value>
+  </data>
+  <data name="quiz.right" xml:space="preserve">
+    <value>正解です！</value>
+  </data>
+  <data name="quiz.wrong" xml:space="preserve">
+    <value>残念、不正解です。</value>
+  </data>
+  <data name="quiz.rightAnswer" xml:space="preserve">
+    <value>正解</value>
+  </data>
+  <data name="quiz.yourAnswer" xml:space="preserve">
+    <value>あなたの答え</value>
+  </data>
+  <data name="quiz.more" xml:space="preserve">
+    <value>もっと読む：{0}</value>
+  </data>
+  <data name="quiz.percent" xml:space="preserve">
+    <value>メンバーの正解率は{0}%です。</value>
+  </data>
+  <data name="quiz.streakOne" xml:space="preserve">
+    <value>1日連続</value>
+  </data>
+  <data name="quiz.streak" xml:space="preserve">
+    <value>{0}日連続</value>
+  </data>
+  <data name="quiz.score" xml:space="preserve">
+    <value>{1}問中{0}問正解</value>
+  </data>
+  <data name="quiz.join" xml:space="preserve">
+    <value>無料登録すると、スコアと連続日数を記録できます。</value>
+  </data>
+  <data name="quiz.tomorrow" xml:space="preserve">
+    <value>次の問題はモントリオール時間の午前0時に公開されます。</value>
+  </data>
+  <data name="quiz.past" xml:space="preserve">
+    <value>先週の問題</value>
+  </data>
+  <data name="quiz.play" xml:space="preserve">
+    <value>答える</value>
+  </data>
+  <data name="quiz.done" xml:space="preserve">
+    <value>今日は回答済みです。答えを見る</value>
+  </data>
+  <data name="credits.title" xml:space="preserve">
+    <value>クレジット</value>
+  </data>
+  <data name="credits.balance" xml:space="preserve">
+    <value>クレジット（すべてのお店で使えます）</value>
+  </data>
+  <data name="credits.lead" xml:space="preserve">
+    <value>掲載内容の追加や、お店とイベントの宣伝に使えます。</value>
+  </data>
+  <data name="credits.buy" xml:space="preserve">
+    <value>クレジットを購入</value>
+  </data>
+  <data name="credits.listings" xml:space="preserve">
+    <value>あなたの掲載</value>
+  </data>
+  <data name="credits.rule" xml:space="preserve">
+    <value>購入方法は1つまで無料です。追加は1つにつき月{0}クレジット、写真と動画は月{1}クレジット。1店舗あたり月{2}クレジットを超えることはありません。</value>
+  </data>
+  <data name="credits.onceApproved" xml:space="preserve">
+    <value>承認待ちです。クレジットは承認後に使われます。</value>
+  </data>
+  <data name="credits.waiting" xml:space="preserve">
+    <value>一部はまだ表示されていません。クレジットが足りると自動的に表示されます。</value>
+  </data>
+  <data name="credits.paidUntil" xml:space="preserve">
+    <value>{0}まで支払い済み、その後は無料</value>
+  </data>
+  <data name="credits.renews" xml:space="preserve">
+    <value>{0}に更新</value>
+  </data>
+  <data name="credits.freeListing" xml:space="preserve">
+    <value>無料で掲載中</value>
+  </data>
+  <data name="credits.free" xml:space="preserve">
+    <value>無料</value>
+  </data>
+  <data name="credits.perMonth" xml:space="preserve">
+    <value>月{0}クレジット</value>
+  </data>
+  <data name="credits.runOut" xml:space="preserve">
+    <value>クレジットがなくなっても、購入方法1つで掲載は続きます。何も削除されず、クレジットが入ると元に戻ります。</value>
+  </data>
+  <data name="credits.promote" xml:space="preserve">
+    <value>宣伝する</value>
+  </data>
+  <data name="credits.service.featured" xml:space="preserve">
+    <value>カテゴリの先頭に表示</value>
+  </data>
+  <data name="credits.service.event" xml:space="preserve">
+    <value>イベントページの先頭に表示</value>
+  </data>
+  <data name="credits.service.newsletter" xml:space="preserve">
+    <value>週刊メールで紹介</value>
+  </data>
+  <data name="credits.service.home" xml:space="preserve">
+    <value>ホームページのバナー</value>
+  </data>
+  <data name="credits.about.featured" xml:space="preserve">
+    <value>{0}日間、カテゴリ内でほかのお店より先に表示されます。</value>
+  </data>
+  <data name="credits.about.event" xml:space="preserve">
+    <value>{0}日間、ほかのイベントより上に表示されます。</value>
+  </data>
+  <data name="credits.about.newsletter" xml:space="preserve">
+    <value>次回のファン向け週刊メールで1回紹介されます。</value>
+  </data>
+  <data name="credits.about.home" xml:space="preserve">
+    <value>{0}日間、ホームページの上部に表示されます。</value>
+  </data>
+  <data name="credits.amount" xml:space="preserve">
+    <value>{0}クレジット</value>
+  </data>
+  <data name="credits.needEvent" xml:space="preserve">
+    <value>まず、サイトに開催予定のイベントが必要です。</value>
+  </data>
+  <data name="credits.needListing" xml:space="preserve">
+    <value>まず、承認済みのお店が必要です。</value>
+  </data>
+  <data name="credits.whichEvent" xml:space="preserve">
+    <value>どのイベントですか？</value>
+  </data>
+  <data name="credits.whichListing" xml:space="preserve">
+    <value>どのお店ですか？</value>
+  </data>
+  <data name="credits.use" xml:space="preserve">
+    <value>{0}クレジットを使う</value>
+  </data>
+  <data name="credits.notEnough" xml:space="preserve">
+    <value>クレジットが足りません。</value>
+  </data>
+  <data name="credits.running" xml:space="preserve">
+    <value>実施中と予定</value>
+  </data>
+  <data name="credits.packFor" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="credits.bonus" xml:space="preserve">
+    <value>{0}クレジットのおまけ</value>
+  </data>
+  <data name="credits.packNote" xml:space="preserve">
+    <value>安全なページでカード決済します。購入したクレジットに有効期限はありません。Kreyol Musicのサービスにのみ使え、現金には交換できません。</value>
+  </data>
+  <data name="credits.history" xml:space="preserve">
+    <value>クレジットの履歴</value>
+  </data>
+  <data name="credits.noHistory" xml:space="preserve">
+    <value>まだありません。</value>
+  </data>
+  <data name="credits.date" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="credits.what" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="credits.left" xml:space="preserve">
+    <value>残高</value>
+  </data>
+  <data name="credits.kind.welcome" xml:space="preserve">
+    <value>ウェルカムクレジット</value>
+  </data>
+  <data name="credits.kind.purchase" xml:space="preserve">
+    <value>クレジットの購入</value>
+  </data>
+  <data name="credits.kind.listing" xml:space="preserve">
+    <value>掲載</value>
+  </data>
+  <data name="credits.kind.admin" xml:space="preserve">
+    <value>Kreyol Musicより</value>
+  </data>
+  <data name="credits.offer" xml:space="preserve">
+    <value>購入方法1つまで無料。クレジットで追加できます。</value>
+  </data>
+  <data name="credits.thisListing" xml:space="preserve">
+    <value>この掲載：</value>
+  </data>
+  <data name="credits.formNote" xml:space="preserve">
+    <value>{0}クレジットあります。お店の承認後に初めて使われ、その後は毎月使われます。</value>
+  </data>
+  <data name="credits.sponsored" xml:space="preserve">
+    <value>スポンサー</value>
+  </data>
+  <data name="credits.topEvents" xml:space="preserve">
+    <value>注目のイベント</value>
+  </data>
+  <data name="credits.deleteLoses" xml:space="preserve">
+    <value>{0}クレジットは失われ、元に戻せません。</value>
+  </data>
+  <data name="credits.bought" xml:space="preserve">
+    <value>ありがとうございます。クレジットが追加されました。</value>
+  </data>
+  <data name="credits.paymentWaits" xml:space="preserve">
+    <value>お支払いはまだ確認されていません。確認され次第、ここに表示されます。</value>
+  </data>
+  <data name="credits.paymentDown" xml:space="preserve">
+    <value>現在お支払いページを開けません。請求はされていません。数分後にもう一度お試しください。</value>
+  </data>
+  <data name="credits.promoted" xml:space="preserve">
+    <value>完了しました。{0}から{1}までです。</value>
+  </data>
+  <data name="credits.promotedNews" xml:space="preserve">
+    <value>完了しました。{0}の週刊メールに掲載されます。</value>
+  </data>
+  <data name="credits.full" xml:space="preserve">
+    <value>現在すべての枠が埋まっています。クレジットは使われていません。数日後にもう一度お試しください。</value>
+  </data>
+  <data name="credits.noNewsletter" xml:space="preserve">
+    <value>現在、週刊メールは配信していません。クレジットは使われていません。</value>
+  </data>
+  <data name="credits.notReady" xml:space="preserve">
+    <value>まずサイトに掲載されている必要があり、終了したイベントは選べません。クレジットは使われていません。</value>
+  </data>
+  <data name="credits.pickOne" xml:space="preserve">
+    <value>お店またはイベントを1つ選んでください。</value>
+  </data>
+  <data name="credits.mailSubject" xml:space="preserve">
+    <value>Kreyol Musicのクレジットが残りわずかです</value>
+  </data>
+  <data name="credits.mailText" xml:space="preserve">
+    <value>掲載は{0}から更新されます。必要なクレジットは{1}、現在の残高は{2}です。</value>
+  </data>
+  <data name="credits.mailOpen" xml:space="preserve">
+    <value>クレジットを見る</value>
+  </data>
 </root>

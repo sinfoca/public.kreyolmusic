@@ -1,0 +1,73 @@
+@page "/admin/quiz"
+@model KreyolMusic.Web.Pages.Admin.QuizModel
+@using KreyolMusic.Core.Quiz
+@{
+    var c = Model.Counts;
+    string Tab(string s) => Model.Status == s ? "page" : null!;
+}
+<div class="admin-head">
+    <h1>Daily culture quiz</h1>
+    <a class="admin-button" href="/admin/quiz/new">Write a question</a>
+</div>
+<p class="hint">One question a day, for everyone. AI drafts them from the site's own articles, history events and artist biographies. Nothing shows until you approve it here.</p>
+@if (Model.Stopped is { } stopped) { <p class="admin-error">@stopped</p> }
+<p class="@(c.DaysReady < QuizModel.LowDays ? "admin-error" : null)"><strong>@c.DaysReady @(c.DaysReady == 1 ? "day is" : "days are") ready.</strong>
+    @(c.NextFree == Model.Today ? "Today has no question yet." : $"The first day without a question is {QuizModel.Date(c.NextFree)}.")</p>
+<nav class="admin-tabs" aria-label="Status">
+    <a href="/admin/quiz?status=draft" aria-current="@Tab(QuizStatus.Draft)">To approve <span>@c.Drafts</span></a>
+    <a href="/admin/quiz?status=approved" aria-current="@Tab(QuizStatus.Approved)">Approved</a>
+    <a href="/admin/quiz?status=rejected" aria-current="@Tab(QuizStatus.Rejected)">Rejected</a>
+</nav>
+@if (Model.Items.Count == 0)
+{
+    <p class="admin-empty">@(Model.Status == QuizStatus.Draft && Model.Stopped is null ? "Nothing to approve right now. New drafts arrive every few minutes until 30 days are ready." : "Nothing here.")</p>
+}
+<ul class="admin-items">
+    @foreach (var q in Model.Items)
+    {
+        var started = q.Day <= Model.Today;
+        <li class="admin-item quiz-item" id="quiz-@q.QuizId">
+            @if (q.Day is { } day) { <p class="meta"><strong>@QuizModel.Date(day)</strong>@(day == Model.Today ? " · today" : "")@(started ? $" · {q.Answered} answered, {q.AnsweredRight} right" : "")</p> }
+            <h2>@q.Text.Question</h2>
+            <ol class="quiz-options">
+                @for (var i = 0; i < q.Text.Answers.Count; i++)
+                {
+                    <li class="@(i + 1 == q.Text.Correct ? "right" : null)">@q.Text.Answers[i]@(i + 1 == q.Text.Correct ? " ✓" : "")</li>
+                }
+            </ol>
+            <p>@q.Text.Explanation</p>
+            @if (q.Quote is not null)
+            {
+                <blockquote>“@q.Quote”</blockquote>
+            }
+            <p class="meta">
+                @(q.ByAi ? "Drafted by AI" : "Written by an admin")@if (q.Source is { } s)
+                {
+                    <text> from </text>
+                    @if (QuizDay.SourceUrl(s, "en") is { } url) { <a href="@url" target="_blank" rel="noopener">@s.Title</a> } else { <text>a page that is no longer public</text> }
+                }
+                @if (q.Status == QuizStatus.Approved) { <text> · Translated: @(q.Langs.Count == 0 ? "not yet" : string.Join(", ", q.Langs.Select(l => l.ToUpperInvariant())))</text> }
+            </p>
+            @if (q.Status != QuizStatus.Approved || !started)
+            {
+                <form method="post" action="/admin/quiz?handler=approve" asp-antiforgery="true">
+                    <input type="hidden" name="id" value="@q.QuizId" />
+                    <label>Day <input type="date" name="date" min="@Model.Today.ToString("yyyy-MM-dd")" value="@q.Day?.ToString("yyyy-MM-dd")" /></label>
+                    <button type="submit">@(q.Status == QuizStatus.Approved ? "Move" : "Approve")</button>
+                    @if (q.Status != QuizStatus.Approved) { <span class="hint">Leave the day empty for the first free one.</span> }
+                </form>
+            }
+            <div class="quiz-actions">
+                <a href="/admin/quiz/@q.QuizId">Edit@(q.Status == QuizStatus.Approved ? " and check translations" : "")</a>
+                @if (q.Status != QuizStatus.Rejected)
+                {
+                    <form method="post" action="/admin/quiz?handler=reject" asp-antiforgery="true"><input type="hidden" name="id" value="@q.QuizId" /><button type="submit" class="secondary">@(q.Status == QuizStatus.Approved ? "Take down" : "Reject")</button></form>
+                }
+                else
+                {
+                    <form method="post" action="/admin/quiz?handler=draft" asp-antiforgery="true"><input type="hidden" name="id" value="@q.QuizId" /><button type="submit" class="link">Put back</button></form>
+                }
+            </div>
+        </li>
+    }
+</ul>

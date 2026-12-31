@@ -8,8 +8,10 @@ public static class TranslationKind
     public const string Artist = "artist";
     public const string Contributor = "contributor";
     public const string Thread = "thread";
+    /// <summary>Approved questions of the daily culture quiz.</summary>
+    public const string Quiz = "quiz";
 
-    public static readonly IReadOnlyList<string> All = [News, Event, Artist, Contributor, Thread];
+    public static readonly IReadOnlyList<string> All = [News, Event, Artist, Contributor, Thread, Quiz];
 
     public static string Label(string kind) => kind switch
     {
@@ -18,6 +20,7 @@ public static class TranslationKind
         Artist => "Artist biographies",
         Contributor => "Contributor bios",
         Thread => "Community threads",
+        Quiz => "Quiz questions",
         _ => kind,
     };
 }

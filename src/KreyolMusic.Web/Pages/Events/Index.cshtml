@@ -8,12 +8,18 @@
     <p class="lead">@Model.T("events.lead")</p>
     <p class="market-cta"><a class="button secondary" href="@SiteUrls.MyEventEdit(lang)">@Model.T("events.addYours")</a></p>
 
+    @if (Model.Promoted.Count > 0)
+    {
+        <h2>@Model.T("credits.topEvents")</h2>
+        <p class="hint">@Model.T("credits.sponsored")</p>
+        <partial name="_EventList" model="(Model.Promoted.Select(e => (e, (DateOnly?)null)).ToList(), lang, Model.Sites)" />
+    }
     <h2>@Model.T("events.upcoming")</h2>
-    @if (Model.Groups.Upcoming.Count == 0)
+    @if (Model.Groups.Upcoming.Count + Model.Promoted.Count == 0)
     {
         <p class="empty">@Model.T("events.noUpcoming")</p>
     }
-    else
+    else if (Model.Groups.Upcoming.Count > 0)
     {
         <partial name="_EventList" model="(Model.Groups.Upcoming.Select(e => (e, (DateOnly?)null)).ToList(), lang, Model.Sites)" />
     }
