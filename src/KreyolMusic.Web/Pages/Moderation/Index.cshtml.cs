@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Moderation;
 
-/// <summary>/{lang}/moderation: lists inactive (or active) comments, replies and threads, with a
-/// button to switch each one. Only members whose role is moderator or admin can open it.</summary>
+/// <summary>/{lang}/moderation: lists waiting, active or refused comments, replies and threads, with
+/// buttons to publish or refuse each one. Only members whose role is moderator or admin can open it.</summary>
 [Authorize]
 public sealed class IndexModel(ISocialStore store, SocialService social, CurrentFan current) : SitePageModel
 {
@@ -21,7 +21,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
     {
         var me = await current.GetAsync(ct);
         if (me is null || !me.CanModerate) return Forbid();
-        if (!ContentStatus.IsValid(Status)) Status = ContentStatus.Inactive;
+        Status = ContentStatus.List(Status);
         Items = await store.ListForModerationAsync(Status, 200, ct);
         Polls = await store.GetPollsAsync(Items.Where(i => i.Kind == "thread").Select(i => i.Id).ToList(), null, ct);
         Meta = new PageMeta { Title = T("moderation.title") + " | Kreyol Music", CanonicalPath = SiteUrls.Moderation(Lang), NoIndex = true };
@@ -37,7 +37,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
             SocialOutcome.NotAllowed => Forbid(),
             SocialOutcome.NotFound => NotFound(),
             SocialOutcome.Invalid => BadRequest(),
-            _ => Redirect($"{SiteUrls.Moderation(Lang)}?status={(tab == ContentStatus.Active ? ContentStatus.Active : ContentStatus.Inactive)}"),
+            _ => Redirect($"{SiteUrls.Moderation(Lang)}?status={ContentStatus.List(tab)}"),
         };
     }
 

@@ -18,14 +18,15 @@ public sealed class LegalPageTests : IAsyncLifetime
     [DbTheory]
     [InlineData("terms-of-use", "legal.terms", 7)]
     [InlineData("user-agreements", "legal.agreements", 6)]
-    public async Task Both_texts_are_complete_in_every_language(string path, string key, int sections)
+    [InlineData("community-guidelines", "legal.guidelines", 6)]
+    public async Task All_texts_are_complete_in_every_language(string path, string key, int sections)
     {
         var client = _factory.Browser();
         foreach (var lang in Languages.All)
         {
             var html = WebUtility.HtmlDecode(await client.GetStringAsync($"/{lang}/{path}"));
             Assert.Contains($"<h1>{UiText.Get(lang, key + ".title")}</h1>", html);
-            Assert.Contains(UiText.Get(lang, "legal.updated"), html);
+            if (path != "community-guidelines") Assert.Contains(UiText.Get(lang, "legal.updated"), html);
             for (var i = 1; i <= sections; i++)
             {
                 var text = UiText.Get(lang, $"{key}.{i}.text");
@@ -34,6 +35,7 @@ public sealed class LegalPageTests : IAsyncLifetime
             }
             Assert.DoesNotContain("legal.terms.", html); // every label has a text
             Assert.DoesNotContain("legal.agreements.", html);
+            Assert.DoesNotContain("legal.guidelines.", html);
         }
     }
 

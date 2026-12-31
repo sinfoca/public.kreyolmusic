@@ -6,7 +6,7 @@
     var (poll, block) = Model;
     var lang = block.Lang;
     string T(string key) => UiText.Get(lang, key);
-    var canVote = block.Viewer is not ViewerState.Suspended;
+    var canVote = block.Viewer is not (ViewerState.Suspended or ViewerState.Paused);
 }
 <section class="poll" id="poll" aria-label="@T("poll.title")">
     <form method="post" action="@SiteUrls.SocialAction(lang, TargetType.Thread, block.TargetId, "vote")" asp-antiforgery="true">

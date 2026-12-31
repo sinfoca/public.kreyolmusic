@@ -88,7 +88,7 @@ public sealed class ThreadModel(SocialService social, CurrentFan current, Social
         Social = await loader.LoadAsync(Lang, TargetType.Thread, thread.ThreadId, Path, "community.replies.title",
             HttpMethods.IsGet(Request.Method) ? TempData[SocialBlock.FlashKey] as string : null, ct);
         CanEditPoll = Social.Viewer == ViewerState.CanPost && (me!.CanModerate || me.MemberId == thread.MemberId)
-            && Poll is not { Votes: > 0 };
+            && Poll is not { Votes: > 0 } && (me.CanModerate || !thread.IsRefused);
         PollNeedsReview = thread.IsActive && me is { CanModerate: false };
 
         if (thread.IsActive)

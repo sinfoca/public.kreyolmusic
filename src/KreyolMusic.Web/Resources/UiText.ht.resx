@@ -4204,4 +4204,108 @@
     <value>Biznis la mande nou tcheke avi w la. Tanpri ajoute yon resi, yon peman oswa yon mesaj sou lavant lan. Se ekip nou an sèl ki wè l, epi avi w rete sou paj la pandan tan sa a.</value>
     <comment>The business asked us to check your review. Please add a receipt, a payment or a message about the sale. Only our team sees it, and your review stays on the page meanwhile.</comment>
   </data>
+  <data name="social.refused" xml:space="preserve">
+    <value>Yo pa apwouve l. Se ou sèl ki ka wè l. Tanpri li</value>
+    <comment>Not approved. Only you can see this. Please read the</comment>
+  </data>
+  <data name="social.paused" xml:space="preserve">
+    <value>Pou kounye a, ou pa ka ekri, reyaji ni vote. Sa ap fini</value>
+    <comment>You can't post, react or vote for now. This ends on</comment>
+  </data>
+  <data name="moderation.refused" xml:space="preserve">
+    <value>Refize</value>
+    <comment>Refused</comment>
+  </data>
+  <data name="moderation.refuse" xml:space="preserve">
+    <value>Refize</value>
+    <comment>Refuse</comment>
+  </data>
+  <data name="fan.mail.reason" xml:space="preserve">
+    <value>Men rezon an:</value>
+    <comment>The reason:</comment>
+  </data>
+  <data name="fan.mail.warn.subject" xml:space="preserve">
+    <value>Yon avètisman sou sa ou ekri sou Kreyol Music</value>
+    <comment>A warning about your posts on Kreyol Music</comment>
+  </data>
+  <data name="fan.mail.warn.text" xml:space="preserve">
+    <value>Ekip nou an gen yon pwoblèm ak sa ou te ekri. Ou ka toujou ekri, men tanpri swiv règ kominote a. Si sa rive ankò, nou ka anpeche w ekri pandan yon tan oswa sispann kont ou.</value>
+    <comment>Our team has a concern about what you posted. You can still post, but please follow the community guidelines. If it happens again, we may pause your posting or suspend your account.</comment>
+  </data>
+  <data name="fan.mail.pause.subject" xml:space="preserve">
+    <value>Ou pa ka ekri sou Kreyol Music pou kounye a</value>
+    <comment>Your posting on Kreyol Music is paused</comment>
+  </data>
+  <data name="fan.mail.pause.text" xml:space="preserve">
+    <value>Ou pa ka ekri, reyaji ni vote nan kominote a jiska {0}. Ou ka toujou konekte epi sèvi ak rès sit la.</value>
+    <comment>You can't post, react or vote in the community until {0}. You can still sign in and use the rest of the site.</comment>
+  </data>
+  <data name="fan.mail.suspend.subject" xml:space="preserve">
+    <value>Kont Kreyol Music ou sispann</value>
+    <comment>Your Kreyol Music account is suspended</comment>
+  </data>
+  <data name="fan.mail.suspend.text" xml:space="preserve">
+    <value>Ou pa ka konekte, ekri, reyaji ni vote ankò. Si ou panse se yon erè, ekri nou.</value>
+    <comment>You can't sign in, post, react or vote any more. If you think this is a mistake, write to us.</comment>
+  </data>
+  <data name="fan.mail.restore.subject" xml:space="preserve">
+    <value>Ou ka ekri sou Kreyol Music ankò</value>
+    <comment>You can post on Kreyol Music again</comment>
+  </data>
+  <data name="fan.mail.restore.text" xml:space="preserve">
+    <value>Ekip nou an pèmèt ou ekri ankò. Byenveni ankò nan kominote a.</value>
+    <comment>Our team has opened your account to posting again. Welcome back to the community.</comment>
+  </data>
+  <data name="legal.guidelines.title" xml:space="preserve">
+    <value>Règ kominote a</value>
+    <comment>Community guidelines</comment>
+  </data>
+  <data name="legal.guidelines.1.title" xml:space="preserve">
+    <value>Respekte lòt moun</value>
+    <comment>Be respectful</comment>
+  </data>
+  <data name="legal.guidelines.1.text" xml:space="preserve">
+    <value>Pale ak lòt fanatik yo jan ou vle yo pale avè w. Ou gen dwa pa dakò. Joure moun, menase moun ak pèsekite moun pa pèmèt.</value>
+    <comment>Talk to other fans the way you want them to talk to you. You can disagree. Insults, threats and harassment are not allowed.</comment>
+  </data>
+  <data name="legal.guidelines.2.title" xml:space="preserve">
+    <value>Pa gen rayisman</value>
+    <comment>No hate</comment>
+  </data>
+  <data name="legal.guidelines.2.text" xml:space="preserve">
+    <value>Pa atake pèsonn poutèt orijin li, koulè po li, relijyon li, sèks li, oryantasyon seksyèl li, yon andikap oswa lang li pale.</value>
+    <comment>Don't attack anyone for their origin, skin color, religion, gender, sexual orientation, disability or the language they speak.</comment>
+  </data>
+  <data name="legal.guidelines.3.title" xml:space="preserve">
+    <value>Pa gen spam</value>
+    <comment>No spam</comment>
+  </data>
+  <data name="legal.guidelines.3.text" xml:space="preserve">
+    <value>Pa ekri menm bagay la plizyè fwa, pa mete piblisite ni lyen ki twonpe moun. Si ou gen yon biznis, mete l nan anyè biznis nou an.</value>
+    <comment>Don't post the same thing again and again, advertising, or misleading links. If you have a business, list it in our business directory.</comment>
+  </data>
+  <data name="legal.guidelines.4.title" xml:space="preserve">
+    <value>Pwoteje vi prive moun</value>
+    <comment>Protect people's privacy</comment>
+  </data>
+  <data name="legal.guidelines.4.text" xml:space="preserve">
+    <value>Pa pataje nimewo telefòn, adrès, mesaj prive oswa foto yon moun san pèmisyon li. Pa fè tankou ou se yon lòt moun.</value>
+    <comment>Don't share someone's phone number, address, private messages or photos without their permission. Don't pretend to be someone else.</comment>
+  </data>
+  <data name="legal.guidelines.5.title" xml:space="preserve">
+    <value>Respekte lalwa epi panse ak tout moun</value>
+    <comment>Keep it legal and fit for everyone</comment>
+  </data>
+  <data name="legal.guidelines.5.text" xml:space="preserve">
+    <value>Pa gen kontni seksyèl ni anyen ki ilegal. Pa mete mizik, videyo oswa foto ou pa gen dwa pataje. Yon lyen ki mennen sou paj atis la toujou byenveni.</value>
+    <comment>No sexual content and nothing illegal. Don't post music, videos or photos that you don't have the right to share. A link to the artist's own page is always welcome.</comment>
+  </data>
+  <data name="legal.guidelines.6.title" xml:space="preserve">
+    <value>Sa k ap pase si ou pa respekte yon règ</value>
+    <comment>What happens if you break a rule</comment>
+  </data>
+  <data name="legal.guidelines.6.text" xml:space="preserve">
+    <value>Yon moderatè li chak piblikasyon anvan li parèt. Nou ka refize l oswa retire l. Nou ka avèti w tou, anpeche w ekri pandan yon tan, oswa sispann kont ou. Lè sa rive, n ap voye rezon an ba ou pa imèl. Si ou panse nou fè yon erè, ekri nou.</value>
+    <comment>A moderator reads every post before it appears. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</comment>
+  </data>
 </root>

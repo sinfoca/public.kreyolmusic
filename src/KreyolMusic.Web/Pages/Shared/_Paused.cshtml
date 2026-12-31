@@ -1,0 +1,4 @@
+@model (DateTimeOffset Until, string Lang)
+@* Shown instead of the posting forms while an admin's pause lasts. *@
+<p class="error">@UiText.Get(Model.Lang, "social.paused") <time datetime="@Model.Until.ToString("O")" data-local>@Model.Until.ToString("d MMM yyyy, HH:mm", System.Globalization.CultureInfo.GetCultureInfo(Model.Lang)) UTC</time>
+    · <a href="@SiteUrls.CommunityGuidelines(Model.Lang)">@UiText.Get(Model.Lang, "legal.guidelines.title")</a></p>

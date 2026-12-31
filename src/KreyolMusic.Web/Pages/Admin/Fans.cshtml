@@ -1,0 +1,37 @@
+@page "/admin/fans"
+@model KreyolMusic.Web.Pages.Admin.FansModel
+@{ string? Current(string? show) => Model.Show == show ? "page" : null; }
+<h1>Fans</h1>
+<p class="hint">Open a fan to read their posts, warn them, pause their posting, or suspend their account.</p>
+<form method="get" action="/admin/fans" class="admin-filters" role="search">
+    @if (Model.Show is not null) { <input type="hidden" name="show" value="@Model.Show" /> }
+    <label class="wide">Fan's name or email
+        <input type="search" name="q" value="@Model.Query" maxlength="100" /></label>
+    <div class="actions"><button type="submit">Search</button>
+        @if (Model.Query is not null) { <a href="/admin/fans@(Model.Show is null ? "" : "?show=" + Model.Show)">Clear</a> }</div>
+</form>
+<nav class="admin-tabs" aria-label="Which fans">
+    <a href="@Model.Url(null)" aria-current="@Current(null)">All</a>
+    <a href="@Model.Url("limited")" aria-current="@Current("limited")">Paused or suspended</a>
+    <a href="@Model.Url("warned")" aria-current="@Current("warned")">With a history</a>
+</nav>
+@if (Model.Fans.Count == 0) { <p class="admin-empty">No fans here.</p> }
+<ul class="admin-items" aria-label="Fans">
+    @foreach (var f in Model.Fans)
+    {
+        <li class="admin-item moderator">
+            <div>
+                <p class="title"><a href="/admin/fans/@f.MemberId"><strong>@f.Name</strong></a> &lt;@f.Email&gt; <partial name="_FanState" model="f" /></p>
+                <p class="meta">Joined @f.CreatedAt.ToString("d MMM yyyy") · @f.Posts @(f.Posts == 1 ? "post" : "posts")@(f.Refused > 0 ? $", {f.Refused} refused" : "")@(f.Warnings > 0 ? $" · {f.Warnings} {(f.Warnings == 1 ? "warning" : "warnings")}" : "")</p>
+            </div>
+        </li>
+    }
+</ul>
+@if (Model.PageNumber > 1 || Model.HasMore)
+{
+    <nav class="admin-pager" aria-label="Pages">
+        @if (Model.PageNumber > 1) { <a href="@Model.Url(Model.Show, Model.PageNumber - 1)">← Previous</a> }
+        <span>Page @Model.PageNumber</span>
+        @if (Model.HasMore) { <a href="@Model.Url(Model.Show, Model.PageNumber + 1)">Next →</a> }
+    </nav>
+}
