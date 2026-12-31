@@ -1,0 +1,10 @@
+@* The badge and the grade of a business in one line. Fewer than three reviews: how many, without a grade. *@
+@model (KreyolMusic.Core.Market.TrustCard Card, string Lang, bool SayNotVerified)
+@{ var (c, lang, say) = Model; }
+<span class="trust-line">
+    @if (c.HasNotice) { <span class="trust-tag warn">@TrustIcons.Line("warn", 15) @UiText.Get(lang, "trust.noticeTitle")</span> }
+    @if (c.Verified) { <span class="verified">@TrustIcons.Shield(19)@UiText.Get(lang, "trust.verified")</span> }
+    else if (say) { <span class="not-verified">@UiText.Get(lang, "trust.notVerified")</span> }
+    @if (c.Grade is { } g) { <span class="rate">@TrustIcons.Star(true, 17) <strong>@TrustText.Grade(g, lang)</strong> (@TrustText.Count(c.Reviews, lang))</span> }
+    else if (c.Reviews > 0) { <span class="not-verified">@UiText.Format(lang, "trust.new", TrustText.Count(c.Reviews, lang))</span> }
+</span>

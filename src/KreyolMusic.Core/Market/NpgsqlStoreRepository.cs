@@ -7,16 +7,16 @@ using static KreyolMusic.Core.Data.DbFunction;
 namespace KreyolMusic.Core.Market;
 
 /// <summary>IStoreRepository over the fans.fn_public_market_* functions (database/fans/004_market.sql, 006_business.sql,
-/// 021_ways_to_buy.sql).</summary>
+/// 021_ways_to_buy.sql, 038_business_trust.sql).</summary>
 public sealed class NpgsqlStoreRepository(NpgsqlDataSource db) : IStoreRepository
 {
     public async Task<StorePage> SearchAsync(BusinessQuery q, DateTimeOffset now, CancellationToken ct = default)
     {
-        await using var cmd = Call(db, "fans.fn_public_market_business_search_way", P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
+        await using var cmd = Call(db, "fans.fn_public_trust_search", P("p_site_id", NpgsqlDbType.Integer, q.SiteId),
             P("p_category_id", NpgsqlDbType.Integer, q.CategoryId), P("p_subcategory_id", NpgsqlDbType.Integer, q.SubcategoryId),
             P("p_country_code", NpgsqlDbType.Text, q.CountryCode), P("p_city", NpgsqlDbType.Text, q.City),
             P("p_way", NpgsqlDbType.Text, q.Way), P("p_pattern", NewsTaxonomy.LikePattern(q.Search)),
-            P("p_now", now), P("p_limit", q.Limit), P("p_offset", q.Offset));
+            P("p_verified", q.Verified), P("p_rated", q.BestRated), P("p_now", now), P("p_limit", q.Limit), P("p_offset", q.Offset));
         var (items, total) = await CardsAsync(cmd, ct);
         return new StorePage(items, total);
     }

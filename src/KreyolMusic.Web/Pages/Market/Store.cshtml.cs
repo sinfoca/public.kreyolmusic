@@ -9,7 +9,7 @@ namespace KreyolMusic.Web.Pages.Market;
 /// <summary>/{lang}/marketplace/{id}/{slug}, or /{siteId}/{lang}/businesses/{id}/{slug} from a culture's directory: one business, with its ways to buy. The public sees it only while it is listed;
 /// its owner and admins always can (with a note saying why it isn't public).</summary>
 public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog, SiteRegistry sites, CurrentFan current,
-    TimeProvider time, KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
+    TimeProvider time, KreyolMusic.Core.Credits.ICreditStore credits, ITrustStore trust) : SitePageModel
 {
     public BusinessCategory? Category { get; private set; }
     public BusinessSubcategory? Subcategory { get; private set; }
@@ -23,6 +23,14 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
     public IReadOnlyList<string> More { get; private set; } = [];
     public IReadOnlyList<StorePhoto> Photos { get; private set; } = [];
     public Store Store { get; private set; } = null!;
+    /// <summary>The badge, the grade and the team's notice.</summary>
+    public TrustDetail Trust { get; private set; } = TrustDetail.None;
+    public TrustCard Card => new(Store.StoreId, Trust.Verified, Trust.Reviews, Trust.Average, Trust.HasNotice);
+    public IReadOnlyList<StoreReview> Reviews { get; private set; } = [];
+    public bool IsOwner { get; private set; }
+    /// <summary>The main button is quiet while the team looks into a problem.</summary>
+    public string MainStyle => Trust.HasNotice ? "secondary" : "accent";
+    public const int FirstReviews = 4, MaxReviews = 200;
     /// <summary>The company that lists it, when the owner has a business account.</summary>
     public string? Company { get; private set; }
     public Site? Culture { get; private set; }
@@ -60,6 +68,10 @@ public sealed class StoreModel(IStoreRepository stores, BusinessCatalog catalog,
             store = store with { Ways = store.Ways.Except(hidden).ToArray(), VideoUrl = shown.Media ? store.VideoUrl : null };
         }
         Store = store;
+        IsOwner = User.MemberId() == store.MemberId;
+        Trust = await trust.DetailAsync(id, time.GetUtcNow(), ct);
+        if (Trust.Reviews > 0)
+            Reviews = await trust.ReviewsAsync(id, Request.Query["reviews"] == "all" ? MaxReviews : FirstReviews, 0, ct);
         Culture = store.SiteId > 0 ? await sites.FindAsync(store.SiteId, ct) : null;
         Category = (await catalog.AllAsync(ct)).FirstOrDefault(c => c.CategoryId == store.CategoryId);
         Subcategory = Category?.Subcategories.FirstOrDefault(x => x.SubcategoryId == store.SubcategoryId);

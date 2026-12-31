@@ -17,7 +17,7 @@ public sealed class HomeModel(IEventRepository events, IMusicRepository music,
     IStoreRepository stores, ISocialStore social, SiteRegistry sites, TimeProvider time, ITranslationStore translations,
     IPlaylistStore playlists, IHeroRepository hero, IContestStore contests, IFollowRepository follows, IAlertStore alerts,
     IEventGoingStore going, SongCatalog catalog, HomeStories homeStories, QuizDay quizDay,
-    KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
+    KreyolMusic.Core.Credits.ICreditStore credits, ITrustStore trust) : SitePageModel
 {
     public const int StoryCount = 8;
     public const int EventCount = 4;
@@ -95,7 +95,10 @@ public sealed class HomeModel(IEventRepository events, IMusicRepository music,
         var banners = new List<Store>();
         foreach (var id in await credits.PromotedAsync(KreyolMusic.Core.Credits.CreditService.Home, now, ct))
             if (await stores.GetAsync(id, now, ct) is { IsListed: true } s) banners.Add(s);
-        Banners = banners;
+        // Nothing is promoted here while the team looks into a problem with it.
+        var cards = await trust.CardsAsync(Businesses.Select(b => b.StoreId).Concat(banners.Select(b => b.StoreId)).Distinct().ToArray(), now, ct);
+        Banners = banners.Where(b => cards.GetValueOrDefault(b.StoreId) is not { HasNotice: true }).ToList();
+        Businesses = Businesses.Where(b => cards.GetValueOrDefault(b.StoreId) is not { HasNotice: true }).ToList();
 
         var meta = new PageMeta
         {

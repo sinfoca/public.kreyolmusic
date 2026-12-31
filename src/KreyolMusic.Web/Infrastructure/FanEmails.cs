@@ -21,7 +21,8 @@ public sealed class EmailLinks(IConfiguration config, StorageOptions storage)
 /// Nothing is sent until an owner switches emails on at /admin/emails.</summary>
 public sealed class FanEmails(IAlertStore store, IEventRepository events, IContentRepository content, ISocialStore social,
     ITranslationStore translations, SiteRegistry sites, IEmailSender email, EmailLinks links, StorageOptions storage, TimeProvider time, ILogger<FanEmails> log,
-    KreyolMusic.Core.Credits.ICreditStore credits, KreyolMusic.Core.Market.IStoreRepository stores)
+    KreyolMusic.Core.Credits.ICreditStore credits, KreyolMusic.Core.Market.IStoreRepository stores,
+    KreyolMusic.Core.Market.ITrustStore trust)
 {
     private const int MaxFailures = 5;
     private const int AlertItems = 5;
@@ -146,7 +147,7 @@ public sealed class FanEmails(IAlertStore store, IEventRepository events, IConte
         // Businesses that paid for a mention, always marked as sponsored.
         var sponsors = new List<Line>();
         foreach (var id in await credits.PromotedAsync(KreyolMusic.Core.Credits.CreditService.Newsletter, now, ct))
-            if (await stores.GetAsync(id, now, ct) is { IsListed: true } s)
+            if (await stores.GetAsync(id, now, ct) is { IsListed: true } s && !(await trust.DetailAsync(id, now, ct)).HasNotice)
                 sponsors.Add(new(s.Name, s.Tagline, Url(SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))), null));
         if (sponsors.Count > 0) sections.Add(new(UiText.Get(lang, "credits.sponsored"), sponsors));
 

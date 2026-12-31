@@ -1,0 +1,62 @@
+@page "/{lang:lang}/marketplace/{id:long}/review/new"
+@model KreyolMusic.Web.Pages.Market.ReviewModel
+@using KreyolMusic.Core.Market
+@{ var lang = Model.Lang; }
+<section class="auth store-form trust-form">
+    <p class="crumbs"><a href="@Model.StoreUrl">@Model.Store.Name</a></p>
+    @if (Model.Sent)
+    {
+        <div class="trust-done">
+            @TrustIcons.Shield(52)
+            <h1 class="page-title">@Model.T("trust.thanks")</h1>
+            <p>@Model.T(Model.Mine!.Status == ReviewStatus.Shown ? "trust.receiptSent" : "trust.thanksText")</p>
+            <a class="button" href="@Model.StoreUrl">@Model.T("trust.backTo", Model.Store.Name)</a>
+        </div>
+    }
+    else if (Model.IsOwner)
+    {
+        <h1 class="page-title">@Model.T("trust.write")</h1>
+        <p class="notice">@Model.T("trust.ownStore")</p>
+    }
+    else
+    {
+        <h1 class="page-title">@Model.T(Model.Mine is null ? "trust.write" : "trust.edit")</h1>
+        @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+        @if (Model.Mine is { } mine)
+        {
+            <p class="notice" role="status">@Model.T("trust.mine." + mine.Status)@(mine.DecisionReason is { } why ? " " + Model.T("trust.rule." + why) + "." : "")@(mine.DisputeState == "asked" ? " " + Model.T("trust.proofAsked") : "")</p>
+        }
+        <form method="post" enctype="multipart/form-data">
+            <fieldset class="star-pick">
+                <legend>@Model.T("trust.grade")</legend>
+                @for (var n = 1; n <= 5; n++)
+                {
+                    <label><input type="radio" name="Stars" value="@n" checked="@(Model.Stars == n)" required />@TrustIcons.Star(true, 38)<span class="word">@Model.T("trust.word" + n)</span></label>
+                }
+            </fieldset>
+            <label for="r-bought">@Model.T("trust.bought")</label>
+            <input id="r-bought" type="text" name="Bought" value="@Model.Bought" maxlength="@TrustRules.MaxBought" required />
+            <label for="r-month">@Model.T("trust.when")</label>
+            <select id="r-month" name="Month">
+                @foreach (var m in Model.Months)
+                {
+                    var v = m.ToString("yyyy-MM");
+                    <option value="@v" selected="@(Model.Month == v)">@TrustText.Month(m, lang)</option>
+                }
+            </select>
+            <label for="r-body">@Model.T("trust.note")</label>
+            <p class="hint">@Model.T("trust.noteHint")</p>
+            <textarea id="r-body" name="Body" rows="6" maxlength="@TrustRules.MaxReview" required>@Model.Body</textarea>
+            <label for="r-receipt">@Model.T("trust.receipt")</label>
+            <p class="hint">@Model.T("trust.receiptHint")</p>
+            <input id="r-receipt" type="file" name="Receipt" accept="@TrustUploads.Images" />
+            <label class="check"><input type="checkbox" name="Honest" value="true" required /> <span>@Model.T("trust.honest")</span></label>
+            <button type="submit">@Model.T("trust.send")</button>
+            <p class="hint">@Model.T("trust.readAll")</p>
+        </form>
+        @if (Model.Mine is not null)
+        {
+            <form method="post" asp-page-handler="Delete" asp-antiforgery="true"><button type="submit" class="secondary">@Model.T("trust.deleteMine")</button></form>
+        }
+    }
+</section>

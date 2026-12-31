@@ -1,0 +1,11 @@
+@model (string Tab, KreyolMusic.Core.Market.TrustCounts Counts)
+@{ (string Id, string Url, string Name, int Count)[] tabs = [("listings", "/admin/business", "Listings", 0),
+    ("badges", "/admin/business/badges", "Badge requests", Model.Counts.Requests + Model.Counts.Paused),
+    ("reports", "/admin/business/reports", "Reports", Model.Counts.Reports),
+    ("reviews", "/admin/business/reviews", "Reviews", Model.Counts.Reviews + Model.Counts.Disputes)]; }
+<nav class="admin-tabs" aria-label="Business">
+    @foreach (var t in tabs)
+    {
+        <a href="@t.Url" aria-current="@(t.Id == Model.Tab ? "page" : null)">@t.Name@if (t.Count > 0) { <span>@t.Count</span> }</a>
+    }
+</nav>

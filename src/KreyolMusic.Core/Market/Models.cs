@@ -34,7 +34,13 @@ public sealed record StorePage(IReadOnlyList<StoreCard> Items, long Total);
 /// <summary>What a visitor searched the directory for. Every part is optional.</summary>
 public sealed record BusinessQuery(int? SiteId = null, int? CategoryId = null, int? SubcategoryId = null,
     string? CountryCode = null, string? Search = null, int Limit = 48, int Offset = 0, string? City = null,
-    string? Way = null);
+    string? Way = null)
+{
+    /// <summary>Only businesses with the badge.</summary>
+    public bool Verified { get; init; }
+    /// <summary>The best rated first, instead of the newest.</summary>
+    public bool BestRated { get; init; }
+}
 
 /// <summary>A city with listed businesses, for the directory's City menu.</summary>
 public sealed record BusinessCity(string Name, long Count);

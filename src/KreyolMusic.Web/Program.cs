@@ -70,6 +70,9 @@ builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();
 builder.Services.AddSingleton<IContributorRepository, NpgsqlContributorRepository>();
 builder.Services.AddSingleton<ICultureRepository, NpgsqlCultureRepository>();
 builder.Services.AddSingleton<IStoreRepository, NpgsqlStoreRepository>();
+builder.Services.AddSingleton<ITrustStore, NpgsqlTrustStore>();
+builder.Services.AddScoped<TrustEmails>();
+builder.Services.AddScoped<TrustDesk>();
 builder.Services.AddSingleton<BusinessCatalog>();
 builder.Services.AddSingleton<KreyolMusic.Core.Follow.IFollowRepository, KreyolMusic.Core.Follow.NpgsqlFollowRepository>();
 builder.Services.AddSingleton<KreyolMusic.Core.Playlists.IPlaylistStore, KreyolMusic.Core.Playlists.NpgsqlPlaylistStore>();
@@ -533,6 +536,15 @@ app.MapGet("/market/photo/{id:long}", async (long id, IStoreRepository stores, C
     ctx.Response.Headers.CacheControl = "private, max-age=3600";
     return Results.Bytes(photo.Bytes, photo.ContentType, lastModified: photo.UpdatedAt);
 });
+// The papers and photos members send about a business: only for admins with the Business section, never kept by the browser.
+app.MapGet("/admin/business/files/{id:guid}", async (Guid id, CurrentAdmin current, ITrustStore trust, HttpContext ctx, CancellationToken ct) =>
+{
+    ctx.Response.Headers.CacheControl = "no-store";
+    ctx.Response.Headers["X-Robots-Tag"] = "noindex";
+    if (await current.GetAsync(ct) is not { } admin || await trust.FileAsync(admin.UserId, id, ct) is not { } file) return Results.NotFound();
+    // A PDF is saved to the admin's computer, not opened on the site.
+    return Results.File(file.Content, file.FileType, file.FileType == "application/pdf" ? "document.pdf" : null);
+}).RequireAuthorization(AdminAuth.Policy);
 // A fan's avatar (comments, threads, account): their photo, or a coloured circle with their initial.
 app.MapGet("/fans/avatar/{id:guid}", async (Guid id, IFanStore fans, HttpContext ctx, CancellationToken ct) =>
 {

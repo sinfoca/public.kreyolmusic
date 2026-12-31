@@ -1,0 +1,42 @@
+@* The reviews of a business, under its page. *@
+@model KreyolMusic.Web.Pages.Market.StoreModel
+@{
+    var t = Model.Trust;
+    var lang = Model.Lang;
+    var id = Model.Store.StoreId;
+    var own = SiteUrls.Store(lang, id, Slug.From(Model.Store.Name, "store"));
+}
+<section id="reviews" class="store-reviews" aria-labelledby="reviews-title">
+    <div class="reviews-head">
+        <h2 id="reviews-title">@Model.T("trust.reviewsTitle")</h2>
+        @if (Model.IsOwner) { <a class="button secondary" href="@SiteUrls.StoreReviews(lang, id)">@Model.T("trust.yourReviews")</a> }
+        else if (Model.Store.IsListed) { <a class="button" rel="nofollow" href="@SiteUrls.StoreReviewNew(lang, id)">@Model.T("trust.write")</a> }
+    </div>
+    <div class="reviews-top">
+        @if (t.Grade is { } g)
+        {
+            <p class="big-grade"><strong>@TrustText.Grade(g, lang)</strong><span>@TrustIcons.Stars((int)Math.Round(g, MidpointRounding.AwayFromZero), lang, 20)<span>@TrustText.Count(t.Reviews, lang)</span></span></p>
+            <ul class="star-bars">
+                @for (var n = 5; n >= 1; n--)
+                {
+                    <li><span>@Model.T(n == 1 ? "trust.star1" : "trust.stars", n)</span> <progress max="@t.Reviews" value="@t.StarCounts[n - 1]" aria-hidden="true"></progress> <span>@t.StarCounts[n - 1]</span></li>
+                }
+            </ul>
+        }
+        else if (t.Reviews == 0) { <p>@Model.T("trust.none")</p> }
+        <p class="hint">@Model.T("trust.about")</p>
+    </div>
+    <ul class="review-list">
+        @foreach (var r in Model.Reviews)
+        {
+            <li class="review" id="review-@r.ReviewId">
+                <partial name="_Review" model="(r, lang, Model.Store.Name)" />
+                @if (!Model.IsOwner && Model.Store.IsListed) { <a class="report-review" rel="nofollow" href="@SiteUrls.StoreReport(lang, id, r.ReviewId)">@Model.T("trust.reportReview")</a> }
+            </li>
+        }
+    </ul>
+    @if (Model.Reviews.Count < Math.Min(t.Reviews, KreyolMusic.Web.Pages.Market.StoreModel.MaxReviews))
+    {
+        <p class="see-all"><a class="button secondary" rel="nofollow" href="@(own)?reviews=all#reviews">@Model.T("trust.seeAll", t.Reviews)</a></p>
+    }
+</section>

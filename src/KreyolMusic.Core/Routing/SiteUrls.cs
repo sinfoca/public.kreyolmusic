@@ -163,13 +163,16 @@ public static class SiteUrls
     /// <summary>The directory for one category or subcategory: /{lang}/marketplace/{category}[/{subcategory}]
     /// (/{siteId}/{lang}/businesses/… inside a culture), with optional country, city, way to buy and words (?country=, ?city=, ?way=, ?q=).</summary>
     public static string MarketCategory(string lang, string? category, string? subcategory = null, int? siteId = null,
-        string? country = null, string? search = null, string? city = null, string? way = null)
+        string? country = null, string? search = null, string? city = null, string? way = null,
+        bool verified = false, bool bestRated = false)
     {
         var path = Marketplace(lang, siteId) + (category is null ? "" : $"/{category}" + (subcategory is null ? "" : $"/{subcategory}"));
         var q = new List<string>();
         if (!string.IsNullOrEmpty(country)) q.Add($"country={country}");
         if (!string.IsNullOrEmpty(country) && !string.IsNullOrWhiteSpace(city)) q.Add($"city={Uri.EscapeDataString(city.Trim())}");
         if (!string.IsNullOrEmpty(way)) q.Add($"way={way}");
+        if (verified) q.Add("verified=true");
+        if (bestRated) q.Add("sort=rated");
         if (!string.IsNullOrWhiteSpace(search)) q.Add($"q={Uri.EscapeDataString(search.Trim())}");
         return q.Count == 0 ? path : path + "?" + string.Join("&", q);
     }
@@ -179,6 +182,15 @@ public static class SiteUrls
     public static string BusinessGo(string lang, long storeId, string field) => $"/{lang}/marketplace/{storeId}/go/{field}";
     /// <summary>A business page: /{lang}/marketplace/{id}/{slug}, or /{siteId}/{lang}/businesses/{id}/{slug} inside a culture.</summary>
     public static string Store(string lang, long storeId, string slug, int? siteId = null) => $"{Marketplace(lang, siteId)}/{storeId}/{slug}";
+
+    /// <summary>Where a member grades a business, and where they tell the team about a problem with it (or with one of its reviews).
+    /// Two segments, so that they can never be a business's own name.</summary>
+    public static string StoreReviewNew(string lang, long storeId) => $"/{lang}/marketplace/{storeId}/review/new";
+    public static string StoreReport(string lang, long storeId, long? reviewId = null) =>
+        $"/{lang}/marketplace/{storeId}/report/new" + (reviewId is { } r ? $"?review={r}" : "");
+    /// <summary>The owner's pages: ask for the badge, and answer reviews.</summary>
+    public static string StoreVerify(string lang, long storeId) => $"/{lang}/account/stores/{storeId}/verify";
+    public static string StoreReviews(string lang, long storeId) => $"/{lang}/account/stores/{storeId}/reviews";
 
     /// <summary>Counts the visit, then sends the shopper on to the store's own shop.</summary>
     public static string StoreVisit(string lang, long storeId) => $"/{lang}/marketplace/{storeId}/visit";

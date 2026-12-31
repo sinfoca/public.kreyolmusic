@@ -1,0 +1,35 @@
+@* What Kreyol Music checked about a business, its grade, and how to report a problem. *@
+@model KreyolMusic.Web.Pages.Market.StoreModel
+@{
+    var t = Model.Trust;
+    var lang = Model.Lang;
+}
+<div class="trust-card@(t.Verified ? " is-verified" : "")">
+    @if (t.Verified)
+    {
+        <div class="trust-title">@TrustIcons.Shield(40)<div><h2>@Model.T("trust.verifiedBy")</h2><p>@Model.T("trust.checkedOn", TrustText.Day(t.VerifiedAt!.Value, lang))</p></div></div>
+        <ul class="ticks">@foreach (var c in t.Checks) { <li>@TrustIcons.Line("check") <span>@Model.T("trust.check." + c)</span></li> }</ul>
+        <p class="hint">@Model.T("trust.meaning")</p>
+    }
+    else
+    {
+        <h2>@Model.T("trust.notVerified")</h2>
+        <p>@Model.T(t.PausedAt is null ? "trust.notVerifiedText" : "trust.rechecking")</p>
+    }
+    <hr />
+    @if (t.Grade is { } g) { <p class="rate big">@TrustIcons.Star(true, 26) <strong>@TrustText.Grade(g, lang)</strong> <a href="#reviews">@TrustText.Count(t.Reviews, lang)</a></p> }
+    else { <p>@(t.Reviews == 0 ? Model.T("trust.none") : Model.T("trust.new", TrustText.Count(t.Reviews, lang)))</p> }
+    <p class="hint">@Model.T("trust.since", TrustText.Month(Model.Store.ApprovedAt ?? Model.Store.CreatedAt, lang))</p>
+    @if (!t.Verified)
+    {
+        <hr />
+        <h3>@Model.T("trust.before")</h3>
+        <ul class="ticks">@for (var i = 1; i <= 3; i++) { <li>@TrustIcons.Line("check") <span>@Model.T("trust.before" + i)</span></li> }</ul>
+    }
+    @if (Model.Store.IsListed)
+    {
+        <hr />
+        @if (Model.IsOwner) { <a href="@SiteUrls.StoreVerify(lang, Model.Store.StoreId)">@Model.T("trust.getVerified")</a> }
+        else { <a class="report-link" rel="nofollow" href="@SiteUrls.StoreReport(lang, Model.Store.StoreId)">@TrustIcons.Line("flag") @Model.T("trust.report")</a> }
+    }
+</div>

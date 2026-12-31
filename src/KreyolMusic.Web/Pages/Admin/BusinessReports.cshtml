@@ -1,0 +1,59 @@
+@page "/admin/business/reports"
+@model KreyolMusic.Web.Pages.Admin.BusinessReportsModel
+@using KreyolMusic.Core.Market
+<h1>Business</h1>
+<partial name="_BusinessTabs" model="@("reports", Model.Counts)" />
+@if (Model.Problem is not null) { <p class="admin-error" role="alert">@Model.Problem</p> }
+<p class="hint">Only the team sees reports. The business never sees who sent them.</p>
+@if (Model.Cases.Count == 0) { <p class="admin-empty">No open report.</p> }
+<ul class="admin-items">
+    @foreach (var c in Model.Cases)
+    {
+        var reports = Model.Reports[c.StoreId].ToList();
+        <li class="admin-item trust-case" id="store-@c.StoreId">
+            <p class="title"><strong>@c.StoreName</strong> · @BusinessText.CategoryName(Model.Categories, "en", c.CategoryId, null)
+                <span class="state state-removed">@reports.Count open @(reports.Count == 1 ? "report" : "reports")</span>
+                @if (c.Status == StoreStatus.Suspended) { <span class="state state-offline">Suspended</span> }</p>
+            <p class="meta">@BusinessText.Where("en", c.City, c.CountryCode) · listed since @TrustText.Month(c.CreatedAt, "en") · @(c.Verified ? "verified" : "not verified") · @c.Owner.Name &lt;@c.Owner.Email&gt; · <a href="@SiteUrls.Store("en", c.StoreId, Slug.From(c.StoreName, "store"))">View the listing</a></p>
+            @if (c.NoticeAt is { } at)
+            {
+                <form method="post" action="/admin/business/reports?handler=act" asp-antiforgery="true" class="trust-noticed">
+                    <input type="hidden" name="id" value="@c.StoreId" />
+                    <p><strong>Visitors see a notice since @BusinessTabModel.Day(at).</strong> @(c.Notice ?? UiText.Get("en", "trust.noticeText"))</p>
+                    <button type="submit" name="act" value="unnotice" class="plain">Remove the notice</button>
+                </form>
+            }
+            @foreach (var r in reports)
+            {
+                <div class="trust-report">
+                    <p><strong>@UiText.Get("en", "trust.reason." + r.Reason)</strong> <span class="meta">@r.Reporter &lt;@r.ReporterEmail&gt; · @BusinessTabModel.Day(r.CreatedAt)</span></p>
+                    @if (r.ReviewBody is not null) { <p class="meta">The review: @r.ReviewStars/5 by @r.Reviewer, “@r.ReviewBody” <a href="/admin/business/reviews">Open Reviews</a></p> }
+                    <p class="text">@r.Details</p>
+                    @if (r.Files.Count > 0) { <p>@for (var i = 0; i < r.Files.Count; i++) { <a href="/admin/business/files/@r.Files[i]" target="_blank">Photo @(i + 1)</a> <text> </text> }</p> }
+                </div>
+            }
+            <form method="post" action="/admin/business/reports?handler=act" asp-antiforgery="true">
+                <input type="hidden" name="id" value="@c.StoreId" />
+                <input type="hidden" name="last" value="@(reports.Count == 0 ? 0 : reports.Max(r => r.ReportId))" />
+                <fieldset class="wide">
+                    <legend>What do you want to do?</legend>
+                    <label><input type="radio" name="act" value="ask" required /> <span><strong>Ask the owner</strong> They get your message by email. Nothing shows on the listing.</span></label>
+                    <label><input type="radio" name="act" value="notice" /> <span><strong>Put a notice on the listing</strong> Visitors see an orange warning until you remove it.</span></label>
+                    @if (c.Status != StoreStatus.Suspended) { <label><input type="radio" name="act" value="suspend" /> <span><strong>Suspend the listing</strong> It leaves the directory right away and the owner is told. You can put it back.</span></label> }
+                    @if (reports.Count > 0) { <label><input type="radio" name="act" value="close" /> <span><strong>Close the reports</strong> You found nothing wrong, or it is solved.</span></label> }
+                </fieldset>
+                <label class="wide">Your message to the owner, or the notice <textarea name="text" rows="3" maxlength="@TrustRules.MaxMessage" placeholder="Notice left empty: “@UiText.Get("en", "trust.noticeText")”"></textarea>
+                    <small>A notice left empty uses the standard text, which visitors read in their own language.</small></label>
+                <label class="wide check"><input type="checkbox" name="tell" value="true" checked /> Tell the owner about the notice and ask for their side</label>
+                <button type="submit">Do it</button>
+            </form>
+        </li>
+    }
+</ul>
+@if (Model.Events.Count > 0)
+{
+    <h2>What the team did</h2>
+    <ul class="admin-item trust-events">
+        @foreach (var e in Model.Events) { <li><time datetime="@e.CreatedAt.ToString("O")">@BusinessTabModel.Day(e.CreatedAt)</time> <span><strong>@e.StoreName</strong> @KreyolMusic.Web.Pages.Admin.BusinessReportsModel.EventText(e)</span></li> }
+    </ul>
+}

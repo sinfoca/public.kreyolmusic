@@ -8,10 +8,8 @@ namespace KreyolMusic.Web.Pages.Admin;
 
 /// <summary>/admin/business: approve new businesses, or suspend them.</summary>
 public sealed class BusinessModel(CurrentAdmin current, IStoreRepository stores, AdminService admins, SiteRegistry sites,
-    BusinessCatalog catalog, TimeProvider time) : AdminPageModel(current)
+    BusinessCatalog catalog, ITrustStore trust, TimeProvider time) : BusinessTabModel(current, trust, time)
 {
-    protected override string? RequiredSection => AdminSections.Business;
-
     [BindProperty(SupportsGet = true, Name = "status")] public string Status { get; set; } = StoreStatus.Pending;
     public IReadOnlyList<StoreModerationItem> Items { get; private set; } = [];
     public IReadOnlyList<BusinessCategory> Categories { get; private set; } = [];
@@ -19,7 +17,7 @@ public sealed class BusinessModel(CurrentAdmin current, IStoreRepository stores,
 
     public async Task OnGetAsync(CancellationToken ct)
     {
-        Title = "Business directory";
+        await LoadCountsAsync(ct);
         if (!StoreStatus.IsValid(Status)) Status = StoreStatus.Pending;
         Items = await stores.ListForModerationAsync(Status, time.GetUtcNow(), 500, ct);
         Sites = await sites.AllAsync(ct);

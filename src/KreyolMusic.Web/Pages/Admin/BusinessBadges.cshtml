@@ -1,0 +1,84 @@
+@page "/admin/business/badges"
+@model KreyolMusic.Web.Pages.Admin.BusinessBadgesModel
+@using KreyolMusic.Core.Market
+@{
+    string View(long id, string name) => SiteUrls.Store("en", id, Slug.From(name, "store"));
+    var paused = Model.Badges.Where(b => b.PausedAt is not null).ToList();
+    var active = Model.Badges.Where(b => b.PausedAt is null).ToList();
+}
+<h1>Business</h1>
+<partial name="_BusinessTabs" model="@("badges", Model.Counts)" />
+@if (Model.Problem is not null) { <p class="admin-error" role="alert">@Model.Problem</p> }
+<p class="hint">Tick what you checked. Customers see the ticks and the date, never the documents. We promise owners an answer within @KreyolMusic.Web.Pages.Market.VerifyModel.AnswerDays working days.</p>
+@if (Model.Requests.Count == 0) { <p class="admin-empty">No request is waiting.</p> }
+<ul class="admin-items">
+    @foreach (var q in Model.Requests)
+    {
+        bool Done(string c) => q.Done.Contains(c);
+        <li class="admin-item trust-request" id="request-@q.RequestId">
+            <p class="title"><strong>@q.StoreName</strong> · @BusinessText.CategoryName(Model.Categories, "en", q.CategoryId, q.SubcategoryId)
+                @if (q.Status == "asked") { <span class="state state-pending">Waiting for the owner</span> }
+                @if (q.BusinessKind == "video") { <span class="state state-offline">No papers: video call</span> }</p>
+            <p class="meta">@q.Owner.Name &lt;@q.Owner.Email&gt; · asked on @BusinessTabModel.Day(q.CreatedAt) · <a href="@View(q.StoreId, q.StoreName)">View the listing</a></p>
+            @if (q.Status == "asked") { <p class="text"><strong>You asked:</strong> @q.Message</p> }
+            <form method="post" action="/admin/business/badges?handler=decide" asp-antiforgery="true">
+                <input type="hidden" name="id" value="@q.RequestId" />
+                <input type="hidden" name="seen" value="@BusinessTabModel.Stamp(q.UpdatedAt)" />
+                <div class="trust-checks">
+                    <label><input type="checkbox" name="done" value="phone" checked="@Done("phone")" /> <span><strong>I called the phone number</strong>
+                        <small>@q.Phone@(q.BestTime is null ? "" : ", " + q.BestTime)@(q.StorePhone == q.Phone ? "" : q.StorePhone is null ? ". The listing shows no phone number." : $". The listing shows another number: {q.StorePhone}")</small></span></label>
+                    <div><label><input type="checkbox" name="done" value="place" checked="@Done("place")" /> <span><strong>@(q.PlaceKind == "address" ? "I confirmed the address" : "I confirmed the city")</strong>
+                        <small>@string.Join(", ", new[] { q.PlaceKind == "address" ? q.Address : null, BusinessText.Where("en", q.City, q.CountryCode) }.Where(x => !string.IsNullOrEmpty(x)))</small></span></label>
+                        @if (q.PlaceFile is { } f) { <a href="/admin/business/files/@f" target="_blank">See the photo</a> }</div>
+                    <div><label><input type="checkbox" name="done" value="business" checked="@Done("business")" /> <span><strong>@(q.BusinessKind switch { "registration" => "I saw the business registration", "id" => "I saw the owner's ID", _ => "I met the owner on a video call" })</strong>
+                        <small>@(q.BusinessKind == "video" ? "At the stall or workshop, showing the products" : "The name on it must match the listing")</small></span></label>
+                        @if (q.BusinessFile is { } b) { <a href="/admin/business/files/@b" target="_blank">See the document</a> }</div>
+                </div>
+                <label class="wide">Private note for the team <textarea name="note" rows="2" maxlength="@TrustRules.MaxMessage">@q.AdminNote</textarea></label>
+                <label class="wide">Message to the owner, if you ask for more or refuse <textarea name="message" rows="2" maxlength="@TrustRules.MaxMessage"></textarea></label>
+                <button type="submit" name="act" value="give" class="needs-all">Give the badge</button>
+                <button type="submit" name="act" value="save" class="plain">Save for later</button>
+                <button type="submit" name="act" value="ask" class="plain">Ask the owner for more</button>
+                <button type="submit" name="act" value="refuse" class="secondary">Refuse</button>
+            </form>
+            <p class="meta">You can give the badge once every line is ticked. The documents are deleted once you give or refuse it.</p>
+        </li>
+    }
+</ul>
+@if (paused.Count > 0)
+{
+    <h2>Badges hidden after a change (@paused.Count)</h2>
+    <ul class="admin-items">
+        @foreach (var b in paused)
+        {
+            <li class="admin-item">
+                <p class="title"><strong>@b.StoreName</strong> · new @string.Join(", ", b.PausedFields) on @BusinessTabModel.Day(b.PausedAt!.Value)</p>
+                <p class="meta">@string.Join(" · ", new[] { b.Phone, b.Whatsapp == b.Phone ? null : b.Whatsapp, b.Address, BusinessText.Where("en", b.City, b.CountryCode) }.Where(x => !string.IsNullOrEmpty(x))) · <a href="@View(b.StoreId, b.StoreName)">View the listing</a></p>
+                <form method="post" action="/admin/business/badges?handler=badge" asp-antiforgery="true">
+                    <input type="hidden" name="id" value="@b.StoreId" />
+                    <button type="submit" name="keep" value="true" class="plain">I checked it: show the badge</button>
+                    <button type="submit" name="keep" value="false" class="secondary">Remove the badge</button>
+                </form>
+            </li>
+        }
+    </ul>
+}
+@if (active.Count > 0)
+{
+    <h2>Verified businesses (@active.Count)</h2>
+    <ul class="admin-items">
+        @foreach (var b in active)
+        {
+            <li class="admin-item">
+                <p class="title"><strong>@b.StoreName</strong></p>
+                <p class="meta">Checked on @BusinessTabModel.Day(b.VerifiedAt) · good until @BusinessTabModel.Day(b.ExpiresAt) · <a href="@View(b.StoreId, b.StoreName)">View the listing</a></p>
+                <details><summary>Remove the badge</summary>
+                    <form method="post" action="/admin/business/badges?handler=badge" asp-antiforgery="true">
+                        <input type="hidden" name="id" value="@b.StoreId" />
+                        <button type="submit" name="keep" value="false" class="secondary">Remove the badge and tell the owner</button>
+                    </form>
+                </details>
+            </li>
+        }
+    </ul>
+}

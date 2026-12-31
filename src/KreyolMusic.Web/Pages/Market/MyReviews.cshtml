@@ -1,0 +1,83 @@
+@page "/{lang:lang}/account/stores/{id:long}/reviews"
+@model KreyolMusic.Web.Pages.Market.MyReviewsModel
+@using KreyolMusic.Core.Market
+@{
+    var lang = Model.Lang;
+    var t = Model.Trust;
+}
+<section class="trust-page store-form">
+    <p class="crumbs"><a href="@SiteUrls.MyStores(lang)">@Model.T("market.mine")</a> <span>@Model.Store.Name</span></p>
+    <h1 class="page-title">@Model.T("trust.yourReviews")</h1>
+    @if (Model.Flash is not null) { <p class="notice" role="status">@Model.Flash</p> }
+    @if (t.Reviews > 0)
+    {
+        <p class="trust-line">
+            <span class="rate">@TrustIcons.Star(true, 26) <strong>@TrustText.Grade(t.Average!.Value, lang)</strong> @TrustText.Count(t.Reviews, lang)</span>
+            @if (t.Unanswered > 0) { <span class="trust-tag warn">@Model.T("trust.unanswered", t.Unanswered)</span> }
+        </p>
+        @if (t.Reviews < TrustCard.MinForAverage) { <p class="hint">@Model.T("trust.fewHint", TrustCard.MinForAverage)</p> }
+    }
+    <div class="trust-cols">
+        <div>
+            @if (Model.Reviews.Count == 0) { <p class="empty">@Model.T("trust.noReviewsOwner")</p> }
+            <ul class="review-list">
+                @foreach (var r in Model.Reviews)
+                {
+                    <li class="review" id="review-@r.ReviewId">
+                        <partial name="_Review" model="(r, lang, Model.Store.Name)" />
+                        @if (r.DisputeState is "open" or "asked") { <p class="trust-tag warn">@Model.T("trust.checking")</p> }
+                        else if (r.DisputeState == "kept") { <p class="hint">@Model.T("trust.keptText")</p> }
+                        <details open="@(r.Reply is null && r.Stars <= 3 && r.DisputeState is null)">
+                            <summary>@Model.T(r.Reply is null ? "trust.reply" : "trust.editReply")</summary>
+                            <form method="post" action="@SiteUrls.StoreReviews(lang, Model.Store.StoreId)?handler=reply" asp-antiforgery="true">
+                                <input type="hidden" name="reviewId" value="@r.ReviewId" />
+                                <label for="reply-@r.ReviewId">@Model.T("trust.yourReply")</label>
+                                <p class="hint">@Model.T("trust.replyHint")</p>
+                                <textarea id="reply-@r.ReviewId" name="reply" rows="4" maxlength="@TrustRules.MaxReply">@r.Reply</textarea>
+                                <button type="submit">@Model.T("trust.sendReply")</button>
+                            </form>
+                        </details>
+                        @if (r.DisputeState is null)
+                        {
+                            <details>
+                                <summary>@Model.T("trust.dispute")</summary>
+                                <form method="post" action="@SiteUrls.StoreReviews(lang, Model.Store.StoreId)?handler=dispute" asp-antiforgery="true">
+                                    <input type="hidden" name="reviewId" value="@r.ReviewId" />
+                                    <fieldset class="pick">
+                                        <legend>@Model.T("trust.wrongWith")</legend>
+                                        @foreach (var rule in ReviewRule.All) { <label class="check"><input type="radio" name="reason" value="@rule" required /> <span>@Model.T("trust.rule." + rule)</span></label> }
+                                    </fieldset>
+                                    <label for="why-@r.ReviewId">@Model.T("trust.tellWhy")</label>
+                                    <textarea id="why-@r.ReviewId" name="why" rows="3" maxlength="@TrustRules.MaxMessage"></textarea>
+                                    <button type="submit">@Model.T("trust.askCheck")</button>
+                                    <p class="hint">@Model.T("trust.staysVisible")</p>
+                                </form>
+                            </details>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+        <aside>
+            @if (Model.Store.IsListed)
+            {
+                <div class="trust-card">
+                    <h2>@Model.T("trust.askCustomers")</h2>
+                    <p>@Model.T("trust.askCustomersText")</p>
+                    <p class="ask-link">@Model.AskLink</p>
+                    <p class="trust-line">
+                        <button type="button" class="share-copy secondary" data-url="@Model.AskLink" data-copied="@Model.T("share.copied")" hidden>@Model.T("share.copy")</button>
+                        <a class="button secondary" href="https://wa.me/?text=@Uri.EscapeDataString(Model.T("trust.askMessage", Model.Store.Name) + " " + Model.AskLink)" rel="noopener" target="_blank">WhatsApp ↗</a>
+                    </p>
+                </div>
+            }
+            <div class="trust-card">
+                <h2>@Model.T("trust.rules")</h2>
+                <ul class="ticks">
+                    @for (var i = 1; i <= 3; i++) { <li>@TrustIcons.Line("check") <span>@Model.T("trust.rules" + i)</span></li> }
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+@section Scripts { <script src="~/js/share.js" asp-append-version="true" defer></script> }

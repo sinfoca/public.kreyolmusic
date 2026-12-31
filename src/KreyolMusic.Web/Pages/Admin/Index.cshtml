@@ -49,6 +49,13 @@
         @if (Model.CanCommunity) { <li><a href="/admin/community" class="@Attn(Model.WaitingComments.Count)"><strong>@Model.WaitingComments.Count</strong><span>Comments waiting</span></a></li> }
         @if (Model.QuizDays is { } days) { <li><a href="/admin/quiz" class="@(days < QuizModel.LowDays ? "attention" : null)"><strong>@days</strong><span>Quiz days ready</span></a></li> }
         @if (Model.CanBusiness) { <li><a href="/admin/business" class="@Attn(Model.PendingBusinesses.Count)"><strong>@Model.PendingBusinesses.Count</strong><span>Businesses to approve</span></a></li> }
+        @if (Model.CanBusiness)
+        {
+            var trust = Model.Trust;
+            <li><a href="/admin/business/badges" class="@Attn(trust.Requests + trust.Paused)"><strong>@(trust.Requests + trust.Paused)</strong><span>Badges to check</span></a></li>
+            <li><a href="/admin/business/reports" class="@Attn(trust.Reports)"><strong>@trust.Reports</strong><span>Business reports</span></a></li>
+            <li><a href="/admin/business/reviews" class="@Attn(trust.Reviews + trust.Disputes)"><strong>@(trust.Reviews + trust.Disputes)</strong><span>Reviews to read</span></a></li>
+        }
     </ul>
     @if (Model.CanManageEvents && (Model.Health is not null || Model.UpcomingLoaded))
     {

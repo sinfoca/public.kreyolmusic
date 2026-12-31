@@ -9,9 +9,9 @@ namespace KreyolMusic.Web.Pages.Market;
 /// <summary>/{lang}/marketplace[/{category}[/{subcategory}]]: the business directory, and inside a culture
 /// /{siteId}/{lang}/businesses[/…] (that culture's businesses plus the all-cultures ones, under the culture's menu;
 /// the older ?culture= address redirects there). Optional filters: ?country=, ?q= (words in the name,
-/// description or city), ?city= (with a country), ?way= (a way to buy) and ?page=. The search form also sends ?category=, which is turned into the path.</summary>
+/// description or city), ?city= (with a country), ?way= (a way to buy), ?verified=, ?sort= and ?page=. The search form also sends ?category=, which is turned into the path.</summary>
 public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog, SiteRegistry sites, TimeProvider time,
-    KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
+    KreyolMusic.Core.Credits.ICreditStore credits, ITrustStore trust) : SitePageModel
 {
     public const int PageSize = 48;
 
@@ -32,6 +32,11 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
     public string? Search { get; private set; }
     /// <summary>?way=: only businesses with this way to buy (see <see cref="BusinessWay"/>).</summary>
     public string? Way { get; private set; }
+    /// <summary>?verified=true: only businesses with the badge. ?sort=rated: the best rated first.</summary>
+    public bool Verified { get; private set; }
+    public bool BestRated { get; private set; }
+    /// <summary>The badge and grade of each business in the list.</summary>
+    public IReadOnlyDictionary<long, TrustCard> Trust { get; private set; } = new Dictionary<long, TrustCard>();
     public int PageNumber { get; private set; } = 1;
     /// <summary>?view=map: the same filters shown as pins on a map.</summary>
     public bool MapView { get; private set; }
@@ -43,6 +48,8 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
         Categories = await catalog.AllAsync(ct);
         CreditsOn = await credits.IsEnabledAsync(ct);
         Way = BusinessWay.IsValid(Request.Query["way"]) ? Request.Query["way"].ToString() : null;
+        Verified = Request.Query["verified"] == "true";
+        BestRated = Request.Query["sort"] == "rated";
         if (siteId is > 0)
         {
             Culture = Sites.FirstOrDefault(s => s.SiteId == siteId);
@@ -53,10 +60,10 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
             // The older address (?culture=): the same list inside the culture, or the whole directory.
             var asked = int.TryParse(Request.Query["culture"], out var id) ? Sites.FirstOrDefault(s => s.SiteId == id) : null;
             var target = SiteUrls.MarketCategory(Lang, category, subcategory, asked?.SiteId,
-                StoreRules.CleanCountry(Request.Query["country"]), Request.Query["q"], Request.Query["city"], Way);
+                StoreRules.CleanCountry(Request.Query["country"]), Request.Query["q"], Request.Query["city"], Way, Verified, BestRated);
             if (Request.Query["category"].Count > 0)
                 target = SiteUrls.MarketCategory(Lang, Categories.FirstOrDefault(c => c.Slug == Request.Query["category"])?.Slug, null,
-                    asked?.SiteId, StoreRules.CleanCountry(Request.Query["country"]), Request.Query["q"], Request.Query["city"], Way);
+                    asked?.SiteId, StoreRules.CleanCountry(Request.Query["country"]), Request.Query["q"], Request.Query["city"], Way, Verified, BestRated);
             target = WithView(target, Request.Query["view"] == "map");
             return asked is null ? Redirect(target) : RedirectPermanent(target);
         }
@@ -75,7 +82,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
         if (Request.Query.ContainsKey("category"))
         {
             var picked = Categories.FirstOrDefault(c => c.Slug == Request.Query["category"]);
-            return Redirect(WithView(SiteUrls.MarketCategory(Lang, picked?.Slug, null, Culture?.SiteId, Country, Search, City, Way), MapView));
+            return Redirect(WithView(SiteUrls.MarketCategory(Lang, picked?.Slug, null, Culture?.SiteId, Country, Search, City, Way, Verified, BestRated), MapView));
         }
         if (category is not null)
         {
@@ -90,10 +97,15 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
         if (int.TryParse(Request.Query["page"], out var page) && page > 1) PageNumber = Math.Min(page, 1000);
 
         var query = new BusinessQuery(Culture?.SiteId, Category?.CategoryId, Subcategory?.SubcategoryId,
-            Country, Search, PageSize, (PageNumber - 1) * PageSize, City, Way);
+            Country, Search, PageSize, (PageNumber - 1) * PageSize, City, Way) { Verified = Verified, BestRated = BestRated };
         if (MapView)
         {
             Pins = await stores.MapAsync(query, time.GetUtcNow(), ct);
+            if (Verified)
+            {
+                var cards = await trust.CardsAsync(Pins.Select(p => p.StoreId).ToArray(), time.GetUtcNow(), ct);
+                Pins = Pins.Where(p => cards.GetValueOrDefault(p.StoreId) is { Verified: true }).ToList();
+            }
             Total = Pins.Count;
         }
         else
@@ -101,6 +113,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
             var result = await stores.SearchAsync(query, time.GetUtcNow(), ct);
             Items = result.Items;
             Total = result.Total;
+            Trust = await trust.CardsAsync(Items.Select(i => i.StoreId).ToArray(), time.GetUtcNow(), ct);
             if (Category is not null) Featured = await credits.PromotedAsync(KreyolMusic.Core.Credits.CreditService.Featured, time.GetUtcNow(), ct);
         }
 
@@ -110,7 +123,7 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
             Title = heading + " | Kreyol Music",
             Description = T("market.lead"),
             CanonicalPath = Url(PageNumber),
-            NoIndex = Search is not null || MapView,
+            NoIndex = Search is not null || MapView || Verified || BestRated,
         };
         AddLanguageAlternates(meta, l => SiteUrls.MarketCategory(l, Category?.Slug, Subcategory?.Slug, Culture?.SiteId, Country, null, City, Way));
         Meta = meta;
@@ -130,14 +143,14 @@ public sealed class IndexModel(IStoreRepository stores, BusinessCatalog catalog,
         var cat = category == "\0" ? Category?.Slug : category;
         var sub = subcategory == "\0" ? (category == "\0" ? Subcategory?.Slug : null) : subcategory;
         var url = SiteUrls.MarketCategory(Lang, cat, sub, siteId == -1 ? Culture?.SiteId : siteId,
-            country == "\0" ? Country : country, Search, country == "\0" ? City : null, way == "\0" ? Way : way);
+            country == "\0" ? Country : country, Search, country == "\0" ? City : null, way == "\0" ? Way : way, Verified, BestRated);
         url = page > 1 && !MapView ? url + (url.Contains('?') ? "&" : "?") + $"page={page}" : url;
         return WithView(url, MapView);
     }
 
     /// <summary>This list's address as a list or as a map.</summary>
     public string ViewUrl(bool map) => WithView(SiteUrls.MarketCategory(Lang, Category?.Slug, Subcategory?.Slug,
-        Culture?.SiteId, Country, Search, City, Way), map);
+        Culture?.SiteId, Country, Search, City, Way, Verified, BestRated), map);
 
     private static string WithView(string url, bool map) => map ? url + (url.Contains('?') ? "&" : "?") + "view=map" : url;
 
