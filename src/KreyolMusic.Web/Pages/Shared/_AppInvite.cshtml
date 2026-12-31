@@ -1,0 +1,26 @@
+@* The invitation to the radio app. On a wide screen: both stores and a QR code to scan with the phone. On a phone: one
+   button that opens the right store (/app). InRadio: inside the radio page's hero, under the player. *@
+@model (string Lang, bool InRadio)
+@inject RadioOptions Radio
+@{
+    string T(string key) => UiText.Get(Model.Lang, key);
+}
+@if (Radio.AppleAppUrl is not null && Radio.GooglePlayUrl is not null)
+{
+    <div class="app-invite @(Model.InRadio ? "in-radio" : null)">
+        <span class="app-tile" aria-hidden="true"><partial name="_LogoMark" /></span>
+        <div class="app-text">
+            @if (Model.InRadio) { <h2>@T("bridge.radio.title")</h2> } else { <h3>@T("bridge.app.title")</h3> }
+            <p>@T(Model.InRadio ? "bridge.radio.text" : "bridge.app.text")</p>
+            <div class="store-badges">
+                <a href="@Radio.AppleAppUrl" rel="noopener" target="_blank"><small>@T("home.appleSmall")</small> App Store</a>
+                <a href="@Radio.GooglePlayUrl" rel="noopener" target="_blank"><small>@T("home.googleSmall")</small> Google Play</a>
+            </div>
+        </div>
+        <a class="button accent app-get" href="@AppLink.Path">@T("bridge.app.get")</a>
+        <div class="app-qr">
+            <div role="img" aria-label="@T("bridge.app.qr")">@Html.Raw(QrCode.Svg(Context.Origin() + AppLink.Path))</div>
+            <span aria-hidden="true">@T("bridge.app.scan")</span>
+        </div>
+    </div>
+}

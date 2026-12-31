@@ -1,0 +1,23 @@
+@page "/{lang:lang}/links"
+@model KreyolMusic.Web.Pages.Links.IndexModel
+@{
+    var lang = Model.Lang;
+}
+@section Scripts { <script src="~/js/radio.js" asp-append-version="true" defer></script> }
+<div class="links-page">
+    <header>
+        <partial name="_LogoMark" />
+        <h1>Kreyol Music</h1>
+        <p>@Model.T("footer.tagline")</p>
+    </header>
+    <section class="radio-hero" aria-label="@Model.T("radio.title")">
+        <partial name="_RadioPlayer" model="(Model.Radio, lang, false)" />
+    </section>
+    @if (Model.Radio.AppleAppUrl is not null && Model.Radio.GooglePlayUrl is not null)
+    {
+        <a class="button accent app-get" href="@AppLink.Path">@Model.T("bridge.app.get")</a>
+    }
+    @if (Model.New.Count > 0) { <partial name="_NewFeed" model="(Model.New.AsEnumerable(), lang)" /> }
+    <partial name="_SocialInvite" model='("YouTube", "YouTube", Model.T("bridge.youtube"), Model.T("bridge.watch"))' />
+    <a class="button secondary" href="@SiteUrls.Home(lang)">@Model.T("bridge.links.site") →</a>
+</div>

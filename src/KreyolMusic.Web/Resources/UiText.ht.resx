@@ -884,14 +884,6 @@
     <value>Animatè: {0}</value>
     <comment>Hosted by {0}</comment>
   </data>
-  <data name="radio.apps" xml:space="preserve">
-    <value>Koute sou telefòn ou</value>
-    <comment>Listen on your phone</comment>
-  </data>
-  <data name="radio.appsLead" xml:space="preserve">
-    <value>Telechaje aplikasyon Kreyol Music Radio pou iPhone ak Android.</value>
-    <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
-  </data>
   <data name="search.title" xml:space="preserve">
     <value>Chèche</value>
     <comment>Search</comment>
@@ -3112,5 +3104,62 @@
   </data>
   <data name="legal.agreements.6.text" xml:space="preserve">
     <value>Pou kesyon sou akò sa a, kontakte ekip Kreyol Music la atravè opsyon kontak ki disponib sou sit la.</value>
+  </data>
+  <data name="bridge.title" xml:space="preserve">
+    <value>Kreyol Music, toupatou avè w</value>
+  </data>
+  <data name="bridge.app.title" xml:space="preserve">
+    <value>Pote radyo a avè w</value>
+  </data>
+  <data name="bridge.app.text" xml:space="preserve">
+    <value>Konpa, zouk ak rasin, an dirèk lajounen kou lannwit sou telefòn ou. Aplikasyon an gratis.</value>
+  </data>
+  <data name="bridge.app.get" xml:space="preserve">
+    <value>Telechaje aplikasyon an gratis</value>
+  </data>
+  <data name="bridge.app.scan" xml:space="preserve">
+    <value>Eskane ak telefòn ou</value>
+  </data>
+  <data name="bridge.app.qr" xml:space="preserve">
+    <value>Kòd pou eskane ak telefòn ou pou jwenn aplikasyon an</value>
+  </data>
+  <data name="bridge.radio.title" xml:space="preserve">
+    <value>Pote l avè w</value>
+  </data>
+  <data name="bridge.radio.text" xml:space="preserve">
+    <value>Kontinye koute sou telefòn ou apre w fèmen paj sa a. Aplikasyon an gratis.</value>
+  </data>
+  <data name="bridge.youtube" xml:space="preserve">
+    <value>Chante, albòm ak videyo</value>
+  </data>
+  <data name="bridge.instagram" xml:space="preserve">
+    <value>Moman ak konkou</value>
+  </data>
+  <data name="bridge.facebook" xml:space="preserve">
+    <value>Evènman ak konvèsasyon</value>
+  </data>
+  <data name="bridge.watch" xml:space="preserve">
+    <value>Gade</value>
+  </data>
+  <data name="bridge.follow" xml:space="preserve">
+    <value>Swiv</value>
+  </data>
+  <data name="bridge.artist.title" xml:space="preserve">
+    <value>Koute plis sou YouTube</value>
+  </data>
+  <data name="bridge.artist.text" xml:space="preserve">
+    <value>Chante, albòm ak videyo sou chèn Kreyol Music la</value>
+  </data>
+  <data name="bridge.contest.title" xml:space="preserve">
+    <value>Gade kiyès ki genyen</value>
+  </data>
+  <data name="bridge.contest.text" xml:space="preserve">
+    <value>Swiv nou sou Instagram pou wè gayan yo ak nouvo konkou yo</value>
+  </data>
+  <data name="bridge.contest.note" xml:space="preserve">
+    <value>Ou pa oblije swiv nou, e sa pa chanje chans ou.</value>
+  </data>
+  <data name="bridge.links.site" xml:space="preserve">
+    <value>Vizite tout sit la</value>
   </data>
 </root>

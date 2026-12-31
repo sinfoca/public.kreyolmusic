@@ -205,6 +205,20 @@
     }
 </section>
 
+<section class="culture-block" aria-labelledby="h-bridge">
+    <div class="block-head">
+        <h2 id="h-bridge">@Model.T("bridge.title")</h2>
+    </div>
+    <div class="bridge">
+        <partial name="_AppInvite" model="(lang, false)" />
+        <div class="social-invites">
+            <partial name="_SocialInvite" model='("YouTube", "YouTube", Model.T("bridge.youtube"), Model.T("bridge.watch"))' />
+            <partial name="_SocialInvite" model='("Instagram", "Instagram", Model.T("bridge.instagram"), Model.T("bridge.follow"))' />
+            <partial name="_SocialInvite" model='("Facebook", "Facebook", Model.T("bridge.facebook"), Model.T("bridge.follow"))' />
+        </div>
+    </div>
+</section>
+
 <section class="culture-block" aria-labelledby="h-services">
     <div class="block-head">
         <h2 id="h-services">@Model.T("home.services")</h2>
@@ -221,13 +235,6 @@
             </span>
             <img src="~/img/kreyol-music-cap.webp" alt="" width="140" height="126" loading="lazy" />
         </a>
-        <div class="home-card card-app">
-            <strong>@Model.T("home.app")</strong>
-            <span class="store-badges">
-                @if (Radio.AppleAppUrl is not null) { <a href="@Radio.AppleAppUrl" rel="noopener" target="_blank"><small>@Model.T("home.appleSmall")</small> App Store</a> }
-                @if (Radio.GooglePlayUrl is not null) { <a href="@Radio.GooglePlayUrl" rel="noopener" target="_blank"><small>@Model.T("home.googleSmall")</small> Google Play</a> }
-            </span>
-        </div>
         <a class="home-card card-plain" href="@SiteUrls.MyEventEdit(lang)">
             <strong>@Model.T("home.involved.event") →</strong>
             <span>@Model.T("home.involved.eventText")</span>
@@ -289,19 +296,6 @@
         </ul>
     }
 </section>
-
-<nav class="home-card card-social home-social" aria-label="@Model.T("home.follow")">
-    <span class="social-title">@Model.T("home.follow")</span>
-    <span class="social-icons">
-        @foreach (var (name, url) in AboutContent.OfficialSocial)
-        {
-            <a class="social-@name.ToLowerInvariant()" href="@url" rel="noopener me" target="_blank" title="@name">
-                <partial name="_SocialIcon" model="name" />
-                <span class="visually-hidden">@name</span>
-            </a>
-        }
-    </span>
-</nav>
 
 @section Scripts {
     <script src="~/js/slider.js" asp-append-version="true" defer></script>

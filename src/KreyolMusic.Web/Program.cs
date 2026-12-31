@@ -277,6 +277,7 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AddPageRoute("/Legal/Index", "{lang:lang}/user-agreements");
     o.Conventions.AddPageRoute("/Legal/Index", "terms-of-use");
     o.Conventions.AddPageRoute("/Legal/Index", "user-agreements");
+    o.Conventions.AddPageRoute("/Links/Index", "links");
     // (/{lang}/news itself is the page's own @page route.)
     o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
     foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })

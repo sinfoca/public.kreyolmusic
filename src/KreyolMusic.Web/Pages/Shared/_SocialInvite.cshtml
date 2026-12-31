@@ -1,0 +1,7 @@
+@* One invitation to an official account: icon, a line on what is there, and a button. *@
+@model (string Network, string Title, string Text, string Action)
+<a class="social-invite" href="@AboutContent.OfficialSocial.First(s => s.Name == Model.Network).Url" rel="noopener me" target="_blank">
+    <partial name="_SocialIcon" model="Model.Network" />
+    <span><strong>@Model.Title</strong><small>@Model.Text</small></span>
+    <span class="social-go">@Model.Action</span>
+</a>

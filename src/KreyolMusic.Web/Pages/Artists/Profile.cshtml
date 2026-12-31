@@ -82,6 +82,12 @@
         </div>
     </header>
 
+    @* An artist's own channel, among their links above, goes before ours. *@
+    @if (a.Links.All(l => l.Key != "YouTube"))
+    {
+        <partial name="_SocialInvite" model='("YouTube", Model.T("bridge.artist.title"), Model.T("bridge.artist.text"), Model.T("bridge.watch"))' />
+    }
+
     @if (Model.SafeBio is not null)
     {
         <section class="bio">

@@ -884,14 +884,6 @@
     <value>Presentado por {0}</value>
     <comment>Hosted by {0}</comment>
   </data>
-  <data name="radio.apps" xml:space="preserve">
-    <value>Escucha en tu teléfono</value>
-    <comment>Listen on your phone</comment>
-  </data>
-  <data name="radio.appsLead" xml:space="preserve">
-    <value>Descarga la app de Kreyol Music Radio para iPhone y Android.</value>
-    <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
-  </data>
   <data name="search.title" xml:space="preserve">
     <value>Buscar</value>
     <comment>Search</comment>
@@ -3112,5 +3104,62 @@
   </data>
   <data name="legal.agreements.6.text" xml:space="preserve">
     <value>Si tienes preguntas sobre este acuerdo, contacta con el equipo de Kreyol Music a través de las opciones de contacto disponibles en el sitio.</value>
+  </data>
+  <data name="bridge.title" xml:space="preserve">
+    <value>Kreyol Music, contigo en todas partes</value>
+  </data>
+  <data name="bridge.app.title" xml:space="preserve">
+    <value>Lleva la radio contigo</value>
+  </data>
+  <data name="bridge.app.text" xml:space="preserve">
+    <value>Konpa, zouk y rasin, en vivo día y noche en tu teléfono. La app es gratis.</value>
+  </data>
+  <data name="bridge.app.get" xml:space="preserve">
+    <value>Descargar la app gratis</value>
+  </data>
+  <data name="bridge.app.scan" xml:space="preserve">
+    <value>Escanea con tu teléfono</value>
+  </data>
+  <data name="bridge.app.qr" xml:space="preserve">
+    <value>Código para escanear con tu teléfono y obtener la app</value>
+  </data>
+  <data name="bridge.radio.title" xml:space="preserve">
+    <value>Llévala contigo</value>
+  </data>
+  <data name="bridge.radio.text" xml:space="preserve">
+    <value>Sigue escuchando en tu teléfono después de cerrar esta página. La app es gratis.</value>
+  </data>
+  <data name="bridge.youtube" xml:space="preserve">
+    <value>Canciones, álbumes y videos</value>
+  </data>
+  <data name="bridge.instagram" xml:space="preserve">
+    <value>Momentos y concursos</value>
+  </data>
+  <data name="bridge.facebook" xml:space="preserve">
+    <value>Eventos y conversaciones</value>
+  </data>
+  <data name="bridge.watch" xml:space="preserve">
+    <value>Ver</value>
+  </data>
+  <data name="bridge.follow" xml:space="preserve">
+    <value>Seguir</value>
+  </data>
+  <data name="bridge.artist.title" xml:space="preserve">
+    <value>Escucha más en YouTube</value>
+  </data>
+  <data name="bridge.artist.text" xml:space="preserve">
+    <value>Canciones, álbumes y videos en el canal de Kreyol Music</value>
+  </data>
+  <data name="bridge.contest.title" xml:space="preserve">
+    <value>Descubre quién gana</value>
+  </data>
+  <data name="bridge.contest.text" xml:space="preserve">
+    <value>Síguenos en Instagram para ver los ganadores y los nuevos concursos</value>
+  </data>
+  <data name="bridge.contest.note" xml:space="preserve">
+    <value>Seguirnos es opcional y no cambia tus posibilidades.</value>
+  </data>
+  <data name="bridge.links.site" xml:space="preserve">
+    <value>Visitar todo el sitio</value>
   </data>
 </root>
