@@ -3162,6 +3162,57 @@
   <data name="bridge.links.site" xml:space="preserve">
     <value>Vizite tout sit la</value>
   </data>
+  <data name="quiz.title" xml:space="preserve">
+    <value>Kesyon kilti jounen an</value>
+  </data>
+  <data name="quiz.lead" xml:space="preserve">
+    <value>Yon kesyon chak jou sou mizik ak kilti kreyòl. Tounen demen pou pwochen an.</value>
+  </data>
+  <data name="quiz.none" xml:space="preserve">
+    <value>Pa gen kesyon jodi a. Tounen demen.</value>
+  </data>
+  <data name="quiz.right" xml:space="preserve">
+    <value>Bravo, se bon repons lan!</value>
+  </data>
+  <data name="quiz.wrong" xml:space="preserve">
+    <value>Pa fwa sa a.</value>
+  </data>
+  <data name="quiz.rightAnswer" xml:space="preserve">
+    <value>Bon repons</value>
+  </data>
+  <data name="quiz.yourAnswer" xml:space="preserve">
+    <value>Repons ou</value>
+  </data>
+  <data name="quiz.more" xml:space="preserve">
+    <value>Li plis: {0}</value>
+  </data>
+  <data name="quiz.percent" xml:space="preserve">
+    <value>{0}% manm yo jwenn bon repons lan.</value>
+  </data>
+  <data name="quiz.streakOne" xml:space="preserve">
+    <value>1 jou youn dèyè lòt</value>
+  </data>
+  <data name="quiz.streak" xml:space="preserve">
+    <value>{0} jou youn dèyè lòt</value>
+  </data>
+  <data name="quiz.score" xml:space="preserve">
+    <value>{0} bon repons sou {1}</value>
+  </data>
+  <data name="quiz.join" xml:space="preserve">
+    <value>Enskri gratis pou kenbe nòt ou ak jou ou reponn youn dèyè lòt.</value>
+  </data>
+  <data name="quiz.tomorrow" xml:space="preserve">
+    <value>Pwochen kesyon an ap parèt a minwi, lè Monreyal.</value>
+  </data>
+  <data name="quiz.past" xml:space="preserve">
+    <value>Kesyon semèn pase a</value>
+  </data>
+  <data name="quiz.play" xml:space="preserve">
+    <value>Reponn</value>
+  </data>
+  <data name="quiz.done" xml:space="preserve">
+    <value>Ou reponn jodi a. Gade repons lan</value>
+  </data>
   <data name="credits.title" xml:space="preserve">
     <value>Kredi</value>
   </data>

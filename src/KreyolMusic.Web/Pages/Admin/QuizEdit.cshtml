@@ -1,0 +1,45 @@
+@page "/admin/quiz/new"
+@model KreyolMusic.Web.Pages.Admin.QuizEditModel
+@using KreyolMusic.Core.Quiz
+@{ var path = Model.Id is { } id ? $"/admin/quiz/{id}" : "/admin/quiz/new"; }
+<p class="crumbs"><a href="/admin/quiz?status=@(Model.Saved?.Status ?? QuizStatus.Draft)">Quiz</a> /</p>
+<h1>@Model.Title</h1>
+@if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+<form method="post" action="@path" class="article-form article-text" asp-antiforgery="true">
+    <label>Question in English <input type="text" name="question" value="@Model.Text.Question" maxlength="@QuizText.MaxQuestion" required /></label>
+    <fieldset class="quiz-edit-answers">
+        <legend>Answers <small>Tick the right one.</small></legend>
+        @for (var i = 0; i < QuizText.AnswerCount; i++)
+        {
+            <div>
+                <input type="radio" name="correct" value="@(i + 1)" checked="@(Model.Text.Correct == i + 1)" required aria-label="Answer @(i + 1) is right" />
+                <input type="text" name="answers" value="@Model.Text.Answers[i]" maxlength="@QuizText.MaxAnswer" required aria-label="Answer @(i + 1)" />
+            </div>
+        }
+    </fieldset>
+    <label>Explanation <small>Shown after they answer.</small> <textarea name="explanation" rows="3" maxlength="@QuizText.MaxExplanation" required>@Model.Text.Explanation</textarea></label>
+    @if (Model.Saved?.Quote is { } quote) { <blockquote>“@quote”</blockquote> }
+    <div><button type="submit">Save</button></div>
+</form>
+@if (Model.Saved?.Status == QuizStatus.Approved)
+{
+    <h2 class="quiz-langs-title">Translations</h2>
+    <p class="hint">Made automatically within a few minutes of approval. What you correct here stays, unless the English text changes. The answers keep the same order.</p>
+    @foreach (var l in QuizEditModel.OtherLanguages)
+    {
+        var t = Model.Translations.GetValueOrDefault(l);
+        <details class="admin-item quiz-lang" id="lang-@l">
+            <summary>@Languages.NativeName(l) @(t is null ? "(not translated yet)" : "")</summary>
+            <form method="post" action="@(path)?handler=translation" class="article-form" asp-antiforgery="true">
+                <input type="hidden" name="language" value="@l" />
+                <label>Question <input type="text" name="question" value="@t?["question"]" lang="@l" maxlength="@QuizText.MaxQuestion" required /></label>
+                @for (var i = 0; i < QuizText.AnswerCount; i++)
+                {
+                    <label>@Model.Text.Answers[i]@(i + 1 == Model.Saved.Text.Correct ? " ✓" : "") <input type="text" name="answers" value="@t?[$"answer{i + 1}"]" lang="@l" maxlength="@QuizText.MaxAnswer" required /></label>
+                }
+                <label>Explanation <textarea name="explanation" rows="3" lang="@l" maxlength="@QuizText.MaxExplanation" required>@t?["explanation"]</textarea></label>
+                <button type="submit">Save</button>
+            </form>
+        </details>
+    }
+}

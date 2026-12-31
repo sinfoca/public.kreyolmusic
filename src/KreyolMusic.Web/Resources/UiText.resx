@@ -2711,6 +2711,57 @@
   <data name="bridge.links.site" xml:space="preserve">
     <value>Visit the whole site</value>
   </data>
+  <data name="quiz.title" xml:space="preserve">
+    <value>Daily culture quiz</value>
+  </data>
+  <data name="quiz.lead" xml:space="preserve">
+    <value>One question a day about Creole music and culture. Come back tomorrow for the next one.</value>
+  </data>
+  <data name="quiz.none" xml:space="preserve">
+    <value>There is no question today. Come back tomorrow.</value>
+  </data>
+  <data name="quiz.right" xml:space="preserve">
+    <value>Well done, that's right!</value>
+  </data>
+  <data name="quiz.wrong" xml:space="preserve">
+    <value>Not this time.</value>
+  </data>
+  <data name="quiz.rightAnswer" xml:space="preserve">
+    <value>Right answer</value>
+  </data>
+  <data name="quiz.yourAnswer" xml:space="preserve">
+    <value>Your answer</value>
+  </data>
+  <data name="quiz.more" xml:space="preserve">
+    <value>Read more: {0}</value>
+  </data>
+  <data name="quiz.percent" xml:space="preserve">
+    <value>{0}% of members got it right.</value>
+  </data>
+  <data name="quiz.streakOne" xml:space="preserve">
+    <value>1 day in a row</value>
+  </data>
+  <data name="quiz.streak" xml:space="preserve">
+    <value>{0} days in a row</value>
+  </data>
+  <data name="quiz.score" xml:space="preserve">
+    <value>{0} right out of {1}</value>
+  </data>
+  <data name="quiz.join" xml:space="preserve">
+    <value>Join free to keep your score and your days in a row.</value>
+  </data>
+  <data name="quiz.tomorrow" xml:space="preserve">
+    <value>The next question arrives at midnight, Montréal time.</value>
+  </data>
+  <data name="quiz.past" xml:space="preserve">
+    <value>Last week's questions</value>
+  </data>
+  <data name="quiz.play" xml:space="preserve">
+    <value>Answer</value>
+  </data>
+  <data name="quiz.done" xml:space="preserve">
+    <value>You answered today. See the answer</value>
+  </data>
   <data name="credits.title" xml:space="preserve">
     <value>Credits</value>
   </data>

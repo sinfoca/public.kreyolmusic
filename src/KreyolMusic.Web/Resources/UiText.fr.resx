@@ -2733,6 +2733,57 @@
   <data name="bridge.links.site" xml:space="preserve">
     <value>Visiter tout le site</value>
   </data>
+  <data name="quiz.title" xml:space="preserve">
+    <value>Le quiz culture du jour</value>
+  </data>
+  <data name="quiz.lead" xml:space="preserve">
+    <value>Une question par jour sur la musique et la culture créoles. Revenez demain pour la suivante.</value>
+  </data>
+  <data name="quiz.none" xml:space="preserve">
+    <value>Pas de question aujourd'hui. Revenez demain.</value>
+  </data>
+  <data name="quiz.right" xml:space="preserve">
+    <value>Bravo, c'est la bonne réponse !</value>
+  </data>
+  <data name="quiz.wrong" xml:space="preserve">
+    <value>Pas cette fois.</value>
+  </data>
+  <data name="quiz.rightAnswer" xml:space="preserve">
+    <value>Bonne réponse</value>
+  </data>
+  <data name="quiz.yourAnswer" xml:space="preserve">
+    <value>Votre réponse</value>
+  </data>
+  <data name="quiz.more" xml:space="preserve">
+    <value>À lire : {0}</value>
+  </data>
+  <data name="quiz.percent" xml:space="preserve">
+    <value>{0} % des membres ont trouvé.</value>
+  </data>
+  <data name="quiz.streakOne" xml:space="preserve">
+    <value>1 jour de suite</value>
+  </data>
+  <data name="quiz.streak" xml:space="preserve">
+    <value>{0} jours de suite</value>
+  </data>
+  <data name="quiz.score" xml:space="preserve">
+    <value>{0} bonnes réponses sur {1}</value>
+  </data>
+  <data name="quiz.join" xml:space="preserve">
+    <value>Inscrivez-vous gratuitement pour garder votre score et vos jours de suite.</value>
+  </data>
+  <data name="quiz.tomorrow" xml:space="preserve">
+    <value>La prochaine question arrive à minuit, heure de Montréal.</value>
+  </data>
+  <data name="quiz.past" xml:space="preserve">
+    <value>Les questions de la semaine passée</value>
+  </data>
+  <data name="quiz.play" xml:space="preserve">
+    <value>Répondre</value>
+  </data>
+  <data name="quiz.done" xml:space="preserve">
+    <value>Vous avez répondu aujourd'hui. Voir la réponse</value>
+  </data>
   <data name="credits.title" xml:space="preserve">
     <value>Crédits</value>
   </data>

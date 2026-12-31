@@ -110,6 +110,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
     public FakeArticleImages ArticleImages { get; } = new();
     public FakeRadioStatus Radio { get; } = new();
     public FakeTranslator Translator { get; } = new();
+    public FakeQuizWriter QuizWriter { get; } = new();
     public FakeStripe Stripe { get; } = new();
     public FakeTimeProvider Time { get; } = new(new DateTimeOffset(2026, 12, 21, 12, 0, 0, TimeSpan.Zero));
 
@@ -129,6 +130,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             s.AddSingleton<TimeProvider>(Time);
             s.AddSingleton<IRadioStatusSource>(Radio);
             s.AddSingleton<KreyolMusic.Core.Translation.ITranslator>(Translator);
+            s.AddSingleton<KreyolMusic.Core.Quiz.IQuizWriter>(QuizWriter);
             s.AddSingleton<KreyolMusic.Core.Credits.IPackPayments>(Stripe.Payments);
         });
     }
@@ -180,6 +182,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             "drop table if exists fans.credit_promotion, fans.credit_plan, fans.credit_entry, fans.credit_order, fans.credit_account, fans.credit_pack, fans.credit_service, fans.credit_setting cascade;",
             "drop view if exists fans.contest_full cascade; drop table if exists fans.contest_delivery, fans.contest_winner, fans.contest_entry, fans.contest_prize, fans.contest, fans.contest_image cascade;",
             "drop table if exists fans.email_setting, fans.email_sent, fans.email_consent, fans.email_pref, fans.alert_item, fans.site_follow cascade;",
+            "drop table if exists fans.quiz_source, fans.quiz_answer, fans.quiz_question cascade;",
             "truncate fans.poll_vote, fans.poll_option, fans.playlist_track, fans.playlist, fans.event_going, fans.event_place, fans.member_event, fans.member_photo, fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member, fans.article_view restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")),
             // After the seed: it looks up the food articles' subcategories.
@@ -196,7 +199,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "033_contests.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "034_admin_hero_end.sql")),
             "drop table if exists fans.short_link_day, fans.short_link;",
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "035_short_links.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "035_short_links.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "036_quiz.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

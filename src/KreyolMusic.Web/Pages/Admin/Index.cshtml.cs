@@ -9,7 +9,7 @@ namespace KreyolMusic.Web.Pages.Admin;
 /// <summary>/admin: what is waiting in each section this admin manages, what was published lately,
 /// and (for owners) the latest admin activity.</summary>
 public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStoreRepository stores, IAdminStore admins, TimeProvider time,
-    ICatalogAdminStore catalog, ILogger<IndexModel> log)
+    ICatalogAdminStore catalog, KreyolMusic.Core.Quiz.IQuizStore quiz, QuizDay quizDay, ILogger<IndexModel> log)
     : AdminPageModel(current)
 {
     public const int ListSize = 5;
@@ -18,6 +18,8 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public IReadOnlyList<AdminArticle> PendingArticles { get; private set; } = [];
     public IReadOnlyList<AdminArticle> RecentArticles { get; private set; } = [];
     public IReadOnlyList<ModerationItem> WaitingComments { get; private set; } = [];
+    /// <summary>Days from today on that have a quiz question.</summary>
+    public int? QuizDays { get; private set; }
     public IReadOnlyList<StoreModerationItem> PendingBusinesses { get; private set; } = [];
     public IReadOnlyList<AdminLogEntry> Activity { get; private set; } = [];
     public DateTimeOffset Now { get; private set; }
@@ -70,6 +72,8 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
         }
         if (CanMusic || CanArtists)
             await LoadAsync("Catalog figures", async () => Catalog = await catalog.HealthAsync(today, ct));
+        if (CanCommunity)
+            await LoadAsync("Quiz", async () => QuizDays = (await quiz.CountsAsync(quizDay.Today, ct)).DaysReady);
         if (CanCommunity)
             await LoadAsync("Comments waiting", async () => WaitingComments = await social.ListForModerationAsync(ContentStatus.Inactive, 500, ct));
         if (CanBusiness)
