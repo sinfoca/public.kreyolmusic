@@ -18,6 +18,7 @@ Ai__DeepSeek__ApiKey=
 AllowedHosts=kreyolmusic.com;www.kreyolmusic.com;<default domain from the app's Overview page>
 
 # Where links in emails go. Leave out until kreyolmusic.com shows this site (then the Azure address is used).
+# Setting it also sends visitors of the Azure address and of www.kreyolmusic.com to this address.
 # Email__SiteUrl=https://kreyolmusic.com
 
 ASPNETCORE_ENVIRONMENT=Production

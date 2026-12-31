@@ -199,7 +199,8 @@ for two emails at `/{lang}/account/emails` (also offered after a follow and when
 - Each email has a one-click unsubscribe link that needs no sign-in (`/{lang}/email/stop/{key}/{list}`, RFC 8058). Those links must
   keep working for at least 60 days after an email is sent.
 - Links in emails, event reminders included, open `Email__SiteUrl`; without it, the app's own Azure address. Set it to
-  `https://kreyolmusic.com` once that domain shows this site.
+  `https://kreyolmusic.com` once that domain shows this site, and not before: from then on the Azure address and
+  `www.kreyolmusic.com` also send visitors there (`MainAddressMiddleware`).
 
 A Development run sends real email if `Resend__ApiKey` is set: unset it to have emails written to the log.
 Run 029 before deploying the site version that uses it.
