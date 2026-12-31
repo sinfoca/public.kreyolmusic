@@ -42,6 +42,7 @@ public sealed class QuizDraftTests
     [Theory]
     [InlineData("The text says gwoka was born in Guadeloupe.", false)]
     [InlineData("The synopsis says that it was born there.", false)]
+    [InlineData("The recipe instructs to bake it.", false)]
     [InlineData("According to the article, it was born there.", false)]
     [InlineData("The author Maryse Condé wrote about it. The recipe serves six.", true)]
     [InlineData("Its songs carry the text of old work chants.", true)]
