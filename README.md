@@ -167,7 +167,8 @@ a show of an earlier year then says "On this day" with its date. Without a hero 
 - A day with many articles shows different ones every hour, from different sections and cultures. Breaking articles go first.
 - An event that is on, but outside its hero dates, is left to "This week" below.
 - They alternate with a coming event (30 days ahead at most), an open contest and one of the albums "now featuring", another every day.
-- Days with little fill up to five slides with stories from different cultures (`StoryMix`, below).
+- Days with little fill up to five slides with a second album and articles that have no hero date (`database/public/010_hero_filler.sql`,
+  run it before deploying), others each day. An article dated for another day waits for its day.
 - Pictures are shown whole and nothing is written on them, because event posters carry their own text. 16:9 fits best.
 
 ## Home page below the hero
@@ -432,7 +433,7 @@ with an empty `search_path`, so the web role needs no rights on the tables thems
 3. Apply `database/public/001_public_functions.sql`, `database/public/002_search_functions.sql`,
    `database/public/003_radio_functions.sql`, `database/public/004_about_functions.sql`,
    `database/public/005_show_functions.sql`, `database/public/006_contributor_functions.sql`, `database/public/007_culture_functions.sql`,
-   `database/public/008_music_search_functions.sql`, `database/public/009_hero_functions.sql` and
+   `database/public/008_music_search_functions.sql`, `database/public/009_hero_functions.sql`, `database/public/010_hero_filler.sql` and
    `database/fans/003_functions.sql`. Each ends by
    revoking the functions from `public`, `anon` and `authenticated` (so they are not reachable through
    the Supabase REST API) and granting `execute` to `kreyol_web`. Safe to run again after any change.
