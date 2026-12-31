@@ -9,8 +9,11 @@ namespace KreyolMusic.Web.Pages.News;
 /// <summary>News lists. Every culture: /{lang}/news. One culture: /{siteId}/{lang}/news.
 /// Either can narrow to /category/{categoryId} and then /subcategory/{subcategoryId}.
 /// Paging and search stay in the query string (?page=2&amp;q=).</summary>
-public sealed class IndexModel(IContentRepository content, SiteRegistry sites, NewsCategories taxonomy) : SitePageModel
+public sealed class IndexModel(IContentRepository content, SiteRegistry sites, NewsCategories taxonomy, StoryCatalog stories) : SitePageModel
 {
+    /// <summary>These don't have pages, so they get a longer list.</summary>
+    private const int CloseLimit = 48;
+
     [BindProperty(SupportsGet = true)] public int SiteId { get; set; }
     [BindProperty(SupportsGet = true)] public int? CategoryId { get; set; }
     [BindProperty(SupportsGet = true)] public int? SubcategoryId { get; set; }
@@ -22,6 +25,10 @@ public sealed class IndexModel(IContentRepository content, SiteRegistry sites, N
     public NewsSubcategory? Subcategory { get; private set; }
     public NewsPage Results { get; private set; } = null!;
     public string? Search { get; private set; }
+    /// <summary>Nothing is written as the visitor typed it; these are the closest.</summary>
+    public bool Guessed { get; private set; }
+    /// <summary>The cultures with articles, in the category being viewed.</summary>
+    public IReadOnlyList<(Site Site, string Url)> Cultures { get; private set; } = [];
     public string DisplayHeading { get; private set; } = "";
     public string Heading { get; private set; } = "";
 
@@ -79,6 +86,21 @@ public sealed class IndexModel(IContentRepository content, SiteRegistry sites, N
         Results = await content.GetNewsPageAsync(new NewsListQuery(SiteId, Lang, Category?.Id, Subcategory?.Id, page,
             Search: Search), ct);
         if (page > 1 && Results.Items.Count == 0) return NotFound();
+
+        var all = await stories.GetAsync(Lang, ct);
+        // The category stays; its part doesn't, because another culture may have nothing there.
+        Cultures = Sites.Where(s => s.SiteId == SiteId || all.ArticleCount(s.SiteId, Category?.Id) > 0)
+            .Select(s => (s, SiteUrls.NewsList(Lang, s.SiteId, Category?.Id))).ToList();
+        // The database looks for exactly these letters; without accents or spelled another way there may still be something.
+        if (Search is { Length: > 1 } && Results.Items.Count == 0 && Subcategory is null)
+        {
+            var close = all.Search(Search, [], SiteId, Category?.Id, "news");
+            if (close.Articles.Count > 0)
+            {
+                Results = new NewsPage(close.Articles.Take(CloseLimit).ToList(), Math.Min(close.Articles.Count, CloseLimit), 1, CloseLimit);
+                Guessed = close.Guessed;
+            }
+        }
 
         var parts = new List<string>();
         if (Site is not null) parts.Add(Site.Name.Trim());

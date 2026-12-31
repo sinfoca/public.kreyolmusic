@@ -3399,4 +3399,49 @@
   <data name="credits.mailOpen" xml:space="preserve">
     <value>Ver mis créditos</value>
   </data>
+  <data name="search.start" xml:space="preserve">
+    <value>¿No sabes qué buscar? Empieza aquí</value>
+  </data>
+  <data name="search.topics" xml:space="preserve">
+    <value>Temas populares</value>
+  </data>
+  <data name="search.coming" xml:space="preserve">
+    <value>Próximos eventos</value>
+  </data>
+  <data name="search.nothing" xml:space="preserve">
+    <value>No hay resultados para «{0}». Prueba con otra palabra u otra ortografía.</value>
+  </data>
+  <data name="news.searchEverywhere" xml:space="preserve">
+    <value>Buscar «{0}» en todos los artículos</value>
+  </data>
+  <data name="events.search" xml:space="preserve">
+    <value>Buscar eventos</value>
+  </data>
+  <data name="events.all" xml:space="preserve">
+    <value>Ver todos los eventos</value>
+  </data>
+  <data name="events.when" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="events.anytime" xml:space="preserve">
+    <value>Cualquier fecha</value>
+  </data>
+  <data name="events.when.week" xml:space="preserve">
+    <value>Próximos 7 días</value>
+  </data>
+  <data name="events.when.month" xml:space="preserve">
+    <value>Próximos 30 días</value>
+  </data>
+  <data name="events.when.past" xml:space="preserve">
+    <value>Eventos pasados</value>
+  </data>
+  <data name="events.kinds" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="events.allKinds" xml:space="preserve">
+    <value>Todos los tipos</value>
+  </data>
+  <data name="events.noneHere" xml:space="preserve">
+    <value>Ningún evento coincide. Prueba otra fecha u otro tipo.</value>
+  </data>
 </root>

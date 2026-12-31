@@ -2948,4 +2948,49 @@
   <data name="credits.mailOpen" xml:space="preserve">
     <value>See my credits</value>
   </data>
+  <data name="search.start" xml:space="preserve">
+    <value>Not sure what to search for? Start here</value>
+  </data>
+  <data name="search.topics" xml:space="preserve">
+    <value>Popular topics</value>
+  </data>
+  <data name="search.coming" xml:space="preserve">
+    <value>Coming events</value>
+  </data>
+  <data name="search.nothing" xml:space="preserve">
+    <value>Nothing found for “{0}”. Try another word or spelling.</value>
+  </data>
+  <data name="news.searchEverywhere" xml:space="preserve">
+    <value>Search all articles for “{0}”</value>
+  </data>
+  <data name="events.search" xml:space="preserve">
+    <value>Search events</value>
+  </data>
+  <data name="events.all" xml:space="preserve">
+    <value>See all events</value>
+  </data>
+  <data name="events.when" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="events.anytime" xml:space="preserve">
+    <value>Any date</value>
+  </data>
+  <data name="events.when.week" xml:space="preserve">
+    <value>Next 7 days</value>
+  </data>
+  <data name="events.when.month" xml:space="preserve">
+    <value>Next 30 days</value>
+  </data>
+  <data name="events.when.past" xml:space="preserve">
+    <value>Past events</value>
+  </data>
+  <data name="events.kinds" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="events.allKinds" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="events.noneHere" xml:space="preserve">
+    <value>No events match. Try another date or type.</value>
+  </data>
 </root>

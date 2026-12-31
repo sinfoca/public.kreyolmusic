@@ -98,3 +98,21 @@ public static class EventCalendar
         return thisYear >= today ? thisYear : In(today.Year + 1, date);
     }
 }
+
+/// <summary>Narrows events by kind and date. Pure, so it is unit-tested.</summary>
+public static class EventFilter
+{
+    /// <param name="when">"week" (the next 7 days), "month" (the next 30), "past", or null for any time.
+    /// History counts by its next anniversary, and is never "past".</param>
+    /// <returns>What is coming first, soonest at the top, then what is over, latest first.</returns>
+    public static List<(EventSummary Event, DateOnly? Anniversary)> Apply(IEnumerable<EventSummary> events, string? kind, string? when, DateOnly today)
+    {
+        var last = when switch { "week" => today.AddDays(7), "month" => today.AddDays(30), _ => DateOnly.MaxValue };
+        return events.Where(e => kind is null || e.Kind == kind)
+            .Select(e => (Event: e, Anniversary: e.IsHistorical ? EventCalendar.NextAnniversary(e.StartsOn, today) : (DateOnly?)null))
+            .Select(x => (x.Event, x.Anniversary, From: x.Anniversary ?? x.Event.StartsOn, Over: x.Anniversary is null && x.Event.LastDay < today))
+            .Where(x => when is null || (when == "past" ? x.Over : !x.Over && x.From <= last))
+            .OrderBy(x => x.Over).ThenBy(x => x.Over ? -x.From.DayNumber : x.From.DayNumber).ThenBy(x => x.Event.EventId)
+            .Select(x => (x.Event, x.Anniversary)).ToList();
+    }
+}

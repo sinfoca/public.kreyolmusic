@@ -134,4 +134,33 @@ public sealed class EventPageTests : IAsyncLifetime
         r = await fan.SubmitFormAsync(Kilti, new() { ["body"] = "x" }, "/en/social/event/3/comment");
         Assert.Equal(HttpStatusCode.NotFound, r.StatusCode);
     }
+
+    [DbFact]
+    public async Task Filters_and_search_show_one_list_that_is_not_indexed()
+    {
+        async Task<string> Page(string url) => await (await _client.GetAsync(url)).Content.ReadAsStringAsync();
+        var html = await Page("/en/events");
+        Assert.Contains("href=\"/en/events?when=week\"", html);
+        Assert.Contains("href=\"/en/events?kind=show\"", html);
+        Assert.Contains("href=\"/1/en/events\"", html);
+        Assert.DoesNotContain("content=\"noindex\"", html);
+
+        html = await Page("/en/events?kind=show");
+        Assert.Contains("/en/events/70/", html);
+        Assert.Contains("/en/events/65/", html);
+        Assert.DoesNotContain("/en/events/53/", html);
+        Assert.Contains("content=\"noindex\"", html);
+        Assert.Contains("href=\"/en/events?kind=show&amp;when=past\"", html);
+
+        html = await Page("/en/events?kind=show&when=past");
+        Assert.DoesNotContain("/en/events/70/", html);
+        Assert.Contains("/en/events/65/", html);
+
+        html = await Page("/en/events?q=vertieres");
+        Assert.Contains("/en/events/57/", html);
+        Assert.DoesNotContain("/en/events/70/", html);
+        Assert.Contains("closest", await Page("/en/events?q=vertiers"));
+        // Unknown filters are ignored.
+        Assert.DoesNotContain("content=\"noindex\"", await Page("/en/events?kind=x&when=y"));
+    }
 }

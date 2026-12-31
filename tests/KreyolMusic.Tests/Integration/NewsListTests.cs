@@ -163,7 +163,7 @@ public sealed class NewsListTests : IAsyncLifetime
         Assert.Contains(Canonical + "/en/news\"", html);
 
         html = await Html("/en/news?q=100%25_%5C");
-        Assert.Contains("No stories here yet.", html);
+        Assert.Contains("Nothing found for", html);
     }
 
     [DbFact]
@@ -184,5 +184,30 @@ public sealed class NewsListTests : IAsyncLifetime
     {
         var html = await Html("/1/en");
         Assert.Contains("href=\"/1/en/news\"", html);
+    }
+
+    [DbFact]
+    public async Task Cultures_with_stories_are_one_tap_away()
+    {
+        var html = await Html("/en/news");
+        Assert.Contains("href=\"/1/en/news\"", html);
+        Assert.Contains("href=\"/5/en/news\"", html);
+        Assert.DoesNotContain("href=\"/16/en/news\"", html); // no stories
+        // The category stays, where the culture has any.
+        html = await Html("/en/news/category/6");
+        Assert.Contains("href=\"/1/en/news/category/6\"", html);
+        Assert.DoesNotContain("href=\"/5/en/news/category/6\"", html);
+        Assert.Contains("data-suggest=\"/en/search/suggest?in=news\"", html);
+    }
+
+    [DbFact]
+    public async Task A_search_that_finds_nothing_as_typed_shows_the_closest_or_a_way_on()
+    {
+        var html = await Html("/en/news?q=makya");
+        Assert.Contains("closest", html);
+        Assert.Contains("/en/news/1538/", html);
+        html = await Html("/5/en/news?q=makaya");
+        Assert.Contains("Nothing found for", html);
+        Assert.Contains("href=\"/en/news?q=makaya\"", html);
     }
 }
