@@ -185,6 +185,9 @@ public static class SiteUrls
     public static string StoreEdit(string lang, long? storeId = null) =>
         $"/{lang}/account/stores/edit" + (storeId is { } id ? $"/{id}" : "");
 
+    /// <summary>The short link inside a QR code: counts the scan and opens the page.</summary>
+    public static string ShortLink(string code) => $"/go/{code}";
+
     /// <summary>Absolute URL for canonical, og:url and sitemaps.</summary>
     public static string Absolute(string baseUrl, string path) => baseUrl.TrimEnd('/') + path;
 }

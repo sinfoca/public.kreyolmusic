@@ -293,6 +293,18 @@ Owners create contests at `/admin/contests`; fans enter for free at `/{lang}/con
   owner draws someone else. The address is deleted when the prize is marked as sent.
 - **Social media**: the contest's admin page makes the pictures (`/contests/{id}/{en|fr}-{square|wide}.png`) and the texts to post.
 
+## QR codes
+
+Owners make QR codes to print at `/admin/qr-codes`, for an event, a contest, a playlist, a business, the radio app or any public page
+of the site (`database/fans/035_short_links.sql`, run it before deploying).
+
+- A code holds a short link, `/go/{code}`, which counts the scan and redirects to the page in the visitor's language. An owner can
+  change where it leads without printing again. If the event or playlist is gone, it opens the page that lists them.
+- It only ever leads to this site; the radio app goes through `/app`, which picks the store for each phone.
+- Scans are totals per day (`fans.short_link_day`), with nothing about who scanned.
+- The address in the codes is `Email__SiteUrl`, or the Azure address without it. The admin says not to print until that setting is
+  `https://kreyolmusic.com`. Codes made before keep working while the app still answers on its Azure address (`AllowedHosts`).
+
 ## Business directory (/{lang}/marketplace)
 
 A business picks one or more ways to buy (`fans.store.ways`: in person, online shop, mobile app, booking, chat,

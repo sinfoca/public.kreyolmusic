@@ -29,6 +29,8 @@
     <!-- For the pictures of shared community threads (Infrastructure/ThreadPicture.cs). Same fonts as wwwroot/fonts,
          as TTF; their licenses are the OFL files there. -->
     <EmbeddedResource Include="Resources\Fonts\*.ttf" LogicalName="KreyolMusic.Web.Resources.Fonts.%(Filename)%(Extension)" />
+    <!-- The logo in the middle of printed QR codes (Infrastructure/QrPrint.cs). -->
+    <EmbeddedResource Include="Resources\qr-logo.png" LogicalName="KreyolMusic.Web.Resources.qr-logo.png" />
   </ItemGroup>
 
   <ItemGroup>

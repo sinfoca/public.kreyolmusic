@@ -1,0 +1,23 @@
+@page "/admin/qr-codes"
+@model KreyolMusic.Web.Pages.Admin.QrCodesModel
+@using KreyolMusic.Core.Links
+<div class="admin-head">
+    <h1>QR codes</h1>
+    <a class="admin-button" href="/admin/qr-codes/new">New QR code</a>
+</div>
+<p class="hint">Make one code for each place you print it, such as a poster and a flyer, to see which one people scan.</p>
+@if (Model.IsTemporary) { <partial name="_QrTemporary" /> }
+@if (Model.Items.Count == 0) { <p class="admin-empty">No QR codes yet.</p> }
+<ul class="admin-items">
+    @foreach (var l in Model.Items)
+    {
+        <li class="admin-item qr-row">
+            <img src="/admin/qr-codes/@l.Code?handler=picture" alt="" width="72" height="72" loading="lazy" />
+            <div class="article-main">
+                <p><a href="/admin/qr-codes/@l.Code"><strong>@l.Target.Title</strong></a></p>
+                <p class="meta">@LinkKind.Label(l.Target.Kind)@(l.Place is null ? "" : " · " + l.Place) · made @l.CreatedAt.ToString("d MMM yyyy")</p>
+            </div>
+            <p class="qr-scans"><strong>@l.Scans.ToString("N0")</strong> @(l.Scans == 1 ? "scan" : "scans")</p>
+        </li>
+    }
+</ul>
