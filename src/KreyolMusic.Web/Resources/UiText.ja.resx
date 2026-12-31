@@ -848,6 +848,10 @@
     <value>ライブで聴く</value>
     <comment>Listen live</comment>
   </data>
+  <data name="radio.connecting" xml:space="preserve">
+    <value>接続中…</value>
+    <comment>Connecting…</comment>
+  </data>
   <data name="radio.pause" xml:space="preserve">
     <value>一時停止</value>
     <comment>Pause</comment>

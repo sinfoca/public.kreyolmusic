@@ -638,6 +638,9 @@
   <data name="radio.play" xml:space="preserve">
     <value>Listen live</value>
   </data>
+  <data name="radio.connecting" xml:space="preserve">
+    <value>Connecting…</value>
+  </data>
   <data name="radio.pause" xml:space="preserve">
     <value>Pause</value>
   </data>

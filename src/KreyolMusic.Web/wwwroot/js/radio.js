@@ -1,9 +1,14 @@
 // Kreyol Music Radio player. Without this script the page still has a working <audio> element.
 // With it: one big play/pause button, "now playing" refreshed every 20 seconds while the page is
 // visible, and a pop-out window that keeps playing while the visitor browses.
+// The stream takes a moment to start: the button says "Connecting…" meanwhile and ignores further presses,
+// because pressing again would cancel the start. A start that fails or hangs is tried once more.
 (() => {
   "use strict";
   const POLL_MS = 20000;
+  const ATTEMPTS = 2;
+  const RETRY_MS = 1000;
+  const START_TIMEOUT_MS = 15000;
 
   function setup(root) {
     const audio = root.querySelector("audio");
@@ -13,6 +18,8 @@
     const song = root.querySelector(".radio-song");
     const stream = audio.getAttribute("src");
     let timer = 0;
+    let mode = "idle"; // idle, connecting, playing or failed
+    let start = 0;     // the latest start; an older one that ends later must not touch the player
 
     // A live stream must not resume from an old buffer: drop the source on pause, set it again on play.
     audio.removeAttribute("src");
@@ -22,34 +29,68 @@
     const popout = root.querySelector(".radio-popout");
     if (popout) popout.hidden = false;
 
-    function show(playing) {
+    function show(next) {
+      mode = next;
+      const playing = mode === "playing";
+      const connecting = mode === "connecting";
       button.setAttribute("aria-pressed", playing ? "true" : "false");
       root.classList.toggle("playing", playing);
-      label.textContent = playing ? root.dataset.labelPause : root.dataset.labelPlay;
+      root.classList.toggle("connecting", connecting);
+      label.textContent = connecting ? root.dataset.labelConnecting : playing ? root.dataset.labelPause : root.dataset.labelPlay;
+      state.textContent = mode === "failed" ? root.dataset.labelError : root.dataset.labelOnAir;
     }
 
-    function play() {
-      audio.src = stream + (stream.includes("?") ? "&" : "?") + "t=" + Date.now();
-      audio.play().then(() => show(true)).catch((e) => {
-        show(false);
-        audio.removeAttribute("src");
-        // The browser may refuse to start sound in a new window until it is clicked: just wait for the click.
-        if (!e || e.name !== "NotAllowedError") state.textContent = root.dataset.labelError;
-      });
-    }
-
-    function stop() {
+    function unload() {
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
-      show(false);
     }
 
-    button.addEventListener("click", () => (audio.paused ? play() : stop()));
+    function tryStream() {
+      audio.src = stream + (stream.includes("?") ? "&" : "?") + "t=" + Date.now();
+      let timeout = 0;
+      const late = new Promise((_, reject) => {
+        timeout = setTimeout(() => reject(new Error("The stream took too long to start")), START_TIMEOUT_MS);
+      });
+      return Promise.race([audio.play(), late]).finally(() => clearTimeout(timeout));
+    }
+
+    async function play() {
+      const mine = ++start;
+      show("connecting");
+      for (let attempt = 1; ; attempt++) {
+        try {
+          await tryStream();
+          if (mine === start) show("playing");
+          return;
+        } catch (e) {
+          if (mine !== start) return; // stopped meanwhile: not a failure
+          unload();
+          // The browser may refuse to start sound in a new window until it is clicked: just wait for the click.
+          if (attempt === 1 && e && e.name === "NotAllowedError") return show("idle");
+          if (attempt === ATTEMPTS) return show("failed");
+        }
+        await new Promise((done) => setTimeout(done, RETRY_MS));
+        if (mine !== start) return;
+      }
+    }
+
+    function stop() {
+      start++;
+      unload();
+      show("idle");
+    }
+
+    button.addEventListener("click", () => {
+      if (mode === "connecting") return;
+      if (audio.paused) play();
+      else stop();
+    });
+    // The stream broke off while playing. A failed start is handled in play().
     audio.addEventListener("error", () => {
-      if (!audio.getAttribute("src")) return;
-      show(false);
-      state.textContent = root.dataset.labelError;
+      if (mode !== "playing") return;
+      unload();
+      show("failed");
     });
 
     async function refresh() {
@@ -62,7 +103,7 @@
           song.textContent = "";
           return;
         }
-        state.textContent = root.dataset.labelOnAir;
+        if (mode !== "failed") state.textContent = root.dataset.labelOnAir;
         song.textContent = s.nowPlaying || "";
       } catch {
         // Keep the last known title.

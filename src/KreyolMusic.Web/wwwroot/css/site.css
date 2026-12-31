@@ -579,6 +579,7 @@ a.button.secondary:hover { background: #e2e7f8; color: var(--color-primary); }
   border-radius: 999px; background: #fff; color: var(--color-primary); font-weight: 700; font-size: var(--text-base); border: 0; cursor: pointer; }
 .radio-toggle .icon-pause, .radio-player.playing .radio-toggle .icon-play { display: none; }
 .radio-player.playing .radio-toggle .icon-pause { display: inline; }
+.radio-player.connecting .radio-toggle { cursor: progress; opacity: .75; }
 .radio-toggle:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 .radio-now { min-width: 0; flex: 1; }
 .radio-now p { margin: 0; }

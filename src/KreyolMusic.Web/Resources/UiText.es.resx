@@ -848,6 +848,10 @@
     <value>Escuchar en vivo</value>
     <comment>Listen live</comment>
   </data>
+  <data name="radio.connecting" xml:space="preserve">
+    <value>Conectando…</value>
+    <comment>Connecting…</comment>
+  </data>
   <data name="radio.pause" xml:space="preserve">
     <value>Pausa</value>
     <comment>Pause</comment>

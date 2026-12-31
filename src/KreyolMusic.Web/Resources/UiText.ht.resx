@@ -848,6 +848,10 @@
     <value>Koute an dirèk</value>
     <comment>Listen live</comment>
   </data>
+  <data name="radio.connecting" xml:space="preserve">
+    <value>N ap konekte…</value>
+    <comment>Connecting…</comment>
+  </data>
   <data name="radio.pause" xml:space="preserve">
     <value>Pran poz</value>
     <comment>Pause</comment>
