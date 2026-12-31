@@ -848,6 +848,10 @@
     <value>收听直播</value>
     <comment>Listen live</comment>
   </data>
+  <data name="radio.connecting" xml:space="preserve">
+    <value>正在连接…</value>
+    <comment>Connecting…</comment>
+  </data>
   <data name="radio.pause" xml:space="preserve">
     <value>暂停</value>
     <comment>Pause</comment>
