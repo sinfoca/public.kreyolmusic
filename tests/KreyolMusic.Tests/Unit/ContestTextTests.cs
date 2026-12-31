@@ -38,4 +38,13 @@ public sealed class ContestTextTests
         Assert.Contains(lang == "fr" ? "\nPatisri envoie son prix" : "\nPatisri sends its prize", shared);
         Assert.DoesNotContain("\n\n", shared);
     }
+
+    [Theory, InlineData("en", "Extra rules"), InlineData("fr", "Règles supplémentaires")]
+    public void Extra_rules_come_before_the_last_part_and_only_when_written(string lang, string heading)
+    {
+        var contest = Contest(new ContestPrize("other", "Call", "Appel", 1, 30, false));
+        Assert.DoesNotContain(heading, ContestText.Rules(contest, lang));
+        var rules = ContestText.Rules(contest with { ExtraRulesEn = "# One each\r\n\r\n• Be kind", ExtraRulesFr = "# One each\r\n\r\n• Be kind" }, lang);
+        Assert.Contains($"\n# {heading}\nOne each\n- Be kind\n# {(lang == "fr" ? "Autres" : "Other")} conditions", rules);
+    }
 }

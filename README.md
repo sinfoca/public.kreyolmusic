@@ -330,10 +330,11 @@ Share links and `og:url` on playlists, artists and events use the address the vi
 ## Contests
 
 Owners create contests at `/admin/contests`; fans enter for free at `/{lang}/contests`, once per account
-(`database/fans/033_contests.sql`, run it before deploying).
+(`database/fans/033_contests.sql`, then `040_contest_extra_rules.sql`: run them before deploying).
 
 - **Rules** are written from the form, in English and French, and kept as they were when the contest was published. Have a
   lawyer read them before the first contest. Only Canada and the United States can be chosen (`ContestForm.AllowedCountries`).
+  The owner can add **extra rules** of their own, in both languages; the site shows them but doesn't check them.
 - **Prizes** can come from a business partner, with its name, logo and link. When the partner ships the prize, the rules and the
   winner's page say that it gets the winner's address.
 - **Draw**: at most 10 minutes after the closing (Montréal time) the site draws the winners at random, once, and notes it in the
