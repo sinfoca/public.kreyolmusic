@@ -105,9 +105,15 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .admin-tabs a.missing { border-style: dashed; color: var(--muted); }
 .article-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.25rem; align-items: start; }
 .article-text, .article-side { display: grid; gap: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; }
-.article-side { position: sticky; top: 1rem; }
+.article-side { position: sticky; top: 1rem; grid-template-columns: minmax(0, 1fr); }
+.article-side fieldset { min-width: 0; }
+.event-place { display: grid; gap: .7rem; margin: 0; padding: .9rem; border: 1px solid var(--border); border-radius: 10px; }
+.event-place legend { padding: 0 .4rem; font-weight: 700; }
 .article-form label, .article-form .field { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.article-form label[hidden] { display: none; }
 .article-form small { font-weight: 400; color: var(--muted); }
+.article-form small.field-error { color: var(--danger); font-weight: 600; }
+.article-form input[aria-invalid=true] { border-color: var(--danger); }
 .article-form input[type=text], .article-form input[type=url], .article-form input[type=date], .article-form select, .article-form textarea {
   width: 100%; padding: .55rem .65rem; font: inherit; font-weight: 400; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
 .article-form input[name=ArticleTitle] { font-size: 1.25rem; font-weight: 700; }
@@ -128,7 +134,7 @@ input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid 
 .image-preview { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
 .article-buttons { display: grid; gap: .5rem; }
 .article-buttons .plain { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
-@media (max-width: 900px) { .article-grid { grid-template-columns: 1fr; } .article-side { position: static; } }
+@media (max-width: 900px) { .article-grid { grid-template-columns: minmax(0, 1fr); } .article-side { position: static; } }
 .cropper { display: grid; gap: .4rem; }
 .cropper canvas { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid var(--border); cursor: grab; touch-action: none; background: var(--soft); }
 .cropper canvas:active { cursor: grabbing; }

@@ -35,6 +35,9 @@ public sealed class ArticleEditModel(CurrentAdmin current, IAdminStore store, Ad
     public IReadOnlyList<Site> Sites { get; private set; } = [];
     public IReadOnlyList<NewsCategory> Categories { get; private set; } = [];
     public string? Error { get; private set; }
+
+    /// <summary>Shown under the hero end date, after a save was refused.</summary>
+    public string? HeroEndError => Error is null ? null : AdminService.HeroProblem(HeroDate, HeroEnd);
     public bool IsNew => Id is null;
     public string? ImageUrl => MediaUrls.Resolve(storage, Existing?.MediaPath);
     public bool EditingOriginal => Existing is null || Existing.OriginalLang is null || Existing.OriginalLang == Language;
