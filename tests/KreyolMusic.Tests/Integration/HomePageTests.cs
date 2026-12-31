@@ -190,6 +190,19 @@ public sealed class HomePageTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task An_article_dated_for_another_day_does_not_fill_the_hero()
+    {
+        var hero = _factory.Services.GetRequiredService<IHeroRepository>();
+        await RunAsync("update public.tnews set hero_date = null where news_id in (1700, 1600)");
+        var fillers = await hero.GetFillersAsync("fr", 60);
+        Assert.Contains(fillers, a => a.NewsId == 1700);
+        Assert.DoesNotContain(fillers, a => a.NewsId == 1600); // still waits for review
+        await RunAsync("update public.tnews set hero_date = '2026-03-03'");
+        Assert.Empty(await hero.GetFillersAsync("fr", 60));
+        Assert.DoesNotContain("A story to discover", await _factory.Browser().GetStringAsync("/en"));
+    }
+
+    [DbFact]
     public async Task The_hero_leads_with_todays_article()
     {
         await RunAsync("update public.tnews set hero_date = '2027-12-21' where news_id = 1700");
