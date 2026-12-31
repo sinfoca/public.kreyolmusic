@@ -55,6 +55,8 @@
     <None Include="..\..\database\fans\027_translation.sql" Link="Database\027_translation.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\028_admin_moderators.sql" Link="Database\028_admin_moderators.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\029_alerts.sql" Link="Database\029_alerts.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\030_credits.sql" Link="Database\030_credits.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\030_credits.down.sql" Link="Database\030_credits.down.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\031_playlist_comments.sql" Link="Database\031_playlist_comments.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\032_playlist_copy.sql" Link="Database\032_playlist_copy.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\033_contests.sql" Link="Database\033_contests.sql" CopyToOutputDirectory="PreserveNewest" />

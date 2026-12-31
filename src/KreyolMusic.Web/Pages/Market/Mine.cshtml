@@ -9,7 +9,8 @@
 <section class="my-stores">
     <h1 class="page-title">@Model.T("market.mine")</h1>
     @if (Model.Flash is not null) { <p class="notice" role="status">@Model.Flash</p> }
-    <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T("market.offer")</span></p>
+    <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T(Model.Balance is null ? "market.offer" : "credits.offer")</span></p>
+    @if (Model.Balance is { } balance) { <p><a href="@SiteUrls.Credits(lang)">@Model.T("credits.title"): @balance</a></p> }
     @if (Model.Items.Count == 0)
     {
         <p class="empty">@Model.T("market.noneYet")</p>
@@ -27,9 +28,14 @@
                         @foreach (var w in s.Ways) { <li>@WayIcons.Svg(w) @Model.T("market.way." + w)</li> }
                     </ul>
                     <p class="meta">@Model.T("market.visits", s.ClickCount)</p>
+                    @if (Model.Costs?.GetValueOrDefault(s.StoreId) is { Monthly: > 0 } cost)
+                    {
+                        <p class="meta">@Model.T("credits.perMonth", cost.Monthly)@if (cost.Waiting) { <text>. <em class="waiting">@Model.T("credits.waiting")</em></text> }</p>
+                    }
                 </div>
                 <p class="my-biz-do">
                     <a class="button" href="@SiteUrls.StoreEdit(lang, s.StoreId)">@Model.T("market.edit")<span class="visually-hidden"> @s.Name</span></a>
+                    @if (Model.Balance is not null && s.Status == StoreStatus.Active) { <a class="button secondary" href="@SiteUrls.Credits(lang)#c-promote">@Model.T("credits.promote")<span class="visually-hidden"> @s.Name</span></a> }
                     <a class="button secondary" href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">@Model.T("moderation.view")<span class="visually-hidden"> @s.Name</span></a>
                 </p>
             </li>

@@ -12,7 +12,7 @@ namespace KreyolMusic.Web.Pages.Market;
 [RequestFormLimits(MultipartBodyLengthLimit = 12 * 1024 * 1024)]
 [RequestSizeLimit(12 * 1024 * 1024)]
 public sealed class EditModel(IStoreRepository stores, MarketService market, SiteRegistry sites, CurrentFan current,
-    TimeProvider time, BusinessCatalog catalog) : SitePageModel
+    TimeProvider time, BusinessCatalog catalog, KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
 {
     [BindProperty] public string? Name { get; set; }
     [BindProperty] public string? Tagline { get; set; }
@@ -58,6 +58,9 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
     public Store? Existing { get; private set; }
     public IReadOnlyList<Site> Sites { get; private set; } = [];
     public string? Error { get; private set; }
+    /// <summary>The fan's credits, or null while credits are switched off.</summary>
+    public int? Balance { get; private set; }
+    public IReadOnlyDictionary<string, KreyolMusic.Core.Credits.ServicePrice> Prices { get; private set; } = new Dictionary<string, KreyolMusic.Core.Credits.ServicePrice>();
 
     public async Task<IActionResult> OnGetAsync(long? id, CancellationToken ct)
     {
@@ -116,6 +119,12 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
                 foreach (var (bytes, type) in photos)
                     await stores.AddPhotoAsync(result.StoreId!.Value, memberId, bytes, type, time.GetUtcNow(), ct);
                 TempData["market.flash"] = T(id is null ? "market.created" : "market.saved");
+                if (Balance is not null)
+                {
+                    await credits.SettleAsync(result.StoreId!.Value, time.GetUtcNow(), ct);
+                    if ((await credits.ListingsAsync(memberId, time.GetUtcNow(), ct)).Any(l => l.StoreId == result.StoreId && l.Waiting))
+                        TempData["market.flash"] = T("market.saved") + " " + T("credits.waiting");
+                }
                 return Redirect(SiteUrls.MyStores(Lang));
             case MarketOutcome.NotFound: return NotFound();
             case MarketOutcome.NotAllowed: return Redirect(SiteUrls.Join(Lang));
@@ -149,6 +158,8 @@ public sealed class EditModel(IStoreRepository stores, MarketService market, Sit
             if (Existing is null || Existing.MemberId != me.MemberId) return NotFound();
             ExistingPhotos = await stores.PhotosAsync(storeId, ct);
         }
+        Balance = await credits.BalanceAsync(me.MemberId, time.GetUtcNow(), ct);
+        if (Balance is not null) Prices = await credits.PricesAsync(ct);
         Sites = await sites.AllAsync(ct);
         Categories = await catalog.AllAsync(ct);
         Meta = new PageMeta

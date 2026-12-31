@@ -8,7 +8,7 @@
 <section class="marketplace">
     <h1 class="page-title">@Model.Heading()</h1>
     <p class="lead">@Model.T("market.lead")</p>
-    <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T("market.offer")</span></p>
+    <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T(Model.CreditsOn ? "credits.offer" : "market.offer")</span></p>
 
     <nav class="ways" aria-labelledby="ways-title">
         <h2 id="ways-title">@Model.T("market.howBuy")</h2>
@@ -109,6 +109,7 @@
                         <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 72)" />
                         <span class="who">
                             <strong>@s.Name</strong>
+                            @if (Model.Featured.Contains(s.StoreId)) { <span class="sponsored">@Model.T("credits.sponsored")</span> }
                             <span class="biz-kind">@(Model.SubcategoryName(s.SubcategoryId) ?? Model.CategoryName(s.CategoryId))</span>
                             @if (where.Length > 0) { <span class="biz-where">@where</span> }
                             @if (s.Hours is not null) { <span class="biz-where">@s.Hours</span> }

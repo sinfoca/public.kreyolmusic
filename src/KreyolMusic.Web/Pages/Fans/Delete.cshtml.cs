@@ -11,11 +11,13 @@ namespace KreyolMusic.Web.Pages.Fans;
 /// <summary>/{lang}/account/delete: the fan deletes their account, after typing their email to confirm.
 /// It can't be undone: comments, threads, reactions, follows and businesses go with it.</summary>
 [Authorize]
-public sealed class DeleteModel(IFanStore store, IStoreRepository stores, FanCookies cookies, TimeProvider time) : SitePageModel
+public sealed class DeleteModel(IFanStore store, IStoreRepository stores, FanCookies cookies, TimeProvider time,
+    KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
 {
     [BindProperty] public string? ConfirmEmail { get; set; }
     public Member Member { get; private set; } = null!;
     public int BusinessCount { get; private set; }
+    public int Credits { get; private set; }
     public string? Error { get; private set; }
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct) => await LoadAsync(ct) ?? Page();
@@ -46,6 +48,7 @@ public sealed class DeleteModel(IFanStore store, IStoreRepository stores, FanCoo
         }
         Member = member;
         BusinessCount = (await stores.MineAsync(member.MemberId, time.GetUtcNow(), ct)).Count;
+        Credits = await credits.BalanceAsync(member.MemberId, time.GetUtcNow(), ct) ?? 0;
         Meta = new PageMeta { Title = T("delete.title") + " | Kreyol Music", CanonicalPath = SiteUrls.AccountDelete(Lang), NoIndex = true };
         return null;
     }
