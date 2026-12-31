@@ -47,13 +47,15 @@ public sealed class DeepSeekQuizWriter(HttpClient http, DeepSeekOptions options)
           own language, without HTML.
         - Ask about something worth knowing that stays true: music, history, food, language, traditions, places, people. Not
           about the article or its author, nor news that will date, dates of coming events, prices, private life or how someone died.
+        - From a recipe, ask what the dish is, where it comes from, when it is eaten or what it is known for. Never ask about its
+          steps, amounts, times or temperatures: skip it if it says nothing else.
         - The question must make sense to someone who has not read the text: name the person, place or tradition, and never say
           "the text", "the article", "this" or "recently". It must not contain or give away the answer. At most 160 characters.
-        - One answer is right. The wrong ones are plausible, of the same kind and about as long, and clearly false. Each at most
-          60 characters. No "all of the above".
+        - One answer is right. The wrong ones are plausible, of the same kind and about as long, and false beyond doubt: if one could
+          also be right, even for a reason the text does not give, use another. Each at most 60 characters. No "all of the above".
         - "explanation": one or two short sentences that say why the answer is right, with one more detail worth
           knowing. Players read it on its own, so tell them the fact directly, as a host would: "Coconut milk goes in last, once
-          the soup is blended.", never "The text says..." or "According to the article...". Do not mention a text, article, synopsis or source.
+          the soup is blended.", never "The text says..." or "According to the article...". Do not mention a text, article, recipe, synopsis or source.
         - Keep names as the text writes them. Do not repeat a question asked lately, even in other words.
         - If the text has no such fact, reply {"skip": true}.
         """;
@@ -125,7 +127,7 @@ public static partial class QuizCheck
     private static string Letters(string s) => string.Concat(s.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant));
 
     /// <summary>"The text says", "according to the article": players only see the question.</summary>
-    [GeneratedRegex(@"\b(the|this) (text|article|synopsis|passage|source|recipe|author|biography) (also )?(says|states|mentions|notes|explains|describes|tells|adds|reports)\b|\b(according to|in) (the|this) (text|article|synopsis|passage|source)\b", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"\b(the|this) (text|article|synopsis|passage|source|recipe|author|biography) (also )?(says|states|mentions|notes|explains|describes|tells|adds|reports|names|defines|instructs|calls)\b|\b(according to|in) (the|this) (text|article|synopsis|passage|source)\b", RegexOptions.IgnoreCase)]
     private static partial Regex MentionsSource();
     [GeneratedRegex(@"<(script|style)\b.*?</\1\s*>", RegexOptions.IgnoreCase | RegexOptions.Singleline)] private static partial Regex Hidden();
     [GeneratedRegex("<[^>]+>")] private static partial Regex Tags();
