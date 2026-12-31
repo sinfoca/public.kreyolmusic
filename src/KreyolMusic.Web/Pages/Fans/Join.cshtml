@@ -132,7 +132,9 @@
         {
             <label class="check">
                 <input type="checkbox" name="AcceptTerms" value="true" required />
-                <span>@Model.T("join.terms")</span>
+                @* "[Terms of use] and [User agreements]": the brackets are the two links, in that order. A new tab keeps the form. *@
+                @{ var terms = Model.T("join.terms").Split('[', ']'); }
+                <span>@terms[0]<a href="@SiteUrls.TermsOfUse(lang)" target="_blank">@terms[1]</a>@terms[2]<a href="@SiteUrls.UserAgreements(lang)" target="_blank">@terms[3]</a>@terms[4]</span>
             </label>
             @if (Model.WeeklyAsk is { } ask)
             {

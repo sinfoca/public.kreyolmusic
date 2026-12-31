@@ -102,7 +102,7 @@
     <value>Aucune préférence</value>
   </data>
   <data name="join.terms" xml:space="preserve">
-    <value>J'accepte les conditions d'utilisation et les ententes d'utilisateur.</value>
+    <value>J’accepte les [conditions d’utilisation] et les [accords d’utilisation].</value>
   </data>
   <data name="join.termsRequired" xml:space="preserve">
     <value>Vous devez accepter les conditions d'utilisation pour continuer.</value>
@@ -2594,5 +2594,92 @@
   </data>
   <data name="home.albums" xml:space="preserve">
     <value>Albums</value>
+  </data>
+  <data name="legal.updated" xml:space="preserve">
+    <value>Dernière mise à jour : 1er janvier 2026</value>
+  </data>
+  <data name="legal.terms.title" xml:space="preserve">
+    <value>Conditions d’utilisation</value>
+  </data>
+  <data name="legal.terms.1.title" xml:space="preserve">
+    <value>Acceptation des conditions</value>
+  </data>
+  <data name="legal.terms.1.text" xml:space="preserve">
+    <value>En accédant au site web et aux services de Kreyol Music ou en les utilisant, vous acceptez d’être lié par les présentes Conditions d’Utilisation. Si vous n’acceptez pas une partie quelconque de ces conditions, veuillez ne pas utiliser le service.</value>
+  </data>
+  <data name="legal.terms.2.title" xml:space="preserve">
+    <value>Utilisation du service</value>
+  </data>
+  <data name="legal.terms.2.text" xml:space="preserve">
+    <value>Vous pouvez utiliser le service à des fins personnelles et non commerciales, conformément aux présentes conditions. Vous vous engagez à ne pas faire un mauvais usage du service, à ne pas tenter d’obtenir un accès non autorisé et à ne pas perturber son fonctionnement.</value>
+  </data>
+  <data name="legal.terms.3.title" xml:space="preserve">
+    <value>Comptes et inscription</value>
+  </data>
+  <data name="legal.terms.3.text" xml:space="preserve">
+    <value>Certaines fonctionnalités nécessitent un compte. Vous êtes responsable de la confidentialité de vos identifiants de connexion et de toute activité effectuée sous votre compte.</value>
+  </data>
+  <data name="legal.terms.4.title" xml:space="preserve">
+    <value>Contenu et propriété intellectuelle</value>
+  </data>
+  <data name="legal.terms.4.text" xml:space="preserve">
+    <value>Tout le contenu publié sur Kreyol Music, y compris les articles, images, fichiers audio et vidéo, reste la propriété de ses détenteurs respectifs. Vous ne pouvez pas reproduire ou redistribuer le contenu sans autorisation.</value>
+  </data>
+  <data name="legal.terms.5.title" xml:space="preserve">
+    <value>Limitation de responsabilité</value>
+  </data>
+  <data name="legal.terms.5.text" xml:space="preserve">
+    <value>Kreyol Music fournit le service tel quel. Dans toute la mesure permise par la loi, nous ne sommes pas responsables des dommages indirects ou consécutifs découlant de votre utilisation du service.</value>
+  </data>
+  <data name="legal.terms.6.title" xml:space="preserve">
+    <value>Modification des présentes conditions</value>
+  </data>
+  <data name="legal.terms.6.text" xml:space="preserve">
+    <value>Nous pouvons mettre à jour ces conditions de temps à autre. L’utilisation continue du service après la publication des modifications constitue une acceptation des conditions révisées.</value>
+  </data>
+  <data name="legal.terms.7.title" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="legal.terms.7.text" xml:space="preserve">
+    <value>Toute question concernant ces conditions peut être adressée à l’équipe Kreyol Music via les options de contact disponibles sur le site.</value>
+  </data>
+  <data name="legal.agreements.title" xml:space="preserve">
+    <value>Accords d’utilisation</value>
+  </data>
+  <data name="legal.agreements.1.title" xml:space="preserve">
+    <value>Portée de cet accord</value>
+  </data>
+  <data name="legal.agreements.1.text" xml:space="preserve">
+    <value>Cet accord régit votre participation à la communauté Kreyol Music, y compris les comptes de membres et les contributions soumises.</value>
+  </data>
+  <data name="legal.agreements.2.title" xml:space="preserve">
+    <value>Conduite des membres</value>
+  </data>
+  <data name="legal.agreements.2.text" xml:space="preserve">
+    <value>Les membres s’engagent à interagir avec respect, à s’abstenir de tout comportement abusif et à suivre les règles de la communauté dans tous les espaces publics.</value>
+  </data>
+  <data name="legal.agreements.3.title" xml:space="preserve">
+    <value>Contenu des contributeurs</value>
+  </data>
+  <data name="legal.agreements.3.text" xml:space="preserve">
+    <value>Les contributeurs conservent la propriété de leur travail et accordent à Kreyol Music une licence pour publier, promouvoir et archiver leurs contributions sur la plateforme.</value>
+  </data>
+  <data name="legal.agreements.4.title" xml:space="preserve">
+    <value>Confidentialité et communications</value>
+  </data>
+  <data name="legal.agreements.4.text" xml:space="preserve">
+    <value>Nous traitons les données personnelles conformément à nos politiques et pouvons envoyer des communications de service liées à votre compte et à votre contenu.</value>
+  </data>
+  <data name="legal.agreements.5.title" xml:space="preserve">
+    <value>Résiliation</value>
+  </data>
+  <data name="legal.agreements.5.text" xml:space="preserve">
+    <value>Vous pouvez fermer votre compte à tout moment. Kreyol Music peut suspendre ou résilier les comptes qui enfreignent ces accords.</value>
+  </data>
+  <data name="legal.agreements.6.title" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="legal.agreements.6.text" xml:space="preserve">
+    <value>Pour toute question concernant cet accord, contactez l’équipe Kreyol Music via les options de contact disponibles sur le site.</value>
   </data>
 </root>

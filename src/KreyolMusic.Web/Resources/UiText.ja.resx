@@ -134,7 +134,7 @@
     <comment>No preference</comment>
   </data>
   <data name="join.terms" xml:space="preserve">
-    <value>利用規約とユーザー同意事項に同意します。</value>
+    <value>[利用規約]と[ユーザー契約]に同意します。</value>
     <comment>I agree to the Terms of Use and the User Agreements.</comment>
   </data>
   <data name="join.termsRequired" xml:space="preserve">
@@ -3025,5 +3025,92 @@
   </data>
   <data name="home.albums" xml:space="preserve">
     <value>アルバム</value>
+  </data>
+  <data name="legal.updated" xml:space="preserve">
+    <value>最終更新日：2026年1月1日</value>
+  </data>
+  <data name="legal.terms.title" xml:space="preserve">
+    <value>利用規約</value>
+  </data>
+  <data name="legal.terms.1.title" xml:space="preserve">
+    <value>規約への同意</value>
+  </data>
+  <data name="legal.terms.1.text" xml:space="preserve">
+    <value>Kreyol Music のウェブサイトとサービスにアクセスまたは利用することにより、本利用規約に拘束されることに同意したものとみなされます。本規約のいずれかの部分に同意できない場合は、サービスを利用しないでください。</value>
+  </data>
+  <data name="legal.terms.2.title" xml:space="preserve">
+    <value>サービスの利用</value>
+  </data>
+  <data name="legal.terms.2.text" xml:space="preserve">
+    <value>本規約に従い、個人的かつ非営利の目的でサービスを利用できます。サービスを不正に利用したり、不正アクセスを試みたり、その動作を妨害したりしないことに同意するものとします。</value>
+  </data>
+  <data name="legal.terms.3.title" xml:space="preserve">
+    <value>アカウントと登録</value>
+  </data>
+  <data name="legal.terms.3.text" xml:space="preserve">
+    <value>一部の機能にはアカウントが必要です。ログイン情報の機密性を保ち、アカウント上で行われるすべての活動について責任を負うものとします。</value>
+  </data>
+  <data name="legal.terms.4.title" xml:space="preserve">
+    <value>コンテンツと知的財産</value>
+  </data>
+  <data name="legal.terms.4.text" xml:space="preserve">
+    <value>記事、画像、音声、動画を含む Kreyol Music 上で公開されるすべてのコンテンツは、それぞれの権利者の財産です。許可なくコンテンツを複製または再配布することはできません。</value>
+  </data>
+  <data name="legal.terms.5.title" xml:space="preserve">
+    <value>責任の制限</value>
+  </data>
+  <data name="legal.terms.5.text" xml:space="preserve">
+    <value>Kreyol Music はサービスを現状有姿で提供します。法律で認められる最大限の範囲において、当社はサービスの利用に起因する間接損害または結果的損害について責任を負いません。</value>
+  </data>
+  <data name="legal.terms.6.title" xml:space="preserve">
+    <value>本規約の変更</value>
+  </data>
+  <data name="legal.terms.6.text" xml:space="preserve">
+    <value>当社は随時本規約を更新することがあります。変更掲載後もサービスを利用し続けることは、改訂後の規約に同意したものとみなされます。</value>
+  </data>
+  <data name="legal.terms.7.title" xml:space="preserve">
+    <value>お問い合わせ</value>
+  </data>
+  <data name="legal.terms.7.text" xml:space="preserve">
+    <value>本規約に関するご質問は、サイト上の連絡手段を通じて Kreyol Music チームへお送りいただけます。</value>
+  </data>
+  <data name="legal.agreements.title" xml:space="preserve">
+    <value>ユーザー契約</value>
+  </data>
+  <data name="legal.agreements.1.title" xml:space="preserve">
+    <value>本契約の範囲</value>
+  </data>
+  <data name="legal.agreements.1.text" xml:space="preserve">
+    <value>本契約は、メンバーアカウントと貢献者による投稿を含む、Kreyol Music コミュニティへの参加を規定します。</value>
+  </data>
+  <data name="legal.agreements.2.title" xml:space="preserve">
+    <value>メンバーの行動</value>
+  </data>
+  <data name="legal.agreements.2.text" xml:space="preserve">
+    <value>メンバーは、敬意を持って交流し、虐待的な行為を慎み、すべての公共の場でコミュニティガイドラインに従うことに同意します。</value>
+  </data>
+  <data name="legal.agreements.3.title" xml:space="preserve">
+    <value>貢献者のコンテンツ</value>
+  </data>
+  <data name="legal.agreements.3.text" xml:space="preserve">
+    <value>貢献者は自身の作品の所有権を保持し、プラットフォーム上でその貢献を公開、宣伝、アーカイブするライセンスを Kreyol Music に付与します。</value>
+  </data>
+  <data name="legal.agreements.4.title" xml:space="preserve">
+    <value>プライバシーと連絡</value>
+  </data>
+  <data name="legal.agreements.4.text" xml:space="preserve">
+    <value>当社は、当社のポリシーに記載されているとおりに個人データを処理し、アカウントとコンテンツに関連するサービス通知を送信することがあります。</value>
+  </data>
+  <data name="legal.agreements.5.title" xml:space="preserve">
+    <value>契約の終了</value>
+  </data>
+  <data name="legal.agreements.5.text" xml:space="preserve">
+    <value>いつでもアカウントを閉鎖できます。Kreyol Music は、本契約に違反したアカウントを停止または終了することがあります。</value>
+  </data>
+  <data name="legal.agreements.6.title" xml:space="preserve">
+    <value>お問い合わせ</value>
+  </data>
+  <data name="legal.agreements.6.text" xml:space="preserve">
+    <value>本契約に関するご質問は、サイト上の連絡手段を通じて Kreyol Music チームへお問い合わせください。</value>
   </data>
 </root>

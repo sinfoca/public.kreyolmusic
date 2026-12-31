@@ -251,6 +251,9 @@ main { padding: var(--space-6) 0 var(--space-8); }
 /* Article and event pages */
 .article { width: var(--container-reading); margin: 0 auto; }
 .article h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); line-height: .95; letter-spacing: -.045em; font-weight: 700; margin: var(--space-4) 0; }
+.legal h2 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-lg); line-height: 1.25; }
+.legal p { margin: 0 0 var(--space-3); }
+.legal .legal-other { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .crumbs { display: flex; gap: 8px; flex-wrap: wrap; font-size: var(--text-sm); margin: 0; }
 .crumbs > * + *::before { content: "›"; content: "›" / ""; display: inline-block; margin-right: 8px; color: var(--color-text-muted); }
 .crumbs [aria-current] { color: var(--color-text-muted); overflow-wrap: anywhere; }
