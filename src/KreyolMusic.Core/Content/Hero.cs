@@ -14,7 +14,7 @@ public sealed record HeroSlide(HeroKind Kind, EventSummary? Event = null, Articl
     ReleaseSummary? Release = null, Contest? Contest = null);
 
 /// <summary>Chooses what the home page hero shows: today's events and articles, mixed with a coming show, an open contest
-/// and a featured album. Recent stories fill it on quiet days, so it is never empty. Pure, so it is unit-tested.</summary>
+/// and a featured album. A second album and stories without a hero date fill it on quiet days. Pure, so it is unit-tested.</summary>
 public static class HeroMix
 {
     public const int Max = 6;
@@ -23,9 +23,10 @@ public static class HeroMix
     public const int ComingDays = 30;
 
     /// <param name="turn">Goes up by one every hour: days with many articles show others each time.</param>
+    /// <param name="fillers">Articles without a hero date. One dated for another day waits for its day.</param>
     public static IReadOnlyList<HeroSlide> Compose(DateOnly today, int turn, IReadOnlyList<EventSummary> todayEvents,
         IReadOnlyList<HeroArticle> todayArticles, IReadOnlyList<EventSummary> upcoming, IReadOnlyList<ReleaseSummary> releases,
-        Contest? contest, IReadOnlyList<ArticleSummary> latest)
+        Contest? contest, IReadOnlyList<ArticleSummary> fillers)
     {
         var coming = upcoming.FirstOrDefault(e => e.StartsOn > today && e.StartsOn.DayNumber - today.DayNumber <= ComingDays
                                                   && todayEvents.All(n => n.EventId != e.EventId));
@@ -41,10 +42,16 @@ public static class HeroMix
             .Take(todayArticles.Count > 0 ? room - 1 : room).ToList();
         lead.AddRange(Pick(todayArticles, room - lead.Count, turn).Select(a => new HeroSlide(HeroKind.Pick, Article: a)));
 
-        var shown = lead.Where(s => s.Article is not null).Select(s => s.Article!.NewsId).ToHashSet();
-        var missing = Math.Max(0, Min - lead.Count - others.Count);
-        lead.AddRange(Varied(latest.Where(a => !shown.Contains(a.NewsId)).ToList(), missing, a => a.SiteId)
-            .Select(a => new HeroSlide(HeroKind.Story, Article: a)));
+        var missing = Min - lead.Count - others.Count;
+        if (missing > 1 && releases.Count > 1)
+        {
+            others.Add(new HeroSlide(HeroKind.Album, Release: releases[(today.DayNumber + releases.Count / 2) % releases.Count]));
+            missing--;
+        }
+        // The next ones every day, in a fixed mixed order, so each has its turn before one comes back.
+        var mixed = fillers.OrderBy(a => Shuffle(a.NewsId, 0)).ToList();
+        lead.AddRange(Enumerable.Range(0, Math.Clamp(missing, 0, mixed.Count))
+            .Select(i => new HeroSlide(HeroKind.Story, Article: mixed[(int)(((long)today.DayNumber * (Min - 1) + i) % mixed.Count)])));
 
         // One of each in turn, so two of the same kind rarely follow each other.
         var slides = new List<HeroSlide>();
@@ -99,6 +106,9 @@ public sealed record HeroToday(IReadOnlyList<EventSummary> Events, IReadOnlyList
 public interface IHeroRepository
 {
     Task<HeroToday> GetTodayAsync(string lang, DateOnly today, CancellationToken ct = default);
+
+    /// <summary>Published articles without a hero date, newest first.</summary>
+    Task<IReadOnlyList<ArticleSummary>> GetFillersAsync(string lang, int limit, CancellationToken ct = default);
 }
 
 /// <summary>Reads both in one query (fn_public_hero_list), which also holds the date rules.</summary>
@@ -127,5 +137,21 @@ public sealed class NpgsqlHeroRepository(NpgsqlDataSource db) : IHeroRepository
         }
         var places = await EventPlaces.ReadAsync(db, events.Select(e => e.EventId), ct);
         return new HeroToday(events.ConvertAll(e => e with { Place = places.GetValueOrDefault(e.EventId) }), articles);
+    }
+
+    public async Task<IReadOnlyList<ArticleSummary>> GetFillersAsync(string lang, int limit, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "public.fn_public_hero_filler", P("p_lang", lang), P("p_limit", limit));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        string? Str(int i) => r.IsDBNull(i) ? null : r.GetString(i);
+        var list = new List<ArticleSummary>();
+        while (await r.ReadAsync(ct))
+        {
+            var title = r.GetString(5).Trim();
+            list.Add(new ArticleSummary(r.GetInt64(0), r.GetInt16(1), r.GetString(4), title, Str(6),
+                ArticleAssembler.HeroPath(Str(2), Str(3)), r.IsDBNull(8) ? null : r.GetFieldValue<DateTimeOffset>(8),
+                ArticleAssembler.SlugFor(lang, title, Str(7))));
+        }
+        return list;
     }
 }

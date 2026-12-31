@@ -13,8 +13,8 @@ public sealed class HeroMixTests
     private static ReleaseSummary R(long id) => new(id, 1, $"r{id}", null, null);
 
     private static IReadOnlyList<HeroSlide> Mix(EventSummary[]? today = null, HeroArticle[]? articles = null, EventSummary[]? upcoming = null,
-        ReleaseSummary[]? releases = null, ArticleSummary[]? latest = null, int turn = 0) =>
-        HeroMix.Compose(Today, turn, today ?? [], articles ?? [], upcoming ?? [], releases ?? [], null, latest ?? []);
+        ReleaseSummary[]? releases = null, ArticleSummary[]? fillers = null, int turn = 0, int day = 0) =>
+        HeroMix.Compose(Today.AddDays(day), turn, today ?? [], articles ?? [], upcoming ?? [], releases ?? [], null, fillers ?? []);
 
     [Fact]
     public void Mixes_today_with_a_coming_show_and_an_album()
@@ -25,18 +25,24 @@ public sealed class HeroMixTests
     }
 
     [Fact]
-    public void A_quiet_day_is_filled_with_stories_from_different_cultures()
+    public void A_quiet_day_is_filled_with_two_albums_and_stories()
     {
-        var s = Mix(latest: [A(1, 21), A(2, 21), A(3, 21), A(4, 5), A(5, 6), A(6, 7), A(7, 8)]);
-        Assert.Equal([1L, 4L, 5L, 6L, 7L], s.Select(x => x.Article!.NewsId));
+        var s = Mix(releases: [R(1), R(2), R(3)], fillers: [A(1), A(2), A(3), A(4), A(5)]);
+        Assert.Equal([HeroKind.Story, HeroKind.Album, HeroKind.Story, HeroKind.Album, HeroKind.Story], s.Select(x => x.Kind));
+        Assert.NotEqual(s[1].Release, s[3].Release);
         Assert.Empty(Mix());
+        Assert.Equal(2, Mix(fillers: [A(1), A(2)]).Count);
     }
 
     [Fact]
-    public void A_story_is_never_shown_twice()
+    public void Quiet_days_in_a_row_show_other_stories()
     {
-        var s = Mix(articles: [H(10, 4)], latest: [A(10), A(11), A(12)]);
-        Assert.Equal([10L, 11L, 12L], s.Select(x => x.Article!.NewsId));
+        var fillers = Enumerable.Range(1, 19).Select(i => A(i)).ToArray();
+        var days = Enumerable.Range(0, 14).Select(d => Mix(releases: [R(1), R(2)], fillers: fillers, day: d)
+            .Where(x => x.Article is not null).Select(x => x.Article!.NewsId).ToList()).ToList();
+        Assert.All(days, d => { Assert.Equal(3, d.Count); Assert.Distinct(d); });
+        for (var d = 1; d < days.Count; d++) Assert.Empty(days[d].Intersect(days[d - 1]));
+        Assert.True(days.SelectMany(d => d).Distinct().Count() > 15);
     }
 
     [Fact]
