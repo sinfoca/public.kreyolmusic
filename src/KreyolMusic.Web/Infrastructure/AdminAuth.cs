@@ -6,17 +6,67 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace KreyolMusic.Web.Infrastructure;
 
+/// <summary>The admin's two cookies. "Admin" is the session, given only after the second step. "AdminStep" says that the
+/// password was right: it lasts 10 minutes and opens nothing but the code and set-up pages.</summary>
 public static class AdminAuth
 {
     public const string SchemeName = "Admin";
+    public const string StepScheme = "AdminStep";
     public const string Policy = "admin";
+    private const string StampClaim = "stamp";
+    private const string SecretClaim = "secret";
+    private const string ReplaceClaim = "replace";
 
-    public static Task SignInAsync(HttpContext ctx, AdminUser admin) =>
-        ctx.SignInAsync(SchemeName, new ClaimsPrincipal(new ClaimsIdentity(
-            [new Claim(ClaimTypes.NameIdentifier, admin.UserId.ToString()), new Claim(ClaimTypes.Email, admin.Email)],
-            AdminAuth.SchemeName)));
+    /// <summary>Between the password and the code. Secret is the authenticator secret being set up; Replace is true when they
+    /// already have an authenticator app and proved it, so a new one may take its place.</summary>
+    public sealed record Step(Guid UserId, string? Secret, bool Replace);
 
-    public static Task SignOutAsync(HttpContext ctx) => ctx.SignOutAsync(SchemeName);
+    public static async Task SignInAsync(HttpContext ctx, AdminUser admin, Guid stamp)
+    {
+        await ctx.SignOutAsync(StepScheme);
+        await ctx.SignInAsync(SchemeName, Principal(SchemeName, admin.UserId, new(ClaimTypes.Email, admin.Email), new(StampClaim, stamp.ToString())));
+    }
+
+    public static async Task SignOutAsync(HttpContext ctx)
+    {
+        await ctx.SignOutAsync(StepScheme);
+        await ctx.SignOutAsync(SchemeName);
+    }
+
+    public static Task StartStepAsync(HttpContext ctx, Step step)
+    {
+        var claims = new List<Claim>();
+        if (step.Secret is not null) claims.Add(new(SecretClaim, step.Secret));
+        if (step.Replace) claims.Add(new(ReplaceClaim, "true"));
+        return ctx.SignInAsync(StepScheme, Principal(StepScheme, step.UserId, [.. claims]));
+    }
+
+    public static async Task<Step?> StepAsync(HttpContext ctx)
+    {
+        var result = await ctx.AuthenticateAsync(StepScheme);
+        return result.Succeeded && Guid.TryParse(result.Principal.FindFirstValue(ClaimTypes.NameIdentifier), out var id)
+            ? new(id, result.Principal.FindFirstValue(SecretClaim), result.Principal.HasClaim(ReplaceClaim, "true")) : null;
+    }
+
+    /// <summary>Ends a session made before two-factor was set up, or before a password or two-factor change.</summary>
+    public static async Task ValidateAsync(CookieValidatePrincipalContext context)
+    {
+        var store = context.HttpContext.RequestServices.GetRequiredService<IAdminSecurityStore>();
+        if (Guid.TryParse(context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier), out var id)
+            && Guid.TryParse(context.Principal?.FindFirstValue(StampClaim), out var stamp)
+            && await store.GetAsync(id, context.HttpContext.RequestAborted) is { IsEnrolled: true } security
+            && security.SessionStamp == stamp) return;
+        context.RejectPrincipal();
+        await context.HttpContext.SignOutAsync(SchemeName);
+    }
+
+    /// <summary>Only an /admin page of this site.</summary>
+    public static string SafeReturn(string? r) =>
+        r is not null && (r == "/admin" || r.StartsWith("/admin/", StringComparison.Ordinal)) && !r.StartsWith("/admin/sign-", StringComparison.Ordinal)
+            && !r.Contains("//") && !r.Contains('\\') ? r : "/admin";
+
+    private static ClaimsPrincipal Principal(string scheme, Guid userId, params Claim[] claims) =>
+        new(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, userId.ToString()), .. claims], scheme));
 }
 
 /// <summary>The signed-in admin, loaded from the database once per request. A profile that is no longer

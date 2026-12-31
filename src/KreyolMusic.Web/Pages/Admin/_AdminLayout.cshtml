@@ -53,11 +53,12 @@
                     <a href="/admin/log" aria-current="@Current("/admin/log")">Activity log</a>
                 }
                 <a href="/admin/profile" aria-current="@Current("/admin/profile")">My profile</a>
+                <a href="/admin/two-factor" aria-current="@Current("/admin/two-factor")">Two-factor sign-in</a>
                 <a href="/">View the site</a>
             </nav>
         }
         <main class="admin-main">
-            @if (page?.Flash is { } flash) { <p class="admin-flash" role="status">@flash</p> }
+            @if ((page?.Flash ?? TempData["admin.flash"] as string) is { } flash) { <p class="admin-flash" role="status">@flash</p> }
             @RenderBody()
         </main>
     </div>

@@ -43,8 +43,8 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
             await store.LogAsync(account.UserId, normalized, "signin.not_admin", null, ip, now, ct);
             return (AdminSignIn.NotAdmin, null);
         }
+        // The password alone opens nothing: AdminSecurityService checks the second step and logs the sign-in.
         await store.ClearFailuresAsync(normalized, ct);
-        await store.LogAsync(admin.UserId, admin.Email, "signin", null, ip, now, ct);
         return (AdminSignIn.Ok, admin);
     }
 

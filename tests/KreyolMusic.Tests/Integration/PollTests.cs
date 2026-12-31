@@ -118,7 +118,7 @@ public sealed class PollTests : IAsyncLifetime
         await Fans.SetRoleAsync("fan@example.com", "moderator");
         Assert.Contains("<li>De (0)</li>", await Html(_fan, "/en/moderation"));
         var admin = _factory.Browser();
-        await admin.SubmitFormAsync("/admin/sign-in", new() { ["email"] = "owner@example.com", ["password"] = "owner-pass-1" });
+        await admin.AdminSignInAsync(_factory, new() { ["email"] = "owner@example.com", ["password"] = "owner-pass-1" });
         Assert.Contains("<li>De (0)</li>", await Html(admin, "/admin/community"));
 
         // A moderator's change doesn't take it down; after a vote nobody can change it.

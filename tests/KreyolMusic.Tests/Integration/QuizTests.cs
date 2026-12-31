@@ -57,7 +57,7 @@ public sealed class QuizTests : IAsyncLifetime
     private async Task<HttpClient> OwnerAsync()
     {
         var owner = _factory.Browser();
-        var r = await owner.SubmitFormAsync("/admin/sign-in", new() { ["Email"] = "owner@example.com", ["Password"] = "owner-pass-1" });
+        var r = await owner.AdminSignInAsync(_factory, new() { ["Email"] = "owner@example.com", ["Password"] = "owner-pass-1" });
         Assert.Equal(HttpStatusCode.Redirect, r.StatusCode);
         return owner;
     }
@@ -152,7 +152,7 @@ public sealed class QuizTests : IAsyncLifetime
 
         await Fans.ExecAsync("insert into fans.admin_access (user_id, sections) values ('00000000-0000-0000-0000-000000000006', '{news}') on conflict (user_id) do update set sections = '{news}', is_owner = false");
         var editor = _factory.Browser();
-        await editor.SubmitFormAsync("/admin/sign-in", new() { ["Email"] = "editor@example.com", ["Password"] = "editor-pass-1" });
+        await editor.AdminSignInAsync(_factory, new() { ["Email"] = "editor@example.com", ["Password"] = "editor-pass-1" });
         Assert.Equal("/admin", (await editor.GetAsync("/admin/quiz")).Location());
     }
 

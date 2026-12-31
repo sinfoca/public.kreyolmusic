@@ -20,7 +20,7 @@ public sealed class AdminModeratorsTests : IAsyncLifetime
     private async Task<HttpClient> AdminAsync(string who)
     {
         var client = _factory.Browser();
-        var r = await client.SubmitFormAsync("/admin/sign-in", new() { ["email"] = $"{who}@example.com", ["password"] = $"{who}-pass-1" });
+        var r = await client.AdminSignInAsync(_factory, new() { ["email"] = $"{who}@example.com", ["password"] = $"{who}-pass-1" });
         Assert.Equal("/admin", r.Location());
         return client;
     }

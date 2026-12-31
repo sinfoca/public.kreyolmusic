@@ -225,7 +225,7 @@ public sealed class TranslationJobTests : IAsyncLifetime
         async Task<HttpClient> SignIn(string who)
         {
             var c = _factory.Browser();
-            await c.SubmitFormAsync("/admin/sign-in", new() { ["email"] = $"{who}@example.com", ["password"] = $"{who}-pass-1" });
+            await c.AdminSignInAsync(_factory, new() { ["email"] = $"{who}@example.com", ["password"] = $"{who}-pass-1" });
             return c;
         }
         Assert.Equal(HttpStatusCode.Redirect, (await (await SignIn("editor")).GetAsync("/admin/translations")).StatusCode);

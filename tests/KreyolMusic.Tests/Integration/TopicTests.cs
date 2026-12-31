@@ -128,7 +128,7 @@ public sealed class TopicTests : IAsyncLifetime
     {
         const string page = "/admin/community/topics";
         var admin = _factory.Browser();
-        await admin.SubmitFormAsync("/admin/sign-in", new() { ["email"] = "owner@example.com", ["password"] = "owner-pass-1" });
+        await admin.AdminSignInAsync(_factory, new() { ["email"] = "owner@example.com", ["password"] = "owner-pass-1" });
 
         await admin.SubmitFormAsync(page, new() { ["key"] = "", ["names[en]"] = "Film and TV", ["names[fr]"] = "Films et télé", ["sortOrder"] = "5", ["isActive"] = "true" });
         var fr = await Html(_anon, "/fr/community");
