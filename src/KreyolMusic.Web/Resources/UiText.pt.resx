@@ -3213,4 +3213,187 @@
   <data name="quiz.done" xml:space="preserve">
     <value>Você já respondeu hoje. Ver a resposta</value>
   </data>
+  <data name="credits.title" xml:space="preserve">
+    <value>Créditos</value>
+  </data>
+  <data name="credits.balance" xml:space="preserve">
+    <value>créditos para todos os seus negócios</value>
+  </data>
+  <data name="credits.lead" xml:space="preserve">
+    <value>Use-os para ampliar seus anúncios e promover seus negócios e eventos.</value>
+  </data>
+  <data name="credits.buy" xml:space="preserve">
+    <value>Comprar créditos</value>
+  </data>
+  <data name="credits.listings" xml:space="preserve">
+    <value>Seus anúncios</value>
+  </data>
+  <data name="credits.rule" xml:space="preserve">
+    <value>Uma forma de comprar é grátis. Cada forma extra custa {0} créditos por mês, e fotos e vídeo custam {1}. Você nunca paga mais de {2} por mês por um negócio.</value>
+  </data>
+  <data name="credits.onceApproved" xml:space="preserve">
+    <value>Aguardando aprovação. Os créditos só são usados depois da aprovação.</value>
+  </data>
+  <data name="credits.waiting" xml:space="preserve">
+    <value>Uma parte ainda não aparece: você precisa de mais créditos. Ela aparece sozinha quando você tiver o suficiente.</value>
+  </data>
+  <data name="credits.paidUntil" xml:space="preserve">
+    <value>Pago até {0}, depois grátis</value>
+  </data>
+  <data name="credits.renews" xml:space="preserve">
+    <value>Renova em {0}</value>
+  </data>
+  <data name="credits.freeListing" xml:space="preserve">
+    <value>No site, grátis</value>
+  </data>
+  <data name="credits.free" xml:space="preserve">
+    <value>Grátis</value>
+  </data>
+  <data name="credits.perMonth" xml:space="preserve">
+    <value>{0} créditos por mês</value>
+  </data>
+  <data name="credits.runOut" xml:space="preserve">
+    <value>Se seus créditos acabarem, seus anúncios continuam no ar com uma forma de comprar. Nada é apagado, e o resto volta quando você tiver créditos de novo.</value>
+  </data>
+  <data name="credits.promote" xml:space="preserve">
+    <value>Promover</value>
+  </data>
+  <data name="credits.service.featured" xml:space="preserve">
+    <value>Primeiro na categoria</value>
+  </data>
+  <data name="credits.service.event" xml:space="preserve">
+    <value>Topo da página de eventos</value>
+  </data>
+  <data name="credits.service.newsletter" xml:space="preserve">
+    <value>Menção no e-mail semanal</value>
+  </data>
+  <data name="credits.service.home" xml:space="preserve">
+    <value>Banner na página inicial</value>
+  </data>
+  <data name="credits.about.featured" xml:space="preserve">
+    <value>Seu negócio aparece antes dos outros da categoria por {0} dias.</value>
+  </data>
+  <data name="credits.about.event" xml:space="preserve">
+    <value>Seu evento aparece acima dos outros por {0} dias.</value>
+  </data>
+  <data name="credits.about.newsletter" xml:space="preserve">
+    <value>Uma menção no próximo e-mail semanal para os fãs.</value>
+  </data>
+  <data name="credits.about.home" xml:space="preserve">
+    <value>Seu negócio aparece no topo da página inicial por {0} dias.</value>
+  </data>
+  <data name="credits.amount" xml:space="preserve">
+    <value>{0} créditos</value>
+  </data>
+  <data name="credits.needEvent" xml:space="preserve">
+    <value>Primeiro você precisa de um próximo evento no site.</value>
+  </data>
+  <data name="credits.needListing" xml:space="preserve">
+    <value>Primeiro você precisa de um negócio aprovado.</value>
+  </data>
+  <data name="credits.whichEvent" xml:space="preserve">
+    <value>Qual evento?</value>
+  </data>
+  <data name="credits.whichListing" xml:space="preserve">
+    <value>Qual negócio?</value>
+  </data>
+  <data name="credits.use" xml:space="preserve">
+    <value>Usar {0} créditos</value>
+  </data>
+  <data name="credits.notEnough" xml:space="preserve">
+    <value>Você não tem créditos suficientes para isso.</value>
+  </data>
+  <data name="credits.running" xml:space="preserve">
+    <value>Em andamento e em breve</value>
+  </data>
+  <data name="credits.packFor" xml:space="preserve">
+    <value>por {0}</value>
+  </data>
+  <data name="credits.bonus" xml:space="preserve">
+    <value>{0} créditos de bônus</value>
+  </data>
+  <data name="credits.packNote" xml:space="preserve">
+    <value>Você paga com cartão em uma página segura. Os créditos comprados não expiram. Servem apenas para os serviços da Kreyol Music e não podem ser trocados por dinheiro.</value>
+  </data>
+  <data name="credits.history" xml:space="preserve">
+    <value>Histórico de créditos</value>
+  </data>
+  <data name="credits.noHistory" xml:space="preserve">
+    <value>Nada ainda.</value>
+  </data>
+  <data name="credits.date" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="credits.what" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="credits.left" xml:space="preserve">
+    <value>Saldo</value>
+  </data>
+  <data name="credits.kind.welcome" xml:space="preserve">
+    <value>Créditos de boas-vindas</value>
+  </data>
+  <data name="credits.kind.purchase" xml:space="preserve">
+    <value>Créditos comprados</value>
+  </data>
+  <data name="credits.kind.listing" xml:space="preserve">
+    <value>Anúncio</value>
+  </data>
+  <data name="credits.kind.admin" xml:space="preserve">
+    <value>Da Kreyol Music</value>
+  </data>
+  <data name="credits.offer" xml:space="preserve">
+    <value>Grátis com uma forma de comprar. Use créditos para adicionar mais.</value>
+  </data>
+  <data name="credits.thisListing" xml:space="preserve">
+    <value>Este anúncio:</value>
+  </data>
+  <data name="credits.formNote" xml:space="preserve">
+    <value>Você tem {0} créditos. Eles só são usados depois que seu negócio é aprovado e, então, todo mês.</value>
+  </data>
+  <data name="credits.sponsored" xml:space="preserve">
+    <value>Patrocinado</value>
+  </data>
+  <data name="credits.topEvents" xml:space="preserve">
+    <value>Eventos em destaque</value>
+  </data>
+  <data name="credits.deleteLoses" xml:space="preserve">
+    <value>Seus {0} créditos serão perdidos e não podem ser devolvidos.</value>
+  </data>
+  <data name="credits.bought" xml:space="preserve">
+    <value>Obrigado! Seus créditos já estão aqui.</value>
+  </data>
+  <data name="credits.paymentWaits" xml:space="preserve">
+    <value>Seu pagamento ainda não foi confirmado. Seus créditos aparecem aqui assim que for.</value>
+  </data>
+  <data name="credits.paymentDown" xml:space="preserve">
+    <value>A página de pagamento não pode ser aberta agora. Nada foi cobrado. Tente de novo em alguns minutos.</value>
+  </data>
+  <data name="credits.promoted" xml:space="preserve">
+    <value>Pronto! De {0} a {1}.</value>
+  </data>
+  <data name="credits.promotedNews" xml:space="preserve">
+    <value>Pronto! Estará no e-mail semanal de {0}.</value>
+  </data>
+  <data name="credits.full" xml:space="preserve">
+    <value>Todos os lugares estão ocupados agora. Nenhum crédito foi usado. Tente de novo em alguns dias.</value>
+  </data>
+  <data name="credits.noNewsletter" xml:space="preserve">
+    <value>O e-mail semanal não está sendo enviado agora. Nenhum crédito foi usado.</value>
+  </data>
+  <data name="credits.notReady" xml:space="preserve">
+    <value>Primeiro precisa estar no site, e um evento não pode ter terminado. Nenhum crédito foi usado.</value>
+  </data>
+  <data name="credits.pickOne" xml:space="preserve">
+    <value>Escolha um dos seus negócios ou eventos.</value>
+  </data>
+  <data name="credits.mailSubject" xml:space="preserve">
+    <value>Seus créditos da Kreyol Music estão acabando</value>
+  </data>
+  <data name="credits.mailText" xml:space="preserve">
+    <value>Seus anúncios renovam a partir de {0}. São necessários {1} créditos, e você tem {2}.</value>
+  </data>
+  <data name="credits.mailOpen" xml:space="preserve">
+    <value>Ver meus créditos</value>
+  </data>
 </root>

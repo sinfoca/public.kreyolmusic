@@ -20,7 +20,8 @@ public sealed class EmailLinks(IConfiguration config, StorageOptions storage)
 /// <summary>Finds what is new, then emails the fans who asked: alerts once a day at most, the weekly email from Friday.
 /// Nothing is sent until an owner switches emails on at /admin/emails.</summary>
 public sealed class FanEmails(IAlertStore store, IEventRepository events, IContentRepository content, ISocialStore social,
-    ITranslationStore translations, SiteRegistry sites, IEmailSender email, EmailLinks links, StorageOptions storage, TimeProvider time, ILogger<FanEmails> log)
+    ITranslationStore translations, SiteRegistry sites, IEmailSender email, EmailLinks links, StorageOptions storage, TimeProvider time, ILogger<FanEmails> log,
+    KreyolMusic.Core.Credits.ICreditStore credits, KreyolMusic.Core.Market.IStoreRepository stores)
 {
     private const int MaxFailures = 5;
     private const int AlertItems = 5;
@@ -141,6 +142,13 @@ public sealed class FanEmails(IAlertStore store, IEventRepository events, IConte
             .Select(e => new Line(e.Title, EventDates.Format(e.StartsOn, e.EndsOn, lang), Url(SiteUrls.Event(lang, e.EventId, e.Slug)), Image(e.ImagePath)))
             .ToList();
         if (upcoming.Count > 0) sections.Add(new(UiText.Get(lang, "emails.comingUp"), upcoming));
+
+        // Businesses that paid for a mention, always marked as sponsored.
+        var sponsors = new List<Line>();
+        foreach (var id in await credits.PromotedAsync(KreyolMusic.Core.Credits.CreditService.Newsletter, now, ct))
+            if (await stores.GetAsync(id, now, ct) is { IsListed: true } s)
+                sponsors.Add(new(s.Name, s.Tagline, Url(SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))), null));
+        if (sponsors.Count > 0) sections.Add(new(UiText.Get(lang, "credits.sponsored"), sponsors));
 
         // The question alone stays pinned for weeks: not worth an email.
         return mine.Count + songs.Count + stories.Count + upcoming.Count == 0 ? null

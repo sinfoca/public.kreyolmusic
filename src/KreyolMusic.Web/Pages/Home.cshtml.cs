@@ -16,7 +16,8 @@ namespace KreyolMusic.Web.Pages;
 public sealed class HomeModel(IEventRepository events, IMusicRepository music,
     IStoreRepository stores, ISocialStore social, SiteRegistry sites, TimeProvider time, ITranslationStore translations,
     IPlaylistStore playlists, IHeroRepository hero, IContestStore contests, IFollowRepository follows, IAlertStore alerts,
-    IEventGoingStore going, SongCatalog catalog, HomeStories homeStories, QuizDay quizDay) : SitePageModel
+    IEventGoingStore going, SongCatalog catalog, HomeStories homeStories, QuizDay quizDay,
+    KreyolMusic.Core.Credits.ICreditStore credits) : SitePageModel
 {
     public const int StoryCount = 8;
     public const int EventCount = 4;
@@ -58,6 +59,9 @@ public sealed class HomeModel(IEventRepository events, IMusicRepository music,
     public IReadOnlyList<ArticleSummary> Stories { get; private set; } = [];
     public IReadOnlyList<Site> Sites { get; private set; } = [];
 
+    /// <summary>Businesses that paid for the homepage banner.</summary>
+    public IReadOnlyList<Store> Banners { get; private set; } = [];
+
     public async Task OnGetAsync(CancellationToken ct)
     {
         var now = time.GetUtcNow();
@@ -88,6 +92,10 @@ public sealed class HomeModel(IEventRepository events, IMusicRepository music,
         await FindWeekAsync(groups.Upcoming, today, ct);
         Playlists = await playlists.ListedAsync(PlaylistCount, ct);
         Businesses = (await stores.SearchAsync(new BusinessQuery(Limit: BusinessCount), now, ct)).Items;
+        var banners = new List<Store>();
+        foreach (var id in await credits.PromotedAsync(KreyolMusic.Core.Credits.CreditService.Home, now, ct))
+            if (await stores.GetAsync(id, now, ct) is { IsListed: true } s) banners.Add(s);
+        Banners = banners;
 
         var meta = new PageMeta
         {
