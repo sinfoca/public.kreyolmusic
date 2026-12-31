@@ -95,6 +95,8 @@ public static class SiteUrls
     public static string Cultures(string lang) => $"/{lang}/cultures";
 
     public static string About(string lang) => $"/{lang}/about";
+    public static string TermsOfUse(string lang) => $"/{lang}/terms-of-use";
+    public static string UserAgreements(string lang) => $"/{lang}/user-agreements";
 
     public static string Radio(string lang) => $"/{lang}/radio";
     /// <summary>The small pop-out player window, which keeps playing while the visitor browses.</summary>

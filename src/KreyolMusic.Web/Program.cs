@@ -273,6 +273,10 @@ builder.Services.AddRazorPages(o =>
     // The live site's About page is /connect.
     o.Conventions.AddPageRoute("/About/Index", "about");
     o.Conventions.AddPageRoute("/About/Index", "connect");
+    // Terms of use and user agreements share a page; without a language, the live site's addresses.
+    o.Conventions.AddPageRoute("/Legal/Index", "{lang:lang}/user-agreements");
+    o.Conventions.AddPageRoute("/Legal/Index", "terms-of-use");
+    o.Conventions.AddPageRoute("/Legal/Index", "user-agreements");
     // (/{lang}/news itself is the page's own @page route.)
     o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
     foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })

@@ -134,7 +134,7 @@ public sealed class HomePageTests : IAsyncLifetime
             Assert.Contains($">{h}</h2>", footer);
         foreach (var link in new[] { "/en/music", "/en/artists", "/en/playlists", "/en/radio", "/en/shows", "/en/news", "/en/events",
                      "/en/marketplace", "/en/store", "/en/search", "/en/community", "/en/account/events/edit", "/en/account/stores/edit",
-                     "/en/contributors", "/en/sign-in", "/en/about", "/1/en", "/fr/events", "mailto:administration@kreyolmusic.com" })
+                     "/en/contributors", "/en/sign-in", "/en/about", "/en/terms-of-use", "/en/user-agreements", "/1/en", "/fr/events", "mailto:administration@kreyolmusic.com" })
             Assert.Contains($"href=\"{link}\"", footer);
         Assert.Contains("https://www.youtube.com/@KreyolMusic", footer);
         Assert.Contains("https://apps.apple.com/", footer);

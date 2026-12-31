@@ -134,7 +134,7 @@
     <comment>No preference</comment>
   </data>
   <data name="join.terms" xml:space="preserve">
-    <value>Mwen dakò ak Kondisyon Itilizasyon yo ak Akò Itilizatè yo.</value>
+    <value>Mwen dakò ak [Kondisyon itilizasyon] yo ak [Akò itilizatè yo].</value>
     <comment>I agree to the Terms of Use and the User Agreements.</comment>
   </data>
   <data name="join.termsRequired" xml:space="preserve">
@@ -3025,5 +3025,92 @@
   </data>
   <data name="home.albums" xml:space="preserve">
     <value>Albòm</value>
+  </data>
+  <data name="legal.updated" xml:space="preserve">
+    <value>Dènye mizajou: 1 janvye 2026</value>
+  </data>
+  <data name="legal.terms.title" xml:space="preserve">
+    <value>Kondisyon itilizasyon</value>
+  </data>
+  <data name="legal.terms.1.title" xml:space="preserve">
+    <value>Akseptasyon kondisyon yo</value>
+  </data>
+  <data name="legal.terms.1.text" xml:space="preserve">
+    <value>Lè ou aksede oswa itilize sitwèb ak sèvis Kreyol Music yo, ou dakò pou respekte Kondisyon Itilizasyon sa yo. Si ou pa dakò ak okenn pati nan kondisyon sa yo, tanpri pa itilize sèvis la.</value>
+  </data>
+  <data name="legal.terms.2.title" xml:space="preserve">
+    <value>Itilizasyon sèvis la</value>
+  </data>
+  <data name="legal.terms.2.text" xml:space="preserve">
+    <value>Ou ka itilize sèvis la pou rezon pèsonèl, ki pa komèsyal, dapre kondisyon sa yo. Ou dakò pou pa mal itilize sèvis la, pou pa eseye jwenn aksè san otorizasyon, ni pou pa entèfere ak fonksyònman li.</value>
+  </data>
+  <data name="legal.terms.3.title" xml:space="preserve">
+    <value>Kont ak enskripsyon</value>
+  </data>
+  <data name="legal.terms.3.text" xml:space="preserve">
+    <value>Kèk fonksyon bezwen yon kont. Ou responsab pou kenbe idantifyan koneksyon ou yo konfidansyèl ak pou tout aktivite ki fèt sou kont ou.</value>
+  </data>
+  <data name="legal.terms.4.title" xml:space="preserve">
+    <value>Kontni ak pwopriyete entelektyèl</value>
+  </data>
+  <data name="legal.terms.4.text" xml:space="preserve">
+    <value>Tout kontni ki pibliye sou Kreyol Music, tankou atik, imaj, odyo ak videyo, rete pwopriyete pwopriyetè respektif yo. Ou pa ka repwodui oswa redistribiye kontni san pèmisyon.</value>
+  </data>
+  <data name="legal.terms.5.title" xml:space="preserve">
+    <value>Limit responsablite</value>
+  </data>
+  <data name="legal.terms.5.text" xml:space="preserve">
+    <value>Kreyol Music bay sèvis la jan li ye a. Nan limit maksimòm lalwa pèmèt, nou pa responsab pou okenn domaj endirèk oswa konsekans ki soti nan itilizasyon sèvis la.</value>
+  </data>
+  <data name="legal.terms.6.title" xml:space="preserve">
+    <value>Chanjman nan kondisyon sa yo</value>
+  </data>
+  <data name="legal.terms.6.text" xml:space="preserve">
+    <value>Nou ka mete kondisyon sa yo ajou detanzantan. Lè ou kontinye itilize sèvis la apre chanjman yo pibliye, sa vle di ou aksepte kondisyon revize yo.</value>
+  </data>
+  <data name="legal.terms.7.title" xml:space="preserve">
+    <value>Kontak</value>
+  </data>
+  <data name="legal.terms.7.text" xml:space="preserve">
+    <value>Ou ka voye kesyon sou kondisyon sa yo bay ekip Kreyol Music la atravè opsyon kontak ki disponib sou sit la.</value>
+  </data>
+  <data name="legal.agreements.title" xml:space="preserve">
+    <value>Akò itilizatè yo</value>
+  </data>
+  <data name="legal.agreements.1.title" xml:space="preserve">
+    <value>Dimansyon akò sa a</value>
+  </data>
+  <data name="legal.agreements.1.text" xml:space="preserve">
+    <value>Akò sa a gouvène patisipasyon ou nan kominote Kreyol Music la, tankou kont manm ak soumisyon kontribitè yo.</value>
+  </data>
+  <data name="legal.agreements.2.title" xml:space="preserve">
+    <value>Konduit manm yo</value>
+  </data>
+  <data name="legal.agreements.2.text" xml:space="preserve">
+    <value>Manm yo dakò pou kominike avèk respè, evite konpòtman abizif, epi swiv direktiv kominote a nan tout espas piblik yo.</value>
+  </data>
+  <data name="legal.agreements.3.title" xml:space="preserve">
+    <value>Kontni kontribitè yo</value>
+  </data>
+  <data name="legal.agreements.3.text" xml:space="preserve">
+    <value>Kontribitè yo konsève pwopriyete travay yo epi yo bay Kreyol Music yon lisans pou pibliye, pwomouvwa ak achive kontribisyon yo sou platfòm la.</value>
+  </data>
+  <data name="legal.agreements.4.title" xml:space="preserve">
+    <value>Vi prive ak kominikasyon</value>
+  </data>
+  <data name="legal.agreements.4.text" xml:space="preserve">
+    <value>Nou trete done pèsonèl yo dapre sa règleman nou yo dekri, epi nou ka voye kominikasyon sèvis ki gen rapò ak kont ou ak kontni ou.</value>
+  </data>
+  <data name="legal.agreements.5.title" xml:space="preserve">
+    <value>Rezilyasyon</value>
+  </data>
+  <data name="legal.agreements.5.text" xml:space="preserve">
+    <value>Ou ka fèmen kont ou nenpòt lè. Kreyol Music ka sispann oswa rezilye kont ki vyole akò sa yo.</value>
+  </data>
+  <data name="legal.agreements.6.title" xml:space="preserve">
+    <value>Kontak</value>
+  </data>
+  <data name="legal.agreements.6.text" xml:space="preserve">
+    <value>Pou kesyon sou akò sa a, kontakte ekip Kreyol Music la atravè opsyon kontak ki disponib sou sit la.</value>
   </data>
 </root>

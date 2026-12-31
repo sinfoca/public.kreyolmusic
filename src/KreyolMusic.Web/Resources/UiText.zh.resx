@@ -134,7 +134,7 @@
     <comment>No preference</comment>
   </data>
   <data name="join.terms" xml:space="preserve">
-    <value>我同意《使用条款》和《用户协议》。</value>
+    <value>我同意[《使用条款》]和[《用户协议》]。</value>
     <comment>I agree to the Terms of Use and the User Agreements.</comment>
   </data>
   <data name="join.termsRequired" xml:space="preserve">
@@ -3025,5 +3025,92 @@
   </data>
   <data name="home.albums" xml:space="preserve">
     <value>专辑</value>
+  </data>
+  <data name="legal.updated" xml:space="preserve">
+    <value>最后更新：2026年1月1日</value>
+  </data>
+  <data name="legal.terms.title" xml:space="preserve">
+    <value>使用条款</value>
+  </data>
+  <data name="legal.terms.1.title" xml:space="preserve">
+    <value>条款的接受</value>
+  </data>
+  <data name="legal.terms.1.text" xml:space="preserve">
+    <value>访问或使用 Kreyol Music 网站及服务即表示你同意受本使用条款的约束。如果你不同意本条款的任何部分，请不要使用该服务。</value>
+  </data>
+  <data name="legal.terms.2.title" xml:space="preserve">
+    <value>服务的使用</value>
+  </data>
+  <data name="legal.terms.2.text" xml:space="preserve">
+    <value>你可以根据本条款将服务用于个人、非商业目的。你同意不滥用服务、不试图获取未经授权的访问，也不干扰其运行。</value>
+  </data>
+  <data name="legal.terms.3.title" xml:space="preserve">
+    <value>账户与注册</value>
+  </data>
+  <data name="legal.terms.3.text" xml:space="preserve">
+    <value>部分功能需要账户。你有责任对你的登录凭据保密，并对你账户下发生的所有活动负责。</value>
+  </data>
+  <data name="legal.terms.4.title" xml:space="preserve">
+    <value>内容与知识产权</value>
+  </data>
+  <data name="legal.terms.4.text" xml:space="preserve">
+    <value>Kreyol Music 上发布的所有内容，包括文章、图片、音频和视频，均归其各自所有者所有。未经许可，你不得复制或再分发内容。</value>
+  </data>
+  <data name="legal.terms.5.title" xml:space="preserve">
+    <value>责任限制</value>
+  </data>
+  <data name="legal.terms.5.text" xml:space="preserve">
+    <value>Kreyol Music 按原样提供服务。在法律允许的最大范围内，我们不对你因使用服务而产生的任何间接或附带损害承担责任。</value>
+  </data>
+  <data name="legal.terms.6.title" xml:space="preserve">
+    <value>本条款的变更</value>
+  </data>
+  <data name="legal.terms.6.text" xml:space="preserve">
+    <value>我们可能会不时更新本条款。变更发布后继续使用服务即表示接受修订后的条款。</value>
+  </data>
+  <data name="legal.terms.7.title" xml:space="preserve">
+    <value>联系方式</value>
+  </data>
+  <data name="legal.terms.7.text" xml:space="preserve">
+    <value>关于本条款的问题可通过网站上提供的联系渠道发送给 Kreyol Music 团队。</value>
+  </data>
+  <data name="legal.agreements.title" xml:space="preserve">
+    <value>用户协议</value>
+  </data>
+  <data name="legal.agreements.1.title" xml:space="preserve">
+    <value>本协议的范围</value>
+  </data>
+  <data name="legal.agreements.1.text" xml:space="preserve">
+    <value>本协议规范你参与 Kreyol Music 社区的行为，包括会员账户与贡献者提交。</value>
+  </data>
+  <data name="legal.agreements.2.title" xml:space="preserve">
+    <value>会员行为</value>
+  </data>
+  <data name="legal.agreements.2.text" xml:space="preserve">
+    <value>会员同意在所有公共空间相互尊重、避免滥用行为，并遵守社区准则。</value>
+  </data>
+  <data name="legal.agreements.3.title" xml:space="preserve">
+    <value>贡献者内容</value>
+  </data>
+  <data name="legal.agreements.3.text" xml:space="preserve">
+    <value>贡献者保留其作品的所有权，并授予 Kreyol Music 在平台上发布、推广和存档其贡献内容的许可。</value>
+  </data>
+  <data name="legal.agreements.4.title" xml:space="preserve">
+    <value>隐私与通讯</value>
+  </data>
+  <data name="legal.agreements.4.text" xml:space="preserve">
+    <value>我们按照政策所述处理个人数据，并可能发送与你的账户和内容相关的服务通讯。</value>
+  </data>
+  <data name="legal.agreements.5.title" xml:space="preserve">
+    <value>终止</value>
+  </data>
+  <data name="legal.agreements.5.text" xml:space="preserve">
+    <value>你可以随时关闭账户。Kreyol Music 可以暂停或终止违反这些协议的账户。</value>
+  </data>
+  <data name="legal.agreements.6.title" xml:space="preserve">
+    <value>联系方式</value>
+  </data>
+  <data name="legal.agreements.6.text" xml:space="preserve">
+    <value>有关本协议的问题，请通过网站上提供的联系渠道联系 Kreyol Music 团队。</value>
   </data>
 </root>

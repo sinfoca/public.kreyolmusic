@@ -65,6 +65,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
 | Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
 | About | `/{lang}/about` (old `/connect`) |
+| Terms of use, user agreements | `/{lang}/terms-of-use`, `/{lang}/user-agreements` (old `/terms-of-use`, `/user-agreements`); the texts are the `legal.*` labels |
 | Shows | `/{lang}/shows`, culture: `/{siteId}/{lang}/shows`, one show: `/{lang}/shows/{id}/{slug}` (old `/show`, `/podcasters`, `/show/{id}`) |
 | Cultures | `/{lang}/cultures`, every culture with its description, languages and counts (old `/cultures`) |
 | Contributors | `/{lang}/contributors`, by type: `?type=journalist`, `dj`, `podcaster` or `musician`, one profile: `/{lang}/contributors/{profile id}/{slug}` (old `/contributors`, `/contributors/{id}`) |
