@@ -55,7 +55,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
 | Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
-| Events | `/{lang}/events`, culture: `/{siteId}/{lang}/events` |
+| Events | `/{lang}/events`, culture: `/{siteId}/{lang}/events`, narrowed: `?kind=show&when=week` |
 | Follow a culture (form post) | `/{siteId}/{lang}/follow` |
 | Emails a fan gets | `/{lang}/account/emails`; unsubscribe: `/{lang}/email/stop/{key}/{alerts or weekly}` |
 | Event | `/{lang}/events/{id}/{slug}` e.g. `/en/events/67/kilti-lakay-show` |
@@ -89,6 +89,11 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - The Music, label and artist search boxes list artists, songs and albums while someone types (`/{lang}/music/suggest?q=`,
   answered from the `SongCatalog` cache of ten minutes). When nothing is written as typed they, and the results pages, show the
   closest spellings. For newcomers, Music offers songs to try and Artists a few artists to hear: another mix every day, `?mix=1`, `2`… for more.
+- The site, article and event search boxes work the same way (`/{lang}/search/suggest?q=&in=news|events&site=`, answered from the `StoryCatalog`
+  cache of ten minutes per language, so a new article can take that long to be suggested). Accents don't matter, words may be spread over title,
+  culture, topic and summary, and the closest spellings show when nothing is written as typed. An empty article or event box offers topics
+  (those with the most articles), coming events and cultures; the search page shows them on the page itself.
+- Events narrow by `?kind=show|event|cultural|historical` and `?when=week|month|past`, or search with `?q=`; those lists are not indexed.
 - Radio plays the station's Shoutcast stream (`Radio:StreamUrl`). "Now playing" comes from the stream
   server's status page (`Radio:StatusUrl`), read by the app and cached for 15 seconds at
   `/api/radio/now-playing`. Pages are server-rendered, so leaving a page stops the sound; the pop-out

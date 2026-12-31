@@ -44,6 +44,16 @@ public static class SiteUrls
 
     public static string Events(string lang, int siteId = GlobalSiteId) =>
         siteId == GlobalSiteId ? $"/{lang}/events" : $"/{siteId}/{lang}/events";
+    /// <summary>The events page narrowed by kind (?kind=show), by date (?when=week, month or past) or by words (?q=).</summary>
+    public static string EventsFiltered(string lang, int siteId, string? kind, string? when, string? search = null)
+    {
+        var query = string.Join("&", new[]
+        {
+            kind is null ? null : $"kind={Uri.EscapeDataString(kind)}", when is null ? null : $"when={when}",
+            string.IsNullOrWhiteSpace(search) ? null : $"q={Uri.EscapeDataString(search)}",
+        }.OfType<string>());
+        return Events(lang, siteId) + (query.Length > 0 ? "?" + query : "");
+    }
     public static string Event(string lang, long eventId, string slug) => $"/{lang}/events/{eventId}/{slug}";
 
     /// <summary>/{lang}/artists or /{siteId}/{lang}/artists, optionally /type/{roleId}.</summary>
@@ -109,6 +119,14 @@ public static class SiteUrls
     /// <summary>Site search: /{lang}/search?q=…</summary>
     public static string Search(string lang, string? query = null) =>
         string.IsNullOrWhiteSpace(query) ? $"/{lang}/search" : $"/{lang}/search?q={Uri.EscapeDataString(query)}";
+
+    /// <summary>What the site, article and event search boxes show while someone types, and before. within: "news" or "events" for
+    /// those pages' boxes, which only list what their own search finds.</summary>
+    public static string SearchSuggest(string lang, string? within = null, int siteId = GlobalSiteId)
+    {
+        var query = string.Join("&", new[] { within is null ? null : $"in={within}", siteId > 0 ? $"site={siteId}" : null }.OfType<string>());
+        return $"/{lang}/search/suggest" + (query.Length > 0 ? "?" + query : "");
+    }
 
     public static string Community(string lang) => $"/{lang}/community";
     /// <summary>The community page for one topic, one culture, or both: /{lang}/community?topic=food&amp;culture=1</summary>

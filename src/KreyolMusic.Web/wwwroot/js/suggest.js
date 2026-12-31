@@ -1,5 +1,6 @@
-// Suggestions under the music search boxes while someone types: artists, songs and albums, ready to open. The arrow
-// keys move through them, Enter opens one, Escape closes the list. Without this script the box still searches.
+// Suggestions under the search boxes while someone types, ready to open. A box with data-suggest-start also offers topics,
+// cultures and coming events before anything is typed. The arrow keys move through them, Enter opens one, Escape closes
+// the list. Without this script the box still searches.
 document.querySelectorAll("form[data-suggest]").forEach(function (form) {
   if (!window.fetch) return;
   var input = form.querySelector('input[type="search"]');
@@ -12,7 +13,8 @@ document.querySelectorAll("form[data-suggest]").forEach(function (form) {
   input.setAttribute("aria-expanded", "false");
   input.setAttribute("aria-controls", "suggest-list");
 
-  var known = {}, timer = 0, request = 0, shown = "", active = -1;
+  var known = {}, timer = 0, request = 0, shown = null, active = -1;
+  var start = form.hasAttribute("data-suggest-start") && form.dataset.suggestStart !== "false";
 
   function text() { return input.value.trim(); }
   function options() { return panel.querySelectorAll('[role="option"]'); }
@@ -46,13 +48,13 @@ document.querySelectorAll("form[data-suggest]").forEach(function (form) {
       var all = panel.querySelector("a[data-all]");
       if (all) all.href = form.getAttribute("action") + "?q=" + encodeURIComponent(q);
     }
-    toggle(true);
+    toggle(panel.childElementCount > 0);
   }
 
   function look() {
     clearTimeout(timer);
     var q = text();
-    if (q.length < 2) { close(); return; }
+    if (q.length < 2 && (q || !start)) { close(); return; }
     var mine = ++request;
     if (known[q] !== undefined) { show(q, known[q]); return; }
     timer = setTimeout(function () {
@@ -64,11 +66,18 @@ document.querySelectorAll("form[data-suggest]").forEach(function (form) {
         known[q] = html;
         if (mine === request) show(q, html); // else a newer search is on its way
       }).catch(function () { if (mine === request) toggle(false); });
-    }, 200);
+    }, q ? 200 : 0);
   }
 
   input.addEventListener("input", look);
-  input.addEventListener("focus", function () { if (text() === shown && shown) toggle(true); });
+  function open() {
+    if (!panel.hidden) return;
+    if (shown && text() === shown) toggle(true);
+    else if (start && !text()) look();
+  }
+  input.addEventListener("focus", open);
+  // After Escape the box still has the focus.
+  input.addEventListener("click", open);
   input.addEventListener("keydown", function (e) {
     if (e.isComposing) return;
     var count = options().length;

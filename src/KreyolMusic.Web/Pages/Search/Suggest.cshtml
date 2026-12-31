@@ -1,0 +1,104 @@
+@page "/{lang:lang}/search/suggest"
+@model KreyolMusic.Web.Pages.Search.SuggestModel
+@inject StorageOptions Storage
+@{
+    Layout = null;
+    var lang = Model.Lang;
+    var n = 0;
+    string Culture(int siteId) => Model.Sites.FirstOrDefault(s => s.SiteId == siteId)?.Name.Trim() ?? "";
+}
+@if (Model.Empty)
+{
+    if (Model.Query.Length > 0) { <p class="hint" role="status">@Model.T("search.nothing", Model.Query)</p> }
+    return;
+}
+@if (Model.Guessed) { <p class="hint" role="status">@Model.T("playlists.closest", Model.Query)</p> }
+<div id="suggest-list" role="listbox" aria-label="@Model.T("music.suggestions")">
+    @if (Model.Topics.Count > 0)
+    {
+        <div role="group" class="pills" aria-labelledby="suggest-topics">
+            <p id="suggest-topics" role="presentation">@Model.T("search.topics")</p>
+            @foreach (var t in Model.Topics)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" href="@SiteUrls.NewsList(lang, Model.SiteId, t.CategoryId, t.SubcategoryId)">@t.Title <small>@t.ArticleCount</small></a>
+            }
+        </div>
+    }
+    @foreach (var first in new[] { true, false }) @* before typing, coming events stand above the long list of cultures *@
+    {
+    @if (Model.Cultures.Count > 0 && first == (Model.Query.Length > 0))
+    {
+        <div role="group" class="pills" aria-labelledby="suggest-cultures">
+            <p id="suggest-cultures" role="presentation">@Model.T("nav.cultures")</p>
+            @foreach (var s in Model.Cultures)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" href="@Model.CultureUrl(s)">
+                    @if (MediaUrls.Resolve(Storage, s.FlagPath) is { } flag) { <img src="@flag" alt="" width="20" height="20" /> }
+                    @s.Name.Trim()
+                </a>
+            }
+        </div>
+    }
+    @if (Model.Events.Count > 0 && first)
+    {
+        <div role="group" aria-labelledby="suggest-events">
+            <p id="suggest-events" role="presentation">@Model.T(Model.Query.Length == 0 ? "search.coming" : "nav.events")</p>
+            @foreach (var (e, anniversary) in Model.Events)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" href="@SiteUrls.Event(lang, e.EventId, e.Slug)">
+                    @if (MediaUrls.Resolve(Storage, e.ImagePath) is { } img) { <img src="@img" alt="" width="44" height="44" /> }
+                    else { <span class="initials" aria-hidden="true">@((anniversary ?? e.StartsOn).Day)</span> }
+                    <span><strong lang="@e.Lang">@e.Title</strong><small>@(anniversary is { } a ? Model.T("events.anniversary", EventDates.DayMonth(a, lang)) : EventDates.Format(e.StartsOn, e.EndsOn, lang))@(Culture(e.SiteId) is { Length: > 0 } c ? " · " + c : "")</small></span>
+                </a>
+            }
+        </div>
+    }
+    }
+    @if (Model.Articles.Count > 0)
+    {
+        <div role="group" aria-labelledby="suggest-news">
+            <p id="suggest-news" role="presentation">@Model.T("nav.news")</p>
+            @foreach (var a in Model.Articles)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" href="@SiteUrls.Article(lang, a.NewsId, a.Slug)">
+                    @if (MediaUrls.Resolve(Storage, a.HeroImagePath) is { } img) { <img src="@img" alt="" width="44" height="44" /> }
+                    else { <span class="initials" aria-hidden="true">@a.Title.Trim()[..1]</span> }
+                    <span><strong lang="@a.Lang">@a.Title</strong>@if (Culture(a.SiteId) is { Length: > 0 } c) { <small>@c</small> }</span>
+                </a>
+            }
+        </div>
+    }
+    @if (Model.Artists.Count > 0)
+    {
+        <div role="group" aria-labelledby="suggest-artists">
+            <p id="suggest-artists" role="presentation">@Model.T("nav.artists")</p>
+            @foreach (var a in Model.Artists)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" href="@SiteUrls.Artist(lang, a.Artist.ArtistId, a.Artist.Slug)">
+                    @if (MediaUrls.ResolveFromStorage(Storage, a.Artist.ImagePath) is { } photo) { <img class="round" src="@photo" alt="" width="44" height="44" /> }
+                    else { <span class="initials round" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(a.Artist.Name)</span> }
+                    <span><strong>@a.Artist.Name</strong></span>
+                </a>
+            }
+        </div>
+    }
+    @if (Model.Songs.Count > 0)
+    {
+        <div role="group" aria-labelledby="suggest-songs">
+            <p id="suggest-songs" role="presentation">@Model.T("music.trackResults")</p>
+            @foreach (var t in Model.Songs)
+            {
+                <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" href="@SiteUrls.Release(lang, t.Release.ReleaseId, t.Release.Slug, t.Number)#player">
+                    @if (MediaUrls.ResolveFromStorage(Storage, t.Release.CoverPath) is { } cover) { <img src="@cover" alt="" width="44" height="44" /> }
+                    else { <span class="initials" aria-hidden="true">♪</span> }
+                    <span><strong>@t.Title</strong><small>@(t.Artists ?? t.Release.Title)</small></span>
+                    <span class="go" aria-hidden="true">▶</span>
+                </a>
+            }
+        </div>
+    }
+    @if (Model.Query.Length > 0)
+    {
+        <a role="option" aria-selected="false" tabindex="-1" id="suggest-@(n++)" class="all" data-all href="@Model.AllUrl">@Model.T("music.seeAll", Model.Query)</a>
+    }
+</div>

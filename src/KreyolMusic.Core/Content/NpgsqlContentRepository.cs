@@ -54,7 +54,7 @@ public sealed class NpgsqlContentRepository(NpgsqlDataSource db) : IContentRepos
     public async Task<NewsPage> GetNewsPageAsync(NewsListQuery q, CancellationToken ct = default)
     {
         var page = Math.Max(1, q.Page);
-        var size = Math.Clamp(q.PageSize, 1, 100);
+        var size = Math.Clamp(q.PageSize, 1, NewsListQuery.MaxPageSize);
         // 0 and '' mean "no filter" so every parameter keeps a fixed type.
         await using var cmd = Call(db, "public.fn_public_news_page",
             P("p_site_id", q.SiteId), P("p_lang", q.Lang),
