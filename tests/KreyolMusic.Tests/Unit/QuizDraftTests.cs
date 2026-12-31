@@ -9,8 +9,8 @@ public sealed class QuizDraftTests
     private static readonly QuizDraftJob Job = new("news", "7", "Gwoka", "<p>Le gwoka est né en <b>Guadeloupe</b>&nbsp;; il se joue avec le tambour «&nbsp;ka&nbsp;».</p><script>x()</script>", []);
 
     private static string Draft(string question = "Which island is gwoka from?", string correct = "Guadeloupe", string[]? wrong = null,
-        string quote = "Le gwoka est né en Guadeloupe ; il se joue avec le tambour \"ka\"") => JsonSerializer.Serialize(new
-    { question, correct, wrong = wrong ?? ["Haiti", "Dominica", "Curaçao"], explanation = "Gwoka was born in Guadeloupe.", quote });
+        string quote = "Le gwoka est né en Guadeloupe ; il se joue avec le tambour \"ka\"", string explanation = "Gwoka was born in Guadeloupe.") => JsonSerializer.Serialize(new
+    { question, correct, wrong = wrong ?? ["Haiti", "Dominica", "Curaçao"], explanation, quote });
 
     [Fact]
     public void The_right_answer_is_found_again_after_mixing()
@@ -38,6 +38,15 @@ public sealed class QuizDraftTests
         ];
         Assert.All(drafts, d => Assert.NotNull(QuizCheck.Read(Job, d, new Random(1)).Problem));
     }
+
+    [Theory]
+    [InlineData("The text says gwoka was born in Guadeloupe.", false)]
+    [InlineData("The synopsis says that it was born there.", false)]
+    [InlineData("According to the article, it was born there.", false)]
+    [InlineData("The author Maryse Condé wrote about it. The recipe serves six.", true)]
+    [InlineData("Its songs carry the text of old work chants.", true)]
+    public void Explanations_tell_the_fact_and_not_what_the_article_says(string explanation, bool isFine) =>
+        Assert.Equal(isFine, QuizCheck.Read(Job, Draft(explanation: explanation), new Random(1)).Problem is null);
 
     [Fact]
     public void Nothing_to_ask_is_not_a_problem()
