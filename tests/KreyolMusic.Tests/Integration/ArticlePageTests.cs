@@ -73,4 +73,22 @@ public sealed class ArticlePageTests : IAsyncLifetime
         Assert.Contains("<h2>Career</h2>", html);
         Assert.DoesNotContain("alert(1)", html);
     }
+
+    [DbFact]
+    public async Task Short_description_html_is_formatted_and_sanitized()
+    {
+        await Fans.ExecAsync("update public.tnews_localized set nl_short_description = '<p>Leaves&nbsp;&amp;&nbsp;<em>renewal</em>.</p><script>alert(2)</script>' where news_id = 1538 and nl_lang = 'en'");
+        var html = await (await _client.GetAsync("/en/news/1538/makaya-the-sacred-power-of-leaves")).Content.ReadAsStringAsync();
+        Assert.Contains("<div class=\"lead\"><p>Leaves&nbsp;&amp; <em>renewal</em>.</p></div>", html);
+        Assert.DoesNotContain("<script>alert(2)", html);
+        Assert.Contains("name=\"description\" content=\"Leaves &amp; renewal", html); // no tags in previews
+    }
+
+    [DbFact]
+    public async Task Short_description_without_text_is_left_out()
+    {
+        await Fans.ExecAsync("update public.tnews_localized set nl_short_description = '<p>&nbsp;</p>' where news_id = 1538 and nl_lang = 'en'");
+        var html = await (await _client.GetAsync("/en/news/1538/makaya-the-sacred-power-of-leaves")).Content.ReadAsStringAsync();
+        Assert.DoesNotContain("class=\"lead\"", html);
+    }
 }

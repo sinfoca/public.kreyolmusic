@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.RegularExpressions;
+using Ganss.Xss;
 
 namespace KreyolMusic.Web.Infrastructure;
 
@@ -26,6 +27,13 @@ public static partial class TextSummary
     public static string StripTags(string? html) =>
         html is null ? "" : WebUtility.HtmlDecode(Tags().Replace(html, " ")).Replace('\u00A0', ' ');
 
+    /// <summary>A short description's sanitized HTML, ready to show, or null when it has no text. The old editor joined
+    /// words with &amp;nbsp;, which keeps lines from wrapping between them: those become spaces.</summary>
+    public static string? SafeHtml(HtmlSanitizer sanitizer, string? html) =>
+        string.IsNullOrWhiteSpace(StripTags(html)) ? null : JoinedWords().Replace(sanitizer.Sanitize(html!), " ");
+
+    // Not before punctuation, where French keeps its non-breaking space.
+    [GeneratedRegex(@"(?:&nbsp;|\u00A0)(?=[\p{L}\p{N}(<])")] private static partial Regex JoinedWords();
     [GeneratedRegex("<[^>]+>")] private static partial Regex Tags();
     [GeneratedRegex(@"\s+")] private static partial Regex Whitespace();
 }
