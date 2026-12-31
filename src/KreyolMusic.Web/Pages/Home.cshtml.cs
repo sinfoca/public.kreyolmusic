@@ -11,12 +11,12 @@ using KreyolMusic.Web.Infrastructure;
 
 namespace KreyolMusic.Web.Pages;
 
-/// <summary>Global site (site_id 0) home: /{lang}. A hero of what today brings (<see cref="HeroMix"/>) with today's song and
-/// the question of the week, then: for you, this week, listen, services and explore. Most of it changes every day.</summary>
+/// <summary>Global site (site_id 0) home: /{lang}. A hero of what today brings (<see cref="HeroMix"/>) with today's song,
+/// the quiz and the question of the week, then: for you, this week, listen, services and explore. Most of it changes every day.</summary>
 public sealed class HomeModel(IEventRepository events, IMusicRepository music,
     IStoreRepository stores, ISocialStore social, SiteRegistry sites, TimeProvider time, ITranslationStore translations,
     IPlaylistStore playlists, IHeroRepository hero, IContestStore contests, IFollowRepository follows, IAlertStore alerts,
-    IEventGoingStore going, SongCatalog catalog, HomeStories homeStories) : SitePageModel
+    IEventGoingStore going, SongCatalog catalog, HomeStories homeStories, QuizDay quizDay) : SitePageModel
 {
     public const int StoryCount = 8;
     public const int EventCount = 4;
@@ -31,6 +31,7 @@ public sealed class HomeModel(IEventRepository events, IMusicRepository music,
     public IReadOnlyList<HeroSlide> Slides { get; private set; } = [];
     public DateOnly Today { get; private set; }
     public TrackHit? Song { get; private set; }
+    public QuizToday? Quiz { get; private set; }
     public CommunityThread? Question { get; private set; }
     public Poll? QuestionPoll { get; private set; }
 
@@ -81,6 +82,7 @@ public sealed class HomeModel(IEventRepository events, IMusicRepository music,
         Stories = stories.Where(a => !inHero.Contains(a.NewsId)).Take(StoryCount).ToList();
 
         await FindSongsAsync(today, ct);
+        Quiz = await quizDay.GetAsync(HttpContext, Lang, ct);
         await FindQuestionAsync(ct);
         await FindFeedAsync(now, ct);
         await FindWeekAsync(groups.Upcoming, today, ct);

@@ -2,8 +2,8 @@ using KreyolMusic.Core.Translation;
 
 namespace KreyolMusic.Web.Infrastructure;
 
-/// <summary>Runs the automatic translation every 2 minutes, one run at a time.</summary>
-public sealed class TranslationWorker(TranslationRunner runner, TimeProvider time, ILogger<TranslationWorker> log) : BackgroundService
+/// <summary>Every 2 minutes, one run at a time: drafts quiz questions while too few wait, then translates.</summary>
+public sealed class TranslationWorker(TranslationRunner runner, KreyolMusic.Core.Quiz.QuizDrafter quiz, TimeProvider time, ILogger<TranslationWorker> log) : BackgroundService
 {
     private static readonly TimeSpan Every = TimeSpan.FromMinutes(2);
 
@@ -14,6 +14,14 @@ public sealed class TranslationWorker(TranslationRunner runner, TimeProvider tim
             while (true)
             {
                 await Task.Delay(Every, time, stoppingToken);
+                try
+                {
+                    await quiz.RunAsync(DateOnly.FromDateTime(ContestText.Local(time.GetUtcNow())), stoppingToken);
+                }
+                catch (Exception e) when (!stoppingToken.IsCancellationRequested)
+                {
+                    log.LogError(e, "Drafting quiz questions failed; trying again in 2 minutes");
+                }
                 try
                 {
                     var saved = await runner.RunAsync(stoppingToken);

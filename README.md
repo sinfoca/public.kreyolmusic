@@ -61,6 +61,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Event | `/{lang}/events/{id}/{slug}` e.g. `/en/events/67/kilti-lakay-show` |
 | "I'm going" (form post) | `/{lang}/events/{id}/going` |
 | Community (fan threads) | `/{lang}/community`, by topic and culture: `?topic=food&culture=1`, thread: `/{lang}/community/{id}/{slug}` |
+| Daily culture quiz | `/{lang}/quiz` |
 | Moderation (admins only) | `/{lang}/moderation` |
 | Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
 | Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
@@ -251,6 +252,21 @@ starts switched off. Before each request the most it can cost is set aside in `f
 not sent if that could pass the limit. Costs are counted at DeepSeek's peak rate (`Ai:DeepSeek:InputPrice` and the
 others): update those when the model or the prices change. On Azure, turn on "Always On" so the timer keeps running.
 Run `database/fans/027_translation.sql` before deploying the site version that uses it.
+
+## Daily culture quiz
+
+One question a day with four answers, the same for everyone, at `/{lang}/quiz` and in "Today" on the home page. The day changes
+at midnight in Montréal. Anyone can answer once: a member's answer is kept in `fans.quiz_answer` and counts for their score and
+days in a row; a visitor's stays in the `km_quiz` cookie for two days and becomes theirs if they sign in the same day.
+
+`QuizDrafter` runs with `TranslationWorker` and asks DeepSeek for questions, each from one published article, historical event or
+artist biography. The draft must quote the sentence that proves its answer, and is refused if that sentence isn't in the source.
+It keeps up to 10 drafts waiting, until 30 days are filled, tries at most 40 texts a day, and never uses a text twice. It shares
+the switch and the monthly limit at `/admin/translations`.
+
+Nothing shows until an admin with the community section approves it at `/admin/quiz`, for a chosen day or the first free one.
+Approved questions are then translated before anything else (kind `quiz`); each translation can be corrected on the question's page.
+Run `database/fans/036_quiz.sql` before deploying the site version that uses it, and again if `027_translation.sql` is ever rerun.
 
 ## Fan playlists
 

@@ -3162,4 +3162,55 @@
   <data name="bridge.links.site" xml:space="preserve">
     <value>サイト全体を見る</value>
   </data>
+  <data name="quiz.title" xml:space="preserve">
+    <value>今日のカルチャークイズ</value>
+  </data>
+  <data name="quiz.lead" xml:space="preserve">
+    <value>クレオールの音楽と文化について、毎日1問。明日もまた挑戦してください。</value>
+  </data>
+  <data name="quiz.none" xml:space="preserve">
+    <value>今日の問題はありません。また明日お越しください。</value>
+  </data>
+  <data name="quiz.right" xml:space="preserve">
+    <value>正解です！</value>
+  </data>
+  <data name="quiz.wrong" xml:space="preserve">
+    <value>残念、不正解です。</value>
+  </data>
+  <data name="quiz.rightAnswer" xml:space="preserve">
+    <value>正解</value>
+  </data>
+  <data name="quiz.yourAnswer" xml:space="preserve">
+    <value>あなたの答え</value>
+  </data>
+  <data name="quiz.more" xml:space="preserve">
+    <value>もっと読む：{0}</value>
+  </data>
+  <data name="quiz.percent" xml:space="preserve">
+    <value>メンバーの正解率は{0}%です。</value>
+  </data>
+  <data name="quiz.streakOne" xml:space="preserve">
+    <value>1日連続</value>
+  </data>
+  <data name="quiz.streak" xml:space="preserve">
+    <value>{0}日連続</value>
+  </data>
+  <data name="quiz.score" xml:space="preserve">
+    <value>{1}問中{0}問正解</value>
+  </data>
+  <data name="quiz.join" xml:space="preserve">
+    <value>無料登録すると、スコアと連続日数を記録できます。</value>
+  </data>
+  <data name="quiz.tomorrow" xml:space="preserve">
+    <value>次の問題はモントリオール時間の午前0時に公開されます。</value>
+  </data>
+  <data name="quiz.past" xml:space="preserve">
+    <value>先週の問題</value>
+  </data>
+  <data name="quiz.play" xml:space="preserve">
+    <value>答える</value>
+  </data>
+  <data name="quiz.done" xml:space="preserve">
+    <value>今日は回答済みです。答えを見る</value>
+  </data>
 </root>

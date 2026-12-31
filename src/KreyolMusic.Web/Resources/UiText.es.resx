@@ -3162,4 +3162,55 @@
   <data name="bridge.links.site" xml:space="preserve">
     <value>Visitar todo el sitio</value>
   </data>
+  <data name="quiz.title" xml:space="preserve">
+    <value>El quiz cultural del día</value>
+  </data>
+  <data name="quiz.lead" xml:space="preserve">
+    <value>Una pregunta al día sobre música y cultura criollas. Vuelve mañana para la siguiente.</value>
+  </data>
+  <data name="quiz.none" xml:space="preserve">
+    <value>Hoy no hay pregunta. Vuelve mañana.</value>
+  </data>
+  <data name="quiz.right" xml:space="preserve">
+    <value>¡Muy bien, es correcto!</value>
+  </data>
+  <data name="quiz.wrong" xml:space="preserve">
+    <value>Esta vez no.</value>
+  </data>
+  <data name="quiz.rightAnswer" xml:space="preserve">
+    <value>Respuesta correcta</value>
+  </data>
+  <data name="quiz.yourAnswer" xml:space="preserve">
+    <value>Tu respuesta</value>
+  </data>
+  <data name="quiz.more" xml:space="preserve">
+    <value>Leer más: {0}</value>
+  </data>
+  <data name="quiz.percent" xml:space="preserve">
+    <value>El {0} % de los miembros acertó.</value>
+  </data>
+  <data name="quiz.streakOne" xml:space="preserve">
+    <value>1 día seguido</value>
+  </data>
+  <data name="quiz.streak" xml:space="preserve">
+    <value>{0} días seguidos</value>
+  </data>
+  <data name="quiz.score" xml:space="preserve">
+    <value>{0} aciertos de {1}</value>
+  </data>
+  <data name="quiz.join" xml:space="preserve">
+    <value>Únete gratis para guardar tu puntuación y tus días seguidos.</value>
+  </data>
+  <data name="quiz.tomorrow" xml:space="preserve">
+    <value>La próxima pregunta llega a medianoche, hora de Montreal.</value>
+  </data>
+  <data name="quiz.past" xml:space="preserve">
+    <value>Las preguntas de la semana pasada</value>
+  </data>
+  <data name="quiz.play" xml:space="preserve">
+    <value>Responder</value>
+  </data>
+  <data name="quiz.done" xml:space="preserve">
+    <value>Ya respondiste hoy. Ver la respuesta</value>
+  </data>
 </root>

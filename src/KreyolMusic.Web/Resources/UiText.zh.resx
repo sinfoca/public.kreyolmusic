@@ -3162,4 +3162,55 @@
   <data name="bridge.links.site" xml:space="preserve">
     <value>访问完整网站</value>
   </data>
+  <data name="quiz.title" xml:space="preserve">
+    <value>每日文化问答</value>
+  </data>
+  <data name="quiz.lead" xml:space="preserve">
+    <value>每天一道关于克里奥尔音乐与文化的问题。明天再来看下一题。</value>
+  </data>
+  <data name="quiz.none" xml:space="preserve">
+    <value>今天没有题目，请明天再来。</value>
+  </data>
+  <data name="quiz.right" xml:space="preserve">
+    <value>答对了，真棒！</value>
+  </data>
+  <data name="quiz.wrong" xml:space="preserve">
+    <value>这次没答对。</value>
+  </data>
+  <data name="quiz.rightAnswer" xml:space="preserve">
+    <value>正确答案</value>
+  </data>
+  <data name="quiz.yourAnswer" xml:space="preserve">
+    <value>你的答案</value>
+  </data>
+  <data name="quiz.more" xml:space="preserve">
+    <value>延伸阅读：{0}</value>
+  </data>
+  <data name="quiz.percent" xml:space="preserve">
+    <value>{0}% 的会员答对了。</value>
+  </data>
+  <data name="quiz.streakOne" xml:space="preserve">
+    <value>连续 1 天</value>
+  </data>
+  <data name="quiz.streak" xml:space="preserve">
+    <value>连续 {0} 天</value>
+  </data>
+  <data name="quiz.score" xml:space="preserve">
+    <value>答对 {0} 题，共 {1} 题</value>
+  </data>
+  <data name="quiz.join" xml:space="preserve">
+    <value>免费加入，保存你的得分和连续天数。</value>
+  </data>
+  <data name="quiz.tomorrow" xml:space="preserve">
+    <value>下一题将于蒙特利尔时间午夜发布。</value>
+  </data>
+  <data name="quiz.past" xml:space="preserve">
+    <value>上周的题目</value>
+  </data>
+  <data name="quiz.play" xml:space="preserve">
+    <value>回答</value>
+  </data>
+  <data name="quiz.done" xml:space="preserve">
+    <value>你今天已作答，查看答案</value>
+  </data>
 </root>

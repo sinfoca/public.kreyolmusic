@@ -183,7 +183,7 @@ public sealed class Sitemaps(
         var pages = new List<Func<string, string>>
         {
             SiteUrls.Home, l => SiteUrls.NewsList(l), SiteUrls.Music, SiteUrls.Playlists, l => SiteUrls.Events(l), l => SiteUrls.Artists(l),
-            SiteUrls.Community, SiteUrls.Radio, SiteUrls.About, l => SiteUrls.Shows(l), l => SiteUrls.Contributors(l), SiteUrls.Cultures, SiteUrls.Contests,
+            SiteUrls.Community, SiteUrls.Radio, SiteUrls.About, l => SiteUrls.Shows(l), l => SiteUrls.Contributors(l), SiteUrls.Cultures, SiteUrls.Contests, SiteUrls.Quiz,
             SiteUrls.TermsOfUse, SiteUrls.UserAgreements,
         };
         foreach (var c in await contests.ListAsync(time.GetUtcNow(), ct))

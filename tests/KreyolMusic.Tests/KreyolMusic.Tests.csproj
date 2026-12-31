@@ -60,6 +60,7 @@
     <None Include="..\..\database\fans\033_contests.sql" Link="Database\033_contests.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\034_admin_hero_end.sql" Link="Database\034_admin_hero_end.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\035_short_links.sql" Link="Database\035_short_links.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\036_quiz.sql" Link="Database\036_quiz.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\023_playlists.sql" Link="Database\023_playlists.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\001_public_functions.sql" Link="Database\001_public_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\002_search_functions.sql" Link="Database\002_search_functions.sql" CopyToOutputDirectory="PreserveNewest" />

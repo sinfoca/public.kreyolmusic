@@ -1,0 +1,85 @@
+@page "/{lang:lang}/quiz"
+@model KreyolMusic.Web.Pages.Quiz.IndexModel
+@{
+    var lang = Model.Lang;
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    string Day(DateOnly d) => EventDates.MonthAndDay(d.Month, d.Day, lang);
+}
+<div class="quiz-page">
+<h1 class="page-title">@Model.T("quiz.title")</h1>
+<p class="lead">@Model.T("quiz.lead")</p>
+
+@if (Model.Now is not { } now) { <p class="empty">@Model.T("quiz.none")</p> }
+else
+{
+    var q = now.Question;
+    <section class="quiz-card" id="quiz" aria-labelledby="quiz-question">
+        <p class="quiz-label"><time datetime="@q.Day.ToString("yyyy-MM-dd")">@Day(q.Day)</time></p>
+        <h2 id="quiz-question" lang="@q.Lang">@q.Text.Question</h2>
+        @if (now.Choice is not { } mine)
+        {
+            <form method="post" action="@SiteUrls.Quiz(lang)" class="quiz-answers" asp-antiforgery="true">
+                <input type="hidden" name="quizId" value="@q.QuizId" />
+                @for (var i = 1; i <= q.Text.Answers.Count; i++)
+                {
+                    <button type="submit" name="choice" value="@i" lang="@q.Lang">@q.Text.Answers[i - 1]</button>
+                }
+            </form>
+        }
+        else
+        {
+            <p class="quiz-result @(now.IsRight ? "right" : "wrong")" role="status">@Model.T(now.IsRight ? "quiz.right" : "quiz.wrong")</p>
+            <ul class="quiz-answers">
+                @for (var i = 1; i <= q.Text.Answers.Count; i++)
+                {
+                    var right = i == q.Text.Correct;
+                    <li class="@(right ? "right" : i == mine ? "wrong" : null)">
+                        <span lang="@q.Lang">@q.Text.Answers[i - 1]</span>
+                        @if (right) { <strong>✓ @Model.T("quiz.rightAnswer")</strong> }
+                        else if (i == mine) { <strong>✗ @Model.T("quiz.yourAnswer")</strong> }
+                    </li>
+                }
+            </ul>
+            <p class="quiz-why" lang="@q.Lang">@q.Text.Explanation</p>
+            @if (QuizDay.SourceUrl(q.Source, lang) is { } url) { <p><a href="@url">@Model.T("quiz.more", q.Source!.Title!) →</a></p> }
+            @if (q.PercentRight is { } percent) { <p class="muted">@Model.T("quiz.percent", percent)</p> }
+            @if (now.Stats is { Answered: > 0 } s)
+            {
+                <p class="quiz-stats"><strong>@(s.Streak == 1 ? Model.T("quiz.streakOne") : Model.T("quiz.streak", s.Streak))</strong> <span>@Model.T("quiz.score", s.Correct, s.Answered)</span></p>
+            }
+            else if (!signedIn)
+            {
+                <div class="culture-invite">
+                    <p>@Model.T("quiz.join")</p>
+                    <a class="button" href="@SiteUrls.SignIn(lang)?returnUrl=@Uri.EscapeDataString(SiteUrls.Quiz(lang))" rel="nofollow">@Model.T("home.join")</a>
+                </div>
+            }
+            <partial name="_Share" model="(Model.ShareUrl, q.Text.Question, lang)" />
+            <p class="muted">@Model.T("quiz.tomorrow")</p>
+        }
+    </section>
+}
+
+@if (Model.Past.Count > 0)
+{
+    <section class="culture-block" aria-labelledby="h-past">
+        <div class="block-head"><h2 id="h-past">@Model.T("quiz.past")</h2></div>
+        <ul class="quiz-past">
+            @foreach (var q in Model.Past)
+            {
+                <li>
+                    <details>
+                        <summary><time datetime="@q.Day.ToString("yyyy-MM-dd")">@Day(q.Day)</time> <span lang="@q.Lang">@q.Text.Question</span></summary>
+                        <p lang="@q.Lang"><strong>@q.Text.RightAnswer</strong></p>
+                        <p lang="@q.Lang">@q.Text.Explanation</p>
+                        @if (QuizDay.SourceUrl(q.Source, lang) is { } url) { <p><a href="@url">@Model.T("quiz.more", q.Source!.Title!) →</a></p> }
+                    </details>
+                </li>
+            }
+        </ul>
+    </section>
+}
+</div>
+@section Scripts {
+    <script src="~/js/share.js" asp-append-version="true" defer></script>
+}

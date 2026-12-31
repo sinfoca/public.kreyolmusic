@@ -47,6 +47,7 @@
         @if (Model.CanMusic && cat is not null) { <li><a href="/admin/music?state=pending" class="@Attn(cat.ReleasesPending)"><strong>@cat.ReleasesPending</strong><span>Releases to review</span></a></li> }
         @if (Model.CanArtists && cat is not null) { <li><a href="/admin/artists?state=pending" class="@Attn(cat.ArtistsPending)"><strong>@cat.ArtistsPending</strong><span>Artists to review</span></a></li> }
         @if (Model.CanCommunity) { <li><a href="/admin/community" class="@Attn(Model.WaitingComments.Count)"><strong>@Model.WaitingComments.Count</strong><span>Comments waiting</span></a></li> }
+        @if (Model.QuizDays is { } days) { <li><a href="/admin/quiz" class="@(days < QuizModel.LowDays ? "attention" : null)"><strong>@days</strong><span>Quiz days ready</span></a></li> }
         @if (Model.CanBusiness) { <li><a href="/admin/business" class="@Attn(Model.PendingBusinesses.Count)"><strong>@Model.PendingBusinesses.Count</strong><span>Businesses to approve</span></a></li> }
     </ul>
     @if (Model.CanManageEvents && (Model.Health is not null || Model.UpcomingLoaded))

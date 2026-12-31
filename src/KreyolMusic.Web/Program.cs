@@ -6,6 +6,7 @@ using Ganss.Xss;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Email;
 using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Quiz;
 using KreyolMusic.Core.Radio;
 using KreyolMusic.Core.Social;
 using KreyolMusic.Core.Translation;
@@ -169,15 +170,25 @@ builder.Services.AddScoped<CurrentAdmin>();
 builder.Services.AddSingleton<ITranslationStore, NpgsqlTranslationStore>();
 builder.Services.AddSingleton<TranslationRunner>();
 var deepSeek = config.GetSection(DeepSeekOptions.Section).Get<DeepSeekOptions>() ?? new DeepSeekOptions();
+// The daily quiz: questions are drafted by the same service, under the same switch and limit, and approved at /admin/quiz.
+builder.Services.AddSingleton<IQuizStore, NpgsqlQuizStore>();
+builder.Services.AddSingleton<QuizDrafter>();
+builder.Services.AddScoped<QuizDay>();
 if (string.IsNullOrWhiteSpace(deepSeek.ApiKey))
+{
     builder.Services.AddSingleton<ITranslator, NoTranslator>();
+    builder.Services.AddSingleton<IQuizWriter, NoQuizWriter>();
+}
 else
-    builder.Services.AddSingleton<ITranslator>(_ => new DeepSeekTranslator(new HttpClient(
-        new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(10), AllowAutoRedirect = false })
+{
+    var deepSeekHttp = new HttpClient(new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(10), AllowAutoRedirect = false })
     {
         BaseAddress = new Uri("https://api.deepseek.com/"),
         Timeout = TimeSpan.FromMinutes(4),
-    }, deepSeek));
+    };
+    builder.Services.AddSingleton<ITranslator>(_ => new DeepSeekTranslator(deepSeekHttp, deepSeek));
+    builder.Services.AddSingleton<IQuizWriter>(_ => new DeepSeekQuizWriter(deepSeekHttp, deepSeek));
+}
 if (config.GetValue("Translation:Enabled", !builder.Environment.IsDevelopment()))
     builder.Services.AddHostedService<TranslationWorker>();
 if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteSpace(config["Supabase:PublishableKey"]))
@@ -245,6 +256,7 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AddPageRoute("/Admin/QrCodeEdit", "admin/qr-codes/{code:regex(^[a-z0-9]{{4,20}}$)}/edit");
     o.Conventions.AddPageRoute("/Admin/ArtistEdit", "admin/artists/{id:int}");
     o.Conventions.AddPageRoute("/Admin/ReleaseEdit", "admin/music/{id:long}");
+    o.Conventions.AddPageRoute("/Admin/QuizEdit", "admin/quiz/{id:long}");
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
     o.Conventions.AddPageRoute("/News/Article", "news/{id:long}");
     o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");
