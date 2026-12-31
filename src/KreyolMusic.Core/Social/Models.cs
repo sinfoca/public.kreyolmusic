@@ -16,8 +16,9 @@ public static class TargetType
     public const string News = "news";
     public const string Event = "event";
     public const string Thread = "thread";
+    public const string Playlist = "playlist";
 
-    public static bool IsValid(string? t) => t is News or Event or Thread;
+    public static bool IsValid(string? t) => t is News or Event or Thread or Playlist;
 }
 
 /// <summary>The emoji fans can react with. Stored by key so the database never holds raw emoji.</summary>

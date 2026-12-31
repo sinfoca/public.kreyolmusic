@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Playlists;
 using Microsoft.Extensions.Options;
 
 namespace KreyolMusic.Core.Social;
@@ -33,6 +34,7 @@ public sealed partial class SocialService(
     IFanStore fans,
     IContentRepository content,
     IEventRepository events,
+    IPlaylistStore playlists,
     IOptions<SocialOptions> options,
     TimeProvider time)
 {
@@ -129,6 +131,10 @@ public sealed partial class SocialService(
         return null;
     }
 
+    /// <summary>Fans can talk about a playlist while it is shared: not when it is private or taken down.</summary>
+    public async Task<bool> IsPlaylistOpenAsync(long playlistId, Member? viewer, CancellationToken ct = default) =>
+        await playlists.GetAsync(playlistId, viewer?.MemberId, ct) is { IsShared: true };
+
     public async Task<SocialOutcome> SetStatusAsync(Guid moderatorId, string kind, long id, string status,
         IPAddress? ip, string? userAgent, CancellationToken ct = default)
     {
@@ -161,6 +167,7 @@ public sealed partial class SocialService(
             TargetType.News => await content.GetArticleAsync(targetId, "en", ct) is not null,
             TargetType.Event => await events.GetEventAsync(targetId, "en", ct) is not null,
             TargetType.Thread => await GetVisibleThreadAsync(targetId, viewer, ct) is not null,
+            TargetType.Playlist => await IsPlaylistOpenAsync(targetId, viewer, ct),
             _ => false,
         };
 

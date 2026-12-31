@@ -1,0 +1,98 @@
+@page "/admin/contests/new"
+@model KreyolMusic.Web.Pages.Admin.ContestEditModel
+@using KreyolMusic.Core.Fans
+@section Scripts {
+    <script src="~/js/admin-image-crop.js" asp-append-version="true" defer></script>
+    <script src="~/js/admin-contest.js" asp-append-version="true" defer></script>
+}
+<div class="admin-head">
+    <div>
+        <p class="crumbs"><a href="/admin/contests">Contests</a> /@if (Model.Id is not null) { <a href="/admin/contests/@Model.Id"> @Model.TitleEn</a> <text>/</text> }</p>
+        <h1>@Model.Title</h1>
+    </div>
+</div>
+@if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+<form method="post" action="@(Model.Id is { } id ? $"/admin/contests/{id}/edit" : "/admin/contests/new")" enctype="multipart/form-data" class="article-form" asp-antiforgery="true">
+    <div class="article-grid">
+        <div class="article-text">
+            <div class="two">
+                <label>Title in English <input type="text" name="TitleEn" value="@Model.TitleEn" minlength="3" maxlength="90" required placeholder="Win a Kreyol Music T-shirt" /></label>
+                <label>Title in French <input type="text" name="TitleFr" value="@Model.TitleFr" minlength="3" maxlength="90" required placeholder="Gagnez un t-shirt Kreyol Music" /></label>
+                <label>Description in English <small>Optional.</small> <textarea name="IntroEn" rows="4" maxlength="1000">@Model.IntroEn</textarea></label>
+                <label>Description in French <small>Optional.</small> <textarea name="IntroFr" rows="4" maxlength="1000">@Model.IntroFr</textarea></label>
+            </div>
+            <p class="hint">Fans who read the site in Kreyòl see the French text, and those in other languages see the English one.</p>
+            <h2>Prizes</h2>
+            @for (var i = 0; i < Model.Prizes.Count; i++)
+            {
+                var p = Model.Prizes[i];
+                var n = $"Prizes[{i}]";
+                <fieldset class="contest-prize" data-empty="@(p.IsEmpty && i > 0 ? "true" : null)">
+                    <legend>Prize @(i + 1)</legend>
+                    <div class="two">
+                        <label>Name in English <input type="text" name="@(n).NameEn" value="@p.NameEn" maxlength="80" placeholder="Kreyol Music T-shirt" /></label>
+                        <label>Name in French <input type="text" name="@(n).NameFr" value="@p.NameFr" maxlength="80" placeholder="T-shirt Kreyol Music" /></label>
+                    </div>
+                    <div class="three">
+                        <label>Type
+                            <select name="@(n).Kind">
+                                <option value="product" selected="@(p.Kind == ContestPrize.Product)">Product to ship</option>
+                                <option value="other" selected="@(p.Kind == ContestPrize.Other)">Something else</option>
+                            </select>
+                        </label>
+                        <label>How many <input type="text" inputmode="numeric" name="@(n).Quantity" value="@p.Quantity" maxlength="3" /></label>
+                        <label>Value of one, US$ <input type="text" inputmode="decimal" name="@(n).Value" value="@p.Value" maxlength="10" placeholder="30" /></label>
+                    </div>
+                    <label class="check"><input type="checkbox" name="@(n).NeedsSize" value="true" checked="@p.NeedsSize" /> Ask the winner for a clothing size</label>
+                    <details class="contest-partner-fields" open="@(p.PartnerName is not null || p.PartnerUrl is not null)">
+                        <summary>Offered by a business partner</summary>
+                        <div class="two">
+                            <label>Partner's name <small>Shown as “Offered by”.</small> <input type="text" name="@(n).PartnerName" value="@p.PartnerName" maxlength="100" /></label>
+                            <label>Partner's link <small>Website or business directory page.</small> <input type="url" name="@(n).PartnerUrl" value="@p.PartnerUrl" maxlength="500" placeholder="https://" /></label>
+                        </div>
+                        <label>Partner's logo <small>JPEG, PNG or WebP, 5 MB at most.</small> <input type="file" name="@(n).Logo" accept="image/jpeg,image/png,image/webp" /></label>
+                        @if (p.PartnerLogo is { } logo)
+                        {
+                            <input type="hidden" name="@(n).PartnerLogo" value="@logo" />
+                            <label class="check"><img src="@KreyolMusic.Core.Routing.SiteUrls.ContestImage(logo)" alt="Current logo" width="48" height="48" class="contest-logo" />
+                                <input type="checkbox" name="@(n).RemoveLogo" value="true" /> Remove this logo</label>
+                        }
+                        <label class="check"><input type="checkbox" name="@(n).PartnerShips" value="true" checked="@p.PartnerShips" /> The partner ships it. The rules then tell fans that the partner gets the winner's name and address.</label>
+                    </details>
+                </fieldset>
+            }
+            <button type="button" class="plain" id="add-prize" hidden>Add a prize</button>
+            <p class="hint">Choose “Something else” for a prize that isn't shipped, such as a ticket or a call with an artist: you then write to the winner yourself. To remove a prize, clear its fields.</p>
+        </div>
+        <aside class="article-side">
+            <label>Opens <small>Montréal time.</small> <input type="datetime-local" name="Opens" value="@Model.Opens?.ToString("yyyy-MM-ddTHH:mm")" required /></label>
+            <label>Closes <small>Montréal time.</small> <input type="datetime-local" name="Closes" value="@Model.Closes?.ToString("yyyy-MM-ddTHH:mm")" required /></label>
+            <fieldset class="contest-countries">
+                <legend>Adults can enter from</legend>
+                @foreach (var code in ContestForm.AllowedCountries)
+                {
+                    <label class="check"><input type="checkbox" name="Countries" value="@code" checked="@Model.Countries.Contains(code)" /> @KreyolMusic.Core.Market.Countries.Name(code, "en")</label>
+                }
+            </fieldset>
+            <label>Who runs the contest <small>Name and mailing address, shown in the rules.</small>
+                <textarea name="Sponsor" rows="3" minlength="5" maxlength="300" required>@Model.Sponsor</textarea></label>
+            <fieldset class="image-field">
+                <legend>Photo</legend>
+                @if (Model.ImageId is { } img)
+                {
+                    <input type="hidden" name="ImageId" value="@img" />
+                    <img src="@KreyolMusic.Core.Routing.SiteUrls.ContestImage(img)" alt="" class="image-preview" />
+                    <label class="check"><input type="checkbox" name="RemoveImage" value="true" /> Remove this photo</label>
+                }
+                <input type="file" name="Image" accept="image/jpeg,image/png,image/webp" />
+                <div class="cropper" hidden>
+                    <canvas tabindex="0" aria-label="Photo crop, 16:9. Drag or use the arrow keys to move."></canvas>
+                    <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
+                    <small class="crop-note"></small>
+                </div>
+                <small>Optional. Shown on the contest page and in the social media picture. 5 MB at most.</small>
+            </fieldset>
+            <div class="article-buttons"><button type="submit">Save draft and see the rules</button></div>
+        </aside>
+    </div>
+</form>

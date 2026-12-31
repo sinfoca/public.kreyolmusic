@@ -92,7 +92,7 @@ public sealed class CulturePageTests : IAsyncLifetime
         foreach (var link in new[] { "/1/en/news", "/1/en/events", "/1/en/artists", "/1/en/shows", "/1/en/businesses", "/en/cultures" })
             Assert.Contains($"href=\"{link}\"", home);
         // The culture menu now reaches every section of the culture.
-        foreach (var item in new[] { "News", "Events", "Artists", "Shows", "Businesses" })
+        foreach (var item in new[] { "Articles", "Events", "Artists", "Shows", "Businesses" })
             Assert.Contains($">{item}</a>", home);
         // No business yet: an invitation to list one instead of an empty block.
         Assert.Contains("No businesses from Haiti are listed yet.", home);
@@ -106,15 +106,15 @@ public sealed class CulturePageTests : IAsyncLifetime
         Assert.Contains("<div class=\"culture-bar\">", home);
         Assert.Contains("<nav class=\"culture-nav\" aria-label=\"Culture menu\">", home);
         Assert.Contains("<a href=\"/1/en\" aria-current=\"page\">Home</a>", home);
-        Assert.Contains("<a href=\"/1/en/news\">News</a>", home);
+        Assert.Contains("<a href=\"/1/en/news\">Articles</a>", home);
 
         // On a culture's other pages the menu is there too, with Home not marked current.
         var news = await Html("/1/en/news");
         Assert.Contains("<a href=\"/1/en\">Home</a>", news);
-        Assert.Contains("<a href=\"/1/en/news\" aria-current=\"page\">News</a>", news);
+        Assert.Contains("<a href=\"/1/en/news\" aria-current=\"page\">Articles</a>", news);
         // The culture's news page reads like /news: plain heading, no culture crumbs.
-        Assert.Contains("<h1 class=\"page-title\">News</h1>", news);
-        Assert.Contains("<title>Haiti · News | Kreyol Music</title>", news);
+        Assert.Contains("<h1 class=\"page-title\">Articles</h1>", news);
+        Assert.Contains("<title>Haiti · Articles | Kreyol Music</title>", news);
 
         var fr = await Html("/1/fr");
         Assert.Contains("<a href=\"/1/fr\" aria-current=\"page\">Accueil</a>", fr);
@@ -138,11 +138,10 @@ public sealed class CulturePageTests : IAsyncLifetime
         Assert.Contains("<a class=\"home-card card-market\" href=\"/en/marketplace\">", html);
         Assert.Contains("<a class=\"home-card card-join\" href=\"/en/sign-in\">", html);
         Assert.Contains("Sign in or join free", html);
-        // Official social accounts above the store card.
+        // Official social accounts.
         Assert.Contains("href=\"https://www.youtube.com/@KreyolMusic\"", html);
         Assert.Contains("href=\"https://www.facebook.com/kreyolmusicofficial\"", html);
         Assert.Contains("href=\"https://www.instagram.com/kreyolmusic\"", html);
-        Assert.True(html.IndexOf("card-social", StringComparison.Ordinal) < html.IndexOf("card-store", StringComparison.Ordinal));
 
         var fr = await Html("/fr");
         Assert.Contains("Visitez la boutique", fr);

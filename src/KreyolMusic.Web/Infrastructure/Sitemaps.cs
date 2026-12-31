@@ -17,6 +17,7 @@ public sealed class Sitemaps(
     IMusicRepository music,
     IShowRepository shows,
     IContributorRepository contributors,
+    KreyolMusic.Core.Fans.IContestStore contests,
     SiteRegistry sites,
     StorageOptions storage,
     IMemoryCache cache,
@@ -182,8 +183,11 @@ public sealed class Sitemaps(
         var pages = new List<Func<string, string>>
         {
             SiteUrls.Home, l => SiteUrls.NewsList(l), SiteUrls.Music, SiteUrls.Playlists, l => SiteUrls.Events(l), l => SiteUrls.Artists(l),
-            SiteUrls.Community, SiteUrls.Radio, SiteUrls.About, l => SiteUrls.Shows(l), l => SiteUrls.Contributors(l), SiteUrls.Cultures,
+            SiteUrls.Community, SiteUrls.Radio, SiteUrls.About, l => SiteUrls.Shows(l), l => SiteUrls.Contributors(l), SiteUrls.Cultures, SiteUrls.Contests,
+            SiteUrls.TermsOfUse, SiteUrls.UserAgreements,
         };
+        foreach (var c in await contests.ListAsync(time.GetUtcNow(), ct))
+            pages.Add(l => SiteUrls.Contest(l, c.ContestId, c.Slug(l)));
         // Contributor profiles with published articles (empty profiles are thin pages).
         foreach (var c in (await contributors.GetContributorsAsync(ct)).Where(c => c.ArticleCount > 0))
             pages.Add(l => SiteUrls.Contributor(l, c.ProfileId, c.Slug));

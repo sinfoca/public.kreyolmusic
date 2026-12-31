@@ -176,4 +176,54 @@ public sealed class MusicPageTests : IAsyncLifetime
         if (other.StatusCode == HttpStatusCode.MovedPermanently)
             Assert.EndsWith("?q=lawon", other.Headers.Location!.OriginalString);
     }
+
+    [DbFact]
+    public async Task Suggestions_while_typing_list_artists_songs_and_albums()
+    {
+        var html = await Html("/en/music/suggest?q=dug");
+        Assert.DoesNotContain("<html", html);
+        Assert.Contains("href=\"/en/artists/5/dug-g\"", html);
+        Assert.Contains($"href=\"{Vol2}?track=1#player\"", html);
+        Assert.Contains("href=\"/en/music?q=dug\"", html);
+        Assert.DoesNotContain("closest", html);
+        Assert.Contains("<strong>Kreyol Music 25th Year Vol 2</strong>", await Html("/en/music/suggest?q=25th"));
+        // Another spelling; an artist without songs; nothing hidden.
+        html = await Html("/en/music/suggest?q=dixy");
+        Assert.Contains("closest", html);
+        Assert.Contains("/en/artists/6/dixie-band", html);
+        Assert.Contains("/en/artists/7/woklo", await Html("/en/music/suggest?q=wok"));
+        Assert.DoesNotContain("role=\"option\"", await Html("/en/music/suggest?q=unreleased"));
+        // A label's box stays with its own songs, and one letter finds too much.
+        Assert.DoesNotContain("/artists/", await Html("/en/music/suggest?label=1&q=dug"));
+        Assert.DoesNotContain("role=\"option\"", await Html("/en/music/suggest?label=3&q=dug"));
+        Assert.Equal("", await Html("/en/music/suggest?q=d"));
+    }
+
+    [DbFact]
+    public async Task Newcomers_get_songs_and_artists_to_start_from()
+    {
+        var html = await Html("/en/music");
+        Assert.Contains("Songs to try", html);
+        Assert.Contains("data-video=\"nwZRQkga9vE\"", html);
+        Assert.Contains("href=\"/en/music?mix=1#try\"", html);
+        Assert.Contains("data-suggest=\"/en/music/suggest\"", html);
+        await Html("/en/music?mix=99999999999");
+
+        html = await Html("/en/artists");
+        Assert.Contains("Artists to discover", html);
+        Assert.Contains("class=\"listen\"", html);
+        Assert.Contains("data-suggest=\"/en/music/suggest\"", html);
+        Assert.DoesNotContain("Artists to discover", await Html("/en/artists?q=dug"));
+    }
+
+    [DbFact]
+    public async Task Searches_that_find_nothing_as_typed_show_the_closest()
+    {
+        var html = await Html("/en/music?q=flamn");
+        Assert.Contains("closest", html);
+        Assert.Contains("<strong>FLANM / Dug G</strong>", html);
+        html = await Html("/en/artists?q=dixy");
+        Assert.Contains("closest", html);
+        Assert.Contains("/en/artists/6/dixie-band", html);
+    }
 }

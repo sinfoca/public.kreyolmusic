@@ -1,0 +1,27 @@
+@* What is new from the artists and cultures the member follows or, when there is nothing, on the whole site. *@
+@model KreyolMusic.Web.Pages.Fans.AccountModel
+@{
+    var lang = Model.Lang;
+    var follows = Model.Following.Count + Model.Cultures.Count > 0;
+    var items = Model.New.Count > 0 ? Model.New : Model.NewOnSite;
+    var hidden = Model.New.GroupBy(i => i.Kind).Sum(g => g.First().Total) - Model.New.Count;
+}
+@if (follows || items.Count > 0)
+{
+    <section class="account-block" id="new" aria-labelledby="h-new">
+        <div class="block-head"><h2 id="h-new">@Model.T(follows ? "account.new" : "account.newSite")</h2></div>
+        @if (follows && Model.New.Count == 0)
+        {
+            <p class="muted">@Model.T("account.newNone")@(items.Count > 0 ? " " + Model.T("account.newMeanwhile") : "")</p>
+        }
+        @if (items.Count > 0) { <partial name="_NewFeed" model="(items.Take(AccountModel.FeedCount), lang)" /> }
+        @if (items.Count > AccountModel.FeedCount)
+        {
+            <details class="account-more">
+                <summary>@Model.T("emails.more", items.Count - AccountModel.FeedCount)</summary>
+                <partial name="_NewFeed" model="(items.Skip(AccountModel.FeedCount), lang)" />
+                @if (hidden > 0) { <p class="muted">@Model.T("emails.more", hidden)</p> }
+            </details>
+        }
+    </section>
+}

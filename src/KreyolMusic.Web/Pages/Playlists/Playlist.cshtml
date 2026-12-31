@@ -6,10 +6,7 @@
     var lang = Model.Lang;
 }
 <article class="release-page playlist-page">
-    <p class="crumbs">
-        <a href="@SiteUrls.Music(lang)">@Model.T("music.title")</a>
-        <a href="@SiteUrls.Playlists(lang)">@Model.T("playlists.title")</a>
-    </p>
+    <partial name="_MusicCrumbs" model='new MusicCrumbs(lang, p.Title, (Model.T("home.playlists"), SiteUrls.Playlists(lang)))' />
     @if (p.Review == PlaylistRules.Hidden) { <p class="notice">@Model.T("playlists.hiddenNote")</p> }
     else if (p.Visibility == PlaylistRules.Private) { <p class="notice">@Model.T("playlists.privateNote")</p> }
     <header class="release-head">
@@ -39,11 +36,12 @@
     {
         var playing = Model.Tracks[n - 1];
         <section id="player" class="player" aria-label="@Model.T("music.nowPlaying")">
-            <p><span class="label">@Model.T("music.nowPlaying")</span> <strong>@n. @playing.Title</strong></p>
+            <p><span class="label">@Model.T("music.nowPlaying")</span> <strong class="now-title">@n. @playing.Title</strong></p>
             @if (Model.EmbedUrl is not null)
             {
-                <div class="video"><iframe src="@Model.EmbedUrl" title="@playing.Title"
+                <div class="video"><iframe id="playlist-player" src="@Model.EmbedUrl" title="@playing.Title"
                     allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                <p class="problem" role="status" hidden>@Model.T("music.notPlayable") <a href="https://www.youtube.com/watch?v=@playing.YouTubeId" target="_blank" rel="noopener noreferrer">@Model.T("music.youtube")</a></p>
             }
             else
             {
@@ -62,7 +60,7 @@
             @for (var i = 0; i < Model.Tracks.Count; i++)
             {
                 var t = Model.Tracks[i];
-                <li aria-current="@(Model.Playing == i + 1 ? "true" : null)">
+                <li aria-current="@(Model.Playing == i + 1 ? "true" : null)" data-video="@t.YouTubeId" data-number="@(i + 1)" data-title="@t.Title">
                     <span class="n">@(i + 1)</span>
                     <span class="t">
                         <strong>@t.Title</strong>
@@ -81,9 +79,23 @@
     }
     @if (!p.IsMine)
     {
-        <p class="market-cta"><a class="button" href="@SiteUrls.PlaylistEdit(lang)">@Model.T("playlists.create")</a></p>
+        <aside class="culture-invite playlist-invite">
+            <div>
+                <h2>@Model.T("playlists.invite")</h2>
+                <p>@Model.T("home.playlistsInvite")</p>
+            </div>
+            <p class="actions">
+                @if (Model.Tracks.Count > 0)
+                {
+                    <a class="button" href="@SiteUrls.PlaylistCopy(lang, p.PlaylistId)" rel="nofollow">@Model.T("playlists.startFrom")</a>
+                }
+                <a class="button secondary" href="@SiteUrls.PlaylistEdit(lang)" rel="nofollow">@Model.T("playlists.create")</a>
+            </p>
+        </aside>
     }
 </article>
+@if (Model.Social is not null) { <partial name="_Social" model="Model.Social" /> }
 @section Scripts {
     <script src="~/js/share.js" asp-append-version="true" defer></script>
+    @if (Model.EmbedUrl is not null) { <script src="~/js/playlist-player.js" asp-append-version="true" defer></script> }
 }

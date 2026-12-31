@@ -1,0 +1,66 @@
+@page "/admin/qr-codes/new"
+@model KreyolMusic.Web.Pages.Admin.QrCodeEditModel
+@using KreyolMusic.Core.Links
+<p class="crumbs"><a href="/admin/qr-codes">QR codes</a> /@if (Model.Item is not null) { <text> <a href="/admin/qr-codes/@Model.Code">@Model.Item.Target.Title</a> /</text> }</p>
+<h1>@(Model.Item is null ? "New QR code" : "Change where it opens")</h1>
+@if (Model.Problem is not null) { <p class="admin-error" role="alert">@Model.Problem</p> }
+<h2>What should it open?</h2>
+<nav class="admin-tabs" aria-label="What it opens">
+    @foreach (var k in LinkKind.All)
+    {
+        <a href="@Model.Action?kind=@k" aria-current="@(k == Model.Kind ? "page" : null)">@LinkKind.Label(k)</a>
+    }
+</nav>
+@if (Model.HasList)
+{
+    <form method="get" action="@Model.Action" class="admin-filters" role="search">
+        <input type="hidden" name="kind" value="@Model.Kind" />
+        <label class="wide">Find by name<input type="search" name="q" value="@Model.Query" maxlength="100" /></label>
+        <div class="actions"><button type="submit" class="plain">Search</button>
+            @if (Model.Query is not null) { <a href="@Model.Action?kind=@Model.Kind">Clear</a> }</div>
+    </form>
+}
+<form method="post" action="@Model.Action" class="article-form qr-form" asp-antiforgery="true">
+    <input type="hidden" name="Kind" value="@Model.Kind" />
+    <input type="hidden" name="q" value="@Model.Query" />
+    @if (Model.HasList)
+    {
+        @if (Model.Choices.Count == 0)
+        {
+            <p class="admin-empty">@(Model.Query is not null ? $"Nothing found for \"{Model.Query}\"." : Model.Kind switch
+            {
+                LinkKind.Event => "No coming events. Search by name to find past ones.",
+                LinkKind.Contest => "No contests yet.",
+                LinkKind.Playlist => "No approved playlists yet.",
+                _ => "No listed businesses yet.",
+            })</p>
+        }
+        else
+        {
+            <fieldset class="qr-choices">
+                <legend>@(Model.Kind == LinkKind.Event && Model.Query is null ? "Coming events" : LinkKind.Label(Model.Kind!))</legend>
+                @foreach (var c in Model.Choices)
+                {
+                    <label class="check"><input type="radio" name="TargetId" value="@c.Id" checked="@(c.Id == Model.TargetId)" required /> <span><strong>@c.Title</strong> <small>@c.Detail</small></span></label>
+                }
+            </fieldset>
+            @if (Model.HasMore) { <p class="hint">Only the first @QrCodeEditModel.MaxChoices are shown. Search to find others.</p> }
+        }
+    }
+    else if (Model.Kind == LinkKind.App)
+    {
+        <p>iPhones open the App Store and Android phones open Google Play. Computers open the radio page.</p>
+    }
+    else
+    {
+        <label>Address of the page<input type="text" inputmode="url" name="Address" value="@Model.Address" maxlength="600" placeholder="https://kreyolmusic.com/en/radio" required />
+            <small>Open the page on your site and copy its address. An artist, an album, the radio or the store, for example.</small></label>
+        <label>Name<input type="text" name="PageName" value="@Model.PageName" maxlength="100" required /><small>Only you see it.</small></label>
+    }
+    @if (!Model.HasList || Model.Choices.Count > 0)
+    {
+        <label>Where will you put it? (optional)<input type="text" name="Place" value="@Model.Place" maxlength="80" placeholder="Poster at the club" />
+            <small>Only you see it. It tells your codes apart when you compare scans.</small></label>
+        <div><button type="submit">@(Model.Item is null ? "Make the QR code" : "Save")</button></div>
+    }
+</form>

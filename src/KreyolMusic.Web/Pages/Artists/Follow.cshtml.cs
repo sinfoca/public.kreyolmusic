@@ -21,11 +21,13 @@ public sealed class FollowModel(IArtistRepository artists, IFollowRepository fol
     public async Task<IActionResult> OnGetAsync(CancellationToken ct) =>
         await ProfilePathAsync(ct) is { } path ? Redirect(path + "#follow") : NotFound();
 
-    public async Task<IActionResult> OnPostAsync(bool follow, CancellationToken ct)
+    public async Task<IActionResult> OnPostAsync(bool follow, string? back, CancellationToken ct)
     {
         if (await ProfilePathAsync(ct) is not { } path) return NotFound();
         if (!await follows.SetAsync(User.MemberId()!.Value, Id, follow, ct))
-            TempData[FlashKey] = T("artists.followNeedsProfile");
+            TempData[back == "account" ? "site.flash" : FlashKey] = T("artists.followNeedsProfile");
+        // The account page has Follow buttons too, and stays open.
+        if (back == "account") return Redirect(SiteUrls.Account(Lang) + "#artists");
         return Redirect(path + "#follow");
     }
 

@@ -54,10 +54,10 @@ public sealed class EventModel(
         Site = ev.SiteId > 0 ? await sites.FindAsync(ev.SiteId, ct) : null;
         var summary = Plain(ev.SummaryHtml);
         var bodyText = Plain(ev.BodyHtml);
-        SafeBody = sanitizer.Sanitize((bodyText.Length > 0 ? ev.BodyHtml : ev.SummaryHtml) ?? "");
+        SafeBody = bodyText.Length > 0 ? sanitizer.Sanitize(ev.BodyHtml!) : TextSummary.SafeHtml(sanitizer, ev.SummaryHtml) ?? "";
         // Show the short description above the body only when the body doesn't already say it.
         if (bodyText.Length > 0 && summary.Length > 0 && !bodyText.Contains(summary[..Math.Min(40, summary.Length)]))
-            SafeSummary = sanitizer.Sanitize(ev.SummaryHtml!);
+            SafeSummary = TextSummary.SafeHtml(sanitizer, ev.SummaryHtml);
 
         var originalPath = SiteUrls.Event(ev.OriginalLang, ev.EventId, ev.SlugFor(ev.OriginalLang));
         if (ev.Lang != ev.OriginalLang && await translations.IsAutomaticAsync(TranslationKind.Event, ev.EventId, ev.Lang, ct))

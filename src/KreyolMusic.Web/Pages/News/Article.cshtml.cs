@@ -30,6 +30,9 @@ public sealed class ArticleModel(
     public Article Article { get; private set; } = null!;
     public Site? Site { get; private set; }
     public string SafeBody { get; private set; } = "";
+
+    /// <summary>The short description's sanitized HTML, or null when it has no text.</summary>
+    public string? SafeSummary { get; private set; }
     public SocialBlock Social { get; private set; } = null!;
 
     /// <summary>The author's contributor profile, when the author has one.</summary>
@@ -64,6 +67,7 @@ public sealed class ArticleModel(
         IsFallback = !article.HasLanguage(urlLang);
         Site = article.SiteId > 0 ? await sites.FindAsync(article.SiteId, ct) : null;
         SafeBody = sanitizer.Sanitize(article.BodyHtml ?? "");
+        SafeSummary = TextSummary.SafeHtml(sanitizer, article.Summary);
         Author = await contributors.GetArticleContributorAsync(article.NewsId, ct);
         var listSite = Site?.SiteId ?? SiteUrls.GlobalSiteId;
         var categories = await taxonomy.ForAsync(listSite, urlLang, ct);

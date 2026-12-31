@@ -1,0 +1,14 @@
+@* Artists by photo, each opening their page. *@
+@model (IReadOnlyList<SongCatalog.SongArtist> Items, string Lang)
+@inject StorageOptions Storage
+<ul class="artist-picks">
+    @foreach (var a in Model.Items)
+    {
+        <li><a href="@SiteUrls.Artist(Model.Lang, a.Artist.ArtistId, a.Artist.Slug)">
+            @if (MediaUrls.ResolveFromStorage(Storage, a.Artist.ImagePath) is { } photo) { <img src="@photo" alt="" width="96" height="96" loading="lazy" /> }
+            else { <span class="initials" aria-hidden="true">@KreyolMusic.Core.Content.Artists.Initials(a.Artist.Name)</span> }
+            <strong>@a.Artist.Name</strong>
+            @if (a.Songs.Count > 0) { <span class="count">@UiText.Format(Model.Lang, "playlists.songCount", a.Songs.Count)</span> }
+        </a></li>
+    }
+</ul>

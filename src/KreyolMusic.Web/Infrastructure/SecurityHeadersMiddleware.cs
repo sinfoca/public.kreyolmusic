@@ -7,6 +7,9 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
     /// styles, images, fonts and payment frames from Ecwid and its payment providers, and set inline styles.</summary>
     public const string EcwidPage = "csp.ecwid";
 
+    /// <summary>Set in HttpContext.Items by a playlist that is playing: YouTube's player script tells it when a song ends.</summary>
+    public const string YouTubePlayerPage = "csp.youtube";
+
     private readonly string _ecwidCsp = string.Join("; ",
         "default-src 'self'",
         "img-src 'self' data: blob: https:",
@@ -43,7 +46,8 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
         {
             var h = ctx.Response.Headers;
             var ecwid = ctx.Items.ContainsKey(EcwidPage);
-            h.ContentSecurityPolicy = ecwid ? _ecwidCsp : _csp;
+            h.ContentSecurityPolicy = ecwid ? _ecwidCsp
+                : ctx.Items.ContainsKey(YouTubePlayerPage) ? _csp.Replace("script-src 'self'", "script-src 'self' https://www.youtube.com") : _csp;
             h.XContentTypeOptions = "nosniff";
             h.XFrameOptions = "DENY";
             h["Referrer-Policy"] = "strict-origin-when-cross-origin";

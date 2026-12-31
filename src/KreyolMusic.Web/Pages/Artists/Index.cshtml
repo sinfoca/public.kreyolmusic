@@ -7,13 +7,14 @@
     var flag = Model.Site is null ? null : MediaUrls.Resolve(Storage, Model.Site.FlagPath);
 }
 <section class="artists">
-    @if (Model.Site is not null || Model.Role is not null)
-    {
-        <p class="crumbs">
-            <a href="@SiteUrls.Artists(lang)">@Model.T("artists.title")</a>
-            @if (Model.Site is not null && Model.Role is not null) { <a href="@Model.ListUrl()">@Model.Site.Name.Trim()</a> }
-        </p>
+    @{
+        // Music, Artists, then the culture and the type when the list is narrowed.
+        var trail = new List<(string, string)>();
+        if (Model.Site is not null || Model.Role is not null) trail.Add((Model.T("artists.title"), SiteUrls.Artists(lang)));
+        if (Model.Site is not null && Model.Role is not null) trail.Add((Model.Site.Name.Trim(), Model.ListUrl()));
+        var here = Model.Role?.Title ?? Model.Site?.Name.Trim() ?? Model.T("artists.title");
     }
+    <partial name="_MusicCrumbs" model="new MusicCrumbs(lang, here, trail.ToArray())" />
     <h1 class="page-title">
         @if (flag is not null) { <img class="flag" src="@flag" alt="" width="32" height="32" /> }
         @Model.Heading
@@ -31,16 +32,31 @@
         </nav>
     }
 
-    <form class="news-search" method="get" action="@Model.ListUrl(Model.Role?.RoleId)" role="search">
+    <form class="news-search" method="get" action="@Model.ListUrl(Model.Role?.RoleId)" role="search" data-suggest="@SiteUrls.MusicSuggest(lang)">
         <label class="visually-hidden" for="artist-q">@Model.T("artists.search")</label>
-        <input id="artist-q" type="search" name="q" value="@Model.Search" maxlength="@NewsListQuery.MaxSearchLength" placeholder="@Model.T("artists.search")" />
+        <input id="artist-q" type="search" name="q" value="@Model.Search" maxlength="@NewsListQuery.MaxSearchLength" placeholder="@Model.T("artists.search")" autocomplete="off" aria-describedby="artist-q-hint" />
         <button type="submit" class="secondary">@Model.T("news.searchButton")</button>
+        <p id="artist-q-hint" class="hint">@Model.T("playlists.searchHint")</p>
     </form>
 
-    <p class="results-count">@Model.T("artists.results", r.Total)</p>
+    @if (Model.Ideas.Count > 0)
+    {
+        <section id="try" class="artist-ideas" aria-labelledby="try-title">
+            <div class="pick-head"><h2 id="try-title">@Model.T("artists.ideas")</h2><a href="@Model.ListUrl()?mix=@(Model.Mix + 1)#try" rel="nofollow">↻ @Model.T("artists.otherIdeas")</a></div>
+            <p class="hint">@Model.T("artists.ideasHint")</p>
+            <partial name="/Pages/Music/_SongIdeas.cshtml" model="(Model.Ideas, lang)" />
+        </section>
+    }
+
+    @if (Model.Closest.Count == 0) { <p class="results-count">@Model.T("artists.results", r.Total)</p> }
     @if (r.Items.Count == 0)
     {
-        <p class="empty">@Model.T("artists.empty")</p>
+        if (Model.Closest.Count == 0) { <p class="empty">@(Model.Search is null ? Model.T("artists.empty") : Model.T("music.noResults", Model.Search))</p> }
+        else
+        {
+            <p class="hint" role="status">@Model.T("playlists.closest", Model.Search!)</p>
+            <partial name="_ArtistPicks" model="(Model.Closest, lang)" />
+        }
     }
     else
     {
@@ -56,3 +72,7 @@
         </nav>
     }
 </section>
+@section Scripts {
+    <script src="~/js/suggest.js" asp-append-version="true" defer></script>
+    <script src="~/js/song-preview.js" asp-append-version="true" defer></script>
+}

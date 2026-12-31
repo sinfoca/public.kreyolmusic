@@ -147,6 +147,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "006_contributor_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "007_culture_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "008_music_search_functions.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "009_hero_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "001_fans_schema.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "002_social.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "003_functions.sql")),
@@ -160,6 +161,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "011_member_business.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "012_admin.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "013_admin_articles.sql")),
+            // 034 gives these more columns, which 014, 016 and 020 can't take back.
+            "drop function if exists fans.fn_public_admin_article_item(bigint, text); drop function if exists fans.fn_public_admin_event_item(bigint, text);",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "014_admin_article_editor.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "015_admin_dashboard.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "016_admin_events.sql")),
@@ -174,6 +177,7 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "024_event_place_going.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "025_polls.sql")),
             "drop table if exists fans.credit_promotion, fans.credit_plan, fans.credit_entry, fans.credit_order, fans.credit_account, fans.credit_pack, fans.credit_service, fans.credit_setting cascade;",
+            "drop view if exists fans.contest_full cascade; drop table if exists fans.contest_delivery, fans.contest_winner, fans.contest_entry, fans.contest_prize, fans.contest, fans.contest_image cascade;",
             "drop table if exists fans.email_setting, fans.email_sent, fans.email_consent, fans.email_pref, fans.alert_item, fans.site_follow cascade;",
             "truncate fans.poll_vote, fans.poll_option, fans.playlist_track, fans.playlist, fans.event_going, fans.event_place, fans.member_event, fans.member_photo, fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member, fans.article_view restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")),
@@ -184,7 +188,14 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "028_admin_moderators.sql")),
             // After the seed: what is there already isn't new.
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "029_alerts.sql")),
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "030_credits.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "030_credits.sql")),
+            // Comments and reactions on playlists.
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "031_playlist_comments.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "032_playlist_copy.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "033_contests.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "034_admin_hero_end.sql")),
+            "drop table if exists fans.short_link_day, fans.short_link;",
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "035_short_links.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

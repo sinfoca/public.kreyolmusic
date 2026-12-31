@@ -7,8 +7,9 @@
     int Price(string code) => Model.Prices[code].Credits;
     var active = Model.Listings.Where(l => l.Status == StoreStatus.Active).ToList();
 }
-<section class="credits">
-    <p class="crumbs"><a href="@SiteUrls.Account(lang)">@Model.T("account.title")</a></p>
+<div class="account-page">
+<partial name="_AccountNav" model="new AccountNav(lang, AccountMenu.Credits)" />
+<section class="credits-page">
     <h1 class="page-title">@Model.T("credits.title")</h1>
     @if (Model.Flash is not null) { <p class="notice" role="status">@Model.Flash</p> }
     @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
@@ -128,3 +129,4 @@
         }
     </section>
 </section>
+</div>

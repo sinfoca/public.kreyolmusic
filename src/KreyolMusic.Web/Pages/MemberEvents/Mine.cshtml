@@ -4,8 +4,9 @@
     var lang = Model.Lang;
     var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
 }
+<div class="account-page">
+<partial name="_AccountNav" model="new AccountNav(Model.Lang, AccountMenu.Events)" />
 <section class="my-stores my-events">
-    <p class="crumbs"><a href="@SiteUrls.Account(lang)">@Model.T("account.title")</a></p>
     <h1 class="page-title">@Model.T("myEvents.title")</h1>
     @if (Model.Flash is not null) { <p class="notice" role="status">@Model.Flash</p> }
     <p class="market-cta"><a class="button" href="@SiteUrls.MyEventEdit(lang)">@Model.T("myEvents.add")</a> <span>@Model.T("myEvents.offer")</span></p>
@@ -33,3 +34,4 @@
         }
     </ul>
 </section>
+</div>

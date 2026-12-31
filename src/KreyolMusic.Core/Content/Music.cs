@@ -128,11 +128,17 @@ public interface IMusicRepository
     /// <summary>Active tracks of public releases whose title or a credited public artist contains the search text,
     /// title matches first. labelId 0 = every label.</summary>
     Task<IReadOnlyList<TrackHit>> SearchTracksAsync(string search, int labelId, int limit, CancellationToken ct = default);
+
+    /// <summary>Every active track of a public release, newest release first.</summary>
+    Task<IReadOnlyList<TrackHit>> GetAllTracksAsync(CancellationToken ct = default);
 }
 
 /// <summary>A track found by the music search, with its album. Number is its place on the album page.</summary>
 public sealed record TrackHit(int TrackId, string Title, int Number, int? DurationSeconds, bool Playable, string? Artists,
-    ReleaseSummary Release);
+    ReleaseSummary Release)
+{
+    public string? YouTubeId { get; init; }
+}
 
 /// <summary>A release is public when it and its label are active ('ac'); tracks likewise.</summary>
 public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepository
@@ -163,10 +169,15 @@ public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepositor
         return await ReadSummariesAsync(cmd, ct);
     }
 
-    public async Task<IReadOnlyList<TrackHit>> SearchTracksAsync(string search, int labelId, int limit, CancellationToken ct = default)
+    public Task<IReadOnlyList<TrackHit>> SearchTracksAsync(string search, int labelId, int limit, CancellationToken ct = default) =>
+        FindTracksAsync(NewsTaxonomy.LikePattern(search), labelId, limit, ct);
+
+    public Task<IReadOnlyList<TrackHit>> GetAllTracksAsync(CancellationToken ct = default) => FindTracksAsync("%", 0, 100_000, ct);
+
+    private async Task<IReadOnlyList<TrackHit>> FindTracksAsync(string pattern, int labelId, int limit, CancellationToken ct)
     {
         await using var cmd = Call(db, "public.fn_public_track_search",
-            P("p_pattern", NewsTaxonomy.LikePattern(search)), P("p_label_id", labelId), P("p_limit", limit));
+            P("p_pattern", pattern), P("p_label_id", labelId), P("p_limit", limit));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         var list = new List<TrackHit>();
         while (await r.ReadAsync(ct))
@@ -179,7 +190,8 @@ public sealed class NpgsqlMusicRepository(NpgsqlDataSource db) : IMusicRepositor
         new(r.GetInt32(0), r.GetString(1), r.GetInt32(2), r.IsDBNull(3) ? null : r.GetInt32(3),
             Music.YouTubeId(Str(r, 4)) is not null, Str(r, 5),
             new ReleaseSummary(r.GetInt64(6), r.GetInt32(10), r.GetString(7), Str(r, 8),
-                Music.CleanDate(r.IsDBNull(9) ? null : r.GetFieldValue<DateOnly>(9))));
+                Music.CleanDate(r.IsDBNull(9) ? null : r.GetFieldValue<DateOnly>(9))))
+        { YouTubeId = Music.YouTubeId(Str(r, 4)) };
 
     private static async Task<IReadOnlyList<ReleaseSummary>> ReadSummariesAsync(NpgsqlCommand cmd, CancellationToken ct)
     {

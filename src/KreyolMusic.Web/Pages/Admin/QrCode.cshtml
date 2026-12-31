@@ -1,0 +1,47 @@
+@page "/admin/qr-codes/{code:regex(^[a-z0-9]{{4,20}}$)}"
+@model KreyolMusic.Web.Pages.Admin.QrCodeModel
+@using KreyolMusic.Core.Links
+@{
+    var l = Model.Item;
+    var url = $"/admin/qr-codes/{l.Code}";
+    var file = $"qr-{KreyolMusic.Core.Routing.Slug.From(l.Target.Title, "code")}-{l.Code}";
+}
+<div class="admin-head">
+    <div>
+        <p class="crumbs"><a href="/admin/qr-codes">QR codes</a> /</p>
+        <h1>@l.Target.Title</h1>
+    </div>
+</div>
+<p>@LinkKind.Label(l.Target.Kind)@(l.Place is null ? "" : " · " + l.Place) · made @l.CreatedAt.ToString("d MMM yyyy")</p>
+@if (Model.IsTemporary) { <partial name="_QrTemporary" /> }
+<div class="qr-detail">
+    <img src="@url?handler=picture" alt="QR code that opens @l.Target.Title" width="320" height="320" />
+    <div>
+        <h2>Download</h2>
+        <p class="qr-downloads">
+            <a class="admin-button" href="@url?handler=picture&amp;format=png" download="@(file).png">PNG picture</a>
+            <a class="admin-button" href="@url?handler=picture&amp;format=svg" download="@(file).svg">SVG for a print shop</a>
+        </p>
+        <p>Without the logo: <a href="@url?handler=picture&amp;format=png&amp;logo=false" download="@(file)-plain.png">PNG</a> · <a href="@url?handler=picture&amp;format=svg&amp;logo=false" download="@(file)-plain.svg">SVG</a></p>
+        <ul class="hint">
+            <li>PNG is sharp up to about 17 cm (7 in) wide. For anything bigger, use SVG.</li>
+            <li>Print it at least 3 cm (1.2 in) wide, or a tenth of the distance people scan from: 20 cm for a poster seen from 2 m.</li>
+            <li>Keep the white edge around it, and test one print with your phone before you order many.</li>
+        </ul>
+        <h2>Opens</h2>
+        <p><a href="@Model.OpensPath" target="_blank" rel="noopener">@Model.OpensPath</a>@(l.Target.Kind == LinkKind.App ? " (the App Store or Google Play on a phone, the radio page on a computer)" : ", in the visitor's language")</p>
+        @if (Model.IsHidden) { <p class="warn">This @LinkKind.Label(l.Target.Kind).ToLowerInvariant() isn't public now, so the code opens the list instead. It opens the right page as soon as it is public.</p> }
+        <p class="hint">Short link in the code: @Model.Url</p>
+        <p><a href="@url/edit">Change where it opens or its place</a>. Printed copies keep working and open the new page.</p>
+    </div>
+</div>
+<section class="contest-panel">
+    <h2>Scans</h2>
+    <p>@KreyolMusic.Web.Pages.Admin.QrCodesModel.Scans(l.Scans) since it was made@(l.LastDay is { } last ? ", the last on " + last.ToString("d MMM yyyy") : ""). The same phone scanning twice counts twice.</p>
+    @if (l.Scans > 0) { <div class="qr-scan-days"><partial name="_BarTrend" model="@(("scans", "scans", Model.Daily))" /></div> }
+</section>
+<section class="contest-panel">
+    <details class="contest-confirm"><summary>Delete this code</summary>
+        <p>Printed copies will stop working, and this can't be undone. To send people somewhere else, change where it opens instead.</p>
+        <form method="post" action="@url?handler=delete" asp-antiforgery="true"><button type="submit" class="secondary">Yes, delete it</button></form></details>
+</section>

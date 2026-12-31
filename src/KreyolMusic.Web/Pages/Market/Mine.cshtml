@@ -4,8 +4,9 @@
 @{
     var lang = Model.Lang;
 }
+<div class="account-page">
+<partial name="_AccountNav" model="new AccountNav(Model.Lang, AccountMenu.Businesses)" />
 <section class="my-stores">
-    <p class="crumbs"><a href="@SiteUrls.Account(lang)">@Model.T("account.title")</a></p>
     <h1 class="page-title">@Model.T("market.mine")</h1>
     @if (Model.Flash is not null) { <p class="notice" role="status">@Model.Flash</p> }
     <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T(Model.Balance is null ? "market.offer" : "credits.offer")</span></p>
@@ -41,3 +42,4 @@
         }
     </ul>
 </section>
+</div>

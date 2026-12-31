@@ -7,9 +7,29 @@
 <section class="music">
     <h1 class="page-title">@Model.T("music.title")</h1>
     <p class="lead">@Model.T("music.lead")</p>
+    @* The pages under Music in the menu. *@
+    <nav class="music-sections" aria-label="@Model.T("music.title")">
+        <a href="@SiteUrls.Artists(lang)"><strong>@Model.T("nav.artists")</strong><span>@Model.T("artists.lead")</span></a>
+        <a href="@SiteUrls.Playlists(lang)"><strong>@Model.T("home.playlists")</strong><span>@Model.T("playlists.lead")</span></a>
+        <a href="@SiteUrls.Shows(lang)"><strong>@Model.T("nav.shows")</strong><span>@Model.T("shows.lead")</span></a>
+    </nav>
     <partial name="_MusicSearch" model="Model.Search" />
     @if (!Model.Search.Active)
     {
+
+    @if (Model.Ideas.Count > 0)
+    {
+        <section id="try" aria-labelledby="try-title">
+            <div class="pick-head"><h2 id="try-title">@Model.T("playlists.ideas")</h2><a href="@SiteUrls.Music(lang)?mix=@(Model.Mix + 1)#try" rel="nofollow">↻ @Model.T("playlists.otherIdeas")</a></div>
+            <p class="hint">@Model.T("music.newHere")</p>
+            <partial name="_SongIdeas" model="(Model.Ideas, lang)" />
+        </section>
+    }
+    @if (Model.Artists.Count > 0)
+    {
+        <div class="pick-head"><h2>@Model.T("playlists.byArtist")</h2><a href="@SiteUrls.Artists(lang)">@Model.T("playlists.allArtists", Model.ArtistTotal)</a></div>
+        <partial name="_ArtistPicks" model="(Model.Artists, lang)" />
+    }
 
     @if (Model.Featured.Count > 0)
     {
@@ -47,3 +67,4 @@
     <partial name="_ReleaseGrid" model="(Model.Latest, lang)" />
     }
 </section>
+@section Scripts { <script src="~/js/song-preview.js" asp-append-version="true" defer></script> }

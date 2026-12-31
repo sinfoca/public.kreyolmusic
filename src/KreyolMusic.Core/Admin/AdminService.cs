@@ -126,6 +126,7 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
         if (form.Title.Trim().Length > 300) return (null, AdminOutcome.Invalid, "The title is too long (300 characters at most).");
         if (form.Summary?.Length > 600) return (null, AdminOutcome.Invalid, "The short description is too long (600 characters at most).");
         if (!ArticleActions.IsValid(form.Action)) return (null, AdminOutcome.Invalid, null);
+        if (HeroProblem(form.HeroDate, form.HeroEnd) is { } hero) return (null, AdminOutcome.Invalid, hero);
         var body = html.Clean(form.Body);
         if (body is null) return (null, AdminOutcome.Invalid, "Write the article's text.");
 
@@ -166,7 +167,8 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
             !EventKinds.IsValid(form.Kind) ? Fail("Choose a category.") :
             form.Kind == EventKinds.Show && form.ShowId is null ? Fail("Choose the show this episode belongs to.") :
             form.Start is null ? Fail("Add the start date.") :
-            form.End is { } end && end < form.Start ? Fail("The end date is before the start date.") :
+            EventDatesProblem(form.Start, form.End) is { } dates ? Fail(dates) :
+            HeroProblem(form.HeroDate, form.HeroEnd) is { } hero ? Fail(hero) :
             form.PlaceIncomplete ? Fail("Choose the country and the city, or leave the whole place empty.") :
             form.Place?.Venue?.Length > Content.EventPlace.MaxVenue ? Fail("The venue name is too long (120 characters at most).") :
             form.Place?.Address?.Length > Content.EventPlace.MaxAddress ? Fail("The address is too long (200 characters at most).") :
@@ -214,6 +216,18 @@ public sealed class AdminService(IAdminStore store, IPasswordAuth auth, TimeProv
         if (count > 0) await store.LogAsync(admin.UserId, admin.Email, "event.offline_stale", $"{count} events", ip, now, ct);
         return count;
     }
+
+    /// <summary>What is wrong with an event's own dates, naming them: the hero dates sit on the same form. Null when fine.</summary>
+    public static string? EventDatesProblem(DateOnly? start, DateOnly? end) =>
+        end < start ? $"The event's end date ({Day(end)}) is before the event's start date ({Day(start)})." : null;
+
+    /// <summary>What is wrong with the days on the home page. Null when fine.</summary>
+    public static string? HeroProblem(DateOnly? from, DateOnly? to) =>
+        to is null ? null :
+        from is null ? "Add the hero start date, or leave the hero end date empty." :
+        to < from ? $"The hero end date ({Day(to)}) is before the hero start date ({Day(from)})." : null;
+
+    private static string? Day(DateOnly? d) => d?.ToString("d MMM yyyy", System.Globalization.CultureInfo.InvariantCulture);
 
     private static bool BadUrl(string? url) =>
         !string.IsNullOrWhiteSpace(url) && (url.Trim().Length > 500

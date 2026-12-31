@@ -1,0 +1,96 @@
+@using KreyolMusic.Core.Fans
+@model (IReadOnlyList<HeroSlide> Slides, string Lang, IReadOnlyList<Site> Sites)
+@inject StorageOptions Storage
+@functions {
+    /// <summary>What a slide shows, whatever it is about. When: the line of dates, or null.</summary>
+    private sealed record View(string Label, string Title, string TextLang, string? Text, string Url, string Button,
+        string? Image, int SiteId, string? When, bool IsCover = false);
+
+    /// <summary>Paragraphs become one line: "Guest: Ana · Starts at 5:30".</summary>
+    private static string? Lines(string? html) => html?.Trim().Replace("</p><p", "</p> · <p", StringComparison.OrdinalIgnoreCase);
+
+    private View Describe(HeroSlide s)
+    {
+        var lang = Model.Lang;
+        string T(string key) => UiText.Get(lang, key);
+        var label = T("hero." + s.Kind);
+        if (s.Event is { } e)
+        {
+            var date = s.Kind == HeroKind.OnThisDay
+                ? $"{EventDates.MonthAndDay(e.StartsOn.Month, e.StartsOn.Day, lang)}, {e.StartsOn.Year}"
+                : EventDates.Format(e.StartsOn, e.EndsOn, lang);
+            // A greeting such as "Happy New Year" is put on the calendar before its day: its own dates would confuse.
+            var place = e.Place is null ? null : e.Place.CityLine(lang) ?? T("events.online");
+            return new View(label, e.Title, e.Lang, TextSummary.Describe(Lines(e.SummaryHtml), null),
+                SiteUrls.Event(lang, e.EventId, e.Slug), T("hero.seeEvent"), MediaUrls.Resolve(Storage, e.ImagePath), e.SiteId,
+                e.Kind == EventKind.Cultural && s.Kind == HeroKind.Today ? place : place is null ? date : $"{date} · {place}");
+        }
+        if (s.Release is { } r)
+            return new View(label, r.Title, "", null, SiteUrls.Release(lang, r.ReleaseId, r.Slug), T("hero.listen"),
+                MediaUrls.Resolve(Storage, r.CoverPath), 0, null, IsCover: true);
+        if (s.Contest is { } c)
+            return new View(label, c.Title(lang), ContestLang.For(lang), TextSummary.Describe(c.Intro(lang), null),
+                SiteUrls.Contest(lang, c.ContestId, c.Slug(lang)), T("contests.enter"),
+                c.ImageId is { } img ? SiteUrls.ContestImage(img) : null, 0, UiText.Format(lang, "contests.closes", ContestText.Day(c.ClosesAt, lang)));
+        var a = s.Article!;
+        return new View(label, a.Title, a.Lang, TextSummary.Describe(Lines(a.Summary), null), SiteUrls.Article(lang, a.NewsId, a.Slug),
+            T("home.read"), MediaUrls.Resolve(Storage, a.HeroImagePath), a.SiteId, null);
+    }
+}
+@{
+    var lang = Model.Lang;
+    var views = Model.Slides.Select(Describe).ToList();
+    var count = views.Count;
+}
+@* Pictures are never cropped or written over: event posters carry their own text. *@
+<section class="hero-slider" aria-roledescription="carousel" aria-label="@UiText.Get(lang, "home.hero")">
+    <div class="slides" id="hero-slides">
+        @for (var i = 0; i < count; i++)
+        {
+            var v = views[i];
+            var site = Model.Sites.FirstOrDefault(s => s.SiteId == v.SiteId);
+            var flag = site is null ? null : MediaUrls.Resolve(Storage, site.FlagPath);
+            var loading = i == 0 ? "eager" : "lazy";
+            <article class="slide" id="slide-@(i + 1)" aria-roledescription="slide" aria-label="@UiText.Format(lang, "home.slide", i + 1, count)">
+                <a class="slide-pic" href="@v.Url" tabindex="-1" aria-hidden="true">
+                    @if (v.Image is not null)
+                    {
+                        <img class="slide-back" src="@v.Image" alt="" loading="@loading" />
+                        <img class="slide-front@(v.IsCover ? " cover" : "")" src="@v.Image" alt="" loading="@loading" fetchpriority="@(i == 0 ? "high" : "auto")" />
+                    }
+                    else { <span class="slide-blank">Kreyol Music</span> }
+                </a>
+                <div class="slide-text">
+                    <p class="slide-meta">
+                        <span class="slide-kind">@v.Label</span>
+                        @if (site is not null)
+                        {
+                            <span class="slide-culture">@if (flag is not null) { <img src="@flag" alt="" width="21" height="15" /> }@site.Name</span>
+                        }
+                        @if (v.When is not null) { <span>@v.When</span> }
+                    </p>
+                    <h2 lang="@(v.TextLang.Length > 0 ? v.TextLang : null)"><a href="@v.Url">@v.Title</a></h2>
+                    @if (!string.IsNullOrWhiteSpace(v.Text)) { <p class="slide-summary" lang="@v.TextLang">@v.Text</p> }
+                    <a class="button accent" href="@v.Url">@v.Button →</a>
+                </div>
+            </article>
+        }
+    </div>
+    @if (count > 1)
+    {
+        <div class="hero-bar">
+            <ol class="hero-rail">
+                @for (var i = 0; i < count; i++)
+                {
+                    <li><a href="#slide-@(i + 1)" aria-current="@(i == 0 ? "true" : null)"><strong>@views[i].Label</strong><span>@views[i].Title</span></a></li>
+                }
+            </ol>
+            <div class="slider-controls">
+                <button type="button" class="slider-prev" aria-controls="hero-slides" aria-label="@UiText.Get(lang, "home.prev")">←</button>
+                <span class="slider-count" aria-hidden="true"><span class="slider-current">1</span> / @count</span>
+                <button type="button" class="slider-next" aria-controls="hero-slides" aria-label="@UiText.Get(lang, "home.next")">→</button>
+                <button type="button" class="slider-pause" aria-label="@UiText.Get(lang, "home.pause")" data-play="@UiText.Get(lang, "home.play")" data-pause="@UiText.Get(lang, "home.pause")" hidden>❚❚</button>
+            </div>
+        </div>
+    }
+</section>

@@ -134,7 +134,7 @@
     <comment>No preference</comment>
   </data>
   <data name="join.terms" xml:space="preserve">
-    <value>Mwen dakò ak Kondisyon Itilizasyon yo ak Akò Itilizatè yo.</value>
+    <value>Mwen dakò ak [Kondisyon itilizasyon] yo ak [Akò itilizatè yo].</value>
     <comment>I agree to the Terms of Use and the User Agreements.</comment>
   </data>
   <data name="join.termsRequired" xml:space="preserve">
@@ -378,7 +378,7 @@
     <comment>Events</comment>
   </data>
   <data name="nav.news" xml:space="preserve">
-    <value>Nouvèl</value>
+    <value>Atik</value>
     <comment>News</comment>
   </data>
   <data name="nav.music" xml:space="preserve">
@@ -541,6 +541,9 @@
     <value>Kontribitè</value>
     <comment>Contributors</comment>
   </data>
+  <data name="nav.crumbs" xml:space="preserve">
+    <value>Kote ou ye</value>
+  </data>
   <data name="nav.menu" xml:space="preserve">
     <value>Meni</value>
     <comment>Menu</comment>
@@ -685,30 +688,6 @@
     <value>Mizik, atizay, istwa ak kominote nan tout dyaspora ayisyen ak kreyòl la.</value>
     <comment>Music, art, stories and community across the Haitian and Creole diaspora.</comment>
   </data>
-  <data name="about.sections" xml:space="preserve">
-    <value>Sou paj sa a</value>
-    <comment>On this page</comment>
-  </data>
-  <data name="about.mission" xml:space="preserve">
-    <value>Misyon nou</value>
-    <comment>Our mission</comment>
-  </data>
-  <data name="about.team" xml:space="preserve">
-    <value>Ekip nou</value>
-    <comment>Our team</comment>
-  </data>
-  <data name="about.labels" xml:space="preserve">
-    <value>Etikèt nou yo</value>
-    <comment>Our labels</comment>
-  </data>
-  <data name="about.archive" xml:space="preserve">
-    <value>Pwodiksyon an dirèk</value>
-    <comment>Live productions</comment>
-  </data>
-  <data name="about.contact" xml:space="preserve">
-    <value>Kontakte nou</value>
-    <comment>Get in touch</comment>
-  </data>
   <data name="about.missionTitle" xml:space="preserve">
     <value>Premye platfòm kilti kreyòl la</value>
     <comment>The leading Creole culture platform</comment>
@@ -718,12 +697,104 @@
     <comment>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</comment>
   </data>
   <data name="about.teamTitle" xml:space="preserve">
-    <value>Vin konnen ekip nou an</value>
-    <comment>Meet our team</comment>
+    <value>Ekip nou</value>
+    <comment>Our Team</comment>
   </data>
   <data name="about.teamLead" xml:space="preserve">
-    <value>Moun k ap prezève, pataje epi fè kilti nou an sonnen pi fò.</value>
-    <comment>The people preserving, sharing and amplifying our culture.</comment>
+    <value>Nan Kreyol Music, ekip nou an ini nan yon gwo pasyon pou selebre epi prezève eritaj kiltirèl kreyòl nou an, fè vwa atis nou yo sonnen pi fò, epi konekte kominote toupatou sou latè. Ansanm, nou onore rasin nou epi nou enspire jenerasyon k ap vini yo pou yo pote eritaj nou pataje a pi lwen ak fyète.</value>
+    <comment>At Kreyol Music, our team is united by a deep passion for celebrating and preserving our Creole cultural heritage, amplifying the voices of our artists, and connecting communities worldwide. Together, we honor our roots and inspire future generations to carry our shared legacy forward with pride.</comment>
+  </data>
+  <data name="about.team" xml:space="preserve">
+    <value>Ekip nou</value>
+    <comment>Our Team</comment>
+  </data>
+  <data name="about.founder" xml:space="preserve">
+    <value>Fondatè nou</value>
+    <comment>Our founder</comment>
+  </data>
+  <data name="about.founderText1" xml:space="preserve">
+    <value>Jeff Wainwright gen plis pase trant ane nan endistri mizik la: anrejistreman ak pwodiksyon nan estidyo, videyo, edisyon, pwomosyon atis ak gwoup, ak pwodiksyon konsè.</value>
+    <comment>Jeff Wainwright has spent more than thirty years in the music industry: recording and studio production, video, publishing, promoting artists and groups, and producing live concerts.</comment>
+  </data>
+  <data name="about.founderText2" xml:space="preserve">
+    <value>Apre li fin diplome nan lekòl biznis Florida International University, li te travay pou Eastern Airlines, epi pou Baxter Export Corporation. Pandan ane sa yo, li te ede devlope estasyon radyo nan Sen Toma, Sent Kwa, Repiblik Dominikèn, Ayiti ak toupatou nan Karayib la, epi « record pool » li a te ba yo dènye mizik ameriken ak entènasyonal ki te soti.</value>
+    <comment>After graduating from the School of Business at Florida International University, he worked for Eastern Airlines and then for Baxter Export Corporation. During those years he helped develop radio stations in Saint Thomas, Saint Croix, the Dominican Republic, Haiti and across the Caribbean, and his record pool brought them the latest American and international releases.</comment>
+  </data>
+  <data name="about.founderText3" xml:space="preserve">
+    <value>Li te negosye devlopman atis ak gwo etikèt franse, ameriken ak japonè, tankou Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication ak BMG.</value>
+    <comment>He negotiated the development of artists with major French, American and Japanese labels, including Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication and BMG.</comment>
+  </data>
+  <data name="about.mLabel" xml:space="preserve">
+    <value>Li fonde {0}</value>
+    <comment>Founds {0}</comment>
+  </data>
+  <data name="about.mMaracas" xml:space="preserve">
+    <value>Maracas d’Or nan Pari, pou albòm Skandal la</value>
+    <comment>Maracas d’Or in Paris, for the Skandal album</comment>
+  </data>
+  <data name="about.mProducer" xml:space="preserve">
+    <value>Haitian Music Award pou pi bon pwodiktè mizik ayisyen</value>
+    <comment>Haitian Music Award for best Haitian music producer</comment>
+  </data>
+  <data name="about.mMayor" xml:space="preserve">
+    <value>Sètifika rekonesans biwo majistra Miami-Dade County</value>
+    <comment>Certificate of Appreciation from the Office of the Mayor, Miami-Dade County</comment>
+  </data>
+  <data name="about.factFirst" xml:space="preserve">
+    <value>Premye etikèt ki fonde</value>
+    <comment>First label founded</comment>
+  </data>
+  <data name="about.factLabels" xml:space="preserve">
+    <value>Etikèt</value>
+    <comment>Record labels</comment>
+  </data>
+  <data name="about.factShows" xml:space="preserve">
+    <value>Pwodiksyon an dirèk</value>
+    <comment>Live productions</comment>
+  </data>
+  <data name="about.factArtists" xml:space="preserve">
+    <value>Atis nou pwodui epi fè pwomosyon pou yo</value>
+    <comment>Artists produced and promoted</comment>
+  </data>
+  <data name="about.showsLead" xml:space="preserve">
+    <value>Konsè, sware dansan ak festival ki mennen mizik nou bay yon pi gwo piblik epi ki rasanble atis ki soti nan tout peyi kote yo pale kreyòl. Louvri yon ane pou w wè espektak li yo.</value>
+    <comment>Concerts, dance nights and festivals that brought our music to a wider audience and brought together artists from every country where Creole is spoken. Open a year to see its shows.</comment>
+  </data>
+  <data name="about.photosTitle" xml:space="preserve">
+    <value>Foto nan achiv yo</value>
+    <comment>From the photo archive</comment>
+  </data>
+  <data name="about.showOne" xml:space="preserve">
+    <value>1 espektak</value>
+    <comment>1 show</comment>
+  </data>
+  <data name="about.showMany" xml:space="preserve">
+    <value>{0} espektak</value>
+    <comment>{0} shows</comment>
+  </data>
+  <data name="about.kind.concert" xml:space="preserve">
+    <value>Konsè</value>
+    <comment>Concert</comment>
+  </data>
+  <data name="about.kind.dance" xml:space="preserve">
+    <value>Sware dansan</value>
+    <comment>Dance night</comment>
+  </data>
+  <data name="about.kind.festival" xml:space="preserve">
+    <value>Festival</value>
+    <comment>Festival</comment>
+  </data>
+  <data name="about.kind.gala" xml:space="preserve">
+    <value>Gala</value>
+    <comment>Gala</comment>
+  </data>
+  <data name="about.kind.tv" xml:space="preserve">
+    <value>Emisyon televizyon</value>
+    <comment>TV show</comment>
+  </data>
+  <data name="about.kind.tour" xml:space="preserve">
+    <value>Toune</value>
+    <comment>Tour</comment>
   </data>
   <data name="about.labelsTitle" xml:space="preserve">
     <value>N ap bati son an</value>
@@ -749,17 +820,9 @@
     <value>Kote mizik la te pran lavi</value>
     <comment>Where the music came alive</comment>
   </data>
-  <data name="about.archiveLead" xml:space="preserve">
-    <value>Pandan ane yo, nou te pwodui anpil espektak — sware mizikal, konsè ak festival — pou mennen mizik nou bay yon pi gwo piblik epi rasanble atis ki soti nan tout peyi kote yo pale kreyòl. Men kèk moman nan achiv yo.</value>
-    <comment>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</comment>
-  </data>
   <data name="about.archiveAll" xml:space="preserve">
     <value>Gade tout {0} foto yo</value>
     <comment>Show all {0} photos</comment>
-  </data>
-  <data name="about.stayConnected" xml:space="preserve">
-    <value>Rete konekte</value>
-    <comment>Stay connected</comment>
   </data>
   <data name="about.contactTitle" xml:space="preserve">
     <value>Ann kenbe kilti a ap bouje</value>
@@ -821,14 +884,6 @@
     <value>Animatè: {0}</value>
     <comment>Hosted by {0}</comment>
   </data>
-  <data name="radio.apps" xml:space="preserve">
-    <value>Koute sou telefòn ou</value>
-    <comment>Listen on your phone</comment>
-  </data>
-  <data name="radio.appsLead" xml:space="preserve">
-    <value>Telechaje aplikasyon Kreyol Music Radio pou iPhone ak Android.</value>
-    <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
-  </data>
   <data name="search.title" xml:space="preserve">
     <value>Chèche</value>
     <comment>Search</comment>
@@ -872,6 +927,15 @@
   <data name="artists.types" xml:space="preserve">
     <value>Kalite atis</value>
     <comment>Artist types</comment>
+  </data>
+  <data name="artists.ideas" xml:space="preserve">
+    <value>Atis pou dekouvri</value>
+  </data>
+  <data name="artists.otherIdeas" xml:space="preserve">
+    <value>Montre lòt atis</value>
+  </data>
+  <data name="artists.ideasHint" xml:space="preserve">
+    <value>Ou poko konnen non atis yo? Peze yon foto pou tande atis la.</value>
   </data>
   <data name="artists.search" xml:space="preserve">
     <value>Chèche atis</value>
@@ -930,7 +994,7 @@
     <comment>{0}, an artist from {1} on Kreyol Music.</comment>
   </data>
   <data name="news.title" xml:space="preserve">
-    <value>Nouvèl</value>
+    <value>Atik</value>
     <comment>News</comment>
   </data>
   <data name="news.lead" xml:space="preserve">
@@ -942,7 +1006,7 @@
     <comment>All</comment>
   </data>
   <data name="news.allNews" xml:space="preserve">
-    <value>Tout nouvèl yo</value>
+    <value>Tout atik yo</value>
     <comment>All news</comment>
   </data>
   <data name="news.categories" xml:space="preserve">
@@ -988,6 +1052,12 @@
   <data name="footer.tagline" xml:space="preserve">
     <value>Kilti kreyòl la ap bouje.</value>
     <comment>Creole culture in motion.</comment>
+  </data>
+  <data name="footer.explore" xml:space="preserve">
+    <value>Eksplore</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>Kontakte nou</value>
   </data>
   <data name="home.featured" xml:space="preserve">
     <value>Istwa an vedèt</value>
@@ -1254,20 +1324,16 @@
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
   <data name="home.slide" xml:space="preserve">
-    <value>Atik {0} sou {1}</value>
-    <comment>Story {0} of {1}</comment>
+    <value>{0} sou {1}</value>
+    <comment>{0} of {1}</comment>
   </data>
   <data name="home.prev" xml:space="preserve">
-    <value>Atik anvan an</value>
-    <comment>Previous story</comment>
+    <value>Anvan</value>
+    <comment>Previous</comment>
   </data>
   <data name="home.next" xml:space="preserve">
-    <value>Pwochen atik</value>
-    <comment>Next story</comment>
-  </data>
-  <data name="home.cards" xml:space="preserve">
-    <value>Rakousi Kreyol Music</value>
-    <comment>Kreyol Music shortcuts</comment>
+    <value>Pwochen</value>
+    <comment>Next</comment>
   </data>
   <data name="home.store" xml:space="preserve">
     <value>Vizite boutik la</value>
@@ -1390,11 +1456,11 @@
     <comment>Finish your fan profile to follow artists.</comment>
   </data>
   <data name="artists.inTheNews" xml:space="preserve">
-    <value>Nan nouvèl yo</value>
+    <value>Atik</value>
     <comment>In the news</comment>
   </data>
   <data name="artists.moreNews" xml:space="preserve">
-    <value>Plis nouvèl</value>
+    <value>Plis atik</value>
     <comment>More news</comment>
   </data>
   <data name="account.following" xml:space="preserve">
@@ -1935,26 +2001,11 @@
   <data name="events.addYours" xml:space="preserve">
     <value>Ou gen yon evènman k ap vini? Ajoute l</value>
   </data>
-  <data name="home.atAGlance" xml:space="preserve">
-    <value>Kreyol Music an yon koudèy</value>
-  </data>
   <data name="home.jump" xml:space="preserve">
     <value>Sou paj sa a</value>
   </data>
   <data name="home.cultures" xml:space="preserve">
     <value>Eksplore kilti yo</value>
-  </data>
-  <data name="home.community" xml:space="preserve">
-    <value>Nan kominote a</value>
-  </data>
-  <data name="home.involved" xml:space="preserve">
-    <value>Fè pati Kreyol Music</value>
-  </data>
-  <data name="home.involved.follow" xml:space="preserve">
-    <value>Swiv atis ou yo</value>
-  </data>
-  <data name="home.involved.followText" xml:space="preserve">
-    <value>Resevwa nouvèl ak nouvo mizik yo an premye.</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>Ajoute evènman ou</value>
@@ -1979,6 +2030,15 @@
   </data>
   <data name="music.searchLabel" xml:space="preserve">
     <value>Chèche chante ak albòm {0}</value>
+  </data>
+  <data name="music.newHere" xml:space="preserve">
+    <value>Ou fèk rive? Peze yon foto pou tande chante a.</value>
+  </data>
+  <data name="music.seeAll" xml:space="preserve">
+    <value>Gade tout rezilta pou “{0}”</value>
+  </data>
+  <data name="music.suggestions" xml:space="preserve">
+    <value>Sijesyon</value>
   </data>
   <data name="music.searchButton" xml:space="preserve">
     <value>Chèche</value>
@@ -2332,7 +2392,7 @@
     <value>Lis sa a poko gen chante.</value>
   </data>
   <data name="playlists.noSongsYet" xml:space="preserve">
-    <value>Poko gen chante. Chèche anba a pou ajoute premye a.</value>
+    <value>Poko gen chante. Chwazi youn anba a pou kòmanse.</value>
   </data>
   <data name="playlists.addSongs" xml:space="preserve">
     <value>Ajoute chante</value>
@@ -2648,6 +2708,459 @@
   </data>
   <data name="account.newNone" xml:space="preserve">
     <value>Pa gen anyen nouvo nan 30 dènye jou yo.</value>
+  </data>
+  <data name="playlists.invite" xml:space="preserve">
+    <value>Fè pwòp lis mizik ou</value>
+  </data>
+  <data name="playlists.startFrom" xml:space="preserve">
+    <value>Kòmanse ak lis sa a</value>
+  </data>
+  <data name="playlists.pickSongs" xml:space="preserve">
+    <value>Kenbe chante ou renmen yo epi dekoche lòt yo. Ou ka ajoute lòt chante epi chanje lòd yo apre.</value>
+  </data>
+  <data name="playlists.pickOne" xml:space="preserve">
+    <value>Chwazi omwen yon chante.</value>
+  </data>
+  <data name="playlists.freeToSave" xml:space="preserve">
+    <value>Li gratis. Ou konekte lè w ap anrejistre, epi nou kenbe sa ou chwazi yo.</value>
+  </data>
+  <data name="playlists.saveMine" xml:space="preserve">
+    <value>Anrejistre lis mwen an</value>
+  </data>
+  <data name="playlists.ready" xml:space="preserve">
+    <value>Lis mizik ou a pare. Ajoute lòt chante, oswa pataje l ak zanmi ou.</value>
+  </data>
+  <data name="playlists.searchHint" xml:space="preserve">
+    <value>Kèk lèt sifi, epi ou pa bezwen ekri l egzakteman.</value>
+  </data>
+  <data name="playlists.ideas" xml:space="preserve">
+    <value>Chante pou eseye</value>
+  </data>
+  <data name="playlists.otherIdeas" xml:space="preserve">
+    <value>Montre lòt chante</value>
+  </data>
+  <data name="playlists.byArtist" xml:space="preserve">
+    <value>Chwazi yon atis</value>
+  </data>
+  <data name="playlists.allArtists" xml:space="preserve">
+    <value>Tout {0} atis yo</value>
+  </data>
+  <data name="playlists.allIdeas" xml:space="preserve">
+    <value>Retounen nan lide chante yo</value>
+  </data>
+  <data name="playlists.closest" xml:space="preserve">
+    <value>Pa gen anyen ki ekri egzakteman tankou “{0}”. Men sa ki pi pre yo:</value>
+  </data>
+  <data name="contests.title" xml:space="preserve">
+    <value>Konkou</value>
+  </data>
+  <data name="contests.lead" xml:space="preserve">
+    <value>Patisipe gratis epi genyen prim Kreyol Music ak patnè li yo ofri.</value>
+  </data>
+  <data name="contests.empty" xml:space="preserve">
+    <value>Pa gen konkou ki louvri kounye a. Tounen byento.</value>
+  </data>
+  <data name="contests.kicker" xml:space="preserve">
+    <value>Konkou · patisipasyon gratis</value>
+  </data>
+  <data name="contests.moment" xml:space="preserve">
+    <value>{0}, {1} (lè Monreyal)</value>
+  </data>
+  <data name="contests.closes" xml:space="preserve">
+    <value>L ap fini {0}</value>
+  </data>
+  <data name="contests.opens" xml:space="preserve">
+    <value>L ap kòmanse {0}</value>
+  </data>
+  <data name="contests.closed" xml:space="preserve">
+    <value>Li fini {0}</value>
+  </data>
+  <data name="contests.cancelled" xml:space="preserve">
+    <value>Konkou sa a anile.</value>
+  </data>
+  <data name="contests.entries" xml:space="preserve">
+    <value>Fanatik ki patisipe: {0}</value>
+  </data>
+  <data name="contests.prizes" xml:space="preserve">
+    <value>Prim yo</value>
+  </data>
+  <data name="contests.value" xml:space="preserve">
+    <value>Valè anviwon {0}</value>
+  </data>
+  <data name="contests.valueEach" xml:space="preserve">
+    <value>Valè anviwon {0} chak</value>
+  </data>
+  <data name="contests.offeredBy" xml:space="preserve">
+    <value>Se</value>
+  </data>
+  <data name="contests.enterTitle" xml:space="preserve">
+    <value>Patisipe nan konkou a</value>
+  </data>
+  <data name="contests.country" xml:space="preserve">
+    <value>Peyi kote w ap viv</value>
+  </data>
+  <data name="contests.choose" xml:space="preserve">
+    <value>Chwazi</value>
+  </data>
+  <data name="contests.adult" xml:space="preserve">
+    <value>Mwen majè kote m ap viv la.</value>
+  </data>
+  <data name="contests.accept" xml:space="preserve">
+    <value>Mwen aksepte règleman konkou a. Se pa Facebook, Instagram, X oswa YouTube ki òganize konkou sa a, li pa asosye ak yo, epi mwen dechaje yo de tout responsablite.</value>
+  </data>
+  <data name="contests.enter" xml:space="preserve">
+    <value>Patisipe gratis</value>
+  </data>
+  <data name="contests.signIn" xml:space="preserve">
+    <value>Konekte pou patisipe</value>
+  </data>
+  <data name="contests.small" xml:space="preserve">
+    <value>Yon sèl patisipasyon pa moun. Ou pa bezwen achte anyen. Ou ka pataje, men sa pa janm ogmante chans ou.</value>
+  </data>
+  <data name="contests.entered" xml:space="preserve">
+    <value>Ou patisipe. Bòn chans!</value>
+  </data>
+  <data name="contests.enteredHow" xml:space="preserve">
+    <value>Si yo tire non w, n ap ekri w nan adrès imèl kont ou a.</value>
+  </data>
+  <data name="contests.how" xml:space="preserve">
+    <value>Kijan yo chwazi gayan yo</value>
+  </data>
+  <data name="contests.howText" xml:space="preserve">
+    <value>Sit la tire gayan yo o aza apre konkou a fini. Chans ou depann de kantite moun ki patisipe. Pou resevwa yon prim, gayan an dwe bay bon repons yon kesyon matematik san èd.</value>
+  </data>
+  <data name="contests.openTo" xml:space="preserve">
+    <value>Pou granmoun ki abite: {0}.</value>
+  </data>
+  <data name="contests.rules" xml:space="preserve">
+    <value>Règleman konkou a</value>
+  </data>
+  <data name="contests.readRules" xml:space="preserve">
+    <value>Li tout règleman an</value>
+  </data>
+  <data name="contests.rulesLang" xml:space="preserve">
+    <value>Règleman an ekri an franse ak angle.</value>
+  </data>
+  <data name="contests.winners" xml:space="preserve">
+    <value>Gayan yo</value>
+  </data>
+  <data name="contests.winnersSoon" xml:space="preserve">
+    <value>Yo tire gayan yo apre konkou a fini epi yo avèti yo pa imèl. Non moun ki dakò yo ap parèt isit la.</value>
+  </data>
+  <data name="contests.errClosed" xml:space="preserve">
+    <value>Ou pa ka patisipe nan konkou sa a kounye a.</value>
+  </data>
+  <data name="contests.errChecks" xml:space="preserve">
+    <value>Chwazi peyi w epi koche toude kare yo pou patisipe.</value>
+  </data>
+  <data name="contests.errTeam" xml:space="preserve">
+    <value>Moderatè yo ak ekip Kreyol Music la pa ka patisipe nan konkou yo.</value>
+  </data>
+  <data name="contests.openPrize" xml:space="preserve">
+    <value>Yo tire non w! Wè prim mwen</value>
+  </data>
+  <data name="contests.prize.mine" xml:space="preserve">
+    <value>Prim mwen yo</value>
+  </data>
+  <data name="contests.prize.drawn" xml:space="preserve">
+    <value>Yo tire non w!</value>
+  </data>
+  <data name="contests.prize.before" xml:space="preserve">
+    <value>Reponn anvan {0}.</value>
+  </data>
+  <data name="contests.prize.question" xml:space="preserve">
+    <value>Reponn san èd</value>
+  </data>
+  <data name="contests.prize.once" xml:space="preserve">
+    <value>Ou gen yon sèl chans. Si repons lan pa bon, ou pèdi prim lan.</value>
+  </data>
+  <data name="contests.prize.answer" xml:space="preserve">
+    <value>Repons ou</value>
+  </data>
+  <data name="contests.prize.where" xml:space="preserve">
+    <value>Ki kote pou n voye li?</value>
+  </data>
+  <data name="contests.prize.size" xml:space="preserve">
+    <value>Gwosè</value>
+  </data>
+  <data name="contests.prize.fullName" xml:space="preserve">
+    <value>Non konplè</value>
+  </data>
+  <data name="contests.prize.address" xml:space="preserve">
+    <value>Adrès, ak kòd postal ak peyi</value>
+  </data>
+  <data name="contests.prize.use" xml:space="preserve">
+    <value>N ap sèvi ak li sèlman pou voye prim sa a, apre sa n ap efase l.</value>
+  </data>
+  <data name="contests.prize.usePartner" xml:space="preserve">
+    <value>Se {0} k ap voye prim sa a, kidonk n ap ba yo non w, adrès ou ak gwosè w sèlman pou sa. Apre sa n ap efase adrès ou sou sit sa a.</value>
+  </data>
+  <data name="contests.prize.show" xml:space="preserve">
+    <value>Nou ka montre non mwen ({0}) ak vil mwen sou sit la kòm gayan (si w vle).</value>
+  </data>
+  <data name="contests.prize.claim" xml:space="preserve">
+    <value>Reklame prim mwen</value>
+  </data>
+  <data name="contests.prize.claimedShip" xml:space="preserve">
+    <value>Bon repons! Prim lan se pou ou. N ap voye li nan adrès ou te bay la.</value>
+  </data>
+  <data name="contests.prize.claimedOther" xml:space="preserve">
+    <value>Bon repons! Prim lan se pou ou. N ap ekri w pa imèl pou di w kijan pou resevwa li.</value>
+  </data>
+  <data name="contests.prize.sent" xml:space="preserve">
+    <value>Yo voye prim ou an. Pwofite!</value>
+  </data>
+  <data name="contests.prize.lost" xml:space="preserve">
+    <value>Repons lan pa t bon, kidonk prim sa a ap al jwenn yon lòt moun. Mèsi paske w te patisipe.</value>
+  </data>
+  <data name="contests.prize.late" xml:space="preserve">
+    <value>Tan pou reponn lan fini, kidonk prim sa a ap al jwenn yon lòt moun.</value>
+  </data>
+  <data name="contests.prize.invalid" xml:space="preserve">
+    <value>Ranpli tout chan yo, epi eseye ankò. Ou poko sèvi ak chans ou a.</value>
+  </data>
+  <data name="contests.mail.subject" xml:space="preserve">
+    <value>Yo tire non w: {0}</value>
+  </data>
+  <data name="contests.mail.intro" xml:space="preserve">
+    <value>Yo tire non w nan konkou nou an « {0} ».</value>
+  </data>
+  <data name="contests.mail.steps" xml:space="preserve">
+    <value>Pou resevwa prim ou an, konekte epi reponn yon kesyon matematik anvan {0}. Apre sa, prim lan ap al jwenn yon lòt moun.</value>
+  </data>
+  <data name="contests.mail.open" xml:space="preserve">
+    <value>Wè prim mwen</value>
+  </data>
+  <data name="contests.mail.safe" xml:space="preserve">
+    <value>Nou pa janm mande lajan, modpas oswa nimewo kat pou ba w yon prim.</value>
+  </data>
+  <data name="account.overview" xml:space="preserve">
+    <value>Rezime</value>
+  </data>
+  <data name="account.start" xml:space="preserve">
+    <value>Fè paj sa a vin pa w</value>
+  </data>
+  <data name="account.startText" xml:space="preserve">
+    <value>Swiv atis ak kilti ou renmen. Nouvo chante, atik ak evènman yo ap parèt isit la.</value>
+  </data>
+  <data name="account.artistIdeas" xml:space="preserve">
+    <value>Atis pou w dekouvri</value>
+  </data>
+  <data name="account.newSite" xml:space="preserve">
+    <value>Sa ki nouvo sou Kreyol Music</value>
+  </data>
+  <data name="account.newMeanwhile" xml:space="preserve">
+    <value>Men sa ki nouvo sou sit la.</value>
+  </data>
+  <data name="account.details" xml:space="preserve">
+    <value>Enfòmasyon ou yo</value>
+  </data>
+  <data name="account.cultureIdeas" xml:space="preserve">
+    <value>Kilti pou w dekouvri</value>
+  </data>
+  <data name="home.pause" xml:space="preserve">
+    <value>Poz</value>
+  </data>
+  <data name="home.play" xml:space="preserve">
+    <value>Jwe</value>
+  </data>
+  <data name="home.hero" xml:space="preserve">
+    <value>Jodi a sou Kreyol Music</value>
+  </data>
+  <data name="hero.OnThisDay" xml:space="preserve">
+    <value>Jou sa a nan listwa</value>
+  </data>
+  <data name="hero.Today" xml:space="preserve">
+    <value>Jodi a</value>
+  </data>
+  <data name="hero.ComingUp" xml:space="preserve">
+    <value>K ap vini</value>
+  </data>
+  <data name="hero.Pick" xml:space="preserve">
+    <value>Chwa jodi a</value>
+  </data>
+  <data name="hero.Album" xml:space="preserve">
+    <value>Albòm an vedèt</value>
+  </data>
+  <data name="hero.Contest" xml:space="preserve">
+    <value>Konkou</value>
+  </data>
+  <data name="hero.seeEvent" xml:space="preserve">
+    <value>Wè evènman an</value>
+  </data>
+  <data name="hero.listen" xml:space="preserve">
+    <value>Koute albòm nan</value>
+  </data>
+  <data name="home.today" xml:space="preserve">
+    <value>Jodi a</value>
+  </data>
+  <data name="home.songDay" xml:space="preserve">
+    <value>Chante jou a</value>
+  </data>
+  <data name="home.forYou" xml:space="preserve">
+    <value>Pou ou</value>
+  </data>
+  <data name="home.thisWeek" xml:space="preserve">
+    <value>Semèn sa a</value>
+  </data>
+  <data name="home.listen" xml:space="preserve">
+    <value>Koute</value>
+  </data>
+  <data name="home.services" xml:space="preserve">
+    <value>Sèvis</value>
+  </data>
+  <data name="home.explore" xml:space="preserve">
+    <value>Eksplore</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>Yon istwa pou dekouvri</value>
+  </data>
+  <data name="home.albums" xml:space="preserve">
+    <value>Albòm</value>
+  </data>
+  <data name="legal.updated" xml:space="preserve">
+    <value>Dènye mizajou: 1 janvye 2026</value>
+  </data>
+  <data name="legal.terms.title" xml:space="preserve">
+    <value>Kondisyon itilizasyon</value>
+  </data>
+  <data name="legal.terms.1.title" xml:space="preserve">
+    <value>Akseptasyon kondisyon yo</value>
+  </data>
+  <data name="legal.terms.1.text" xml:space="preserve">
+    <value>Lè ou aksede oswa itilize sitwèb ak sèvis Kreyol Music yo, ou dakò pou respekte Kondisyon Itilizasyon sa yo. Si ou pa dakò ak okenn pati nan kondisyon sa yo, tanpri pa itilize sèvis la.</value>
+  </data>
+  <data name="legal.terms.2.title" xml:space="preserve">
+    <value>Itilizasyon sèvis la</value>
+  </data>
+  <data name="legal.terms.2.text" xml:space="preserve">
+    <value>Ou ka itilize sèvis la pou rezon pèsonèl, ki pa komèsyal, dapre kondisyon sa yo. Ou dakò pou pa mal itilize sèvis la, pou pa eseye jwenn aksè san otorizasyon, ni pou pa entèfere ak fonksyònman li.</value>
+  </data>
+  <data name="legal.terms.3.title" xml:space="preserve">
+    <value>Kont ak enskripsyon</value>
+  </data>
+  <data name="legal.terms.3.text" xml:space="preserve">
+    <value>Kèk fonksyon bezwen yon kont. Ou responsab pou kenbe idantifyan koneksyon ou yo konfidansyèl ak pou tout aktivite ki fèt sou kont ou.</value>
+  </data>
+  <data name="legal.terms.4.title" xml:space="preserve">
+    <value>Kontni ak pwopriyete entelektyèl</value>
+  </data>
+  <data name="legal.terms.4.text" xml:space="preserve">
+    <value>Tout kontni ki pibliye sou Kreyol Music, tankou atik, imaj, odyo ak videyo, rete pwopriyete pwopriyetè respektif yo. Ou pa ka repwodui oswa redistribiye kontni san pèmisyon.</value>
+  </data>
+  <data name="legal.terms.5.title" xml:space="preserve">
+    <value>Limit responsablite</value>
+  </data>
+  <data name="legal.terms.5.text" xml:space="preserve">
+    <value>Kreyol Music bay sèvis la jan li ye a. Nan limit maksimòm lalwa pèmèt, nou pa responsab pou okenn domaj endirèk oswa konsekans ki soti nan itilizasyon sèvis la.</value>
+  </data>
+  <data name="legal.terms.6.title" xml:space="preserve">
+    <value>Chanjman nan kondisyon sa yo</value>
+  </data>
+  <data name="legal.terms.6.text" xml:space="preserve">
+    <value>Nou ka mete kondisyon sa yo ajou detanzantan. Lè ou kontinye itilize sèvis la apre chanjman yo pibliye, sa vle di ou aksepte kondisyon revize yo.</value>
+  </data>
+  <data name="legal.terms.7.title" xml:space="preserve">
+    <value>Kontak</value>
+  </data>
+  <data name="legal.terms.7.text" xml:space="preserve">
+    <value>Ou ka voye kesyon sou kondisyon sa yo bay ekip Kreyol Music la atravè opsyon kontak ki disponib sou sit la.</value>
+  </data>
+  <data name="legal.agreements.title" xml:space="preserve">
+    <value>Akò itilizatè yo</value>
+  </data>
+  <data name="legal.agreements.1.title" xml:space="preserve">
+    <value>Dimansyon akò sa a</value>
+  </data>
+  <data name="legal.agreements.1.text" xml:space="preserve">
+    <value>Akò sa a gouvène patisipasyon ou nan kominote Kreyol Music la, tankou kont manm ak soumisyon kontribitè yo.</value>
+  </data>
+  <data name="legal.agreements.2.title" xml:space="preserve">
+    <value>Konduit manm yo</value>
+  </data>
+  <data name="legal.agreements.2.text" xml:space="preserve">
+    <value>Manm yo dakò pou kominike avèk respè, evite konpòtman abizif, epi swiv direktiv kominote a nan tout espas piblik yo.</value>
+  </data>
+  <data name="legal.agreements.3.title" xml:space="preserve">
+    <value>Kontni kontribitè yo</value>
+  </data>
+  <data name="legal.agreements.3.text" xml:space="preserve">
+    <value>Kontribitè yo konsève pwopriyete travay yo epi yo bay Kreyol Music yon lisans pou pibliye, pwomouvwa ak achive kontribisyon yo sou platfòm la.</value>
+  </data>
+  <data name="legal.agreements.4.title" xml:space="preserve">
+    <value>Vi prive ak kominikasyon</value>
+  </data>
+  <data name="legal.agreements.4.text" xml:space="preserve">
+    <value>Nou trete done pèsonèl yo dapre sa règleman nou yo dekri, epi nou ka voye kominikasyon sèvis ki gen rapò ak kont ou ak kontni ou.</value>
+  </data>
+  <data name="legal.agreements.5.title" xml:space="preserve">
+    <value>Rezilyasyon</value>
+  </data>
+  <data name="legal.agreements.5.text" xml:space="preserve">
+    <value>Ou ka fèmen kont ou nenpòt lè. Kreyol Music ka sispann oswa rezilye kont ki vyole akò sa yo.</value>
+  </data>
+  <data name="legal.agreements.6.title" xml:space="preserve">
+    <value>Kontak</value>
+  </data>
+  <data name="legal.agreements.6.text" xml:space="preserve">
+    <value>Pou kesyon sou akò sa a, kontakte ekip Kreyol Music la atravè opsyon kontak ki disponib sou sit la.</value>
+  </data>
+  <data name="bridge.title" xml:space="preserve">
+    <value>Kreyol Music, toupatou avè w</value>
+  </data>
+  <data name="bridge.app.title" xml:space="preserve">
+    <value>Pote radyo a avè w</value>
+  </data>
+  <data name="bridge.app.text" xml:space="preserve">
+    <value>Konpa, zouk ak rasin, an dirèk lajounen kou lannwit sou telefòn ou. Aplikasyon an gratis.</value>
+  </data>
+  <data name="bridge.app.get" xml:space="preserve">
+    <value>Telechaje aplikasyon an gratis</value>
+  </data>
+  <data name="bridge.app.scan" xml:space="preserve">
+    <value>Eskane ak telefòn ou</value>
+  </data>
+  <data name="bridge.app.qr" xml:space="preserve">
+    <value>Kòd pou eskane ak telefòn ou pou jwenn aplikasyon an</value>
+  </data>
+  <data name="bridge.radio.title" xml:space="preserve">
+    <value>Pote l avè w</value>
+  </data>
+  <data name="bridge.radio.text" xml:space="preserve">
+    <value>Kontinye koute sou telefòn ou apre w fèmen paj sa a. Aplikasyon an gratis.</value>
+  </data>
+  <data name="bridge.youtube" xml:space="preserve">
+    <value>Chante, albòm ak videyo</value>
+  </data>
+  <data name="bridge.instagram" xml:space="preserve">
+    <value>Moman ak konkou</value>
+  </data>
+  <data name="bridge.facebook" xml:space="preserve">
+    <value>Evènman ak konvèsasyon</value>
+  </data>
+  <data name="bridge.watch" xml:space="preserve">
+    <value>Gade</value>
+  </data>
+  <data name="bridge.follow" xml:space="preserve">
+    <value>Swiv</value>
+  </data>
+  <data name="bridge.artist.title" xml:space="preserve">
+    <value>Koute plis sou YouTube</value>
+  </data>
+  <data name="bridge.artist.text" xml:space="preserve">
+    <value>Chante, albòm ak videyo sou chèn Kreyol Music la</value>
+  </data>
+  <data name="bridge.contest.title" xml:space="preserve">
+    <value>Gade kiyès ki genyen</value>
+  </data>
+  <data name="bridge.contest.text" xml:space="preserve">
+    <value>Swiv nou sou Instagram pou wè gayan yo ak nouvo konkou yo</value>
+  </data>
+  <data name="bridge.contest.note" xml:space="preserve">
+    <value>Ou pa oblije swiv nou, e sa pa chanje chans ou.</value>
+  </data>
+  <data name="bridge.links.site" xml:space="preserve">
+    <value>Vizite tout sit la</value>
   </data>
   <data name="credits.title" xml:space="preserve">
     <value>Kredi</value>

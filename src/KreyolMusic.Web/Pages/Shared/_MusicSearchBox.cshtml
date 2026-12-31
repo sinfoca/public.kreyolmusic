@@ -1,0 +1,13 @@
+@* The music search box of the Music and label pages. *@
+@model MusicSearchBox
+@{
+    string T(string key) => UiText.Get(Model.Lang, key);
+}
+<form class="music-search" method="get" action="@Model.Action" role="search" data-suggest="@SiteUrls.MusicSuggest(Model.Lang, Model.LabelId)">
+    <label for="music-q" class="visually-hidden">@Model.Placeholder</label>
+    <input id="music-q" name="q" type="search" value="@Model.Query" placeholder="@Model.Placeholder" maxlength="100" autocomplete="off" aria-describedby="music-q-hint" />
+    <button type="submit">@T("music.searchButton")</button>
+    @if (!string.IsNullOrEmpty(Model.Query)) { <a class="music-search-clear" href="@Model.Action">@T("music.clear")</a> }
+    <p id="music-q-hint" class="hint">@T("playlists.searchHint")</p>
+</form>
+<script src="~/js/suggest.js" asp-append-version="true" defer></script>

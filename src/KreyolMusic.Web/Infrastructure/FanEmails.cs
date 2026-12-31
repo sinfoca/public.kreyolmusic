@@ -227,6 +227,10 @@ public static class NewItemText
     /// <summary>The song's name when there is one new song, else the release's.</summary>
     public static string ShownTitle(this NewItem i) => i is { Kind: NewKind.Song, SongCount: 1, SongTitle: { } song } ? song : i.Title;
 
+    /// <summary>A song, an event and a story in turn, so many new songs at once don't hide the rest.</summary>
+    public static List<NewItem> InTurn(this IEnumerable<NewItem> items) =>
+        items.GroupBy(i => i.Kind).SelectMany(g => g.Select((item, n) => (Item: item, n))).OrderBy(x => x.n).Select(x => x.Item).ToList();
+
     /// <summary>"Dug G · 3 songs", "28 Dec 2026 · Haiti" or "Haiti".</summary>
     public static string? Detail(this NewItem i, string lang)
     {

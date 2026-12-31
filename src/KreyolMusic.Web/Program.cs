@@ -43,6 +43,7 @@ builder.Services.AddSingleton(_ =>
 });
 builder.Services.AddSingleton<IContentRepository, NpgsqlContentRepository>();
 builder.Services.AddSingleton<IEventRepository, NpgsqlEventRepository>();
+builder.Services.AddSingleton<IHeroRepository, NpgsqlHeroRepository>();
 builder.Services.AddSingleton<IArtistRepository, NpgsqlArtistRepository>();
 builder.Services.AddSingleton<IMusicRepository, NpgsqlMusicRepository>();
 builder.Services.AddSingleton<ISitemapSource, NpgsqlSitemapSource>();
@@ -58,6 +59,8 @@ builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<SiteRegistry>();
 builder.Services.AddSingleton<NewsCategories>();
 builder.Services.AddSingleton<ReleaseCatalog>();
+builder.Services.AddSingleton<SongCatalog>();
+builder.Services.AddSingleton<HomeStories>();
 builder.Services.AddSingleton<IRadioShowRepository, NpgsqlRadioShowRepository>();
 builder.Services.AddSingleton<IAboutRepository, NpgsqlAboutRepository>();
 builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();
@@ -148,6 +151,16 @@ builder.Services.AddSingleton<KreyolMusic.Core.Alerts.IAlertStore, KreyolMusic.C
 builder.Services.AddScoped<FanEmails>();
 if (config.GetValue("FanEmails:Enabled", !builder.Environment.IsDevelopment()))
     builder.Services.AddHostedService<FanEmailWorker>();
+// Contests: the worker draws the winners once a contest closes. Off in Development; opening the contest in the admin draws it too.
+builder.Services.AddSingleton<IContestStore, NpgsqlContestStore>();
+builder.Services.AddScoped<ContestService>();
+builder.Services.AddScoped<ContestEmails>();
+if (config.GetValue("Contests:DrawEnabled", !builder.Environment.IsDevelopment()))
+    builder.Services.AddHostedService<ContestDrawWorker>();
+// Short links for QR codes (/go/{code}), made at /admin/qr-codes.
+builder.Services.AddSingleton<KreyolMusic.Core.Links.IShortLinkStore, KreyolMusic.Core.Links.NpgsqlShortLinkStore>();
+builder.Services.AddScoped<KreyolMusic.Core.Links.ShortLinkService>();
+builder.Services.AddSingleton<ShortLinkPages>();
 builder.Services.AddScoped<CurrentAdmin>();
 
 // ---- Credits ------------------------------------------------------------------------------------
@@ -245,6 +258,8 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AllowAnonymousToPage("/Admin/SignIn");
     o.Conventions.AddPageRoute("/Admin/ArticleEdit", "admin/articles/{id:long}");
     o.Conventions.AddPageRoute("/Admin/EventEdit", "admin/events/{id:long}");
+    o.Conventions.AddPageRoute("/Admin/ContestEdit", "admin/contests/{id:long}/edit");
+    o.Conventions.AddPageRoute("/Admin/QrCodeEdit", "admin/qr-codes/{code:regex(^[a-z0-9]{{4,20}}$)}/edit");
     o.Conventions.AddPageRoute("/Admin/ArtistEdit", "admin/artists/{id:int}");
     o.Conventions.AddPageRoute("/Admin/ReleaseEdit", "admin/music/{id:long}");
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
@@ -280,6 +295,11 @@ builder.Services.AddRazorPages(o =>
     // The live site's About page is /connect.
     o.Conventions.AddPageRoute("/About/Index", "about");
     o.Conventions.AddPageRoute("/About/Index", "connect");
+    // Terms of use and user agreements share a page; without a language, the live site's addresses.
+    o.Conventions.AddPageRoute("/Legal/Index", "{lang:lang}/user-agreements");
+    o.Conventions.AddPageRoute("/Legal/Index", "terms-of-use");
+    o.Conventions.AddPageRoute("/Legal/Index", "user-agreements");
+    o.Conventions.AddPageRoute("/Links/Index", "links");
     // (/{lang}/news itself is the page's own @page route.)
     o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
     foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })
@@ -350,7 +370,7 @@ app.MapGet("/version", (HttpContext ctx) =>
     return Results.Text(commit);
 });
 app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
-    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/email/\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
+    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/email/\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\nDisallow: /go/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
     "text/plain"));
 // Sitemaps: an index, section files (split every 10,000 URLs) and the Google News sitemap.
 const string XmlType = "application/xml; charset=utf-8";
@@ -380,13 +400,14 @@ app.MapPost("/api/stripe/webhook", async (HttpContext ctx, KreyolMusic.Core.Cred
     return Results.Ok();
 });
 
-// Live updates: approved comments and reaction counts for one article, event or thread.
+// Live updates: approved comments and reaction counts for one article, event, thread or playlist.
 app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialStore store, SocialService social,
     CurrentFan current, HttpContext ctx, CancellationToken ct) =>
 {
     if (!TargetType.IsValid(type)) return Results.NotFound();
     var me = await current.GetAsync(ct);
     if (type == TargetType.Thread && await social.GetVisibleThreadAsync(id, me, ct) is null) return Results.NotFound();
+    if (type == TargetType.Playlist && !await social.IsPlaylistOpenAsync(id, me, ct)) return Results.NotFound();
     var comments = await store.GetCommentsAsync(type, id, viewer: null, ct: ct); // active only
     var reactions = await store.GetReactionsAsync(type, id, me?.MemberId, ct);
     ctx.Response.Headers.CacheControl = "no-store";
@@ -413,6 +434,26 @@ app.MapGet("/community/{id:long}/share.png", async (long id, ISocialStore store,
     ctx.Response.Headers.CacheControl = "public, max-age=86400";
     return Results.Bytes(png, "image/png");
 }).RequireRateLimiting("feed");
+// A contest's photo or a partner's logo: the address holds an id nobody can guess, and what it shows never changes.
+app.MapGet("/contests/images/{id:guid}", async (Guid id, IContestStore contests, HttpContext ctx, CancellationToken ct) =>
+{
+    if (await contests.ImageAsync(id, ct) is not { } image) return Results.NotFound();
+    ctx.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+    return Results.Bytes(image.Bytes, image.Type);
+});
+// The picture to post for a published contest, also shown when its link is shared.
+app.MapGet("/contests/{id:long}/{lang:regex(^(en|fr)$)}-{shape:regex(^(square|wide)$)}.png", async (long id, string lang, string shape,
+    IContestStore contests, IMemoryCache cache, HttpContext ctx, CancellationToken ct) =>
+{
+    if (await contests.GetAsync(id, ct) is not { } contest) return Results.NotFound();
+    var png = await cache.GetOrCreateAsync($"contest-picture:{id}:{lang}:{shape}:{contest.UpdatedAt.Ticks}", e =>
+    {
+        e.AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1);
+        return ContestPicture.CreateAsync(contests, contest, lang, shape, ct);
+    });
+    ctx.Response.Headers.CacheControl = "public, max-age=86400";
+    return Results.Bytes(png!, "image/png");
+}).RequireRateLimiting("feed");
 // What the radio is playing, polled by the radio page and player. Cached so the stream host sees
 // at most one request every 15 seconds however many people are listening.
 app.MapGet("/api/radio/now-playing", async (IRadioStatusSource source, IMemoryCache cache, HttpContext ctx,
@@ -426,6 +467,25 @@ app.MapGet("/api/radio/now-playing", async (IRadioStatusSource source, IMemoryCa
     ctx.Response.Headers.CacheControl = "public, max-age=15";
     return Results.Json(new { onAir = status.OnAir, nowPlaying = status.NowPlaying, listeners = status.Listeners });
 }).RequireRateLimiting("feed");
+// The radio app: opens the App Store or Google Play depending on the phone; anything else gets the radio page.
+app.MapGet(AppLink.Path, (HttpContext ctx) =>
+{
+    ctx.Response.Headers.CacheControl = "no-store";
+    ctx.Response.Headers["X-Robots-Tag"] = "noindex";
+    var lang = KreyolMusic.Core.Routing.Languages.Negotiate(ctx.Request.Cookies[HttpContextExtensions.LangCookie], ctx.Request.Headers.AcceptLanguage);
+    return Results.Redirect(AppLink.StoreFor(ctx.Request.Headers.UserAgent, radio) ?? KreyolMusic.Core.Routing.SiteUrls.Radio(lang));
+});
+// A QR code's short link: counts the scan, then opens the page in the visitor's language. Not permanent and never kept, so
+// every scan is counted and an owner can change where a printed code leads. An unknown code opens the home page.
+app.MapGet("/go/{code}", async (string code, KreyolMusic.Core.Links.IShortLinkStore links, ShortLinkPages pages, TimeProvider time,
+    HttpContext ctx, CancellationToken ct) =>
+{
+    ctx.Response.Headers.CacheControl = "no-store";
+    ctx.Response.Headers["X-Robots-Tag"] = "noindex";
+    var lang = ctx.CurrentLang();
+    var target = KreyolMusic.Core.Links.ShortLinkService.IsCode(code) ? await links.OpenAsync(code, count: true, time.GetUtcNow(), ct) : null;
+    return Results.Redirect(target is null ? KreyolMusic.Core.Routing.SiteUrls.Home(lang) : await pages.PathAsync(target, lang, ct));
+});
 // Marketplace: a store's logo (stored in the database), and the tracked "Visit store" link.
 app.MapGet("/market/logo/{id:long}", async (long id, IStoreRepository stores, HttpContext ctx, CancellationToken ct) =>
 {

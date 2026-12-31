@@ -6,7 +6,7 @@
     var logo = MediaUrls.Resolve(Storage, l.LogoPath);
 }
 <section class="label-page">
-    <p class="crumbs"><a href="@SiteUrls.Music(Model.Lang)">@Model.T("music.title")</a></p>
+    <partial name="_MusicCrumbs" model="new MusicCrumbs(Model.Lang, l.Name)" />
     <header class="label-head">
         @if (logo is not null) { <img src="@logo" alt="@l.Name" width="120" height="120" /> }
         <div>

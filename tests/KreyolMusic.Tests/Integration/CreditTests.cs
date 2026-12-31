@@ -99,7 +99,7 @@ public sealed class CreditTests : IAsyncLifetime
         await SwitchAsync();
         await Html(_owner, Credits);
         Assert.Equal(10, await BalanceAsync());
-        Assert.Contains("Credits: 10", await Html(_owner, "/en/account"));
+        Assert.Matches("href=\"/en/account/credits\"[\\s\\S]*?account-nav-count\">10<", await Html(_owner, "/en/account"));
         Assert.Contains("/en/sign-in", (await _anon.GetAsync(Credits)).Location());
     }
 

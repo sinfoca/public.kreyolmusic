@@ -18,8 +18,8 @@ public sealed class ThreadPicture
 
     private static readonly SKColor Background = SKColor.Parse("#071039");
     private static readonly SKColor Glow = SKColor.Parse("#1b2a80");
-    private static readonly SKColor Accent = SKColor.Parse("#e28c24");
-    private static readonly SKColor AccentSoft = SKColor.Parse("#f4d9b3");
+    internal static readonly SKColor Accent = SKColor.Parse("#e28c24");
+    internal static readonly SKColor AccentSoft = SKColor.Parse("#f4d9b3");
 
     // The site's heading font first; Noto Sans has the letters it lacks.
     private static readonly SKTypeface[] Fonts = [Load("FamiljenGrotesk-Bold.ttf"), Load("NotoSans-Bold.ttf")];
@@ -54,14 +54,7 @@ public sealed class ThreadPicture
         using var bitmap = new SKBitmap(Width, Height);
         using var canvas = new SKCanvas(bitmap);
         using var paint = new SKPaint { IsAntialias = true };
-        using (var glow = SKShader.CreateRadialGradient(new SKPoint(Width * .85f, 40), 900, [Glow, Background], SKShaderTileMode.Clamp))
-        {
-            paint.Shader = glow;
-            canvas.DrawRect(0, 0, Width, Height, paint);
-            paint.Shader = null;
-        }
-        paint.Color = Accent;
-        canvas.DrawRect(0, 0, Width, 14, paint);
+        DrawBackground(canvas, paint, Width, Height);
 
         using (var small = new SKFont(_label.Font, 32))
             canvas.DrawText(Fit(_label.Text, small, Inner), Margin, 104, SKTextAlign.Left, small, Paint(paint, AccentSoft));
@@ -92,6 +85,17 @@ public sealed class ThreadPicture
         }
         using var png = bitmap.Encode(SKEncodedImageFormat.Png, 100);
         return png.ToArray();
+    }
+
+    /// <summary>The site's dark blue with a glow, and an orange line at the top.</summary>
+    internal static void DrawBackground(SKCanvas canvas, SKPaint paint, int width, int height)
+    {
+        using var glow = SKShader.CreateRadialGradient(new SKPoint(width * .85f, 40), 900, [Glow, Background], SKShaderTileMode.Clamp);
+        paint.Shader = glow;
+        canvas.DrawRect(0, 0, width, height, paint);
+        paint.Shader = null;
+        paint.Color = Accent;
+        canvas.DrawRect(0, 0, width, 14, paint);
     }
 
     /// <summary>The answers as pills, on at most two rows ending at <paramref name="bottom"/>; "…" stands for those that
@@ -132,13 +136,13 @@ public sealed class ThreadPicture
         return top;
     }
 
-    private static SKPaint Paint(SKPaint paint, SKColor color)
+    internal static SKPaint Paint(SKPaint paint, SKColor color)
     {
         paint.Color = color;
         return paint;
     }
 
-    private static List<string> Wrap(string text, SKFont font, float width)
+    internal static List<string> Wrap(string text, SKFont font, float width)
     {
         var lines = new List<string>();
         var line = "";
@@ -157,7 +161,7 @@ public sealed class ThreadPicture
         return lines;
     }
 
-    private static string Fit(string text, SKFont font, float width)
+    internal static string Fit(string text, SKFont font, float width)
     {
         if (font.MeasureText(text) <= width) return text;
         while (text.Length > 1 && font.MeasureText(text + "…") > width) text = text[..^1];
@@ -165,7 +169,7 @@ public sealed class ThreadPicture
     }
 
     /// <summary>The text without emoji, and the first font that has all its letters. Null when there is none.</summary>
-    private static (string Text, SKTypeface Font)? Drawable(string text)
+    internal static (string Text, SKTypeface Font)? Drawable(string text)
     {
         var kept = new StringBuilder();
         foreach (var rune in text.Normalize(NormalizationForm.FormC).EnumerateRunes())

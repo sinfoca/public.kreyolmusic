@@ -56,6 +56,9 @@ public static class SiteUrls
     public static string ArtistFollow(string lang, int artistId) => $"/{lang}/artists/{artistId}/follow";
 
     public static string Music(string lang) => $"/{lang}/music";
+    /// <summary>What the music search boxes show while someone types. labelId 0 = every label.</summary>
+    public static string MusicSuggest(string lang, int labelId = 0) =>
+        $"/{lang}/music/suggest" + (labelId == 0 ? "" : $"?label={labelId}");
     public static string Label(string lang, int labelId, string slug) => $"/{lang}/music/labels/{labelId}/{slug}";
 
     /// <summary>A release; with a track number the page opens on that track and plays it.</summary>
@@ -70,9 +73,13 @@ public static class SiteUrls
     /// <summary>Asks which playlist a song goes into. back: the page to return to (its album when left out).</summary>
     public static string PlaylistAdd(string lang, int trackId, string? back = null) =>
         $"/{lang}/playlists/add?track={trackId}" + (back is null ? "" : $"&back={Uri.EscapeDataString(back)}");
+    /// <summary>"Start from this playlist": a visitor picks its songs for a list of their own.</summary>
+    public static string PlaylistCopy(string lang, long playlistId) => $"/{lang}/playlists/copy?from={playlistId}";
     public static string MyPlaylists(string lang) => $"/{lang}/account/playlists";
     public static string PlaylistEdit(string lang, long? playlistId = null) =>
         $"/{lang}/account/playlists/edit" + (playlistId is { } id ? $"/{id}" : "");
+    /// <summary>The songs to choose from on the edit page, alone: playlist-edit.js loads them while the fan types.</summary>
+    public static string PlaylistSongs(string lang, long playlistId) => $"/{lang}/account/playlists/songs/{playlistId}";
     public static string PlaylistModeration(string lang) => $"/{lang}/moderation/playlists";
 
     /// <summary>/{lang}/shows, or one culture's: /{siteId}/{lang}/shows.</summary>
@@ -90,6 +97,10 @@ public static class SiteUrls
     public static string Cultures(string lang) => $"/{lang}/cultures";
 
     public static string About(string lang) => $"/{lang}/about";
+    /// <summary>The one link for the social profiles.</summary>
+    public static string Links(string lang) => $"/{lang}/links";
+    public static string TermsOfUse(string lang) => $"/{lang}/terms-of-use";
+    public static string UserAgreements(string lang) => $"/{lang}/user-agreements";
 
     public static string Radio(string lang) => $"/{lang}/radio";
     /// <summary>The small pop-out player window, which keeps playing while the visitor browses.</summary>
@@ -158,12 +169,26 @@ public static class SiteUrls
     public static string StoreLogo(long storeId, DateTimeOffset version) => $"/market/logo/{storeId}?v={version.ToUnixTimeSeconds()}";
     public static string StorePhoto(long photoId) => $"/market/photo/{photoId}";
     public static string MyStores(string lang) => $"/{lang}/account/stores";
+    public static string Contests(string lang) => $"/{lang}/contests";
+    public static string Contest(string lang, long contestId, string slug) => $"/{lang}/contests/{contestId}/{slug}";
+    public static string ContestEnter(string lang, long contestId) => $"/{lang}/contests/{contestId}/enter";
+    public static string ContestRules(string lang, long contestId) => $"/{lang}/contests/{contestId}/rules";
+    /// <summary>A contest's photo or a partner's logo.</summary>
+    public static string ContestImage(Guid imageId) => $"/contests/images/{imageId:N}";
+    /// <summary>The picture to post on social media. shape: "square" or "wide". The version only makes apps fetch a changed one.</summary>
+    public static string ContestPicture(long contestId, string lang, string shape, DateTimeOffset version) =>
+        $"/contests/{contestId}/{lang}-{shape}.png?v={version.ToUnixTimeSeconds()}";
+    /// <summary>Where a winner answers the question and gives their address.</summary>
+    public static string Prize(string lang, Guid winnerId) => $"/{lang}/account/prizes/{winnerId:N}";
     public static string EventGoing(string lang, long eventId) => $"/{lang}/events/{eventId}/going";
     public static string MyEvents(string lang) => $"/{lang}/account/events";
     public static string MyEventEdit(string lang, long? eventId = null) =>
         $"/{lang}/account/events/edit" + (eventId is { } id ? $"/{id}" : "");
     public static string StoreEdit(string lang, long? storeId = null) =>
         $"/{lang}/account/stores/edit" + (storeId is { } id ? $"/{id}" : "");
+
+    /// <summary>The short link inside a QR code: counts the scan and opens the page.</summary>
+    public static string ShortLink(string code) => $"/go/{code}";
 
     /// <summary>Absolute URL for canonical, og:url and sitemaps.</summary>
     public static string Absolute(string baseUrl, string path) => baseUrl.TrimEnd('/') + path;

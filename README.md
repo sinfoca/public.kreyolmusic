@@ -50,6 +50,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Music | `/{lang}/music` |
 | Label | `/{lang}/music/labels/{id}/{slug}` e.g. `/en/music/labels/1/kreyol-music` |
 | Release | `/{lang}/music/releases/{id}/{slug}`, a track: `?track={n}` (opens the release and plays track n) |
+| Contests | `/{lang}/contests`, one: `/{lang}/contests/{id}/{slug}`, its rules: `/{lang}/contests/{id}/rules`; a winner's prize: `/{lang}/account/prizes/{id}` |
 | Playlists by fans | `/{lang}/playlists`, one: `/{lang}/playlists/{id}/{slug}`, `?track={n}` plays from song n; a fan's own: `/{lang}/account/playlists` |
 | Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
 | Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
@@ -63,7 +64,10 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Moderation (admins only) | `/{lang}/moderation` |
 | Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
 | Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
+| Links for the social profiles | `/{lang}/links` (`/links` picks the visitor's language) |
+| Radio app | `/app`: opens the App Store or Google Play depending on the phone, or the radio page |
 | About | `/{lang}/about` (old `/connect`) |
+| Terms of use, user agreements | `/{lang}/terms-of-use`, `/{lang}/user-agreements` (old `/terms-of-use`, `/user-agreements`); the texts are the `legal.*` labels |
 | Shows | `/{lang}/shows`, culture: `/{siteId}/{lang}/shows`, one show: `/{lang}/shows/{id}/{slug}` (old `/show`, `/podcasters`, `/show/{id}`) |
 | Cultures | `/{lang}/cultures`, every culture with its description, languages and counts (old `/cultures`) |
 | Contributors | `/{lang}/contributors`, by type: `?type=journalist`, `dj`, `podcaster` or `musician`, one profile: `/{lang}/contributors/{profile id}/{slug}` (old `/contributors`, `/contributors/{id}`) |
@@ -81,13 +85,18 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - Search looks through artists (name), music (release title, track titles, credited artists), events and
   stories (title and summary in the page language, else the original), showing a few of each with a link to the
   full list. It needs 2 letters, is never indexed, and `/search?q=` without a language redirects (302).
+- The Music, label and artist search boxes list artists, songs and albums while someone types (`/{lang}/music/suggest?q=`,
+  answered from the `SongCatalog` cache of ten minutes). When nothing is written as typed they, and the results pages, show the
+  closest spellings. For newcomers, Music offers songs to try and Artists a few artists to hear: another mix every day, `?mix=1`, `2`… for more.
 - Radio plays the station's Shoutcast stream (`Radio:StreamUrl`). "Now playing" comes from the stream
   server's status page (`Radio:StatusUrl`), read by the app and cached for 15 seconds at
   `/api/radio/now-playing`. Pages are server-rendered, so leaving a page stops the sound; the pop-out
   player window keeps playing while the visitor browses. Radio shows are active `tshow` rows of type "Radio Show".
-- About: the team is every active artist with a staff role (in role order); the live-productions photo archive is
-  the published articles of news subcategory 31 (`About:ArchiveSubcategoryId`) that have an image, each photo
-  opening its article. The first 12 show, the rest behind "Show all". `/connect` and `/about` redirect (302).
+- About: the founder (`About:FounderArtistId`) has a section of their own; the team is every other active artist with a
+  staff role, in role order. The timeline combines the labels and awards in `AboutContent` with the 65 past shows in
+  `AboutShows`, grouped by year. The photo archive is the published articles of news subcategory 31
+  (`About:ArchiveSubcategoryId`) that have an image, each photo opening its article; `About:FeaturedPhotoIds` show
+  first and the rest sit behind "Show all". `/connect` and `/about` redirect (302).
 - Contributors: `tprofile` rows with role `contributor` or `admin` and a display name (as on the live site). Only the name, photo, bio and types are shown; a profile lists its published articles (`tnews.author_id`), and article bylines link to it.
 - Shows: active `tshow` rows (radio shows and podcasts). A show page lists its published `tshow_episode` rows
   (YouTube embed or audio player), its host (linked only when the profile is public) and its events
@@ -148,6 +157,33 @@ businesses and playlists on the site, and can't open the admin. Owners search fo
 remove moderators at `/admin/moderators`; it applies at once and is written to `fans.admin_log`.
 Run `database/fans/028_admin_moderators.sql` before deploying the site version that uses it.
 
+## Home page hero
+
+Up to six slides, chosen by `HeroMix` and never empty. `fn_public_hero_list` (`database/public/009_hero_functions.sql`, run it before
+deploying) returns today's events and articles in one union: those whose `hero_date` to `hero_date_end` holds today's month and day,
+in any year. An empty `hero_date_end` means one day. Both are set in the admin's article and event
+editors (`database/fans/034_admin_hero_end.sql`, run it before deploying). Articles and events come back every year;
+a show of an earlier year then says "On this day" with its date. Without a hero date nothing shows. "Today" is Montréal's day.
+
+- A day with many articles shows different ones every hour, from different sections and cultures. Breaking articles go first.
+- An event that is on, but outside its hero dates, is left to "This week" below.
+- They alternate with a coming event (30 days ahead at most), an open contest and one of the albums "now featuring", another every day.
+- Days with little fill up to five slides with stories from different cultures (`StoryMix`, below).
+- Pictures are shown whole and nothing is written on them, because event posters carry their own text. 16:9 fits best.
+
+## Home page below the hero
+
+Most of the page changes every day, so there is a reason to come back. Next to the hero: today's song and the question of the week.
+Then five parts, each with a jump link:
+
+- **For you:** what is new from who the fan follows (the last 30 days), or an invitation to follow or join.
+- **This week:** events of the next seven days with "I'm going", or the first ones after, and anniversaries.
+- **Listen:** the radio, six artists a day with a song to play, albums (those featured first) and fans' playlists.
+- **Services:** the business directory, the store, the app, and adding an event, a business or a conversation.
+- **Explore:** stories from `StoryMix`: one per culture in turn, others each day. A culture with a story from the last seven days goes
+  first. Articles are often added dozens at a time for one culture, so "the newest" would all be about one place. The lists are
+  cached for ten minutes per language (`HomeStories`), as is the song catalog.
+
 ## Alerts and the weekly email
 
 Fans follow artists and cultures (`/{siteId}/{lang}/follow`). Their account page lists what is new from them, and they can ask
@@ -168,6 +204,12 @@ for two emails at `/{lang}/account/emails` (also offered after a follow and when
 
 A Development run sends real email if `Resend__ApiKey` is set: unset it to have emails written to the log.
 Run 029 before deploying the site version that uses it.
+
+## A member's account
+
+`/{lang}/account` shows what is new from who the member follows, their artists, cultures, events and playlists, and an open contest.
+Empty parts offer something to start with: artists and cultures to follow in one press, coming events, and what is new on the
+site. The menu beside it, on every account page, is the list in `AccountMenu`: add an entry there for a new page.
 
 ## Community topics
 
@@ -223,7 +265,46 @@ it: the Music page reads it.
 The newest approved lists show on the home page, which invites fans to make one while there are none. The menu links to
 the full list under Music.
 
+The edit page helps fans who don't know the catalog: it offers a mix of songs that changes daily, the artists with their
+photos, a preview of each song, and a search that forgives spelling (`SongCatalog`, `SongSearch`). All of it comes from the
+songs and artists cached for ten minutes, so a new song takes that long to show there. Songs have no genre or culture in the
+catalog, so there is no way to browse by those.
+
+A playlist invites its visitors to make their own: `/{lang}/playlists/copy?from={id}` starts one from its songs, and asks
+them to sign in only to save (`database/fans/032_playlist_copy.sql`, run it before deploying).
+
+`playlist-player.js` plays the songs in order with YouTube's IFrame API: YouTube's own `playlist` setting could skip the first
+song. That page alone allows scripts from www.youtube.com, and only while a song is open.
+
 Share links and `og:url` on playlists, artists and events use the address the visitor is on, like shared threads.
+
+## Contests
+
+Owners create contests at `/admin/contests`; fans enter for free at `/{lang}/contests`, once per account
+(`database/fans/033_contests.sql`, run it before deploying).
+
+- **Rules** are written from the form, in English and French, and kept as they were when the contest was published. Have a
+  lawyer read them before the first contest. Only Canada and the United States can be chosen (`ContestForm.AllowedCountries`).
+- **Prizes** can come from a business partner, with its name, logo and link. When the partner ships the prize, the rules and the
+  winner's page say that it gets the winner's address.
+- **Draw**: at most 10 minutes after the closing (Montréal time) the site draws the winners at random, once, and notes it in the
+  activity log. Moderators, admins and suspended accounts can't win. `Contests__DrawEnabled=false` stops the worker; it is off
+  in Development, where opening the closed contest in the admin draws it.
+- **Winners**: an owner checks them, then sends the emails. A winner has 10 days and one try at a math question; otherwise the
+  owner draws someone else. The address is deleted when the prize is marked as sent.
+- **Social media**: the contest's admin page makes the pictures (`/contests/{id}/{en|fr}-{square|wide}.png`) and the texts to post.
+
+## QR codes
+
+Owners make QR codes to print at `/admin/qr-codes`, for an event, a contest, a playlist, a business, the radio app or any public page
+of the site (`database/fans/035_short_links.sql`, run it before deploying).
+
+- A code holds a short link, `/go/{code}`, which counts the scan and redirects to the page in the visitor's language. An owner can
+  change where it leads without printing again. If the event or playlist is gone, it opens the page that lists them.
+- It only ever leads to this site; the radio app goes through `/app`, which picks the store for each phone.
+- Scans are totals per day (`fans.short_link_day`), with nothing about who scanned.
+- The address in the codes is `Email__SiteUrl`, or the Azure address without it. The admin says not to print until that setting is
+  `https://kreyolmusic.com`. Codes made before keep working while the app still answers on its Azure address (`AllowedHosts`).
 
 ## Business directory (/{lang}/marketplace)
 
@@ -293,7 +374,7 @@ Event links (`event_action_url`, social URLs) are shown only if they are http(s)
 
 Tables: `fans.comment`, `fans.reaction`, `fans.thread` (`database/fans/002_social.sql`).
 
-- Signed-in fans can comment on articles and events and react with 👍 ❤️ 🔥 👏 😂.
+- Signed-in fans can comment on articles, events and shared playlists (`031_playlist_comments.sql`, run it before deploying) and react with 👍 ❤️ 🔥 👏 😂.
 - **Every comment, thread and reply is stored as `inactive`.** The public sees only `active` ones.
   The author sees their own inactive posts, marked "waiting for approval".
 - Admins and moderators open `/{lang}/moderation`, which lists inactive (or active) items with an
@@ -370,7 +451,8 @@ with an empty `search_path`, so the web role needs no rights on the tables thems
    ```
 3. Apply `database/public/001_public_functions.sql`, `database/public/002_search_functions.sql`,
    `database/public/003_radio_functions.sql`, `database/public/004_about_functions.sql`,
-   `database/public/005_show_functions.sql`, `database/public/006_contributor_functions.sql`, `database/public/007_culture_functions.sql` and
+   `database/public/005_show_functions.sql`, `database/public/006_contributor_functions.sql`, `database/public/007_culture_functions.sql`,
+   `database/public/008_music_search_functions.sql`, `database/public/009_hero_functions.sql` and
    `database/fans/003_functions.sql`. Each ends by
    revoking the functions from `public`, `anon` and `authenticated` (so they are not reachable through
    the Supabase REST API) and granting `execute` to `kreyol_web`. Safe to run again after any change.

@@ -121,11 +121,12 @@ public sealed class ActModel(SocialService social, ISocialStore store, CurrentFa
     private string Back(string? returnUrl) =>
         !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) && !returnUrl.StartsWith("//") ? returnUrl : TargetPath();
 
-    // The article and thread pages redirect these short forms to their canonical address.
+    // The article, thread and playlist pages redirect these short forms to their canonical address.
     private string TargetPath() => Type switch
     {
         TargetType.Thread => $"{SiteUrls.Community(Lang)}/{Id}",
         TargetType.Event => $"/{Lang}/events/{Id}",
+        TargetType.Playlist => $"{SiteUrls.Playlists(Lang)}/{Id}",
         _ => $"/{Lang}/news/{Id}",
     };
 }

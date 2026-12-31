@@ -32,7 +32,7 @@ public sealed class AdminProfileTests : IAsyncLifetime
         var page = await editor.GetStringAsync("/admin/profile");
         Assert.Contains("<h1>My profile</h1>", page);
         Assert.Contains("editor@example.com", page);
-        Assert.Contains("You can manage News, Community.", page);
+        Assert.Contains("You can manage Articles, Community.", page);
         Assert.Contains("value=\"Editor Admin\"", page);
         Assert.Contains("href=\"/admin/profile\"", page);
 

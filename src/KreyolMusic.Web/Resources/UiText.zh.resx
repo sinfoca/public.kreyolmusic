@@ -134,7 +134,7 @@
     <comment>No preference</comment>
   </data>
   <data name="join.terms" xml:space="preserve">
-    <value>我同意《使用条款》和《用户协议》。</value>
+    <value>我同意[《使用条款》]和[《用户协议》]。</value>
     <comment>I agree to the Terms of Use and the User Agreements.</comment>
   </data>
   <data name="join.termsRequired" xml:space="preserve">
@@ -378,7 +378,7 @@
     <comment>Events</comment>
   </data>
   <data name="nav.news" xml:space="preserve">
-    <value>新闻</value>
+    <value>文章</value>
     <comment>News</comment>
   </data>
   <data name="nav.music" xml:space="preserve">
@@ -541,6 +541,9 @@
     <value>贡献者</value>
     <comment>Contributors</comment>
   </data>
+  <data name="nav.crumbs" xml:space="preserve">
+    <value>当前位置</value>
+  </data>
   <data name="nav.menu" xml:space="preserve">
     <value>菜单</value>
     <comment>Menu</comment>
@@ -685,30 +688,6 @@
     <value>连接海地与克里奥尔海外社群的音乐、艺术、故事与社区。</value>
     <comment>Music, art, stories and community across the Haitian and Creole diaspora.</comment>
   </data>
-  <data name="about.sections" xml:space="preserve">
-    <value>本页内容</value>
-    <comment>On this page</comment>
-  </data>
-  <data name="about.mission" xml:space="preserve">
-    <value>我们的使命</value>
-    <comment>Our mission</comment>
-  </data>
-  <data name="about.team" xml:space="preserve">
-    <value>我们的团队</value>
-    <comment>Our team</comment>
-  </data>
-  <data name="about.labels" xml:space="preserve">
-    <value>我们的厂牌</value>
-    <comment>Our labels</comment>
-  </data>
-  <data name="about.archive" xml:space="preserve">
-    <value>现场制作</value>
-    <comment>Live productions</comment>
-  </data>
-  <data name="about.contact" xml:space="preserve">
-    <value>联系我们</value>
-    <comment>Get in touch</comment>
-  </data>
   <data name="about.missionTitle" xml:space="preserve">
     <value>领先的克里奥尔文化平台</value>
     <comment>The leading Creole culture platform</comment>
@@ -718,12 +697,104 @@
     <comment>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</comment>
   </data>
   <data name="about.teamTitle" xml:space="preserve">
-    <value>认识我们的团队</value>
-    <comment>Meet our team</comment>
+    <value>我们的团队</value>
+    <comment>Our Team</comment>
   </data>
   <data name="about.teamLead" xml:space="preserve">
-    <value>守护、分享并传播我们文化的人们。</value>
-    <comment>The people preserving, sharing and amplifying our culture.</comment>
+    <value>在 Kreyol Music，我们的团队因同一份热情而凝聚：颂扬并守护我们的克里奥尔文化遗产，放大艺术家的声音，连接世界各地的社区。我们共同致敬自己的根，并激励后代自豪地传承我们共同的遗产。</value>
+    <comment>At Kreyol Music, our team is united by a deep passion for celebrating and preserving our Creole cultural heritage, amplifying the voices of our artists, and connecting communities worldwide. Together, we honor our roots and inspire future generations to carry our shared legacy forward with pride.</comment>
+  </data>
+  <data name="about.team" xml:space="preserve">
+    <value>我们的团队</value>
+    <comment>Our Team</comment>
+  </data>
+  <data name="about.founder" xml:space="preserve">
+    <value>我们的创始人</value>
+    <comment>Our founder</comment>
+  </data>
+  <data name="about.founderText1" xml:space="preserve">
+    <value>Jeff Wainwright 从事音乐行业三十多年，涵盖录音与录音室制作、视频制作、音乐出版、艺人与乐队推广以及现场音乐会制作。</value>
+    <comment>Jeff Wainwright has spent more than thirty years in the music industry: recording and studio production, video, publishing, promoting artists and groups, and producing live concerts.</comment>
+  </data>
+  <data name="about.founderText2" xml:space="preserve">
+    <value>从佛罗里达国际大学商学院毕业后，他先后任职于 Eastern Airlines 和 Baxter Export Corporation。在此期间，他协助圣托马斯、圣克罗伊、多米尼加共和国、海地及整个加勒比地区的电台发展，并通过自己的唱片供应网络（record pool）为它们提供最新的美国和国际音乐。</value>
+    <comment>After graduating from the School of Business at Florida International University, he worked for Eastern Airlines and then for Baxter Export Corporation. During those years he helped develop radio stations in Saint Thomas, Saint Croix, the Dominican Republic, Haiti and across the Caribbean, and his record pool brought them the latest American and international releases.</comment>
+  </data>
+  <data name="about.founderText3" xml:space="preserve">
+    <value>他曾与法国、美国和日本的大型厂牌洽谈艺人发展，包括 Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication 和 BMG。</value>
+    <comment>He negotiated the development of artists with major French, American and Japanese labels, including Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication and BMG.</comment>
+  </data>
+  <data name="about.mLabel" xml:space="preserve">
+    <value>创立 {0}</value>
+    <comment>Founds {0}</comment>
+  </data>
+  <data name="about.mMaracas" xml:space="preserve">
+    <value>凭 Skandal 专辑在巴黎获 Maracas d’Or 奖</value>
+    <comment>Maracas d’Or in Paris, for the Skandal album</comment>
+  </data>
+  <data name="about.mProducer" xml:space="preserve">
+    <value>获 Haitian Music Award 最佳海地音乐制作人奖</value>
+    <comment>Haitian Music Award for best Haitian music producer</comment>
+  </data>
+  <data name="about.mMayor" xml:space="preserve">
+    <value>获迈阿密-戴德县县长办公室颁发感谢状</value>
+    <comment>Certificate of Appreciation from the Office of the Mayor, Miami-Dade County</comment>
+  </data>
+  <data name="about.factFirst" xml:space="preserve">
+    <value>首个厂牌创立</value>
+    <comment>First label founded</comment>
+  </data>
+  <data name="about.factLabels" xml:space="preserve">
+    <value>唱片厂牌</value>
+    <comment>Record labels</comment>
+  </data>
+  <data name="about.factShows" xml:space="preserve">
+    <value>现场演出</value>
+    <comment>Live productions</comment>
+  </data>
+  <data name="about.factArtists" xml:space="preserve">
+    <value>制作和推广的艺人</value>
+    <comment>Artists produced and promoted</comment>
+  </data>
+  <data name="about.showsLead" xml:space="preserve">
+    <value>音乐会、舞会和音乐节，把我们的音乐带给更多听众，也让来自各个克里奥尔语国家的艺人相聚。点开年份查看当年的演出。</value>
+    <comment>Concerts, dance nights and festivals that brought our music to a wider audience and brought together artists from every country where Creole is spoken. Open a year to see its shows.</comment>
+  </data>
+  <data name="about.photosTitle" xml:space="preserve">
+    <value>照片档案</value>
+    <comment>From the photo archive</comment>
+  </data>
+  <data name="about.showOne" xml:space="preserve">
+    <value>1 场演出</value>
+    <comment>1 show</comment>
+  </data>
+  <data name="about.showMany" xml:space="preserve">
+    <value>{0} 场演出</value>
+    <comment>{0} shows</comment>
+  </data>
+  <data name="about.kind.concert" xml:space="preserve">
+    <value>音乐会</value>
+    <comment>Concert</comment>
+  </data>
+  <data name="about.kind.dance" xml:space="preserve">
+    <value>舞会</value>
+    <comment>Dance night</comment>
+  </data>
+  <data name="about.kind.festival" xml:space="preserve">
+    <value>音乐节</value>
+    <comment>Festival</comment>
+  </data>
+  <data name="about.kind.gala" xml:space="preserve">
+    <value>盛会</value>
+    <comment>Gala</comment>
+  </data>
+  <data name="about.kind.tv" xml:space="preserve">
+    <value>电视节目</value>
+    <comment>TV show</comment>
+  </data>
+  <data name="about.kind.tour" xml:space="preserve">
+    <value>巡演</value>
+    <comment>Tour</comment>
   </data>
   <data name="about.labelsTitle" xml:space="preserve">
     <value>打造声音</value>
@@ -749,17 +820,9 @@
     <value>音乐绽放的地方</value>
     <comment>Where the music came alive</comment>
   </data>
-  <data name="about.archiveLead" xml:space="preserve">
-    <value>多年来，我们制作了许多演出——音乐晚会、音乐会和音乐节——让我们的音乐走向更广泛的听众，并汇聚来自所有讲克里奥尔语国家的艺人。以下是一些档案中的精彩瞬间。</value>
-    <comment>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</comment>
-  </data>
   <data name="about.archiveAll" xml:space="preserve">
     <value>查看全部 {0} 张照片</value>
     <comment>Show all {0} photos</comment>
-  </data>
-  <data name="about.stayConnected" xml:space="preserve">
-    <value>保持联系</value>
-    <comment>Stay connected</comment>
   </data>
   <data name="about.contactTitle" xml:space="preserve">
     <value>让文化继续流动</value>
@@ -821,14 +884,6 @@
     <value>主持：{0}</value>
     <comment>Hosted by {0}</comment>
   </data>
-  <data name="radio.apps" xml:space="preserve">
-    <value>用手机收听</value>
-    <comment>Listen on your phone</comment>
-  </data>
-  <data name="radio.appsLead" xml:space="preserve">
-    <value>下载适用于 iPhone 和 Android 的 Kreyol Music Radio 应用。</value>
-    <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
-  </data>
   <data name="search.title" xml:space="preserve">
     <value>搜索</value>
     <comment>Search</comment>
@@ -872,6 +927,15 @@
   <data name="artists.types" xml:space="preserve">
     <value>艺人类型</value>
     <comment>Artist types</comment>
+  </data>
+  <data name="artists.ideas" xml:space="preserve">
+    <value>发现艺人</value>
+  </data>
+  <data name="artists.otherIdeas" xml:space="preserve">
+    <value>换一批艺人</value>
+  </data>
+  <data name="artists.ideasHint" xml:space="preserve">
+    <value>还不认识这些艺人？点按封面即可试听。</value>
   </data>
   <data name="artists.search" xml:space="preserve">
     <value>搜索艺人</value>
@@ -930,7 +994,7 @@
     <comment>{0}, an artist from {1} on Kreyol Music.</comment>
   </data>
   <data name="news.title" xml:space="preserve">
-    <value>新闻</value>
+    <value>文章</value>
     <comment>News</comment>
   </data>
   <data name="news.lead" xml:space="preserve">
@@ -942,7 +1006,7 @@
     <comment>All</comment>
   </data>
   <data name="news.allNews" xml:space="preserve">
-    <value>全部新闻</value>
+    <value>全部文章</value>
     <comment>All news</comment>
   </data>
   <data name="news.categories" xml:space="preserve">
@@ -988,6 +1052,12 @@
   <data name="footer.tagline" xml:space="preserve">
     <value>流动的克里奥尔文化。</value>
     <comment>Creole culture in motion.</comment>
+  </data>
+  <data name="footer.explore" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>联系我们</value>
   </data>
   <data name="home.featured" xml:space="preserve">
     <value>精选故事</value>
@@ -1254,20 +1324,16 @@
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
   <data name="home.slide" xml:space="preserve">
-    <value>第 {0} 篇，共 {1} 篇</value>
-    <comment>Story {0} of {1}</comment>
+    <value>第 {0} 项，共 {1} 项</value>
+    <comment>{0} of {1}</comment>
   </data>
   <data name="home.prev" xml:space="preserve">
-    <value>上一篇</value>
-    <comment>Previous story</comment>
+    <value>上一项</value>
+    <comment>Previous</comment>
   </data>
   <data name="home.next" xml:space="preserve">
-    <value>下一篇</value>
-    <comment>Next story</comment>
-  </data>
-  <data name="home.cards" xml:space="preserve">
-    <value>Kreyol Music 快捷入口</value>
-    <comment>Kreyol Music shortcuts</comment>
+    <value>下一项</value>
+    <comment>Next</comment>
   </data>
   <data name="home.store" xml:space="preserve">
     <value>访问商店</value>
@@ -1390,11 +1456,11 @@
     <comment>Finish your fan profile to follow artists.</comment>
   </data>
   <data name="artists.inTheNews" xml:space="preserve">
-    <value>相关新闻</value>
+    <value>相关文章</value>
     <comment>In the news</comment>
   </data>
   <data name="artists.moreNews" xml:space="preserve">
-    <value>更多新闻</value>
+    <value>更多文章</value>
     <comment>More news</comment>
   </data>
   <data name="account.following" xml:space="preserve">
@@ -1935,26 +2001,11 @@
   <data name="events.addYours" xml:space="preserve">
     <value>有即将举办的活动？添加吧</value>
   </data>
-  <data name="home.atAGlance" xml:space="preserve">
-    <value>Kreyol Music 一览</value>
-  </data>
   <data name="home.jump" xml:space="preserve">
     <value>本页内容</value>
   </data>
   <data name="home.cultures" xml:space="preserve">
     <value>探索各个文化</value>
-  </data>
-  <data name="home.community" xml:space="preserve">
-    <value>来自社区</value>
-  </data>
-  <data name="home.involved" xml:space="preserve">
-    <value>加入 Kreyol Music</value>
-  </data>
-  <data name="home.involved.follow" xml:space="preserve">
-    <value>关注你的艺术家</value>
-  </data>
-  <data name="home.involved.followText" xml:space="preserve">
-    <value>第一时间获取他们的动态和新作。</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>添加你的活动</value>
@@ -1979,6 +2030,15 @@
   </data>
   <data name="music.searchLabel" xml:space="preserve">
     <value>搜索 {0} 的歌曲和专辑</value>
+  </data>
+  <data name="music.newHere" xml:space="preserve">
+    <value>第一次来？点按封面即可试听歌曲。</value>
+  </data>
+  <data name="music.seeAll" xml:space="preserve">
+    <value>查看“{0}”的所有结果</value>
+  </data>
+  <data name="music.suggestions" xml:space="preserve">
+    <value>建议</value>
   </data>
   <data name="music.searchButton" xml:space="preserve">
     <value>搜索</value>
@@ -2332,7 +2392,7 @@
     <value>这个歌单还没有歌曲。</value>
   </data>
   <data name="playlists.noSongsYet" xml:space="preserve">
-    <value>还没有歌曲。在下方搜索并添加第一首。</value>
+    <value>还没有歌曲。从下面选一首开始吧。</value>
   </data>
   <data name="playlists.addSongs" xml:space="preserve">
     <value>添加歌曲</value>
@@ -2648,6 +2708,459 @@
   </data>
   <data name="account.newNone" xml:space="preserve">
     <value>最近 30 天没有新内容。</value>
+  </data>
+  <data name="playlists.invite" xml:space="preserve">
+    <value>创建你自己的歌单</value>
+  </data>
+  <data name="playlists.startFrom" xml:space="preserve">
+    <value>从这个歌单开始</value>
+  </data>
+  <data name="playlists.pickSongs" xml:space="preserve">
+    <value>保留你喜欢的歌曲，取消勾选其他歌曲。之后还可以添加歌曲和调整顺序。</value>
+  </data>
+  <data name="playlists.pickOne" xml:space="preserve">
+    <value>请至少选择一首歌曲。</value>
+  </data>
+  <data name="playlists.freeToSave" xml:space="preserve">
+    <value>完全免费。保存时再登录，我们会保留你的选择。</value>
+  </data>
+  <data name="playlists.saveMine" xml:space="preserve">
+    <value>保存我的歌单</value>
+  </data>
+  <data name="playlists.ready" xml:space="preserve">
+    <value>你的歌单已准备好。继续添加歌曲，或分享给朋友。</value>
+  </data>
+  <data name="playlists.searchHint" xml:space="preserve">
+    <value>输入几个字母即可，拼写不必完全正确。</value>
+  </data>
+  <data name="playlists.ideas" xml:space="preserve">
+    <value>推荐试听</value>
+  </data>
+  <data name="playlists.otherIdeas" xml:space="preserve">
+    <value>换一批歌曲</value>
+  </data>
+  <data name="playlists.byArtist" xml:space="preserve">
+    <value>选择艺人</value>
+  </data>
+  <data name="playlists.allArtists" xml:space="preserve">
+    <value>全部 {0} 位艺人</value>
+  </data>
+  <data name="playlists.allIdeas" xml:space="preserve">
+    <value>返回推荐歌曲</value>
+  </data>
+  <data name="playlists.closest" xml:space="preserve">
+    <value>没有与“{0}”完全一致的结果。以下是最接近的：</value>
+  </data>
+  <data name="contests.title" xml:space="preserve">
+    <value>抽奖活动</value>
+  </data>
+  <data name="contests.lead" xml:space="preserve">
+    <value>免费参加，赢取 Kreyol Music 及其合作伙伴提供的奖品。</value>
+  </data>
+  <data name="contests.empty" xml:space="preserve">
+    <value>目前没有进行中的抽奖活动，请稍后再来。</value>
+  </data>
+  <data name="contests.kicker" xml:space="preserve">
+    <value>抽奖活动 · 免费参加</value>
+  </data>
+  <data name="contests.moment" xml:space="preserve">
+    <value>{0} {1}(蒙特利尔时间)</value>
+  </data>
+  <data name="contests.closes" xml:space="preserve">
+    <value>截止时间:{0}</value>
+  </data>
+  <data name="contests.opens" xml:space="preserve">
+    <value>开始时间:{0}</value>
+  </data>
+  <data name="contests.closed" xml:space="preserve">
+    <value>已于 {0} 截止</value>
+  </data>
+  <data name="contests.cancelled" xml:space="preserve">
+    <value>本次抽奖活动已取消。</value>
+  </data>
+  <data name="contests.entries" xml:space="preserve">
+    <value>已参加人数:{0}</value>
+  </data>
+  <data name="contests.prizes" xml:space="preserve">
+    <value>奖品</value>
+  </data>
+  <data name="contests.value" xml:space="preserve">
+    <value>价值约 {0}</value>
+  </data>
+  <data name="contests.valueEach" xml:space="preserve">
+    <value>每份价值约 {0}</value>
+  </data>
+  <data name="contests.offeredBy" xml:space="preserve">
+    <value>提供方:</value>
+  </data>
+  <data name="contests.enterTitle" xml:space="preserve">
+    <value>参加抽奖</value>
+  </data>
+  <data name="contests.country" xml:space="preserve">
+    <value>您居住的国家</value>
+  </data>
+  <data name="contests.choose" xml:space="preserve">
+    <value>请选择</value>
+  </data>
+  <data name="contests.adult" xml:space="preserve">
+    <value>我在居住地已达到法定成年年龄。</value>
+  </data>
+  <data name="contests.accept" xml:space="preserve">
+    <value>我接受活动规则。本活动并非由 Facebook、Instagram、X 或 YouTube 举办，也与其无关，我免除其一切责任。</value>
+  </data>
+  <data name="contests.enter" xml:space="preserve">
+    <value>免费参加</value>
+  </data>
+  <data name="contests.signIn" xml:space="preserve">
+    <value>登录后参加</value>
+  </data>
+  <data name="contests.small" xml:space="preserve">
+    <value>每人限参加一次，无需购买。欢迎分享，但分享不会增加中奖机会。</value>
+  </data>
+  <data name="contests.entered" xml:space="preserve">
+    <value>您已成功参加，祝您好运!</value>
+  </data>
+  <data name="contests.enteredHow" xml:space="preserve">
+    <value>如果您中奖，我们会发邮件到您账户的邮箱。</value>
+  </data>
+  <data name="contests.how" xml:space="preserve">
+    <value>如何产生中奖者</value>
+  </data>
+  <data name="contests.howText" xml:space="preserve">
+    <value>活动截止后，网站会随机抽取中奖者。中奖机会取决于参加人数。领奖前，中奖者须在无人帮助的情况下正确回答一道数学题。</value>
+  </data>
+  <data name="contests.openTo" xml:space="preserve">
+    <value>仅限居住在以下国家的成年人参加:{0}。</value>
+  </data>
+  <data name="contests.rules" xml:space="preserve">
+    <value>活动规则</value>
+  </data>
+  <data name="contests.readRules" xml:space="preserve">
+    <value>阅读完整规则</value>
+  </data>
+  <data name="contests.rulesLang" xml:space="preserve">
+    <value>活动规则以英文和法文撰写。</value>
+  </data>
+  <data name="contests.winners" xml:space="preserve">
+    <value>中奖者</value>
+  </data>
+  <data name="contests.winnersSoon" xml:space="preserve">
+    <value>活动截止后抽取中奖者并通过邮件通知。同意公开的中奖者姓名会显示在此处。</value>
+  </data>
+  <data name="contests.errClosed" xml:space="preserve">
+    <value>您现在无法参加本次活动。</value>
+  </data>
+  <data name="contests.errChecks" xml:space="preserve">
+    <value>请选择国家并勾选两个选项后再参加。</value>
+  </data>
+  <data name="contests.errTeam" xml:space="preserve">
+    <value>版主和 Kreyol Music 团队成员不能参加抽奖活动。</value>
+  </data>
+  <data name="contests.openPrize" xml:space="preserve">
+    <value>您中奖了!查看我的奖品</value>
+  </data>
+  <data name="contests.prize.mine" xml:space="preserve">
+    <value>我的奖品</value>
+  </data>
+  <data name="contests.prize.drawn" xml:space="preserve">
+    <value>您中奖了!</value>
+  </data>
+  <data name="contests.prize.before" xml:space="preserve">
+    <value>请在 {0} 之前回答。</value>
+  </data>
+  <data name="contests.prize.question" xml:space="preserve">
+    <value>请独立作答</value>
+  </data>
+  <data name="contests.prize.once" xml:space="preserve">
+    <value>只有一次机会，答错将失去奖品。</value>
+  </data>
+  <data name="contests.prize.answer" xml:space="preserve">
+    <value>您的答案</value>
+  </data>
+  <data name="contests.prize.where" xml:space="preserve">
+    <value>寄送到哪里?</value>
+  </data>
+  <data name="contests.prize.size" xml:space="preserve">
+    <value>尺码</value>
+  </data>
+  <data name="contests.prize.fullName" xml:space="preserve">
+    <value>姓名</value>
+  </data>
+  <data name="contests.prize.address" xml:space="preserve">
+    <value>地址(含邮政编码和国家)</value>
+  </data>
+  <data name="contests.prize.use" xml:space="preserve">
+    <value>仅用于寄送本奖品，之后将被删除。</value>
+  </data>
+  <data name="contests.prize.usePartner" xml:space="preserve">
+    <value>本奖品由 {0} 寄送，因此我们会将您的姓名、地址和尺码提供给对方，仅用于寄送。之后我们会从本网站删除您的地址。</value>
+  </data>
+  <data name="contests.prize.show" xml:space="preserve">
+    <value>可以在网站上显示我的名字({0})和城市作为中奖者(可选)。</value>
+  </data>
+  <data name="contests.prize.claim" xml:space="preserve">
+    <value>领取奖品</value>
+  </data>
+  <data name="contests.prize.claimedShip" xml:space="preserve">
+    <value>回答正确!奖品属于您，我们会寄到您提供的地址。</value>
+  </data>
+  <data name="contests.prize.claimedOther" xml:space="preserve">
+    <value>回答正确!奖品属于您，我们会通过邮件告知领取方式。</value>
+  </data>
+  <data name="contests.prize.sent" xml:space="preserve">
+    <value>您的奖品已寄出，祝您喜欢!</value>
+  </data>
+  <data name="contests.prize.lost" xml:space="preserve">
+    <value>回答不正确，该奖品将给予其他人。感谢您的参与。</value>
+  </data>
+  <data name="contests.prize.late" xml:space="preserve">
+    <value>回答时间已过，该奖品将给予其他人。</value>
+  </data>
+  <data name="contests.prize.invalid" xml:space="preserve">
+    <value>请填写所有内容后重试。您的机会尚未使用。</value>
+  </data>
+  <data name="contests.mail.subject" xml:space="preserve">
+    <value>您中奖了:{0}</value>
+  </data>
+  <data name="contests.mail.intro" xml:space="preserve">
+    <value>您在我们的活动“{0}”中被抽中。</value>
+  </data>
+  <data name="contests.mail.steps" xml:space="preserve">
+    <value>请在 {0} 之前登录并回答一道数学题以领取奖品。逾期奖品将给予其他人。</value>
+  </data>
+  <data name="contests.mail.open" xml:space="preserve">
+    <value>查看我的奖品</value>
+  </data>
+  <data name="contests.mail.safe" xml:space="preserve">
+    <value>我们绝不会为了发放奖品而索要金钱、密码或银行卡号。</value>
+  </data>
+  <data name="account.overview" xml:space="preserve">
+    <value>概览</value>
+  </data>
+  <data name="account.start" xml:space="preserve">
+    <value>打造属于你的页面</value>
+  </data>
+  <data name="account.startText" xml:space="preserve">
+    <value>关注你喜欢的艺人和文化，他们的新歌、文章和活动会显示在这里。</value>
+  </data>
+  <data name="account.artistIdeas" xml:space="preserve">
+    <value>发现艺人</value>
+  </data>
+  <data name="account.newSite" xml:space="preserve">
+    <value>Kreyol Music 最新内容</value>
+  </data>
+  <data name="account.newMeanwhile" xml:space="preserve">
+    <value>以下是网站上的最新内容。</value>
+  </data>
+  <data name="account.details" xml:space="preserve">
+    <value>你的资料</value>
+  </data>
+  <data name="account.cultureIdeas" xml:space="preserve">
+    <value>发现文化</value>
+  </data>
+  <data name="home.pause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="home.play" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="home.hero" xml:space="preserve">
+    <value>今日 Kreyol Music</value>
+  </data>
+  <data name="hero.OnThisDay" xml:space="preserve">
+    <value>历史上的今天</value>
+  </data>
+  <data name="hero.Today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="hero.ComingUp" xml:space="preserve">
+    <value>即将到来</value>
+  </data>
+  <data name="hero.Pick" xml:space="preserve">
+    <value>今日推荐</value>
+  </data>
+  <data name="hero.Album" xml:space="preserve">
+    <value>精选专辑</value>
+  </data>
+  <data name="hero.Contest" xml:space="preserve">
+    <value>抽奖活动</value>
+  </data>
+  <data name="hero.seeEvent" xml:space="preserve">
+    <value>查看活动</value>
+  </data>
+  <data name="hero.listen" xml:space="preserve">
+    <value>收听专辑</value>
+  </data>
+  <data name="home.today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="home.songDay" xml:space="preserve">
+    <value>今日歌曲</value>
+  </data>
+  <data name="home.forYou" xml:space="preserve">
+    <value>为你推荐</value>
+  </data>
+  <data name="home.thisWeek" xml:space="preserve">
+    <value>本周</value>
+  </data>
+  <data name="home.listen" xml:space="preserve">
+    <value>聆听</value>
+  </data>
+  <data name="home.services" xml:space="preserve">
+    <value>服务</value>
+  </data>
+  <data name="home.explore" xml:space="preserve">
+    <value>探索</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>值得一读的故事</value>
+  </data>
+  <data name="home.albums" xml:space="preserve">
+    <value>专辑</value>
+  </data>
+  <data name="legal.updated" xml:space="preserve">
+    <value>最后更新：2026年1月1日</value>
+  </data>
+  <data name="legal.terms.title" xml:space="preserve">
+    <value>使用条款</value>
+  </data>
+  <data name="legal.terms.1.title" xml:space="preserve">
+    <value>条款的接受</value>
+  </data>
+  <data name="legal.terms.1.text" xml:space="preserve">
+    <value>访问或使用 Kreyol Music 网站及服务即表示你同意受本使用条款的约束。如果你不同意本条款的任何部分，请不要使用该服务。</value>
+  </data>
+  <data name="legal.terms.2.title" xml:space="preserve">
+    <value>服务的使用</value>
+  </data>
+  <data name="legal.terms.2.text" xml:space="preserve">
+    <value>你可以根据本条款将服务用于个人、非商业目的。你同意不滥用服务、不试图获取未经授权的访问，也不干扰其运行。</value>
+  </data>
+  <data name="legal.terms.3.title" xml:space="preserve">
+    <value>账户与注册</value>
+  </data>
+  <data name="legal.terms.3.text" xml:space="preserve">
+    <value>部分功能需要账户。你有责任对你的登录凭据保密，并对你账户下发生的所有活动负责。</value>
+  </data>
+  <data name="legal.terms.4.title" xml:space="preserve">
+    <value>内容与知识产权</value>
+  </data>
+  <data name="legal.terms.4.text" xml:space="preserve">
+    <value>Kreyol Music 上发布的所有内容，包括文章、图片、音频和视频，均归其各自所有者所有。未经许可，你不得复制或再分发内容。</value>
+  </data>
+  <data name="legal.terms.5.title" xml:space="preserve">
+    <value>责任限制</value>
+  </data>
+  <data name="legal.terms.5.text" xml:space="preserve">
+    <value>Kreyol Music 按原样提供服务。在法律允许的最大范围内，我们不对你因使用服务而产生的任何间接或附带损害承担责任。</value>
+  </data>
+  <data name="legal.terms.6.title" xml:space="preserve">
+    <value>本条款的变更</value>
+  </data>
+  <data name="legal.terms.6.text" xml:space="preserve">
+    <value>我们可能会不时更新本条款。变更发布后继续使用服务即表示接受修订后的条款。</value>
+  </data>
+  <data name="legal.terms.7.title" xml:space="preserve">
+    <value>联系方式</value>
+  </data>
+  <data name="legal.terms.7.text" xml:space="preserve">
+    <value>关于本条款的问题可通过网站上提供的联系渠道发送给 Kreyol Music 团队。</value>
+  </data>
+  <data name="legal.agreements.title" xml:space="preserve">
+    <value>用户协议</value>
+  </data>
+  <data name="legal.agreements.1.title" xml:space="preserve">
+    <value>本协议的范围</value>
+  </data>
+  <data name="legal.agreements.1.text" xml:space="preserve">
+    <value>本协议规范你参与 Kreyol Music 社区的行为，包括会员账户与贡献者提交。</value>
+  </data>
+  <data name="legal.agreements.2.title" xml:space="preserve">
+    <value>会员行为</value>
+  </data>
+  <data name="legal.agreements.2.text" xml:space="preserve">
+    <value>会员同意在所有公共空间相互尊重、避免滥用行为，并遵守社区准则。</value>
+  </data>
+  <data name="legal.agreements.3.title" xml:space="preserve">
+    <value>贡献者内容</value>
+  </data>
+  <data name="legal.agreements.3.text" xml:space="preserve">
+    <value>贡献者保留其作品的所有权，并授予 Kreyol Music 在平台上发布、推广和存档其贡献内容的许可。</value>
+  </data>
+  <data name="legal.agreements.4.title" xml:space="preserve">
+    <value>隐私与通讯</value>
+  </data>
+  <data name="legal.agreements.4.text" xml:space="preserve">
+    <value>我们按照政策所述处理个人数据，并可能发送与你的账户和内容相关的服务通讯。</value>
+  </data>
+  <data name="legal.agreements.5.title" xml:space="preserve">
+    <value>终止</value>
+  </data>
+  <data name="legal.agreements.5.text" xml:space="preserve">
+    <value>你可以随时关闭账户。Kreyol Music 可以暂停或终止违反这些协议的账户。</value>
+  </data>
+  <data name="legal.agreements.6.title" xml:space="preserve">
+    <value>联系方式</value>
+  </data>
+  <data name="legal.agreements.6.text" xml:space="preserve">
+    <value>有关本协议的问题，请通过网站上提供的联系渠道联系 Kreyol Music 团队。</value>
+  </data>
+  <data name="bridge.title" xml:space="preserve">
+    <value>Kreyol Music，随处相伴</value>
+  </data>
+  <data name="bridge.app.title" xml:space="preserve">
+    <value>把电台带在身边</value>
+  </data>
+  <data name="bridge.app.text" xml:space="preserve">
+    <value>Konpa、zouk 和 rasin，在手机上日夜直播。应用免费。</value>
+  </data>
+  <data name="bridge.app.get" xml:space="preserve">
+    <value>获取免费应用</value>
+  </data>
+  <data name="bridge.app.scan" xml:space="preserve">
+    <value>用手机扫描</value>
+  </data>
+  <data name="bridge.app.qr" xml:space="preserve">
+    <value>用手机扫描此二维码获取应用</value>
+  </data>
+  <data name="bridge.radio.title" xml:space="preserve">
+    <value>随身收听</value>
+  </data>
+  <data name="bridge.radio.text" xml:space="preserve">
+    <value>关闭本页后，继续在手机上收听。应用免费。</value>
+  </data>
+  <data name="bridge.youtube" xml:space="preserve">
+    <value>歌曲、专辑和视频</value>
+  </data>
+  <data name="bridge.instagram" xml:space="preserve">
+    <value>精彩瞬间和抽奖活动</value>
+  </data>
+  <data name="bridge.facebook" xml:space="preserve">
+    <value>活动和交流</value>
+  </data>
+  <data name="bridge.watch" xml:space="preserve">
+    <value>观看</value>
+  </data>
+  <data name="bridge.follow" xml:space="preserve">
+    <value>关注</value>
+  </data>
+  <data name="bridge.artist.title" xml:space="preserve">
+    <value>在 YouTube 上收听更多</value>
+  </data>
+  <data name="bridge.artist.text" xml:space="preserve">
+    <value>Kreyol Music 频道上的歌曲、专辑和视频</value>
+  </data>
+  <data name="bridge.contest.title" xml:space="preserve">
+    <value>看看谁中奖</value>
+  </data>
+  <data name="bridge.contest.text" xml:space="preserve">
+    <value>在 Instagram 上关注我们，了解获奖者和新活动</value>
+  </data>
+  <data name="bridge.contest.note" xml:space="preserve">
+    <value>关注与否自愿，不影响中奖机会。</value>
+  </data>
+  <data name="bridge.links.site" xml:space="preserve">
+    <value>访问完整网站</value>
   </data>
   <data name="credits.title" xml:space="preserve">
     <value>积分</value>

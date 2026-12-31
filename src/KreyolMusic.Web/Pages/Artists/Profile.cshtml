@@ -9,10 +9,11 @@
     var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
 }
 <article class="artist-profile">
-    <p class="crumbs">
-        <a href="@SiteUrls.Artists(lang)">@Model.T("artists.title")</a>
-        @if (Model.Site is not null) { <a href="@SiteUrls.Artists(lang, Model.Site.SiteId)">@Model.Site.Name.Trim()</a> }
-    </p>
+    @{
+        var trail = new List<(string, string)> { (Model.T("artists.title"), SiteUrls.Artists(lang)) };
+        if (Model.Site is not null) trail.Add((Model.Site.Name.Trim(), SiteUrls.Artists(lang, Model.Site.SiteId)));
+    }
+    <partial name="_MusicCrumbs" model="new MusicCrumbs(lang, a.Name, trail.ToArray())" />
     <header class="artist-head">
         @if (img is not null)
         {
@@ -80,6 +81,12 @@
             <partial name="_Share" model='(Model.ShareUrl, a.Name + " | Kreyol Music", lang)' />
         </div>
     </header>
+
+    @* An artist's own channel, among their links above, goes before ours. *@
+    @if (a.Links.All(l => l.Key != "YouTube"))
+    {
+        <partial name="_SocialInvite" model='("YouTube", Model.T("bridge.artist.title"), Model.T("bridge.artist.text"), Model.T("bridge.watch"))' />
+    }
 
     @if (Model.SafeBio is not null)
     {

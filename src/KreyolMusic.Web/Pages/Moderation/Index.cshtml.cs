@@ -46,6 +46,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
         TargetType.Thread => $"{SiteUrls.Community(Lang)}/{i.TargetId}" + (i.Kind == "comment" ? $"#comment-{i.Id}" : ""),
         TargetType.News => $"/{Lang}/news/{i.TargetId}#comment-{i.Id}",
         TargetType.Event => $"/{Lang}/events/{i.TargetId}#comment-{i.Id}",
+        TargetType.Playlist => $"{SiteUrls.Playlists(Lang)}/{i.TargetId}#comment-{i.Id}",
         _ => "#",
     };
 }

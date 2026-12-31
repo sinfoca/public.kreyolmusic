@@ -5,16 +5,13 @@
 @{
     var lang = Model.Lang;
     var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
-    var slides = Model.Latest.Take(HomeModel.SlideCount).ToList();
-    var more = Model.Latest.Skip(slides.Count).ToList();
     var signedIn = User.Identity?.IsAuthenticated == true;
-    var cultureList = Model.Cultures;
-    var artistTotal = Model.ArtistPage?.Total ?? 0;
-    var businessTotal = Model.Businesses?.Total ?? 0;
-    var siteNames = Model.Sites.ToDictionary(s => s.SiteId, s => s.Name);
+    var cultureList = Model.Sites.Where(s => s.SiteId != SiteUrls.GlobalSiteId).ToList();
 }
-<h1 class="page-title">Kreyol Music</h1>
-<p class="lead">@Model.T("home.description")</p>
+<div class="home-intro">
+    <h1 class="page-title">Kreyol Music</h1>
+    <p>@Model.T("home.description")</p>
+</div>
 
 @if (Model.Banners.Count > 0)
 {
@@ -33,217 +30,183 @@
     </section>
 }
 <div class="home-top">
-    @if (slides.Count > 0)
-    {
-        <section class="hero-slider" aria-roledescription="carousel" aria-label="@Model.T("home.featured")">
-            <div class="slides" id="hero-slides" aria-live="off">
-                @for (var i = 0; i < slides.Count; i++)
-                {
-                    var a = slides[i];
-                    var img = MediaUrls.Resolve(Storage, a.HeroImagePath);
-                    var site = Model.Sites.FirstOrDefault(s => s.SiteId == a.SiteId);
-                    var flag = site is null ? null : MediaUrls.Resolve(Storage, site.FlagPath);
-                    var url = SiteUrls.Article(lang, a.NewsId, a.Slug);
-                    <article class="feature slide" id="slide-@(i + 1)" aria-roledescription="slide" aria-label="@Model.T("home.slide", i + 1, slides.Count)">
-                        <span class="num" aria-hidden="true">@((i + 1).ToString("00"))</span>
-                        <div>
-                            @if (img is not null)
-                            {
-                                if (i == 0) { <img src="@img" alt="" width="600" height="450" fetchpriority="high" /> }
-                                else { <img src="@img" alt="" width="600" height="450" loading="lazy" /> }
-                            }
-                        </div>
-                        <div>
-                            <p>
-                                @if (flag is not null) { <img class="slide-flag" src="@flag" alt="" width="28" height="20" /> }
-                                <span class="label">@(i == 0 ? Model.T("home.featured") : site?.Name ?? Model.T("home.featured"))</span>
-                                @if (a.PublishedAt is not null) { <time datetime="@a.PublishedAt.Value.ToString("yyyy-MM-dd")">@a.PublishedAt.Value.ToString("d MMM yyyy", culture)</time> }
-                            </p>
-                            @if (i == 0) { <h2 lang="@a.Lang"><a href="@url">@a.Title</a></h2> }
-                            else { <h3 class="slide-title" lang="@a.Lang"><a href="@url">@a.Title</a></h3> }
-                            @if (!string.IsNullOrWhiteSpace(a.Summary))
-                            {
-                                <p class="slide-summary" lang="@a.Lang">@TextSummary.Describe(a.Summary, null)</p>
-                            }
-                            <a class="button" href="@url">@Model.T("home.read") →</a>
-                        </div>
-                    </article>
-                }
-            </div>
-            @if (slides.Count > 1)
-            {
-                <div class="slider-controls">
-                    <button type="button" class="slider-prev" aria-controls="hero-slides" aria-label="@Model.T("home.prev")">←</button>
-                    <span class="slider-count" aria-hidden="true"><span class="slider-current">01</span> / @slides.Count.ToString("00")</span>
-                    <button type="button" class="slider-next" aria-controls="hero-slides" aria-label="@Model.T("home.next")">→</button>
-                </div>
-            }
-        </section>
-    }
+    @if (Model.Slides.Count > 0) { <partial name="_HomeHero" model="(Model.Slides, lang, Model.Sites)" /> }
 
-    <aside class="home-cards" aria-label="@Model.T("home.cards")">
-        <nav class="home-card card-social" aria-label="@Model.T("home.follow")">
-            <span class="social-title">@Model.T("home.follow")</span>
-            <span class="social-icons">
-                @foreach (var (name, url) in AboutContent.OfficialSocial)
-                {
-                    <a class="social-@name.ToLowerInvariant()" href="@url" rel="noopener me" target="_blank" title="@name">
-                        <partial name="_SocialIcon" model="name" />
-                        <span class="visually-hidden">@name</span>
-                    </a>
-                }
-            </span>
-        </nav>
-        <a class="home-card card-store" href="@SiteUrls.Shop(lang)">
-            <span class="card-text">
-                <strong>@Model.T("home.store") →</strong>
-                <span>@Model.T("home.storeText")</span>
-            </span>
-            <img src="~/img/kreyol-music-cap.webp" alt="" width="140" height="126" loading="lazy" />
-        </a>
-        <div class="home-card card-app">
-            <strong>@Model.T("home.app")</strong>
-            <span class="store-badges">
-                @if (Radio.AppleAppUrl is not null) { <a href="@Radio.AppleAppUrl" rel="noopener" target="_blank"><small>@Model.T("home.appleSmall")</small> App Store</a> }
-                @if (Radio.GooglePlayUrl is not null) { <a href="@Radio.GooglePlayUrl" rel="noopener" target="_blank"><small>@Model.T("home.googleSmall")</small> Google Play</a> }
-            </span>
-        </div>
-        <a class="home-card card-market" href="@SiteUrls.Marketplace(lang)">
-            <strong>@Model.T("home.market") →</strong>
-            <span>@Model.T("home.marketText")</span>
-        </a>
-        @if (signedIn)
+    <section class="home-today" aria-labelledby="h-today">
+        <h2 id="h-today">@Model.T("home.today") <time datetime="@Model.Today.ToString("yyyy-MM-dd")">@EventDates.MonthAndDay(Model.Today.Month, Model.Today.Day, lang)</time></h2>
+        @if (Model.Song is { } song)
         {
-            <a class="home-card card-join" href="@SiteUrls.Account(lang)">
-                <strong>@Model.T("nav.account") →</strong>
-                <span>@Model.T("home.joinText")</span>
-            </a>
+            var album = SiteUrls.Release(lang, song.Release.ReleaseId, song.Release.Slug, song.Number);
+            <ul class="song-picks song-day">
+                <li>
+                    <a class="listen" href="@(album)#player" data-video="@song.YouTubeId" aria-label="@Model.T("music.playTrack", song.Title)">
+                        @if (MediaUrls.ResolveFromStorage(Storage, song.Release.CoverPath) is { } cover) { <img src="@cover" alt="" width="112" height="112" /> }
+                        <span aria-hidden="true"></span>
+                    </a>
+                    <div>
+                        <p class="today-label">@Model.T("home.songDay")</p>
+                        <strong><a href="@album">@song.Title</a></strong>
+                        <p class="credits">@(song.Artists ?? song.Release.Title)</p>
+                        <a class="add-song" href="@SiteUrls.PlaylistAdd(lang, song.TrackId, SiteUrls.Home(lang))" rel="nofollow">+ @Model.T("playlists.addTo")</a>
+                    </div>
+                </li>
+            </ul>
+        }
+        @if (Model.Question is { } q)
+        {
+            var link = SiteUrls.Thread(lang, q.ThreadId, Slug.From(q.Title, "thread"));
+            <article class="weekly-question">
+                <p class="weekly-label">@Model.T("question.title")</p>
+                <h3><a href="@link" lang="@q.ShownLang">@q.ShownTitle</a></h3>
+                <p class="text" lang="@q.ShownLang">@q.ShownBody</p>
+                <p class="actions">
+                    <a class="button accent" href="@link#@(Model.QuestionPoll is null ? "comment-body" : "poll")">@Model.T("question.answer")</a>
+                    <span>@(Model.QuestionPoll is { } poll ? Model.T("poll.votes", poll.Votes) : Model.T("community.replies", q.ReplyCount))</span>
+                </p>
+            </article>
         }
         else
         {
-            <a class="home-card card-join" href="@SiteUrls.SignIn(lang)">
-                <strong>@Model.T("home.join") →</strong>
-                <span>@Model.T("home.joinText")</span>
+            <a class="home-card card-market" href="@SiteUrls.Community(lang)">
+                <strong>@Model.T("home.involved.talk") →</strong>
+                <span>@Model.T("home.involved.talkText")</span>
             </a>
         }
-    </aside>
+        <a class="home-card card-join" href="@(signedIn ? SiteUrls.Account(lang) : SiteUrls.SignIn(lang))">
+            <strong>@Model.T(signedIn ? "nav.account" : "home.join") →</strong>
+            <span>@Model.T("home.joinText")</span>
+        </a>
+    </section>
 </div>
 
-<ul class="culture-figures home-figures" aria-label="@Model.T("home.atAGlance")">
-    <li><a href="@SiteUrls.Cultures(lang)"><strong>@cultureList.Count</strong> @Model.T("cultures.totalCultures")</a></li>
-    <li><a href="@SiteUrls.NewsList(lang)"><strong>@cultureList.Sum(c => c.ArticleCount).ToString("N0", culture)</strong> @Model.T("cultures.totalArticles")</a></li>
-    <li><a href="@SiteUrls.Events(lang)"><strong>@Model.UpcomingTotal</strong> @Model.T("cultures.upcoming")</a></li>
-    <li><a href="@SiteUrls.Artists(lang)"><strong>@artistTotal.ToString("N0", culture)</strong> @Model.T("cultures.totalArtists")</a></li>
-    <li><a href="@SiteUrls.Shows(lang)"><strong>@Model.ShowTotal</strong> @Model.T("culture.shows")</a></li>
-    <li><a href="@SiteUrls.Marketplace(lang)"><strong>@businessTotal.ToString("N0", culture)</strong> @Model.T("culture.businesses")</a></li>
-</ul>
-
 <nav class="home-jump" aria-label="@Model.T("home.jump")">
-    <a href="#h-stories">@Model.T("nav.news")</a>
-    @if (cultureList.Count > 0) { <a href="#h-cultures">@Model.T("nav.cultures")</a> }
-    <a href="#h-events">@Model.T("nav.events")</a>
-    @if (Model.Releases.Count > 0) { <a href="#h-music">@Model.T("nav.music")</a> }
-    <a href="#h-playlists">@Model.T("home.playlists")</a>
-    @if (Model.ArtistPage is { Items.Count: > 0 }) { <a href="#h-artists">@Model.T("nav.artists")</a> }
-    @if (Model.Shows.Count > 0) { <a href="#h-shows">@Model.T("nav.shows")</a> }
-    <a href="#h-business">@Model.T("market.title")</a>
-    <a href="#h-community">@Model.T("nav.community")</a>
+    <a href="#h-you">@Model.T("home.forYou")</a>
+    <a href="#h-week">@Model.T(Model.IsThisWeek ? "home.thisWeek" : "nav.events")</a>
+    <a href="#h-listen">@Model.T("home.listen")</a>
+    <a href="#h-services">@Model.T("home.services")</a>
+    <a href="#h-explore">@Model.T("home.explore")</a>
 </nav>
 
-<section class="culture-block" aria-labelledby="h-stories" id="stories">
+<section class="culture-block" aria-labelledby="h-you">
     <div class="block-head">
-        <h2 id="h-stories">@Model.T("latest")</h2>
-        <a href="@SiteUrls.NewsList(lang)">@Model.T("news.allNews") →</a>
+        <h2 id="h-you">@Model.T("home.forYou")</h2>
+        @if (signedIn) { <a href="@SiteUrls.Account(lang)">@Model.T("nav.account") →</a> }
     </div>
-    @if (more.Count == 0) { <p class="empty">@Model.T("news.empty")</p> }
-    else
+    @if (!Model.Follows)
     {
-        <ol class="story-list">
-            @for (var i = 0; i < more.Count; i++)
+        <div class="culture-invite">
+            <p>@Model.T("account.startText")</p>
+            @if (signedIn)
             {
-                var a = more[i];
-                var img = MediaUrls.Resolve(Storage, a.HeroImagePath);
-                var site = Model.Sites.FirstOrDefault(s => s.SiteId == a.SiteId);
-                var flag = site is null ? null : MediaUrls.Resolve(Storage, site.FlagPath);
-                <li>
-                    <a href="@SiteUrls.Article(lang, a.NewsId, a.Slug)">
-                        <span class="n">@((i + slides.Count + 1).ToString("00"))</span>
-                        @if (img is not null) { <img src="@img" alt="" loading="lazy" width="88" height="55" /> } else { <span class="ph"></span> }
-                        <span>
-                            @if (a.PublishedAt is not null) { <time datetime="@a.PublishedAt.Value.ToString("yyyy-MM-dd")">@a.PublishedAt.Value.ToString("d MMM yyyy", culture)</time> }
-                            @if (site is not null) { <span class="culture">@if (flag is not null) { <img src="@flag" alt="" width="14" height="10" /> }@site.Name</span> }
-                            <strong lang="@a.Lang">@a.Title</strong>
-                        </span>
-                    </a>
-                </li>
+                <span class="inline-actions">
+                    <a class="button" href="@SiteUrls.Artists(lang)">@Model.T("account.findArtists")</a>
+                    <a class="button secondary" href="@SiteUrls.Cultures(lang)">@Model.T("account.findCultures")</a>
+                </span>
             }
-        </ol>
+            else { <a class="button" href="@SiteUrls.SignIn(lang)">@Model.T("home.join")</a> }
+        </div>
     }
+    @if (Model.Feed.Count > 0)
+    {
+        if (!Model.FeedIsMine) { <h3 class="block-sub">@Model.T("account.newSite")</h3> }
+        <partial name="_NewFeed" model="(Model.Feed.AsEnumerable(), lang)" />
+    }
+    else if (Model.Follows) { <p class="muted">@Model.T("account.newNone")</p> }
 </section>
 
-@if (cultureList.Count > 0)
-{
-    <section class="culture-block" aria-labelledby="h-cultures">
-        <div class="block-head">
-            <h2 id="h-cultures">@Model.T("home.cultures")</h2>
-            <a href="@SiteUrls.Cultures(lang)">@Model.T("cultures.all") →</a>
-        </div>
-        <ul class="home-cultures">
-            @foreach (var c in cultureList)
+<section class="culture-block" aria-labelledby="h-week">
+    <div class="block-head">
+        <h2 id="h-week">@Model.T(Model.IsThisWeek ? "home.thisWeek" : "events.upcoming")</h2>
+        <a href="@SiteUrls.Events(lang)">@Model.T("culture.seeAll") →</a>
+    </div>
+    @if (Model.Upcoming.Count == 0) { <p class="empty">@Model.T("events.noUpcoming")</p> }
+    else
+    {
+        <ul class="cards home-week">
+            @foreach (var (e, going) in Model.Upcoming)
             {
-                var f = MediaUrls.ResolveFromStorage(Storage, c.FlagPath);
+                var url = SiteUrls.Event(lang, e.EventId, e.Slug);
+                var site = Model.Sites.FirstOrDefault(s => s.SiteId == e.SiteId);
+                <li class="card event-card">
+                    <a href="@url">
+                        @if (MediaUrls.Resolve(Storage, e.ImagePath) is { } img) { <img src="@img" alt="" loading="lazy" width="400" height="225" /> }
+                        <span class="card-meta">
+                            <span class="kind">@Model.T("kind." + e.Kind)</span>
+                            @if (site is not null) { <span class="culture">@site.Name</span> }
+                        </span>
+                        <strong lang="@e.Lang">@e.Title</strong>
+                        <span class="when">
+                            <time datetime="@e.StartsOn.ToString("yyyy-MM-dd")">@EventDates.Format(e.StartsOn, e.EndsOn, lang)</time>
+                            @if (e.Place is { } place) { <span class="place">@(place.CityLine(lang) ?? Model.T("events.online"))</span> }
+                        </span>
+                    </a>
+                    <div class="going-form">
+                        @if (!signedIn) { <a class="button follow-btn" href="@SiteUrls.EventGoing(lang, e.EventId)" rel="nofollow">@Model.T("going.button")</a> }
+                        else if (going.Going) { <a class="button secondary follow-btn following" href="@url#going">✓ @Model.T("going.yes")</a> }
+                        else
+                        {
+                            <form method="post" action="@SiteUrls.EventGoing(lang, e.EventId)" asp-antiforgery="true">
+                                <button type="submit" name="isGoing" value="true" class="follow-btn">@Model.T("going.button")</button>
+                            </form>
+                        }
+                        @if (going.Count > 0) { <span class="follow-count">@(going.Count == 1 ? Model.T("going.one") : Model.T("going.many", going.Count))</span> }
+                    </div>
+                </li>
+            }
+            @if (Model.Upcoming.Count < HomeModel.EventCount)
+            {
+                <li class="home-week-add span-@(HomeModel.EventCount - Model.Upcoming.Count)">
+                    <strong>@Model.T("events.addYours")</strong>
+                    <span>@Model.T("home.involved.eventText")</span>
+                    <a class="button secondary" href="@SiteUrls.MyEventEdit(lang)">@Model.T("home.involved.event") →</a>
+                </li>
+            }
+        </ul>
+    }
+    @if (Model.Anniversaries.Count > 0)
+    {
+        <h3 class="block-sub">@Model.T("events.anniversaries")</h3>
+        <ul class="home-past">
+            @foreach (var (e, day) in Model.Anniversaries)
+            {
                 <li>
-                    <a href="@SiteUrls.CultureHome(c.SiteId, lang)">
-                        @if (f is not null) { <img src="@f" alt="" width="40" height="40" loading="lazy" /> }
-                        else { <span class="flag blank" aria-hidden="true">@c.Name[..1]</span> }
-                        <span class="home-culture-text">
-                            <strong>@c.Name</strong>
-                            <span>@c.ArticleCount.ToString("N0", culture) @Model.T("cultures.articles") · @c.ArtistCount @Model.T("cultures.artists")</span>
+                    <a href="@SiteUrls.Event(lang, e.EventId, e.Slug)">
+                        @if (MediaUrls.Resolve(Storage, e.ImagePath) is { } img) { <img src="@img" alt="" loading="lazy" width="72" height="72" /> }
+                        <span>
+                            <span class="muted"><time datetime="@day.ToString("yyyy-MM-dd")">@EventDates.MonthAndDay(day.Month, day.Day, lang)</time> (@e.StartsOn.Year)</span>
+                            <strong lang="@e.Lang">@e.Title</strong>
                         </span>
                     </a>
                 </li>
             }
         </ul>
-    </section>
-}
-
-<section class="culture-block" aria-labelledby="h-events">
-    <div class="block-head">
-        <h2 id="h-events">@Model.T("events.upcoming")</h2>
-        <a href="@SiteUrls.Events(lang)">@Model.T("culture.seeAll") →</a>
-    </div>
-    <div class="home-events">
-        <div>
-            @if (Model.Upcoming.Count == 0) { <p class="empty">@Model.T("events.noUpcoming")</p> }
-            else { <partial name="_EventList" model="(Model.Upcoming.Select(e => (e, (DateOnly?)null)).ToList(), lang, Model.Sites)" /> }
-            <p class="home-add"><a class="button secondary" href="@SiteUrls.MyEventEdit(lang)">@Model.T("events.addYours") →</a></p>
-        </div>
-        @if (Model.Anniversaries.Count > 0)
-        {
-            <div>
-                <h3 class="block-sub">@Model.T("events.anniversaries")</h3>
-                <partial name="_EventList" model="(Model.Anniversaries.Select(x => (x.Event, (DateOnly?)x.Anniversary)).ToList(), lang, Model.Sites)" />
-            </div>
-        }
-    </div>
+    }
 </section>
 
-@if (Model.Releases.Count > 0)
-{
-    <section class="culture-block" aria-labelledby="h-music">
-        <div class="block-head">
-            <h2 id="h-music">@Model.T(Model.ReleasesFeatured ? "music.featured" : "music.latest")</h2>
-            <a href="@SiteUrls.Music(lang)">@Model.T("culture.seeAll") →</a>
-        </div>
-        <partial name="~/Pages/Music/_ReleaseGrid.cshtml" model="(Model.Releases, lang)" />
-    </section>
-}
-
-<section class="culture-block" aria-labelledby="h-playlists">
+<section class="culture-block" aria-labelledby="h-listen">
     <div class="block-head">
-        <h2 id="h-playlists">@Model.T("home.playlists")</h2>
-        <a href="@SiteUrls.Playlists(lang)">@Model.T("culture.seeAll") →</a>
+        <h2 id="h-listen">@Model.T("home.listen")</h2>
+        <a href="@SiteUrls.Music(lang)">@Model.T("culture.seeAll") →</a>
     </div>
+    <div class="radio-hero home-radio">
+        <div>
+            <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>@Model.T("radio.live")</p>
+            <h3><a href="@SiteUrls.Radio(lang)">@Model.T("radio.title")</a></h3>
+            <p>@Model.T("radio.lead")</p>
+        </div>
+        <partial name="_RadioPlayer" model="(Radio, lang, true)" />
+    </div>
+    @if (Model.Artists.Count > 0)
+    {
+        <h3 class="block-sub">@Model.T("artists.ideas")</h3>
+        <partial name="~/Pages/Music/_SongIdeas.cshtml" model="(Model.Artists, lang)" />
+    }
+    @if (Model.Releases.Count > 0)
+    {
+        <h3 class="block-sub">@Model.T("home.albums")</h3>
+        <partial name="~/Pages/Music/_ReleaseGrid.cshtml" model="(Model.Releases, lang)" />
+    }
+    <h3 class="block-sub">@Model.T("home.playlists")</h3>
     @if (Model.Playlists.Count > 0)
     {
         <partial name="~/Pages/Playlists/_PlaylistGrid.cshtml" model="(Model.Playlists, lang)" />
@@ -258,96 +221,100 @@
     }
 </section>
 
-@if (Model.ArtistPage is { Items.Count: > 0 } ap)
-{
-    <section class="culture-block" aria-labelledby="h-artists">
-        <div class="block-head">
-            <h2 id="h-artists">@Model.T("nav.artists")</h2>
-            <a href="@SiteUrls.Artists(lang)">@Model.T("culture.seeAllCount", ap.Total.ToString("N0", culture)) →</a>
+<section class="culture-block" aria-labelledby="h-bridge">
+    <div class="block-head">
+        <h2 id="h-bridge">@Model.T("bridge.title")</h2>
+    </div>
+    <div class="bridge">
+        <partial name="_AppInvite" model="(lang, false)" />
+        <div class="social-invites">
+            <partial name="_SocialInvite" model='("YouTube", "YouTube", Model.T("bridge.youtube"), Model.T("bridge.watch"))' />
+            <partial name="_SocialInvite" model='("Instagram", "Instagram", Model.T("bridge.instagram"), Model.T("bridge.follow"))' />
+            <partial name="_SocialInvite" model='("Facebook", "Facebook", Model.T("bridge.facebook"), Model.T("bridge.follow"))' />
         </div>
-        <partial name="_ArtistGrid" model="(ap.Items, lang, Model.Sites)" />
-    </section>
-}
+    </div>
+</section>
 
-@if (Model.Shows.Count > 0)
-{
-    <section class="culture-block" aria-labelledby="h-shows">
-        <div class="block-head">
-            <h2 id="h-shows">@Model.T("nav.shows")</h2>
-            <a href="@SiteUrls.Shows(lang)">@Model.T("culture.seeAll") →</a>
+<section class="culture-block" aria-labelledby="h-services">
+    <div class="block-head">
+        <h2 id="h-services">@Model.T("home.services")</h2>
+    </div>
+    <div class="home-services">
+        <a class="home-card card-market" href="@SiteUrls.Marketplace(lang)">
+            <strong>@Model.T("home.market") →</strong>
+            <span>@Model.T("home.marketText")</span>
+        </a>
+        <a class="home-card card-store" href="@SiteUrls.Shop(lang)">
+            <span class="card-text">
+                <strong>@Model.T("home.store") →</strong>
+                <span>@Model.T("home.storeText")</span>
+            </span>
+            <img src="~/img/kreyol-music-cap.webp" alt="" width="140" height="126" loading="lazy" />
+        </a>
+        <a class="home-card card-plain" href="@SiteUrls.MyEventEdit(lang)">
+            <strong>@Model.T("home.involved.event") →</strong>
+            <span>@Model.T("home.involved.eventText")</span>
+        </a>
+        <a class="home-card card-plain" href="@SiteUrls.StoreEdit(lang)">
+            <strong>@Model.T("home.involved.business") →</strong>
+            <span>@Model.T("home.involved.businessText")</span>
+        </a>
+        <a class="home-card card-plain" href="@SiteUrls.Community(lang)">
+            <strong>@Model.T("home.involved.talk") →</strong>
+            <span>@Model.T("home.involved.talkText")</span>
+        </a>
+    </div>
+    @if (Model.Businesses.Count > 0)
+    {
+        <div class="culture-businesses">
+            @foreach (var b in Model.Businesses) { <partial name="_PartnerStore" model="(lang, b)" /> }
         </div>
-        <ul class="cards">
-            @foreach (var s in Model.Shows)
+    }
+</section>
+
+<section class="culture-block" aria-labelledby="h-explore">
+    <div class="block-head">
+        <h2 id="h-explore">@Model.T("home.explore")</h2>
+        <a href="@SiteUrls.NewsList(lang)">@Model.T("news.allNews") →</a>
+    </div>
+    @if (Model.Stories.Count == 0) { <p class="empty">@Model.T("news.empty")</p> }
+    else
+    {
+        <ul class="cards home-stories">
+            @foreach (var a in Model.Stories)
             {
-                var cover = MediaUrls.Resolve(Storage, s.CoverPath);
+                var site = Model.Sites.FirstOrDefault(s => s.SiteId == a.SiteId);
                 <li class="card">
-                    <a href="@SiteUrls.Show(lang, s.ShowId, s.Slug)">
-                        @if (cover is not null) { <img src="@cover" alt="" loading="lazy" width="400" height="225" /> }
-                        <span class="card-meta"><span class="kind">@Model.T("shows.episodeCount", s.EpisodeCount)</span></span>
-                        <strong>@s.Title</strong>
+                    <a href="@SiteUrls.Article(lang, a.NewsId, a.Slug)">
+                        @if (MediaUrls.Resolve(Storage, a.HeroImagePath) is { } img) { <img src="@img" alt="" loading="lazy" width="400" height="225" /> }
+                        <span class="card-meta">
+                            @if (site is not null) { <span class="culture">@if (MediaUrls.Resolve(Storage, site.FlagPath) is { } flag) { <img src="@flag" alt="" width="21" height="15" /> }@site.Name</span> }
+                        </span>
+                        <strong lang="@a.Lang">@a.Title</strong>
                     </a>
                 </li>
             }
         </ul>
-    </section>
-}
-
-<section class="culture-block" aria-labelledby="h-business">
-    <div class="block-head">
-        <h2 id="h-business">@Model.T("market.title")</h2>
-        <a href="@SiteUrls.Marketplace(lang)">@Model.T("culture.seeAll") →</a>
-    </div>
-    @if (Model.Businesses is { Items.Count: > 0 } biz)
-    {
-        <div class="culture-businesses">
-            @foreach (var b in biz.Items) { <partial name="_PartnerStore" model="(lang, b)" /> }
-        </div>
     }
-    else
+    @if (cultureList.Count > 0)
     {
-        <div class="culture-invite">
-            <p>@Model.T("home.involved.businessText")</p>
-            <a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a>
-        </div>
-    }
-</section>
-
-<section class="culture-block" aria-labelledby="h-community">
-    <div class="block-head">
-        <h2 id="h-community">@Model.T("home.community")</h2>
-        <a href="@SiteUrls.Community(lang)">@Model.T("culture.seeAll") →</a>
-    </div>
-    @if (Model.Threads.Count == 0) { <p class="empty">@Model.T("community.empty")</p> }
-    else
-    {
-        <ul class="threads">
-            @foreach (var t in Model.Threads)
+        <h3 class="block-sub">@Model.T("home.cultures")</h3>
+        <ul class="culture-others">
+            @foreach (var c in cultureList)
             {
-                <li class="thread">
-                    <a href="@SiteUrls.Thread(lang, t.ThreadId, Slug.From(t.Title, "thread"))" lang="@t.ShownLang">@t.ShownTitle</a>
-                    <p class="meta">
-                        @Model.T("community.by", t.AuthorName)
-                        @if (t.SiteId is { } sid && siteNames.TryGetValue(sid, out var siteName)) { <span class="tag">@siteName</span> }
-                        · @Model.T("community.replies", t.ReplyCount)
-                        · <time datetime="@t.LastActivityAt.ToString("O")">@t.LastActivityAt.ToString("d MMM yyyy", culture)</time>
-                    </p>
+                <li>
+                    <a href="@SiteUrls.CultureHome(c.SiteId, lang)">
+                        @if (MediaUrls.ResolveFromStorage(Storage, c.FlagPath) is { } f) { <img src="@f" alt="" width="28" height="28" loading="lazy" /> }
+                        @c.Name
+                    </a>
                 </li>
             }
         </ul>
     }
 </section>
 
-<section class="culture-block home-involved" aria-labelledby="h-involved">
-    <h2 id="h-involved">@Model.T("home.involved")</h2>
-    <ul>
-        <li><a href="@SiteUrls.Artists(lang)"><strong>@Model.T("home.involved.follow")</strong><span>@Model.T("home.involved.followText")</span></a></li>
-        <li><a href="@SiteUrls.MyEventEdit(lang)"><strong>@Model.T("home.involved.event")</strong><span>@Model.T("home.involved.eventText")</span></a></li>
-        <li><a href="@SiteUrls.StoreEdit(lang)"><strong>@Model.T("home.involved.business")</strong><span>@Model.T("home.involved.businessText")</span></a></li>
-        <li><a href="@SiteUrls.Community(lang)"><strong>@Model.T("home.involved.talk")</strong><span>@Model.T("home.involved.talkText")</span></a></li>
-    </ul>
-    @if (!signedIn) { <p><a class="button" href="@SiteUrls.SignIn(lang)">@Model.T("home.join") →</a></p> }
-</section>
-
 @section Scripts {
     <script src="~/js/slider.js" asp-append-version="true" defer></script>
+    <script src="~/js/song-preview.js" asp-append-version="true" defer></script>
+    <script src="~/js/radio.js" asp-append-version="true" defer></script>
 }

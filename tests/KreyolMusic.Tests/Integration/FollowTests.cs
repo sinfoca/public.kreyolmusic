@@ -57,6 +57,31 @@ public sealed class FollowTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task The_account_page_helps_a_new_member_start_and_leads_everywhere()
+    {
+        var fan = await Fans.SignUpAsync(_factory, "fan@example.com", "Fan One");
+        var html = await Html(fan, "/en/account");
+        Assert.Contains("Make this page yours", html);
+        foreach (var url in new[] { "/en/account/playlists", "/en/account/events", "/en/account/stores", "/en/contests", "/en/join", "/en/account/emails" })
+            Assert.Contains($"<a href=\"{url}\">", html);
+        Assert.Contains("action=\"/1/en/follow\"", html);
+
+        // Following from here comes back here.
+        var r = await fan.SubmitFormAsync("/en/account", new() { ["follow"] = "true", ["back"] = "account" }, "/en/artists/7/follow");
+        Assert.Equal("/en/account#artists", r.Location());
+        r = await fan.SubmitFormAsync("/en/account", new() { ["follow"] = "true", ["back"] = "account" }, "/1/en/follow");
+        Assert.Equal("/en/account#cultures", r.Location());
+        html = await Html(fan, "/en/account");
+        Assert.DoesNotContain("Make this page yours", html);
+        Assert.DoesNotContain("action=\"/1/en/follow\"", html);
+        Assert.DoesNotContain("action=\"/en/artists/7/follow\"", html);
+
+        // The menu marks the page it is on.
+        foreach (var url in new[] { "/en/account/playlists", "/en/account/events", "/en/account/stores", "/en/join", "/en/account/emails" })
+            Assert.Contains($"<a href=\"{url}\" aria-current=\"page\">", await Html(fan, url));
+    }
+
+    [DbFact]
     public async Task A_signed_out_visitor_is_sent_to_sign_in_and_back_to_the_artist()
     {
         var anon = _factory.Browser();
@@ -86,10 +111,10 @@ public sealed class FollowTests : IAsyncLifetime
     public async Task The_artist_page_shows_news_that_mention_the_artist()
     {
         var anon = _factory.Browser();
-        Assert.DoesNotContain("In the news", await Html(anon, Woklo));
+        Assert.DoesNotContain("class=\"artist-news\"", await Html(anon, Woklo));
         await Fans.ExecAsync("update public.tnews_localized set nl_short_description = 'Woklo returns to the stage.' where news_id = 1701");
         var html = await Html(anon, Woklo);
-        Assert.Contains("In the news", html);
+        Assert.Contains("class=\"artist-news\"", html);
         Assert.Contains("Community notice", html);
         Assert.Contains("/en/news?q=Woklo", html);
     }

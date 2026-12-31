@@ -25,6 +25,9 @@ public sealed class PlaylistTests : IAsyncLifetime
         return await r.Content.ReadAsStringAsync();
     }
 
+    private static async Task<string> Csp(HttpClient c, string url) =>
+        (await c.GetAsync(url)).Headers.GetValues("Content-Security-Policy").Single();
+
     private static async Task<HttpStatusCode> Status(HttpClient c, string url) => (await c.GetAsync(url)).StatusCode;
 
     private static Task<HttpResponseMessage> Song(HttpClient c, int track, string action) =>
@@ -66,11 +69,16 @@ public sealed class PlaylistTests : IAsyncLifetime
         Assert.Contains("<meta name=\"robots\" content=\"noindex", html);
         Assert.DoesNotContain("Sunday Konpa", await Html(anon, "/en/playlists"));
 
-        // Playing the first song goes on to the next one.
+        // Playing the first song.
         html = await Html(anon, List + "?track=1");
         Assert.Contains("embed/nwZRQkga9vE?autoplay=1", html);
-        Assert.Contains("playlist=89ArHGMqHS0", html);
-        Assert.Contains("<li aria-current=\"true\">", html);
+        // Only the chosen song is in the player; playlist-player.js starts the next one, told by YouTube's player script.
+        Assert.DoesNotContain("playlist=", html);
+        Assert.Contains("data-video=\"nwZRQkga9vE\"", html);
+        Assert.Contains("/js/playlist-player.js", html);
+        Assert.Contains("script-src 'self' https://www.youtube.com;", await Csp(anon, List + "?track=1"));
+        Assert.Contains("script-src 'self';", await Csp(anon, List));
+        Assert.Contains("<li aria-current=\"true\" data-video=\"nwZRQkga9vE\"", html);
     }
 
     [DbFact]
@@ -112,8 +120,42 @@ public sealed class PlaylistTests : IAsyncLifetime
         Assert.Contains("In the list", html);
         html = await Html(fan, Edit + "?q=lawon"); // 2 LAWON has no YouTube link
         Assert.Contains("Nothing found for", html);
+        Assert.DoesNotContain("2 LAWON", await Html(fan, Edit));
         foreach (var track in new[] { 1002, 1003, 1004, 9999 }) // unplayable, unreleased, removed, unknown
             Assert.Equal(HttpStatusCode.NotFound, (await Song(fan, track, "add")).StatusCode);
+    }
+
+    [DbFact]
+    public async Task The_edit_page_offers_songs_and_artists_to_start_from()
+    {
+        const string Songs = "/en/account/playlists/songs/1";
+        var fan = await FanWithPlaylistAsync();
+        await Song(fan, 1160, "remove");
+        var html = await Html(fan, Edit);
+        Assert.Contains("Songs to try", html);
+        Assert.Contains("data-video=\"nwZRQkga9vE\"", html);
+        Assert.Contains($"href=\"{Edit}?artist=5#add\"", html); // DUG G
+        Assert.DoesNotContain("Hidden Artist", html);
+        Assert.DoesNotContain("Woklo", html); // public, but without a song to add
+
+        // One artist's songs. Adding one comes back to them.
+        html = await Html(fan, Edit + "?artist=5");
+        Assert.Contains($"action=\"{Edit}?artist=5&amp;handler=song\"", html);
+        var r = await fan.SubmitFormAsync(Edit, new() { ["track"] = "1160", ["action"] = "add" }, Edit + "?artist=5&handler=song");
+        Assert.Equal(Edit + "?artist=5#add", r.Location());
+        Assert.Contains("DUG G", await Html(fan, Edit + "?artists=all"));
+
+        // Misspelled, with a note that it is a guess; the script asks for this part of the page alone.
+        html = await Html(fan, Songs + "?q=flamn");
+        Assert.Contains("These are the closest", html);
+        Assert.Contains(Flanm, html);
+        Assert.DoesNotContain("<html", html);
+        Assert.DoesNotContain("These are the closest", await Html(fan, Songs + "?q=flan"));
+        Assert.DoesNotContain("<script>", await Html(fan, Songs + "?q=%3Cscript%3E"));
+
+        var other = await Fans.SignUpAsync(_factory, "other@example.com", "Fan Two");
+        Assert.Equal(HttpStatusCode.NotFound, await Status(other, Songs));
+        Assert.StartsWith("/en/sign-in", (await _factory.Browser().GetAsync(Songs)).Location());
     }
 
     [DbFact]
@@ -254,12 +296,85 @@ public sealed class PlaylistTests : IAsyncLifetime
         Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.playlist"));
     }
 
-    [Fact]
-    public void The_player_skips_songs_that_cannot_be_played()
+    [DbFact]
+    public async Task Fans_comment_on_a_shared_playlist_and_a_moderator_approves_it()
     {
-        Assert.Equal("https://www.youtube-nocookie.com/embed/a?autoplay=1&rel=0&playlist=b,c", PlaylistModel.Embed(["a", null, "b", "c"]));
-        Assert.Equal("https://www.youtube-nocookie.com/embed/a?autoplay=1&rel=0", PlaylistModel.Embed(["a"]));
-        Assert.Null(PlaylistModel.Embed([null, "b"]));
-        Assert.Null(PlaylistModel.Embed([]));
+        const string Feed = "/api/social/playlist/1";
+        var owner = await FanWithPlaylistAsync();
+        var fan = await Fans.SignUpAsync(_factory, "two@example.com", "Fan Two");
+        var anon = _factory.Browser();
+        var r = await fan.SubmitFormAsync(List, new() { ["body"] = "Bon seleksyon!", ["returnUrl"] = List },
+            "/en/social/playlist/1/comment");
+        Assert.Equal(List + "#comment-1", r.Location());
+        Assert.Contains("Waiting for approval", await Html(fan, List));
+        Assert.DoesNotContain("Bon seleksyon!", await Html(anon, List));
+        Assert.DoesNotContain("Bon seleksyon!", await Html(owner, List));
+        Assert.DoesNotContain("Bon seleksyon!", await Html(anon, Feed));
+
+        var mod = await Fans.SignUpAsync(_factory, "mod@example.com", "Mod");
+        await Fans.SetRoleAsync("mod@example.com", "moderator");
+        Assert.Contains("href=\"/en/playlists/1#comment-1\"", await Html(mod, "/en/moderation"));
+        await mod.SubmitFormAsync("/en/moderation", new() { ["kind"] = "comment", ["id"] = "1", ["status"] = "active" },
+            "/en/moderation?handler=set&tab=inactive");
+        Assert.Contains("Bon seleksyon!", await Html(anon, List));
+        Assert.Contains("Bon seleksyon!", await Html(anon, Feed));
+        await fan.SubmitFormAsync(List, new() { ["emoji"] = "fire", ["returnUrl"] = List }, "/en/social/playlist/1/react");
+        Assert.Contains("\"fire\":1", await Html(anon, Feed));
+
+        // A private list has no comments, not even for its owner, and takes no new ones.
+        await Save(owner, Edit, "Sunday Konpa", shared: false);
+        Assert.DoesNotContain("id=\"comments\"", await Html(owner, List));
+        Assert.Equal(HttpStatusCode.NotFound, await Status(anon, Feed));
+        r = await fan.SubmitFormAsync("/en/community", new() { ["body"] = "Hello?" }, "/en/social/playlist/1/comment");
+        Assert.Equal(HttpStatusCode.NotFound, r.StatusCode);
+
+        // They go with the playlist.
+        await owner.SubmitFormAsync(Edit, new(), Edit + "?handler=delete");
+        Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.comment"));
+        Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from fans.reaction"));
+    }
+
+    [DbFact]
+    public async Task A_visitor_starts_a_playlist_from_a_shared_one_and_signs_up_to_save_it()
+    {
+        const string Copy = "/en/playlists/copy?from=1";
+        var owner = await FanWithPlaylistAsync();
+        var visitor = _factory.Browser();
+        var html = await Html(visitor, List);
+        Assert.Contains("Make your own playlist", html);
+        Assert.Contains($"href=\"{Copy}\"", html);
+        Assert.DoesNotContain("Make your own playlist", await Html(owner, List));
+
+        html = await Html(visitor, Copy);
+        Assert.Contains("You sign in when you save", html);
+        Assert.Contains("name=\"tracks\" value=\"1160\" checked", html);
+        var r = await visitor.SubmitFormAsync(Copy, new() { ["title"] = "Mine" });
+        Assert.Contains("Choose at least one song.", await r.Content.ReadAsStringAsync());
+        Assert.Contains("Give the playlist a name", await (await visitor.SubmitFormAsync(Copy, new() { ["title"] = " ", ["tracks"] = "1160" }))
+            .Content.ReadAsStringAsync());
+
+        // Saved after signing up and choosing a name: only the song that was kept.
+        r = await visitor.SubmitFormAsync(Copy, new() { ["title"] = "Mine", ["tracks"] = "1161" });
+        Assert.StartsWith("/en/sign-in?returnUrl=", r.Location());
+        await visitor.SubmitFormAsync(r.Location()!, new() { ["Email"] = "new@example.com", ["ReturnUrl"] = Uri.UnescapeDataString(r.Location()!.Split('=', 2)[1]) }, "/en/sign-in");
+        r = await visitor.SubmitFormAsync("/en/sign-in/verify", new() { ["Code"] = _factory.Email.LastCodeFor("new@example.com") });
+        for (var hops = 0; r.Location() is { } to && to != "/en/join" && hops < 3; hops++) r = await visitor.GetAsync(to);
+        r = await visitor.SubmitFormAsync("/en/join", new() { ["DisplayName"] = "Newcomer", ["PreferredLang"] = "en", ["SiteId"] = "", ["AcceptTerms"] = "true" });
+        Assert.Equal(Copy + "&handler=resume", r.Location());
+        r = await visitor.GetAsync(r.Location());
+        Assert.Equal("/en/account/playlists/edit/2", r.Location());
+        Assert.Contains("Your playlist is ready.", await Html(visitor, r.Location()!));
+        Assert.Equal("1161", await Fans.ScalarAsync("select string_agg(track_id::text, ',') from fans.playlist_track where playlist_id = 2"));
+        Assert.Equal("new", await Fans.ScalarAsync("select review from fans.playlist where playlist_id = 2"));
+        // Going back to that address doesn't save it twice.
+        Assert.Equal(Copy, (await visitor.GetAsync(Copy + "&handler=resume")).Location());
+        Assert.Equal(2L, await Fans.ScalarAsync("select count(*) from fans.playlist"));
+
+        // Signed in it saves at once; a private or unknown playlist can't be copied.
+        Assert.Equal("/en/account/playlists/edit/3", (await visitor.SubmitFormAsync(Copy, new() { ["title"] = "Two", ["tracks"] = "1160" })).Location());
+        await Save(owner, Edit, "Sunday Konpa", shared: false);
+        Assert.Equal(HttpStatusCode.NotFound, await Status(visitor, Copy));
+        Assert.Equal(HttpStatusCode.NotFound, await Status(visitor, "/en/playlists/copy?from=99"));
+        Assert.Equal("not_found", await Fans.ScalarAsync("select outcome from fans.fn_public_playlist_copy((select member_id from fans.member where email = 'new@example.com'), 1, 'x', array[1160], now())"));
     }
 }

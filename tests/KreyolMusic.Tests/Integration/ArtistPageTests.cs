@@ -33,6 +33,31 @@ public sealed class ArtistPageTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task The_music_page_links_to_the_pages_under_it()
+    {
+        var html = await _client.GetStringAsync("/en/music");
+        var links = html[html.IndexOf("<nav class=\"music-sections\"")..].Split("</nav>")[0];
+        foreach (var path in new[] { "artists", "playlists", "shows" })
+            Assert.Contains($"<a href=\"/en/{path}\">", links);
+    }
+
+    [DbTheory]
+    [InlineData("/en/artists", null)]
+    [InlineData("/1/en/artists", "/en/artists")]
+    [InlineData("/en/artists/5/dug-g", "/en/artists")]
+    [InlineData("/en/playlists", null)]
+    [InlineData("/en/shows", null)]
+    [InlineData("/1/en/shows", "/en/shows")]
+    public async Task Pages_in_the_music_menu_link_back_to_music(string path, string? parent)
+    {
+        var html = await _client.GetStringAsync(path);
+        var crumbs = html[html.IndexOf("<nav class=\"crumbs\"")..].Split("</nav>")[0];
+        Assert.Contains("<a href=\"/en/music\">Music</a>", crumbs);
+        if (parent is not null) Assert.Contains($"<a href=\"{parent}\">", crumbs);
+        Assert.Contains("<span aria-current=\"page\">", crumbs);
+    }
+
+    [DbFact]
     public async Task Directory_lists_only_public_artists()
     {
         var html = await Html("/en/artists");
@@ -117,7 +142,8 @@ public sealed class ArtistPageTests : IAsyncLifetime
         // Links: only real pages on the right platform.
         Assert.Contains("href=\"https://www.instagram.com/dugg\"", html);
         Assert.DoesNotContain(">Spotify<", html);
-        Assert.DoesNotContain(">YouTube<", html);
+        // The footer links to Kreyol Music's own YouTube, so look only at the artist's part of the page.
+        Assert.DoesNotContain(">YouTube<", html[..html.IndexOf("<footer class=\"site-footer\"", StringComparison.Ordinal)]);
         Assert.Contains(">Website<", html);
         // Discography: songs grouped by album (cover, year, label), newest album first.
         Assert.Contains("Discography <span class=\"count\">2 albums · 3 songs</span>", html);

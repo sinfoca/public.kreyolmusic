@@ -31,7 +31,7 @@
         <li class="admin-item" id="@i.Kind-@i.Id">
             <p class="meta">
                 <strong>@(i.Kind == "thread" ? "Thread" : "Comment")</strong>
-                @if (i.Kind == "comment") { <span>on @i.TargetType #@i.TargetId</span> }
+                @if (i.Kind == "comment") { <span>on @(i.TargetType == TargetType.News ? "article" : i.TargetType) #@i.TargetId</span> }
                 · @i.AuthorName &lt;@i.AuthorEmail&gt;
                 · <time datetime="@i.CreatedAt.ToString("O")">@i.CreatedAt.ToString("d MMM yyyy, HH:mm")</time>
                 · <a href="@Model.LinkFor(i)">View</a>

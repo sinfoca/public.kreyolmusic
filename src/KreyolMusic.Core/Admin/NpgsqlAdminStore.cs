@@ -209,7 +209,7 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         var draft = new AdminEventDraft(r.GetInt64(0), r.GetInt32(1), r.GetString(2), r.IsDBNull(3) ? null : r.GetInt32(3), r.GetString(4),
             Date(r, 5), Date(r, 6), Date(r, 7), Str(r, 8), Str(r, 9), Str(r, 10), Str(r, 11), Str(r, 12), Str(r, 13), Str(r, 14),
             r.IsDBNull(15) ? null : r.GetFieldValue<DateTimeOffset>(15), Str(r, 16), Str(r, 17), Str(r, 18), Str(r, 19), Str(r, 20),
-            Str(r, 21), r.GetFieldValue<string[]>(22));
+            Str(r, 21), r.GetFieldValue<string[]>(22), Date(r, 23));
         await r.CloseAsync();
         return draft with { Place = (await Content.EventPlaces.ReadAsync(db, [eventId], ct)).GetValueOrDefault(eventId) };
     }
@@ -230,7 +230,8 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         await using var cmd = Call(db, "fans.fn_public_admin_event_save",
             P("p_actor_id", actorId), P("p_event_id", NpgsqlDbType.Bigint, eventId), P("p_site_id", f.SiteId),
             P("p_kind", f.Kind), P("p_show_id", NpgsqlDbType.Integer, f.ShowId), P("p_date_start", NpgsqlDbType.Date, f.Start),
-            P("p_date_end", NpgsqlDbType.Date, f.End), P("p_hero_date", NpgsqlDbType.Date, f.HeroDate), P("p_lang", f.Lang),
+            P("p_date_end", NpgsqlDbType.Date, f.End), P("p_hero_date", NpgsqlDbType.Date, f.HeroDate),
+            P("p_hero_date_end", NpgsqlDbType.Date, f.HeroEnd), P("p_lang", f.Lang),
             P("p_title", NpgsqlDbType.Text, f.Title), P("p_summary", NpgsqlDbType.Text, f.Summary), P("p_body", NpgsqlDbType.Text, body),
             P("p_action_text", NpgsqlDbType.Text, f.ActionText), P("p_action_url", NpgsqlDbType.Text, f.ActionUrl),
             P("p_x_url", NpgsqlDbType.Text, f.XUrl), P("p_instagram_url", NpgsqlDbType.Text, f.InstagramUrl),
@@ -306,7 +307,7 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
         return new AdminArticleDraft(r.GetInt64(0), r.IsDBNull(1) ? 0 : r.GetInt32(1), r.IsDBNull(2) ? null : r.GetInt32(2),
             StateOf(Str(r, 3), Str(r, 4)), Str(r, 5), r.IsDBNull(6) ? null : r.GetFieldValue<DateOnly>(6), r.GetBoolean(7), Str(r, 8),
             r.IsDBNull(9) ? null : r.GetFieldValue<DateTimeOffset>(9), r.IsDBNull(10) ? null : r.GetFieldValue<DateTimeOffset>(10),
-            Str(r, 11), Str(r, 12), Str(r, 13), Str(r, 14), Str(r, 15), r.GetFieldValue<string[]>(16));
+            Str(r, 11), Str(r, 12), Str(r, 13), Str(r, 14), Str(r, 15), r.GetFieldValue<string[]>(16), Date(r, 17));
     }
 
     public async Task<(long? NewsId, AdminOutcome Outcome)> SaveArticleAsync(Guid actorId, long? newsId, ArticleForm form,
@@ -317,7 +318,8 @@ public sealed class NpgsqlAdminStore(NpgsqlDataSource db) : IAdminStore
             P("p_subcategory_id", NpgsqlDbType.Integer, form.SubcategoryId), P("p_lang", form.Lang),
             P("p_title", NpgsqlDbType.Text, form.Title), P("p_summary", NpgsqlDbType.Text, form.Summary), P("p_body", body),
             P("p_set_media", setMedia), P("p_media_path", NpgsqlDbType.Text, mediaPath),
-            P("p_hero_date", NpgsqlDbType.Date, form.HeroDate), P("p_breaking", form.IsBreaking), P("p_action", form.Action),
+            P("p_hero_date", NpgsqlDbType.Date, form.HeroDate),
+            P("p_hero_date_end", NpgsqlDbType.Date, form.HeroEnd), P("p_breaking", form.IsBreaking), P("p_action", form.Action),
             P("p_refresh_translations", form.RefreshTranslations), P("p_now", now));
         await using var r = await cmd.ExecuteReaderAsync(ct);
         if (!await r.ReadAsync(ct)) return (null, AdminOutcome.Invalid);

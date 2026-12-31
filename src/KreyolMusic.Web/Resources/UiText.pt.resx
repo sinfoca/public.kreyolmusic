@@ -134,7 +134,7 @@
     <comment>No preference</comment>
   </data>
   <data name="join.terms" xml:space="preserve">
-    <value>Aceito os Termos de Uso e os Acordos do Usuário.</value>
+    <value>Aceito os [Termos de uso] e os [Acordos de usuário].</value>
     <comment>I agree to the Terms of Use and the User Agreements.</comment>
   </data>
   <data name="join.termsRequired" xml:space="preserve">
@@ -378,7 +378,7 @@
     <comment>Events</comment>
   </data>
   <data name="nav.news" xml:space="preserve">
-    <value>Notícias</value>
+    <value>Artigos</value>
     <comment>News</comment>
   </data>
   <data name="nav.music" xml:space="preserve">
@@ -541,6 +541,9 @@
     <value>Colaboradores</value>
     <comment>Contributors</comment>
   </data>
+  <data name="nav.crumbs" xml:space="preserve">
+    <value>Onde você está</value>
+  </data>
   <data name="nav.menu" xml:space="preserve">
     <value>Menu</value>
     <comment>Menu</comment>
@@ -685,30 +688,6 @@
     <value>Música, arte, histórias e comunidade em toda a diáspora haitiana e crioula.</value>
     <comment>Music, art, stories and community across the Haitian and Creole diaspora.</comment>
   </data>
-  <data name="about.sections" xml:space="preserve">
-    <value>Nesta página</value>
-    <comment>On this page</comment>
-  </data>
-  <data name="about.mission" xml:space="preserve">
-    <value>Nossa missão</value>
-    <comment>Our mission</comment>
-  </data>
-  <data name="about.team" xml:space="preserve">
-    <value>Nossa equipe</value>
-    <comment>Our team</comment>
-  </data>
-  <data name="about.labels" xml:space="preserve">
-    <value>Nossos selos</value>
-    <comment>Our labels</comment>
-  </data>
-  <data name="about.archive" xml:space="preserve">
-    <value>Produções ao vivo</value>
-    <comment>Live productions</comment>
-  </data>
-  <data name="about.contact" xml:space="preserve">
-    <value>Contato</value>
-    <comment>Get in touch</comment>
-  </data>
   <data name="about.missionTitle" xml:space="preserve">
     <value>A principal plataforma da cultura crioula</value>
     <comment>The leading Creole culture platform</comment>
@@ -718,12 +697,104 @@
     <comment>KREYOLMUSIC.COM is the premier digital platform for the promotion of Haitian and Creole cultures. It connects the Haitian and Creole diaspora around the world through music, art, literature, history, stories, cuisine and its people. Our mission is to celebrate, preserve and amplify Creole culture through live radio shows, videos, cultural events and podcasts, creating an integrated space for discovery, exchange, expression and community engagement worldwide.</comment>
   </data>
   <data name="about.teamTitle" xml:space="preserve">
-    <value>Conheça nossa equipe</value>
-    <comment>Meet our team</comment>
+    <value>Nossa equipe</value>
+    <comment>Our Team</comment>
   </data>
   <data name="about.teamLead" xml:space="preserve">
-    <value>As pessoas que preservam, compartilham e amplificam nossa cultura.</value>
-    <comment>The people preserving, sharing and amplifying our culture.</comment>
+    <value>Na Kreyol Music, nossa equipe é unida por uma profunda paixão por celebrar e preservar nosso patrimônio cultural crioulo, amplificar as vozes de nossos artistas e conectar comunidades no mundo todo. Juntos, honramos nossas raízes e inspiramos as futuras gerações a levar adiante, com orgulho, nosso legado comum.</value>
+    <comment>At Kreyol Music, our team is united by a deep passion for celebrating and preserving our Creole cultural heritage, amplifying the voices of our artists, and connecting communities worldwide. Together, we honor our roots and inspire future generations to carry our shared legacy forward with pride.</comment>
+  </data>
+  <data name="about.team" xml:space="preserve">
+    <value>Nossa equipe</value>
+    <comment>Our Team</comment>
+  </data>
+  <data name="about.founder" xml:space="preserve">
+    <value>Nosso fundador</value>
+    <comment>Our founder</comment>
+  </data>
+  <data name="about.founderText1" xml:space="preserve">
+    <value>Jeff Wainwright tem mais de trinta anos na indústria da música: gravação e produção em estúdio, vídeo, edição musical, promoção de artistas e grupos e produção de shows.</value>
+    <comment>Jeff Wainwright has spent more than thirty years in the music industry: recording and studio production, video, publishing, promoting artists and groups, and producing live concerts.</comment>
+  </data>
+  <data name="about.founderText2" xml:space="preserve">
+    <value>Depois de se formar na Escola de Negócios da Florida International University, trabalhou para a Eastern Airlines e depois para a Baxter Export Corporation. Nesses anos, ajudou a desenvolver estações de rádio em Saint Thomas, Saint Croix, República Dominicana, Haiti e em todo o Caribe, e seu “record pool” levava a elas os últimos lançamentos americanos e internacionais.</value>
+    <comment>After graduating from the School of Business at Florida International University, he worked for Eastern Airlines and then for Baxter Export Corporation. During those years he helped develop radio stations in Saint Thomas, Saint Croix, the Dominican Republic, Haiti and across the Caribbean, and his record pool brought them the latest American and international releases.</comment>
+  </data>
+  <data name="about.founderText3" xml:space="preserve">
+    <value>Negociou o desenvolvimento de artistas com grandes selos franceses, americanos e japoneses, entre eles Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication e BMG.</value>
+    <comment>He negotiated the development of artists with major French, American and Japanese labels, including Sony Music Japan, Watanabe Publishing, Warner Brothers France, Sonodisc, Hibiscus Records, Section Zouk Records, Déclic Communication and BMG.</comment>
+  </data>
+  <data name="about.mLabel" xml:space="preserve">
+    <value>Funda a {0}</value>
+    <comment>Founds {0}</comment>
+  </data>
+  <data name="about.mMaracas" xml:space="preserve">
+    <value>Maracas d’Or em Paris, pelo álbum do Skandal</value>
+    <comment>Maracas d’Or in Paris, for the Skandal album</comment>
+  </data>
+  <data name="about.mProducer" xml:space="preserve">
+    <value>Haitian Music Award de melhor produtor de música haitiana</value>
+    <comment>Haitian Music Award for best Haitian music producer</comment>
+  </data>
+  <data name="about.mMayor" xml:space="preserve">
+    <value>Certificado de reconhecimento do Gabinete do Prefeito, condado de Miami-Dade</value>
+    <comment>Certificate of Appreciation from the Office of the Mayor, Miami-Dade County</comment>
+  </data>
+  <data name="about.factFirst" xml:space="preserve">
+    <value>Primeiro selo fundado</value>
+    <comment>First label founded</comment>
+  </data>
+  <data name="about.factLabels" xml:space="preserve">
+    <value>Selos musicais</value>
+    <comment>Record labels</comment>
+  </data>
+  <data name="about.factShows" xml:space="preserve">
+    <value>Produções ao vivo</value>
+    <comment>Live productions</comment>
+  </data>
+  <data name="about.factArtists" xml:space="preserve">
+    <value>Artistas produzidos e promovidos</value>
+    <comment>Artists produced and promoted</comment>
+  </data>
+  <data name="about.showsLead" xml:space="preserve">
+    <value>Shows, noites dançantes e festivais que levaram nossa música a um público maior e reuniram artistas de todos os países onde se fala crioulo. Abra um ano para ver seus espetáculos.</value>
+    <comment>Concerts, dance nights and festivals that brought our music to a wider audience and brought together artists from every country where Creole is spoken. Open a year to see its shows.</comment>
+  </data>
+  <data name="about.photosTitle" xml:space="preserve">
+    <value>Do arquivo de fotos</value>
+    <comment>From the photo archive</comment>
+  </data>
+  <data name="about.showOne" xml:space="preserve">
+    <value>1 espetáculo</value>
+    <comment>1 show</comment>
+  </data>
+  <data name="about.showMany" xml:space="preserve">
+    <value>{0} espetáculos</value>
+    <comment>{0} shows</comment>
+  </data>
+  <data name="about.kind.concert" xml:space="preserve">
+    <value>Show</value>
+    <comment>Concert</comment>
+  </data>
+  <data name="about.kind.dance" xml:space="preserve">
+    <value>Noite dançante</value>
+    <comment>Dance night</comment>
+  </data>
+  <data name="about.kind.festival" xml:space="preserve">
+    <value>Festival</value>
+    <comment>Festival</comment>
+  </data>
+  <data name="about.kind.gala" xml:space="preserve">
+    <value>Gala</value>
+    <comment>Gala</comment>
+  </data>
+  <data name="about.kind.tv" xml:space="preserve">
+    <value>Programa de TV</value>
+    <comment>TV show</comment>
+  </data>
+  <data name="about.kind.tour" xml:space="preserve">
+    <value>Turnê</value>
+    <comment>Tour</comment>
   </data>
   <data name="about.labelsTitle" xml:space="preserve">
     <value>Construindo o som</value>
@@ -749,17 +820,9 @@
     <value>Onde a música ganhou vida</value>
     <comment>Where the music came alive</comment>
   </data>
-  <data name="about.archiveLead" xml:space="preserve">
-    <value>Ao longo dos anos, produzimos muitos espetáculos — noites musicais, shows e festivais — para levar nossa música a um público maior e reunir artistas de todos os países onde se fala crioulo. Aqui estão alguns momentos do arquivo.</value>
-    <comment>Over the years we have produced many shows — musical evenings, concerts and festivals — to bring our music to a wider audience and to bring together artists from every country where Creole is spoken. Here are some moments from the archive.</comment>
-  </data>
   <data name="about.archiveAll" xml:space="preserve">
     <value>Ver todas as {0} fotos</value>
     <comment>Show all {0} photos</comment>
-  </data>
-  <data name="about.stayConnected" xml:space="preserve">
-    <value>Fique conectado</value>
-    <comment>Stay connected</comment>
   </data>
   <data name="about.contactTitle" xml:space="preserve">
     <value>Vamos manter a cultura em movimento</value>
@@ -821,14 +884,6 @@
     <value>Apresentado por {0}</value>
     <comment>Hosted by {0}</comment>
   </data>
-  <data name="radio.apps" xml:space="preserve">
-    <value>Ouça no seu celular</value>
-    <comment>Listen on your phone</comment>
-  </data>
-  <data name="radio.appsLead" xml:space="preserve">
-    <value>Baixe o app Kreyol Music Radio para iPhone e Android.</value>
-    <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
-  </data>
   <data name="search.title" xml:space="preserve">
     <value>Buscar</value>
     <comment>Search</comment>
@@ -872,6 +927,15 @@
   <data name="artists.types" xml:space="preserve">
     <value>Tipos de artista</value>
     <comment>Artist types</comment>
+  </data>
+  <data name="artists.ideas" xml:space="preserve">
+    <value>Artistas para descobrir</value>
+  </data>
+  <data name="artists.otherIdeas" xml:space="preserve">
+    <value>Ver outros artistas</value>
+  </data>
+  <data name="artists.ideasHint" xml:space="preserve">
+    <value>Ainda não conhece nenhum nome? Toque em uma capa para ouvir o artista.</value>
   </data>
   <data name="artists.search" xml:space="preserve">
     <value>Buscar artistas</value>
@@ -930,7 +994,7 @@
     <comment>{0}, an artist from {1} on Kreyol Music.</comment>
   </data>
   <data name="news.title" xml:space="preserve">
-    <value>Notícias</value>
+    <value>Artigos</value>
     <comment>News</comment>
   </data>
   <data name="news.lead" xml:space="preserve">
@@ -942,7 +1006,7 @@
     <comment>All</comment>
   </data>
   <data name="news.allNews" xml:space="preserve">
-    <value>Todas as notícias</value>
+    <value>Todos os artigos</value>
     <comment>All news</comment>
   </data>
   <data name="news.categories" xml:space="preserve">
@@ -988,6 +1052,12 @@
   <data name="footer.tagline" xml:space="preserve">
     <value>A cultura crioula em movimento.</value>
     <comment>Creole culture in motion.</comment>
+  </data>
+  <data name="footer.explore" xml:space="preserve">
+    <value>Explorar</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>Fale conosco</value>
   </data>
   <data name="home.featured" xml:space="preserve">
     <value>História em destaque</value>
@@ -1254,20 +1324,16 @@
     <comment>We couldn't send your code right now. Please try again in a few minutes.</comment>
   </data>
   <data name="home.slide" xml:space="preserve">
-    <value>Matéria {0} de {1}</value>
-    <comment>Story {0} of {1}</comment>
+    <value>{0} de {1}</value>
+    <comment>{0} of {1}</comment>
   </data>
   <data name="home.prev" xml:space="preserve">
-    <value>Matéria anterior</value>
-    <comment>Previous story</comment>
+    <value>Anterior</value>
+    <comment>Previous</comment>
   </data>
   <data name="home.next" xml:space="preserve">
-    <value>Próxima matéria</value>
-    <comment>Next story</comment>
-  </data>
-  <data name="home.cards" xml:space="preserve">
-    <value>Atalhos Kreyol Music</value>
-    <comment>Kreyol Music shortcuts</comment>
+    <value>Próximo</value>
+    <comment>Next</comment>
   </data>
   <data name="home.store" xml:space="preserve">
     <value>Visite a loja</value>
@@ -1390,11 +1456,11 @@
     <comment>Finish your fan profile to follow artists.</comment>
   </data>
   <data name="artists.inTheNews" xml:space="preserve">
-    <value>Nas notícias</value>
+    <value>Artigos</value>
     <comment>In the news</comment>
   </data>
   <data name="artists.moreNews" xml:space="preserve">
-    <value>Mais notícias</value>
+    <value>Mais artigos</value>
     <comment>More news</comment>
   </data>
   <data name="account.following" xml:space="preserve">
@@ -1935,26 +2001,11 @@
   <data name="events.addYours" xml:space="preserve">
     <value>Tem um evento em breve? Adicione-o</value>
   </data>
-  <data name="home.atAGlance" xml:space="preserve">
-    <value>Kreyol Music num relance</value>
-  </data>
   <data name="home.jump" xml:space="preserve">
     <value>Nesta página</value>
   </data>
   <data name="home.cultures" xml:space="preserve">
     <value>Explore as culturas</value>
-  </data>
-  <data name="home.community" xml:space="preserve">
-    <value>Da comunidade</value>
-  </data>
-  <data name="home.involved" xml:space="preserve">
-    <value>Faça parte do Kreyol Music</value>
-  </data>
-  <data name="home.involved.follow" xml:space="preserve">
-    <value>Siga os seus artistas</value>
-  </data>
-  <data name="home.involved.followText" xml:space="preserve">
-    <value>Receba as notícias e lançamentos primeiro.</value>
   </data>
   <data name="home.involved.event" xml:space="preserve">
     <value>Adicione o seu evento</value>
@@ -1979,6 +2030,15 @@
   </data>
   <data name="music.searchLabel" xml:space="preserve">
     <value>Pesquisar músicas e álbuns de {0}</value>
+  </data>
+  <data name="music.newHere" xml:space="preserve">
+    <value>É novo por aqui? Toque em uma capa para ouvir a música.</value>
+  </data>
+  <data name="music.seeAll" xml:space="preserve">
+    <value>Ver todos os resultados para “{0}”</value>
+  </data>
+  <data name="music.suggestions" xml:space="preserve">
+    <value>Sugestões</value>
   </data>
   <data name="music.searchButton" xml:space="preserve">
     <value>Pesquisar</value>
@@ -2332,7 +2392,7 @@
     <value>Esta playlist ainda não tem músicas.</value>
   </data>
   <data name="playlists.noSongsYet" xml:space="preserve">
-    <value>Ainda não há músicas. Busque abaixo para adicionar a primeira.</value>
+    <value>Ainda não há músicas. Escolha uma abaixo para começar.</value>
   </data>
   <data name="playlists.addSongs" xml:space="preserve">
     <value>Adicionar músicas</value>
@@ -2648,6 +2708,459 @@
   </data>
   <data name="account.newNone" xml:space="preserve">
     <value>Nada de novo nos últimos 30 dias.</value>
+  </data>
+  <data name="playlists.invite" xml:space="preserve">
+    <value>Crie a sua própria playlist</value>
+  </data>
+  <data name="playlists.startFrom" xml:space="preserve">
+    <value>Começar com esta playlist</value>
+  </data>
+  <data name="playlists.pickSongs" xml:space="preserve">
+    <value>Fique com as músicas de que gosta e desmarque as outras. Depois pode adicionar mais e mudar a ordem.</value>
+  </data>
+  <data name="playlists.pickOne" xml:space="preserve">
+    <value>Escolha pelo menos uma música.</value>
+  </data>
+  <data name="playlists.freeToSave" xml:space="preserve">
+    <value>É grátis. Você entra na conta ao salvar, e guardamos as suas escolhas.</value>
+  </data>
+  <data name="playlists.saveMine" xml:space="preserve">
+    <value>Salvar a minha playlist</value>
+  </data>
+  <data name="playlists.ready" xml:space="preserve">
+    <value>A sua playlist está pronta. Adicione mais músicas ou compartilhe com os amigos.</value>
+  </data>
+  <data name="playlists.searchHint" xml:space="preserve">
+    <value>Bastam algumas letras, e não precisa escrever exatamente igual.</value>
+  </data>
+  <data name="playlists.ideas" xml:space="preserve">
+    <value>Músicas para experimentar</value>
+  </data>
+  <data name="playlists.otherIdeas" xml:space="preserve">
+    <value>Mostrar outras músicas</value>
+  </data>
+  <data name="playlists.byArtist" xml:space="preserve">
+    <value>Escolha um artista</value>
+  </data>
+  <data name="playlists.allArtists" xml:space="preserve">
+    <value>Todos os {0} artistas</value>
+  </data>
+  <data name="playlists.allIdeas" xml:space="preserve">
+    <value>Voltar às ideias de músicas</value>
+  </data>
+  <data name="playlists.closest" xml:space="preserve">
+    <value>Nada se escreve exatamente como “{0}”. Estes são os mais parecidos:</value>
+  </data>
+  <data name="contests.title" xml:space="preserve">
+    <value>Concursos</value>
+  </data>
+  <data name="contests.lead" xml:space="preserve">
+    <value>Participe de graça e ganhe prêmios da Kreyol Music e de seus parceiros.</value>
+  </data>
+  <data name="contests.empty" xml:space="preserve">
+    <value>Nenhum concurso está aberto no momento. Volte em breve.</value>
+  </data>
+  <data name="contests.kicker" xml:space="preserve">
+    <value>Concurso · participação gratuita</value>
+  </data>
+  <data name="contests.moment" xml:space="preserve">
+    <value>{0}, {1} (horário de Montreal)</value>
+  </data>
+  <data name="contests.closes" xml:space="preserve">
+    <value>Termina em {0}</value>
+  </data>
+  <data name="contests.opens" xml:space="preserve">
+    <value>Começa em {0}</value>
+  </data>
+  <data name="contests.closed" xml:space="preserve">
+    <value>Terminou em {0}</value>
+  </data>
+  <data name="contests.cancelled" xml:space="preserve">
+    <value>Este concurso foi cancelado.</value>
+  </data>
+  <data name="contests.entries" xml:space="preserve">
+    <value>Fãs participando: {0}</value>
+  </data>
+  <data name="contests.prizes" xml:space="preserve">
+    <value>Prêmios</value>
+  </data>
+  <data name="contests.value" xml:space="preserve">
+    <value>Valor aproximado: {0}</value>
+  </data>
+  <data name="contests.valueEach" xml:space="preserve">
+    <value>Valor aproximado: {0} cada</value>
+  </data>
+  <data name="contests.offeredBy" xml:space="preserve">
+    <value>Oferecido por</value>
+  </data>
+  <data name="contests.enterTitle" xml:space="preserve">
+    <value>Participar do concurso</value>
+  </data>
+  <data name="contests.country" xml:space="preserve">
+    <value>País onde você mora</value>
+  </data>
+  <data name="contests.choose" xml:space="preserve">
+    <value>Escolher</value>
+  </data>
+  <data name="contests.adult" xml:space="preserve">
+    <value>Sou maior de idade no lugar onde moro.</value>
+  </data>
+  <data name="contests.accept" xml:space="preserve">
+    <value>Aceito o regulamento do concurso. Este concurso não é organizado pelo Facebook, Instagram, X ou YouTube nem associado a eles, e eu os isento de qualquer responsabilidade.</value>
+  </data>
+  <data name="contests.enter" xml:space="preserve">
+    <value>Participar de graça</value>
+  </data>
+  <data name="contests.signIn" xml:space="preserve">
+    <value>Entre para participar</value>
+  </data>
+  <data name="contests.small" xml:space="preserve">
+    <value>Uma participação por pessoa. Não é preciso comprar nada. Você pode compartilhar, mas isso nunca aumenta suas chances.</value>
+  </data>
+  <data name="contests.entered" xml:space="preserve">
+    <value>Você está participando. Boa sorte!</value>
+  </data>
+  <data name="contests.enteredHow" xml:space="preserve">
+    <value>Se você for sorteado, escreveremos para o e-mail da sua conta.</value>
+  </data>
+  <data name="contests.how" xml:space="preserve">
+    <value>Como os ganhadores são escolhidos</value>
+  </data>
+  <data name="contests.howText" xml:space="preserve">
+    <value>O site sorteia os ganhadores ao acaso depois do fim do concurso. Suas chances dependem do número de participações. Para receber um prêmio, é preciso responder corretamente, sem ajuda, a uma pergunta de matemática.</value>
+  </data>
+  <data name="contests.openTo" xml:space="preserve">
+    <value>Para adultos que moram em: {0}.</value>
+  </data>
+  <data name="contests.rules" xml:space="preserve">
+    <value>Regulamento do concurso</value>
+  </data>
+  <data name="contests.readRules" xml:space="preserve">
+    <value>Ler o regulamento completo</value>
+  </data>
+  <data name="contests.rulesLang" xml:space="preserve">
+    <value>O regulamento está escrito em inglês e francês.</value>
+  </data>
+  <data name="contests.winners" xml:space="preserve">
+    <value>Ganhadores</value>
+  </data>
+  <data name="contests.winnersSoon" xml:space="preserve">
+    <value>Os ganhadores são sorteados após o fim do concurso e avisados por e-mail. Os nomes de quem aceitar aparecem aqui.</value>
+  </data>
+  <data name="contests.errClosed" xml:space="preserve">
+    <value>Você não pode participar deste concurso agora.</value>
+  </data>
+  <data name="contests.errChecks" xml:space="preserve">
+    <value>Escolha seu país e marque as duas caixas para participar.</value>
+  </data>
+  <data name="contests.errTeam" xml:space="preserve">
+    <value>Os moderadores e a equipe da Kreyol Music não podem participar dos concursos.</value>
+  </data>
+  <data name="contests.openPrize" xml:space="preserve">
+    <value>Você foi sorteado! Ver meu prêmio</value>
+  </data>
+  <data name="contests.prize.mine" xml:space="preserve">
+    <value>Meus prêmios</value>
+  </data>
+  <data name="contests.prize.drawn" xml:space="preserve">
+    <value>Você foi sorteado!</value>
+  </data>
+  <data name="contests.prize.before" xml:space="preserve">
+    <value>Responda antes de {0}.</value>
+  </data>
+  <data name="contests.prize.question" xml:space="preserve">
+    <value>Responda sem ajuda</value>
+  </data>
+  <data name="contests.prize.once" xml:space="preserve">
+    <value>Você tem uma única tentativa. Uma resposta errada faz perder o prêmio.</value>
+  </data>
+  <data name="contests.prize.answer" xml:space="preserve">
+    <value>Sua resposta</value>
+  </data>
+  <data name="contests.prize.where" xml:space="preserve">
+    <value>Para onde devemos enviar?</value>
+  </data>
+  <data name="contests.prize.size" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="contests.prize.fullName" xml:space="preserve">
+    <value>Nome completo</value>
+  </data>
+  <data name="contests.prize.address" xml:space="preserve">
+    <value>Endereço, com código postal e país</value>
+  </data>
+  <data name="contests.prize.use" xml:space="preserve">
+    <value>Usado somente para enviar este prêmio e depois apagado.</value>
+  </data>
+  <data name="contests.prize.usePartner" xml:space="preserve">
+    <value>{0} envia este prêmio, então passamos seu nome, endereço e tamanho somente para isso. Depois apagamos seu endereço deste site.</value>
+  </data>
+  <data name="contests.prize.show" xml:space="preserve">
+    <value>Podem mostrar meu nome ({0}) e minha cidade no site como ganhador (opcional).</value>
+  </data>
+  <data name="contests.prize.claim" xml:space="preserve">
+    <value>Resgatar meu prêmio</value>
+  </data>
+  <data name="contests.prize.claimedShip" xml:space="preserve">
+    <value>Resposta certa! O prêmio é seu. Vamos enviá-lo para o endereço informado.</value>
+  </data>
+  <data name="contests.prize.claimedOther" xml:space="preserve">
+    <value>Resposta certa! O prêmio é seu. Vamos escrever por e-mail para dizer como recebê-lo.</value>
+  </data>
+  <data name="contests.prize.sent" xml:space="preserve">
+    <value>Seu prêmio foi enviado. Aproveite!</value>
+  </data>
+  <data name="contests.prize.lost" xml:space="preserve">
+    <value>A resposta não estava certa, então este prêmio vai para outra pessoa. Obrigado por participar.</value>
+  </data>
+  <data name="contests.prize.late" xml:space="preserve">
+    <value>O prazo para responder terminou, então este prêmio vai para outra pessoa.</value>
+  </data>
+  <data name="contests.prize.invalid" xml:space="preserve">
+    <value>Preencha todos os campos e tente de novo. Sua tentativa não foi usada.</value>
+  </data>
+  <data name="contests.mail.subject" xml:space="preserve">
+    <value>Você foi sorteado: {0}</value>
+  </data>
+  <data name="contests.mail.intro" xml:space="preserve">
+    <value>Seu nome foi sorteado em nosso concurso “{0}”.</value>
+  </data>
+  <data name="contests.mail.steps" xml:space="preserve">
+    <value>Para receber seu prêmio, entre na sua conta e responda a uma pergunta de matemática antes de {0}. Depois disso, o prêmio vai para outra pessoa.</value>
+  </data>
+  <data name="contests.mail.open" xml:space="preserve">
+    <value>Ver meu prêmio</value>
+  </data>
+  <data name="contests.mail.safe" xml:space="preserve">
+    <value>Nunca pedimos dinheiro, senha ou número de cartão para entregar um prêmio.</value>
+  </data>
+  <data name="account.overview" xml:space="preserve">
+    <value>Visão geral</value>
+  </data>
+  <data name="account.start" xml:space="preserve">
+    <value>Deixe esta página com a sua cara</value>
+  </data>
+  <data name="account.startText" xml:space="preserve">
+    <value>Siga os artistas e as culturas de que você gosta. As novas músicas, matérias e eventos deles aparecerão aqui.</value>
+  </data>
+  <data name="account.artistIdeas" xml:space="preserve">
+    <value>Artistas para descobrir</value>
+  </data>
+  <data name="account.newSite" xml:space="preserve">
+    <value>Novidades no Kreyol Music</value>
+  </data>
+  <data name="account.newMeanwhile" xml:space="preserve">
+    <value>Veja as novidades do site.</value>
+  </data>
+  <data name="account.details" xml:space="preserve">
+    <value>Seus dados</value>
+  </data>
+  <data name="account.cultureIdeas" xml:space="preserve">
+    <value>Culturas para descobrir</value>
+  </data>
+  <data name="home.pause" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="home.play" xml:space="preserve">
+    <value>Reproduzir</value>
+  </data>
+  <data name="home.hero" xml:space="preserve">
+    <value>Hoje no Kreyol Music</value>
+  </data>
+  <data name="hero.OnThisDay" xml:space="preserve">
+    <value>Neste dia</value>
+  </data>
+  <data name="hero.Today" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="hero.ComingUp" xml:space="preserve">
+    <value>Em breve</value>
+  </data>
+  <data name="hero.Pick" xml:space="preserve">
+    <value>Escolha do dia</value>
+  </data>
+  <data name="hero.Album" xml:space="preserve">
+    <value>Álbum em destaque</value>
+  </data>
+  <data name="hero.Contest" xml:space="preserve">
+    <value>Concurso</value>
+  </data>
+  <data name="hero.seeEvent" xml:space="preserve">
+    <value>Ver o evento</value>
+  </data>
+  <data name="hero.listen" xml:space="preserve">
+    <value>Ouvir o álbum</value>
+  </data>
+  <data name="home.today" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
+  <data name="home.songDay" xml:space="preserve">
+    <value>A música do dia</value>
+  </data>
+  <data name="home.forYou" xml:space="preserve">
+    <value>Para você</value>
+  </data>
+  <data name="home.thisWeek" xml:space="preserve">
+    <value>Esta semana</value>
+  </data>
+  <data name="home.listen" xml:space="preserve">
+    <value>Ouça</value>
+  </data>
+  <data name="home.services" xml:space="preserve">
+    <value>Serviços</value>
+  </data>
+  <data name="home.explore" xml:space="preserve">
+    <value>Explore</value>
+  </data>
+  <data name="hero.Story" xml:space="preserve">
+    <value>Uma história para descobrir</value>
+  </data>
+  <data name="home.albums" xml:space="preserve">
+    <value>Álbuns</value>
+  </data>
+  <data name="legal.updated" xml:space="preserve">
+    <value>Última atualização: 1 de janeiro de 2026</value>
+  </data>
+  <data name="legal.terms.title" xml:space="preserve">
+    <value>Termos de uso</value>
+  </data>
+  <data name="legal.terms.1.title" xml:space="preserve">
+    <value>Aceitação dos termos</value>
+  </data>
+  <data name="legal.terms.1.text" xml:space="preserve">
+    <value>Ao acessar ou usar o site e os serviços de Kreyol Music, você concorda em ficar vinculado a estes Termos de Uso. Se não concordar com qualquer parte destes termos, por favor, não use o serviço.</value>
+  </data>
+  <data name="legal.terms.2.title" xml:space="preserve">
+    <value>Uso do serviço</value>
+  </data>
+  <data name="legal.terms.2.text" xml:space="preserve">
+    <value>Você pode usar o serviço para fins pessoais e não comerciais, de acordo com estes termos. Você concorda em não fazer uso indevido do serviço, não tentar obter acesso não autorizado e não interferir em seu funcionamento.</value>
+  </data>
+  <data name="legal.terms.3.title" xml:space="preserve">
+    <value>Contas e cadastro</value>
+  </data>
+  <data name="legal.terms.3.text" xml:space="preserve">
+    <value>Alguns recursos exigem uma conta. Você é responsável por manter suas credenciais de login confidenciais e por todas as atividades realizadas em sua conta.</value>
+  </data>
+  <data name="legal.terms.4.title" xml:space="preserve">
+    <value>Conteúdo e propriedade intelectual</value>
+  </data>
+  <data name="legal.terms.4.text" xml:space="preserve">
+    <value>Todo o conteúdo publicado em Kreyol Music, incluindo artigos, imagens, áudio e vídeo, permanece propriedade de seus respectivos donos. Você não pode reproduzir ou redistribuir conteúdo sem permissão.</value>
+  </data>
+  <data name="legal.terms.5.title" xml:space="preserve">
+    <value>Limitação de responsabilidade</value>
+  </data>
+  <data name="legal.terms.5.text" xml:space="preserve">
+    <value>Kreyol Music fornece o serviço na forma como está disponível. Na máxima extensão permitida por lei, não nos responsabilizamos por quaisquer danos indiretos ou consequentes decorrentes do uso do serviço.</value>
+  </data>
+  <data name="legal.terms.6.title" xml:space="preserve">
+    <value>Alterações nestes termos</value>
+  </data>
+  <data name="legal.terms.6.text" xml:space="preserve">
+    <value>Podemos atualizar estes termos periodicamente. O uso continuado do serviço após a publicação das alterações constitui aceitação dos termos revisados.</value>
+  </data>
+  <data name="legal.terms.7.title" xml:space="preserve">
+    <value>Contato</value>
+  </data>
+  <data name="legal.terms.7.text" xml:space="preserve">
+    <value>Dúvidas sobre estes termos podem ser enviadas à equipe de Kreyol Music por meio das opções de contato disponíveis no site.</value>
+  </data>
+  <data name="legal.agreements.title" xml:space="preserve">
+    <value>Acordos de usuário</value>
+  </data>
+  <data name="legal.agreements.1.title" xml:space="preserve">
+    <value>Alcance deste acordo</value>
+  </data>
+  <data name="legal.agreements.1.text" xml:space="preserve">
+    <value>Este acordo rege a sua participação na comunidade Kreyol Music, incluindo contas de membro e contribuições de contribuidores.</value>
+  </data>
+  <data name="legal.agreements.2.title" xml:space="preserve">
+    <value>Conduta dos membros</value>
+  </data>
+  <data name="legal.agreements.2.text" xml:space="preserve">
+    <value>Os membros concordam em interagir com respeito, abster-se de comportamentos abusivos e seguir as diretrizes da comunidade em todos os espaços públicos.</value>
+  </data>
+  <data name="legal.agreements.3.title" xml:space="preserve">
+    <value>Conteúdo dos contribuidores</value>
+  </data>
+  <data name="legal.agreements.3.text" xml:space="preserve">
+    <value>Os contribuidores mantêm a propriedade de seu trabalho e concedem a Kreyol Music uma licença para publicar, promover e arquivar suas contribuições na plataforma.</value>
+  </data>
+  <data name="legal.agreements.4.title" xml:space="preserve">
+    <value>Privacidade e comunicações</value>
+  </data>
+  <data name="legal.agreements.4.text" xml:space="preserve">
+    <value>Processamos dados pessoais conforme descrito em nossas políticas e podemos enviar comunicações de serviço relacionadas à sua conta e ao seu conteúdo.</value>
+  </data>
+  <data name="legal.agreements.5.title" xml:space="preserve">
+    <value>Encerramento</value>
+  </data>
+  <data name="legal.agreements.5.text" xml:space="preserve">
+    <value>Você pode encerrar sua conta a qualquer momento. Kreyol Music pode suspender ou encerrar contas que violem estes acordos.</value>
+  </data>
+  <data name="legal.agreements.6.title" xml:space="preserve">
+    <value>Contato</value>
+  </data>
+  <data name="legal.agreements.6.text" xml:space="preserve">
+    <value>Para dúvidas sobre este acordo, entre em contato com a equipe de Kreyol Music por meio das opções de contato disponíveis no site.</value>
+  </data>
+  <data name="bridge.title" xml:space="preserve">
+    <value>Kreyol Music, com você em todo lugar</value>
+  </data>
+  <data name="bridge.app.title" xml:space="preserve">
+    <value>Leve a rádio com você</value>
+  </data>
+  <data name="bridge.app.text" xml:space="preserve">
+    <value>Konpa, zouk e rasin, ao vivo dia e noite no seu celular. O app é grátis.</value>
+  </data>
+  <data name="bridge.app.get" xml:space="preserve">
+    <value>Baixar o app grátis</value>
+  </data>
+  <data name="bridge.app.scan" xml:space="preserve">
+    <value>Escaneie com o celular</value>
+  </data>
+  <data name="bridge.app.qr" xml:space="preserve">
+    <value>Código para escanear com o celular e baixar o app</value>
+  </data>
+  <data name="bridge.radio.title" xml:space="preserve">
+    <value>Leve com você</value>
+  </data>
+  <data name="bridge.radio.text" xml:space="preserve">
+    <value>Continue ouvindo no celular depois de fechar esta página. O app é grátis.</value>
+  </data>
+  <data name="bridge.youtube" xml:space="preserve">
+    <value>Músicas, álbuns e vídeos</value>
+  </data>
+  <data name="bridge.instagram" xml:space="preserve">
+    <value>Momentos e concursos</value>
+  </data>
+  <data name="bridge.facebook" xml:space="preserve">
+    <value>Eventos e conversas</value>
+  </data>
+  <data name="bridge.watch" xml:space="preserve">
+    <value>Assistir</value>
+  </data>
+  <data name="bridge.follow" xml:space="preserve">
+    <value>Seguir</value>
+  </data>
+  <data name="bridge.artist.title" xml:space="preserve">
+    <value>Ouça mais no YouTube</value>
+  </data>
+  <data name="bridge.artist.text" xml:space="preserve">
+    <value>Músicas, álbuns e vídeos no canal Kreyol Music</value>
+  </data>
+  <data name="bridge.contest.title" xml:space="preserve">
+    <value>Veja quem ganha</value>
+  </data>
+  <data name="bridge.contest.text" xml:space="preserve">
+    <value>Siga-nos no Instagram para ver os ganhadores e os novos concursos</value>
+  </data>
+  <data name="bridge.contest.note" xml:space="preserve">
+    <value>Seguir é opcional e não muda suas chances.</value>
+  </data>
+  <data name="bridge.links.site" xml:space="preserve">
+    <value>Visitar o site completo</value>
   </data>
   <data name="credits.title" xml:space="preserve">
     <value>Créditos</value>

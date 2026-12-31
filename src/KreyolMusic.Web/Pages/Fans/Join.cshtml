@@ -4,6 +4,9 @@
 @{
     var lang = Model.Lang;
 }
+@* Someone who is still joining has no account pages to go to yet. *@
+<div class="@(Model.TermsAccepted ? "account-page" : null)">
+@if (Model.TermsAccepted) { <partial name="_AccountNav" model="new AccountNav(lang, AccountMenu.Profile)" /> }
 <section class="auth">
     <h1 class="page-title">@Model.T(Model.TermsAccepted ? "account.edit" : "join.title")</h1>
     @if (Model.Error is not null)
@@ -129,7 +132,9 @@
         {
             <label class="check">
                 <input type="checkbox" name="AcceptTerms" value="true" required />
-                <span>@Model.T("join.terms")</span>
+                @* "[Terms of use] and [User agreements]": the brackets are the two links, in that order. A new tab keeps the form. *@
+                @{ var terms = Model.T("join.terms").Split('[', ']'); }
+                <span>@terms[0]<a href="@SiteUrls.TermsOfUse(lang)" target="_blank">@terms[1]</a>@terms[2]<a href="@SiteUrls.UserAgreements(lang)" target="_blank">@terms[3]</a>@terms[4]</span>
             </label>
             @if (Model.WeeklyAsk is { } ask)
             {
@@ -142,6 +147,7 @@
         <button type="submit">@Model.T("join.submit")</button>
     </form>
 </section>
+</div>
 @section Scripts {
     <script src="~/js/profile-form.js" asp-append-version="true" defer></script>
     <script src="~/js/city-pick.js" asp-append-version="true" defer></script>

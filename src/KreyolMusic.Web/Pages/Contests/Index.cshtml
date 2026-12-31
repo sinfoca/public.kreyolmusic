@@ -1,0 +1,21 @@
+@page "/{lang:lang}/contests"
+@model KreyolMusic.Web.Pages.Contests.IndexModel
+@using KreyolMusic.Core.Fans
+<h1 class="page-title">@Model.T("contests.title")</h1>
+<p class="lead">@Model.T("contests.lead")</p>
+@if (Model.Items.All(c => c.Phase(Model.Now) == ContestPhase.Closed)) { <p class="empty">@Model.T("contests.empty")</p> }
+<ul class="contest-list">
+    @foreach (var c in Model.Items)
+    {
+        var phase = c.Phase(Model.Now);
+        <li class="@(phase == ContestPhase.Closed ? "closed" : null)">
+            <a href="@SiteUrls.Contest(Model.Lang, c.ContestId, c.Slug(Model.Lang))">
+                @if (c.ImageId is { } img) { <img src="@SiteUrls.ContestImage(img)" alt="" width="640" height="360" loading="lazy" /> }
+                <strong lang="@ContestLang.For(Model.Lang)">@c.Title(Model.Lang)</strong>
+                <span>@Model.T(phase switch { ContestPhase.Closed => "contests.closed", ContestPhase.Upcoming => "contests.opens", _ => "contests.closes" },
+                    ContestText.Day(phase == ContestPhase.Upcoming ? c.OpensAt : c.ClosesAt, Model.Lang))</span>
+                @if (c.Partners.Count > 0) { <span>@Model.T("contests.offeredBy") @string.Join(", ", c.Partners.Select(p => p.PartnerName))</span> }
+            </a>
+        </li>
+    }
+</ul>
