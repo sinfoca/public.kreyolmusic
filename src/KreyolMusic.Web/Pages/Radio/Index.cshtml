@@ -13,6 +13,7 @@
         <h1 class="page-title">@Model.T("radio.title")</h1>
         <p class="lead">@Model.T("radio.lead")</p>
         <partial name="_RadioPlayer" model="(Model.Radio, lang, true)" />
+        <partial name="_AppInvite" model="(lang, true)" />
     </div>
 
     @if (Model.Shows.Count > 0)
@@ -39,18 +40,6 @@
                     </li>
                 }
             </ul>
-        </section>
-    }
-
-    @if (Model.Radio.AppleAppUrl is not null || Model.Radio.GooglePlayUrl is not null)
-    {
-        <section aria-labelledby="radio-apps" class="radio-apps">
-            <h2 id="radio-apps">@Model.T("radio.apps")</h2>
-            <p>@Model.T("radio.appsLead")</p>
-            <p class="app-links">
-                @if (Model.Radio.AppleAppUrl is not null) { <a class="button secondary" href="@Model.Radio.AppleAppUrl" rel="noopener" target="_blank">App Store</a> }
-                @if (Model.Radio.GooglePlayUrl is not null) { <a class="button secondary" href="@Model.Radio.GooglePlayUrl" rel="noopener" target="_blank">Google Play</a> }
-            </p>
         </section>
     }
 </section>

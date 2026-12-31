@@ -35,6 +35,14 @@
             <p>@Model.T("contests.enteredHow")</p>
             @if (Model.WeeklyAsk is not null) { <partial name="_EmailAsk" model="Model.WeeklyAsk" /> }
         </section>
+        @* One invitation at a time: the weekly email first. *@
+        @if (Model.WeeklyAsk is null)
+        {
+            <div class="contest-follow">
+                <partial name="_SocialInvite" model='("Instagram", Model.T("bridge.contest.title"), Model.T("bridge.contest.text"), Model.T("bridge.follow"))' />
+                <p class="hint">@Model.T("bridge.contest.note")</p>
+            </div>
+        }
     }
     else if (Model.Phase == ContestPhase.Open)
     {

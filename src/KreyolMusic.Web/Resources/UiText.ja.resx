@@ -884,14 +884,6 @@
     <value>ホスト：{0}</value>
     <comment>Hosted by {0}</comment>
   </data>
-  <data name="radio.apps" xml:space="preserve">
-    <value>スマートフォンで聴く</value>
-    <comment>Listen on your phone</comment>
-  </data>
-  <data name="radio.appsLead" xml:space="preserve">
-    <value>iPhone と Android 向けの Kreyol Music Radio アプリをダウンロード。</value>
-    <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
-  </data>
   <data name="search.title" xml:space="preserve">
     <value>検索</value>
     <comment>Search</comment>
@@ -3112,5 +3104,62 @@
   </data>
   <data name="legal.agreements.6.text" xml:space="preserve">
     <value>本契約に関するご質問は、サイト上の連絡手段を通じて Kreyol Music チームへお問い合わせください。</value>
+  </data>
+  <data name="bridge.title" xml:space="preserve">
+    <value>Kreyol Music をどこでも</value>
+  </data>
+  <data name="bridge.app.title" xml:space="preserve">
+    <value>ラジオを持ち歩こう</value>
+  </data>
+  <data name="bridge.app.text" xml:space="preserve">
+    <value>コンパ、ズーク、ラシンをスマホで昼も夜も生放送。アプリは無料です。</value>
+  </data>
+  <data name="bridge.app.get" xml:space="preserve">
+    <value>無料アプリを入手</value>
+  </data>
+  <data name="bridge.app.scan" xml:space="preserve">
+    <value>スマホでスキャン</value>
+  </data>
+  <data name="bridge.app.qr" xml:space="preserve">
+    <value>スマホでスキャンしてアプリを入手するコード</value>
+  </data>
+  <data name="bridge.radio.title" xml:space="preserve">
+    <value>いつでも一緒に</value>
+  </data>
+  <data name="bridge.radio.text" xml:space="preserve">
+    <value>このページを閉じた後も、スマホで聴き続けられます。アプリは無料です。</value>
+  </data>
+  <data name="bridge.youtube" xml:space="preserve">
+    <value>曲、アルバム、動画</value>
+  </data>
+  <data name="bridge.instagram" xml:space="preserve">
+    <value>日々の様子とコンテスト</value>
+  </data>
+  <data name="bridge.facebook" xml:space="preserve">
+    <value>イベントと会話</value>
+  </data>
+  <data name="bridge.watch" xml:space="preserve">
+    <value>見る</value>
+  </data>
+  <data name="bridge.follow" xml:space="preserve">
+    <value>フォロー</value>
+  </data>
+  <data name="bridge.artist.title" xml:space="preserve">
+    <value>YouTube でもっと聴く</value>
+  </data>
+  <data name="bridge.artist.text" xml:space="preserve">
+    <value>Kreyol Music チャンネルの曲、アルバム、動画</value>
+  </data>
+  <data name="bridge.contest.title" xml:space="preserve">
+    <value>当選者をチェック</value>
+  </data>
+  <data name="bridge.contest.text" xml:space="preserve">
+    <value>当選者と新しいコンテストは Instagram で</value>
+  </data>
+  <data name="bridge.contest.note" xml:space="preserve">
+    <value>フォローは任意で、当選の確率は変わりません。</value>
+  </data>
+  <data name="bridge.links.site" xml:space="preserve">
+    <value>サイト全体を見る</value>
   </data>
 </root>

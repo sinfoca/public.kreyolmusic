@@ -1,0 +1,2 @@
+@inject StorageOptions Storage
+@if (MediaUrls.Resolve(Storage, Storage.DefaultShareImage) is { } logo) { <img src="@logo" alt="" width="76" height="58" loading="lazy" /> }

@@ -64,6 +64,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Moderation (admins only) | `/{lang}/moderation` |
 | Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
 | Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
+| Links for the social profiles | `/{lang}/links` (`/links` picks the visitor's language) |
 | Radio app | `/app`: opens the App Store or Google Play depending on the phone, or the radio page |
 | About | `/{lang}/about` (old `/connect`) |
 | Terms of use, user agreements | `/{lang}/terms-of-use`, `/{lang}/user-agreements` (old `/terms-of-use`, `/user-agreements`); the texts are the `legal.*` labels |

@@ -95,6 +95,8 @@ public static class SiteUrls
     public static string Cultures(string lang) => $"/{lang}/cultures";
 
     public static string About(string lang) => $"/{lang}/about";
+    /// <summary>The one link for the social profiles.</summary>
+    public static string Links(string lang) => $"/{lang}/links";
     public static string TermsOfUse(string lang) => $"/{lang}/terms-of-use";
     public static string UserAgreements(string lang) => $"/{lang}/user-agreements";
 

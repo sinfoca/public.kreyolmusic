@@ -161,6 +161,9 @@ public sealed class ContestTests : IAsyncLifetime
 
         Assert.Equal(page + "#enter", (await EnterAsync(fan, page)).Location());
         Assert.Contains("You are in. Good luck!", await TextAsync(fan, page));
+        var entered = await TextAsync(fan, page);
+        Assert.Contains("https://www.instagram.com/kreyolmusic", entered);
+        Assert.Contains("Following is optional and does not change your chances.", entered);
         await fan.SubmitFormAsync("/en/account", new() { ["country"] = "CA", ["adult"] = "true", ["rules"] = "true" }, page[..page.LastIndexOf('/')] + "/enter");
         Assert.Equal(1, await CountAsync("select count(*) from fans.contest_entry"));
         Assert.Contains("Win a Kreyol Music T-shirt", await TextAsync(fan, "/en/account/data"));
