@@ -884,14 +884,6 @@
     <value>主持：{0}</value>
     <comment>Hosted by {0}</comment>
   </data>
-  <data name="radio.apps" xml:space="preserve">
-    <value>用手机收听</value>
-    <comment>Listen on your phone</comment>
-  </data>
-  <data name="radio.appsLead" xml:space="preserve">
-    <value>下载适用于 iPhone 和 Android 的 Kreyol Music Radio 应用。</value>
-    <comment>Get the Kreyol Music Radio app for iPhone and Android.</comment>
-  </data>
   <data name="search.title" xml:space="preserve">
     <value>搜索</value>
     <comment>Search</comment>
@@ -3112,5 +3104,62 @@
   </data>
   <data name="legal.agreements.6.text" xml:space="preserve">
     <value>有关本协议的问题，请通过网站上提供的联系渠道联系 Kreyol Music 团队。</value>
+  </data>
+  <data name="bridge.title" xml:space="preserve">
+    <value>Kreyol Music，随处相伴</value>
+  </data>
+  <data name="bridge.app.title" xml:space="preserve">
+    <value>把电台带在身边</value>
+  </data>
+  <data name="bridge.app.text" xml:space="preserve">
+    <value>Konpa、zouk 和 rasin，在手机上日夜直播。应用免费。</value>
+  </data>
+  <data name="bridge.app.get" xml:space="preserve">
+    <value>获取免费应用</value>
+  </data>
+  <data name="bridge.app.scan" xml:space="preserve">
+    <value>用手机扫描</value>
+  </data>
+  <data name="bridge.app.qr" xml:space="preserve">
+    <value>用手机扫描此二维码获取应用</value>
+  </data>
+  <data name="bridge.radio.title" xml:space="preserve">
+    <value>随身收听</value>
+  </data>
+  <data name="bridge.radio.text" xml:space="preserve">
+    <value>关闭本页后，继续在手机上收听。应用免费。</value>
+  </data>
+  <data name="bridge.youtube" xml:space="preserve">
+    <value>歌曲、专辑和视频</value>
+  </data>
+  <data name="bridge.instagram" xml:space="preserve">
+    <value>精彩瞬间和抽奖活动</value>
+  </data>
+  <data name="bridge.facebook" xml:space="preserve">
+    <value>活动和交流</value>
+  </data>
+  <data name="bridge.watch" xml:space="preserve">
+    <value>观看</value>
+  </data>
+  <data name="bridge.follow" xml:space="preserve">
+    <value>关注</value>
+  </data>
+  <data name="bridge.artist.title" xml:space="preserve">
+    <value>在 YouTube 上收听更多</value>
+  </data>
+  <data name="bridge.artist.text" xml:space="preserve">
+    <value>Kreyol Music 频道上的歌曲、专辑和视频</value>
+  </data>
+  <data name="bridge.contest.title" xml:space="preserve">
+    <value>看看谁中奖</value>
+  </data>
+  <data name="bridge.contest.text" xml:space="preserve">
+    <value>在 Instagram 上关注我们，了解获奖者和新活动</value>
+  </data>
+  <data name="bridge.contest.note" xml:space="preserve">
+    <value>关注与否自愿，不影响中奖机会。</value>
+  </data>
+  <data name="bridge.links.site" xml:space="preserve">
+    <value>访问完整网站</value>
   </data>
 </root>

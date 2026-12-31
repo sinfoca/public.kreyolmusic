@@ -277,6 +277,7 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AddPageRoute("/Legal/Index", "{lang:lang}/user-agreements");
     o.Conventions.AddPageRoute("/Legal/Index", "terms-of-use");
     o.Conventions.AddPageRoute("/Legal/Index", "user-agreements");
+    o.Conventions.AddPageRoute("/Links/Index", "links");
     // (/{lang}/news itself is the page's own @page route.)
     o.Conventions.AddPageRoute("/News/Index", "{siteId:int:min(1)}/{lang:lang}/news");
     foreach (var prefix in new[] { "{lang:lang}/news", "{siteId:int:min(1)}/{lang:lang}/news" })
@@ -426,6 +427,14 @@ app.MapGet("/api/radio/now-playing", async (IRadioStatusSource source, IMemoryCa
     ctx.Response.Headers.CacheControl = "public, max-age=15";
     return Results.Json(new { onAir = status.OnAir, nowPlaying = status.NowPlaying, listeners = status.Listeners });
 }).RequireRateLimiting("feed");
+// The radio app: opens the App Store or Google Play depending on the phone; anything else gets the radio page.
+app.MapGet(AppLink.Path, (HttpContext ctx) =>
+{
+    ctx.Response.Headers.CacheControl = "no-store";
+    ctx.Response.Headers["X-Robots-Tag"] = "noindex";
+    var lang = KreyolMusic.Core.Routing.Languages.Negotiate(ctx.Request.Cookies[HttpContextExtensions.LangCookie], ctx.Request.Headers.AcceptLanguage);
+    return Results.Redirect(AppLink.StoreFor(ctx.Request.Headers.UserAgent, radio) ?? KreyolMusic.Core.Routing.SiteUrls.Radio(lang));
+});
 // Marketplace: a store's logo (stored in the database), and the tracked "Visit store" link.
 app.MapGet("/market/logo/{id:long}", async (long id, IStoreRepository stores, HttpContext ctx, CancellationToken ct) =>
 {
