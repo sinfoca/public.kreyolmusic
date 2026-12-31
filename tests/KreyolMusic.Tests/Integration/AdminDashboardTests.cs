@@ -19,7 +19,7 @@ public sealed class AdminDashboardTests : IAsyncLifetime
     private async Task<HttpClient> SignInAsync(string email, string password)
     {
         var client = _factory.Browser();
-        var r = await client.SubmitFormAsync("/admin/sign-in", new() { ["email"] = email, ["password"] = password });
+        var r = await client.AdminSignInAsync(_factory, new() { ["email"] = email, ["password"] = password });
         Assert.Equal("/admin", r.Location());
         return client;
     }

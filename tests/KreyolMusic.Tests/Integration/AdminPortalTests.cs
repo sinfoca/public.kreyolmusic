@@ -19,7 +19,7 @@ public sealed class AdminPortalTests : IAsyncLifetime
     private async Task<HttpClient> SignInAsync(string email, string password)
     {
         var client = _factory.Browser();
-        var r = await client.SubmitFormAsync("/admin/sign-in", new() { ["email"] = email, ["password"] = password });
+        var r = await client.AdminSignInAsync(_factory, new() { ["email"] = email, ["password"] = password });
         Assert.Equal(HttpStatusCode.Redirect, r.StatusCode);
         Assert.Equal("/admin", r.Location());
         return client;
@@ -48,7 +48,7 @@ public sealed class AdminPortalTests : IAsyncLifetime
     public async Task Owner_signs_in_with_email_and_password_and_sees_every_section()
     {
         var client = _factory.Browser();
-        var r = await client.SubmitFormAsync("/admin/sign-in?returnUrl=%2Fadmin%2Flog",
+        var r = await client.AdminSignInAsync(_factory,
             new() { ["email"] = "Owner@Example.com ", ["password"] = "owner-pass-1", ["returnUrl"] = "/admin/log" });
         Assert.Equal("/admin/log", r.Location());
         var cookie = string.Join(";", r.Headers.GetValues("Set-Cookie")).ToLowerInvariant();
@@ -75,7 +75,7 @@ public sealed class AdminPortalTests : IAsyncLifetime
     [DbFact]
     public async Task Return_urls_outside_the_admin_are_ignored()
     {
-        var r = await _factory.Browser().SubmitFormAsync("/admin/sign-in",
+        var r = await _factory.Browser().AdminSignInAsync(_factory,
             new() { ["email"] = "owner@example.com", ["password"] = "owner-pass-1", ["returnUrl"] = "//evil.example.com/admin" });
         Assert.Equal("/admin", r.Location());
     }
@@ -190,7 +190,7 @@ public sealed class AdminPortalTests : IAsyncLifetime
         await Fans.ExecAsync($"update public.tprofile set role = 'member' where id = '{EditorId}'");
         var r = await editor.GetAsync("/admin");
         Assert.Equal(HttpStatusCode.Redirect, r.StatusCode);
-        Assert.Equal("/admin/sign-in", r.Location());
+        Assert.Contains("/admin/sign-in", r.Location());
     }
 
     [DbFact]

@@ -87,7 +87,8 @@ public sealed class FanEmailTests : IAsyncLifetime
         Assert.Equal("not_allowed", await Fans.ScalarAsync($"select fans.fn_public_email_setting_save('00000000-0000-0000-0000-000000000006', true, '{Address}', 80, now())"));
 
         var owner = _factory.Browser();
-        await owner.SubmitFormAsync("/admin/sign-in", new() { ["email"] = "owner@example.com", ["password"] = "owner-pass-1" });
+        await owner.AdminSignInAsync(_factory, new() { ["email"] = "owner@example.com", ["password"] = "owner-pass-1" });
+        _factory.Email.Sent.Clear(); // the notice that two-factor was set up
         await owner.SubmitFormAsync("/admin/emails", new() { ["enabled"] = "true", ["address"] = "", ["cap"] = "80" });
         Assert.Contains("Not saved", await owner.GetStringAsync("/admin/emails"));
         await owner.SubmitFormAsync("/admin/emails", new() { ["enabled"] = "true", ["address"] = Address, ["cap"] = "80" });

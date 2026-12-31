@@ -1,0 +1,37 @@
+@page "/admin/invitation"
+@model KreyolMusic.Web.Pages.Admin.InvitationModel
+@using KreyolMusic.Core.Admin
+@{ ViewData["Title"] = "Your invitation"; }
+<section class="admin-signin">
+    @if (Model.Link is { } link)
+    {
+        <h1>Join the Kreyol Music admin</h1>
+        @if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+        <form method="post" action="/admin/invitation" asp-antiforgery="true">
+            <input type="hidden" name="token" value="@Model.Token" />
+            @if (link.HasAccount)
+            {
+                <p>@link.Email already has a Kreyol Music account. Accept, then sign in with the password you already use. If you
+                    don't remember it, choose "Forgot your password?" on the next page.</p>
+            }
+            else
+            {
+                <p class="hint">Your account will be @link.Email.</p>
+                <input type="hidden" name="username" value="@link.Email" autocomplete="username" />
+                <label>Your name <small>Shown with your articles and on the public Contributors page.</small>
+                    <input type="text" name="name" value="@(Model.Name ?? link.DisplayName)" autocomplete="name" required maxlength="@ProfileAdminService.MaxNameLength" /></label>
+                <label>Password <small>At least @AdminSecurityService.MinPasswordLength characters. A few words in a row work well.</small>
+                    <input type="password" name="password" autocomplete="new-password" required minlength="@AdminSecurityService.MinPasswordLength" maxlength="72" /></label>
+                <label>The same password again
+                    <input type="password" name="again" autocomplete="new-password" required maxlength="72" /></label>
+            }
+            <button type="submit">Accept the invitation</button>
+        </form>
+    }
+    else
+    {
+        <h1>This invitation no longer works</h1>
+        <p>It was used already, replaced by a newer one, or it is more than 7 days old. Ask the person who invited you to send a new one.</p>
+        <p><a href="/admin/sign-in">Go to sign-in</a></p>
+    }
+</section>

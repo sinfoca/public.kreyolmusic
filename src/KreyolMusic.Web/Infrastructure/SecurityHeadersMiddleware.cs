@@ -10,6 +10,10 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
     /// <summary>Set in HttpContext.Items by a playlist that is playing: YouTube's player script tells it when a song ends.</summary>
     public const string YouTubePlayerPage = "csp.youtube";
 
+    /// <summary>Set in HttpContext.Items by a page whose address holds a secret, such as an emailed link: the browser never
+    /// tells another page where it came from.</summary>
+    public const string SecretAddressPage = "referrer.none";
+
     private readonly string _ecwidCsp = string.Join("; ",
         "default-src 'self'",
         "img-src 'self' data: blob: https:",
@@ -50,7 +54,7 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
                 : ctx.Items.ContainsKey(YouTubePlayerPage) ? _csp.Replace("script-src 'self'", "script-src 'self' https://www.youtube.com") : _csp;
             h.XContentTypeOptions = "nosniff";
             h.XFrameOptions = "DENY";
-            h["Referrer-Policy"] = "strict-origin-when-cross-origin";
+            h["Referrer-Policy"] = ctx.Items.ContainsKey(SecretAddressPage) ? "no-referrer" : "strict-origin-when-cross-origin";
             h["Permissions-Policy"] = ecwid ? "camera=(), microphone=(), geolocation=(), payment=(self)" : "camera=(), microphone=(), geolocation=(), payment=()";
             // PayPal and other checkouts open popups that must be able to report back.
             h["Cross-Origin-Opener-Policy"] = ecwid ? "same-origin-allow-popups" : "same-origin";

@@ -23,7 +23,7 @@ public sealed class QrCodeTests : IAsyncLifetime
     private async Task<HttpClient> AdminAsync(string who = "owner")
     {
         var client = _factory.Browser();
-        Assert.Equal("/admin", (await client.SubmitFormAsync("/admin/sign-in", new() { ["email"] = $"{who}@example.com", ["password"] = $"{who}-pass-1" })).Location());
+        Assert.Equal("/admin", (await client.AdminSignInAsync(_factory, new() { ["email"] = $"{who}@example.com", ["password"] = $"{who}-pass-1" })).Location());
         return client;
     }
 

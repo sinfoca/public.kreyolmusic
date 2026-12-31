@@ -424,7 +424,7 @@ public sealed class CreditTests : IAsyncLifetime
         async Task<HttpClient> AdminAsync(string who, string password)
         {
             var c = _factory.Browser();
-            await c.SubmitFormAsync("/admin/sign-in", new() { ["email"] = who, ["password"] = password });
+            await c.AdminSignInAsync(_factory, new() { ["email"] = who, ["password"] = password });
             return c;
         }
         var owner = await AdminAsync("owner@example.com", "owner-pass-1");

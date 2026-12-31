@@ -200,7 +200,9 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "034_admin_hero_end.sql")),
             "drop table if exists fans.short_link_day, fans.short_link;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "035_short_links.sql")),
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "036_quiz.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "036_quiz.sql")),
+            "drop table if exists fans.admin_link, fans.admin_security;",
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "037_admin_security.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

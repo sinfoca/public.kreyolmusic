@@ -33,7 +33,7 @@ insert into public.tprofile (id, display_name, avatar_url, bio, role, category) 
   ('00000000-0000-0000-0000-000000000005', '  ', null, null, 'contributor', null);
 -- Admins sign in with Supabase Auth: the owner (Steeve M2) and an editor who may manage news and community.
 insert into public.tprofile (id, display_name, role) values ('00000000-0000-0000-0000-000000000006', 'Editor Admin', 'admin');
-truncate auth.users;
+truncate auth.users, auth.identities, auth.sessions;
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-000000000001', 'owner@example.com'),
   ('00000000-0000-0000-0000-000000000002', 'joel@example.com'),

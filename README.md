@@ -142,14 +142,28 @@ renewed from their refresh token). Changing `Fans__CodePepper` only invalidates 
 
 Admins sign in with the email and password of their account on the current kreyolmusic.com admin
 (Supabase Auth, checked through `Supabase__Url` and `Supabase__PublishableKey`). Any profile whose
-`public.tprofile.role` is `admin` may sign in; the Supabase session is signed out right away and this site
-keeps its own 8-hour cookie (`km_admin`, path `/admin`, HttpOnly, SameSite=Strict).
+`public.tprofile.role` is `admin` may sign in; the Supabase session is signed out right away. The password alone opens
+nothing: every admin also enters a code from an authenticator app, and one who has none sets it up before any admin page
+opens. Then this site keeps its own 8-hour cookie (`km_admin`, path `/admin`, HttpOnly, SameSite=Strict).
 
 What each admin may manage (music, artists, events, news, community, business) and who is an owner lives in
 `fans.admin_access` (`database/fans/012_admin.sql`). Owners manage every section, the Admins page and the
 activity log. Five wrong passwords lock an email for 15 minutes. Every sign-in and action is written to
 `fans.admin_log`. The role and access are read again on every page, so removing someone applies at once.
-Music, artists, events and news still link to the current admin for now.
+
+Accounts and two-factor (`database/fans/037_admin_security.sql`, run it before deploying the site version that uses it):
+
+- **Add an admin**: an owner sends an invitation from `/admin/admins` with the sections to give. The link works once, for 7 days.
+  Accepting it makes a Supabase account, or makes an existing one an admin with the password it has.
+- **Forgot password**: `/admin/forgot-password` emails a link that works once, for 30 minutes. It ends the admin's sessions and
+  never removes the second step. The page answers the same whether or not the email is an admin's.
+- **Lost phone**: ten recovery codes, shown once at set-up, each sign in once. `/admin/two-factor` moves to a new phone. An owner can
+  reset another admin's two-factor at `/admin/admins`. For the only owner without a phone or codes, run in Supabase's SQL editor:
+  `delete from fans.admin_security where user_id = (select id from auth.users where email = '…');`
+- Authenticator secrets are encrypted with the keys in `DataProtection__KeysPath`. If those keys are lost, codes from the
+  app stop working for everyone; recovery codes and the SQL above still do.
+- Invitations and resets write the bcrypt hash straight to `auth.users`, so the site needs no Supabase secret key.
+- Five wrong codes lock an admin's second step for 15 minutes. A code can't be used twice.
 
 ## Moderators
 

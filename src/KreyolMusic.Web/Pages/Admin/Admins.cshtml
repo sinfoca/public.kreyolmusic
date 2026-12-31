@@ -2,14 +2,64 @@
 @model KreyolMusic.Web.Pages.Admin.AdminsModel
 @using KreyolMusic.Core.Admin
 <h1>Admins</h1>
-<p class="hint">Everyone whose role is admin on the current kreyolmusic.com admin is listed here. Choose what each one can manage.
-    Owners can manage every section and the admins. To add an admin, change their role to admin on the current admin's People page.</p>
-<ul class="admin-items">
+<p class="hint">Choose what each admin can manage. Owners can manage every section and the admins. Every admin signs in with a password
+    and a code from an authenticator app.</p>
+
+<h2>Add an admin</h2>
+@if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+<form method="post" action="/admin/admins?handler=invite" class="admin-invite" asp-antiforgery="true">
+    <label>Name <input type="text" name="name" value="@Model.InviteName" required maxlength="@ProfileAdminService.MaxNameLength" autocomplete="off" /></label>
+    <label>Email <input type="email" name="email" value="@Model.InviteEmail" required maxlength="254" autocomplete="off" /></label>
+    <div class="admin-access">
+        <fieldset>
+            <legend>Sections</legend>
+            @foreach (var s in AdminSections.All)
+            {
+                <label><input type="checkbox" name="sections" value="@s" checked="@Model.InviteSections.Contains(s)" /> @AdminSections.Label(s)</label>
+            }
+        </fieldset>
+    </div>
+    <label class="owner"><input type="checkbox" name="isOwner" value="true" checked="@Model.InviteOwner" /> Owner (everything, including the admins)</label>
+    <button type="submit">Send the invitation</button>
+    <p class="hint">They get an email with a link that works for 7 days. Admins with a name also show on the public Contributors page.</p>
+</form>
+
+@if (Model.Invites.Count > 0)
+{
+    <h2>Waiting for an answer</h2>
+    <ul class="admin-items" aria-label="Invitations">
+        @foreach (var i in Model.Invites)
+        {
+            <li class="admin-item">
+                <p class="title"><strong>@i.DisplayName</strong> &lt;@i.Email&gt;</p>
+                <p class="meta">@(i.IsOwner ? "Owner" : string.Join(", ", i.Sections.Select(AdminSections.Label))) ·
+                    @(i.ExpiresAt > Model.Now ? $"Sent {i.CreatedAt:d MMM yyyy}, works until {i.ExpiresAt:d MMM yyyy}" : $"Expired {i.ExpiresAt:d MMM yyyy}")</p>
+                <div class="admin-row">
+                <form method="post" action="/admin/admins?handler=invite" asp-antiforgery="true">
+                    <input type="hidden" name="name" value="@i.DisplayName" />
+                    <input type="hidden" name="email" value="@i.Email" />
+                    @foreach (var s in i.Sections) { <input type="hidden" name="sections" value="@s" /> }
+                    <input type="hidden" name="isOwner" value="@(i.IsOwner ? "true" : "false")" />
+                    <button type="submit" aria-label="Send the invitation to @i.Email again">Send again</button>
+                </form>
+                <form method="post" action="/admin/admins?handler=cancel" asp-antiforgery="true">
+                    <input type="hidden" name="linkId" value="@i.LinkId" />
+                    <button type="submit" class="secondary" aria-label="Cancel the invitation to @i.Email">Cancel</button>
+                </form>
+                </div>
+            </li>
+        }
+    </ul>
+}
+
+<h2>Current admins (@Model.Admins.Count)</h2>
+<ul class="admin-items" aria-label="Current admins">
     @foreach (var a in Model.Admins)
     {
         var self = a.UserId == Model.Admin.UserId;
         <li class="admin-item" id="admin-@a.UserId">
             <p class="title"><strong>@a.DisplayName</strong> &lt;@a.Email&gt;@(a.IsOwner ? " · Owner" : "")@(self ? " · you" : "")</p>
+            <p class="meta">@(Model.Enrolled.TryGetValue(a.UserId, out var since) ? $"Two-factor on since {since:d MMM yyyy}" : "Two-factor not set up yet: asked at their next sign-in")</p>
             <form method="post" action="/admin/admins" class="admin-access" asp-antiforgery="true">
                 <input type="hidden" name="userId" value="@a.UserId" />
                 <fieldset>
@@ -23,6 +73,17 @@
                 @if (self) { <input type="hidden" name="isOwner" value="true" /> }
                 <button type="submit">Save</button>
             </form>
+            @if (!self && Model.Enrolled.ContainsKey(a.UserId))
+            {
+                <details>
+                    <summary>Lost their phone and recovery codes?</summary>
+                    <form method="post" action="/admin/admins?handler=resetTwoFactor" asp-antiforgery="true">
+                        <input type="hidden" name="userId" value="@a.UserId" />
+                        <p class="hint">First make sure that it is really them asking, by phone for example. They are signed out and set up a new phone at their next sign-in.</p>
+                        <button type="submit" class="secondary" aria-label="Reset two-factor for @a.DisplayName">Reset two-factor</button>
+                    </form>
+                </details>
+            }
         </li>
     }
 </ul>

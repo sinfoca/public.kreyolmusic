@@ -1,0 +1,15 @@
+@page "/admin/sign-in/code"
+@model KreyolMusic.Web.Pages.Admin.SignInCodeModel
+@{ ViewData["Title"] = "Enter your code"; }
+<section class="admin-signin">
+    <h1>Enter your code</h1>
+    <p class="hint">Open the authenticator app on your phone and type the 6-digit code for Kreyol Music.</p>
+    @if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+    <form method="post">
+        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+        <label>Code <input type="text" name="code" class="code" inputmode="text" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required maxlength="40" autofocus /></label>
+        <button type="submit">Sign in</button>
+    </form>
+    <p class="hint">No phone with you? Type one of your recovery codes instead. If you have none left, ask an owner to reset your two-factor sign-in.</p>
+    <p><a href="/admin/sign-in">Start again</a></p>
+</section>

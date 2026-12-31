@@ -123,6 +123,18 @@ builder.Services.AddAuthentication(FanAuthenticationHandler.SchemeName)
         o.LoginPath = "/admin/sign-in";
         o.AccessDeniedPath = "/admin";
         o.ReturnUrlParameter = "returnUrl";
+        o.Events.OnValidatePrincipal = AdminAuth.ValidateAsync;
+    })
+    // Between an admin's password and their authenticator code. It opens no admin page.
+    .AddCookie(AdminAuth.StepScheme, o =>
+    {
+        o.Cookie.Name = "km_admin_step";
+        o.Cookie.Path = "/admin";
+        o.Cookie.HttpOnly = true;
+        o.Cookie.SameSite = SameSiteMode.Strict;
+        o.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+        o.ExpireTimeSpan = TimeSpan.FromMinutes(10);
+        o.SlidingExpiration = false;
     });
 builder.Services.AddAuthorization(o => o.AddPolicy(AdminAuth.Policy, p => p
     .AddAuthenticationSchemes(AdminAuth.SchemeName).RequireAuthenticatedUser()));
@@ -132,6 +144,8 @@ builder.Services.AddAuthorization(o => o.AddPolicy(AdminAuth.Policy, p => p
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IAdminStore, KreyolMusic.Core.Admin.NpgsqlAdminStore>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IArticleViews, KreyolMusic.Core.Admin.NpgsqlArticleViews>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.AdminService>();
+builder.Services.AddSingleton<KreyolMusic.Core.Admin.IAdminSecurityStore, KreyolMusic.Core.Admin.NpgsqlAdminSecurityStore>();
+builder.Services.AddScoped<KreyolMusic.Core.Admin.AdminSecurityService>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.ICatalogAdminStore, KreyolMusic.Core.Admin.NpgsqlCatalogAdminStore>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IProfileAdminStore, KreyolMusic.Core.Admin.NpgsqlProfileAdminStore>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IModeratorStore, KreyolMusic.Core.Admin.NpgsqlModeratorStore>();
@@ -266,7 +280,8 @@ builder.Services.AddSingleton(HtmlEncoder.Create(UnicodeRanges.All));
 builder.Services.AddRazorPages(o =>
 {
     o.Conventions.AuthorizeFolder("/Admin", AdminAuth.Policy);
-    o.Conventions.AllowAnonymousToPage("/Admin/SignIn");
+    foreach (var open in new[] { "SignIn", "SignInCode", "TwoFactorSetUp", "ForgotPassword", "ResetPassword", "Invitation" })
+        o.Conventions.AllowAnonymousToPage("/Admin/" + open);
     o.Conventions.AddPageRoute("/Admin/ArticleEdit", "admin/articles/{id:long}");
     o.Conventions.AddPageRoute("/Admin/EventEdit", "admin/events/{id:long}");
     o.Conventions.AddPageRoute("/Admin/ContestEdit", "admin/contests/{id:long}/edit");
