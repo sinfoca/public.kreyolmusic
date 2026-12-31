@@ -10,6 +10,7 @@
     <h1 class="page-title">@Model.T(e is null ? "market.open" : "market.edit")</h1>
     @if (e is null) { <p class="lead">@Model.T(Model.Balance is null ? "market.offer" : "credits.offer")</p> }
     @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+    @if (Model.HasBadge) { <p class="notice">@Model.T("trust.editWarning")</p> }
     <form method="post" enctype="multipart/form-data" class="biz-form">
         <fieldset class="biz-group">
             <legend>@Model.T("market.formWays")</legend>

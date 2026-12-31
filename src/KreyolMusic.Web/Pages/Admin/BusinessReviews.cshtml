@@ -1,0 +1,19 @@
+@page "/admin/business/reviews"
+@model KreyolMusic.Web.Pages.Admin.BusinessReviewsModel
+<h1>Business</h1>
+<partial name="_BusinessTabs" model="@("reviews", Model.Counts)" />
+@if (Model.Problem is not null) { <p class="admin-error" role="alert">@Model.Problem</p> }
+<p class="hint">Refuse or remove a review only if it breaks a rule, never because it is negative. The people concerned get an email with your decision, and receipts are deleted once you decide.</p>
+<h2>Waiting to appear (@Model.Waiting.Count)</h2>
+@if (Model.Waiting.Count == 0) { <p class="admin-empty">None waiting.</p> }
+<ul class="admin-items">@foreach (var r in Model.Waiting) { <partial name="_AdminReview" model='(r, "waiting")' /> }</ul>
+@if (Model.Disputes.Count > 0)
+{
+    <h2>An owner asked us to check (@Model.Disputes.Count)</h2>
+    <ul class="admin-items">@foreach (var r in Model.Disputes) { <partial name="_AdminReview" model='(r, "disputes")' /> }</ul>
+}
+@if (Model.Shown.Count > 0)
+{
+    <h2>Latest on the site</h2>
+    <ul class="admin-items">@foreach (var r in Model.Shown) { <partial name="_AdminReview" model='(r, "shown")' /> }</ul>
+}

@@ -21,6 +21,17 @@
     {
         <p class="notice" role="status">@Model.T("market.notListed." + s.Status)</p>
     }
+    @if (Model.Trust.HasNotice)
+    {
+        <div class="trust-notice" role="status">
+            @TrustIcons.Line("warn", 26)
+            <div>
+                <strong>@Model.T("trust.noticeTitle")</strong>
+                <p class="pre">@(Model.Trust.Notice ?? Model.T("trust.noticeText"))</p>
+                <p class="by">@Model.T("trust.noticeBy", TrustText.Day(Model.Trust.NoticeAt!.Value, lang))</p>
+            </div>
+        </div>
+    }
     <header class="store-head">
         <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 120)" />
         <div>
@@ -29,20 +40,31 @@
             @if (place.Length > 0) { <p class="biz-where">@place</p> }
             @if (s.Hours is not null) { <p class="biz-hours"><strong>@Model.T("market.hoursTitle"):</strong> @s.Hours</p> }
             @if (Model.Company is not null) { <p class="biz-company">@Model.T("market.listedBy", Model.Company)</p> }
+            @if (Model.Card is { } card && (card.Verified || card.Reviews > 0))
+            {
+                <p class="trust-line">
+                    @if (card.Verified) { <a class="verified" href="#trust">@TrustIcons.Shield(21)@Model.T("trust.verified")</a> }
+                    @if (card.Grade is { } g) { <a class="rate" href="#reviews">@TrustIcons.Star(true, 19) <strong>@TrustText.Grade(g, lang)</strong> <span>@TrustText.Count(card.Reviews, lang)</span></a> }
+                    else if (card.Reviews > 0) { <a class="rate" href="#reviews">@TrustText.Count(card.Reviews, lang)</a> }
+                </p>
+            }
             @if (s.Tagline is not null) { <p class="lead">@s.Tagline</p> }
         </div>
     </header>
     <p class="biz-main-action">
         @if (Model.MainField is { } main)
         {
-            <a class="button accent biz-main" href="@BusinessLinks.Href(lang, s, main)"
+            <a class="button @Model.MainStyle biz-main" href="@BusinessLinks.Href(lang, s, main)"
                rel="@(Opens(main) ? "nofollow noopener" : null)" target="@(Opens(main) ? "_blank" : null)">@Model.T("market.do." + s.MainWay)@(Opens(main) ? " ↗" : "")</a>
         }
         else
         {
-            <a class="button accent biz-main" href="#way-@s.MainWay">@Model.T("market.do." + s.MainWay)</a>
+            <a class="button @Model.MainStyle biz-main" href="#way-@s.MainWay">@Model.T("market.do." + s.MainWay)</a>
         }
     </p>
+    <div class="trust-cols">
+    <aside id="trust"><partial name="_TrustCard" model="Model" /></aside>
+    <div>
     <section id="ways" class="biz-ways" aria-labelledby="biz-ways-title">
         <h2 id="biz-ways-title">@Model.T("market.waysTitle")</h2>
         <ul>
@@ -102,4 +124,7 @@
             @if (s.Email is not null) { <dt>@Model.T("market.email")</dt><dd><a href="mailto:@s.Email">@s.Email</a></dd> }
         </dl>
     }
+    </div>
+    </div>
+    <partial name="_StoreReviews" model="Model" />
 </article>

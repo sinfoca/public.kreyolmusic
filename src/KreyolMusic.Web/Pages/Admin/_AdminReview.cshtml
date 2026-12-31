@@ -1,0 +1,34 @@
+@model (KreyolMusic.Core.Market.AdminReview R, string Tab)
+@using KreyolMusic.Core.Market
+@{ var (r, tab) = Model; }
+<li class="admin-item trust-review" id="review-@r.ReviewId">
+    <p class="title"><strong>@r.Reviewer.Name</strong> about <a href="@SiteUrls.Store("en", r.StoreId, Slug.From(r.StoreName, "store"))">@r.StoreName</a> @TrustIcons.Stars(r.Stars, "en", 16)
+        @if (r.ReceiptChecked) { <span class="state state-live">Receipt checked</span> }</p>
+    <p class="meta">@r.Reviewer.Email · joined @BusinessTabModel.Day(r.ReviewerSince) · @(r.ReviewerReviews == 1 ? "no other review" : $"{r.ReviewerReviews} reviews in all") · bought “@r.Bought” in @TrustText.Month(r.BoughtOn, "en") · sent @BusinessTabModel.Day(r.UpdatedAt)</p>
+    <p class="text">@r.Body</p>
+    @if (r.Reply is not null) { <p class="text trust-quote"><strong>The owner's reply:</strong> @r.Reply</p> }
+    @if (r.Dispute is not null && r.DisputeState is "open" or "asked")
+    {
+        <p class="text trust-quote"><strong>The owner says:</strong> @BusinessTabModel.Rule(r.Dispute!). @r.DisputeText</p>
+        @if (r.DisputeState == "asked") { <p class="meta">You asked the reviewer for proof. They haven't answered yet.</p> }
+    }
+    <form method="post" action="/admin/business/reviews?handler=decide" asp-antiforgery="true">
+        <input type="hidden" name="id" value="@r.ReviewId" />
+        <input type="hidden" name="seen" value="@BusinessTabModel.Stamp(r.UpdatedAt)" />
+        @if (r.ReceiptFile is { } f && tab != "shown")
+        {
+            <p class="wide"><a href="/admin/business/files/@f" target="_blank">See the receipt</a>
+                <label class="check"><input type="checkbox" name="receipt" value="true" /> It matches: show “Receipt checked”</label></p>
+        }
+        @if (tab == "waiting") { <button type="submit" name="act" value="show">Let it appear</button> }
+        @if (tab == "disputes")
+        {
+            <button type="submit" name="act" value="keep" class="plain">Keep the review</button>
+            if (r.DisputeState == "open") { <button type="submit" name="act" value="ask" class="plain">Ask the reviewer for proof</button> }
+        }
+        @if (tab == "shown" && r.Reply is not null) { <button type="submit" name="act" value="unreply" class="plain">Remove the owner's reply</button> }
+        <label class="check">It breaks a rule: <select name="reason"><option value="">Choose the rule</option>
+            @foreach (var rule in ReviewRule.All) { <option value="@rule">@BusinessTabModel.Rule(rule)</option> }</select></label>
+        <button type="submit" name="act" value="@(tab == "waiting" ? "refuse" : "remove")" class="secondary">@(tab == "waiting" ? "Refuse" : "Remove the review")</button>
+    </form>
+</li>

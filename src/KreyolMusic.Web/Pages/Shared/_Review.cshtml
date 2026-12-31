@@ -1,0 +1,19 @@
+@* One review, as visitors see it: who, when, stars, what they bought, their note and the owner's reply. *@
+@model (KreyolMusic.Core.Market.StoreReview Review, string Lang, string StoreName)
+@{
+    var (r, lang, store) = Model;
+    var who = r.Reviewer;
+}
+<p class="review-head">
+    <span class="initial" aria-hidden="true">@System.Globalization.StringInfo.GetNextTextElement(who).ToUpperInvariant()</span>
+    <span class="who"><strong>@who</strong> <time datetime="@r.CreatedAt.ToString("yyyy-MM-dd")">@TrustText.Month(r.CreatedAt, lang)</time></span>
+    @TrustIcons.Stars(r.Stars, lang)
+</p>
+<p class="review-what">@UiText.Format(lang, "trust.boughtWhat", r.Bought) · @TrustText.Month(r.BoughtOn, lang)
+    @if (r.ReceiptChecked) { <span class="trust-tag ok">@TrustIcons.Line("receipt", 14) @UiText.Get(lang, "trust.receiptChecked")</span> }
+</p>
+<p class="review-text">@r.Body</p>
+@if (r.Reply is not null)
+{
+    <div class="review-reply"><strong>@UiText.Format(lang, "trust.replyFrom", store)</strong><p class="review-text">@r.Reply</p></div>
+}

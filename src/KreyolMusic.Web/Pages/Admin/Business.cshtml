@@ -2,7 +2,8 @@
 @model KreyolMusic.Web.Pages.Admin.BusinessModel
 @using KreyolMusic.Core.Market
 @{ string[] tabs = [StoreStatus.Pending, StoreStatus.Active, StoreStatus.Suspended]; }
-<h1>Business directory</h1>
+<h1>Business</h1>
+<partial name="_BusinessTabs" model="@("listings", Model.Counts)" />
 <nav class="admin-tabs" aria-label="Status">
     @foreach (var t in tabs)
     {

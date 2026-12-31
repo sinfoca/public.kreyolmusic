@@ -62,6 +62,8 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | "I'm going" (form post) | `/{lang}/events/{id}/going` |
 | Community (fan threads) | `/{lang}/community`, by topic and culture: `?topic=food&culture=1`, thread: `/{lang}/community/{id}/{slug}` |
 | Daily culture quiz | `/{lang}/quiz` |
+| Review or report a business (signed in) | `/{lang}/marketplace/{id}/review/new`, `/{lang}/marketplace/{id}/report/new` |
+| Ask for the badge, answer reviews (owners) | `/{lang}/account/stores/{id}/verify`, `/{lang}/account/stores/{id}/reviews` |
 | Moderation (admins only) | `/{lang}/moderation` |
 | Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
 | Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
@@ -360,6 +362,23 @@ delivery, video call, quote) and one of them for its main button, so an app or a
 `?way=` filters the directory. A country also finds the online shops, apps and video-call services that serve it.
 An approved business stays listed. The older free period and monthly price are still stored but not used or shown.
 Until credits are switched on, everything in a listing is free.
+
+### Badge, reviews and reports
+
+- **Badge.** An owner asks for it for free. An admin with the Business section calls the phone number, confirms the place and
+  sees the business papers (`/admin/business/badges`); all three are needed. It lasts 12 months. A new name, phone, WhatsApp
+  number or address hides it until an admin checks the change. Owners are promised an answer within 5 working days
+  (`VerifyModel.AnswerDays`).
+- **Reviews.** A signed-in member gives 1 to 5 stars and a note, once per business. An admin reads each one before it appears
+  (`/admin/business/reviews`) and refuses it only when it breaks a rule. The average shows from 3 reviews. Owners reply, and can
+  ask once for a review to be checked.
+- **Reports.** Only the team sees them (`/admin/business/reports`). An admin asks the owner, puts an orange notice on the
+  listing, suspends it, or closes the reports. A business under a notice is not promoted on other pages.
+- Documents and receipts are kept in the database (`fans.store_private_file`), open only to admins with the Business section,
+  and are deleted once the team decides.
+
+Run `database/fans/038_business_trust.sql` before deploying the site version that uses it, and again if
+`010_member_profile.sql` is ever rerun (both define the member's data download).
 
 ## Credits (/{lang}/account/credits, /admin/credits)
 

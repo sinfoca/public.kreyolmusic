@@ -28,6 +28,14 @@
                         @foreach (var w in s.Ways) { <li>@WayIcons.Svg(w) @Model.T("market.way." + w)</li> }
                     </ul>
                     <p class="meta">@Model.T("market.visits", s.ClickCount)</p>
+                    @if (Model.Trust.GetValueOrDefault(s.StoreId) is { } t)
+                    {
+                        <partial name="_TrustLine" model="(new TrustCard(s.StoreId, t.Verified, t.Reviews, t.Average, t.HasNotice), lang, false)" />
+                        @if (t.IsWaiting) { <p class="meta">@Model.T("trust.waiting")</p> }
+                        else if (t.IsAsked) { <p class="meta"><a href="@SiteUrls.StoreVerify(lang, s.StoreId)">@Model.T("trust.asked")</a></p> }
+                        else if (t.PausedAt is not null && t.ExpiresAt > Model.Now) { <p class="meta">@Model.T("trust.pausedText")</p> }
+                        @if (t.HasNotice) { <p class="meta">@Model.T("trust.noticeOwner")</p> }
+                    }
                     @if (Model.Costs?.GetValueOrDefault(s.StoreId) is { Monthly: > 0 } cost)
                     {
                         <p class="meta">@Model.T("credits.perMonth", cost.Monthly)@if (cost.Waiting) { <text>. <em class="waiting">@Model.T("credits.waiting")</em></text> }</p>
@@ -35,6 +43,11 @@
                 </div>
                 <p class="my-biz-do">
                     <a class="button" href="@SiteUrls.StoreEdit(lang, s.StoreId)">@Model.T("market.edit")<span class="visually-hidden"> @s.Name</span></a>
+                    @if (s.Status != StoreStatus.Suspended && Model.Trust.GetValueOrDefault(s.StoreId) is { } mine)
+                    {
+                        @if (mine.CanAsk(Model.Now)) { <a class="button secondary" href="@SiteUrls.StoreVerify(lang, s.StoreId)">@Model.T("trust.getVerified")<span class="visually-hidden"> @s.Name</span></a> }
+                        <a class="button secondary" href="@SiteUrls.StoreReviews(lang, s.StoreId)">@Model.T("trust.yourReviews")@(mine.Unanswered > 0 ? $" ({mine.Unanswered})" : "")<span class="visually-hidden"> @s.Name</span></a>
+                    }
                     @if (Model.Balance is not null && s.Status == StoreStatus.Active) { <a class="button secondary" href="@SiteUrls.Credits(lang)#c-promote">@Model.T("credits.promote")<span class="visually-hidden"> @s.Name</span></a> }
                     <a class="button secondary" href="@SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))">@Model.T("moderation.view")<span class="visually-hidden"> @s.Name</span></a>
                 </p>

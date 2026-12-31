@@ -9,7 +9,7 @@ namespace KreyolMusic.Web.Pages.Admin;
 /// <summary>/admin: what is waiting in each section this admin manages, what was published lately,
 /// and (for owners) the latest admin activity.</summary>
 public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStoreRepository stores, IAdminStore admins, TimeProvider time,
-    ICatalogAdminStore catalog, KreyolMusic.Core.Quiz.IQuizStore quiz, QuizDay quizDay, ILogger<IndexModel> log)
+    ICatalogAdminStore catalog, KreyolMusic.Core.Quiz.IQuizStore quiz, QuizDay quizDay, ILogger<IndexModel> log, ITrustStore trust)
     : AdminPageModel(current)
 {
     public const int ListSize = 5;
@@ -21,6 +21,7 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     /// <summary>Days from today on that have a quiz question.</summary>
     public int? QuizDays { get; private set; }
     public IReadOnlyList<StoreModerationItem> PendingBusinesses { get; private set; } = [];
+    public TrustCounts Trust { get; private set; } = TrustCounts.None;
     public IReadOnlyList<AdminLogEntry> Activity { get; private set; } = [];
     public DateTimeOffset Now { get; private set; }
     public FanStats? Fans { get; private set; }
@@ -50,7 +51,7 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
     public bool CanBusiness => Admin.Can(AdminSections.Business);
     public long WaitingTotal => ArticleCounts.GetValueOrDefault(ArticleStates.Pending) + EventCounts.GetValueOrDefault(ArticleStates.Pending)
         + (CanMusic ? Catalog?.ReleasesPending ?? 0 : 0) + (CanArtists ? Catalog?.ArtistsPending ?? 0 : 0)
-        + WaitingComments.Count + PendingBusinesses.Count;
+        + WaitingComments.Count + PendingBusinesses.Count + Trust.Total;
 
     /// <summary>Parts of the dashboard that could not be loaded. The rest still shows.</summary>
     public List<string> Problems { get; } = [];
@@ -79,6 +80,7 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
         if (CanBusiness)
         {
             await LoadAsync("Businesses to approve", async () => PendingBusinesses = await stores.ListForModerationAsync(StoreStatus.Pending, Now, 500, ct));
+            await LoadAsync("Badges, reports and reviews", async () => Trust = await trust.CountsAsync(Admin.UserId, Now, ct));
         }
         if (Admin.IsOwner)
             await LoadAsync("Admin activity", async () => Activity = await admins.RecentLogAsync(8, ct));
@@ -159,6 +161,22 @@ public sealed class IndexModel(CurrentAdmin current, ISocialStore social, IStore
         "community.active" => "Published a comment",
         "community.inactive" => "Took down a comment",
         "business.active" => "Approved a business",
+        "business.badge.give" => "Gave the badge to a business",
+        "business.badge.ask" => "Asked an owner for more about the badge",
+        "business.badge.refuse" => "Refused a badge",
+        "business.badge.resume" => "Showed a badge again",
+        "business.badge.remove" => "Removed a badge",
+        "business.report.ask" => "Asked an owner about a report",
+        "business.report.notice" => "Put a notice on a listing",
+        "business.report.unnotice" => "Removed a notice from a listing",
+        "business.report.suspend" => "Suspended a business after a report",
+        "business.report.close" => "Closed reports about a business",
+        "business.review.show" => "Approved a review",
+        "business.review.refuse" => "Refused a review",
+        "business.review.keep" => "Kept a review an owner asked to check",
+        "business.review.ask" => "Asked a reviewer for proof",
+        "business.review.remove" => "Removed a review",
+        "business.review.unreply" => "Removed an owner's reply",
         "admins.access" => "Changed admin access",
         "event.create" => "Created an event",
         "event.publish" => "Published an event",
