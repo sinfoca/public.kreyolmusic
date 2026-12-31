@@ -157,6 +157,10 @@ builder.Services.AddScoped<ContestService>();
 builder.Services.AddScoped<ContestEmails>();
 if (config.GetValue("Contests:DrawEnabled", !builder.Environment.IsDevelopment()))
     builder.Services.AddHostedService<ContestDrawWorker>();
+// Short links for QR codes (/go/{code}), made at /admin/qr-codes.
+builder.Services.AddSingleton<KreyolMusic.Core.Links.IShortLinkStore, KreyolMusic.Core.Links.NpgsqlShortLinkStore>();
+builder.Services.AddScoped<KreyolMusic.Core.Links.ShortLinkService>();
+builder.Services.AddSingleton<ShortLinkPages>();
 builder.Services.AddScoped<CurrentAdmin>();
 
 // ---- Automatic translation --------------------------------------------------------------------
@@ -238,6 +242,7 @@ builder.Services.AddRazorPages(o =>
     o.Conventions.AddPageRoute("/Admin/ArticleEdit", "admin/articles/{id:long}");
     o.Conventions.AddPageRoute("/Admin/EventEdit", "admin/events/{id:long}");
     o.Conventions.AddPageRoute("/Admin/ContestEdit", "admin/contests/{id:long}/edit");
+    o.Conventions.AddPageRoute("/Admin/QrCodeEdit", "admin/qr-codes/{code:regex(^[a-z0-9]{{4,20}}$)}/edit");
     o.Conventions.AddPageRoute("/Admin/ArtistEdit", "admin/artists/{id:int}");
     o.Conventions.AddPageRoute("/Admin/ReleaseEdit", "admin/music/{id:long}");
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
@@ -347,7 +352,7 @@ app.MapGet("/version", (HttpContext ctx) =>
     return Results.Text(commit);
 });
 app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
-    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/email/\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
+    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/email/\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\nDisallow: /go/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
     "text/plain"));
 // Sitemaps: an index, section files (split every 10,000 URLs) and the Google News sitemap.
 const string XmlType = "application/xml; charset=utf-8";
@@ -433,6 +438,17 @@ app.MapGet(AppLink.Path, (HttpContext ctx) =>
     ctx.Response.Headers["X-Robots-Tag"] = "noindex";
     var lang = KreyolMusic.Core.Routing.Languages.Negotiate(ctx.Request.Cookies[HttpContextExtensions.LangCookie], ctx.Request.Headers.AcceptLanguage);
     return Results.Redirect(AppLink.StoreFor(ctx.Request.Headers.UserAgent, radio) ?? KreyolMusic.Core.Routing.SiteUrls.Radio(lang));
+});
+// A QR code's short link: counts the scan, then opens the page in the visitor's language. Not permanent and never kept, so
+// every scan is counted and an owner can change where a printed code leads. An unknown code opens the home page.
+app.MapGet("/go/{code}", async (string code, KreyolMusic.Core.Links.IShortLinkStore links, ShortLinkPages pages, TimeProvider time,
+    HttpContext ctx, CancellationToken ct) =>
+{
+    ctx.Response.Headers.CacheControl = "no-store";
+    ctx.Response.Headers["X-Robots-Tag"] = "noindex";
+    var lang = ctx.CurrentLang();
+    var target = KreyolMusic.Core.Links.ShortLinkService.IsCode(code) ? await links.OpenAsync(code, count: true, time.GetUtcNow(), ct) : null;
+    return Results.Redirect(target is null ? KreyolMusic.Core.Routing.SiteUrls.Home(lang) : await pages.PathAsync(target, lang, ct));
 });
 // Marketplace: a store's logo (stored in the database), and the tracked "Visit store" link.
 app.MapGet("/market/logo/{id:long}", async (long id, IStoreRepository stores, HttpContext ctx, CancellationToken ct) =>
