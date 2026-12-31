@@ -19,6 +19,7 @@ public sealed class EventModel(
     SocialBlockLoader socialLoader,
     IEventGoingStore goingStore,
     ITranslationStore translations,
+    MoreLikeThis moreLikeThis,
     TimeProvider time) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
@@ -36,6 +37,7 @@ public sealed class EventModel(
     public string? GoingFlash { get; private set; }
     public string ShareUrl { get; private set; } = "";
     public SocialBlock Social { get; private set; } = null!;
+    public IReadOnlyList<MorePick> More { get; private set; } = [];
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -63,7 +65,8 @@ public sealed class EventModel(
         if (ev.Lang != ev.OriginalLang && await translations.IsAutomaticAsync(TranslationKind.Event, ev.EventId, ev.Lang, ct))
             TranslatedFrom = originalPath;
         ShareUrl = HttpContext.Origin() + canonicalPath;
-        if (!ev.IsHistorical && ev.LastDay >= DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime))
+        var today = DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime);
+        if (!ev.IsHistorical && ev.LastDay >= today)
             Going = await goingStore.GetStateAsync(User.MemberId(), ev.EventId, ct);
         GoingFlash = TempData[GoingModel.FlashKey] as string;
         var meta = new PageMeta
@@ -84,6 +87,7 @@ public sealed class EventModel(
 
         Social = await socialLoader.LoadAsync(urlLang, TargetType.Event, ev.EventId, canonicalPath, "social.comments",
             TempData[SocialBlock.FlashKey] as string, ct);
+        More = await moreLikeThis.ForEventAsync(ev, urlLang, today, ct);
         return Page();
     }
 

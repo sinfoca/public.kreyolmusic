@@ -2580,6 +2580,9 @@
   <data name="next.title" xml:space="preserve">
     <value>Para seguir leyendo</value>
   </data>
+  <data name="next.more" xml:space="preserve">
+    <value>Más para descubrir</value>
+  </data>
   <data name="next.song" xml:space="preserve">
     <value>Escuchar una canción</value>
   </data>

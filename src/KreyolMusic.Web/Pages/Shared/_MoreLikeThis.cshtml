@@ -1,0 +1,21 @@
+@model (IReadOnlyList<MorePick> Picks, string Lang)
+@if (Model.Picks.Count > 0)
+{
+    <section class="read-next more-like-this" aria-labelledby="more-title">
+        <h2 id="more-title">@UiText.Get(Model.Lang, "next.more")</h2>
+        <div class="next-picks">
+            @foreach (var pick in Model.Picks)
+            {
+                <a class="next-pick" href="@pick.Url">
+                    @if (pick.ImageUrl is not null) { <img src="@pick.ImageUrl" alt="" loading="lazy" width="96" height="96" /> }
+                    else { <span class="initials" aria-hidden="true">♪</span> }
+                    <span>
+                        <small>@pick.Label</small>
+                        <strong lang="@(pick.TitleLang ?? Model.Lang)">@pick.Title</strong>
+                        @if (pick.By is not null) { <span class="by">@pick.By</span> }
+                    </span>
+                </a>
+            }
+        </div>
+    </section>
+}

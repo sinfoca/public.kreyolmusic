@@ -62,6 +62,7 @@ builder.Services.AddSingleton<NewsCategories>();
 builder.Services.AddSingleton<ReleaseCatalog>();
 builder.Services.AddSingleton<SongCatalog>();
 builder.Services.AddSingleton<HomeStories>();
+builder.Services.AddSingleton<MoreLikeThis>();
 builder.Services.AddSingleton<IRadioShowRepository, NpgsqlRadioShowRepository>();
 builder.Services.AddSingleton<IAboutRepository, NpgsqlAboutRepository>();
 builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();

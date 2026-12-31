@@ -257,6 +257,16 @@ thread names, else from its culture. The article is about that artist, else it f
 (`fans.topic.news_subcategories`; empty means any article) and shares words with the title. The song and article are
 kept for 10 minutes. Run 026 before deploying the site version that uses it.
 
+## Recipes and "More like this"
+
+An article with a heading "Ingredients" over a list and a heading "Preparation" over a numbered list, in any of the seven
+languages, gets the `Recipe` JSON-LD instead of `NewsArticle` (`RecipeReader`). Servings and times are read from the line
+that starts with "Servings", "Yield" or "Yield and time", and left out when they aren't there or aren't clear.
+
+Under each article (`MoreLikeThis`): articles on the same subject from the same culture, one from its Music & Dance articles
+and a song. Under each event: the next events, articles from its culture and the radio. The articles are the ones that follow
+in the list, going round at the end, so older ones are linked too. The lists are kept for 10 minutes.
+
 ## Automatic translation
 
 `TranslationWorker` runs every 2 minutes and translates up to 15 texts that have no translation yet: published articles,
