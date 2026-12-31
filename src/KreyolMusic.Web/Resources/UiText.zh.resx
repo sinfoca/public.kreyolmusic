@@ -2580,6 +2580,9 @@
   <data name="next.title" xml:space="preserve">
     <value>接下来看什么</value>
   </data>
+  <data name="next.more" xml:space="preserve">
+    <value>更多推荐</value>
+  </data>
   <data name="next.song" xml:space="preserve">
     <value>听一首歌</value>
   </data>

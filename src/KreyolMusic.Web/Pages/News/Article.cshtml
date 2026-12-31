@@ -49,6 +49,8 @@
         <img class="hero" src="@hero" alt="" width="1200" height="675" fetchpriority="high" />
     }
     <div class="body">@Html.Raw(Model.SafeBody)</div>
+    <div lang="@Model.Lang"><partial name="_Share" model="(Model.ShareUrl, a.Title, Model.Lang)" /></div>
 </article>
+<partial name="_MoreLikeThis" model="(Model.More, Model.Lang)" />
 <partial name="_Social" model="Model.Social" />
 <p><a href="@(Model.SubcategoryUrl ?? SiteUrls.NewsList(Model.Lang))">← @Model.T("article.back")</a></p>

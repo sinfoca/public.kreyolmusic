@@ -99,6 +99,35 @@ public static class JsonLd
             ["mainEntityOfPage"] = canonicalUrl,
         }, Options);
 
+    /// <summary>A recipe (https://developers.google.com/search/docs/appearance/structured-data/recipe). Google needs a
+    /// picture; the yield and the times are left out when the article doesn't give them.</summary>
+    public static string Recipe(Article a, Recipe recipe, string? cuisine, string canonicalUrl, string imageUrl, string? description) =>
+        JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "Recipe",
+            ["name"] = a.Title,
+            ["description"] = description,
+            ["image"] = new[] { imageUrl },
+            ["datePublished"] = a.PublishedAt?.ToString("O"),
+            ["inLanguage"] = a.Lang,
+            ["author"] = new Dictionary<string, object?>
+            {
+                ["@type"] = a.AuthorName is null ? "Organization" : "Person",
+                ["name"] = a.AuthorName ?? "Kreyol Music",
+            },
+            ["publisher"] = new Dictionary<string, object?> { ["@id"] = OrgId },
+            ["recipeCuisine"] = cuisine,
+            ["recipeYield"] = recipe.Yield,
+            ["prepTime"] = Iso(recipe.PrepTime),
+            ["cookTime"] = Iso(recipe.CookTime),
+            ["recipeIngredient"] = recipe.Ingredients,
+            ["recipeInstructions"] = recipe.Steps.Select(s => new Dictionary<string, object?> { ["@type"] = "HowToStep", ["text"] = s }).ToArray(),
+            ["mainEntityOfPage"] = canonicalUrl,
+        }.Where(kv => kv.Value is not null).ToDictionary(kv => kv.Key, kv => kv.Value), Options);
+
+    private static string? Iso(TimeSpan? time) => time is { } t ? System.Xml.XmlConvert.ToString(t) : null;
+
     /// <summary>An event with a known place. Null for the others: Google needs a location
     /// (https://developers.google.com/search/docs/appearance/structured-data/event). Dates carry no time, because
     /// the site doesn't know it.</summary>

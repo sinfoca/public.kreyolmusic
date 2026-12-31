@@ -20,6 +20,7 @@ public sealed class ArticleModel(
     NewsCategories taxonomy,
     IContributorRepository contributors,
     IArticleViews views,
+    MoreLikeThis moreLikeThis,
     ITranslationStore translations,
     TimeProvider time,
     ILogger<ArticleModel> log) : SitePageModel
@@ -34,6 +35,8 @@ public sealed class ArticleModel(
     /// <summary>The short description's sanitized HTML, or null when it has no text.</summary>
     public string? SafeSummary { get; private set; }
     public SocialBlock Social { get; private set; } = null!;
+    public string ShareUrl { get; private set; } = "";
+    public IReadOnlyList<MorePick> More { get; private set; } = [];
 
     /// <summary>The author's contributor profile, when the author has one.</summary>
     public ContributorLink? Author { get; private set; }
@@ -83,6 +86,9 @@ public sealed class ArticleModel(
             TranslatedFrom = originalPath;
         var description = Describe(article);
         var image = MediaUrls.Resolve(storage, article.HeroImagePath);
+        ShareUrl = HttpContext.Origin() + canonicalPath;
+        var absoluteUrl = SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath);
+        var recipe = image is null ? null : RecipeReader.Read(SafeBody);
         var meta = new PageMeta
         {
             Title = $"{article.Title} | Kreyol Music",
@@ -94,7 +100,8 @@ public sealed class ArticleModel(
             PublishedAt = article.PublishedAt,
             Section = article.SubcategoryTitle,
             XDefaultPath = originalPath,
-            JsonLd = JsonLd.NewsArticle(article, SiteUrls.Absolute(storage.SiteBaseUrl, canonicalPath), image, description),
+            JsonLd = recipe is null ? JsonLd.NewsArticle(article, absoluteUrl, image, description)
+                : JsonLd.Recipe(article, recipe, Site?.Name.Trim(), absoluteUrl, image!, description),
         };
         // hreflang only for languages that really have a translation.
         foreach (var l in Languages.All.Where(article.HasLanguage))
@@ -102,6 +109,7 @@ public sealed class ArticleModel(
         Meta = meta;
         Social = await socialLoader.LoadAsync(urlLang, TargetType.News, article.NewsId, canonicalPath, "social.comments",
             TempData[SocialBlock.FlashKey] as string, ct);
+        More = await moreLikeThis.ForArticleAsync(article, urlLang, ct);
         await CountViewAsync(article.NewsId, ct);
         return Page();
     }

@@ -2129,6 +2129,9 @@
   <data name="next.title" xml:space="preserve">
     <value>Something to read next</value>
   </data>
+  <data name="next.more" xml:space="preserve">
+    <value>More like this</value>
+  </data>
   <data name="next.song" xml:space="preserve">
     <value>Listen to a song</value>
   </data>

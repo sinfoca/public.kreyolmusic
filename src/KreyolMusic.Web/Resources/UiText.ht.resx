@@ -2580,6 +2580,9 @@
   <data name="next.title" xml:space="preserve">
     <value>Yon lòt bagay pou li</value>
   </data>
+  <data name="next.more" xml:space="preserve">
+    <value>Lòt bagay pou dekouvri</value>
+  </data>
   <data name="next.song" xml:space="preserve">
     <value>Koute yon chante</value>
   </data>
