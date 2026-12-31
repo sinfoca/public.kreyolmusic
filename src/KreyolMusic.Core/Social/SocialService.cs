@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 
 namespace KreyolMusic.Core.Social;
 
-public enum SocialOutcome { Ok, NotAllowed, Suspended, NotFound, Invalid, TooMany, NoTopic, BadPoll, PollHasVotes }
+public enum SocialOutcome { Ok, NotAllowed, Suspended, Paused, NotFound, Invalid, TooMany, NoTopic, BadPoll, PollHasVotes }
 
 public sealed record SocialResult<T>(SocialOutcome Outcome, T? Value = default)
 {
@@ -92,6 +92,8 @@ public sealed partial class SocialService(
         var (author, problem) = await AuthorAsync(memberId, ct);
         if (author is null) return problem;
         if (CleanPoll(options) is not { Count: > 0 } poll) return SocialOutcome.BadPoll;
+        // A refused thread doesn't go back to the waiting list because its author changes the poll.
+        if (!author.CanModerate && await social.GetThreadAsync(threadId, ct) is { IsRefused: true }) return SocialOutcome.NotAllowed;
         return await social.SavePollAsync(threadId, memberId, poll, time.GetUtcNow(), ct) switch
         {
             "ok" => SocialOutcome.Ok,
@@ -150,11 +152,16 @@ public sealed partial class SocialService(
         return SocialOutcome.Ok;
     }
 
+    /// <summary>When an admin's pause on this fan's posting ends; null when they may post.</summary>
+    public Task<DateTimeOffset?> PausedUntilAsync(Guid memberId, CancellationToken ct = default) =>
+        social.GetPausedUntilAsync(memberId, time.GetUtcNow(), ct);
+
     private async Task<(Member? Member, SocialOutcome Problem)> AuthorAsync(Guid memberId, CancellationToken ct)
     {
         var m = await fans.GetMemberByIdAsync(memberId, ct);
         return m?.Status switch
         {
+            MemberStatus.Active when await PausedUntilAsync(memberId, ct) is not null => (null, SocialOutcome.Paused),
             MemberStatus.Active => (m, SocialOutcome.Ok),
             MemberStatus.Suspended => (null, SocialOutcome.Suspended),
             _ => (null, SocialOutcome.NotAllowed), // unknown member, or profile not completed

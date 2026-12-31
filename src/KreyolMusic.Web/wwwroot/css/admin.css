@@ -425,3 +425,13 @@ button.plain:hover { background: var(--soft); }
 .star path { fill: #fff; stroke: #c87516; stroke-width: 1.5; stroke-linejoin: round; }
 .star.on path { fill: #c87516; }
 @media (max-width: 560px) { .trust-events li { grid-template-columns: 1fr; gap: 0; } }
+
+/* Fans */
+.profile-card p { margin: 0; overflow-wrap: anywhere; }
+.admin-item form.fan-act { display: grid; gap: .9rem; justify-items: start; }
+.fan-act fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.fan-act legend { font-weight: 600; margin-bottom: .4rem; padding: 0; }
+.fan-act label:not(.reason) { display: flex; gap: .5rem; align-items: baseline; }
+.fan-act .reason { display: grid; gap: .3rem; width: 100%; font-weight: 600; }
+.fan-act small { font-weight: 400; color: var(--muted); }
+.fan-act textarea { width: 100%; padding: .5rem .6rem; font: inherit; font-weight: 400; border: 1px solid var(--border); border-radius: 8px; }

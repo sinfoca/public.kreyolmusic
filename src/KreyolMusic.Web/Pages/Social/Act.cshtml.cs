@@ -72,7 +72,8 @@ public sealed class ActModel(SocialService social, ISocialStore store, CurrentFa
     {
         var result = await social.AddCommentAsync(User.MemberId()!.Value, Type, Id, body, ct);
         if (result.Outcome == SocialOutcome.NotFound) return NotFound();
-        TempData[SocialBlock.FlashKey] = result.Ok ? T("social.sentForReview") : Problem(result.Outcome);
+        if (result.Ok || result.Outcome != SocialOutcome.Paused) // the page itself says that posting is paused
+            TempData[SocialBlock.FlashKey] = result.Ok ? T("social.sentForReview") : Problem(result.Outcome);
         var anchor = result.Ok ? $"#comment-{result.Value!.CommentId}" : "#comments";
         return Redirect(Back(returnUrl) + anchor);
     }
@@ -83,7 +84,7 @@ public sealed class ActModel(SocialService social, ISocialStore store, CurrentFa
         var outcome = await social.VoteAsync(User.MemberId()!.Value, Id, optionId, ct);
         if (outcome == SocialOutcome.NotFound) return NotFound();
         if (outcome == SocialOutcome.Ok) return Redirect(Back(returnUrl) + "#poll");
-        TempData[SocialBlock.FlashKey] = Problem(outcome);
+        if (outcome != SocialOutcome.Paused) TempData[SocialBlock.FlashKey] = Problem(outcome);
         return Redirect(Back(returnUrl) + "#comments");
     }
 

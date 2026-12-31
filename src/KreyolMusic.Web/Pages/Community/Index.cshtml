@@ -28,7 +28,15 @@
         </article>
     }
 
-    @if (Model.Me?.Status == MemberStatus.Active)
+    @if (Model.PausedUntil is { } until)
+    {
+        <partial name="_Paused" model="(until, Model.Lang)" />
+    }
+    else if (Model.Me?.Status == MemberStatus.Suspended)
+    {
+        <p class="error">@Model.T("social.suspended")</p>
+    }
+    else if (Model.Me?.Status == MemberStatus.Active)
     {
         <details class="start-thread" open="@(Model.Error is not null ? "open" : null)">
             <summary>@Model.T("community.start")</summary>
@@ -64,6 +72,7 @@
                         <option value="@s.SiteId" selected="@(Model.SiteId == s.SiteId ? "selected" : null)">@s.Name</option>
                     }
                 </select>
+                <p class="hint"><a href="@SiteUrls.CommunityGuidelines(Model.Lang)">@Model.T("legal.guidelines.title")</a></p>
                 <button type="submit">@Model.T("community.submit")</button>
             </form>
         </details>
@@ -119,7 +128,7 @@
                 </p>
                 @if (!t.IsActive)
                 {
-                    <p class="pending-note">@Model.T("social.pending")</p>
+                    <partial name="_NotPublic" model="(t.IsRefused, Model.Lang)" />
                 }
             </li>
         }

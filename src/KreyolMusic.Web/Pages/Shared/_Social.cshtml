@@ -44,7 +44,7 @@
                 <p class="text">@c.Body</p>
                 @if (!c.IsActive)
                 {
-                    <p class="pending-note">@T("social.pending")</p>
+                    <partial name="_NotPublic" model="(c.IsRefused, lang)" />
                 }
             </li>
         }
@@ -63,6 +63,7 @@
                 {
                     <p class="hint">@T("social.signinOnPost")</p>
                 }
+                <p class="hint"><a href="@SiteUrls.CommunityGuidelines(lang)">@T("legal.guidelines.title")</a></p>
                 <button type="submit">@T(Model.TargetType == TargetType.Thread ? "community.reply" : "social.post")</button>
             </form>
             break;
@@ -71,6 +72,9 @@
             break;
         case ViewerState.Suspended:
             <p class="error">@T("social.suspended")</p>
+            break;
+        case ViewerState.Paused:
+            <partial name="_Paused" model="(Model.PausedUntil!.Value, lang)" />
             break;
     }
 </section>

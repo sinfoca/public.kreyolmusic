@@ -179,6 +179,20 @@ businesses and playlists on the site, and can't open the admin. Owners search fo
 remove moderators at `/admin/moderators`; it applies at once and is written to `fans.admin_log`.
 Run `database/fans/028_admin_moderators.sql` before deploying the site version that uses it.
 
+## Regulating fans
+
+Admins with the Community section open `/admin/fans`: every fan with their posts, warnings and history. Each action needs a
+reason, which the fan gets by email in their language, and is written to `fans.member_action` and `fans.admin_log`.
+
+- **Warn**: nothing is blocked.
+- **Pause** for 7 or 30 days: the fan can sign in, but not comment, start a thread, react or vote. It ends by itself.
+- **Suspend**: the fan can't sign in, and every session ends (pages already open can last up to 15 minutes, without posting).
+- **Undo** ends a pause or a suspension. Pausing or suspending can also take down everything the fan posted.
+- A moderator can't be warned, paused or suspended until an owner removes them at `/admin/moderators`.
+
+The rules for fans are at `/{lang}/community-guidelines` (labels `legal.guidelines.*`).
+Run `database/fans/039_fan_moderation.sql` before deploying the site version that uses it.
+
 ## Home page hero
 
 Up to six slides, chosen by `HeroMix` and never empty. `fn_public_hero_list` (`database/public/009_hero_functions.sql`, run it before
@@ -443,8 +457,9 @@ Tables: `fans.comment`, `fans.reaction`, `fans.thread` (`database/fans/002_socia
 - Signed-in fans can comment on articles, events and shared playlists (`031_playlist_comments.sql`, run it before deploying) and react with 👍 ❤️ 🔥 👏 😂.
 - **Every comment, thread and reply is stored as `inactive`.** The public sees only `active` ones.
   The author sees their own inactive posts, marked "waiting for approval".
-- Admins and moderators open `/{lang}/moderation`, which lists inactive (or active) items with an
-  Activate / Deactivate button. They can switch an item either way at any time. Each change is logged
+- Admins and moderators open `/{lang}/moderation`, which lists waiting, active and refused items with
+  Activate, Refuse and Deactivate buttons. A refused post stays `inactive` with `refused_at` set: it leaves the waiting
+  list, and its author reads "Not approved". They can switch an item either way at any time. Each change is logged
   in `fans.audit_log`.
 - Reactions have no text, so they count immediately and need no approval.
 - Comments are plain text (no HTML). A fan can post 10 comments or threads per 10 minutes.

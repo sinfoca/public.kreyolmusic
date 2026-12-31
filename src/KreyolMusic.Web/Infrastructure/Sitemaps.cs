@@ -184,7 +184,7 @@ public sealed class Sitemaps(
         {
             SiteUrls.Home, l => SiteUrls.NewsList(l), SiteUrls.Music, SiteUrls.Playlists, l => SiteUrls.Events(l), l => SiteUrls.Artists(l),
             SiteUrls.Community, SiteUrls.Radio, SiteUrls.About, l => SiteUrls.Shows(l), l => SiteUrls.Contributors(l), SiteUrls.Cultures, SiteUrls.Contests, SiteUrls.Quiz,
-            SiteUrls.TermsOfUse, SiteUrls.UserAgreements,
+            SiteUrls.TermsOfUse, SiteUrls.UserAgreements, SiteUrls.CommunityGuidelines,
         };
         foreach (var c in await contests.ListAsync(time.GetUtcNow(), ct))
             pages.Add(l => SiteUrls.Contest(l, c.ContestId, c.Slug(l)));

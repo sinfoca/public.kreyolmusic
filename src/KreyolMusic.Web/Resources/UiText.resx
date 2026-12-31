@@ -3563,4 +3563,82 @@
   <data name="trust.mail.proof.text" xml:space="preserve">
     <value>The business asked us to check your review. Please add a receipt, a payment or a message about the sale. Only our team sees it, and your review stays on the page meanwhile.</value>
   </data>
+  <data name="social.refused" xml:space="preserve">
+    <value>Not approved. Only you can see this. Please read the</value>
+  </data>
+  <data name="social.paused" xml:space="preserve">
+    <value>You can't post, react or vote for now. This ends on</value>
+  </data>
+  <data name="moderation.refused" xml:space="preserve">
+    <value>Refused</value>
+  </data>
+  <data name="moderation.refuse" xml:space="preserve">
+    <value>Refuse</value>
+  </data>
+  <data name="fan.mail.reason" xml:space="preserve">
+    <value>The reason:</value>
+  </data>
+  <data name="fan.mail.warn.subject" xml:space="preserve">
+    <value>A warning about your posts on Kreyol Music</value>
+  </data>
+  <data name="fan.mail.warn.text" xml:space="preserve">
+    <value>Our team has a concern about what you posted. You can still post, but please follow the community guidelines. If it happens again, we may pause your posting or suspend your account.</value>
+  </data>
+  <data name="fan.mail.pause.subject" xml:space="preserve">
+    <value>Your posting on Kreyol Music is paused</value>
+  </data>
+  <data name="fan.mail.pause.text" xml:space="preserve">
+    <value>You can't post, react or vote in the community until {0}. You can still sign in and use the rest of the site.</value>
+  </data>
+  <data name="fan.mail.suspend.subject" xml:space="preserve">
+    <value>Your Kreyol Music account is suspended</value>
+  </data>
+  <data name="fan.mail.suspend.text" xml:space="preserve">
+    <value>You can't sign in, post, react or vote any more. If you think this is a mistake, write to us.</value>
+  </data>
+  <data name="fan.mail.restore.subject" xml:space="preserve">
+    <value>You can post on Kreyol Music again</value>
+  </data>
+  <data name="fan.mail.restore.text" xml:space="preserve">
+    <value>Our team has opened your account to posting again. Welcome back to the community.</value>
+  </data>
+  <data name="legal.guidelines.title" xml:space="preserve">
+    <value>Community guidelines</value>
+  </data>
+  <data name="legal.guidelines.1.title" xml:space="preserve">
+    <value>Be respectful</value>
+  </data>
+  <data name="legal.guidelines.1.text" xml:space="preserve">
+    <value>Talk to other fans the way you want them to talk to you. You can disagree. Insults, threats and harassment are not allowed.</value>
+  </data>
+  <data name="legal.guidelines.2.title" xml:space="preserve">
+    <value>No hate</value>
+  </data>
+  <data name="legal.guidelines.2.text" xml:space="preserve">
+    <value>Don't attack anyone for their origin, skin color, religion, gender, sexual orientation, disability or the language they speak.</value>
+  </data>
+  <data name="legal.guidelines.3.title" xml:space="preserve">
+    <value>No spam</value>
+  </data>
+  <data name="legal.guidelines.3.text" xml:space="preserve">
+    <value>Don't post the same thing again and again, advertising, or misleading links. If you have a business, list it in our business directory.</value>
+  </data>
+  <data name="legal.guidelines.4.title" xml:space="preserve">
+    <value>Protect people's privacy</value>
+  </data>
+  <data name="legal.guidelines.4.text" xml:space="preserve">
+    <value>Don't share someone's phone number, address, private messages or photos without their permission. Don't pretend to be someone else.</value>
+  </data>
+  <data name="legal.guidelines.5.title" xml:space="preserve">
+    <value>Keep it legal and fit for everyone</value>
+  </data>
+  <data name="legal.guidelines.5.text" xml:space="preserve">
+    <value>No sexual content and nothing illegal. Don't post music, videos or photos that you don't have the right to share. A link to the artist's own page is always welcome.</value>
+  </data>
+  <data name="legal.guidelines.6.title" xml:space="preserve">
+    <value>What happens if you break a rule</value>
+  </data>
+  <data name="legal.guidelines.6.text" xml:space="preserve">
+    <value>A moderator reads every post before it appears. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</value>
+  </data>
 </root>

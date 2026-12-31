@@ -2,11 +2,12 @@
 @model KreyolMusic.Web.Pages.Admin.CommunityModel
 @using KreyolMusic.Core.Routing
 @using KreyolMusic.Core.Social
-@{ var inactive = Model.Status == ContentStatus.Inactive; }
+@{ string? Current(string status) => Model.Status == status ? "page" : null; }
 <h1>Community</h1>
 <nav class="admin-tabs" aria-label="Status">
-    <a href="/admin/community?status=inactive" aria-current="@(inactive ? "page" : null)">Waiting (inactive)</a>
-    <a href="/admin/community?status=active" aria-current="@(inactive ? null : "page")">Live</a>
+    <a href="/admin/community?status=inactive" aria-current="@Current(ContentStatus.Inactive)">Waiting</a>
+    <a href="/admin/community?status=active" aria-current="@Current(ContentStatus.Active)">Live</a>
+    <a href="/admin/community?status=refused" aria-current="@Current(ContentStatus.Refused)">Refused</a>
     <a href="/admin/community/topics">Topics</a>
 </nav>
 <section class="admin-item admin-question">
@@ -29,33 +30,9 @@
     @foreach (var i in Model.Items)
     {
         <li class="admin-item" id="@i.Kind-@i.Id">
-            <p class="meta">
-                <strong>@(i.Kind == "thread" ? "Thread" : "Comment")</strong>
-                @if (i.Kind == "comment") { <span>on @(i.TargetType == TargetType.News ? "article" : i.TargetType) #@i.TargetId</span> }
-                · @i.AuthorName &lt;@i.AuthorEmail&gt;
-                · <time datetime="@i.CreatedAt.ToString("O")">@i.CreatedAt.ToString("d MMM yyyy, HH:mm")</time>
-                · <a href="@Model.LinkFor(i)">View</a>
-            </p>
-            @if (i.Title is not null) { <p class="title"><strong>@i.Title</strong></p> }
-            <p class="text">@i.Body</p>
-            @if (i.Kind == "thread" && Model.Polls.TryGetValue(i.Id, out var poll))
-            {
-                <p class="meta"><strong>Poll</strong></p>
-                <ul>@foreach (var o in poll.Options) { <li>@o.Label (@o.Votes)</li> }</ul>
-            }
-            <form method="post" action="/admin/community?handler=set&amp;tab=@Model.Status" asp-antiforgery="true">
-                <input type="hidden" name="kind" value="@i.Kind" />
-                <input type="hidden" name="id" value="@i.Id" />
-                @if (inactive)
-                {
-                    <button type="submit" name="status" value="active">Publish</button>
-                }
-                else
-                {
-                    <button type="submit" name="status" value="inactive" class="secondary">Take down</button>
-                }
-            </form>
-            @if (!inactive && i.Kind == "thread" && Model.Question?.ThreadId != i.Id)
+            @{ var post = (i, i.Kind == "thread" ? Model.Polls.GetValueOrDefault(i.Id) : null, "/admin/community?handler=set&tab=" + Model.Status, true); }
+            <partial name="_FanPost" model="post" />
+            @if (Model.Status == ContentStatus.Active && i.Kind == "thread" && Model.Question?.ThreadId != i.Id)
             {
                 <form method="post" action="/admin/community?handler=question" asp-antiforgery="true">
                     <button type="submit" name="id" value="@i.Id">Make question of the week</button>

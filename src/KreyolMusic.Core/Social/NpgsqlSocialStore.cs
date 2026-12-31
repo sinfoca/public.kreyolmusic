@@ -175,6 +175,12 @@ public sealed class NpgsqlSocialStore(NpgsqlDataSource db) : ISocialStore
         CancellationToken ct = default)
     {
         await using var cmd = Call(db, "fans.fn_public_social_moderation_list", P("p_status", status), P("p_limit", limit));
+        return await ReadItemsAsync(cmd, ct);
+    }
+
+    /// <summary>Rows of fn_public_social_moderation_list and fn_public_admin_fan_post_list.</summary>
+    internal static async Task<IReadOnlyList<ModerationItem>> ReadItemsAsync(NpgsqlCommand cmd, CancellationToken ct)
+    {
         var list = new List<ModerationItem>();
         await using var r = await cmd.ExecuteReaderAsync(ct);
         while (await r.ReadAsync(ct))
@@ -191,9 +197,17 @@ public sealed class NpgsqlSocialStore(NpgsqlDataSource db) : ISocialStore
                 Body = r.GetString(7),
                 Status = r.GetString(8),
                 CreatedAt = r.GetFieldValue<DateTimeOffset>(9),
+                AuthorId = r.GetGuid(10),
             });
         }
         return list;
+    }
+
+    public async Task<DateTimeOffset?> GetPausedUntilAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default)
+    {
+        await using var cmd = Call(db, "fans.fn_public_social_pause_until", P("p_member_id", memberId), P("p_now", now));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        return await r.ReadAsync(ct) && !r.IsDBNull(0) ? r.GetFieldValue<DateTimeOffset>(0) : null;
     }
 
     public async Task<bool> SetStatusAsync(string kind, long id, string status, Guid moderatorId, DateTimeOffset now,
