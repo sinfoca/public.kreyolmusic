@@ -326,7 +326,8 @@ No Supabase Auth is used. Everything lives in the `fans` schema (`database/fans/
    replaying an old one revokes that whole session family (theft detection).
 4. "Sign out everywhere" revokes every refresh token of the fan.
 
-`database/fans/maintenance.sql` deletes expired codes and tokens; run it daily as the database owner.
+`database/fans/maintenance.sql` schedules a daily job in the database (pg_cron, 07:10 UTC) that deletes sign-in codes after 7 days,
+expired sessions after 7 days, signed-out ones after 30 days and security log entries after 12 months. Run it once, as the database owner.
 
 ## Events
 
