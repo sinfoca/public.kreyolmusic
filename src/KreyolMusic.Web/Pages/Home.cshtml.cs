@@ -77,7 +77,7 @@ public sealed class HomeModel(IEventRepository events, IMusicRepository music,
         var days = await hero.GetTodayAsync(Lang, today, ct);
         var contest = (await contests.ListAsync(now, ct)).Where(c => c.Phase(now) == ContestPhase.Open).MinBy(c => c.ClosesAt);
         Slides = HeroMix.Compose(today, (int)(now.ToUnixTimeSeconds() / 3600), days.Events, days.Articles, groups.Upcoming,
-            featured.Count > 0 ? featured : Releases, contest, stories);
+            featured.Count > 0 ? featured : Releases, contest, await hero.GetFillersAsync(Lang, 60, ct));
         var inHero = Slides.Where(s => s.Article is not null).Select(s => s.Article!.NewsId).ToHashSet();
         Stories = stories.Where(a => !inHero.Contains(a.NewsId)).Take(StoryCount).ToList();
 
