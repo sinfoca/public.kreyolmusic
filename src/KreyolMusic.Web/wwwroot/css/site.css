@@ -250,6 +250,11 @@ main { padding: var(--space-6) 0 var(--space-8); }
 
 /* Article and event pages */
 .article { width: var(--container-reading); margin: 0 auto; }
+/* The short description is HTML from the editor: keep its paragraphs close, and drop pasted text colours and backgrounds. */
+.article .lead { margin: 0 0 1em; overflow-wrap: break-word; }
+.article .lead p { margin: 0 0 .6em; }
+.article .lead p:last-child { margin-bottom: 0; }
+.article .lead [style] { color: inherit !important; background: none !important; }
 .article h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); line-height: .95; letter-spacing: -.045em; font-weight: 700; margin: var(--space-4) 0; }
 .legal h2 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-lg); line-height: 1.25; }
 .legal p { margin: 0 0 var(--space-3); }
