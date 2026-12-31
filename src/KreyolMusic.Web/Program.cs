@@ -364,6 +364,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 app.UseMiddleware<SecurityHeadersMiddleware>();
+app.UseMiddleware<MainAddressMiddleware>();
 app.UseStatusCodePagesWithReExecute("/not-found");
 app.UseStaticFiles();
 app.UseMiddleware<UrlNormalizationMiddleware>();

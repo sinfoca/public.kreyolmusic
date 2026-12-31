@@ -84,7 +84,7 @@ jobs:
         run: |
           site="${{ steps.deploy.outputs.webapp-url }}"
           for i in $(seq 40); do
-            if [ "$(curl -fsS -m 20 "$site/version")" = "$GITHUB_SHA" ] && curl -fsS -m 20 -o /dev/null "$site/en"; then
+            if [ "$(curl -fsS -m 20 "$site/version")" = "$GITHUB_SHA" ] && curl -fsSL -m 20 -o /dev/null "$site/en"; then
               echo "Version $GITHUB_SHA is live"
               exit 0
             fi
