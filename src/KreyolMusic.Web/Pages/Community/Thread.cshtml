@@ -22,7 +22,7 @@
     </p>
     @if (!t.IsActive)
     {
-        <p class="pending-note" lang="@Model.Lang">@Model.T("social.pending")</p>
+        <partial name="_NotPublic" model="(t.IsRefused, Model.Lang)" />
     }
     <p class="text">@t.ShownBody</p>
     @if (t.Translation is not null)

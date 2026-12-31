@@ -30,6 +30,12 @@ public sealed class DeleteModel(IFanStore store, IStoreRepository stores, FanCoo
             Error = T("delete.wrongEmail");
             return Page();
         }
+        // Deleting would also delete the suspension, and the same email could join again. They can write to us instead.
+        if (Member.Status == MemberStatus.Suspended)
+        {
+            Error = T("signin.suspended");
+            return Page();
+        }
         await store.DeleteMemberAsync(Member.MemberId, ct);
         // Kept for security without saying who it was: the account and its email are gone.
         await store.AuditAsync(new AuditEntry("member.delete", null, null, null, null), time.GetUtcNow(), ct);

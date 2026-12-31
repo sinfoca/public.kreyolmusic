@@ -57,6 +57,10 @@ public interface ISocialStore
     /// <summary>The thread pinned as the question of the week, or null. Admins pin it (IAdminStore.SetWeeklyQuestionAsync).</summary>
     Task<CommunityThread?> GetWeeklyQuestionAsync(CancellationToken ct = default);
 
+    /// <summary>When the fan's pause ends, or null when they may post.</summary>
+    Task<DateTimeOffset?> GetPausedUntilAsync(Guid memberId, DateTimeOffset now, CancellationToken ct = default);
+
+    /// <summary>Waiting (inactive), active or refused comments and threads, newest first.</summary>
     Task<IReadOnlyList<ModerationItem>> ListForModerationAsync(string status, int limit, CancellationToken ct = default);
 
     /// <summary>Sets the status of a comment or thread. False if it doesn't exist.</summary>

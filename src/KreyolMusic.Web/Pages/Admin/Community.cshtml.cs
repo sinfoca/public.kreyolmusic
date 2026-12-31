@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Admin;
 
-/// <summary>/admin/community: fans' comments and threads, waiting (inactive) or live, with a button to switch each.</summary>
+/// <summary>/admin/community: fans' comments and threads, waiting, live or refused, with buttons to publish or refuse each.</summary>
 public sealed class CommunityModel(CurrentAdmin current, ISocialStore social, AdminService admins) : AdminPageModel(current)
 {
     protected override string? RequiredSection => AdminSections.Community;
@@ -21,7 +21,7 @@ public sealed class CommunityModel(CurrentAdmin current, ISocialStore social, Ad
     public async Task OnGetAsync(CancellationToken ct)
     {
         Title = "Community";
-        if (!ContentStatus.IsValid(Status)) Status = ContentStatus.Inactive;
+        Status = ContentStatus.List(Status);
         Items = await social.ListForModerationAsync(Status, 200, ct);
         Polls = await social.GetPollsAsync(Items.Where(i => i.Kind == "thread").Select(i => i.Id).ToList(), null, ct);
         Question = await social.GetWeeklyQuestionAsync(ct);
@@ -32,8 +32,8 @@ public sealed class CommunityModel(CurrentAdmin current, ISocialStore social, Ad
         var outcome = await admins.SetCommentStatusAsync(Admin, kind, id, status, HttpContext.ClientIp(), ct);
         if (outcome == AdminOutcome.NotFound) return NotFound();
         if (outcome != AdminOutcome.Ok) return BadRequest();
-        SetFlash(status == ContentStatus.Active ? "Published." : "Taken down.");
-        return Redirect($"/admin/community?status={(tab == ContentStatus.Active ? ContentStatus.Active : ContentStatus.Inactive)}");
+        SetFlash(Done(status, tab));
+        return Redirect($"/admin/community?status={ContentStatus.List(tab)}");
     }
 
     /// <summary>Pins a live thread as the question of the week; without an id, unpins the current one.</summary>
@@ -46,7 +46,10 @@ public sealed class CommunityModel(CurrentAdmin current, ISocialStore social, Ad
         return Redirect("/admin/community?status=active");
     }
 
-    public string LinkFor(ModerationItem i) => i.TargetType switch
+    public static string Done(string status, string? was) =>
+        status == ContentStatus.Active ? "Published." : was == ContentStatus.Active ? "Taken down." : "Refused.";
+
+    public static string LinkFor(ModerationItem i) => i.TargetType switch
     {
         TargetType.Thread => $"{SiteUrls.Community(Languages.Default)}/{i.TargetId}" + (i.Kind == "comment" ? $"#comment-{i.Id}" : ""),
         TargetType.News => $"/{Languages.Default}/news/{i.TargetId}#comment-{i.Id}",

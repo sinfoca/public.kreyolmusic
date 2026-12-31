@@ -4204,4 +4204,108 @@
     <value>お店からレビューの確認依頼がありました。領収書、支払い記録、やり取りのメッセージなどを追加してください。見るのは私たちのチームだけで、その間もレビューは掲載されます。</value>
     <comment>The business asked us to check your review. Please add a receipt, a payment or a message about the sale. Only our team sees it, and your review stays on the page meanwhile.</comment>
   </data>
+  <data name="social.refused" xml:space="preserve">
+    <value>承認されませんでした。あなただけに表示されています。こちらをお読みください：</value>
+    <comment>Not approved. Only you can see this. Please read the</comment>
+  </data>
+  <data name="social.paused" xml:space="preserve">
+    <value>現在、投稿・リアクション・投票はできません。終了日時：</value>
+    <comment>You can't post, react or vote for now. This ends on</comment>
+  </data>
+  <data name="moderation.refused" xml:space="preserve">
+    <value>却下済み</value>
+    <comment>Refused</comment>
+  </data>
+  <data name="moderation.refuse" xml:space="preserve">
+    <value>却下する</value>
+    <comment>Refuse</comment>
+  </data>
+  <data name="fan.mail.reason" xml:space="preserve">
+    <value>理由：</value>
+    <comment>The reason:</comment>
+  </data>
+  <data name="fan.mail.warn.subject" xml:space="preserve">
+    <value>Kreyol Musicでの投稿に関する警告</value>
+    <comment>A warning about your posts on Kreyol Music</comment>
+  </data>
+  <data name="fan.mail.warn.text" xml:space="preserve">
+    <value>あなたの投稿について、運営チームが問題を確認しました。引き続き投稿できますが、コミュニティガイドラインを守ってください。繰り返された場合、投稿の一時停止またはアカウントの停止を行うことがあります。</value>
+    <comment>Our team has a concern about what you posted. You can still post, but please follow the community guidelines. If it happens again, we may pause your posting or suspend your account.</comment>
+  </data>
+  <data name="fan.mail.pause.subject" xml:space="preserve">
+    <value>Kreyol Musicでの投稿が一時停止されました</value>
+    <comment>Your posting on Kreyol Music is paused</comment>
+  </data>
+  <data name="fan.mail.pause.text" xml:space="preserve">
+    <value>{0}まで、コミュニティでの投稿・リアクション・投票はできません。ログインやサイトのほかの機能は引き続きご利用いただけます。</value>
+    <comment>You can't post, react or vote in the community until {0}. You can still sign in and use the rest of the site.</comment>
+  </data>
+  <data name="fan.mail.suspend.subject" xml:space="preserve">
+    <value>Kreyol Musicのアカウントが停止されました</value>
+    <comment>Your Kreyol Music account is suspended</comment>
+  </data>
+  <data name="fan.mail.suspend.text" xml:space="preserve">
+    <value>ログイン、投稿、リアクション、投票ができなくなりました。間違いだと思われる場合は、ご連絡ください。</value>
+    <comment>You can't sign in, post, react or vote any more. If you think this is a mistake, write to us.</comment>
+  </data>
+  <data name="fan.mail.restore.subject" xml:space="preserve">
+    <value>Kreyol Musicに再び投稿できるようになりました</value>
+    <comment>You can post on Kreyol Music again</comment>
+  </data>
+  <data name="fan.mail.restore.text" xml:space="preserve">
+    <value>運営チームが投稿の制限を解除しました。コミュニティへお帰りなさい。</value>
+    <comment>Our team has opened your account to posting again. Welcome back to the community.</comment>
+  </data>
+  <data name="legal.guidelines.title" xml:space="preserve">
+    <value>コミュニティガイドライン</value>
+    <comment>Community guidelines</comment>
+  </data>
+  <data name="legal.guidelines.1.title" xml:space="preserve">
+    <value>敬意を持つ</value>
+    <comment>Be respectful</comment>
+  </data>
+  <data name="legal.guidelines.1.text" xml:space="preserve">
+    <value>自分が話しかけられたいように、ほかのファンに接してください。意見が違ってもかまいません。侮辱、脅迫、嫌がらせは禁止です。</value>
+    <comment>Talk to other fans the way you want them to talk to you. You can disagree. Insults, threats and harassment are not allowed.</comment>
+  </data>
+  <data name="legal.guidelines.2.title" xml:space="preserve">
+    <value>ヘイトは禁止</value>
+    <comment>No hate</comment>
+  </data>
+  <data name="legal.guidelines.2.text" xml:space="preserve">
+    <value>出身、肌の色、宗教、性別、性的指向、障がい、話す言語を理由に、誰かを攻撃しないでください。</value>
+    <comment>Don't attack anyone for their origin, skin color, religion, gender, sexual orientation, disability or the language they speak.</comment>
+  </data>
+  <data name="legal.guidelines.3.title" xml:space="preserve">
+    <value>スパムは禁止</value>
+    <comment>No spam</comment>
+  </data>
+  <data name="legal.guidelines.3.text" xml:space="preserve">
+    <value>同じ内容の繰り返し、広告、誤解を招くリンクは投稿しないでください。お店や事業をお持ちの方は、ビジネスディレクトリにご登録ください。</value>
+    <comment>Don't post the same thing again and again, advertising, or misleading links. If you have a business, list it in our business directory.</comment>
+  </data>
+  <data name="legal.guidelines.4.title" xml:space="preserve">
+    <value>プライバシーを守る</value>
+    <comment>Protect people's privacy</comment>
+  </data>
+  <data name="legal.guidelines.4.text" xml:space="preserve">
+    <value>本人の許可なく、電話番号、住所、個人的なメッセージ、写真を公開しないでください。ほかの人になりすまさないでください。</value>
+    <comment>Don't share someone's phone number, address, private messages or photos without their permission. Don't pretend to be someone else.</comment>
+  </data>
+  <data name="legal.guidelines.5.title" xml:space="preserve">
+    <value>法律を守り、誰でも見られる内容に</value>
+    <comment>Keep it legal and fit for everyone</comment>
+  </data>
+  <data name="legal.guidelines.5.text" xml:space="preserve">
+    <value>性的な内容や違法な内容は禁止です。共有する権利のない音楽、動画、写真は投稿しないでください。アーティスト本人のページへのリンクはいつでも歓迎です。</value>
+    <comment>No sexual content and nothing illegal. Don't post music, videos or photos that you don't have the right to share. A link to the artist's own page is always welcome.</comment>
+  </data>
+  <data name="legal.guidelines.6.title" xml:space="preserve">
+    <value>ルールを破った場合</value>
+    <comment>What happens if you break a rule</comment>
+  </data>
+  <data name="legal.guidelines.6.text" xml:space="preserve">
+    <value>すべての投稿は、表示される前にモデレーターが確認します。投稿を却下または削除することがあります。また、警告、投稿の一時停止、アカウントの停止を行うこともあります。その場合は、理由をメールでお知らせします。間違いだと思われる場合は、ご連絡ください。</value>
+    <comment>A moderator reads every post before it appears. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</comment>
+  </data>
 </root>

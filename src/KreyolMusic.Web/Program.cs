@@ -155,6 +155,8 @@ builder.Services.AddSingleton<KreyolMusic.Core.Admin.ICatalogAdminStore, KreyolM
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IProfileAdminStore, KreyolMusic.Core.Admin.NpgsqlProfileAdminStore>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IModeratorStore, KreyolMusic.Core.Admin.NpgsqlModeratorStore>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.ModeratorService>();
+builder.Services.AddSingleton<KreyolMusic.Core.Admin.IFanAccountStore, KreyolMusic.Core.Admin.NpgsqlFanAccountStore>();
+builder.Services.AddScoped<FanDesk>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.CatalogAdminService>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.ProfileAdminService>();
 builder.Services.AddSingleton<KreyolMusic.Core.Fans.IMemberEventStore, KreyolMusic.Core.Fans.NpgsqlMemberEventStore>();
@@ -327,8 +329,9 @@ builder.Services.AddRazorPages(o =>
     // The live site's About page is /connect.
     o.Conventions.AddPageRoute("/About/Index", "about");
     o.Conventions.AddPageRoute("/About/Index", "connect");
-    // Terms of use and user agreements share a page; without a language, the live site's addresses.
+    // Terms of use, user agreements and community guidelines share a page; without a language, the live site's addresses.
     o.Conventions.AddPageRoute("/Legal/Index", "{lang:lang}/user-agreements");
+    o.Conventions.AddPageRoute("/Legal/Index", "{lang:lang}/community-guidelines");
     o.Conventions.AddPageRoute("/Legal/Index", "terms-of-use");
     o.Conventions.AddPageRoute("/Legal/Index", "user-agreements");
     o.Conventions.AddPageRoute("/Links/Index", "links");

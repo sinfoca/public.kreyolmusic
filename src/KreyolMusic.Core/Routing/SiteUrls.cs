@@ -111,6 +111,7 @@ public static class SiteUrls
     public static string Links(string lang) => $"/{lang}/links";
     public static string TermsOfUse(string lang) => $"/{lang}/terms-of-use";
     public static string UserAgreements(string lang) => $"/{lang}/user-agreements";
+    public static string CommunityGuidelines(string lang) => $"/{lang}/community-guidelines";
 
     public static string Radio(string lang) => $"/{lang}/radio";
     /// <summary>The small pop-out player window, which keeps playing while the visitor browses.</summary>

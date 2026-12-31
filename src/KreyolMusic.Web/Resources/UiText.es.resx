@@ -4204,4 +4204,108 @@
     <value>El negocio nos pidió revisar tu opinión. Añade un recibo, un pago o un mensaje sobre la venta. Solo lo ve nuestro equipo y tu opinión sigue en la página mientras tanto.</value>
     <comment>The business asked us to check your review. Please add a receipt, a payment or a message about the sale. Only our team sees it, and your review stays on the page meanwhile.</comment>
   </data>
+  <data name="social.refused" xml:space="preserve">
+    <value>No aprobado. Solo tú puedes verlo. Lee las</value>
+    <comment>Not approved. Only you can see this. Please read the</comment>
+  </data>
+  <data name="social.paused" xml:space="preserve">
+    <value>Por ahora no puedes publicar, reaccionar ni votar. Esto termina el</value>
+    <comment>You can't post, react or vote for now. This ends on</comment>
+  </data>
+  <data name="moderation.refused" xml:space="preserve">
+    <value>Rechazado</value>
+    <comment>Refused</comment>
+  </data>
+  <data name="moderation.refuse" xml:space="preserve">
+    <value>Rechazar</value>
+    <comment>Refuse</comment>
+  </data>
+  <data name="fan.mail.reason" xml:space="preserve">
+    <value>El motivo:</value>
+    <comment>The reason:</comment>
+  </data>
+  <data name="fan.mail.warn.subject" xml:space="preserve">
+    <value>Una advertencia sobre tus publicaciones en Kreyol Music</value>
+    <comment>A warning about your posts on Kreyol Music</comment>
+  </data>
+  <data name="fan.mail.warn.text" xml:space="preserve">
+    <value>A nuestro equipo le preocupa lo que publicaste. Todavía puedes publicar, pero sigue las normas de la comunidad. Si vuelve a pasar, podríamos impedirte publicar por un tiempo o suspender tu cuenta.</value>
+    <comment>Our team has a concern about what you posted. You can still post, but please follow the community guidelines. If it happens again, we may pause your posting or suspend your account.</comment>
+  </data>
+  <data name="fan.mail.pause.subject" xml:space="preserve">
+    <value>Tus publicaciones en Kreyol Music están en pausa</value>
+    <comment>Your posting on Kreyol Music is paused</comment>
+  </data>
+  <data name="fan.mail.pause.text" xml:space="preserve">
+    <value>No puedes publicar, reaccionar ni votar en la comunidad hasta el {0}. Todavía puedes iniciar sesión y usar el resto del sitio.</value>
+    <comment>You can't post, react or vote in the community until {0}. You can still sign in and use the rest of the site.</comment>
+  </data>
+  <data name="fan.mail.suspend.subject" xml:space="preserve">
+    <value>Tu cuenta de Kreyol Music está suspendida</value>
+    <comment>Your Kreyol Music account is suspended</comment>
+  </data>
+  <data name="fan.mail.suspend.text" xml:space="preserve">
+    <value>Ya no puedes iniciar sesión, publicar, reaccionar ni votar. Si crees que es un error, escríbenos.</value>
+    <comment>You can't sign in, post, react or vote any more. If you think this is a mistake, write to us.</comment>
+  </data>
+  <data name="fan.mail.restore.subject" xml:space="preserve">
+    <value>Ya puedes volver a publicar en Kreyol Music</value>
+    <comment>You can post on Kreyol Music again</comment>
+  </data>
+  <data name="fan.mail.restore.text" xml:space="preserve">
+    <value>Nuestro equipo te permite publicar de nuevo. Qué bueno tenerte otra vez en la comunidad.</value>
+    <comment>Our team has opened your account to posting again. Welcome back to the community.</comment>
+  </data>
+  <data name="legal.guidelines.title" xml:space="preserve">
+    <value>Normas de la comunidad</value>
+    <comment>Community guidelines</comment>
+  </data>
+  <data name="legal.guidelines.1.title" xml:space="preserve">
+    <value>Sé respetuoso</value>
+    <comment>Be respectful</comment>
+  </data>
+  <data name="legal.guidelines.1.text" xml:space="preserve">
+    <value>Habla con los demás fans como quieres que te hablen a ti. Puedes no estar de acuerdo. No se permiten insultos, amenazas ni acoso.</value>
+    <comment>Talk to other fans the way you want them to talk to you. You can disagree. Insults, threats and harassment are not allowed.</comment>
+  </data>
+  <data name="legal.guidelines.2.title" xml:space="preserve">
+    <value>Sin odio</value>
+    <comment>No hate</comment>
+  </data>
+  <data name="legal.guidelines.2.text" xml:space="preserve">
+    <value>No ataques a nadie por su origen, color de piel, religión, género, orientación sexual, discapacidad o el idioma que habla.</value>
+    <comment>Don't attack anyone for their origin, skin color, religion, gender, sexual orientation, disability or the language they speak.</comment>
+  </data>
+  <data name="legal.guidelines.3.title" xml:space="preserve">
+    <value>Sin spam</value>
+    <comment>No spam</comment>
+  </data>
+  <data name="legal.guidelines.3.text" xml:space="preserve">
+    <value>No publiques lo mismo una y otra vez, ni publicidad, ni enlaces engañosos. Si tienes un negocio, regístralo en nuestro directorio.</value>
+    <comment>Don't post the same thing again and again, advertising, or misleading links. If you have a business, list it in our business directory.</comment>
+  </data>
+  <data name="legal.guidelines.4.title" xml:space="preserve">
+    <value>Protege la privacidad de los demás</value>
+    <comment>Protect people's privacy</comment>
+  </data>
+  <data name="legal.guidelines.4.text" xml:space="preserve">
+    <value>No compartas el teléfono, la dirección, los mensajes privados ni las fotos de alguien sin su permiso. No te hagas pasar por otra persona.</value>
+    <comment>Don't share someone's phone number, address, private messages or photos without their permission. Don't pretend to be someone else.</comment>
+  </data>
+  <data name="legal.guidelines.5.title" xml:space="preserve">
+    <value>Que sea legal y apto para todos</value>
+    <comment>Keep it legal and fit for everyone</comment>
+  </data>
+  <data name="legal.guidelines.5.text" xml:space="preserve">
+    <value>Nada de contenido sexual ni ilegal. No publiques música, videos o fotos que no tienes derecho a compartir. Un enlace a la página del artista siempre es bienvenido.</value>
+    <comment>No sexual content and nothing illegal. Don't post music, videos or photos that you don't have the right to share. A link to the artist's own page is always welcome.</comment>
+  </data>
+  <data name="legal.guidelines.6.title" xml:space="preserve">
+    <value>Qué pasa si no cumples una norma</value>
+    <comment>What happens if you break a rule</comment>
+  </data>
+  <data name="legal.guidelines.6.text" xml:space="preserve">
+    <value>Un moderador lee cada publicación antes de que aparezca. Podemos rechazarla o retirarla. También podemos advertirte, pausar tus publicaciones por un tiempo o suspender tu cuenta. En ese caso, te enviamos el motivo por correo. Si crees que nos equivocamos, escríbenos.</value>
+    <comment>A moderator reads every post before it appears. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</comment>
+  </data>
 </root>

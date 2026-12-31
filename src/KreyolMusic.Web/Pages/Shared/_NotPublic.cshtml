@@ -1,0 +1,10 @@
+@model (bool Refused, string Lang)
+@* Under a fan's own post that the public can't see: waiting for approval, or refused. *@
+<p class="pending-note" lang="@Model.Lang">@if (Model.Refused)
+{
+    <text>@UiText.Get(Model.Lang, "social.refused") <a href="@SiteUrls.CommunityGuidelines(Model.Lang)">@UiText.Get(Model.Lang, "legal.guidelines.title")</a></text>
+}
+else
+{
+    @UiText.Get(Model.Lang, "social.pending")
+}</p>

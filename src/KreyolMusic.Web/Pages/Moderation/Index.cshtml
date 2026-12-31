@@ -3,13 +3,14 @@
 @using KreyolMusic.Core.Social
 @{
     var culture = System.Globalization.CultureInfo.GetCultureInfo(Model.Lang);
-    var showingInactive = Model.Status == ContentStatus.Inactive;
+    string? Current(string status) => Model.Status == status ? "page" : null;
 }
 <section class="moderation">
     <h1 class="page-title">@Model.T("moderation.title")</h1>
     <nav class="tabs" aria-label="@Model.T("moderation.title")">
-        <a href="@SiteUrls.Moderation(Model.Lang)?status=inactive" aria-current="@(showingInactive ? "page" : null)">@Model.T("moderation.inactive")</a>
-        <a href="@SiteUrls.Moderation(Model.Lang)?status=active" aria-current="@(showingInactive ? null : "page")">@Model.T("moderation.active")</a>
+        <a href="@SiteUrls.Moderation(Model.Lang)?status=inactive" aria-current="@Current(ContentStatus.Inactive)">@Model.T("moderation.inactive")</a>
+        <a href="@SiteUrls.Moderation(Model.Lang)?status=active" aria-current="@Current(ContentStatus.Active)">@Model.T("moderation.active")</a>
+        <a href="@SiteUrls.Moderation(Model.Lang)?status=refused" aria-current="@Current(ContentStatus.Refused)">@Model.T("moderation.refused")</a>
         <a href="@SiteUrls.StoreModeration(Model.Lang)">@Model.T("market.moderation")</a>
         <a href="@SiteUrls.PlaylistModeration(Model.Lang)">@Model.T("playlists.title")</a>
     </nav>
@@ -38,13 +39,13 @@
                 <form method="post" action="@SiteUrls.Moderation(Model.Lang)?handler=set&amp;tab=@Model.Status" asp-antiforgery="true">
                     <input type="hidden" name="kind" value="@i.Kind" />
                     <input type="hidden" name="id" value="@i.Id" />
-                    @if (showingInactive)
+                    @if (Model.Status != ContentStatus.Active)
                     {
                         <button type="submit" name="status" value="active">@Model.T("moderation.activate")</button>
                     }
-                    else
+                    @if (Model.Status != ContentStatus.Refused)
                     {
-                        <button type="submit" name="status" value="inactive" class="secondary">@Model.T("moderation.deactivate")</button>
+                        <button type="submit" name="status" value="inactive" class="secondary">@Model.T(Model.Status == ContentStatus.Active ? "moderation.deactivate" : "moderation.refuse")</button>
                     }
                 </form>
             </li>

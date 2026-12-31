@@ -35,6 +35,8 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
     /// <summary>The pinned question of the week: on the first page of the unfiltered list only.</summary>
     public CommunityThread? Question { get; private set; }
     public Member? Me { get; private set; }
+    /// <summary>While an admin's pause on the viewer's posting lasts.</summary>
+    public DateTimeOffset? PausedUntil { get; private set; }
     public bool HasMore { get; private set; }
     public string? Error { get; private set; }
     public string? Flash { get; private set; }
@@ -75,6 +77,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
         // Read from the query itself: "page" is also Razor Pages' own route value, which binding would pick first.
         PageNumber = int.TryParse(Request.Query["page"], out var page) ? Math.Clamp(page, 1, 1000) : 1;
         Me = await current.GetAsync(ct);
+        if (Me?.Status == MemberStatus.Active) PausedUntil = await social.PausedUntilAsync(Me.MemberId, ct);
         Sites = await sites.AllAsync(ct);
         var topics = await store.ListTopicsAsync(ct);
         Topics = topics.Where(t => t.IsActive).ToList();
