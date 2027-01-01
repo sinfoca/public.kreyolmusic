@@ -899,8 +899,9 @@ details[open] > .ab-year .ab-who { display: none; }
 .slide-text h2 a:hover { text-decoration: underline; color: inherit; }
 .slide-summary { margin: var(--space-2) 0 0; color: #ffffffcc; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .hero-bar { display: flex; align-items: stretch; border-top: 1px solid #ffffff26; }
-.hero-rail { flex: 1; min-width: 0; display: flex; list-style: none; margin: 0; padding: 0; }
-.hero-rail li { flex: 1 1 0; min-width: 0; border-right: 1px solid #ffffff1a; }
+/* More titles than fit scroll sideways; slider.js keeps the current one in view. */
+.hero-rail { flex: 1; min-width: 0; display: flex; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #ffffff4d transparent; }
+.hero-rail li { flex: 1 0 128px; min-width: 0; border-right: 1px solid #ffffff1a; }
 .hero-rail a { display: block; height: 100%; padding: var(--space-2) var(--space-3) var(--space-3); color: #ffffffc4; text-decoration: none; font-size: 12px; line-height: 1.3; border-top: 3px solid transparent; }
 .hero-rail a:hover { background: #ffffff14; color: #fff; }
 .hero-rail a[aria-current] { border-top-color: var(--color-accent); background: #ffffff14; color: #fff; }
@@ -1215,11 +1216,16 @@ a.card-plain:hover { color: var(--color-primary); filter: none; border-color: va
 .home-radio .radio-player { margin: 0; }
 .home-stories .culture { display: inline-flex; align-items: center; gap: 6px; }
 .home-stories .culture img { width: 21px; height: 15px; }
+/* A large cover, unless the quiz needs the room: the column sets the hero's height, and its list of slides has to stay on the first screen. */
 @media (min-width: 981px) {
-  .song-day li { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-  .song-picks.song-day .listen { width: 100%; height: 210px; }
-  .song-picks.song-day .listen img { object-fit: contain; }
-  .song-day .preview { grid-row: 2; }
+  .home-today:not(:has(.home-quiz)) .song-day li { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .home-today:not(:has(.home-quiz)) .song-picks.song-day .listen { width: 100%; height: 210px; }
+  .home-today:not(:has(.home-quiz)) .song-day .listen img { object-fit: contain; }
+  .home-today:not(:has(.home-quiz)) .song-day .preview { grid-row: 2; }
+  .home-today:has(.home-quiz) .song-day li { grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-3); }
+  .home-today:has(.home-quiz) .song-picks.song-day .listen { width: 112px; height: 112px; }
+  .home-today:has(.home-quiz) .song-day strong { font-size: 1.05rem; }
+  .home-today:has(.home-quiz) .song-day strong, .home-today:has(.home-quiz) .song-day .credits { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
 @media (max-width: 980px) { .home-services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {

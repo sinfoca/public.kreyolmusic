@@ -17,7 +17,7 @@ public sealed record HeroSlide(HeroKind Kind, EventSummary? Event = null, Articl
 /// and a featured album. A second album and stories without a hero date fill it on quiet days. Pure, so it is unit-tested.</summary>
 public static class HeroMix
 {
-    public const int Max = 6;
+    public const int Max = 8;
     public const int Min = 5;
     /// <summary>A coming event shows this many days ahead.</summary>
     public const int ComingDays = 30;

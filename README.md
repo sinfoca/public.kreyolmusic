@@ -208,7 +208,7 @@ Run `database/fans/039_fan_moderation.sql` before deploying the site version tha
 
 ## Home page hero
 
-Up to six slides, chosen by `HeroMix` and never empty. `fn_public_hero_list` (`database/public/009_hero_functions.sql`, run it before
+Up to eight slides, chosen by `HeroMix` and never empty. `fn_public_hero_list` (`database/public/009_hero_functions.sql`, run it before
 deploying) returns today's events and articles in one union: those whose `hero_date` to `hero_date_end` holds today's month and day,
 in any year. An empty `hero_date_end` means one day. Both are set in the admin's article and event
 editors (`database/fans/034_admin_hero_end.sql`, run it before deploying). Articles and events come back every year;
