@@ -89,6 +89,7 @@ public static class ContestText
             A winner's name and city are shown on the site only if the winner agrees.
             # Social media
             This contest is not sponsored, endorsed, run by or associated with Facebook, Instagram, X or YouTube. By entering, you release them from any responsibility for this contest.
+            {Extra("Extra rules", c.ExtraRulesEn)}
             # Other conditions
             By entering, you accept these rules. We may cancel, suspend or change the contest if fraud or a technical problem prevents it from running fairly, as far as the law allows. We are not responsible for entries or emails lost because of a technical problem outside our control.
             This contest follows the laws that apply in Quebec and Canada, and is void where the law forbids it. Nothing in these rules takes away rights that the law where you live gives you.
@@ -127,11 +128,17 @@ public static class ContestText
             Le nom et la ville d’une personne gagnante sont affichés sur le site seulement si elle accepte.
             # Réseaux sociaux
             Ce concours n’est ni commandité, ni approuvé, ni administré par Facebook, Instagram, X ou YouTube, et n’est pas associé à eux. En participant, vous les dégagez de toute responsabilité liée à ce concours.
+            {Extra("Règles supplémentaires", c.ExtraRulesFr)}
             # Autres conditions
             En participant, vous acceptez ce règlement. Nous pouvons annuler, suspendre ou modifier le concours si une fraude ou un problème technique l’empêche de se dérouler équitablement, dans les limites de la loi. Nous ne sommes pas responsables des participations ou des courriels perdus à cause d’un problème technique hors de notre contrôle.
             Ce concours suit les lois applicables au Québec et au Canada, et il est nul là où la loi l’interdit. Rien dans ce règlement ne vous enlève les droits que vous donne la loi là où vous habitez.
             """.Tidy();
     }
+
+    /// <summary>The owner's own rules under one heading. They can have list items, but no headings of their own.</summary>
+    private static string Extra(string heading, string? rules) => string.IsNullOrWhiteSpace(rules) ? "" : $"# {heading}\n"
+        + string.Join("\n", rules.ReplaceLineEndings("\n").Split('\n').Select(l => l.Trim().TrimStart('#', ' '))
+            .Select(l => l.StartsWith('•') || l.StartsWith("* ") ? "- " + l[1..].Trim() : l));
 
     private static string Tidy(this string text) =>
         string.Join("\n", text.ReplaceLineEndings("\n").Split('\n').Where(l => l.Trim().Length > 0));

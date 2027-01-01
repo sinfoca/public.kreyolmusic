@@ -67,6 +67,7 @@
     <None Include="..\..\database\fans\038_business_trust.sql" Link="Database\038_business_trust.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\039_fan_moderation.sql" Link="Database\039_fan_moderation.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\039_fan_moderation.down.sql" Link="Database\039_fan_moderation.down.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\040_contest_extra_rules.sql" Link="Database\040_contest_extra_rules.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\023_playlists.sql" Link="Database\023_playlists.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\001_public_functions.sql" Link="Database\001_public_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\002_search_functions.sql" Link="Database\002_search_functions.sql" CopyToOutputDirectory="PreserveNewest" />

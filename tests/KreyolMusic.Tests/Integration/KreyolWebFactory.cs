@@ -207,7 +207,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             "drop table if exists fans.admin_link, fans.admin_security;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "037_admin_security.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "038_business_trust.sql")),
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "039_fan_moderation.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "039_fan_moderation.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "040_contest_extra_rules.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

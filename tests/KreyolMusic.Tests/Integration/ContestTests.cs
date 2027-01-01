@@ -126,6 +126,33 @@ public sealed class ContestTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task Extra_rules_are_kept_and_shown_with_the_others()
+    {
+        var owner = await AdminAsync();
+        var form = Form();
+        // The most the box takes, with the line breaks browsers send.
+        form["ExtraRulesEn"] = "One prize per household.\r\n" + new string('a', 2975);
+        form["ExtraRulesFr"] = "Un seul prix par foyer.";
+        var url = (await owner.SubmitMultipartAsync("/admin/contests/new", form)).Location();
+        Assert.Contains("One prize per household.", await TextAsync(owner, url));
+        var edit = await TextAsync(owner, url + "/edit");
+        Assert.Contains("One prize per household.\n", edit);
+        Assert.Contains(">Un seul prix par foyer.</textarea>", edit);
+        // Changed, then emptied.
+        _factory.Time.Advance(TimeSpan.FromMinutes(1));
+        (form["ExtraRulesEn"], form["ExtraRulesFr"]) = ("", " ");
+        await owner.SubmitMultipartAsync(url + "/edit", form);
+        Assert.DoesNotContain("Extra rules", await TextAsync(owner, url));
+
+        (form["ExtraRulesEn"], form["ExtraRulesFr"]) = ("<b>One</b> prize per household.", "Un seul prix par foyer.");
+        url = await PublishAsync(owner, form);
+        var visitor = _factory.Browser();
+        var page = "/contests/" + url.Split('/')[^1] + "/rules";
+        Assert.Contains("&lt;b&gt;One&lt;/b&gt; prize per household.", await (await visitor.GetAsync("/en" + page)).Content.ReadAsStringAsync());
+        Assert.Contains("Un seul prix par foyer.", await TextAsync(visitor, "/fr" + page));
+    }
+
+    [DbFact]
     public async Task A_form_with_something_missing_is_not_saved_and_keeps_what_was_typed()
     {
         var owner = await AdminAsync();
@@ -133,7 +160,7 @@ public sealed class ContestTests : IAsyncLifetime
         {
             ("TitleFr", "", "in English and in French"), ("Prizes[0].Value", "", "write its value"), ("Closes", "2026-12-20T10:00", "close after it opens"),
             ("Prizes[0].PartnerName", "", "write the partner's name"), ("Prizes[0].PartnerUrl", "http://boutik.example.com", "https://"),
-            ("Countries", "BR", "at least one country"),
+            ("Countries", "BR", "at least one country"), ("ExtraRulesEn", "One prize per household.", "extra rules in English and in French"),
         })
         {
             var form = Form();
