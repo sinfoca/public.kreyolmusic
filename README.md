@@ -102,7 +102,9 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - Radio plays the station's Shoutcast stream (`Radio:StreamUrl`). "Now playing" comes from the stream
   server's status page (`Radio:StatusUrl`), read by the app and cached for 15 seconds at
   `/api/radio/now-playing`. Pages are server-rendered, so leaving a page stops the sound; the pop-out
-  player window keeps playing while the visitor browses. Radio shows are active `tshow` rows of type "Radio Show".
+  player window keeps playing while the visitor browses. Edge 159 never starts the live MP3 by itself, so when the browser's own
+  player fails or hangs for 5 seconds `radio.js` fetches the stream and feeds it to the player (MediaSource). That needs the
+  stream server's `Access-Control-Allow-Origin: *` and its address in the CSP's `connect-src`. Radio shows are active `tshow` rows of type "Radio Show".
 - About: the founder (`About:FounderArtistId`) has a section of their own; the team is every other active artist with a
   staff role, in role order. The timeline combines the labels and awards in `AboutContent` with the 65 past shows in
   `AboutShows`, grouped by year. The photo archive is the published articles of news subcategory 31
@@ -111,7 +113,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - Contributors: `tprofile` rows with role `contributor` or `admin` and a display name (as on the live site). Only the name, photo, bio and types are shown; a profile lists its published articles (`tnews.author_id`), and article bylines link to it.
 - Shows: active `tshow` rows (radio shows and podcasts). A show page lists its published `tshow_episode` rows
   (YouTube embed or audio player), its host (linked only when the profile is public) and its events
-  (`tevent.object_category = 'show'`). Episode audio can come from any https host, so the CSP has `media-src 'self' https:`.
+  (`tevent.object_category = 'show'`). Episode audio can come from any https host, so the CSP has `media-src 'self' blob: https:`.
 - `zh` and `ja` article URLs use the English slug.
 - A missing translation shows the original text with a notice; its canonical URL points to the original language.
 

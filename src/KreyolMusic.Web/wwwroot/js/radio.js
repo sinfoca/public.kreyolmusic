@@ -2,13 +2,33 @@
 // With it: one big play/pause button, "now playing" refreshed every 20 seconds while the page is
 // visible, and a pop-out window that keeps playing while the visitor browses.
 // The stream takes a moment to start: the button says "Connecting…" meanwhile and ignores further presses,
-// because pressing again would cancel the start. A start that fails or hangs is tried once more.
+// because pressing again would cancel the start.
+// Some browsers (Edge 159 on Windows) receive the live MP3 but never start playing it. When the browser's own
+// player fails or hangs, the script fetches the stream and feeds it to the player piece by piece instead, and
+// remembers that for the next press.
 (() => {
   "use strict";
   const POLL_MS = 20000;
-  const ATTEMPTS = 2;
   const RETRY_MS = 1000;
   const START_TIMEOUT_MS = 15000;
+  const SWITCH_MS = 5000; // how long the browser's own player gets when feeding is possible
+  const KEEP_S = 30;      // seconds of played sound kept in memory while feeding
+  const MP3 = "audio/mpeg";
+  const FEED_KEY = "radio-feed";
+  const canFeed = "MediaSource" in window && MediaSource.isTypeSupported(MP3);
+
+  function feedFirst() {
+    try { return canFeed && localStorage.getItem(FEED_KEY) === "1"; } catch { return false; }
+  }
+
+  function rememberFeed(on) {
+    try {
+      if (on) localStorage.setItem(FEED_KEY, "1");
+      else localStorage.removeItem(FEED_KEY);
+    } catch {
+      // Storage is off: the next press finds out again.
+    }
+  }
 
   function setup(root) {
     const audio = root.querySelector("audio");
@@ -19,6 +39,7 @@
     const stream = audio.getAttribute("src");
     let timer = 0;
     let mode = "idle"; // idle, connecting, playing or failed
+    let feeding = null; // stops the fetch while the script feeds the player
     let start = 0;     // the latest start; an older one that ends later must not touch the player
 
     // A live stream must not resume from an old buffer: drop the source on pause, set it again on play.
@@ -41,38 +62,94 @@
     }
 
     function unload() {
+      if (feeding) feeding.abort();
+      feeding = null;
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
     }
 
-    function tryStream() {
-      audio.src = stream + (stream.includes("?") ? "&" : "?") + "t=" + Date.now();
+    function streamUrl() {
+      return stream + (stream.includes("?") ? "&" : "?") + "t=" + Date.now();
+    }
+
+    function playDirect() {
+      audio.src = streamUrl();
+      return audio.play();
+    }
+
+    function playFed() {
+      const control = feeding = new AbortController();
+      const media = new MediaSource();
+      const url = URL.createObjectURL(media);
+      audio.src = url;
+      const broken = pump(media, url, control).catch((e) => {
+        if (control.signal.aborted) return new Promise(() => {}); // stopped on purpose
+        if (mode === "playing") broke();
+        throw e;
+      });
+      return Promise.race([audio.play(), broken]);
+    }
+
+    async function pump(media, url, control) {
+      await new Promise((open) => media.addEventListener("sourceopen", open, { once: true }));
+      URL.revokeObjectURL(url);
+      const buffer = media.addSourceBuffer(MP3);
+      const settled = () => new Promise((done) => buffer.addEventListener("updateend", done, { once: true }));
+      const response = await fetch(streamUrl(), { signal: control.signal, cache: "no-store", credentials: "omit" });
+      if (!response.ok || !response.body) throw new Error("The stream answered " + response.status);
+      const reader = response.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) throw new Error("The stream ended");
+        if (control.signal.aborted) return;
+        buffer.appendBuffer(value);
+        await settled();
+        if (control.signal.aborted) return;
+        // Paused by the keyboard or the system: let go, and join the live stream again on the next press.
+        if (mode === "playing" && audio.paused) return stop();
+        if (audio.currentTime > KEEP_S * 2) {
+          buffer.remove(0, audio.currentTime - KEEP_S);
+          await settled();
+        }
+      }
+    }
+
+    function within(ms, playing) {
       let timeout = 0;
       const late = new Promise((_, reject) => {
-        timeout = setTimeout(() => reject(new Error("The stream took too long to start")), START_TIMEOUT_MS);
+        timeout = setTimeout(() => reject(new Error("The stream took too long to start")), ms);
       });
-      return Promise.race([audio.play(), late]).finally(() => clearTimeout(timeout));
+      return Promise.race([playing, late]).finally(() => clearTimeout(timeout));
     }
 
     async function play() {
       const mine = ++start;
       show("connecting");
-      for (let attempt = 1; ; attempt++) {
+      const ways = !canFeed ? [playDirect, playDirect] : feedFirst() ? [playFed, playDirect] : [playDirect, playFed];
+      for (let i = 0; i < ways.length; i++) {
+        const way = ways[i];
         try {
-          await tryStream();
-          if (mine === start) show("playing");
+          await within(canFeed && way === playDirect && i === 0 ? SWITCH_MS : START_TIMEOUT_MS, way());
+          if (mine !== start) return;
+          if (i > 0 && canFeed) rememberFeed(way === playFed);
+          show("playing");
           return;
         } catch (e) {
           if (mine !== start) return; // stopped meanwhile: not a failure
           unload();
           // The browser may refuse to start sound in a new window until it is clicked: just wait for the click.
-          if (attempt === 1 && e && e.name === "NotAllowedError") return show("idle");
-          if (attempt === ATTEMPTS) return show("failed");
+          if (i === 0 && e && e.name === "NotAllowedError") return show("idle");
+          if (i === ways.length - 1) return show("failed");
         }
-        await new Promise((done) => setTimeout(done, RETRY_MS));
+        if (!canFeed) await new Promise((done) => setTimeout(done, RETRY_MS));
         if (mine !== start) return;
       }
+    }
+
+    function broke() {
+      unload();
+      show("failed");
     }
 
     function stop() {
@@ -88,9 +165,7 @@
     });
     // The stream broke off while playing. A failed start is handled in play().
     audio.addEventListener("error", () => {
-      if (mode !== "playing") return;
-      unload();
-      show("failed");
+      if (mode === "playing") broke();
     });
 
     async function refresh() {
