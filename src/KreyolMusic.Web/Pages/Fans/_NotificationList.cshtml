@@ -1,0 +1,26 @@
+@model KreyolMusic.Web.Pages.Fans.NotificationsModel
+@using KreyolMusic.Core.Social
+@{ var lang = Model.Lang; }
+@if (Model.Items.Count == 0) { <p class="notifications-none">@Model.T("notify.none")</p> }
+<ul class="notifications">
+    @foreach (var n in Model.Items)
+    {
+        <li class="@(n.Seen ? null : "new")">
+            @if (n.ActorId is { } actor) { <img class="avatar" src="@SiteUrls.Avatar(actor)" alt="" width="44" height="44" loading="lazy" /> }
+            else { <span class="avatar notify-check" aria-hidden="true">✓</span> }
+            <div>
+                <a href="@SiteUrls.NotificationOpen(lang, n.Id)">@FanText.Line(lang, n)</a>
+                @if (FanText.Quote(n) is { } quote) { <span class="muted">@quote</span> }
+                <time class="muted" datetime="@n.At.ToString("O")">@FanText.Ago(lang, n.At, Model.Now)</time>
+                @if (n.CanFollowBack)
+                {
+                    <form method="post" action="@SiteUrls.FanAct(lang, n.ActorId!.Value, "follow")" asp-antiforgery="true">
+                        <input type="hidden" name="on" value="true" /><input type="hidden" name="back" value="@SiteUrls.Notifications(lang)" />
+                        <button type="submit">@Model.T("notify.followBack")<span class="visually-hidden"> @n.ActorName</span></button>
+                    </form>
+                }
+            </div>
+            @if (!n.Seen) { <span class="notify-dot"><span class="visually-hidden">@Model.T("notify.new")</span></span> }
+        </li>
+    }
+</ul>

@@ -5,11 +5,18 @@
 @{ string? Current(string status) => Model.Status == status ? "page" : null; }
 <h1>Fan posts</h1>
 <nav class="admin-tabs" aria-label="Status">
-    <a href="/admin/community?status=inactive" aria-current="@Current(ContentStatus.Inactive)">Waiting</a>
+    <a href="/admin/community?status=inactive" aria-current="@Current(ContentStatus.Inactive)">Waiting @if (Model.Counts.Posts > 0) { <span>@Model.Counts.Posts</span> }</a>
+    <a href="/admin/community?status=check" aria-current="@Current(ContentStatus.Check)">To check @if (Model.Counts.Checks > 0) { <span>@Model.Counts.Checks</span> }</a>
     <a href="/admin/community?status=active" aria-current="@Current(ContentStatus.Active)">Live</a>
     <a href="/admin/community?status=refused" aria-current="@Current(ContentStatus.Refused)">Refused</a>
     <a href="/admin/community/topics">Topics</a>
 </nav>
+@if (Model.Status == ContentStatus.Check)
+{
+    <p class="hint">Replies from trusted fans are already live. Read them when you have time. Reported ones come first.</p>
+}
+else
+{
 <section class="admin-item admin-question">
     <h2>Question of the week</h2>
     @if (Model.Question is { } q)
@@ -25,10 +32,16 @@
         <p class="hint">Nothing is pinned. Open <a href="/admin/community?status=active">Live</a> and choose "Make question of the week" on a thread.</p>
     }
 </section>
+}
 @if (Model.Items.Count == 0) { <p class="admin-empty">Nothing here.</p> }
 <ul class="admin-items">
     @foreach (var i in Model.Items)
     {
+        if (Model.Status == ContentStatus.Check)
+        {
+            <li class="admin-item" id="@i.Kind-@(i.Kind == "fan" ? i.AuthorId.ToString("N") : i.Id.ToString())"><partial name="_CheckPost" model="i" /></li>
+            continue;
+        }
         <li class="admin-item" id="@i.Kind-@i.Id">
             @{ var post = (i, i.Kind == "thread" ? Model.Polls.GetValueOrDefault(i.Id) : null, "/admin/community?handler=set&tab=" + Model.Status, true); }
             <partial name="_FanPost" model="post" />

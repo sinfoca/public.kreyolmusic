@@ -33,12 +33,25 @@ public static class SiteUrls
     /// <summary>The fan's credits: balance, promotions, packs and history.</summary>
     public static string Credits(string lang) => $"/{lang}/account/credits";
     public static string AccountEmails(string lang) => $"/{lang}/account/emails";
-    /// <summary>The unsubscribe link in an email: works without signing in. list: "alerts" or "weekly".</summary>
+    /// <summary>The unsubscribe link in an email: works without signing in. list: "alerts", "weekly" or "replies".</summary>
     public static string EmailStop(string lang, Guid key, string list) => $"/{lang}/email/stop/{key}/{list}";
     public static string CultureFollow(int siteId, string lang) => $"/{siteId}/{lang}/follow";
     public static string AccountData(string lang) => $"/{lang}/account/data";
     /// <summary>A fan's avatar: their photo, or a circle with their initial.</summary>
     public static string Avatar(Guid memberId) => $"/fans/avatar/{memberId:N}";
+    /// <summary>A fan's public page. Without a name the address redirects to the full one.</summary>
+    public static string Fan(string lang, Guid memberId, string? name = null) =>
+        $"/{lang}/fans/{memberId:N}" + (name is null ? "" : "/" + Slug.From(name, "fan"));
+    /// <summary>Where the Follow and Block buttons of a fan post to. act: "follow" or "block".</summary>
+    public static string FanAct(string lang, Guid memberId, string act) => $"/{lang}/fans/{memberId:N}/do/{act}";
+    /// <summary>The form to report a "comment", a "thread" or a "fan". back: the page to return to.</summary>
+    public static string Report(string lang, string kind, string id, string? back = null) =>
+        $"/{lang}/report/{kind}/{id}" + (back is null ? "" : "?back=" + Uri.EscapeDataString(back));
+    /// <summary>What a fan's own page shows, and who they blocked.</summary>
+    public static string AccountPage(string lang) => $"/{lang}/account/page";
+    public static string Notifications(string lang) => $"/{lang}/account/notifications";
+    /// <summary>Marks one as seen and goes to what it is about.</summary>
+    public static string NotificationOpen(string lang, long id) => $"/{lang}/account/notifications/{id}";
     public static string AccountDelete(string lang) => $"/{lang}/account/delete";
     public static string SignOut(string lang) => $"/{lang}/sign-out";
 

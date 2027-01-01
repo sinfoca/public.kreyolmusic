@@ -649,3 +649,10 @@ aside.article-side { padding: 1.1rem; border: 1px solid var(--border); border-ra
   .edit-buttons > * { min-height: 40px; }
   .dash-jump { position: static; }
 }
+/* To check: posts that are already live, and a fan's trust. */
+.check-answers { display: flex; flex-wrap: wrap; gap: 10px; }
+.check-answers form { margin: 0; }
+.admin-item .reported { margin: .5rem 0; }
+.trust-on { padding: .6rem .9rem; border-radius: 8px; background: #e6f4ec; color: #0f5c37; }
+#trust h3 { margin: 1.2rem 0 .3rem; font-size: 1rem; }
+#trust ul { margin: 0; padding-left: 1.2rem; }

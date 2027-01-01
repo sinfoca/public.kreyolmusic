@@ -57,10 +57,13 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
 | Events | `/{lang}/events`, culture: `/{siteId}/{lang}/events`, narrowed: `?kind=show&when=week` |
 | Follow a culture (form post) | `/{siteId}/{lang}/follow` |
-| Emails a fan gets | `/{lang}/account/emails`; unsubscribe: `/{lang}/email/stop/{key}/{alerts or weekly}` |
+| Emails a fan gets | `/{lang}/account/emails`; unsubscribe: `/{lang}/email/stop/{key}/{alerts, weekly or replies}` |
 | Event | `/{lang}/events/{id}/{slug}` e.g. `/en/events/67/kilti-lakay-show` |
 | "I'm going" (form post) | `/{lang}/events/{id}/going` |
 | Community (fan threads) | `/{lang}/community`, by topic and culture: `?topic=food&culture=1`, thread: `/{lang}/community/{id}/{slug}` |
+| Fan page | `/{lang}/fans/{id}/{slug}`, its settings: `/{lang}/account/page` |
+| Notifications | `/{lang}/account/notifications` |
+| Report a post or a fan | `/{lang}/report/{comment, thread or fan}/{id}` |
 | Daily culture quiz | `/{lang}/quiz` |
 | Review or report a business (signed in) | `/{lang}/marketplace/{id}/review/new`, `/{lang}/marketplace/{id}/report/new` |
 | Ask for the badge, answer reviews (owners) | `/{lang}/account/stores/{id}/verify`, `/{lang}/account/stores/{id}/reviews` |
@@ -258,6 +261,24 @@ Run 029 before deploying the site version that uses it.
 `/{lang}/account` shows what is new from who the member follows, their artists, cultures, events and playlists, and an open contest.
 Empty parts offer something to start with: artists and cultures to follow in one press, coming events, and what is new on the
 site. The menu beside it, on every account page, is the list in `AccountMenu`: add an entry there for a new page.
+
+## Fans with each other
+
+Notifications, fan pages, following, blocking, reports, and replies that go live at once (`Core/Social/FanConnections.cs`,
+`Pages/Fans`). Run `database/fans/041_fan_connections.sql` before deploying the site version that uses it.
+
+- **Bell.** Database triggers write a notification when a reply goes live, someone reacts, a fan is followed, or a followed fan
+  starts a thread. Reactions to one post share one line. Notifications are kept 90 days. Without JavaScript, and on phones, the bell
+  is a link to the page.
+- **Email about replies** (`replies` in `fans.email_pref`, off until the fan says yes): once a day at most, between 9 am and 9 pm
+  where the fan lives, only for replies still unread after 10 minutes. It counts towards the daily cap on `/admin/emails`.
+- **Fan page.** Open by default with the name, photo and live posts. Culture, favourite music, artists and playlists show only when the
+  fan ticks them. Email, city and events never show. The pages are `noindex`.
+- **Trusted fans.** After 3 approved posts, with nothing refused and no warning in 90 days, replies appear right away. New threads,
+  polls, and replies with a link, phone number or email address still wait. A refused or taken-down post or a warning takes trust away.
+  Admins can decide otherwise on the fan's page in `/admin/fans`.
+- **To check.** Live replies nobody has read yet and everything fans reported, on `/admin/community?status=check`, in To do, and on
+  `/{lang}/moderation?status=check`. Reported ones come first.
 
 ## Community topics
 
@@ -466,7 +487,7 @@ Event links (`event_action_url`, social URLs) are shown only if they are http(s)
 Tables: `fans.comment`, `fans.reaction`, `fans.thread` (`database/fans/002_social.sql`).
 
 - Signed-in fans can comment on articles, events and shared playlists (`031_playlist_comments.sql`, run it before deploying) and react with 👍 ❤️ 🔥 👏 😂.
-- **Every comment, thread and reply is stored as `inactive`.** The public sees only `active` ones.
+- **Every comment, thread and reply is stored as `inactive`**, except plain replies of trusted fans (see Fans with each other). The public sees only `active` ones.
   The author sees their own inactive posts, marked "waiting for approval".
 - Admins and moderators open `/{lang}/moderation`, which lists waiting, active and refused items with
   Activate, Refuse and Deactivate buttons. A refused post stays `inactive` with `refused_at` set: it leaves the waiting

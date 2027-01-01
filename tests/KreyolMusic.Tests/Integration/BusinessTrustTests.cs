@@ -321,7 +321,8 @@ public sealed partial class BusinessTrustTests : IAsyncLifetime
         await Fans.ExecAsync(await Sql("038_business_trust.sql"));
         Assert.Equal(1L, await Fans.ScalarAsync("select count(*) from fans.store_review"));
         await Fans.ExecAsync(await Sql("038_business_trust.down.sql"));
-        Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from pg_proc where proname like '%trust%'"));
+        Assert.Equal(0L, await Fans.ScalarAsync("select count(*) from pg_proc where proname like '%trust%' " +
+            "and proname not in ('trust_refresh', 'has_earned_trust', 'fn_public_admin_fan_trust_get', 'fn_public_admin_fan_trust_set')"));
         await _owner.GetStringAsync("/en/account/data");
         await Fans.ExecAsync("update fans.store set phone = '1234567'");
         await Fans.ExecAsync(await Sql("038_business_trust.sql"));

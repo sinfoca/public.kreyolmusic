@@ -1,0 +1,2 @@
+@model KreyolMusic.Web.Pages.Fans.NotificationsModel
+<form method="post" action="@SiteUrls.Notifications(Model.Lang)" asp-antiforgery="true"><button type="submit" class="link">@Model.T("notify.markAll")</button></form>

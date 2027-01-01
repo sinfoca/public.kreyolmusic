@@ -72,8 +72,10 @@ public sealed class ActModel(SocialService social, ISocialStore store, CurrentFa
     {
         var result = await social.AddCommentAsync(User.MemberId()!.Value, Type, Id, body, ct);
         if (result.Outcome == SocialOutcome.NotFound) return NotFound();
-        if (result.Ok || result.Outcome != SocialOutcome.Paused) // the page itself says that posting is paused
+        if (result is { Ok: true, Value.IsActive: true }) TempData[FanBell.LiveKey] = result.Value.CommentId.ToString(); // trusted: said under the comment
+        else if (result.Ok || result.Outcome != SocialOutcome.Paused) // the page itself says that posting is paused
             TempData[SocialBlock.FlashKey] = result.Ok ? T("social.sentForReview") : Problem(result.Outcome);
+        if (result.Ok) TempData[FanBell.PostedKey] = "1";
         var anchor = result.Ok ? $"#comment-{result.Value!.CommentId}" : "#comments";
         return Redirect(Back(returnUrl) + anchor);
     }

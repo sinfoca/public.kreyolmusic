@@ -55,6 +55,8 @@ builder.Services.AddScoped<SocialService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<CurrentFan>();
 builder.Services.AddScoped<SocialBlockLoader>();
+builder.Services.AddSingleton<IFanConnectionStore, NpgsqlFanConnectionStore>();
+builder.Services.AddScoped<FanBell>();
 builder.Services.AddSingleton<PendingPosts>();
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<SiteRegistry>();
@@ -416,7 +418,7 @@ app.MapGet("/version", (HttpContext ctx) =>
     return Results.Text(commit);
 });
 app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
-    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/email/\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\nDisallow: /go/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
+    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/email/\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/report/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\nDisallow: /go/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
     "text/plain"));
 // Sitemaps: an index, section files (split every 10,000 URLs) and the Google News sitemap.
 const string XmlType = "application/xml; charset=utf-8";
@@ -448,7 +450,7 @@ app.MapPost("/api/stripe/webhook", async (HttpContext ctx, KreyolMusic.Core.Cred
 
 // Live updates: approved comments and reaction counts for one article, event, thread or playlist.
 app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialStore store, SocialService social,
-    CurrentFan current, HttpContext ctx, CancellationToken ct) =>
+    IFanConnectionStore connections, CurrentFan current, HttpContext ctx, CancellationToken ct) =>
 {
     if (!TargetType.IsValid(type)) return Results.NotFound();
     var me = await current.GetAsync(ct);
@@ -456,10 +458,12 @@ app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialS
     if (type == TargetType.Playlist && !await social.IsPlaylistOpenAsync(id, me, ct)) return Results.NotFound();
     var comments = await store.GetCommentsAsync(type, id, viewer: null, ct: ct); // active only
     var reactions = await store.GetReactionsAsync(type, id, me?.MemberId, ct);
+    var open = await connections.OpenPagesAsync(comments.Select(c => c.MemberId), ct);
     ctx.Response.Headers.CacheControl = "no-store";
     return Results.Json(new
     {
-        comments = comments.Select(c => new { id = c.CommentId, author = c.AuthorName, avatar = KreyolMusic.Core.Routing.SiteUrls.Avatar(c.MemberId), body = c.Body, createdAt = c.CreatedAt }),
+        comments = comments.Select(c => new { id = c.CommentId, author = c.AuthorName, fan = c.MemberId.ToString("N"), page = open.Contains(c.MemberId),
+            mine = c.MemberId == me?.MemberId, avatar = KreyolMusic.Core.Routing.SiteUrls.Avatar(c.MemberId), body = c.Body, createdAt = c.CreatedAt }),
         counts = reactions.Counts,
         mine = reactions.Mine,
     });

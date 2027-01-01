@@ -1,13 +1,21 @@
 @page "/admin/fans/{id:guid}"
 @model KreyolMusic.Web.Pages.Admin.FanModel
 @using KreyolMusic.Core.Admin
-@{ var f = Model.Fan; }
+@using KreyolMusic.Core.Social
+@{
+    var f = Model.Fan;
+    var t = Model.Trust;
+    void Choice(string mode, string title, string detail)
+    {
+        <label><input type="radio" name="mode" value="@mode" checked="@(t.Mode == mode)" /> <span><strong>@title</strong> @detail</span></label>
+    }
+}
 <p class="crumbs"><a href="/admin/fans"><partial name="_Icon" model='"back"' />Fan accounts</a></p>
 <h1>@f.Name</h1>
 <div class="profile-card">
     <div>
         <p class="title">@f.Email <partial name="_FanState" model="f" /></p>
-        <p class="meta">Joined @f.CreatedAt.ToString("d MMM yyyy")@(f.LastLoginAt is { } last ? " · Last sign-in " + last.ToString("d MMM yyyy") : "") · @f.Posts @(f.Posts == 1 ? "post" : "posts"), @f.Refused refused · @f.Warnings @(f.Warnings == 1 ? "warning" : "warnings")</p>
+        <p class="meta">Joined @f.CreatedAt.ToString("d MMM yyyy")@(f.LastLoginAt is { } last ? " · Last sign-in " + last.ToString("d MMM yyyy") : "") · @f.Posts @(f.Posts == 1 ? "post" : "posts"), @f.Refused refused · @f.Warnings @(f.Warnings == 1 ? "warning" : "warnings") · @Model.Trust.Followers @(Model.Trust.Followers == 1 ? "follower" : "followers")</p>
     </div>
 </div>
 
@@ -45,6 +53,28 @@ else if (!f.IsSuspended)
         </form>
     </section>
 }
+
+<section class="admin-item" id="trust">
+    <h2>Do their replies wait for approval?</h2>
+    <p class="@(t.IsLive ? "trust-on" : "hint")">
+        @if (t is { Mode: TrustMode.Auto, Earned: true }) { <strong>@(t.Since is { } since ? $"Trusted since {since:d MMM yyyy}." : "Trusted.")</strong> <text>Their replies appear right away.</text> }
+        else if (t.Mode == TrustMode.Never) { <text>An admin chose this: their replies appear right away.</text> }
+        else if (t.Mode == TrustMode.Always) { <text>An admin chose this: every reply waits.</text> }
+        else { <text>Not trusted yet: every reply waits. @t.Approved approved @(t.Approved == 1 ? "post" : "posts") so far.</text> }
+    </p>
+    <form method="post" action="/admin/fans/@f.MemberId?handler=trust" asp-antiforgery="true" class="fan-act">
+        <fieldset aria-label="Do their replies wait for approval?">
+            @{ Choice(TrustMode.Auto, "Decide automatically", "Trusted after 3 approved posts, with nothing refused and no warning in the last 90 days."); }
+            @{ Choice(TrustMode.Always, "Always wait", "Every reply needs your approval."); }
+            @{ Choice(TrustMode.Never, "Never wait", "Replies appear right away, whatever the count."); }
+        </fieldset>
+        <button type="submit">Save</button>
+    </form>
+    <h3>What still waits, even for trusted fans</h3>
+    <ul><li>New threads and polls</li><li>Replies with a link, a phone number or an email address</li></ul>
+    <h3>What takes trust away</h3>
+    <p>A refused or taken-down post, a warning, a pause or a suspension. They earn it back with time and good posts.</p>
+</section>
 
 <section class="admin-moderators">
     <h2>History</h2>

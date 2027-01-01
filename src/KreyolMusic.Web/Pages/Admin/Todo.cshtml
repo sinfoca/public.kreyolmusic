@@ -47,7 +47,7 @@ else
             <p class="meta">@o.Meta</p>
             @if (o.Post is { } post)
             {
-                <p class="meta">@post.AuthorEmail · <a href="/admin/fans/@post.AuthorId">About this fan</a> · <a href="@CommunityModel.LinkFor(post)">See it on the site</a></p>
+                <p class="meta">@post.AuthorEmail · <a href="/admin/fans/@post.AuthorId">About this fan</a> · <a href="@(post.Kind == "fan" ? KreyolMusic.Core.Routing.SiteUrls.Fan("en", post.AuthorId) : CommunityModel.LinkFor(post))">See it on the site</a></p>
             }
             @if (!string.IsNullOrWhiteSpace(o.Text)) { <p class="text">@o.Text</p> }
             @if (Model.Poll is { } poll) { <ul class="todo-poll" aria-label="Poll">@foreach (var c in poll.Options) { <li>@c.Label</li> }</ul> }

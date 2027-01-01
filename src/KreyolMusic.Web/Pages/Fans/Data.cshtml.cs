@@ -15,7 +15,7 @@ namespace KreyolMusic.Web.Pages.Fans;
 [Authorize]
 public sealed class DataModel(IFanStore store, IEventGoingStore going, IPlaylistStore playlists, ISocialStore social,
     KreyolMusic.Core.Alerts.IAlertStore alerts, IContestStore contests, KreyolMusic.Core.Quiz.IQuizStore quiz,
-    KreyolMusic.Core.Credits.ICreditStore credits, KreyolMusic.Core.Admin.IFanAccountStore accounts, TimeProvider time) : SitePageModel
+    KreyolMusic.Core.Credits.ICreditStore credits, KreyolMusic.Core.Admin.IFanAccountStore accounts, IFanConnectionStore connections, TimeProvider time) : SitePageModel
 {
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -35,6 +35,7 @@ public sealed class DataModel(IFanStore store, IEventGoingStore going, IPlaylist
         doc["contests"] = JsonNode.Parse(await contests.ExportAsync(member.MemberId, ct));
         doc["quiz"] = JsonNode.Parse(await quiz.ExportAsync(member.MemberId, ct));
         doc["warnings_and_pauses"] = JsonNode.Parse(await accounts.ExportAsync(member.MemberId, ct));
+        doc["fan_page_and_connections"] = JsonNode.Parse(await connections.ExportAsync(member.MemberId, ct));
         var pretty = JsonSerializer.SerializeToUtf8Bytes(doc, new JsonSerializerOptions { WriteIndented = true });
         Response.Headers.CacheControl = "no-store";
         return File(pretty, "application/json; charset=utf-8", $"kreyolmusic-my-data-{time.GetUtcNow():yyyy-MM-dd}.json");

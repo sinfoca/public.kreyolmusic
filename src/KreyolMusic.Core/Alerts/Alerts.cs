@@ -13,8 +13,10 @@ public static class EmailList
     /// <summary>What is new from the artists and cultures they follow, once a day at most.</summary>
     public const string Alerts = "alerts";
     public const string Weekly = "weekly";
+    /// <summary>Another fan replied to them, once a day at most.</summary>
+    public const string Replies = "replies";
     public const string All = "all";
-    public static bool IsValid(string? list) => list is Alerts or Weekly;
+    public static bool IsValid(string? list) => list is Alerts or Weekly or Replies;
 }
 
 public static class NewKind
@@ -38,10 +40,12 @@ public sealed record NewItem(string Kind, long ItemId, string Title, string? Eng
     };
 }
 
-public sealed record EmailPreferences(bool Alerts, bool Weekly)
+/// <summary>RepliesAnswered: the fan already said yes or no to emails about replies, so they aren't asked again.</summary>
+public sealed record EmailPreferences(bool Alerts, bool Weekly, bool Replies = false, bool RepliesAnswered = false)
 {
     public static readonly EmailPreferences None = new(false, false);
-    public bool IsOn(string list) => list == EmailList.Alerts ? Alerts : Weekly;
+    public bool Any => Alerts || Weekly || Replies;
+    public bool IsOn(string list) => list switch { EmailList.Alerts => Alerts, EmailList.Weekly => Weekly, _ => Replies };
 }
 
 /// <summary>A fan whose email is due now. Since: where to start looking for what is new.</summary>
@@ -49,7 +53,7 @@ public sealed record DueEmail(string List, Guid MemberId, string Email, string L
     DateTimeOffset? CheckedBefore);
 
 public sealed record EmailSettings(bool Enabled, string? MailingAddress, int DailyCap, DateTimeOffset? LastRunAt,
-    string? LastError, DateTimeOffset? LastErrorAt, int AlertsFans, int WeeklyFans, int SentToday, int SentWeek)
+    string? LastError, DateTimeOffset? LastErrorAt, int AlertsFans, int WeeklyFans, int SentToday, int SentWeek, int RepliesFans = 0)
 {
     /// <summary>Fans can only be asked, and written to, once an owner gave the mailing address the law requires.</summary>
     public bool IsOpen => Enabled && !string.IsNullOrWhiteSpace(MailingAddress);
@@ -89,7 +93,7 @@ public interface IAlertStore
     Task NoteErrorAsync(string? error, DateTimeOffset now, CancellationToken ct = default);
 }
 
-/// <summary>IAlertStore over fans.fn_public_alert_* and fn_public_email_* (database/fans/029_alerts.sql).</summary>
+/// <summary>IAlertStore over fans.fn_public_alert_* and fn_public_email_* (database/fans/029_alerts.sql and 041_fan_connections.sql).</summary>
 public sealed class NpgsqlAlertStore(NpgsqlDataSource db) : IAlertStore
 {
     public async Task<int> ScanAsync(DateTimeOffset now, CancellationToken ct = default)
@@ -179,7 +183,7 @@ public sealed class NpgsqlAlertStore(NpgsqlDataSource db) : IAlertStore
         if (!await r.ReadAsync(ct)) return new EmailSettings(false, null, 0, null, null, null, 0, 0, 0, 0);
         DateTimeOffset? At(int i) => r.IsDBNull(i) ? null : r.GetFieldValue<DateTimeOffset>(i);
         return new EmailSettings(r.GetBoolean(0), r.IsDBNull(1) ? null : r.GetString(1), r.GetInt32(2), At(3),
-            r.IsDBNull(4) ? null : r.GetString(4), At(5), r.GetInt32(6), r.GetInt32(7), r.GetInt32(8), r.GetInt32(9));
+            r.IsDBNull(4) ? null : r.GetString(4), At(5), r.GetInt32(6), r.GetInt32(7), r.GetInt32(8), r.GetInt32(9), r.GetInt32(10));
     }
 
     public async Task<string> SaveSettingsAsync(Guid actorId, bool enabled, string? mailingAddress, int dailyCap, DateTimeOffset now,
@@ -199,6 +203,6 @@ public sealed class NpgsqlAlertStore(NpgsqlDataSource db) : IAlertStore
     private static async Task<EmailPreferences?> ReadPreferencesAsync(NpgsqlCommand cmd, CancellationToken ct)
     {
         await using var r = await cmd.ExecuteReaderAsync(ct);
-        return await r.ReadAsync(ct) ? new EmailPreferences(r.GetBoolean(0), r.GetBoolean(1)) : null;
+        return await r.ReadAsync(ct) ? new EmailPreferences(r.GetBoolean(0), r.GetBoolean(1), r.GetBoolean(2), r.GetBoolean(3)) : null;
     }
 }

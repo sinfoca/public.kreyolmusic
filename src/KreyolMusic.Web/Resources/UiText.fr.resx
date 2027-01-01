@@ -2264,7 +2264,7 @@
     <value>Arrêter le courriel de la semaine de Kreyol Music ?</value>
   </data>
   <data name="emails.stopAll" xml:space="preserve">
-    <value>Arrêter les deux courriels</value>
+    <value>Arrêter tous ces courriels</value>
   </data>
   <data name="emails.stopped" xml:space="preserve">
     <value>C’est fait. Vous ne recevrez plus ce courriel.</value>
@@ -3876,7 +3876,298 @@
     <comment>What happens if you break a rule</comment>
   </data>
   <data name="legal.guidelines.6.text" xml:space="preserve">
-    <value>Un modérateur lit chaque publication avant qu'elle n'apparaisse. Nous pouvons la refuser ou la retirer. Nous pouvons aussi vous avertir, mettre vos publications en pause pour un temps ou suspendre votre compte. Dans ce cas, nous vous envoyons la raison par courriel. Si vous pensez que nous avons fait une erreur, écrivez-nous.</value>
-    <comment>A moderator reads every post before it appears. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</comment>
+    <value>Un modérateur lit chaque publication, la plupart avant qu’elles n’apparaissent. Quand les publications d’un fan ont été bonnes, ses réponses apparaissent tout de suite et nous les lisons après. Nous pouvons la refuser ou la retirer. Nous pouvons aussi vous avertir, mettre vos publications en pause pour un temps ou suspendre votre compte. Dans ce cas, nous vous envoyons la raison par courriel. Si vous pensez que nous avons fait une erreur, écrivez-nous.</value>
+    <comment>A moderator reads every post, most of them before they appear. When a fan’s posts have been good, their replies appear right away and we read them afterwards. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</comment>
+  </data>
+  <data name="notify.title" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="notify.bell" xml:space="preserve">
+    <value>Notifications, {0} nouvelles</value>
+  </data>
+  <data name="notify.none" xml:space="preserve">
+    <value>Rien pour l’instant. Quand des fans vous répondent, réagissent ou vous suivent, vous le verrez ici.</value>
+  </data>
+  <data name="notify.markAll" xml:space="preserve">
+    <value>Tout marquer comme lu</value>
+  </data>
+  <data name="notify.new" xml:space="preserve">
+    <value>Nouveau</value>
+  </data>
+  <data name="notify.followBack" xml:space="preserve">
+    <value>Suivre en retour</value>
+  </data>
+  <data name="notify.reply" xml:space="preserve">
+    <value>{0} a répondu à votre discussion {1}</value>
+  </data>
+  <data name="notify.also" xml:space="preserve">
+    <value>{0} a répondu dans la discussion {1}</value>
+  </data>
+  <data name="notify.playlist" xml:space="preserve">
+    <value>{0} a commenté votre playlist {1}</value>
+  </data>
+  <data name="notify.thread" xml:space="preserve">
+    <value>{0}, que vous suivez, a lancé une discussion {1}</value>
+  </data>
+  <data name="notify.follow" xml:space="preserve">
+    <value>{0} vous suit maintenant</value>
+  </data>
+  <data name="notify.reacted.thread" xml:space="preserve">
+    <value>{0} a réagi à votre discussion</value>
+  </data>
+  <data name="notify.reacted.thread.many" xml:space="preserve">
+    <value>{0} ont réagi à votre discussion</value>
+  </data>
+  <data name="notify.reacted.playlist" xml:space="preserve">
+    <value>{0} a réagi à votre playlist</value>
+  </data>
+  <data name="notify.reacted.playlist.many" xml:space="preserve">
+    <value>{0} ont réagi à votre playlist</value>
+  </data>
+  <data name="notify.andOne" xml:space="preserve">
+    <value>{0} et 1 autre personne</value>
+  </data>
+  <data name="notify.andMany" xml:space="preserve">
+    <value>{0} et {1} autres personnes</value>
+  </data>
+  <data name="notify.trusted" xml:space="preserve">
+    <value>Vos réponses s’affichent maintenant tout de suite.</value>
+  </data>
+  <data name="notify.trustedThanks" xml:space="preserve">
+    <value>Merci pour les bonnes conversations.</value>
+  </data>
+  <data name="notify.now" xml:space="preserve">
+    <value>à l’instant</value>
+  </data>
+  <data name="notify.minutes" xml:space="preserve">
+    <value>il y a {0} min</value>
+  </data>
+  <data name="notify.hours" xml:space="preserve">
+    <value>il y a {0} h</value>
+  </data>
+  <data name="emails.repliesTitle" xml:space="preserve">
+    <value>Envie de savoir quand quelqu’un répond ?</value>
+  </data>
+  <data name="emails.askReplies" xml:space="preserve">
+    <value>Nous pouvons vous écrire quand des fans vous répondent. Un courriel par jour au plus, et vous pouvez arrêter à tout moment.</value>
+  </data>
+  <data name="emails.noThanks" xml:space="preserve">
+    <value>Non merci</value>
+  </data>
+  <data name="emails.repliesBell" xml:space="preserve">
+    <value>Dans tous les cas, vous verrez les réponses sous la cloche.</value>
+  </data>
+  <data name="emails.stopReplies" xml:space="preserve">
+    <value>Arrêter les courriels sur les réponses des autres fans ?</value>
+  </data>
+  <data name="emails.whyReplies" xml:space="preserve">
+    <value>Vous recevez ce courriel parce que vous avez demandé à savoir quand des fans vous répondent.</value>
+  </data>
+  <data name="emails.repliesIntro" xml:space="preserve">
+    <value>Bonjour {0}, des fans vous parlent</value>
+  </data>
+  <data name="emails.repliesAnswer" xml:space="preserve">
+    <value>Leur répondre</value>
+  </data>
+  <data name="emails.repliesAlso" xml:space="preserve">
+    <value>Aussi nouveau :</value>
+  </data>
+  <data name="emails.repliesSubject.reply" xml:space="preserve">
+    <value>{0} a répondu à votre discussion</value>
+  </data>
+  <data name="emails.repliesSubject.also" xml:space="preserve">
+    <value>{0} a répondu dans une discussion où vous avez écrit</value>
+  </data>
+  <data name="emails.repliesSubject.playlist" xml:space="preserve">
+    <value>{0} a commenté votre playlist</value>
+  </data>
+  <data name="fans.since" xml:space="preserve">
+    <value>Membre depuis {0}</value>
+  </data>
+  <data name="fans.follower" xml:space="preserve">
+    <value>1 abonné</value>
+  </data>
+  <data name="fans.followers" xml:space="preserve">
+    <value>{0} abonnés</value>
+  </data>
+  <data name="fans.followsOne" xml:space="preserve">
+    <value>Suit 1 fan</value>
+  </data>
+  <data name="fans.follows" xml:space="preserve">
+    <value>Suit {0} fans</value>
+  </data>
+  <data name="fans.artists" xml:space="preserve">
+    <value>Artistes que suit {0}</value>
+  </data>
+  <data name="fans.posts" xml:space="preserve">
+    <value>Dans la communauté</value>
+  </data>
+  <data name="fans.noPosts" xml:space="preserve">
+    <value>Aucune publication pour l’instant.</value>
+  </data>
+  <data name="fans.started" xml:space="preserve">
+    <value>A lancé une discussion</value>
+  </data>
+  <data name="fans.replied" xml:space="preserve">
+    <value>A répondu</value>
+  </data>
+  <data name="fans.mine" xml:space="preserve">
+    <value>Voici votre page, telle que les autres fans la voient.</value>
+  </data>
+  <data name="fans.mineClosed" xml:space="preserve">
+    <value>Votre page est fermée. Vous seul la voyez.</value>
+  </data>
+  <data name="fans.choose" xml:space="preserve">
+    <value>Choisir ce qu’elle montre</value>
+  </data>
+  <data name="fans.more" xml:space="preserve">
+    <value>Plus d’options pour {0}</value>
+  </data>
+  <data name="fans.report" xml:space="preserve">
+    <value>Signaler {0}</value>
+  </data>
+  <data name="fans.block" xml:space="preserve">
+    <value>Bloquer {0}</value>
+  </data>
+  <data name="fans.unblock" xml:space="preserve">
+    <value>Débloquer {0}</value>
+  </data>
+  <data name="fans.cantFollow" xml:space="preserve">
+    <value>Vous ne pouvez pas suivre ce fan.</value>
+  </data>
+  <data name="fans.needsProfile" xml:space="preserve">
+    <value>Terminez d’abord votre profil de fan.</value>
+  </data>
+  <data name="fans.blocked" xml:space="preserve">
+    <value>C’est bloqué. Cette personne ne peut plus vous suivre, et vous ne recevrez plus ses notifications.</value>
+  </data>
+  <data name="fans.unblocked" xml:space="preserve">
+    <value>C’est débloqué.</value>
+  </data>
+  <data name="social.reportReply" xml:space="preserve">
+    <value>Signaler cette réponse</value>
+  </data>
+  <data name="social.reportComment" xml:space="preserve">
+    <value>Signaler ce commentaire</value>
+  </data>
+  <data name="social.reportThread" xml:space="preserve">
+    <value>Signaler cette discussion</value>
+  </data>
+  <data name="social.liveReply" xml:space="preserve">
+    <value>Votre réponse est en ligne. Tout le monde peut la voir.</value>
+  </data>
+  <data name="social.liveComment" xml:space="preserve">
+    <value>Votre commentaire est en ligne. Tout le monde peut le voir.</value>
+  </data>
+  <data name="report.title" xml:space="preserve">
+    <value>Signaler à notre équipe</value>
+  </data>
+  <data name="report.lead" xml:space="preserve">
+    <value>Seule l’équipe de Kreyol Music voit votre signalement. Le fan ne saura pas que c’est vous.</value>
+  </data>
+  <data name="report.why" xml:space="preserve">
+    <value>Quel est le problème ?</value>
+  </data>
+  <data name="report.insult" xml:space="preserve">
+    <value>Insultant ou haineux</value>
+  </data>
+  <data name="report.spam" xml:space="preserve">
+    <value>Spam ou publicité</value>
+  </data>
+  <data name="report.scam" xml:space="preserve">
+    <value>Une arnaque, ou une demande d’argent</value>
+  </data>
+  <data name="report.private" xml:space="preserve">
+    <value>Partage des informations privées de quelqu’un</value>
+  </data>
+  <data name="report.other" xml:space="preserve">
+    <value>Autre chose</value>
+  </data>
+  <data name="report.send" xml:space="preserve">
+    <value>Envoyer le signalement</value>
+  </data>
+  <data name="report.cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="report.done" xml:space="preserve">
+    <value>Merci. Notre équipe va regarder.</value>
+  </data>
+  <data name="fans.set.title" xml:space="preserve">
+    <value>Votre page de fan</value>
+  </data>
+  <data name="fans.set.lead" xml:space="preserve">
+    <value>Vous décidez de ce que voient les autres fans.</value>
+  </data>
+  <data name="fans.set.who" xml:space="preserve">
+    <value>Qui peut l’ouvrir</value>
+  </data>
+  <data name="fans.set.open" xml:space="preserve">
+    <value>Les fans peuvent ouvrir ma page</value>
+  </data>
+  <data name="fans.set.openText" xml:space="preserve">
+    <value>Si c’est désactivé, votre nom dans la communauté ne mène nulle part.</value>
+  </data>
+  <data name="fans.set.follow" xml:space="preserve">
+    <value>Les fans peuvent me suivre</value>
+  </data>
+  <data name="fans.set.followText" xml:space="preserve">
+    <value>Ils sont prévenus quand vous lancez une discussion.</value>
+  </data>
+  <data name="fans.set.also" xml:space="preserve">
+    <value>Afficher aussi</value>
+  </data>
+  <data name="fans.set.alsoText" xml:space="preserve">
+    <value>Rien de ceci ne s’affiche tant que vous ne l’avez pas coché.</value>
+  </data>
+  <data name="fans.set.culture" xml:space="preserve">
+    <value>Ma culture</value>
+  </data>
+  <data name="fans.set.genres" xml:space="preserve">
+    <value>Mes musiques préférées</value>
+  </data>
+  <data name="fans.set.artists" xml:space="preserve">
+    <value>Les artistes que je suis</value>
+  </data>
+  <data name="fans.set.playlists" xml:space="preserve">
+    <value>Mes playlists partagées</value>
+  </data>
+  <data name="fans.set.playlistsText" xml:space="preserve">
+    <value>Les playlists privées n’apparaissent jamais.</value>
+  </data>
+  <data name="fans.set.nothing" xml:space="preserve">
+    <value>Rien de choisi pour l’instant.</value>
+  </data>
+  <data name="fans.set.always" xml:space="preserve">
+    <value>Toujours affichés : votre nom, votre photo et vos publications en ligne.</value>
+  </data>
+  <data name="fans.set.never" xml:space="preserve">
+    <value>Jamais affichés : votre courriel, votre ville et les événements où vous allez.</value>
+  </data>
+  <data name="fans.set.save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="fans.set.see" xml:space="preserve">
+    <value>Voir ma page</value>
+  </data>
+  <data name="fans.set.saved" xml:space="preserve">
+    <value>C’est enregistré.</value>
+  </data>
+  <data name="fans.set.blocked" xml:space="preserve">
+    <value>Fans que vous avez bloqués</value>
+  </data>
+  <data name="moderation.check" xml:space="preserve">
+    <value>À vérifier</value>
+  </data>
+  <data name="moderation.checkLead" xml:space="preserve">
+    <value>Les réponses des fans de confiance sont déjà en ligne. Lisez-les quand vous avez le temps. Celles qui sont signalées viennent en premier.</value>
+  </data>
+  <data name="moderation.fan" xml:space="preserve">
+    <value>Fan</value>
+  </data>
+  <data name="moderation.reports" xml:space="preserve">
+    <value>Signalé ({0})</value>
+  </data>
+  <data name="moderation.keep" xml:space="preserve">
+    <value>C’est bon</value>
   </data>
 </root>

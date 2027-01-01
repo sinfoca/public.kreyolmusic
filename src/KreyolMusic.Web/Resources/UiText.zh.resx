@@ -2693,7 +2693,7 @@
     <value>停止接收 Kreyol Music 周报？</value>
   </data>
   <data name="emails.stopAll" xml:space="preserve">
-    <value>停止这两种邮件</value>
+    <value>停止所有这些邮件</value>
   </data>
   <data name="emails.stopped" xml:space="preserve">
     <value>已退订，你不会再收到此邮件。</value>
@@ -4305,7 +4305,395 @@
     <comment>What happens if you break a rule</comment>
   </data>
   <data name="legal.guidelines.6.text" xml:space="preserve">
-    <value>每篇帖子在显示之前都会由版主审阅。我们可以拒绝或撤下帖子，也可以警告您、暂停您的发帖权限一段时间，或停用您的账户。如果这样做，我们会通过电子邮件告知原因。如果您认为我们弄错了，请写信给我们。</value>
-    <comment>A moderator reads every post before it appears. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</comment>
+    <value>每篇帖子都会由版主审阅，大多数在显示之前审阅。如果一位乐迷一直发帖良好，其回复会立即显示，我们随后再审阅。我们可以拒绝或撤下帖子，也可以警告您、暂停您的发帖权限一段时间，或停用您的账户。如果这样做，我们会通过电子邮件告知原因。如果您认为我们弄错了，请写信给我们。</value>
+    <comment>A moderator reads every post, most of them before they appear. When a fan’s posts have been good, their replies appear right away and we read them afterwards. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</comment>
+  </data>
+  <data name="notify.title" xml:space="preserve">
+    <value>通知</value>
+    <comment>Notifications</comment>
+  </data>
+  <data name="notify.bell" xml:space="preserve">
+    <value>通知，{0} 条新消息</value>
+    <comment>Notifications, {0} new</comment>
+  </data>
+  <data name="notify.none" xml:space="preserve">
+    <value>还没有通知。有乐迷回复您、回应您或关注您时，会显示在这里。</value>
+    <comment>Nothing yet. When fans reply to you, react or follow you, you will see it here.</comment>
+  </data>
+  <data name="notify.markAll" xml:space="preserve">
+    <value>全部标为已读</value>
+    <comment>Mark all as read</comment>
+  </data>
+  <data name="notify.new" xml:space="preserve">
+    <value>新</value>
+    <comment>New</comment>
+  </data>
+  <data name="notify.followBack" xml:space="preserve">
+    <value>回关</value>
+    <comment>Follow back</comment>
+  </data>
+  <data name="notify.reply" xml:space="preserve">
+    <value>{0} 回复了您的话题 {1}</value>
+    <comment>{0} replied to your thread {1}</comment>
+  </data>
+  <data name="notify.also" xml:space="preserve">
+    <value>{0} 在话题 {1} 中发表了回复</value>
+    <comment>{0} replied in the thread {1}</comment>
+  </data>
+  <data name="notify.playlist" xml:space="preserve">
+    <value>{0} 评论了您的歌单 {1}</value>
+    <comment>{0} commented on your playlist {1}</comment>
+  </data>
+  <data name="notify.thread" xml:space="preserve">
+    <value>您关注的 {0} 发起了话题 {1}</value>
+    <comment>{0}, who you follow, started a thread {1}</comment>
+  </data>
+  <data name="notify.follow" xml:space="preserve">
+    <value>{0} 关注了您</value>
+    <comment>{0} started following you</comment>
+  </data>
+  <data name="notify.reacted.thread" xml:space="preserve">
+    <value>{0} 回应了您的话题</value>
+    <comment>{0} reacted to your thread</comment>
+  </data>
+  <data name="notify.reacted.thread.many" xml:space="preserve">
+    <value>{0} 回应了您的话题</value>
+    <comment>{0} reacted to your thread</comment>
+  </data>
+  <data name="notify.reacted.playlist" xml:space="preserve">
+    <value>{0} 回应了您的歌单</value>
+    <comment>{0} reacted to your playlist</comment>
+  </data>
+  <data name="notify.reacted.playlist.many" xml:space="preserve">
+    <value>{0} 回应了您的歌单</value>
+    <comment>{0} reacted to your playlist</comment>
+  </data>
+  <data name="notify.andOne" xml:space="preserve">
+    <value>{0} 和另外 1 人</value>
+    <comment>{0} and 1 other</comment>
+  </data>
+  <data name="notify.andMany" xml:space="preserve">
+    <value>{0} 和另外 {1} 人</value>
+    <comment>{0} and {1} others</comment>
+  </data>
+  <data name="notify.trusted" xml:space="preserve">
+    <value>您的回复现在会立即显示。</value>
+    <comment>Your replies now appear right away.</comment>
+  </data>
+  <data name="notify.trustedThanks" xml:space="preserve">
+    <value>感谢您带来的精彩交流。</value>
+    <comment>Thank you for the good conversations.</comment>
+  </data>
+  <data name="notify.now" xml:space="preserve">
+    <value>刚刚</value>
+    <comment>just now</comment>
+  </data>
+  <data name="notify.minutes" xml:space="preserve">
+    <value>{0} 分钟前</value>
+    <comment>{0} min ago</comment>
+  </data>
+  <data name="notify.hours" xml:space="preserve">
+    <value>{0} 小时前</value>
+    <comment>{0} h ago</comment>
+  </data>
+  <data name="emails.repliesTitle" xml:space="preserve">
+    <value>想知道什么时候有人回复吗？</value>
+    <comment>Want to know when someone answers?</comment>
+  </data>
+  <data name="emails.askReplies" xml:space="preserve">
+    <value>有乐迷回复您时，我们可以发邮件告诉您。每天最多一封，您可以随时停止。</value>
+    <comment>We can email you when fans reply to you. One email a day at most, and you can stop any time.</comment>
+  </data>
+  <data name="emails.noThanks" xml:space="preserve">
+    <value>不用了</value>
+    <comment>No thanks</comment>
+  </data>
+  <data name="emails.repliesBell" xml:space="preserve">
+    <value>无论如何，您都能在铃铛里看到回复。</value>
+    <comment>You will see replies under the bell either way.</comment>
+  </data>
+  <data name="emails.stopReplies" xml:space="preserve">
+    <value>停止接收有关乐迷回复的邮件吗？</value>
+    <comment>Stop the emails about replies from other fans?</comment>
+  </data>
+  <data name="emails.whyReplies" xml:space="preserve">
+    <value>您收到这封邮件，是因为您希望在乐迷回复您时得到通知。</value>
+    <comment>You get this email because you asked to know when fans reply to you.</comment>
+  </data>
+  <data name="emails.repliesIntro" xml:space="preserve">
+    <value>您好，{0}，有乐迷在和您交流</value>
+    <comment>Hi {0}, fans are talking to you</comment>
+  </data>
+  <data name="emails.repliesAnswer" xml:space="preserve">
+    <value>去回复</value>
+    <comment>Answer them</comment>
+  </data>
+  <data name="emails.repliesAlso" xml:space="preserve">
+    <value>其他新动态：</value>
+    <comment>Also new:</comment>
+  </data>
+  <data name="emails.repliesSubject.reply" xml:space="preserve">
+    <value>{0} 回复了您的话题</value>
+    <comment>{0} replied to your thread</comment>
+  </data>
+  <data name="emails.repliesSubject.also" xml:space="preserve">
+    <value>{0} 在您参与的话题中发表了回复</value>
+    <comment>{0} replied in a thread you joined</comment>
+  </data>
+  <data name="emails.repliesSubject.playlist" xml:space="preserve">
+    <value>{0} 评论了您的歌单</value>
+    <comment>{0} commented on your playlist</comment>
+  </data>
+  <data name="fans.since" xml:space="preserve">
+    <value>{0}加入</value>
+    <comment>Member since {0}</comment>
+  </data>
+  <data name="fans.follower" xml:space="preserve">
+    <value>1 位乐迷关注</value>
+    <comment>1 follower</comment>
+  </data>
+  <data name="fans.followers" xml:space="preserve">
+    <value>{0} 位乐迷关注</value>
+    <comment>{0} followers</comment>
+  </data>
+  <data name="fans.followsOne" xml:space="preserve">
+    <value>关注了 1 位乐迷</value>
+    <comment>Follows 1 fan</comment>
+  </data>
+  <data name="fans.follows" xml:space="preserve">
+    <value>关注了 {0} 位乐迷</value>
+    <comment>Follows {0} fans</comment>
+  </data>
+  <data name="fans.artists" xml:space="preserve">
+    <value>{0} 关注的艺人</value>
+    <comment>Artists {0} follows</comment>
+  </data>
+  <data name="fans.posts" xml:space="preserve">
+    <value>在社区</value>
+    <comment>In the community</comment>
+  </data>
+  <data name="fans.noPosts" xml:space="preserve">
+    <value>还没有发帖。</value>
+    <comment>No posts yet.</comment>
+  </data>
+  <data name="fans.started" xml:space="preserve">
+    <value>发起了话题</value>
+    <comment>Started a thread</comment>
+  </data>
+  <data name="fans.replied" xml:space="preserve">
+    <value>回复了</value>
+    <comment>Replied</comment>
+  </data>
+  <data name="fans.mine" xml:space="preserve">
+    <value>这是其他乐迷看到的您的页面。</value>
+    <comment>This is your page, as other fans see it.</comment>
+  </data>
+  <data name="fans.mineClosed" xml:space="preserve">
+    <value>您的页面已关闭，只有您能看到。</value>
+    <comment>Your page is closed. Only you can see it.</comment>
+  </data>
+  <data name="fans.choose" xml:space="preserve">
+    <value>选择显示内容</value>
+    <comment>Choose what it shows</comment>
+  </data>
+  <data name="fans.more" xml:space="preserve">
+    <value>关于 {0} 的更多操作</value>
+    <comment>More about {0}</comment>
+  </data>
+  <data name="fans.report" xml:space="preserve">
+    <value>举报 {0}</value>
+    <comment>Report {0}</comment>
+  </data>
+  <data name="fans.block" xml:space="preserve">
+    <value>屏蔽 {0}</value>
+    <comment>Block {0}</comment>
+  </data>
+  <data name="fans.unblock" xml:space="preserve">
+    <value>取消屏蔽 {0}</value>
+    <comment>Unblock {0}</comment>
+  </data>
+  <data name="fans.cantFollow" xml:space="preserve">
+    <value>您无法关注这位乐迷。</value>
+    <comment>You can’t follow this fan.</comment>
+  </data>
+  <data name="fans.needsProfile" xml:space="preserve">
+    <value>请先完善您的乐迷资料。</value>
+    <comment>Finish your fan profile first.</comment>
+  </data>
+  <data name="fans.blocked" xml:space="preserve">
+    <value>已屏蔽。对方无法关注您，您也不会收到与对方有关的通知。</value>
+    <comment>Blocked. They can’t follow you, and you won’t get notifications from them.</comment>
+  </data>
+  <data name="fans.unblocked" xml:space="preserve">
+    <value>已取消屏蔽。</value>
+    <comment>Unblocked.</comment>
+  </data>
+  <data name="social.reportReply" xml:space="preserve">
+    <value>举报这条回复</value>
+    <comment>Report this reply</comment>
+  </data>
+  <data name="social.reportComment" xml:space="preserve">
+    <value>举报这条评论</value>
+    <comment>Report this comment</comment>
+  </data>
+  <data name="social.reportThread" xml:space="preserve">
+    <value>举报这个话题</value>
+    <comment>Report this thread</comment>
+  </data>
+  <data name="social.liveReply" xml:space="preserve">
+    <value>您的回复已发布，所有人都能看到。</value>
+    <comment>Your reply is live. Everyone can see it.</comment>
+  </data>
+  <data name="social.liveComment" xml:space="preserve">
+    <value>您的评论已发布，所有人都能看到。</value>
+    <comment>Your comment is live. Everyone can see it.</comment>
+  </data>
+  <data name="report.title" xml:space="preserve">
+    <value>向我们的团队举报</value>
+    <comment>Report to our team</comment>
+  </data>
+  <data name="report.lead" xml:space="preserve">
+    <value>只有 Kreyol Music 团队能看到您的举报，对方不会知道是您。</value>
+    <comment>Only the Kreyol Music team sees your report. The fan won’t know it was you.</comment>
+  </data>
+  <data name="report.why" xml:space="preserve">
+    <value>有什么问题？</value>
+    <comment>What is wrong?</comment>
+  </data>
+  <data name="report.insult" xml:space="preserve">
+    <value>侮辱或仇恨言论</value>
+    <comment>Insulting or hateful</comment>
+  </data>
+  <data name="report.spam" xml:space="preserve">
+    <value>垃圾信息或广告</value>
+    <comment>Spam or advertising</comment>
+  </data>
+  <data name="report.scam" xml:space="preserve">
+    <value>诈骗或索要钱财</value>
+    <comment>A scam, or asks for money</comment>
+  </data>
+  <data name="report.private" xml:space="preserve">
+    <value>泄露他人隐私</value>
+    <comment>Shares someone’s private details</comment>
+  </data>
+  <data name="report.other" xml:space="preserve">
+    <value>其他</value>
+    <comment>Something else</comment>
+  </data>
+  <data name="report.send" xml:space="preserve">
+    <value>提交举报</value>
+    <comment>Send report</comment>
+  </data>
+  <data name="report.cancel" xml:space="preserve">
+    <value>取消</value>
+    <comment>Cancel</comment>
+  </data>
+  <data name="report.done" xml:space="preserve">
+    <value>谢谢。我们的团队会查看。</value>
+    <comment>Thank you. Our team will look at it.</comment>
+  </data>
+  <data name="fans.set.title" xml:space="preserve">
+    <value>您的乐迷页面</value>
+    <comment>Your fan page</comment>
+  </data>
+  <data name="fans.set.lead" xml:space="preserve">
+    <value>其他乐迷能看到什么，由您决定。</value>
+    <comment>You decide what other fans see.</comment>
+  </data>
+  <data name="fans.set.who" xml:space="preserve">
+    <value>谁可以打开</value>
+    <comment>Who can open it</comment>
+  </data>
+  <data name="fans.set.open" xml:space="preserve">
+    <value>乐迷可以打开我的页面</value>
+    <comment>Fans can open my page</comment>
+  </data>
+  <data name="fans.set.openText" xml:space="preserve">
+    <value>关闭后，您在社区里的名字将无法点击。</value>
+    <comment>When this is off, your name in the community leads nowhere.</comment>
+  </data>
+  <data name="fans.set.follow" xml:space="preserve">
+    <value>乐迷可以关注我</value>
+    <comment>Fans can follow me</comment>
+  </data>
+  <data name="fans.set.followText" xml:space="preserve">
+    <value>您发起话题时，他们会收到通知。</value>
+    <comment>They hear about it when you start a thread.</comment>
+  </data>
+  <data name="fans.set.also" xml:space="preserve">
+    <value>另外显示</value>
+    <comment>Also show</comment>
+  </data>
+  <data name="fans.set.alsoText" xml:space="preserve">
+    <value>只有勾选后才会显示。</value>
+    <comment>Nothing here shows until you tick it.</comment>
+  </data>
+  <data name="fans.set.culture" xml:space="preserve">
+    <value>我的文化</value>
+    <comment>My culture</comment>
+  </data>
+  <data name="fans.set.genres" xml:space="preserve">
+    <value>我喜欢的音乐</value>
+    <comment>My favourite music</comment>
+  </data>
+  <data name="fans.set.artists" xml:space="preserve">
+    <value>我关注的艺人</value>
+    <comment>Artists I follow</comment>
+  </data>
+  <data name="fans.set.playlists" xml:space="preserve">
+    <value>我分享的歌单</value>
+    <comment>My shared playlists</comment>
+  </data>
+  <data name="fans.set.playlistsText" xml:space="preserve">
+    <value>私密歌单永远不会显示。</value>
+    <comment>Private playlists never appear.</comment>
+  </data>
+  <data name="fans.set.nothing" xml:space="preserve">
+    <value>尚未选择。</value>
+    <comment>Nothing chosen yet.</comment>
+  </data>
+  <data name="fans.set.always" xml:space="preserve">
+    <value>始终显示：您的名字、照片和已发布的帖子。</value>
+    <comment>Always shown: your name, your photo, and posts that are live.</comment>
+  </data>
+  <data name="fans.set.never" xml:space="preserve">
+    <value>绝不显示：您的邮箱、所在城市和您要参加的活动。</value>
+    <comment>Never shown: your email, your city and the events you are going to.</comment>
+  </data>
+  <data name="fans.set.save" xml:space="preserve">
+    <value>保存</value>
+    <comment>Save</comment>
+  </data>
+  <data name="fans.set.see" xml:space="preserve">
+    <value>查看我的页面</value>
+    <comment>See my page</comment>
+  </data>
+  <data name="fans.set.saved" xml:space="preserve">
+    <value>已保存。</value>
+    <comment>Saved.</comment>
+  </data>
+  <data name="fans.set.blocked" xml:space="preserve">
+    <value>您屏蔽的乐迷</value>
+    <comment>Fans you blocked</comment>
+  </data>
+  <data name="moderation.check" xml:space="preserve">
+    <value>待检查</value>
+    <comment>To check</comment>
+  </data>
+  <data name="moderation.checkLead" xml:space="preserve">
+    <value>受信任乐迷的回复已经发布，有空时请查看。被举报的排在最前面。</value>
+    <comment>Replies from trusted fans are already live. Read them when you have time. Reported ones come first.</comment>
+  </data>
+  <data name="moderation.fan" xml:space="preserve">
+    <value>乐迷</value>
+    <comment>Fan</comment>
+  </data>
+  <data name="moderation.reports" xml:space="preserve">
+    <value>被举报（{0}）</value>
+    <comment>Reported ({0})</comment>
+  </data>
+  <data name="moderation.keep" xml:space="preserve">
+    <value>没问题</value>
+    <comment>Looks good</comment>
   </data>
 </root>

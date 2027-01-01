@@ -5,8 +5,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Admin;
 
-/// <summary>/admin/fans/{id}: one fan's history and posts, with the ways to warn, pause, suspend or restore them.</summary>
-public sealed class FanModel(CurrentAdmin current, IFanAccountStore fans, ISocialStore social, AdminService admins, FanDesk desk,
+/// <summary>/admin/fans/{id}: one fan's history and posts, with the ways to warn, pause, suspend or restore them, and
+/// whether their replies wait for approval.</summary>
+public sealed class FanModel(CurrentAdmin current, IFanAccountStore fans, ISocialStore social, AdminService admins, FanDesk desk, IFanConnectionStore connections,
     TimeProvider time) : AdminPageModel(current)
 {
     public const int MaxPosts = 100;
@@ -17,6 +18,7 @@ public sealed class FanModel(CurrentAdmin current, IFanAccountStore fans, ISocia
     public IReadOnlyList<FanActionEntry> History { get; private set; } = [];
     public IReadOnlyList<ModerationItem> Posts { get; private set; } = [];
     public IReadOnlyDictionary<long, Poll> Polls { get; private set; } = new Dictionary<long, Poll>();
+    public FanTrust Trust { get; private set; } = new(TrustMode.Auto, false, null, 0, 0);
     /// <summary>What was typed, when it could not be saved.</summary>
     public string? Reason { get; private set; }
 
@@ -26,6 +28,7 @@ public sealed class FanModel(CurrentAdmin current, IFanAccountStore fans, ISocia
         Fan = fan;
         Title = fan.Name;
         Reason = TempData["fan.reason"] as string;
+        Trust = await connections.GetTrustAsync(Admin.UserId, Id, time.GetUtcNow(), ct) ?? Trust;
         History = await fans.ActionsAsync(Admin.UserId, Id, ct);
         Posts = await fans.PostsAsync(Admin.UserId, Id, MaxPosts, ct);
         Polls = await social.GetPollsAsync(Posts.Where(i => i.Kind == "thread").Select(i => i.Id).ToList(), null, ct);
@@ -41,6 +44,12 @@ public sealed class FanModel(CurrentAdmin current, IFanAccountStore fans, ISocia
         if (answer.StartsWith("Not saved", StringComparison.Ordinal) && reason is { Length: <= FanAction.MaxReason }) TempData["fan.reason"] = reason;
         SetFlash(answer);
         return Redirect($"/admin/fans/{Id}");
+    }
+
+    public async Task<IActionResult> OnPostTrustAsync(string? mode, CancellationToken ct)
+    {
+        SetFlash(await desk.TrustAsync(Admin, Id, mode, HttpContext.ClientIp(), ct));
+        return Redirect($"/admin/fans/{Id}#trust");
     }
 
     public async Task<IActionResult> OnPostSetAsync(string kind, long id, string status, string? was, CancellationToken ct)
