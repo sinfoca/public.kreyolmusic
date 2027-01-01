@@ -1,11 +1,17 @@
 @model SocialBlock
 @using KreyolMusic.Core.Social
+@inject FanBell Bell
 @{
     var lang = Model.Lang;
     string T(string key) => UiText.Get(lang, key);
     string Tf(string key, params object[] a) => UiText.Format(lang, key, a);
     var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
     var active = Model.Comments.Count(c => c.IsActive);
+    var isThread = Model.TargetType == TargetType.Thread;
+    var justLive = TempData[FanBell.LiveKey] as string;
+    var ask = isThread && TempData[FanBell.PostedKey] is not null && Model.ViewerId is { } asked
+        ? await Bell.AfterPostAsync(asked, lang, Model.ReturnPath, Context.RequestAborted) : null;
+    FanMenu Menu(Guid fan, string name, string id) => new(lang, fan, name, "comment", id, Model.ReturnPath, isThread);
 }
 <section class="social" id="comments" data-feed="@SiteUrls.SocialFeed(Model.TargetType, Model.TargetId)"
          data-lang="@lang" data-pending-text="@T("social.pending")">
@@ -39,16 +45,28 @@
     <ol class="comments">
         @foreach (var c in Model.Comments)
         {
-            <li id="comment-@c.CommentId" class="comment@(c.IsActive ? "" : " pending")" data-id="@c.CommentId">
-                <p class="who"><img class="avatar" src="@SiteUrls.Avatar(c.MemberId)" alt="" width="32" height="32" loading="lazy" /> <strong>@c.AuthorName</strong> <time datetime="@c.CreatedAt.ToString("O")" data-local>@c.CreatedAt.ToString("d MMM yyyy, HH:mm", culture) UTC</time></p>
+            var isLive = justLive == c.CommentId.ToString();
+            <li id="comment-@c.CommentId" class="comment@(c.IsActive ? "" : " pending")@(isLive ? " just-live" : "")" data-id="@c.CommentId">
+                <p class="who"><img class="avatar" src="@SiteUrls.Avatar(c.MemberId)" alt="" width="32" height="32" loading="lazy" /> <strong>@FanText.Name(lang, c.MemberId, c.AuthorName, Model.OpenPages)</strong> <time datetime="@c.CreatedAt.ToString("O")" data-local>@c.CreatedAt.ToString("d MMM yyyy, HH:mm", culture) UTC</time></p>
                 <p class="text">@c.Body</p>
                 @if (!c.IsActive)
                 {
                     <partial name="_NotPublic" model="(c.IsRefused, lang)" />
                 }
+                @if (isLive) { <p class="live-note" role="status">✓ @T(isThread ? "social.liveReply" : "social.liveComment")</p> }
+                @if (Model.ViewerId is { } me && me != c.MemberId && c.IsActive)
+                {
+                    <partial name="_FanMenu" model="Menu(c.MemberId, c.AuthorName, c.CommentId.ToString())" />
+                }
             </li>
         }
     </ol>
+    @if (Model.ViewerId is not null)
+    {
+        // For comments that arrive while the page is open: social.js fills in who wrote them.
+        <template class="fan-menu-template"><partial name="_FanMenu" model='Menu(Guid.Empty, FanMenu.NameHole, "0")' /></template>
+    }
+    @if (ask is not null) { <partial name="_RepliesAsk" model="ask" /> }
     <p class="empty"@(Model.Comments.Count > 0 ? " hidden" : "")>@T(Model.TargetType == TargetType.Thread ? "community.noReplies" : "social.noComments")</p>
 
     @switch (Model.Viewer)

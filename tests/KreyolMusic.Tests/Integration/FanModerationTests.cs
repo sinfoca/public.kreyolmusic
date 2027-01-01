@@ -270,6 +270,7 @@ public sealed class FanModerationTests : IAsyncLifetime
         async Task Run(string file) { await using var c = new NpgsqlCommand(await File.ReadAllTextAsync(Path.Combine(dir, file)), conn); await c.ExecuteNonQueryAsync(); }
         await Run("039_fan_moderation.sql");
         Assert.Equal(1L, await Count("fans.fn_public_social_moderation_list('refused', 10)"));
+        await Run("041_fan_connections.down.sql"); // the newer script goes first: its triggers watch refused_at
         await Run("039_fan_moderation.down.sql");
         Assert.Equal(1L, await Count("fans.fn_public_social_moderation_list('inactive', 10)"));
         await Run("039_fan_moderation.sql");

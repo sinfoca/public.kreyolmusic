@@ -11,7 +11,7 @@ namespace KreyolMusic.Web.Pages.Community;
 /// <summary>/{lang}/community: the fans' social page. Anyone can read active threads; signed-in
 /// fans can start one, in one topic. ?topic= and ?culture= narrow the list, together or apart. New threads stay inactive until a moderator activates them.</summary>
 public sealed class IndexModel(ISocialStore store, SocialService social, CurrentFan current, SiteRegistry sites,
-    ITranslationStore translations)
+    ITranslationStore translations, IFanConnectionStore connections)
     : SitePageModel
 {
     public const int PageSize = 30;
@@ -34,6 +34,8 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
     public IReadOnlyDictionary<long, Poll> Polls { get; private set; } = new Dictionary<long, Poll>();
     /// <summary>The pinned question of the week: on the first page of the unfiltered list only.</summary>
     public CommunityThread? Question { get; private set; }
+    /// <summary>The authors whose names link to their page.</summary>
+    public IReadOnlySet<Guid> OpenPages { get; private set; } = new HashSet<Guid>();
     public Member? Me { get; private set; }
     /// <summary>While an admin's pause on the viewer's posting lasts.</summary>
     public DateTimeOffset? PausedUntil { get; private set; }
@@ -56,6 +58,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
         if (result.Ok)
         {
             TempData[SocialBlock.FlashKey] = T("social.sentForReview");
+            TempData[FanBell.PostedKey] = "1";
             var t = result.Value!;
             return Redirect(SiteUrls.Thread(Lang, t.ThreadId, Slug.From(t.Title, "thread")));
         }
@@ -96,6 +99,7 @@ public sealed class IndexModel(ISocialStore store, SocialService social, Current
         Threads = await translations.InLanguageAsync(Threads, Lang, ct);
         if (Question is not null) Question = (await translations.InLanguageAsync([Question], Lang, ct))[0];
         Polls = await store.GetPollsAsync(Threads.Select(t => t.ThreadId).Append(Question?.ThreadId ?? 0).ToList(), Me?.MemberId, ct);
+        OpenPages = await connections.OpenPagesAsync(Threads.Select(t => t.MemberId), ct);
         var about = string.Join(" · ", new[] { TopicFilter is null ? null : TopicNames[TopicFilter],
             Sites.FirstOrDefault(s => s.SiteId == CultureFilter)?.Name }.OfType<string>());
         var meta = new PageMeta

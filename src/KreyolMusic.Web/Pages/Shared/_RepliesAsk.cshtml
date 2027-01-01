@@ -1,0 +1,13 @@
+@model KreyolMusic.Web.Infrastructure.EmailAsk
+@* Under a fan's own new post: the email about replies, asked until they say yes or no. *@
+<form method="post" action="@SiteUrls.AccountEmails(Model.Lang)" asp-antiforgery="true" class="replies-ask">
+    <input type="hidden" name="list" value="@Model.List" />
+    <input type="hidden" name="back" value="@Model.Back" />
+    <h2>@UiText.Get(Model.Lang, "emails.repliesTitle")</h2>
+    <p>@Model.Question</p>
+    <div class="actions">
+        <button type="submit" name="on" value="true">@UiText.Get(Model.Lang, "emails.turnOn")</button>
+        <button type="submit" name="on" value="false" class="secondary">@UiText.Get(Model.Lang, "emails.noThanks")</button>
+    </div>
+    <p class="hint">@UiText.Get(Model.Lang, "emails.repliesBell") @Model.SmallPrint</p>
+</form>

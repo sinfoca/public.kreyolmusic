@@ -1,7 +1,7 @@
 namespace KreyolMusic.Core.Social;
 
-/// <summary>Visibility of a comment, thread or reply. Everything starts Inactive (waiting) and only a
-/// moderator or admin can make it Active. Setting a post back to Inactive refuses it: it then reads as Refused.</summary>
+/// <summary>Visibility of a comment, thread or reply. It starts Inactive (waiting), except a trusted fan's comment, and a
+/// moderator or admin makes it Active. Setting a post back to Inactive refuses it: it then reads as Refused.</summary>
 public static class ContentStatus
 {
     public const string Active = "active";
@@ -12,8 +12,13 @@ public static class ContentStatus
 
     /// <summary>What a moderator can set.</summary>
     public static bool IsValid(string? s) => s is Active or Inactive;
+
+    /// <summary>A list on the moderation pages, never a status: live replies of trusted fans that nobody on the team has read
+    /// yet, and everything fans reported.</summary>
+    public const string Check = "check";
+
     /// <summary>A list on the moderation pages; the waiting posts for anything unknown.</summary>
-    public static string List(string? s) => s is Active or Refused ? s : Inactive;
+    public static string List(string? s) => s is Active or Refused or Check ? s : Inactive;
 }
 
 /// <summary>What a comment or reaction is attached to.</summary>
@@ -115,7 +120,7 @@ public sealed record ReactionSummary(IReadOnlyDictionary<string, int> Counts, IR
 /// <summary>A row on the moderation page: a comment, reply or thread.</summary>
 public sealed record ModerationItem
 {
-    public required string Kind { get; init; } // "comment" or "thread"
+    public required string Kind { get; init; } // "comment" or "thread"; on the To check list also "fan", a report about the author
     public long Id { get; init; }
     public required string TargetType { get; init; }
     public long TargetId { get; init; }
@@ -126,4 +131,8 @@ public sealed record ModerationItem
     public required string Body { get; init; }
     public required string Status { get; init; }
     public DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>On the To check list: how many fans reported it, and their reasons (ReportReason).</summary>
+    public int Reports { get; init; }
+    public IReadOnlyList<string> Reasons { get; init; } = [];
 }

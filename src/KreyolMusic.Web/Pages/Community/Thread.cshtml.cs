@@ -11,7 +11,8 @@ namespace KreyolMusic.Web.Pages.Community;
 /// <summary>/{lang}/community/{id}/{slug}: one thread with its poll, reactions and replies.
 /// Inactive threads are shown only to their author and to moderators.</summary>
 public sealed class ThreadModel(SocialService social, CurrentFan current, SocialBlockLoader loader, ISocialStore store,
-    SiteRegistry sites, IMemoryCache cache, ITranslationStore translations) : SitePageModel
+    SiteRegistry sites, IMemoryCache cache, ITranslationStore translations,
+    IFanConnectionStore connections) : SitePageModel
 {
     [BindProperty(SupportsGet = true)] public long Id { get; set; }
     [BindProperty(SupportsGet = true)] public string? Slug { get; set; }
@@ -20,6 +21,8 @@ public sealed class ThreadModel(SocialService social, CurrentFan current, Social
     public CommunityThread Thread { get; private set; } = null!;
     public Topic? Topic { get; private set; }
     public SocialBlock Social { get; private set; } = null!;
+    /// <summary>The author, when their page is open.</summary>
+    public IReadOnlySet<Guid> AuthorPage { get; private set; } = new HashSet<Guid>();
     public Poll? Poll { get; private set; }
     public string? PollError { get; private set; }
 
@@ -87,6 +90,7 @@ public sealed class ThreadModel(SocialService social, CurrentFan current, Social
         Poll = (await store.GetPollsAsync([thread.ThreadId], me?.MemberId, ct)).GetValueOrDefault(thread.ThreadId);
         Social = await loader.LoadAsync(Lang, TargetType.Thread, thread.ThreadId, Path, "community.replies.title",
             HttpMethods.IsGet(Request.Method) ? TempData[SocialBlock.FlashKey] as string : null, ct);
+        AuthorPage = await connections.OpenPagesAsync([thread.MemberId], ct);
         CanEditPoll = Social.Viewer == ViewerState.CanPost && (me!.CanModerate || me.MemberId == thread.MemberId)
             && Poll is not { Votes: > 0 } && (me.CanModerate || !thread.IsRefused);
         PollNeedsReview = thread.IsActive && me is { CanModerate: false };

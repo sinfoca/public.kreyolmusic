@@ -6,7 +6,10 @@ namespace KreyolMusic.Web.Infrastructure;
 /// as Canada's anti-spam law wants, and is stored word for word with their answer.</summary>
 public sealed record EmailAsk(string Lang, string List, bool IsOn, string MailingAddress, string Back)
 {
-    public string Question => UiText.Get(Lang, List == EmailList.Weekly ? "emails.askWeekly" : "emails.askAlerts");
+    public string Question => UiText.Get(Lang, List switch
+    {
+        EmailList.Weekly => "emails.askWeekly", EmailList.Replies => "emails.askReplies", _ => "emails.askAlerts",
+    });
     public string SmallPrint => UiText.Format(Lang, "emails.smallPrint", string.Join(", ",
         MailingAddress.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)));
     public string Wording => Question + " " + SmallPrint;

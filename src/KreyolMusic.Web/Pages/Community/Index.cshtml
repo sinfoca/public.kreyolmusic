@@ -119,7 +119,7 @@
             <li class="thread@(t.IsActive ? "" : " pending")">
                 <a href="@SiteUrls.Thread(Model.Lang, t.ThreadId, Slug.From(t.Title, "thread"))" lang="@t.ShownLang">@t.ShownTitle</a>
                 <p class="meta">
-                    @Model.T("community.by", t.AuthorName)
+                    @FanText.Format(Model.Lang, "community.by", FanText.Name(Model.Lang, t.MemberId, t.AuthorName, Model.OpenPages))
                     @if (t.TopicKey is { } key && Model.TopicNames.TryGetValue(key, out var topicName)) { <span class="tag topic">@topicName</span> }
                     @if (t.SiteId is { } sid && siteNames.TryGetValue(sid, out var siteName)) { <span class="tag">@siteName</span> }
                     @if (Model.Polls.TryGetValue(t.ThreadId, out var poll)) { <span class="tag">@Model.T("poll.title") · @Model.T("poll.votes", poll.Votes)</span> }

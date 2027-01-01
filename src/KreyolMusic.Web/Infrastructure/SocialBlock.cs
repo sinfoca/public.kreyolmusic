@@ -25,9 +25,12 @@ public sealed record SocialBlock
     public required string ReturnPath { get; init; }
     public required string HeadingKey { get; init; }
     public string? Flash { get; init; }
+
+    /// <summary>The authors whose names link to their page.</summary>
+    public required IReadOnlySet<Guid> OpenPages { get; init; }
 }
 
-public sealed class SocialBlockLoader(ISocialStore social, SocialService rules, CurrentFan current)
+public sealed class SocialBlockLoader(ISocialStore social, SocialService rules, CurrentFan current, IFanConnectionStore connections, TimeProvider time)
 {
     public async Task<SocialBlock> LoadAsync(string lang, string targetType, long targetId, string returnPath,
         string headingKey, string? flash, CancellationToken ct)
@@ -41,12 +44,17 @@ public sealed class SocialBlockLoader(ISocialStore social, SocialService rules, 
             MemberStatus.Suspended => ViewerState.Suspended,
             _ => ViewerState.ProfileIncomplete,
         };
+        // Reading the page is reading what the bell says about it.
+        if (me is not null && targetType is (TargetType.Thread or TargetType.Playlist))
+            await connections.MarkSeenAsync(me.MemberId, time.GetUtcNow(), targetType: targetType, targetId: targetId, ct: ct);
+        var comments = await social.GetCommentsAsync(targetType, targetId, me?.MemberId, ct: ct);
         return new SocialBlock
         {
             Lang = lang,
             TargetType = targetType,
             TargetId = targetId,
-            Comments = await social.GetCommentsAsync(targetType, targetId, me?.MemberId, ct: ct),
+            Comments = comments,
+            OpenPages = await connections.OpenPagesAsync(comments.Select(c => c.MemberId), ct),
             Reactions = await social.GetReactionsAsync(targetType, targetId, me?.MemberId, ct),
             Viewer = viewer,
             ViewerId = me?.MemberId,

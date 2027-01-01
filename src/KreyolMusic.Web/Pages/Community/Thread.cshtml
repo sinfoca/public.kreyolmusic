@@ -14,12 +14,16 @@
         <p class="weekly-label" lang="@Model.Lang">@Model.T("question.title")</p>
     }
     <h1>@t.ShownTitle</h1>
-    <p class="byline" lang="@Model.Lang">
+    <div class="byline" lang="@Model.Lang">
         <img class="avatar" src="@SiteUrls.Avatar(t.MemberId)" alt="" width="32" height="32" />
-        @Model.T("community.by", t.AuthorName)
+        <span>@FanText.Format(Model.Lang, "community.by", FanText.Name(Model.Lang, t.MemberId, t.AuthorName, Model.AuthorPage))</span>
         · <time datetime="@t.CreatedAt.ToString("O")" data-local>@t.CreatedAt.ToString("d MMM yyyy, HH:mm", culture) UTC</time>
         @if (Model.Topic is { IsActive: true } topic) { <a class="tag topic" href="@SiteUrls.Community(Model.Lang, topic.Key, null)">@topic.Name(Model.Lang)</a> }
-    </p>
+        @if (t.IsActive && Model.Social.ViewerId is { } me && me != t.MemberId)
+        {
+            <partial name="_FanMenu" model='new FanMenu(Model.Lang, t.MemberId, t.AuthorName, "thread", t.ThreadId.ToString(), Model.Path)' />
+        }
+    </div>
     @if (!t.IsActive)
     {
         <partial name="_NotPublic" model="(t.IsRefused, Model.Lang)" />

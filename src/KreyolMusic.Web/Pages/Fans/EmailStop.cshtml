@@ -1,4 +1,4 @@
-@page "/{lang:lang}/email/stop/{key:guid}/{list:regex(^(alerts|weekly)$)}"
+@page "/{lang:lang}/email/stop/{key:guid}/{list:regex(^(alerts|weekly|replies)$)}"
 @model KreyolMusic.Web.Pages.Fans.EmailStopModel
 <section class="auth">
     <h1 class="page-title">@Model.T("emails.stop")</h1>
@@ -6,16 +6,16 @@
     else if (!Model.Prefs.IsOn(Model.List))
     {
         <p class="notice" role="status">@Model.T("emails.stopped")</p>
-        @if (Model.Prefs is { Alerts: true } or { Weekly: true })
+        @if (Model.Prefs.Any)
         {
             <form method="post"><button type="submit" name="all" value="true" class="secondary">@Model.T("emails.stopAll")</button></form>
         }
     }
     else
     {
-        <p>@Model.T(Model.List == KreyolMusic.Core.Alerts.EmailList.Weekly ? "emails.stopWeekly" : "emails.stopAlerts")</p>
+        <p>@Model.T(Model.List switch { KreyolMusic.Core.Alerts.EmailList.Weekly => "emails.stopWeekly", KreyolMusic.Core.Alerts.EmailList.Replies => "emails.stopReplies", _ => "emails.stopAlerts" })</p>
         <form method="post"><button type="submit">@Model.T("emails.stop")</button></form>
-        @if (Model.Prefs is { Alerts: true, Weekly: true })
+        @if (new[] { Model.Prefs.Alerts, Model.Prefs.Weekly, Model.Prefs.Replies }.Count(on => on) > 1)
         {
             <form method="post"><button type="submit" name="all" value="true" class="secondary">@Model.T("emails.stopAll")</button></form>
         }

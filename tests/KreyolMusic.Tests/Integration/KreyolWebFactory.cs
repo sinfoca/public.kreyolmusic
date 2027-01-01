@@ -155,6 +155,10 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             // 039 gives this one more column, which 003 can't take back.
             "drop function if exists fans.fn_public_social_moderation_list(text, integer); drop table if exists fans.member_action;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "002_social.sql")),
+            // 041 adds these, and gives the three functions one more column, which 029 can't take back.
+            "drop trigger if exists comment_changed on fans.comment; drop trigger if exists thread_changed on fans.thread; drop trigger if exists reaction_added on fans.reaction;",
+            "drop table if exists fans.fan_report, fans.notification, fans.fan_page, fans.fan_block, fans.fan_follow;",
+            "drop function if exists fans.fn_public_email_pref_get(uuid), fans.fn_public_email_pref_by_key(uuid), fans.fn_public_email_setting_get(timestamptz);",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "003_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "004_market.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "005_follow.sql")),
@@ -208,7 +212,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "037_admin_security.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "038_business_trust.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "039_fan_moderation.sql")),
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "040_contest_extra_rules.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "040_contest_extra_rules.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "041_fan_connections.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

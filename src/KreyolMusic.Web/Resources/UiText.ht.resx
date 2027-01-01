@@ -2693,7 +2693,7 @@
     <value>Sispann imèl semèn Kreyol Music lan?</value>
   </data>
   <data name="emails.stopAll" xml:space="preserve">
-    <value>Sispann tou de imèl yo</value>
+    <value>Sispann tout imèl sa yo</value>
   </data>
   <data name="emails.stopped" xml:space="preserve">
     <value>Se fè. Ou p ap resevwa imèl sa a ankò.</value>
@@ -4305,7 +4305,395 @@
     <comment>What happens if you break a rule</comment>
   </data>
   <data name="legal.guidelines.6.text" xml:space="preserve">
-    <value>Yon moderatè li chak piblikasyon anvan li parèt. Nou ka refize l oswa retire l. Nou ka avèti w tou, anpeche w ekri pandan yon tan, oswa sispann kont ou. Lè sa rive, n ap voye rezon an ba ou pa imèl. Si ou panse nou fè yon erè, ekri nou.</value>
-    <comment>A moderator reads every post before it appears. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</comment>
+    <value>Yon moderatè li chak piblikasyon, pifò ladan yo anvan yo parèt. Lè piblikasyon yon fanatik te bon, repons li yo parèt touswit epi nou li yo apre. Nou ka refize l oswa retire l. Nou ka avèti w tou, anpeche w ekri pandan yon tan, oswa sispann kont ou. Lè sa rive, n ap voye rezon an ba ou pa imèl. Si ou panse nou fè yon erè, ekri nou.</value>
+    <comment>A moderator reads every post, most of them before they appear. When a fan’s posts have been good, their replies appear right away and we read them afterwards. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</comment>
+  </data>
+  <data name="notify.title" xml:space="preserve">
+    <value>Notifikasyon</value>
+    <comment>Notifications</comment>
+  </data>
+  <data name="notify.bell" xml:space="preserve">
+    <value>Notifikasyon, {0} nouvo</value>
+    <comment>Notifications, {0} new</comment>
+  </data>
+  <data name="notify.none" xml:space="preserve">
+    <value>Poko gen anyen. Lè fanatik reponn ou, reyaji oswa swiv ou, w ap wè sa isit la.</value>
+    <comment>Nothing yet. When fans reply to you, react or follow you, you will see it here.</comment>
+  </data>
+  <data name="notify.markAll" xml:space="preserve">
+    <value>Make tout kòm li</value>
+    <comment>Mark all as read</comment>
+  </data>
+  <data name="notify.new" xml:space="preserve">
+    <value>Nouvo</value>
+    <comment>New</comment>
+  </data>
+  <data name="notify.followBack" xml:space="preserve">
+    <value>Swiv li tou</value>
+    <comment>Follow back</comment>
+  </data>
+  <data name="notify.reply" xml:space="preserve">
+    <value>{0} reponn nan diskisyon ou a {1}</value>
+    <comment>{0} replied to your thread {1}</comment>
+  </data>
+  <data name="notify.also" xml:space="preserve">
+    <value>{0} reponn nan diskisyon {1}</value>
+    <comment>{0} replied in the thread {1}</comment>
+  </data>
+  <data name="notify.playlist" xml:space="preserve">
+    <value>{0} fè yon kòmantè sou lis mizik ou a {1}</value>
+    <comment>{0} commented on your playlist {1}</comment>
+  </data>
+  <data name="notify.thread" xml:space="preserve">
+    <value>{0}, yon fanatik ou swiv, kòmanse yon diskisyon {1}</value>
+    <comment>{0}, who you follow, started a thread {1}</comment>
+  </data>
+  <data name="notify.follow" xml:space="preserve">
+    <value>{0} kòmanse swiv ou</value>
+    <comment>{0} started following you</comment>
+  </data>
+  <data name="notify.reacted.thread" xml:space="preserve">
+    <value>{0} reyaji sou diskisyon ou a</value>
+    <comment>{0} reacted to your thread</comment>
+  </data>
+  <data name="notify.reacted.thread.many" xml:space="preserve">
+    <value>{0} reyaji sou diskisyon ou a</value>
+    <comment>{0} reacted to your thread</comment>
+  </data>
+  <data name="notify.reacted.playlist" xml:space="preserve">
+    <value>{0} reyaji sou lis mizik ou a</value>
+    <comment>{0} reacted to your playlist</comment>
+  </data>
+  <data name="notify.reacted.playlist.many" xml:space="preserve">
+    <value>{0} reyaji sou lis mizik ou a</value>
+    <comment>{0} reacted to your playlist</comment>
+  </data>
+  <data name="notify.andOne" xml:space="preserve">
+    <value>{0} ak 1 lòt moun</value>
+    <comment>{0} and 1 other</comment>
+  </data>
+  <data name="notify.andMany" xml:space="preserve">
+    <value>{0} ak {1} lòt moun</value>
+    <comment>{0} and {1} others</comment>
+  </data>
+  <data name="notify.trusted" xml:space="preserve">
+    <value>Kounye a repons ou yo parèt touswit.</value>
+    <comment>Your replies now appear right away.</comment>
+  </data>
+  <data name="notify.trustedThanks" xml:space="preserve">
+    <value>Mèsi pou bon konvèsasyon yo.</value>
+    <comment>Thank you for the good conversations.</comment>
+  </data>
+  <data name="notify.now" xml:space="preserve">
+    <value>kounye a</value>
+    <comment>just now</comment>
+  </data>
+  <data name="notify.minutes" xml:space="preserve">
+    <value>sa gen {0} minit</value>
+    <comment>{0} min ago</comment>
+  </data>
+  <data name="notify.hours" xml:space="preserve">
+    <value>sa gen {0} èdtan</value>
+    <comment>{0} h ago</comment>
+  </data>
+  <data name="emails.repliesTitle" xml:space="preserve">
+    <value>Ou vle konnen lè yon moun reponn?</value>
+    <comment>Want to know when someone answers?</comment>
+  </data>
+  <data name="emails.askReplies" xml:space="preserve">
+    <value>Nou ka voye yon imèl ba ou lè fanatik reponn ou. Yon sèl imèl pa jou omaksimòm, epi ou ka sispann nenpòt lè.</value>
+    <comment>We can email you when fans reply to you. One email a day at most, and you can stop any time.</comment>
+  </data>
+  <data name="emails.noThanks" xml:space="preserve">
+    <value>Non mèsi</value>
+    <comment>No thanks</comment>
+  </data>
+  <data name="emails.repliesBell" xml:space="preserve">
+    <value>Nan tout ka, w ap wè repons yo anba klòch la.</value>
+    <comment>You will see replies under the bell either way.</comment>
+  </data>
+  <data name="emails.stopReplies" xml:space="preserve">
+    <value>Sispann imèl sou repons lòt fanatik yo?</value>
+    <comment>Stop the emails about replies from other fans?</comment>
+  </data>
+  <data name="emails.whyReplies" xml:space="preserve">
+    <value>Ou resevwa imèl sa a paske ou te mande pou w konnen lè fanatik reponn ou.</value>
+    <comment>You get this email because you asked to know when fans reply to you.</comment>
+  </data>
+  <data name="emails.repliesIntro" xml:space="preserve">
+    <value>Bonjou {0}, gen fanatik k ap pale avè w</value>
+    <comment>Hi {0}, fans are talking to you</comment>
+  </data>
+  <data name="emails.repliesAnswer" xml:space="preserve">
+    <value>Reponn yo</value>
+    <comment>Answer them</comment>
+  </data>
+  <data name="emails.repliesAlso" xml:space="preserve">
+    <value>Sa k nouvo tou:</value>
+    <comment>Also new:</comment>
+  </data>
+  <data name="emails.repliesSubject.reply" xml:space="preserve">
+    <value>{0} reponn nan diskisyon ou a</value>
+    <comment>{0} replied to your thread</comment>
+  </data>
+  <data name="emails.repliesSubject.also" xml:space="preserve">
+    <value>{0} reponn nan yon diskisyon kote ou te ekri</value>
+    <comment>{0} replied in a thread you joined</comment>
+  </data>
+  <data name="emails.repliesSubject.playlist" xml:space="preserve">
+    <value>{0} fè yon kòmantè sou lis mizik ou a</value>
+    <comment>{0} commented on your playlist</comment>
+  </data>
+  <data name="fans.since" xml:space="preserve">
+    <value>Manm depi {0}</value>
+    <comment>Member since {0}</comment>
+  </data>
+  <data name="fans.follower" xml:space="preserve">
+    <value>1 moun swiv li</value>
+    <comment>1 follower</comment>
+  </data>
+  <data name="fans.followers" xml:space="preserve">
+    <value>{0} moun swiv li</value>
+    <comment>{0} followers</comment>
+  </data>
+  <data name="fans.followsOne" xml:space="preserve">
+    <value>Swiv 1 fanatik</value>
+    <comment>Follows 1 fan</comment>
+  </data>
+  <data name="fans.follows" xml:space="preserve">
+    <value>Swiv {0} fanatik</value>
+    <comment>Follows {0} fans</comment>
+  </data>
+  <data name="fans.artists" xml:space="preserve">
+    <value>Atis {0} swiv</value>
+    <comment>Artists {0} follows</comment>
+  </data>
+  <data name="fans.posts" xml:space="preserve">
+    <value>Nan kominote a</value>
+    <comment>In the community</comment>
+  </data>
+  <data name="fans.noPosts" xml:space="preserve">
+    <value>Poko gen piblikasyon.</value>
+    <comment>No posts yet.</comment>
+  </data>
+  <data name="fans.started" xml:space="preserve">
+    <value>Kòmanse yon diskisyon</value>
+    <comment>Started a thread</comment>
+  </data>
+  <data name="fans.replied" xml:space="preserve">
+    <value>Reponn</value>
+    <comment>Replied</comment>
+  </data>
+  <data name="fans.mine" xml:space="preserve">
+    <value>Men paj ou, jan lòt fanatik wè l.</value>
+    <comment>This is your page, as other fans see it.</comment>
+  </data>
+  <data name="fans.mineClosed" xml:space="preserve">
+    <value>Paj ou a fèmen. Se ou sèl ki ka wè l.</value>
+    <comment>Your page is closed. Only you can see it.</comment>
+  </data>
+  <data name="fans.choose" xml:space="preserve">
+    <value>Chwazi sa li montre</value>
+    <comment>Choose what it shows</comment>
+  </data>
+  <data name="fans.more" xml:space="preserve">
+    <value>Plis sou {0}</value>
+    <comment>More about {0}</comment>
+  </data>
+  <data name="fans.report" xml:space="preserve">
+    <value>Siyale {0}</value>
+    <comment>Report {0}</comment>
+  </data>
+  <data name="fans.block" xml:space="preserve">
+    <value>Bloke {0}</value>
+    <comment>Block {0}</comment>
+  </data>
+  <data name="fans.unblock" xml:space="preserve">
+    <value>Debloke {0}</value>
+    <comment>Unblock {0}</comment>
+  </data>
+  <data name="fans.cantFollow" xml:space="preserve">
+    <value>Ou pa ka swiv fanatik sa a.</value>
+    <comment>You can’t follow this fan.</comment>
+  </data>
+  <data name="fans.needsProfile" xml:space="preserve">
+    <value>Fini pwofil fanatik ou anvan.</value>
+    <comment>Finish your fan profile first.</comment>
+  </data>
+  <data name="fans.blocked" xml:space="preserve">
+    <value>Bloke. Moun sa a pa ka swiv ou, epi ou p ap resevwa notifikasyon sou li.</value>
+    <comment>Blocked. They can’t follow you, and you won’t get notifications from them.</comment>
+  </data>
+  <data name="fans.unblocked" xml:space="preserve">
+    <value>Debloke.</value>
+    <comment>Unblocked.</comment>
+  </data>
+  <data name="social.reportReply" xml:space="preserve">
+    <value>Siyale repons sa a</value>
+    <comment>Report this reply</comment>
+  </data>
+  <data name="social.reportComment" xml:space="preserve">
+    <value>Siyale kòmantè sa a</value>
+    <comment>Report this comment</comment>
+  </data>
+  <data name="social.reportThread" xml:space="preserve">
+    <value>Siyale diskisyon sa a</value>
+    <comment>Report this thread</comment>
+  </data>
+  <data name="social.liveReply" xml:space="preserve">
+    <value>Repons ou a an liy. Tout moun ka wè l.</value>
+    <comment>Your reply is live. Everyone can see it.</comment>
+  </data>
+  <data name="social.liveComment" xml:space="preserve">
+    <value>Kòmantè ou a an liy. Tout moun ka wè l.</value>
+    <comment>Your comment is live. Everyone can see it.</comment>
+  </data>
+  <data name="report.title" xml:space="preserve">
+    <value>Siyale bay ekip nou an</value>
+    <comment>Report to our team</comment>
+  </data>
+  <data name="report.lead" xml:space="preserve">
+    <value>Se ekip Kreyol Music la sèl ki wè rapò ou a. Fanatik la p ap konnen se ou.</value>
+    <comment>Only the Kreyol Music team sees your report. The fan won’t know it was you.</comment>
+  </data>
+  <data name="report.why" xml:space="preserve">
+    <value>Ki pwoblèm ki genyen?</value>
+    <comment>What is wrong?</comment>
+  </data>
+  <data name="report.insult" xml:space="preserve">
+    <value>Ensilt oswa rayisman</value>
+    <comment>Insulting or hateful</comment>
+  </data>
+  <data name="report.spam" xml:space="preserve">
+    <value>Spam oswa piblisite</value>
+    <comment>Spam or advertising</comment>
+  </data>
+  <data name="report.scam" xml:space="preserve">
+    <value>Yon twonpri, oswa l ap mande lajan</value>
+    <comment>A scam, or asks for money</comment>
+  </data>
+  <data name="report.private" xml:space="preserve">
+    <value>Li pataje enfòmasyon prive yon moun</value>
+    <comment>Shares someone’s private details</comment>
+  </data>
+  <data name="report.other" xml:space="preserve">
+    <value>Yon lòt bagay</value>
+    <comment>Something else</comment>
+  </data>
+  <data name="report.send" xml:space="preserve">
+    <value>Voye rapò a</value>
+    <comment>Send report</comment>
+  </data>
+  <data name="report.cancel" xml:space="preserve">
+    <value>Anile</value>
+    <comment>Cancel</comment>
+  </data>
+  <data name="report.done" xml:space="preserve">
+    <value>Mèsi. Ekip nou an pral gade sa.</value>
+    <comment>Thank you. Our team will look at it.</comment>
+  </data>
+  <data name="fans.set.title" xml:space="preserve">
+    <value>Paj fanatik ou</value>
+    <comment>Your fan page</comment>
+  </data>
+  <data name="fans.set.lead" xml:space="preserve">
+    <value>Se ou ki deside sa lòt fanatik wè.</value>
+    <comment>You decide what other fans see.</comment>
+  </data>
+  <data name="fans.set.who" xml:space="preserve">
+    <value>Kiyès ki ka louvri l</value>
+    <comment>Who can open it</comment>
+  </data>
+  <data name="fans.set.open" xml:space="preserve">
+    <value>Fanatik ka louvri paj mwen</value>
+    <comment>Fans can open my page</comment>
+  </data>
+  <data name="fans.set.openText" xml:space="preserve">
+    <value>Lè sa a dezaktive, non ou nan kominote a pa mennen okenn kote.</value>
+    <comment>When this is off, your name in the community leads nowhere.</comment>
+  </data>
+  <data name="fans.set.follow" xml:space="preserve">
+    <value>Fanatik ka swiv mwen</value>
+    <comment>Fans can follow me</comment>
+  </data>
+  <data name="fans.set.followText" xml:space="preserve">
+    <value>Yo konn sa lè ou kòmanse yon diskisyon.</value>
+    <comment>They hear about it when you start a thread.</comment>
+  </data>
+  <data name="fans.set.also" xml:space="preserve">
+    <value>Montre tou</value>
+    <comment>Also show</comment>
+  </data>
+  <data name="fans.set.alsoText" xml:space="preserve">
+    <value>Anyen la a p ap parèt toutotan ou pa koche l.</value>
+    <comment>Nothing here shows until you tick it.</comment>
+  </data>
+  <data name="fans.set.culture" xml:space="preserve">
+    <value>Kilti mwen</value>
+    <comment>My culture</comment>
+  </data>
+  <data name="fans.set.genres" xml:space="preserve">
+    <value>Mizik mwen renmen</value>
+    <comment>My favourite music</comment>
+  </data>
+  <data name="fans.set.artists" xml:space="preserve">
+    <value>Atis mwen swiv</value>
+    <comment>Artists I follow</comment>
+  </data>
+  <data name="fans.set.playlists" xml:space="preserve">
+    <value>Lis mizik mwen pataje</value>
+    <comment>My shared playlists</comment>
+  </data>
+  <data name="fans.set.playlistsText" xml:space="preserve">
+    <value>Lis mizik prive pa janm parèt.</value>
+    <comment>Private playlists never appear.</comment>
+  </data>
+  <data name="fans.set.nothing" xml:space="preserve">
+    <value>Poko chwazi anyen.</value>
+    <comment>Nothing chosen yet.</comment>
+  </data>
+  <data name="fans.set.always" xml:space="preserve">
+    <value>Toujou parèt: non ou, foto ou, ak piblikasyon ki an liy.</value>
+    <comment>Always shown: your name, your photo, and posts that are live.</comment>
+  </data>
+  <data name="fans.set.never" xml:space="preserve">
+    <value>Pa janm parèt: imèl ou, vil ou ak evènman kote ou prale.</value>
+    <comment>Never shown: your email, your city and the events you are going to.</comment>
+  </data>
+  <data name="fans.set.save" xml:space="preserve">
+    <value>Anrejistre</value>
+    <comment>Save</comment>
+  </data>
+  <data name="fans.set.see" xml:space="preserve">
+    <value>Gade paj mwen</value>
+    <comment>See my page</comment>
+  </data>
+  <data name="fans.set.saved" xml:space="preserve">
+    <value>Anrejistre.</value>
+    <comment>Saved.</comment>
+  </data>
+  <data name="fans.set.blocked" xml:space="preserve">
+    <value>Fanatik ou bloke</value>
+    <comment>Fans you blocked</comment>
+  </data>
+  <data name="moderation.check" xml:space="preserve">
+    <value>Pou verifye</value>
+    <comment>To check</comment>
+  </data>
+  <data name="moderation.checkLead" xml:space="preserve">
+    <value>Repons fanatik nou fè konfyans yo deja an liy. Li yo lè ou gen tan. Sa yo siyale yo vini an premye.</value>
+    <comment>Replies from trusted fans are already live. Read them when you have time. Reported ones come first.</comment>
+  </data>
+  <data name="moderation.fan" xml:space="preserve">
+    <value>Fanatik</value>
+    <comment>Fan</comment>
+  </data>
+  <data name="moderation.reports" xml:space="preserve">
+    <value>Siyale ({0})</value>
+    <comment>Reported ({0})</comment>
+  </data>
+  <data name="moderation.keep" xml:space="preserve">
+    <value>Li bon</value>
+    <comment>Looks good</comment>
   </data>
 </root>

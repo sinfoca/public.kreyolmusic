@@ -1,0 +1,8 @@
+@model KreyolMusic.Web.Pages.Fans.NotificationsModel
+@* What the bell opens on wide screens, loaded by nav.js. *@
+<div class="bell-panel-head">
+    <h2>@Model.T("notify.title")</h2>
+    @if (Model.HasNew) { <partial name="_NotificationsRead" model="Model" /> }
+</div>
+<partial name="_NotificationList" model="Model" />
+<div class="bell-panel-foot"><a href="@SiteUrls.Notifications(Model.Lang)">@Model.T("culture.seeAll")</a><a href="@SiteUrls.AccountEmails(Model.Lang)">@Model.T("emails.manage")</a></div>

@@ -1,0 +1,48 @@
+@page "/{lang:lang}/account/page"
+@model KreyolMusic.Web.Pages.Fans.PageSettingsModel
+@{
+    void Choice(string name, bool on, string title, string? detail)
+    {
+        <label><input type="checkbox" name="@name" value="true" checked="@on" /><span><strong>@title</strong><span class="muted">@(string.IsNullOrEmpty(detail) ? Model.T("fans.set.nothing") : detail)</span></span></label>
+    }
+    var s = Model.Settings;
+}
+<div class="account-page">
+<partial name="_AccountNav" model="new AccountNav(Model.Lang, AccountMenu.Page)" />
+<section class="auth page-settings">
+    <h1 class="page-title">@Model.T("fans.set.title")</h1>
+    <p class="lead">@Model.T("fans.set.lead")</p>
+    <form method="post" action="@SiteUrls.AccountPage(Model.Lang)" asp-antiforgery="true">
+        <fieldset>
+            <legend>@Model.T("fans.set.who")</legend>
+            @{ Choice("IsOpen", s.IsOpen, Model.T("fans.set.open"), Model.T("fans.set.openText")); }
+            @{ Choice("CanFollow", s.CanFollow, Model.T("fans.set.follow"), Model.T("fans.set.followText")); }
+        </fieldset>
+        <fieldset>
+            <legend>@Model.T("fans.set.also")</legend>
+            <p class="muted">@Model.T("fans.set.alsoText")</p>
+            @{ Choice("ShowCulture", s.ShowCulture, Model.T("fans.set.culture"), Model.Culture); }
+            @{ Choice("ShowGenres", s.ShowGenres, Model.T("fans.set.genres"), Model.Genres); }
+            @{ Choice("ShowArtists", s.ShowArtists, Model.T("fans.set.artists"), Model.Artists); }
+            @{ Choice("ShowPlaylists", s.ShowPlaylists, Model.T("fans.set.playlists"), Model.T("fans.set.playlistsText")); }
+        </fieldset>
+        <p class="page-always">@Model.T("fans.set.always")<br />@Model.T("fans.set.never")</p>
+        <p class="actions"><button type="submit">@Model.T("fans.set.save")</button> <a class="button secondary" href="@SiteUrls.Fan(Model.Lang, Model.Me, Model.Name)">@Model.T("fans.set.see")</a></p>
+    </form>
+    @if (Model.Blocked.Count > 0)
+    {
+        <h2>@Model.T("fans.set.blocked")</h2>
+        <ul class="page-blocked">
+            @foreach (var b in Model.Blocked)
+            {
+                <li><strong>@b.Name</strong>
+                    <form method="post" action="@SiteUrls.FanAct(Model.Lang, b.MemberId, "block")" asp-antiforgery="true">
+                        <input type="hidden" name="on" value="false" /><input type="hidden" name="back" value="@SiteUrls.AccountPage(Model.Lang)" />
+                        <button type="submit" class="secondary">@Model.T("fans.unblock", b.Name)</button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+</section>
+</div>

@@ -8,7 +8,8 @@ public interface ISocialStore
     Task<IReadOnlyList<Comment>> GetCommentsAsync(string targetType, long targetId, Guid? viewer,
         long afterId = 0, int limit = 200, CancellationToken ct = default);
 
-    Task<Comment> AddCommentAsync(string targetType, long targetId, Guid memberId, string body, DateTimeOffset now,
+    /// <summary>Active at once when the fan is trusted and the text is plain (no link, phone number or email address), else waiting.</summary>
+    Task<Comment> AddCommentAsync(string targetType, long targetId, Guid memberId, string body, bool plain, DateTimeOffset now,
         CancellationToken ct = default);
 
     Task<int> CountRecentPostsAsync(Guid memberId, DateTimeOffset since, CancellationToken ct = default);

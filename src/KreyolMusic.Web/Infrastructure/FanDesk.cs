@@ -4,12 +4,13 @@ using KreyolMusic.Core.Admin;
 using KreyolMusic.Core.Email;
 using KreyolMusic.Core.Market;
 using KreyolMusic.Core.Routing;
+using KreyolMusic.Core.Social;
 
 namespace KreyolMusic.Web.Infrastructure;
 
 /// <summary>Warns, pauses, suspends or restores a fan for an admin: the change, its line in the admin log, then an email to
 /// the fan in their language. A failed email never undoes the change.</summary>
-public sealed class FanDesk(IFanAccountStore fans, IAdminStore admins, IEmailSender email, EmailLinks links, AboutOptions about,
+public sealed class FanDesk(IFanAccountStore fans, IAdminStore admins, IFanConnectionStore connections, IEmailSender email, EmailLinks links, AboutOptions about,
     TimeProvider time, ILogger<FanDesk> log)
 {
     public async Task<string> ActAsync(AdminUser admin, Guid memberId, string? action, int days, string? reason, bool takeDown,
@@ -44,6 +45,33 @@ public sealed class FanDesk(IFanAccountStore fans, IAdminStore admins, IEmailSen
         if (takeDown) text += " Their posts were taken down.";
         return text + (await TellAsync(fan, action, reason, until, ct) ? " We emailed them." : " The email to them could not be sent.");
     }
+
+    /// <summary>Someone on the team read a live post, or a report, and it stays. kind "fan" is a report about the fan.</summary>
+    public async Task<bool> CheckAsync(AdminUser admin, string kind, long id, Guid fanId, IPAddress? ip, CancellationToken ct = default)
+    {
+        var now = time.GetUtcNow();
+        if (await connections.CheckedAsync(admin.UserId, kind, id, fanId, now, ct) != "ok") return false;
+        await admins.LogAsync(admin.UserId, admin.Email, "community.checked", kind == "fan" ? $"member:{fanId}" : $"{kind}:{id}", ip, now, ct);
+        return true;
+    }
+
+    /// <summary>Whether a fan's replies wait: decided by their history, always, or never.</summary>
+    public async Task<string> TrustAsync(AdminUser admin, Guid memberId, string? mode, IPAddress? ip, CancellationToken ct = default)
+    {
+        var now = time.GetUtcNow();
+        if (await connections.SetTrustAsync(admin.UserId, memberId, mode, now, ct) != "ok") return "Not saved.";
+        await admins.LogAsync(admin.UserId, admin.Email, "fan.trust", $"{mode} (member:{memberId})", ip, now, ct);
+        return mode switch
+        {
+            TrustMode.Always => "Saved. Their replies wait for approval.",
+            TrustMode.Never => "Saved. Their replies appear right away.",
+            _ => "Saved. Their posts decide.",
+        };
+    }
+
+    /// <summary>"Reported by 2 fans: Insulting or hateful, Spam or advertising"</summary>
+    public static string Reported(ModerationItem p) =>
+        $"Reported by {p.Reports} {(p.Reports == 1 ? "fan" : "fans")}: {string.Join(", ", p.Reasons.Select(r => UiText.Get("en", "report." + r)))}";
 
     private async Task<bool> TellAsync(FanAccount fan, string action, string? reason, DateTimeOffset? until, CancellationToken ct)
     {

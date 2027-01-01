@@ -4,14 +4,14 @@
 <partial name="_SettingsTabs" />
 <h2 class="page-title">Emails to fans</h2>
 <p class="hint">Fans who ask for it get <strong>alerts</strong> (what is new from the artists and cultures they follow, one email a day at most)
-    and a <strong>weekly email</strong> on Fridays. Nobody gets either without asking, and every email has an unsubscribe link.</p>
+    a <strong>weekly email</strong> on Fridays, and an email when other fans <strong>reply</strong> to them (also one a day at most). Nobody gets any of them without asking, and every email has an unsubscribe link.</p>
 @if (s.Enabled && s.LastError is not null)
 {
     <p class="admin-error">Last problem, @s.LastErrorAt?.UtcDateTime.ToString("d MMM yyyy HH:mm") UTC: @s.LastError</p>
 }
 <section class="admin-item">
     <h2>@(s.IsOpen ? "On" : "Off")</h2>
-    <p>Fans getting alerts: <strong>@s.AlertsFans</strong> · Fans getting the weekly email: <strong>@s.WeeklyFans</strong></p>
+    <p>Fans getting alerts: <strong>@s.AlertsFans</strong> · Fans getting the weekly email: <strong>@s.WeeklyFans</strong> · Fans getting replies: <strong>@s.RepliesFans</strong></p>
     <p>Sent today: <strong>@s.SentToday</strong> of @s.DailyCap · Last 7 days: <strong>@s.SentWeek</strong></p>
     <p class="meta">Last check for something new: @(s.LastRunAt is { } run ? run.UtcDateTime.ToString("d MMM yyyy HH:mm") + " UTC" : "never")
         · links in emails open @Model.LinksOpen</p>
@@ -28,9 +28,10 @@
 </section>
 <section class="admin-item">
     <h2>See one first</h2>
-    <p>Sends you a sample at <strong>@Model.Admin.Email</strong>, made from the last 7 days on the site. No fan gets it.</p>
+    <p>Sends you a sample at <strong>@Model.Admin.Email</strong>, made from the last 7 days on the site (the replies are made up). No fan gets it.</p>
     <form method="post" action="/admin/emails?handler=sample" asp-antiforgery="true">
         <button type="submit" name="list" value="weekly">Send me a weekly email</button>
         <button type="submit" name="list" value="alerts" class="plain">Send me an alert</button>
+        <button type="submit" name="list" value="replies" class="plain">Send me a reply email</button>
     </form>
 </section>

@@ -29,8 +29,8 @@ public sealed class TodoModel(CurrentAdmin current, AdminQueue queue, ISocialSto
         Title = "To do";
         Refused = TempData["admin.todo.problem"] as string;
         Counts = await queue.CountsAsync(Admin, ct);
-        // Music and Artists rarely have anything waiting, so their tabs show only when they do.
-        Kinds = TodoKinds.For(Admin).Where(k => k is not (TodoKinds.Music or TodoKinds.Artists) || Counts.For(k) > 0 || k == Kind).ToList();
+        // To check, Music and Artists often have nothing waiting, so their tabs show only when they do.
+        Kinds = TodoKinds.For(Admin).Where(k => k is not (TodoKinds.Checks or TodoKinds.Music or TodoKinds.Artists) || Counts.For(k) > 0 || k == Kind).ToList();
         if (Kind is not null && !Kinds.Contains(Kind)) Kind = null;
         Items = await queue.ItemsAsync(Admin, Kind, ct);
         if (Items.Count > 0)
@@ -55,7 +55,7 @@ public sealed class TodoModel(CurrentAdmin current, AdminQueue queue, ISocialSto
             return Redirect(Url(null));
         }
         var it = items[at];
-        if (it.Yes is null) return BadRequest();
+        if (answer == "yes" ? it.Yes is null : it.No is null) return BadRequest();
         var (outcome, problem) = await queue.AnswerAsync(Admin, it, answer == "yes", HttpContext.ClientIp(), ct);
         if (outcome != AdminOutcome.Ok)
         {
@@ -74,7 +74,8 @@ public sealed class TodoModel(CurrentAdmin current, AdminQueue queue, ISocialSto
 
     private static string Done(string answer) => answer switch
     {
-        "Approve" => "Approved", "Publish" => "Published", "Refuse" => "Refused", "Suspend" => "Suspended", _ => "Taken offline",
+        "Approve" => "Approved", "Publish" => "Published", "Refuse" => "Refused", "Suspend" => "Suspended",
+        "Looks good" or "Nothing wrong" => "Checked", "Keep it" => "Kept", "Take down" => "Taken down", _ => "Taken offline",
     };
 
     public new string Url(string? item) => UrlFor(Kind, item);

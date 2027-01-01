@@ -1,0 +1,101 @@
+@page "/{lang:lang}/fans/{id:guid}/{slug?}"
+@model KreyolMusic.Web.Pages.Fans.FanPageModel
+@using KreyolMusic.Core.Fans
+@inject StorageOptions Storage
+@{
+    var p = Model.Fan;
+    var lang = Model.Lang;
+    var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
+    var hasFacts = Model.Genres.Count + Model.Artists.Count > 0;
+}
+@if (Model.IsMine)
+{
+    <p class="notice">@Model.T(p.Settings.IsOpen ? "fans.mine" : "fans.mineClosed") <a href="@SiteUrls.AccountPage(lang)">@Model.T("fans.choose")</a></p>
+}
+<header class="account-hero fan-hero">
+    <img class="avatar" src="@SiteUrls.Avatar(p.MemberId)" alt="" width="96" height="96" />
+    <div class="account-hello">
+        <h1>@p.Name</h1>
+        <p>
+            @if (Model.Site is { } site) { <span>@if (MediaUrls.ResolveFromStorage(Storage, site.FlagPath) is { } flag) { <img src="@flag" alt="" width="20" height="20" /> }@site.Name</span> }
+            <span>@Model.T("fans.since", p.JoinedAt.ToString("Y", culture))</span>
+            <span>@(p.Followers == 1 ? Model.T("fans.follower") : Model.T("fans.followers", p.Followers))</span>
+            @if (p.Follows > 0) { <span>@(p.Follows == 1 ? Model.T("fans.followsOne") : Model.T("fans.follows", p.Follows))</span> }
+        </p>
+    </div>
+    @if (!Model.IsMine)
+    {
+        <div class="fan-actions" id="follow">
+            @if (p.IsBlocked)
+            {
+                <form method="post" action="@SiteUrls.FanAct(lang, p.MemberId, "block")" asp-antiforgery="true">
+                    <input type="hidden" name="on" value="false" />
+                    <button type="submit" class="secondary">@Model.T("fans.unblock", p.Name)</button>
+                </form>
+            }
+            else
+            {
+                if (p.IsFollowing || p.MayFollow)
+                {
+                    <form method="post" action="@SiteUrls.FanAct(lang, p.MemberId, "follow")" asp-antiforgery="true">
+                        <input type="hidden" name="on" value="@(p.IsFollowing ? "false" : "true")" />
+                        <button type="submit" class="@(p.IsFollowing ? "secondary" : "accent")" aria-pressed="@(p.IsFollowing ? "true" : "false")">@(p.IsFollowing ? "✓ " + Model.T("artists.following") : "+ " + Model.T("artists.follow"))</button>
+                    </form>
+                }
+                <partial name="_FanMenu" model='new FanMenu(lang, p.MemberId, p.Name, KreyolMusic.Web.Pages.Fans.ReportModel.Fan, p.MemberId.ToString("N"), Model.Path)' />
+            }
+        </div>
+    }
+</header>
+
+<div class="fan-page@(hasFacts ? "" : " fan-page-plain")">
+    @if (hasFacts)
+    {
+        <aside class="account-card fan-facts">
+            @if (Model.Genres.Count > 0)
+            {
+                <section><h2>@Model.T("account.genres")</h2><p class="fan-genres">@foreach (var g in Model.Genres) { <span class="tag">@g</span> }</p></section>
+            }
+            @if (Model.Artists.Count > 0)
+            {
+                <section>
+                    <h2>@Model.T("fans.artists", p.Name)</h2>
+                    <ul>
+                        @foreach (var a in Model.Artists)
+                        {
+                            <li><a href="@SiteUrls.Artist(lang, a.ArtistId, a.Slug)">@if (MediaUrls.ResolveFromStorage(Storage, a.ImagePath) is { } photo) { <img class="avatar" src="@photo" alt="" width="44" height="44" loading="lazy" /> } else { <span class="avatar initials" aria-hidden="true">@Artists.Initials(a.Name)</span> }@a.Name</a></li>
+                        }
+                    </ul>
+                </section>
+            }
+        </aside>
+    }
+    <div class="account-main">
+        @if (Model.Playlists.Count > 0)
+        {
+            <section aria-labelledby="h-playlists">
+                <h2 id="h-playlists">@Model.T("playlists.title")</h2>
+                <ul class="account-playlists">
+                    @foreach (var l in Model.Playlists)
+                    {
+                        <li><a href="@SiteUrls.Playlist(lang, l.PlaylistId, l.Slug)"><partial name="/Pages/Playlists/_PlaylistCover.cshtml" model="l.Covers" /><strong>@l.Title</strong><span class="muted">@Model.T("playlists.songCount", l.TrackCount)</span></a></li>
+                    }
+                </ul>
+            </section>
+        }
+        <section aria-labelledby="h-posts">
+            <h2 id="h-posts">@Model.T("fans.posts")</h2>
+            @if (Model.Posts.Count == 0) { <p class="muted">@Model.T("fans.noPosts")</p> }
+            <ul class="fan-posts">
+                @foreach (var x in Model.Posts)
+                {
+                    <li>
+                        <p class="muted">@Model.T(x.CommentId is null ? "fans.started" : "fans.replied") · <time datetime="@x.At.ToString("O")" data-local="date">@x.At.ToString("d MMM yyyy", culture)</time></p>
+                        <h3><a href="@SiteUrls.Thread(lang, x.ThreadId, Slug.From(x.Title, "thread"))@(x.CommentId is { } c ? $"#comment-{c}" : "")" lang="">@x.Title</a></h3>
+                        <p lang="">@FanText.Short(x.Body, 280)</p>
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
+</div>

@@ -20,7 +20,7 @@ public static class AdminNav
         [
             new("Content", Only((a.Can(AdminSections.News), new("Articles", "/admin/articles", w.Articles)), (a.Can(AdminSections.Events), new("Events", "/admin/events", w.Events)),
                 (a.Can(AdminSections.Music), new("Music", "/admin/music", w.Releases)), (a.Can(AdminSections.Artists), new("Artists", "/admin/artists", w.Artists)))),
-            new("Fans", Only((community, new("Fan posts", "/admin/community", w.Posts)), (community, new("Fan accounts", "/admin/fans")), (community, new("Quiz", "/admin/quiz")),
+            new("Fans", Only((community, new("Fan posts", "/admin/community", w.Posts + w.Checks)), (community, new("Fan accounts", "/admin/fans")), (community, new("Quiz", "/admin/quiz")),
                 (a.IsOwner, new("Contests", "/admin/contests", w.Contests)))),
             new("Business", Only((a.Can(AdminSections.Business), new("Listings", "/admin/business", w.Business)), (a.IsOwner, new("QR codes", "/admin/qr-codes")))),
         ];

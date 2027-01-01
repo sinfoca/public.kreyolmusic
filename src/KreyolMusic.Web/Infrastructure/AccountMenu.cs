@@ -15,6 +15,8 @@ public static class AccountMenu
     public const string Contests = "contests";
     public const string Profile = "profile";
     public const string Emails = "emails";
+    /// <summary>What the fan's own page shows to others.</summary>
+    public const string Page = "page";
 
     /// <param name="Icon">An SVG path on a 24 by 24 grid.</param>
     public sealed record Item(string Id, string LabelKey, Func<string, string> Url, string Icon)
@@ -32,6 +34,7 @@ public static class AccountMenu
         new(Credits, "credits.title", SiteUrls.Credits, "M4 6c0-4 16-4 16 0s-16 4-16 0v6c0 4 16 4 16 0V6M4 12v6c0 4 16 4 16 0v-6"),
         new(Contests, "contests.title", SiteUrls.Contests, "M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 20h8"),
         new(Profile, "account.edit", SiteUrls.Join, "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-4 4-5 8-5s7 1 8 5"),
+        new(Page, "fans.set.title", SiteUrls.AccountPage, "M4 4h16v16H4zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM7.5 17c.6-2.2 2.2-3 4.5-3s3.9.8 4.5 3"),
         new(Emails, "emails.manage", SiteUrls.AccountEmails, "M3 6h18v12H3zM3 7l9 7 9-7"),
     ];
 }

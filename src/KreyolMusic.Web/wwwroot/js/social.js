@@ -26,7 +26,7 @@
     }
   }
 
-  function buildComment(c, lang) {
+  function buildComment(c, lang, section) {
     const li = document.createElement("li");
     li.className = "comment new";
     li.id = "comment-" + c.id;
@@ -34,7 +34,11 @@
     const who = document.createElement("p");
     who.className = "who";
     const name = document.createElement("strong");
-    name.textContent = c.author;
+    if (c.page && /^[0-9a-f]{32}$/.test(c.fan)) {
+      const a = document.createElement("a");
+      a.className = "fan-name"; a.href = "/" + lang + "/fans/" + c.fan; a.textContent = c.author;
+      name.append(a);
+    } else name.textContent = c.author;
     const time = document.createElement("time");
     time.dateTime = c.createdAt;
     time.textContent = formatDate(c.createdAt, lang);
@@ -48,6 +52,17 @@
     text.className = "text";
     text.textContent = c.body; // plain text only, never HTML
     li.append(who, text);
+    // Report and Block, for signed-in fans: a copy of the page's own menu with this comment and its author filled in.
+    const template = section.querySelector("template.fan-menu-template");
+    if (template && !c.mine && /^[0-9a-f]{32}$/.test(c.fan)) {
+      const menu = template.content.cloneNode(true);
+      menu.querySelectorAll("a[href]").forEach((a) => a.setAttribute("href", a.getAttribute("href").replace("/comment/0", "/comment/" + c.id)));
+      menu.querySelectorAll("form").forEach((f) => f.setAttribute("action", f.getAttribute("action").replace("0".repeat(32), c.fan)));
+      const summary = menu.querySelector("summary");
+      summary.setAttribute("aria-label", summary.getAttribute("aria-label").replace("%name%", c.author));
+      menu.querySelectorAll("form span").forEach((s) => { s.textContent = s.textContent.replace("%name%", c.author); });
+      li.append(menu);
+    }
     return li;
   }
 
@@ -71,7 +86,7 @@
         }
         continue;
       }
-      const li = buildComment(c, lang);
+      const li = buildComment(c, lang, section);
       const next = [...list.children].find((x) => Number(x.dataset.id) > c.id);
       list.insertBefore(li, next || null);
     }

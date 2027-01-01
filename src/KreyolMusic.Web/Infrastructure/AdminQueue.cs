@@ -10,14 +10,14 @@ namespace KreyolMusic.Web.Infrastructure;
 
 /// <summary>How many things wait for an answer, per page of the menu. Only what this admin may manage is counted.</summary>
 public sealed record WaitingCounts(long Posts = 0, long Events = 0, long Articles = 0, long Releases = 0, long Artists = 0,
-    long Listings = 0, TrustCounts? Trust = null, long Contests = 0)
+    long Listings = 0, TrustCounts? Trust = null, long Contests = 0, long Checks = 0)
 {
     public long Business => Listings + (Trust?.Total ?? 0);
-    public long Total => Posts + Events + Articles + Releases + Artists + Business + Contests;
+    public long Total => Posts + Checks + Events + Articles + Releases + Artists + Business + Contests;
 
     public long For(string kind) => kind switch
     {
-        TodoKinds.Posts => Posts, TodoKinds.Events => Events, TodoKinds.Articles => Articles, TodoKinds.Music => Releases,
+        TodoKinds.Posts => Posts, TodoKinds.Checks => Checks, TodoKinds.Events => Events, TodoKinds.Articles => Articles, TodoKinds.Music => Releases,
         TodoKinds.Artists => Artists, TodoKinds.Listings => Business, TodoKinds.Contests => Contests, _ => Total,
     };
 }
@@ -25,12 +25,12 @@ public sealed record WaitingCounts(long Posts = 0, long Events = 0, long Article
 /// <summary>The tabs of the To do page, in the order things are answered.</summary>
 public static class TodoKinds
 {
-    public const string Posts = "posts", Events = "events", Articles = "articles", Music = "music", Artists = "artists",
+    public const string Posts = "posts", Checks = "check", Events = "events", Articles = "articles", Music = "music", Artists = "artists",
         Listings = "listings", Contests = "contests";
 
     public static string Label(string kind) => kind switch
     {
-        Posts => "Fan posts", Events => "Events", Articles => "Articles", Music => "Music", Artists => "Artists",
+        Posts => "Fan posts", Checks => "To check", Events => "Events", Articles => "Articles", Music => "Music", Artists => "Artists",
         Listings => "Listings", Contests => "Contests", _ => "All",
     };
 
@@ -39,7 +39,7 @@ public static class TodoKinds
     {
         var all = new (string Kind, bool Can)[]
         {
-            (Posts, a.Can(AdminSections.Community)), (Events, a.Can(AdminSections.Events)), (Articles, a.Can(AdminSections.News)),
+            (Posts, a.Can(AdminSections.Community)), (Checks, a.Can(AdminSections.Community)), (Events, a.Can(AdminSections.Events)), (Articles, a.Can(AdminSections.News)),
             (Music, a.Can(AdminSections.Music)), (Artists, a.Can(AdminSections.Artists)), (Listings, a.Can(AdminSections.Business)),
             (Contests, a.IsOwner),
         };
@@ -49,7 +49,7 @@ public static class TodoKinds
     /// <summary>The page with everything of this kind, for more than the To do page shows.</summary>
     public static string ListUrl(string kind) => kind switch
     {
-        Posts => "/admin/community", Events => "/admin/events?state=pending", Articles => "/admin/articles?state=pending",
+        Posts => "/admin/community", Checks => "/admin/community?status=check", Events => "/admin/events?state=pending", Articles => "/admin/articles?state=pending",
         Music => "/admin/music?state=pending", Artists => "/admin/artists?state=pending", Listings => "/admin/business",
         _ => "/admin/contests",
     };
@@ -68,7 +68,7 @@ public sealed record TodoItem(string Kind, string Key, string Title, string Meta
 /// <summary>Everything that waits for an admin: the numbers in the menu, and the items of the To do page. Loaded once per
 /// request. A part that can't be loaded is left out and named in Problems; the rest still shows.</summary>
 public sealed class AdminQueue(IAdminStore store, AdminService admins, ISocialStore social, IStoreRepository stores, ITrustStore trust,
-    ICatalogAdminStore catalog, IContestStore contests, ArticleHtml html, TimeProvider time, ILogger<AdminQueue> log)
+    ICatalogAdminStore catalog, IContestStore contests, IFanConnectionStore connections, FanDesk desk, ArticleHtml html, TimeProvider time, ILogger<AdminQueue> log)
 {
     /// <summary>The most items of one kind on the To do page.</summary>
     public const int MaxPerKind = 50;
@@ -84,6 +84,7 @@ public sealed class AdminQueue(IAdminStore store, AdminService admins, ISocialSt
         if (_counts is not null) return _counts;
         var canCatalog = a.Can(AdminSections.Music) || a.Can(AdminSections.Artists);
         var posts = Part(a.Can(AdminSections.Community), "Fan posts", async () => (long)(await social.ListForModerationAsync(ContentStatus.Inactive, 500, ct)).Count, 0);
+        var toCheck = Part(a.Can(AdminSections.Community), "To check", async () => (long)await connections.CountToCheckAsync(a.UserId, ct), 0);
         var events = Part(a.Can(AdminSections.Events), "Events", async () => (await store.EventCountsAsync(ct)).GetValueOrDefault(ArticleStates.Pending), 0);
         var articles = Part(a.Can(AdminSections.News), "Articles", async () => (await store.ArticleCountsAsync(ct)).GetValueOrDefault(ArticleStates.Pending), 0);
         var releases = Part(a.Can(AdminSections.Music), "Music", async () => (await catalog.ReleaseCountsAsync(ct)).GetValueOrDefault(ArticleStates.Pending), 0);
@@ -91,7 +92,7 @@ public sealed class AdminQueue(IAdminStore store, AdminService admins, ISocialSt
         var listings = Part(a.Can(AdminSections.Business), "Listings", async () => (long)(await stores.ListForModerationAsync(StoreStatus.Pending, Now, 500, ct)).Count, 0);
         var checks = Part(a.Can(AdminSections.Business), "Badges, reports and reviews", () => trust.CountsAsync(a.UserId, Now, ct), TrustCounts.None);
         var winners = Part(a.IsOwner, "Contests", async () => (long)(await WinnersToCheckAsync(a, ct)).Count, 0);
-        return _counts = new(await posts, await events, await articles, await releases, await artists, await listings, await checks, await winners);
+        return _counts = new(await posts, await events, await articles, await releases, await artists, await listings, await checks, await winners, await toCheck);
     }
 
     /// <summary>What waits, one kind or all of them, in the order of the tabs.</summary>
@@ -105,6 +106,7 @@ public sealed class AdminQueue(IAdminStore store, AdminService admins, ISocialSt
     private async Task<IReadOnlyList<TodoItem>> KindAsync(AdminUser a, string kind, CancellationToken ct) => kind switch
     {
         TodoKinds.Posts => (await social.ListForModerationAsync(ContentStatus.Inactive, 500, ct)).OrderBy(p => p.CreatedAt).Take(MaxPerKind).Select(Post).ToList(),
+        TodoKinds.Checks => (await connections.ToCheckAsync(a.UserId, MaxPerKind, ct)).Select(Check).ToList(),
         TodoKinds.Events => (await store.EventsAsync(new AdminEventQuery(ArticleStates.Pending, PageSize: 500, Today: Today), ct)).Items
             .Select(Event).OrderBy(e => e.On is null || e.On < Today).ThenBy(e => e.On).Take(MaxPerKind).ToList(),
         TodoKinds.Articles => (await store.ArticlesAsync(new AdminArticleQuery(ArticleStates.Pending, PageSize: 500), ct)).Items
@@ -131,6 +133,18 @@ public sealed class AdminQueue(IAdminStore store, AdminService admins, ISocialSt
         }),
         Dots((p.Kind == "thread" ? "New thread by " : "By ") + p.AuthorName, Ago(p.CreatedAt)), p.Body, p.CreatedAt, "Approve", "Refuse")
     { Id = p.Id, Post = p };
+
+    /// <summary>Already live: a trusted fan's reply to read, or something fans reported.</summary>
+    private TodoItem Check(ModerationItem p)
+    {
+        var reported = p.Reports == 0 ? null : FanDesk.Reported(p);
+        return p.Kind == "fan"
+            ? new(TodoKinds.Checks, $"fan-{p.AuthorId:N}", "Report about " + p.AuthorName, Dots(reported, Ago(p.CreatedAt)), "Look at their posts and their page, then decide.",
+                p.CreatedAt, "Nothing wrong", OpenUrl: $"/admin/fans/{p.AuthorId}", OpenText: "Open their account") { Post = p }
+            : new(TodoKinds.Checks, $"live-{p.Kind}-{p.Id}", p.Title ?? "Comment by " + p.AuthorName,
+                Dots(reported, (p.Kind == "thread" ? "Thread by " : "Live reply by ") + p.AuthorName, Ago(p.CreatedAt)), p.Body, p.CreatedAt,
+                p.Reports > 0 ? "Keep it" : "Looks good", "Take down") { Id = p.Id, Post = p };
+    }
 
     private TodoItem Event(AdminEvent e)
     {
@@ -209,6 +223,10 @@ public sealed class AdminQueue(IAdminStore store, AdminService admins, ISocialSt
         {
             case TodoKinds.Posts:
                 return (await admins.SetCommentStatusAsync(a, item.Post!.Kind, item.Id, yes ? ContentStatus.Active : ContentStatus.Inactive, ip, ct), null);
+            case TodoKinds.Checks when yes:
+                return (await desk.CheckAsync(a, item.Post!.Kind, item.Id, item.Post.AuthorId, ip, ct) ? AdminOutcome.Ok : AdminOutcome.NotFound, null);
+            case TodoKinds.Checks when item.No is not null:
+                return (await admins.SetCommentStatusAsync(a, item.Post!.Kind, item.Id, ContentStatus.Inactive, ip, ct), null);
             case TodoKinds.Listings:
                 return (await admins.SetBusinessStatusAsync(a, item.Id, yes ? StoreStatus.Active : StoreStatus.Suspended, ip, ct), null);
             case TodoKinds.Articles:
