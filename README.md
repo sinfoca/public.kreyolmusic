@@ -323,14 +323,15 @@ in the list, going round at the end, so older ones are linked too. The lists are
 
 `TranslationWorker` runs every 2 minutes and translates up to 15 texts that have no translation yet: published articles,
 events and artist biographies (saved in their `public.*_localized` tables, so the old site shows them too), contributor
-bios and live community threads (kept in `fans.translation`). It never changes a translation that exists. Text goes to
+bios and live community threads with their poll answers (kept in `fans.translation`). It never changes a translation that exists. Text goes to
 DeepSeek without its author's name, account or email. Pages show "Translated automatically" until someone edits the text.
 
 An owner switches it on, picks what to translate and sets the monthly limit in US dollars at `/admin/translations`; it
 starts switched off. Before each request the most it can cost is set aside in `fans.translation_spend`, and the request is
 not sent if that could pass the limit. Costs are counted at DeepSeek's peak rate (`Ai:DeepSeek:InputPrice` and the
 others): update those when the model or the prices change. On Azure, turn on "Always On" so the timer keeps running.
-Run `database/fans/027_translation.sql` before deploying the site version that uses it.
+Run `database/fans/027_translation.sql` before deploying the site version that uses it, then `036_quiz.sql` and
+`042_poll_translation.sql` (poll answers). Run 042 again if 027 or 036 is ever rerun.
 
 ## Daily culture quiz
 

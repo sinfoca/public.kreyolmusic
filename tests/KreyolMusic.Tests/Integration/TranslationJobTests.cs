@@ -159,6 +159,59 @@ public sealed class TranslationJobTests : IAsyncLifetime
     }
 
     [DbFact]
+    public async Task Poll_answers_are_translated_with_their_thread_and_keep_their_votes()
+    {
+        var fan = await Fans.SignUpAsync(_factory, "fan@example.com", "Ti Fan");
+        await fan.SubmitFormAsync("/en/community", new() { ["Title"] = "Your 2027 resolution?", ["Body"] = "Pick one", ["TopicKey"] = "music", ["SiteId"] = "" });
+        await Fans.ExecAsync("update fans.thread set status = 'active'");
+        await SetAsync(10, "thread");
+        await RunAllAsync();
+        Assert.Equal(7, Ai.Sent.Count);
+
+        // A poll that already existed when the answers began to be translated: the thread is done once more, with them.
+        await Fans.ExecAsync("insert into fans.poll_option (thread_id, position, label) select thread_id, n, l from fans.thread, (values (1, 'Save money'), (2, 'Learn Kreyòl')) v (n, l)");
+        var id = (long)(await Fans.ScalarAsync("select thread_id from fans.thread"))!;
+        var option = (long)(await Fans.ScalarAsync("select option_id from fans.poll_option where position = 2"))!;
+        await Fans.ExecAsync("insert into fans.poll_vote (thread_id, member_id, option_id) select t.thread_id, t.member_id, @o from fans.thread t", ("o", option));
+        Ai.Same = j => j.Lang == "en";
+        var url = $"/fr/community/{id}/your-2027-resolution";
+        Assert.DoesNotContain("[fr]", await Html(url));
+        await RunAllAsync();
+        Assert.Equal(14, Ai.Sent.Count);
+
+        var page = await Html(url);
+        Assert.Contains("lang=\"fr\">[fr] Save money", page);
+        Assert.Contains("lang=\"fr\">[fr] Learn Kreyòl", page);
+        Assert.Contains("<li>Save money</li>", page); // under "Read the original"
+        Assert.Contains($"value=\"{option}\"", page);
+        Assert.Equal(option, await Fans.ScalarAsync("select option_id from fans.poll_vote"));
+        var english = await Html($"/en/community/{id}/your-2027-resolution");
+        Assert.Contains("lang=\"\">Save money", english);
+        Assert.DoesNotContain("[en]", english);
+
+        // More votes don't send anything again; changed answers do.
+        Assert.Equal(0, await RunAsync());
+        await Fans.ExecAsync("update fans.poll_option set label = 'Travel' where position = 1");
+        Assert.DoesNotContain("[fr]", await Html(url));
+        await RunAllAsync();
+        Assert.Contains("lang=\"fr\">[fr] Travel", await Html(url));
+    }
+
+    [DbFact]
+    public async Task The_poll_answers_script_can_run_twice_and_be_undone()
+    {
+        var dir = AppContext.BaseDirectory;
+        while (!Directory.Exists(Path.Combine(dir, "database", "fans"))) dir = Path.GetDirectoryName(dir)!;
+        async Task Run(string file) => await Fans.ExecAsync(await File.ReadAllTextAsync(Path.Combine(dir, "database", "fans", file)));
+        await Run("042_poll_translation.sql");
+        await Run("042_poll_translation.down.sql");
+        Assert.Null(await Fans.ScalarAsync("select to_regprocedure('fans.fn_public_translation_answer_list(bigint[], text)')::text") as string);
+        await Run("042_poll_translation.sql");
+        await Run("042_poll_translation.sql");
+        Assert.NotNull(await Fans.ScalarAsync("select to_regprocedure('fans.fn_public_translation_answer_list(bigint[], text)')::text") as string);
+    }
+
+    [DbFact]
     public async Task Stops_before_a_request_could_pass_the_monthly_limit_and_starts_again_next_month()
     {
         await SetAsync(0.05m, "news");

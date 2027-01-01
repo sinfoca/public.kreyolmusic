@@ -87,7 +87,8 @@ public sealed class ThreadModel(SocialService social, CurrentFan current, Social
         var topics = await store.ListTopicsAsync(ct);
         Topic = topics.FirstOrDefault(t => t.Key == thread.TopicKey);
         TopicNames = topics.ToDictionary(t => t.Key, t => t.Name(Lang));
-        Poll = (await store.GetPollsAsync([thread.ThreadId], me?.MemberId, ct)).GetValueOrDefault(thread.ThreadId);
+        Poll = await translations.InLanguageAsync(
+            (await store.GetPollsAsync([thread.ThreadId], me?.MemberId, ct)).GetValueOrDefault(thread.ThreadId), thread, Lang, ct);
         Social = await loader.LoadAsync(Lang, TargetType.Thread, thread.ThreadId, Path, "community.replies.title",
             HttpMethods.IsGet(Request.Method) ? TempData[SocialBlock.FlashKey] as string : null, ct);
         AuthorPage = await connections.OpenPagesAsync([thread.MemberId], ct);

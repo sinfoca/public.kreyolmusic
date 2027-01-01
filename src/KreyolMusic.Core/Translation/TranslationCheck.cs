@@ -32,7 +32,7 @@ public static partial class TranslationCheck
                 if (!fields.TryGetProperty(name, out var value) || value.ValueKind != JsonValueKind.String
                     || value.GetString()!.Replace("\0", "").Trim() is not { Length: > 0 } text)
                     return (null, $"The {name} is missing from the answer.");
-                if (name == "title") text = Whitespace().Replace(text, " ");
+                if (name == "title" || name.StartsWith("answer", StringComparison.Ordinal)) text = Whitespace().Replace(text, " ");
                 if (Compare(original, text) is { } problem) return (null, $"The {name}: {problem}");
                 result[name] = text;
             }
