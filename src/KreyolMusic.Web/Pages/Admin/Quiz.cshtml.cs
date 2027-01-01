@@ -35,8 +35,8 @@ public sealed class QuizModel(CurrentAdmin current, IQuizStore quiz, IQuizWriter
         Counts = await quiz.CountsAsync(Today, ct);
         var settings = await translations.GetSettingsAsync(time.GetUtcNow(), ct);
         Stopped = !writer.IsConfigured ? "No DeepSeek key was found in Azure, so no questions are drafted."
-            : !settings.Enabled ? "Automatic translation is off, and drafting stops with it. An owner can switch it on under Translations."
-            : settings.MonthlyCapUsd - settings.MonthUsd < 0.01m ? "This month's limit for AI is reached. Drafting starts again next month, or when an owner raises the limit under Translations."
+            : !settings.Enabled ? "Automatic translation is off, and drafting stops with it. An owner can switch it on under Settings, Translations."
+            : settings.MonthlyCapUsd - settings.MonthUsd < 0.01m ? "This month's limit for AI is reached. Drafting starts again next month, or when an owner raises the limit under Settings, Translations."
             : null;
     }
 

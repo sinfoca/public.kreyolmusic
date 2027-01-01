@@ -50,7 +50,7 @@ public sealed class AdminDashboardTests : IAsyncLifetime
         await VisitAsync(browser, HttpMethod.Head);
         Assert.Equal(2, await ViewsAsync());
 
-        var home = await (await SignInAsync("owner@example.com", "owner-pass-1")).GetStringAsync("/admin");
+        var home = await (await SignInAsync("owner@example.com", "owner-pass-1")).GetStringAsync("/admin/figures");
         Assert.Contains("<h3>Most read this week</h3>", home);
         Assert.Contains("Makaya: The Sacred Power of Leaves</a>", home);
         Assert.Contains("2 views", home);
@@ -62,7 +62,7 @@ public sealed class AdminDashboardTests : IAsyncLifetime
     public async Task Owners_see_fans_gaps_and_events()
     {
         await Fans.SignUpAsync(_factory, "fan@example.com", "Fan");
-        var home = await (await SignInAsync("owner@example.com", "owner-pass-1")).GetStringAsync("/admin");
+        var home = await (await SignInAsync("owner@example.com", "owner-pass-1")).GetStringAsync("/admin/figures");
         foreach (var h in new[] { "Fan sign-ups", "Articles to complete", "Coming up" })
             Assert.Contains($"<h3>{h}</h3>", home);
         Assert.Contains("<strong>1</strong><span>Fans signed up</span>", home);
@@ -75,7 +75,7 @@ public sealed class AdminDashboardTests : IAsyncLifetime
     public async Task Section_admins_only_see_their_figures()
     {
         // The editor manages News and Community: no businesses, but fans (community) and articles.
-        var home = await (await SignInAsync("editor@example.com", "editor-pass-1")).GetStringAsync("/admin");
+        var home = await (await SignInAsync("editor@example.com", "editor-pass-1")).GetStringAsync("/admin/figures");
         Assert.Contains("<h3>Fan sign-ups</h3>", home);
         Assert.Contains("<h3>Most read this week</h3>", home);
         Assert.DoesNotContain("<h3>Businesses to approve</h3>", home);
@@ -90,7 +90,7 @@ public sealed class AdminDashboardTests : IAsyncLifetime
             select 1
             """);
         var owner = await SignInAsync("owner@example.com", "owner-pass-1");
-        var home = await owner.GetStringAsync("/admin");
+        var home = await owner.GetStringAsync("/admin/figures");
         Assert.DoesNotContain("could not be loaded", home);
         Assert.Contains("No culture yet</a>", home);
         Assert.Contains("No culture yet", await owner.GetStringAsync("/admin/articles?state=pending"));

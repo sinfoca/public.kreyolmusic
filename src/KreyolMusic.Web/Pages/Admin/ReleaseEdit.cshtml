@@ -4,26 +4,24 @@
 @{
     var r = Model.Existing;
     var action = Model.IsNew ? "/admin/music/new" : $"/admin/music/{Model.Id}";
+    var live = r?.State == ArticleStates.Live;
 }
 @section Scripts {
     <script src="~/js/admin-image-crop.js" asp-append-version="true" defer></script>
 }
-<div class="admin-head">
-    <div>
-        <p class="crumbs"><a href="/admin/music">Music</a> /</p>
-        <h1>@(Model.IsNew ? "New release" : r!.Title)</h1>
-    </div>
-    @if (r is not null)
-    {
-        <p class="article-status">
-            <span class="state state-@r.State">@ArticleStates.Label(r.State)</span>
-            @if (Model.FeaturedNow) { <span class="badge">Featured until @r.FeaturingEnd?.ToString("d MMM yyyy")</span> }
-            @if (r.State == ArticleStates.Live) { <a href="@Model.PublicUrl" rel="noopener">View on the site</a> }
-        </p>
-    }
-</div>
-@if (Model.Error is { } error && Model.ErrorTrack is null) { <p class="admin-error" role="alert">@error</p> }
 <form method="post" action="@action" enctype="multipart/form-data" class="article-form" asp-antiforgery="true">
+    <div class="edit-head">
+        <div>
+            <p class="crumbs"><a href="/admin/music"><partial name="_Icon" model='"back"' />Music</a></p>
+            <div class="edit-title"><h1>@(Model.IsNew ? "New release" : r!.Title)</h1>@if (r is not null) { <span class="state state-@r.State">@ArticleStates.Label(r.State)</span> }@if (Model.FeaturedNow) { <span class="badge">Featured until @r!.FeaturingEnd?.ToString("d MMM yyyy")</span> }@if (live) { <a href="@Model.PublicUrl" rel="noopener">View on the site</a> }</div>
+        </div>
+        <div class="edit-buttons">
+            @if (r is null) { <button type="submit" name="intent" value="review" class="plain">Save for review</button> }
+            else { <button type="submit" name="intent" value="keep" class="@(live ? null : "plain")">Save</button> }
+            @if (!live) { <button type="submit" name="intent" value="publish">Publish</button> }
+        </div>
+    </div>
+    @if (Model.Error is { } error && Model.ErrorTrack is null) { <p class="admin-error" role="alert">@error</p> }
     <div class="article-grid">
         <div class="article-text">
             <label>Title
@@ -35,54 +33,71 @@
             <label>Listening link <small>Shown as “Play album” wherever the release is featured.</small>
                 <input type="url" name="ListenUrl" value="@Model.ListenUrl" maxlength="500" placeholder="https://youtube.com/playlist?list=…" />
             </label>
-            <fieldset class="event-links">
-                <legend>Featuring</legend>
-                <p class="hint">A featured release shows on the home page and at the top of Music between these dates.</p>
-                <div class="two">
-                    <label>From <input type="date" name="FeaturingStart" value="@Model.FeaturingStart?.ToString("yyyy-MM-dd")" /></label>
-                    <label>Until <input type="date" name="FeaturingEnd" value="@Model.FeaturingEnd?.ToString("yyyy-MM-dd")" /></label>
-                </div>
-                <label class="check"><input type="checkbox" name="FeatureNow" value="true" /> Feature it from today for @ReleaseEditModel.FeatureMonths months</label>
-            </fieldset>
         </div>
-        <aside class="article-side">
-            <label>Label
-                <select name="LabelId" required>
-                    <option value="">Choose a label</option>
-                    @foreach (var l in Model.Labels) { <option value="@l.LabelId" selected="@(Model.LabelId == l.LabelId)">@l.Name</option> }
-                </select>
-            </label>
-            <div class="two">
-                <label>Type
-                    <select name="Type">
-                        @foreach (var t in ReleaseTypes.All) { <option value="@t" selected="@(Model.Type == t)">@ReleaseTypes.Label(t)</option> }
-                    </select>
-                </label>
-                <label>Release date <input type="date" name="Date" value="@Model.Date?.ToString("yyyy-MM-dd")" /></label>
-            </div>
-            <fieldset class="image-field">
-                <legend>Cover</legend>
-                @if (Model.CoverUrl is { } img)
-                {
-                    <img src="@img" alt="" class="image-preview square" />
-                    <label class="check"><input type="checkbox" name="RemoveCover" value="true" /> Remove this cover</label>
-                }
-                <input type="file" name="Cover" accept="image/jpeg,image/png,image/webp" />
-                <div class="cropper square" hidden data-width="1000" data-height="1000">
-                    <canvas tabindex="0" aria-label="Cover crop, square. Drag or use the arrow keys to move."></canvas>
-                    <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
-                    <small class="crop-note"></small>
+        <div class="article-side">
+            <details class="card side-card" open>
+                <summary>Label, type and date<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    <label>Label
+                        <select name="LabelId" required>
+                            <option value="">Choose a label</option>
+                            @foreach (var l in Model.Labels) { <option value="@l.LabelId" selected="@(Model.LabelId == l.LabelId)">@l.Name</option> }
+                        </select>
+                    </label>
+                    <div class="two">
+                        <label>Type
+                            <select name="Type">
+                                @foreach (var t in ReleaseTypes.All) { <option value="@t" selected="@(Model.Type == t)">@ReleaseTypes.Label(t)</option> }
+                            </select>
+                        </label>
+                        <label>Release date <input type="date" name="Date" value="@Model.Date?.ToString("yyyy-MM-dd")" /></label>
+                    </div>
                 </div>
-                <small>JPEG, PNG or WebP, 5 MB at most. Cropped to a 1000 × 1000 square.</small>
-            </fieldset>
-            <div class="article-buttons">
-                <button type="submit" name="intent" value="publish">Publish</button>
-                @if (r is not null) { <button type="submit" name="intent" value="keep" class="plain">Save</button> }
-                <button type="submit" name="intent" value="review" class="plain">@(r is null ? "Save as pending" : "Take offline (pending)")</button>
-                @if (r is not null && r.State != ArticleStates.Removed) { <button type="submit" name="intent" value="remove" class="secondary">Remove</button> }
-            </div>
-            @if (r is not null) { <p class="hint">#@r.ReleaseId</p> }
-        </aside>
+            </details>
+            <details class="card side-card" open>
+                <summary>Cover<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    <fieldset class="image-field">
+                        <legend class="sr">Cover</legend>
+                        @if (Model.CoverUrl is { } img)
+                        {
+                            <img src="@img" alt="" class="image-preview square" />
+                            <label class="check"><input type="checkbox" name="RemoveCover" value="true" /> Remove this cover</label>
+                        }
+                        <input type="file" name="Cover" accept="image/jpeg,image/png,image/webp" />
+                        <div class="cropper square" hidden data-width="1000" data-height="1000">
+                            <canvas tabindex="0" aria-label="Cover crop, square. Drag or use the arrow keys to move."></canvas>
+                            <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
+                            <small class="crop-note"></small>
+                        </div>
+                        <small>JPEG, PNG or WebP, 5 MB at most. Cropped to a 1000 × 1000 square.</small>
+                    </fieldset>
+                </div>
+            </details>
+            <details class="card side-card" open="@Model.FeaturedNow">
+                <summary>Feature it<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    <p class="hint">A featured release shows on the home page and at the top of Music between these dates.</p>
+                    <div class="two">
+                        <label>From <input type="date" name="FeaturingStart" value="@Model.FeaturingStart?.ToString("yyyy-MM-dd")" /></label>
+                        <label>Until <input type="date" name="FeaturingEnd" value="@Model.FeaturingEnd?.ToString("yyyy-MM-dd")" /></label>
+                    </div>
+                    <label class="check"><input type="checkbox" name="FeatureNow" value="true" /> Feature it from today for @ReleaseEditModel.FeatureMonths months</label>
+                </div>
+            </details>
+            @if (r is not null)
+            {
+                <details class="card side-card">
+                    <summary>Take offline or remove<partial name="_Icon" model='"down"' /></summary>
+                    <div>
+                        @if (r.State != ArticleStates.Pending) { <button type="submit" name="intent" value="review" class="plain">Take offline (pending)</button> }
+                        @if (r.State != ArticleStates.Removed) { <button type="submit" name="intent" value="remove" class="secondary">Remove</button> }
+                        <p class="hint">A removed release stays in the list under Removed, and you can publish it again.</p>
+                    </div>
+                </details>
+                <p class="hint">#@r.ReleaseId</p>
+            }
+        </div>
     </div>
 </form>
 

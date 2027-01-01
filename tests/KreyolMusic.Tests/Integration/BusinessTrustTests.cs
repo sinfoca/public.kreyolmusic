@@ -229,7 +229,7 @@ public sealed partial class BusinessTrustTests : IAsyncLifetime
         Assert.Contains("I paid and got nothing", desk);
         Assert.Contains("nobody answers", desk);
         Assert.Equal(2, FileLink().Matches(desk).Count);
-        Assert.Contains("<strong>1</strong><span>Business reports", await Html(_team, "/admin"));
+        Assert.Contains("<strong>1</strong><span>Business reports", await Html(_team, "/admin/figures"));
 
         await Act(Reports, "act", new() { ["id"] = "1", ["act"] = "ask", ["text"] = "Did you send the order?", ["last"] = "1" });
         var mail = _factory.Email.Sent.Last(m => m.To == "shop@example.com");

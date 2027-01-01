@@ -18,7 +18,7 @@ public sealed class FansModel(CurrentAdmin current, IFanAccountStore fans, TimeP
 
     public async Task OnGetAsync(CancellationToken ct)
     {
-        Title = "Fans";
+        Title = "Fan accounts";
         Query = Query?.Trim() is { Length: > 0 } q ? q[..Math.Min(q.Length, 100)] : null;
         if (Show is not ("limited" or "warned")) Show = null;
         PageNumber = int.TryParse(Request.Query["page"], out var page) ? Math.Clamp(page, 1, 10000) : 1;

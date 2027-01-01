@@ -154,9 +154,19 @@ nothing: every admin also enters a code from an authenticator app, and one who h
 opens. Then this site keeps its own 8-hour cookie (`km_admin`, path `/admin`, HttpOnly, SameSite=Strict).
 
 What each admin may manage (music, artists, events, news, community, business) and who is an owner lives in
-`fans.admin_access` (`database/fans/012_admin.sql`). Owners manage every section, the Admins page and the
+`fans.admin_access` (`database/fans/012_admin.sql`). Owners manage every section, the Team page and the
 activity log. Five wrong passwords lock an email for 15 minutes. Every sign-in and action is written to
 `fans.admin_log`. The role and access are read again on every page, so removing someone applies at once.
+
+How the pages are arranged (`Infrastructure/AdminNav.cs` holds the menu, and shows each admin only their sections):
+
+- **Home** (`/admin`): what waits for an answer, this week's figures and what is coming up. Every count is at `/admin/figures`.
+- **To do** (`/admin/todo`): fan posts, events, articles, music, artists, business listings and contest winners that wait for a
+  decision, in one list (`Infrastructure/AdminQueue.cs`, at most 50 of each kind). Answering one opens the next.
+- **Content, Fans and Business**: the menu shows how many items wait in each section.
+- **Settings** (owners): Team (`/admin/admins`), moderators, emails to fans, credits, translations and the activity log.
+- **Search** (`/admin/search`): articles, events, releases, artists and fans, within the admin's sections.
+- On a phone, Home, To do, Create and Menu (`/admin/menu`) are in a bar at the bottom.
 
 Accounts and two-factor (`database/fans/037_admin_security.sql`, run it before deploying the site version that uses it):
 

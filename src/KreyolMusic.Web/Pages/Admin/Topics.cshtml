@@ -1,10 +1,11 @@
 @page "/admin/community/topics"
 @model KreyolMusic.Web.Pages.Admin.TopicsModel
 @using KreyolMusic.Core.Admin
-<h1>Community topics</h1>
+<h1>Fan posts</h1>
 <nav class="admin-tabs" aria-label="Community">
-    <a href="/admin/community?status=inactive">Waiting (inactive)</a>
+    <a href="/admin/community?status=inactive">Waiting</a>
     <a href="/admin/community?status=active">Live</a>
+    <a href="/admin/community?status=refused">Refused</a>
     <a href="/admin/community/topics" aria-current="page">Topics</a>
 </nav>
 <p class="hint">Fans choose one of these when they start a thread. Lower order numbers come first. A language left empty shows the

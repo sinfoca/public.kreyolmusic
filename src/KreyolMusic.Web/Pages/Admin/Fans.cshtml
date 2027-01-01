@@ -1,32 +1,39 @@
 @page "/admin/fans"
 @model KreyolMusic.Web.Pages.Admin.FansModel
 @{ string? Current(string? show) => Model.Show == show ? "page" : null; }
-<h1>Fans</h1>
+<h1>Fan accounts</h1>
 <p class="hint">Open a fan to read their posts, warn them, pause their posting, or suspend their account.</p>
-<form method="get" action="/admin/fans" class="admin-filters" role="search">
-    @if (Model.Show is not null) { <input type="hidden" name="show" value="@Model.Show" /> }
-    <label class="wide">Fan's name or email
-        <input type="search" name="q" value="@Model.Query" maxlength="100" /></label>
-    <div class="actions"><button type="submit">Search</button>
-        @if (Model.Query is not null) { <a href="/admin/fans@(Model.Show is null ? "" : "?show=" + Model.Show)">Clear</a> }</div>
-</form>
 <nav class="admin-tabs" aria-label="Which fans">
     <a href="@Model.Url(null)" aria-current="@Current(null)">All</a>
     <a href="@Model.Url("limited")" aria-current="@Current("limited")">Paused or suspended</a>
     <a href="@Model.Url("warned")" aria-current="@Current("warned")">With a history</a>
 </nav>
+<form method="get" action="/admin/fans" class="list-filters" role="search">
+    @if (Model.Show is not null) { <input type="hidden" name="show" value="@Model.Show" /> }
+    <input type="search" name="q" value="@Model.Query" maxlength="100" aria-label="Fan's name or email" placeholder="Search by name or email" />
+    <button type="submit">Search</button>
+    @if (Model.Query is not null) { <a href="/admin/fans@(Model.Show is null ? "" : "?show=" + Model.Show)">Clear</a> }
+</form>
 @if (Model.Fans.Count == 0) { <p class="admin-empty">No fans here.</p> }
-<ul class="admin-items" aria-label="Fans">
-    @foreach (var f in Model.Fans)
-    {
-        <li class="admin-item moderator">
-            <div>
-                <p class="title"><a href="/admin/fans/@f.MemberId"><strong>@f.Name</strong></a> &lt;@f.Email&gt; <partial name="_FanState" model="f" /></p>
-                <p class="meta">Joined @f.CreatedAt.ToString("d MMM yyyy") · @f.Posts @(f.Posts == 1 ? "post" : "posts")@(f.Refused > 0 ? $", {f.Refused} refused" : "")@(f.Warnings > 0 ? $" · {f.Warnings} {(f.Warnings == 1 ? "warning" : "warnings")}" : "")</p>
-            </div>
-        </li>
-    }
-</ul>
+else
+{
+    <table class="list-table">
+        <thead><tr><th scope="col">Fan</th><th scope="col">Status</th><th scope="col">Posts</th><th scope="col">Warnings</th><th scope="col">Joined</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody>
+            @foreach (var f in Model.Fans)
+            {
+                <tr>
+                    <th scope="row"><a class="name" href="/admin/fans/@f.MemberId">@f.Name</a><p class="meta">@f.Email</p></th>
+                    <td data-label="Status">@if (!f.IsLimited && !f.CanModerate && f.Status == KreyolMusic.Core.Fans.MemberStatus.Active) { <span class="state state-live">Active</span> } else { <partial name="_FanState" model="f" /> }</td>
+                    <td data-label="Posts">@f.Posts@(f.Refused > 0 ? $", {f.Refused} refused" : "")</td>
+                    <td data-label="Warnings">@f.Warnings</td>
+                    <td data-label="Joined">@f.CreatedAt.ToString("d MMM yyyy")</td>
+                    <td class="actions"><a class="button plain small" href="/admin/fans/@f.MemberId">Open</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
 @if (Model.PageNumber > 1 || Model.HasMore)
 {
     <nav class="admin-pager" aria-label="Pages">

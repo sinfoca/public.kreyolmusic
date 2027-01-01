@@ -1,7 +1,8 @@
 @page "/admin/emails"
 @model KreyolMusic.Web.Pages.Admin.EmailsModel
 @{ var s = Model.Settings; }
-<h1>Emails to fans</h1>
+<partial name="_SettingsTabs" />
+<h2 class="page-title">Emails to fans</h2>
 <p class="hint">Fans who ask for it get <strong>alerts</strong> (what is new from the artists and cultures they follow, one email a day at most)
     and a <strong>weekly email</strong> on Fridays. Nobody gets either without asking, and every email has an unsubscribe link.</p>
 @if (s.Enabled && s.LastError is not null)
@@ -30,6 +31,6 @@
     <p>Sends you a sample at <strong>@Model.Admin.Email</strong>, made from the last 7 days on the site. No fan gets it.</p>
     <form method="post" action="/admin/emails?handler=sample" asp-antiforgery="true">
         <button type="submit" name="list" value="weekly">Send me a weekly email</button>
-        <button type="submit" name="list" value="alerts" class="secondary">Send me an alert</button>
+        <button type="submit" name="list" value="alerts" class="plain">Send me an alert</button>
     </form>
 </section>

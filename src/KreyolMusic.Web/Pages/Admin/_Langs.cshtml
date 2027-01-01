@@ -1,0 +1,5 @@
+@model (IReadOnlyList<string> Langs, string? Original)
+@* "5 of 7", and which languages are missing. *@
+@{ var missing = Languages.All.Where(l => !Model.Langs.Contains(l)).ToList(); }
+<span title="@(Model.Original is { } o && Languages.IsSupported(o) ? "Written in " + Languages.NativeName(o) : null)">@(Languages.All.Count - missing.Count) of @Languages.All.Count</span>
+@if (missing.Count is > 0 and < 7) { <p class="meta">Missing @string.Join(", ", missing.Select(l => l.ToUpperInvariant()))</p> }

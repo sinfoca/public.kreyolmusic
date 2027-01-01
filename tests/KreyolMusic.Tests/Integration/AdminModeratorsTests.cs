@@ -46,7 +46,7 @@ public sealed class AdminModeratorsTests : IAsyncLifetime
         Assert.NotEqual(HttpStatusCode.OK, (await fan.GetAsync("/en/moderation")).StatusCode);
 
         var owner = await AdminAsync("owner");
-        Assert.Contains("href=\"/admin/moderators\"", await TextAsync(owner, "/admin"));
+        Assert.Contains("href=\"/admin/moderators\"", await TextAsync(owner, "/admin/admins"));
         var page = await TextAsync(owner, Page);
         Assert.Contains("No moderators yet.", page);
         Assert.DoesNotContain("helper@example.com", page);

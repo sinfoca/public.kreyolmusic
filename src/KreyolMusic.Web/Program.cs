@@ -184,6 +184,7 @@ builder.Services.AddSingleton<KreyolMusic.Core.Links.IShortLinkStore, KreyolMusi
 builder.Services.AddScoped<KreyolMusic.Core.Links.ShortLinkService>();
 builder.Services.AddSingleton<ShortLinkPages>();
 builder.Services.AddScoped<CurrentAdmin>();
+builder.Services.AddScoped<AdminQueue>();
 
 // ---- Credits ------------------------------------------------------------------------------------
 // Off until an owner switches them on at /admin/credits. Packs are for sale once both Stripe keys are set.

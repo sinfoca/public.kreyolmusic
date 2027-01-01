@@ -2,7 +2,7 @@
 @model KreyolMusic.Web.Pages.Admin.QuizEditModel
 @using KreyolMusic.Core.Quiz
 @{ var path = Model.Id is { } id ? $"/admin/quiz/{id}" : "/admin/quiz/new"; }
-<p class="crumbs"><a href="/admin/quiz?status=@(Model.Saved?.Status ?? QuizStatus.Draft)">Quiz</a> /</p>
+<p class="crumbs"><a href="/admin/quiz?status=@(Model.Saved?.Status ?? QuizStatus.Draft)"><partial name="_Icon" model='"back"' />Quiz</a></p>
 <h1>@Model.Title</h1>
 @if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
 <form method="post" action="@path" class="article-form article-text" asp-antiforgery="true">

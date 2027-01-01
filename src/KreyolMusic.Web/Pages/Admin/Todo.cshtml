@@ -1,0 +1,64 @@
+@page "/admin/todo"
+@model KreyolMusic.Web.Pages.Admin.TodoModel
+@{
+    var o = Model.Open;
+    var more = Model.Kinds.Where(k => (Model.Kind is null || Model.Kind == k) && Model.Counts.For(k) > AdminQueue.MaxPerKind).ToList();
+}
+<div class="phone-hidden">
+    <h1>To do</h1>
+    <p class="lead">Everything that waits for a decision, in one place. Answer one and the next opens.</p>
+</div>
+<nav class="admin-tabs todo-tabs" aria-label="Kinds">
+    <a href="/admin/todo" aria-current="@(Model.Kind is null ? "page" : null)">All <span>@Model.Counts.Total</span></a>
+    @foreach (var k in Model.Kinds)
+    {
+        <a href="@TodoModel.UrlFor(k)" aria-current="@(Model.Kind == k ? "page" : null)">@TodoKinds.Label(k) <span>@Model.Counts.For(k)</span></a>
+    }
+</nav>
+@if (Model.Refused is { } refused) { <p class="admin-error" role="alert">@refused</p> }
+@if (Model.Problems.Count > 0) { <p class="admin-error" role="alert">Could not be loaded just now: @string.Join(", ", Model.Problems).</p> }
+@if (Model.StaleEvents > 0)
+{
+    <div class="admin-flag todo-note">
+        <p>@Model.StaleEvents past @(Model.StaleEvents == 1 ? "event still waits" : "events still wait"). <a href="/admin/events?flag=stale">See @(Model.StaleEvents == 1 ? "it" : "them")</a></p>
+        <form method="post" action="/admin/events?handler=offlinestale" asp-antiforgery="true"><button type="submit" class="link">Take @(Model.StaleEvents == 1 ? "it" : "all") offline</button></form>
+    </div>
+}
+@if (o is null)
+{
+    if (Model.Problems.Count == 0) { <p class="card todo-empty">All done here. Nothing is waiting.</p> }
+}
+else
+{
+    <div class="todo-place"><a href="/admin"><partial name="_Icon" model='"back"' />Back</a><span>@(Model.Position + 1) of @Model.Items.Count</span></div>
+    <div class="todo">
+        <div class="card todo-list">
+            <ul aria-label="Waiting">
+                @foreach (var i in Model.Items)
+                {
+                    <li><a href="@Model.Url(i.Key)" aria-current="@(i.Key == o.Key ? "true" : null)"><strong>@i.Title</strong><span class="meta">@i.Meta</span></a></li>
+                }
+            </ul>
+            @foreach (var k in more) { <p class="todo-more"><a href="@TodoKinds.ListUrl(k)">See all @Model.Counts.For(k) under @TodoKinds.Label(k)</a></p> }
+        </div>
+        <article class="card todo-open">
+            <p class="kind">@TodoKinds.Label(o.Kind)</p>
+            <h2>@o.Title</h2>
+            <p class="meta">@o.Meta</p>
+            @if (o.Post is { } post)
+            {
+                <p class="meta">@post.AuthorEmail · <a href="/admin/fans/@post.AuthorId">About this fan</a> · <a href="@CommunityModel.LinkFor(post)">See it on the site</a></p>
+            }
+            @if (!string.IsNullOrWhiteSpace(o.Text)) { <p class="text">@o.Text</p> }
+            @if (Model.Poll is { } poll) { <ul class="todo-poll" aria-label="Poll">@foreach (var c in poll.Options) { <li>@c.Label</li> }</ul> }
+            @if (Model.Body is { } body) { <details class="todo-body"><summary>Read the full text</summary><div>@Html.Raw(body)</div></details> }
+            <form method="post" action="@Model.Url(null)" asp-antiforgery="true" class="todo-answer">
+                <input type="hidden" name="item" value="@o.Key" />
+                @if (o.Yes is not null) { <button type="submit" name="answer" value="yes" class="yes">@o.Yes</button> }
+                @if (o.OpenUrl is not null) { <a class="button @(o.Yes is null ? "yes" : "plain")" href="@o.OpenUrl">@o.OpenText</a> }
+                @if (o.No is not null) { <button type="submit" name="answer" value="no" class="secondary no">@o.No</button> }
+            </form>
+        </article>
+    </div>
+    @if (Model.Next is { } next) { <p class="todo-skip"><a href="@Model.Url(next.Key)">Skip for now</a></p> }
+}

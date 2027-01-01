@@ -58,17 +58,18 @@ public sealed class AdminPortalTests : IAsyncLifetime
         Assert.Contains("samesite=strict", cookie);
 
         var home = await TextAsync(client, "/admin");
-        Assert.Contains("Welcome, Steeve M2", home);
-        foreach (var s in new[] { "Articles to review", "Comments waiting", "Businesses to approve", "Latest live articles", "Latest actions" })
-            Assert.Contains($"<h3>{s}</h3>", home);
-        foreach (var s in new[] { "Needs your attention", "Articles", "Events", "Music &amp; artists", "Community", "Businesses", "Fans", "Admin activity" })
-            Assert.Contains($">{s}</h2>", home);
-        Assert.Contains("href=\"#dash-music\"", home);
-        Assert.Contains("href=\"/admin/music\"", home);
-        Assert.DoesNotContain("Still on the current admin", home);
-        Assert.Contains("href=\"/admin/articles/new\"", home);
-        Assert.Contains("Signed in", home);
-        Assert.Contains("href=\"/admin/admins\"", home);
+        Assert.Contains("Good morning, Steeve", home);
+        // The menu: everything an owner manages, with Settings last.
+        foreach (var url in new[] { "/admin/todo", "/admin/articles", "/admin/events", "/admin/music", "/admin/artists", "/admin/community", "/admin/fans",
+                     "/admin/quiz", "/admin/contests", "/admin/business", "/admin/qr-codes", "/admin/admins", "/admin/articles/new", "/admin/figures" })
+            Assert.Contains($"href=\"{url}\"", home);
+        var figures = await TextAsync(client, "/admin/figures");
+        foreach (var s in new[] { "Articles to review", "Fan posts waiting", "Businesses to approve", "Latest live articles", "Latest actions" })
+            Assert.Contains($"<h3>{s}</h3>", figures);
+        foreach (var s in new[] { "Needs your attention", "Articles", "Events", "Music &amp; artists", "Fan posts", "Listings", "Fans", "Admin activity" })
+            Assert.Contains($">{s}</h2>", figures);
+        Assert.Contains("href=\"#dash-music\"", figures);
+        Assert.Contains("Signed in", figures);
         Assert.Contains("signin", await TextAsync(client, "/admin/log"));
     }
 
@@ -116,13 +117,15 @@ public sealed class AdminPortalTests : IAsyncLifetime
     {
         var editor = await SignInAsync("editor@example.com", "editor-pass-1");
         var home = await TextAsync(editor, "/admin");
-        Assert.Contains("<h3>Articles to review</h3>", home);
-        Assert.Contains("<h3>Comments waiting</h3>", home);
-        Assert.DoesNotContain("<h3>Businesses to approve</h3>", home);
-        Assert.DoesNotContain(">Admin activity</h2>", home);
-        Assert.DoesNotContain("href=\"#dash-business\"", home);
-        Assert.DoesNotContain("Still on the current admin", home);
-        Assert.DoesNotContain("href=\"/admin/admins\"", home);
+        foreach (var url in new[] { "/admin/articles", "/admin/community", "/admin/fans", "/admin/quiz" }) Assert.Contains($"href=\"{url}\"", home);
+        foreach (var url in new[] { "/admin/events", "/admin/music", "/admin/artists", "/admin/business", "/admin/contests", "/admin/qr-codes", "/admin/admins" })
+            Assert.DoesNotContain($"href=\"{url}", home);
+        var figures = await TextAsync(editor, "/admin/figures");
+        Assert.Contains("<h3>Articles to review</h3>", figures);
+        Assert.Contains("<h3>Fan posts waiting</h3>", figures);
+        Assert.DoesNotContain("<h3>Businesses to approve</h3>", figures);
+        Assert.DoesNotContain(">Admin activity</h2>", figures);
+        Assert.DoesNotContain("href=\"#dash-business\"", figures);
 
         foreach (var url in new[] { "/admin/business", "/admin/admins", "/admin/log" })
         {

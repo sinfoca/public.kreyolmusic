@@ -2,7 +2,7 @@
 @model KreyolMusic.Web.Pages.Admin.FanModel
 @using KreyolMusic.Core.Admin
 @{ var f = Model.Fan; }
-<p class="crumbs"><a href="/admin/fans">← Fans</a></p>
+<p class="crumbs"><a href="/admin/fans"><partial name="_Icon" model='"back"' />Fan accounts</a></p>
 <h1>@f.Name</h1>
 <div class="profile-card">
     <div>
@@ -22,7 +22,7 @@
 }
 @if (f.CanModerate)
 {
-    <p class="hint">@f.Name is a moderator, so you can't warn, pause or suspend them. An owner has to remove them under Moderators first.</p>
+    <p class="hint">@f.Name is a moderator, so you can't warn, pause or suspend them. An owner has to remove them under Settings, Moderators first.</p>
 }
 else if (!f.IsSuspended)
 {
