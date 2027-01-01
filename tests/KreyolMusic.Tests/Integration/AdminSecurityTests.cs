@@ -278,6 +278,49 @@ public sealed partial class AdminSecurityTests : IAsyncLifetime
         Assert.Contains("Send again", await TextAsync(owner, "/admin/admins"));
     }
 
+    /// <summary>Opens a link from an email in a browser that is signed in to the admin, then sends the page's form. Browsers keep the
+    /// admin's cookie back when the click comes from another site, such as a webmail, and send it with the form.</summary>
+    private async Task<HttpResponseMessage> SendFromEmailAsync(string link, Dictionary<string, string> fields)
+    {
+        var signIn = await _factory.Browser().AdminSignInAsync(_factory, Login("owner"));
+        var session = signIn.Headers.GetValues("Set-Cookie").Last(c => c.StartsWith("km_admin=", StringComparison.Ordinal)).Split(';')[0];
+        using var client = _factory.CreateClient(new() { AllowAutoRedirect = false, HandleCookies = false });
+        var page = await client.GetAsync(link);
+        var cookies = page.Headers.GetValues("Set-Cookie").Select(c => c.Split(';')[0]).Append(session);
+        var token = Regex.Match(await page.Content.ReadAsStringAsync(), "__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"").Groups[1].Value;
+        var post = new HttpRequestMessage(HttpMethod.Post, link.Split('?')[0])
+        {
+            Content = new FormUrlEncodedContent(new Dictionary<string, string>(fields) { ["__RequestVerificationToken"] = token }),
+        };
+        post.Headers.Add("Cookie", string.Join("; ", cookies));
+        return await client.SendAsync(post);
+    }
+
+    [DbFact]
+    public async Task Emailed_links_work_in_a_browser_signed_in_to_the_admin()
+    {
+        await InviteAsync(await SignInAsync("owner"), "nadege@example.com");
+        var link = await LinkAsync("nadege@example.com", "invited");
+        var r = await SendFromEmailAsync(link, new() { ["token"] = link.Split("token=")[1], ["name"] = "Nadège", ["password"] = NewPassword, ["again"] = NewPassword });
+        Assert.Equal("/admin/sign-in", r.Location());
+        // The owner's session ends, so the next page is the new admin's sign-in and not the owner's admin.
+        Assert.Contains(r.Headers.GetValues("Set-Cookie"), c => c.StartsWith("km_admin=;", StringComparison.Ordinal));
+        Assert.Equal(1, await CountAsync("auth.users where email = 'nadege@example.com'"));
+
+        await _factory.Browser().SubmitFormAsync("/admin/forgot-password", new() { ["email"] = "editor@example.com" });
+        link = await LinkAsync("editor@example.com", "Choose a new");
+        r = await SendFromEmailAsync(link, new() { ["token"] = link.Split("token=")[1], ["password"] = NewPassword, ["again"] = NewPassword });
+        Assert.Equal("/admin/sign-in", r.Location());
+        Assert.Equal(HttpStatusCode.Redirect, (await SendFromEmailAsync("/admin/sign-in", Login("editor"))).StatusCode);
+    }
+
+    [DbFact]
+    public async Task Open_admin_forms_still_refuse_a_post_without_their_token()
+    {
+        var r = await _factory.Browser().PostAsync("/admin/sign-in", new FormUrlEncodedContent(Login("owner")));
+        Assert.Equal(HttpStatusCode.BadRequest, r.StatusCode);
+    }
+
     [GeneratedRegex(@"https?://\S+")]
     private static partial Regex EmailedLink();
 }
