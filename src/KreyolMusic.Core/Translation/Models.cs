@@ -25,7 +25,8 @@ public static class TranslationKind
     };
 }
 
-/// <summary>One text to translate into one language. Fields are named title, summary, body and action; bodies may be HTML.</summary>
+/// <summary>One text to translate into one language. Fields are named title, summary, body and action,
+/// and answer_1 to answer_6 for a thread's poll; bodies may be HTML.</summary>
 public sealed record TranslationJob(string Kind, string ItemId, string Lang, string SourceLang,
     IReadOnlyDictionary<string, string> Fields, string SourceHash);
 

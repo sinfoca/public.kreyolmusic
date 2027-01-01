@@ -35,6 +35,10 @@
             <summary>@Model.T("translation.auto") @Model.T("translation.original")</summary>
             <p lang=""><strong>@t.Title</strong></p>
             <p class="text" lang="">@t.Body</p>
+            @if (Model.Poll is { } original)
+            {
+                <ul lang="">@foreach (var o in original.Options) { <li>@o.Label</li> }</ul>
+            }
         </details>
     }
     <div lang="@Model.Lang">

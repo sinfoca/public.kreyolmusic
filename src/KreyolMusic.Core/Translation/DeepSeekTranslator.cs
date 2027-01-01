@@ -23,6 +23,7 @@ public sealed class DeepSeekTranslator(HttpClient http, DeepSeekOptions options)
         - Keep the names of people, bands, albums, songs, places and brands as they are. Leave quoted lyrics in their language.
         - Keep every HTML tag, attribute and link exactly as it is and in the same order; translate only the text between tags.
         - Keep line breaks, numbers, dates and links. A "title" stays one line; an "action" is a short button label.
+        - An "answer" followed by a number is one answer to the question in the title. Keep it short and on one line.
         - Haitian Creole means Kreyòl Ayisyen in its official spelling, not French. Chinese means Simplified Chinese.
         """;
 

@@ -213,7 +213,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "038_business_trust.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "039_fan_moderation.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "040_contest_extra_rules.sql")),
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "041_fan_connections.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "041_fan_connections.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "042_poll_translation.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);

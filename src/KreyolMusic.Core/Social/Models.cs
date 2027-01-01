@@ -96,7 +96,12 @@ public sealed record CommunityThread
 public sealed record ThreadTranslation(string Lang, string Title, string Body);
 
 /// <summary>One answer of a poll, how many fans picked it, and whether the viewer did.</summary>
-public sealed record PollOption(long OptionId, string Label, int Votes, bool IsMine);
+public sealed record PollOption(long OptionId, string Label, int Votes, bool IsMine)
+{
+    /// <summary>The automatic translation into the visitor's language, when there is one.</summary>
+    public string? Translation { get; init; }
+    public string ShownLabel => Translation ?? Label;
+}
 
 /// <summary>The answers on a thread whose title is the question. A fan picks one and can change it.</summary>
 public sealed record Poll(IReadOnlyList<PollOption> Options)

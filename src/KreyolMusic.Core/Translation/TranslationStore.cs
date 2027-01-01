@@ -28,6 +28,9 @@ public interface ITranslationStore
     Task<IReadOnlyDictionary<string, TranslatedText>> GetTextsAsync(string kind, IReadOnlyCollection<string> itemIds, string lang,
         CancellationToken ct = default);
 
+    /// <summary>Translated poll answers of these threads, by option id. Answers without one are left out.</summary>
+    Task<IReadOnlyDictionary<long, string>> GetPollAnswersAsync(IReadOnlyCollection<long> threadIds, string lang, CancellationToken ct = default);
+
     Task<TranslationSettings> GetSettingsAsync(DateTimeOffset now, CancellationToken ct = default);
     Task<IReadOnlyList<TranslationProgress>> GetProgressAsync(CancellationToken ct = default);
     Task<string?> SaveSettingsAsync(Guid actorId, bool enabled, decimal monthlyCapUsd, IReadOnlyList<string> kinds, DateTimeOffset now,
@@ -35,7 +38,7 @@ public interface ITranslationStore
     Task<string?> RetryFailedAsync(Guid actorId, CancellationToken ct = default);
 }
 
-/// <summary>ITranslationStore over the functions in database/fans/027_translation.sql.</summary>
+/// <summary>ITranslationStore over the functions in database/fans/027_translation.sql and 042_poll_translation.sql.</summary>
 public sealed class NpgsqlTranslationStore(NpgsqlDataSource db) : ITranslationStore
 {
     private static readonly JsonSerializerOptions Json = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
@@ -106,6 +109,17 @@ public sealed class NpgsqlTranslationStore(NpgsqlDataSource db) : ITranslationSt
         await using var r = await cmd.ExecuteReaderAsync(ct);
         while (await r.ReadAsync(ct))
             found[r.GetString(0)] = new TranslatedText(r.IsDBNull(1) ? null : r.GetString(1), r.GetString(2));
+        return found;
+    }
+
+    public async Task<IReadOnlyDictionary<long, string>> GetPollAnswersAsync(IReadOnlyCollection<long> threadIds, string lang,
+        CancellationToken ct = default)
+    {
+        var found = new Dictionary<long, string>();
+        if (threadIds.Count == 0) return found;
+        await using var cmd = Call(db, "fans.fn_public_translation_answer_list", P("p_thread_ids", threadIds.ToArray()), P("p_lang", lang));
+        await using var r = await cmd.ExecuteReaderAsync(ct);
+        while (await r.ReadAsync(ct)) found[r.GetInt64(0)] = r.GetString(1);
         return found;
     }
 

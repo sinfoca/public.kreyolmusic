@@ -18,7 +18,7 @@
                 {
                     <svg class="poll-bar" aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><rect width="@poll.PercentOf(o)" height="10" /></svg>
                 }
-                <span class="poll-label" lang="">@o.Label@if (o.IsMine) { <span aria-hidden="true"> ✓</span><span class="visually-hidden"> (@T("poll.mine"))</span> }</span>
+                <span class="poll-label" lang="@(o.Translation is null ? "" : lang)">@o.ShownLabel@if (o.IsMine) { <span aria-hidden="true"> ✓</span><span class="visually-hidden"> (@T("poll.mine"))</span> }</span>
                 @if (poll.HasVoted) { <span class="poll-share">@poll.PercentOf(o)%</span> }
             </button>
         }
@@ -29,7 +29,7 @@
         <details>
             <summary>@T("poll.results")</summary>
             <ul class="poll-results">
-                @foreach (var o in poll.Options) { <li><span lang="">@o.Label</span> <strong>@poll.PercentOf(o)%</strong></li> }
+                @foreach (var o in poll.Options) { <li><span lang="@(o.Translation is null ? "" : lang)">@o.ShownLabel</span> <strong>@poll.PercentOf(o)%</strong></li> }
             </ul>
         </details>
     }
