@@ -23,9 +23,30 @@ public sealed class AdminsModel(CurrentAdmin current, IAdminStore store, AdminSe
     public IReadOnlyList<string> InviteSections { get; private set; } = [];
     public bool InviteOwner { get; private set; }
 
-    public async Task OnGetAsync(CancellationToken ct)
+    /// <summary>?invite=1 opens the invitation form, ?change= the panel of one admin.</summary>
+    public bool Inviting { get; private set; }
+    public AdminUser? Changing { get; private set; }
+
+    public static string SectionHint(string section) => section switch
     {
-        Title = "Admins";
+        AdminSections.News => "Write, review and publish",
+        AdminSections.Events => "Shows, concerts and history dates",
+        AdminSections.Music => "Releases and songs",
+        AdminSections.Artists => "Artist pages",
+        AdminSections.Community => "Fan posts, fan accounts and the quiz",
+        _ => "Listings, badges, reports and reviews",
+    };
+
+    public async Task OnGetAsync(bool invite, Guid? change, CancellationToken ct)
+    {
+        await LoadAsync(ct);
+        Inviting = invite;
+        Changing = Admins.FirstOrDefault(a => a.UserId == change && a.UserId != Admin.UserId);
+    }
+
+    private async Task LoadAsync(CancellationToken ct)
+    {
+        Title = "Team";
         Admins = await store.ListAsync(ct);
         Invites = await securityStore.InvitesAsync(ct);
         Enrolled = await securityStore.EnrolledAsync(ct);
@@ -40,7 +61,8 @@ public sealed class AdminsModel(CurrentAdmin current, IAdminStore store, AdminSe
             return Redirect("/admin/admins");
         }
         (InviteName, InviteEmail, InviteSections, InviteOwner) = (name, email, sections ?? [], isOwner);
-        await OnGetAsync(ct);
+        Inviting = true;
+        await LoadAsync(ct);
         return Page();
     }
 

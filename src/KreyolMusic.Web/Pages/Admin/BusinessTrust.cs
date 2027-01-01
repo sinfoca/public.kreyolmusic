@@ -18,7 +18,7 @@ public abstract class BusinessTabModel(CurrentAdmin current, ITrustStore trust, 
 
     protected async Task LoadCountsAsync(CancellationToken ct)
     {
-        Title = "Business";
+        Title = "Listings";
         Problem = TempData["admin.problem"] as string;
         Counts = await trust.CountsAsync(Admin.UserId, Now, ct);
     }

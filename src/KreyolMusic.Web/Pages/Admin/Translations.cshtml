@@ -6,7 +6,8 @@
     var s = Model.Settings;
     var capText = s.MonthlyCapUsd.ToString("0.00", CultureInfo.InvariantCulture);
 }
-<h1>Translations</h1>
+<partial name="_SettingsTabs" />
+<h2 class="page-title">Translations</h2>
 <p class="hint">Every 2 minutes, up to @TranslationRunner.MaxPerRun texts that are missing a language are translated by DeepSeek. Translations
     that already exist are never changed.</p>
 @if (!Model.HasKey)

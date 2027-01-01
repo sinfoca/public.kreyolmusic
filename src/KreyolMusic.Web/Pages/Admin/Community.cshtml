@@ -3,7 +3,7 @@
 @using KreyolMusic.Core.Routing
 @using KreyolMusic.Core.Social
 @{ string? Current(string status) => Model.Status == status ? "page" : null; }
-<h1>Community</h1>
+<h1>Fan posts</h1>
 <nav class="admin-tabs" aria-label="Status">
     <a href="/admin/community?status=inactive" aria-current="@Current(ContentStatus.Inactive)">Waiting</a>
     <a href="/admin/community?status=active" aria-current="@Current(ContentStatus.Active)">Live</a>
@@ -17,7 +17,7 @@
         <p class="title"><strong>@q.Title</strong></p>
         <p class="meta">@q.AuthorName · <a href="@SiteUrls.Community(Languages.Default)/@q.ThreadId#comments">Read the answers (@q.ReplyCount)</a></p>
         <form method="post" action="/admin/community?handler=question" asp-antiforgery="true">
-            <button type="submit" class="secondary">Unpin</button>
+            <button type="submit" class="plain">Unpin</button>
         </form>
     }
     else

@@ -1,7 +1,7 @@
 @using KreyolMusic.Core.Social
 @using KreyolMusic.Web.Pages.Admin
 @model (ModerationItem Item, Poll? Poll, string Action, bool ShowAuthor)
-@* A fan's comment or thread with the buttons to publish, refuse or take it down. On Community and on the fan's own page. *@
+@* A fan's comment or thread with the buttons to publish, refuse or take it down. On Fan posts and on the fan's own page. *@
 @{ var (i, poll, action, showAuthor) = Model; }
 <p class="meta">
     <strong>@(i.Kind == "thread" ? "Thread" : "Comment")</strong>
@@ -21,6 +21,6 @@
 <form method="post" action="@action" asp-antiforgery="true">
     <input type="hidden" name="kind" value="@i.Kind" />
     <input type="hidden" name="id" value="@i.Id" />
-    @if (i.Status != ContentStatus.Active) { <button type="submit" name="status" value="active">Publish</button> }
+    @if (i.Status != ContentStatus.Active) { <button type="submit" name="status" value="active">Approve</button> }
     @if (i.Status != ContentStatus.Refused) { <button type="submit" name="status" value="inactive" class="secondary">@(i.Status == ContentStatus.Active ? "Take down" : "Refuse")</button> }
 </form>

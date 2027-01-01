@@ -16,56 +16,41 @@
 {
     <div class="admin-flag" role="status"><p><strong>@CatalogFlags.ReleaseLabel(flag)</strong> <a href="@Model.Url(keepFlag: false)">Show all releases</a></p></div>
 }
-<form method="get" action="/admin/music" class="admin-filters">
+<form method="get" action="/admin/music" class="list-filters" role="search">
     @if (Model.State is not null) { <input type="hidden" name="state" value="@Model.State" /> }
     @if (Model.Flag is not null) { <input type="hidden" name="flag" value="@Model.Flag" /> }
-    <label class="wide">Search <input type="search" name="q" value="@Model.Search" maxlength="100" placeholder="Release, track or artist" /></label>
-    <label>Label
-        <select name="label">
-            <option value="">All</option>
-            @foreach (var l in Model.Labels) { <option value="@l.LabelId" selected="@(Model.Label == l.LabelId)">@l.Name (@l.ReleaseCount)</option> }
-        </select>
-    </label>
-    <div class="actions">
-        <button type="submit">Filter</button>
-        @if (Model.Filtered) { <a href="@(Model.State is null ? "/admin/music" : "/admin/music?state=" + Model.State)">Clear filters</a> }
-    </div>
+    <input type="search" name="q" value="@Model.Search" maxlength="100" aria-label="Search" placeholder="Search by release, track or artist" />
+    <select name="label" aria-label="Label">
+        <option value="">All labels</option>
+        @foreach (var l in Model.Labels) { <option value="@l.LabelId" selected="@(Model.Label == l.LabelId)">@l.Name (@l.ReleaseCount)</option> }
+    </select>
+    <button type="submit">Search</button>
+    @if (Model.Filtered) { <a href="@(Model.State is null ? "/admin/music" : "/admin/music?state=" + Model.State)">Clear</a> }
 </form>
-<p class="hint">@Model.Result.Total.ToString("N0") release@(Model.Result.Total == 1 ? "" : "s")@(Model.Result.Total > 0 ? $" · page {Model.Result.Page} of {Model.Result.PageCount}" : "")</p>
 @if (Model.Result.Items.Count == 0) { <p class="admin-empty">No releases match.</p> }
 else
 {
-    <ul class="admin-items catalog">
-        @foreach (var r in Model.Result.Items)
-        {
-            <li class="admin-item article" id="release-@r.ReleaseId">
-                @if (Model.Cover(r.CoverUrl) is { } cover) { <img class="cover" src="@cover" alt="" loading="lazy" /> }
-                else { <span class="cover empty" aria-hidden="true">♪</span> }
-                <div class="article-main">
-                    <p class="title"><strong>@r.Title</strong></p>
-                    <p class="meta">
-                        <span class="state state-@r.State">@ArticleStates.Label(r.State)</span>
-                        @if (r.Featured) { <span class="badge">Featured until @r.FeaturingEnd?.ToString("d MMM")</span> }
-                        · @(r.Date?.ToString("d MMM yyyy") ?? "No date") · @(r.LabelName ?? "No label")@(r.Type == "album" ? "" : " · " + ReleaseTypes.Label(r.Type))
-                    </p>
-                    <p class="meta">
-                        @r.TrackCount @(r.TrackCount == 1 ? "track" : "tracks")@(r.Artists is { } names ? " · " + names : "")
-                        @if (r.UncreditedCount > 0) { <span class="warn">· @r.UncreditedCount without an artist</span> }
-                    </p>
-                </div>
-                <div class="article-actions">
-                    @if (r.State == ArticleStates.Live) { <a href="@SiteUrls.Release("en", r.ReleaseId, Slug.From(r.Title, "release"))" rel="noopener">View</a> }
-                    <a href="/admin/music/@r.ReleaseId">Edit</a>
-                </div>
-            </li>
-        }
-    </ul>
-    @if (Model.Result.PageCount > 1)
-    {
-        <nav class="admin-pager" aria-label="Pages">
-            @if (Model.Result.Page > 1) { <a href="@Model.Url(page: Model.Result.Page - 1)" rel="prev">Previous</a> }
-            <span>Page @Model.Result.Page of @Model.Result.PageCount</span>
-            @if (Model.Result.Page < Model.Result.PageCount) { <a href="@Model.Url(page: Model.Result.Page + 1)" rel="next">Next</a> }
+    <table class="list-table">
+        <thead><tr><th scope="col">Release</th><th scope="col">Status</th><th scope="col">Tracks</th><th scope="col">Label</th><th scope="col">Date</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody>
+            @foreach (var r in Model.Result.Items)
+            {
+                <tr id="release-@r.ReleaseId">
+                    <th scope="row"><div class="with-picture">@if (Model.Cover(r.CoverUrl) is { } cover) { <img class="cover" src="@cover" alt="" loading="lazy" /> } else { <span class="cover empty" aria-hidden="true">♪</span> }<div><a class="name" href="/admin/music/@r.ReleaseId">@r.Title</a><p class="meta">@(r.Type == "album" ? "" : ReleaseTypes.Label(r.Type) + (r.Artists is null ? "" : " · "))@r.Artists</p></div></div></th>
+                    <td data-label="Status"><span class="state state-@r.State">@ArticleStates.Label(r.State)</span>@if (r.Featured) { <p class="meta">Featured until @r.FeaturingEnd?.ToString("d MMM")</p> }</td>
+                    <td data-label="Tracks">@r.TrackCount@if (r.UncreditedCount > 0) { <p class="warn">@r.UncreditedCount without an artist</p> }</td>
+                    <td data-label="Label">@(r.LabelName ?? "No label")</td>
+                    <td data-label="Date">@(r.Date?.ToString("d MMM yyyy") ?? "No date")</td>
+                    <td class="actions">@if (r.State == ArticleStates.Live) { <a href="@SiteUrls.Release("en", r.ReleaseId, Slug.From(r.Title, "release"))" rel="noopener">View</a> }<a class="button plain small" href="/admin/music/@r.ReleaseId">Edit</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="list-foot">
+        <p class="hint">@AdminQueue.N(Model.Result.Total, "release") · page @Model.Result.Page of @Model.Result.PageCount</p>
+        <nav aria-label="Pages">
+            @if (Model.Result.Page > 1) { <a class="button plain small" href="@Model.Url(page: Model.Result.Page - 1)" rel="prev">Previous page</a> }
+            @if (Model.Result.Page < Model.Result.PageCount) { <a class="button plain small" href="@Model.Url(page: Model.Result.Page + 1)" rel="next">Next page</a> }
         </nav>
-    }
+    </div>
 }

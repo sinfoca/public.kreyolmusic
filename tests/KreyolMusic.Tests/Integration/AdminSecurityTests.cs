@@ -127,7 +127,7 @@ public sealed partial class AdminSecurityTests : IAsyncLifetime
     {
         var owner = await SignInAsync("owner");
         var editor = await SignInAsync("editor");
-        Assert.Contains("Lost their phone", await TextAsync(owner, "/admin/admins"));
+        Assert.Contains("Lost their phone", await TextAsync(owner, "/admin/admins?change=" + EditorId));
         await owner.SubmitFormAsync("/admin/admins", new() { ["userId"] = EditorId }, "/admin/admins?handler=resetTwoFactor");
         Assert.Contains("Two-factor not set up yet", await TextAsync(owner, "/admin/admins"));
         await AssertSignedOutAsync(editor);

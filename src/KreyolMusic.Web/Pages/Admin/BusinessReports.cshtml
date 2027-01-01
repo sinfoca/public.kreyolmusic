@@ -1,7 +1,7 @@
 @page "/admin/business/reports"
 @model KreyolMusic.Web.Pages.Admin.BusinessReportsModel
 @using KreyolMusic.Core.Market
-<h1>Business</h1>
+<h1>Listings</h1>
 <partial name="_BusinessTabs" model="@("reports", Model.Counts)" />
 @if (Model.Problem is not null) { <p class="admin-error" role="alert">@Model.Problem</p> }
 <p class="hint">Only the team sees reports. The business never sees who sent them.</p>
@@ -44,7 +44,7 @@
                 </fieldset>
                 <label class="wide">Your message to the owner, or the notice <textarea name="text" rows="3" maxlength="@TrustRules.MaxMessage" placeholder="Notice left empty: “@UiText.Get("en", "trust.noticeText")”"></textarea>
                     <small>A notice left empty uses the standard text, which visitors read in their own language.</small></label>
-                <label class="wide check"><input type="checkbox" name="tell" value="true" checked /> Tell the owner about the notice and ask for their side</label>
+                <label class="wide check"><input type="checkbox" name="tell" value="true" checked /> <span>Tell the owner about the notice and ask for their side</span></label>
                 <button type="submit">Do it</button>
             </form>
         </li>

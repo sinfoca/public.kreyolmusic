@@ -6,7 +6,7 @@
     var paused = Model.Badges.Where(b => b.PausedAt is not null).ToList();
     var active = Model.Badges.Where(b => b.PausedAt is null).ToList();
 }
-<h1>Business</h1>
+<h1>Listings</h1>
 <partial name="_BusinessTabs" model="@("badges", Model.Counts)" />
 @if (Model.Problem is not null) { <p class="admin-error" role="alert">@Model.Problem</p> }
 <p class="hint">Tick what you checked. Customers see the ticks and the date, never the documents. We promise owners an answer within @KreyolMusic.Web.Pages.Market.VerifyModel.AnswerDays working days.</p>

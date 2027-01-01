@@ -1,7 +1,8 @@
 @page "/admin/credits"
 @model KreyolMusic.Web.Pages.Admin.CreditsModel
 @{ var s = Model.Summary; string Usd(long c) => "US$" + (c / 100m).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture); }
-<h1>Credits</h1>
+<partial name="_SettingsTabs" />
+<h2 class="page-title">Credits</h2>
 <p class="hint">Fans use credits for extra ways to buy, photos and video on a listing, and for promotions. A listing with one way to buy is always free.</p>
 <section class="admin-item">
     <h2>@(s.Enabled ? "On" : "Off")</h2>
@@ -20,11 +21,11 @@
     <h2>Prices, in credits</h2>
     @foreach (var p in Model.Prices.Values)
     {
-        <form method="post" action="/admin/credits?handler=price" asp-antiforgery="true" class="email-settings">
+        <form method="post" action="/admin/credits?handler=price" asp-antiforgery="true" class="email-settings price-row">
             <input type="hidden" name="code" value="@p.Code" />
             <label>@KreyolMusic.Web.Pages.Admin.CreditsModel.ServiceName(p.Code)
                 <input type="number" name="amount" value="@p.Credits" min="1" max="100000" required /></label>
-            <button type="submit" class="secondary">Save</button>
+            <button type="submit" class="plain">Save</button>
         </form>
     }
     <p class="hint">A new listing price counts from each listing's next month.</p>
@@ -33,11 +34,11 @@
     <h2>Packs, in US dollars</h2>
     @foreach (var p in Model.Packs)
     {
-        <form method="post" action="/admin/credits?handler=pack" asp-antiforgery="true" class="email-settings">
+        <form method="post" action="/admin/credits?handler=pack" asp-antiforgery="true" class="email-settings pack-row">
             <input type="hidden" name="id" value="@p.PackId" />
             <label>US$ <input type="number" name="usd" value="@((p.UsdCents / 100m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))" min="1" max="10000" step="0.01" required /></label>
             <label>Credits <input type="number" name="amount" value="@p.Credits" min="1" max="1000000" required /></label>
-            <button type="submit" class="secondary">Save</button>
+            <button type="submit" class="plain">Save</button>
         </form>
     }
 </section>

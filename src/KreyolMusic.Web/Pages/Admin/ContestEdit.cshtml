@@ -7,7 +7,7 @@
 }
 <div class="admin-head">
     <div>
-        <p class="crumbs"><a href="/admin/contests">Contests</a> /@if (Model.Id is not null) { <a href="/admin/contests/@Model.Id"> @Model.TitleEn</a> <text>/</text> }</p>
+        <p class="crumbs">@if (Model.Id is null) { <a href="/admin/contests"><partial name="_Icon" model='"back"' />Contests</a> } else { <a href="/admin/contests/@Model.Id"><partial name="_Icon" model='"back"' />@Model.TitleEn</a> }</p>
         <h1>@Model.Title</h1>
     </div>
 </div>

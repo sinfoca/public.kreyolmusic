@@ -135,7 +135,7 @@ public sealed class EventEditModel(CurrentAdmin current, IAdminStore store, Admi
     }
 
     /// <summary>Short descriptions written in the current admin can hold simple HTML; the form edits plain text.</summary>
-    private string? PlainText(string? text)
+    public static string? PlainText(string? text)
     {
         if (string.IsNullOrWhiteSpace(text) || !text.Contains('<')) return text;
         var plain = System.Text.RegularExpressions.Regex.Replace(text.Replace("</p>", "\n").Replace("<br>", "\n").Replace("<br/>", "\n"), "<[^>]+>", "");

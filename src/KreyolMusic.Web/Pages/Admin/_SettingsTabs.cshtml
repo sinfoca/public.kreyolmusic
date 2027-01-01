@@ -1,0 +1,4 @@
+<h1>Settings</h1>
+<nav class="admin-tabs" aria-label="Settings">
+    @foreach (var l in AdminNav.Settings) { <a href="@l.Href" aria-current="@(l.IsOn(Context.Request.Path.Value ?? "") ? "page" : null)">@l.Label</a> }
+</nav>

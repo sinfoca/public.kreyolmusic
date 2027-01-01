@@ -13,89 +13,62 @@
         <a href="@Model.Url(state: s)" aria-current="@(Model.State == s ? "page" : null)">@ArticleStates.Label(s) <span>@Model.Count(s)</span></a>
     }
 </nav>
-<form method="get" action="/admin/articles" class="admin-filters">
+<form method="get" action="/admin/articles" class="list-filters" role="search">
     @if (Model.State is not null) { <input type="hidden" name="state" value="@Model.State" /> }
-    <label class="wide">Title <input type="search" name="q" value="@Model.Search" maxlength="100" placeholder="Search any language" /></label>
-    <label>Culture
-        <select name="culture">
-            <option value="">All</option>
-            <option value="0" selected="@(Model.Culture == 0)">General</option>
-            @foreach (var s in Model.Sites.OrderBy(s => s.Name))
-            {
-                <option value="@s.SiteId" selected="@(Model.Culture == s.SiteId)">@s.Name</option>
-            }
-        </select>
-    </label>
-    <label>Category
-        <select name="sub">
-            <option value="">All</option>
-            @foreach (var c in Model.Categories)
-            {
-                <optgroup label="@c.Title">
-                    @foreach (var sc in c.Subcategories)
-                    {
-                        <option value="@sc.Id" selected="@(Model.Subcategory == sc.Id)">@sc.Title</option>
-                    }
-                </optgroup>
-            }
-        </select>
-    </label>
-    <label>Written in
-        <select name="lang">
-            <option value="">Any</option>
-            @foreach (var l in Languages.All)
-            {
-                <option value="@l" selected="@(Model.Language == l)">@Languages.NativeName(l)</option>
-            }
-        </select>
-    </label>
-    <label>From <input type="date" name="from" value="@Model.From?.ToString("yyyy-MM-dd")" /></label>
-    <label>To <input type="date" name="to" value="@Model.To?.ToString("yyyy-MM-dd")" /></label>
-    <label>Author <input type="search" name="author" value="@Model.Author" maxlength="60" /></label>
-    <div class="actions">
-        <button type="submit">Filter</button>
-        @if (Model.Filtered) { <a href="@(Model.State is null ? "/admin/articles" : "/admin/articles?state=" + Model.State)">Clear filters</a> }
-    </div>
+    <input type="search" name="q" value="@Model.Search" maxlength="100" aria-label="Search" placeholder="Search by title, in any language" />
+    <select name="culture" aria-label="Culture">
+        <option value="">All cultures</option>
+        <option value="0" selected="@(Model.Culture == 0)">General</option>
+        @foreach (var s in Model.Sites.OrderBy(s => s.Name)) { <option value="@s.SiteId" selected="@(Model.Culture == s.SiteId)">@s.Name</option> }
+    </select>
+    <select name="sub" aria-label="Category">
+        <option value="">All categories</option>
+        @foreach (var c in Model.Categories)
+        {
+            <optgroup label="@c.Title">@foreach (var sc in c.Subcategories) { <option value="@sc.Id" selected="@(Model.Subcategory == sc.Id)">@sc.Title</option> }</optgroup>
+        }
+    </select>
+    <details class="more-filters" open="@(Model.Language is not null || Model.From is not null || Model.To is not null || Model.Author is not null)">
+        <summary class="button plain">More filters<partial name="_Icon" model='"down"' /></summary>
+        <div>
+            <label>Written in
+                <select name="lang">
+                    <option value="">Any language</option>
+                    @foreach (var l in Languages.All) { <option value="@l" selected="@(Model.Language == l)">@Languages.NativeName(l)</option> }
+                </select>
+            </label>
+            <label>From <input type="date" name="from" value="@Model.From?.ToString("yyyy-MM-dd")" /></label>
+            <label>To <input type="date" name="to" value="@Model.To?.ToString("yyyy-MM-dd")" /></label>
+            <label>Author <input type="search" name="author" value="@Model.Author" maxlength="60" /></label>
+        </div>
+    </details>
+    <button type="submit">Search</button>
+    @if (Model.Filtered) { <a href="@(Model.State is null ? "/admin/articles" : "/admin/articles?state=" + Model.State)">Clear</a> }
 </form>
-<p class="hint">@Model.Result.Total.ToString("N0") article@(Model.Result.Total == 1 ? "" : "s")@(Model.Result.Total > 0 ? $" · page {Model.Result.Page} of {Model.Result.PageCount}" : "")</p>
 @if (Model.Result.Items.Count == 0) { <p class="admin-empty">No articles match.</p> }
 else
 {
-    <ul class="admin-items articles">
-        @foreach (var a in Model.Result.Items)
-        {
-            <li class="admin-item article" id="article-@a.NewsId">
-                <div class="article-main">
-                    <p class="title"><strong>@(a.Title ?? "(no title)")</strong></p>
-                    <p class="meta">
-                        <span class="state state-@a.State">@ArticleStates.Label(a.State)</span>
-                        · @a.SiteName
-                        @if (a.Category is not null) { <span>· @a.Category / @a.Subcategory</span> }
-                        · @(a.AuthorName ?? "No author")
-                        @if (a.CreatedAt is { } c) { <span>· created <time datetime="@c.ToString("O")">@c.ToString("d MMM yyyy")</time></span> }
-                        @if (a.PublishedAt is { } p && a.State == ArticleStates.Live) { <span>· published <time datetime="@p.ToString("O")">@p.ToString("d MMM yyyy")</time></span> }
-                    </p>
-                    <p class="langs" aria-label="Translations">
-                        @foreach (var l in Languages.All)
-                        {
-                            var has = a.Langs.Contains(l);
-                            <span class="lang @(has ? "has" : "missing") @(a.OriginalLang == l ? "original" : "")" title="@Languages.NativeName(l)@(a.OriginalLang == l ? " (original)" : has ? "" : " (missing)")">@l.ToUpperInvariant()</span>
-                        }
-                    </p>
-                </div>
-                <div class="article-actions">
-                    @if (a.State == ArticleStates.Live) { <a href="@Model.PublicUrl(a)" rel="noopener">View</a> }
-                    <a href="/admin/articles/@a.NewsId">Edit</a>
-                </div>
-            </li>
-        }
-    </ul>
-    @if (Model.Result.PageCount > 1)
-    {
-        <nav class="admin-pager" aria-label="Pages">
-            @if (Model.Result.Page > 1) { <a href="@Model.Url(page: Model.Result.Page - 1)" rel="prev">Previous</a> }
-            <span>Page @Model.Result.Page of @Model.Result.PageCount</span>
-            @if (Model.Result.Page < Model.Result.PageCount) { <a href="@Model.Url(page: Model.Result.Page + 1)" rel="next">Next</a> }
+    <table class="list-table">
+        <thead><tr><th scope="col">Article</th><th scope="col">Status</th><th scope="col">Languages</th><th scope="col">Author</th><th scope="col">Date</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody>
+            @foreach (var a in Model.Result.Items)
+            {
+                <tr id="article-@a.NewsId">
+                    <th scope="row"><a class="name" href="/admin/articles/@a.NewsId">@(a.Title ?? "(no title)")</a><p class="meta">@a.SiteName@(a.Category is null ? "" : $" · {a.Category} / {a.Subcategory}")</p></th>
+                    <td data-label="Status"><span class="state state-@a.State">@ArticleStates.Label(a.State)</span></td>
+                    <td data-label="Languages"><partial name="_Langs" model="@(a.Langs, a.OriginalLang)" /></td>
+                    <td data-label="Author">@(a.AuthorName ?? "No author")</td>
+                    <td data-label="Date">@if (a.State == ArticleStates.Live && a.PublishedAt is { } p) { <time datetime="@p.ToString("O")" title="Published">@p.ToString("d MMM yyyy")</time> } else if (a.CreatedAt is { } c) { <time datetime="@c.ToString("O")" title="Created">@c.ToString("d MMM yyyy")</time> }</td>
+                    <td class="actions">@if (a.State == ArticleStates.Live) { <a href="@Model.PublicUrl(a)" rel="noopener">View</a> }<a class="button plain small" href="/admin/articles/@a.NewsId">Edit</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="list-foot">
+        <p class="hint">@AdminQueue.N(Model.Result.Total, "article") · page @Model.Result.Page of @Model.Result.PageCount</p>
+        <nav aria-label="Pages">
+            @if (Model.Result.Page > 1) { <a class="button plain small" href="@Model.Url(page: Model.Result.Page - 1)" rel="prev">Previous page</a> }
+            @if (Model.Result.Page < Model.Result.PageCount) { <a class="button plain small" href="@Model.Url(page: Model.Result.Page + 1)" rel="next">Next page</a> }
         </nav>
-    }
+    </div>
 }

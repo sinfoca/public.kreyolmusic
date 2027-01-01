@@ -20,7 +20,7 @@ public sealed class CommunityModel(CurrentAdmin current, ISocialStore social, Ad
 
     public async Task OnGetAsync(CancellationToken ct)
     {
-        Title = "Community";
+        Title = "Fan posts";
         Status = ContentStatus.List(Status);
         Items = await social.ListForModerationAsync(Status, 200, ct);
         Polls = await social.GetPollsAsync(Items.Where(i => i.Kind == "thread").Select(i => i.Id).ToList(), null, ct);

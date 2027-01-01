@@ -79,7 +79,7 @@ public static class ArticleStates
     public static string Label(string s) => s switch
     {
         Live => "Live",
-        Pending => "Awaiting review",
+        Pending => "To review",
         Offline => "Offline",
         Removed => "Removed",
         _ => s,
