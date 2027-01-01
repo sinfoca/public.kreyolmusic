@@ -42,7 +42,7 @@ public sealed class ReadNextTests : IAsyncLifetime
     private async Task<HttpClient> AdminAsync(string email = "owner@example.com", string password = "owner-pass-1")
     {
         var admin = _factory.Browser();
-        await admin.SubmitFormAsync("/admin/sign-in", new() { ["email"] = email, ["password"] = password });
+        await admin.AdminSignInAsync(_factory, new() { ["email"] = email, ["password"] = password });
         return admin;
     }
 

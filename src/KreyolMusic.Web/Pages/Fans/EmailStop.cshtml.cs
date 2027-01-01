@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace KreyolMusic.Web.Pages.Fans;
 
-/// <summary>/{lang}/email/stop/{key}/{list}: the unsubscribe link in alerts and weekly emails. No sign-in: the key is the
+/// <summary>/{lang}/email/stop/{key}/{list}: the unsubscribe link in the emails fans ask for. No sign-in: the key is the
 /// proof. Opening it changes nothing, because mail scanners open every link; the button does. Mail apps' own Unsubscribe
 /// button posts here directly (RFC 8058), so there is no antiforgery token.</summary>
 [IgnoreAntiforgeryToken]

@@ -104,4 +104,72 @@ public sealed class SearchPageTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Found, r.StatusCode);
         Assert.Equal("/en/search?q=dug", r.Location());
     }
+
+    [DbFact]
+    public async Task The_empty_search_page_offers_topics_cultures_and_coming_events()
+    {
+        var html = await Html("/en/search");
+        Assert.Contains("Not sure what to search for?", html);
+        Assert.Contains("href=\"/en/news/category/3\"", html);
+        Assert.Contains("href=\"/1/en\"", html);
+        Assert.Contains("/en/events/70/kilti-lakay-show", html);
+        Assert.Contains("data-suggest-start=\"false\"", html); // it is all on the page already
+        Assert.Contains("data-suggest-start=\"true\"", await Html("/en/search?q=dug"));
+    }
+
+    [DbFact]
+    public async Task The_empty_box_suggests_topics_and_coming_events()
+    {
+        var html = await Html("/en/search/suggest?in=news");
+        Assert.DoesNotContain("<html", html);
+        Assert.Contains("Popular topics", html);
+        Assert.Contains("href=\"/en/news/category/3\"", html);
+        Assert.Contains("href=\"/1/en/news\"", html);
+        Assert.Contains("Coming events", html);
+        Assert.Contains("/en/events/70/kilti-lakay-show", html);
+        Assert.DoesNotContain("data-all", html);
+        // Inside a culture: only its own.
+        html = await Html("/en/search/suggest?in=news&site=5");
+        Assert.DoesNotContain("suggest-cultures", html);
+        Assert.DoesNotContain("Kilti Lakay", html);
+        Assert.Contains("href=\"/5/en/news/category/3\"", html);
+    }
+
+    [DbFact]
+    public async Task Suggestions_find_the_start_of_a_word_other_spellings_and_cultures()
+    {
+        var html = await Html("/en/search/suggest?q=mak");
+        Assert.Contains("/en/news/1538/", html);
+        Assert.Contains("href=\"/en/search?q=mak\"", html);
+        Assert.DoesNotContain("closest", html);
+        // The culture's name and a word of the title together.
+        Assert.Contains("/en/news/1538/", await Html("/en/search/suggest?q=haiti%20leaves"));
+        // Slips of the finger.
+        html = await Html("/en/search/suggest?q=makya");
+        Assert.Contains("closest", html);
+        Assert.Contains("/en/news/1538/", html);
+        Assert.Contains("href=\"/1/en\"", await Html("/en/search/suggest?q=hat"));
+        // Artists too, but only in the site's box.
+        Assert.Contains("/en/artists/5/dug-g", await Html("/en/search/suggest?q=dug"));
+        Assert.DoesNotContain("/artists/", await Html("/en/search/suggest?in=news&q=dug"));
+        Assert.DoesNotContain("/news/", await Html("/en/search/suggest?in=events&q=leaves"));
+        Assert.DoesNotContain("/en/news/", await Html("/en/search/suggest?in=events&q=mak"));
+        // Nothing hidden, and one letter finds too much.
+        foreach (var q in new[] { "draft", "deleted" })
+            Assert.DoesNotContain("role=\"option\"", await Html("/en/search/suggest?q=" + q));
+        Assert.Equal("", await Html("/en/search/suggest?q=m"));
+    }
+
+    [DbFact]
+    public async Task Results_forgive_accents_word_order_and_spelling()
+    {
+        var html = await Html("/en/search?q=vertieres");
+        Assert.Contains("Battle of Verti", html);
+        Assert.DoesNotContain("closest", html);
+        Assert.Contains("/en/news/1538/", await Html("/en/search?q=leaves%20haiti"));
+        html = await Html("/en/search?q=makya");
+        Assert.Contains("closest", html);
+        Assert.Contains("/en/news/1538/", html);
+        Assert.Contains("/en/artists/6/dixie-band", await Html("/en/search?q=dixy"));
+    }
 }

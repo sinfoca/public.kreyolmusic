@@ -6,6 +6,7 @@ using Ganss.Xss;
 using KreyolMusic.Core.Content;
 using KreyolMusic.Core.Email;
 using KreyolMusic.Core.Fans;
+using KreyolMusic.Core.Quiz;
 using KreyolMusic.Core.Radio;
 using KreyolMusic.Core.Social;
 using KreyolMusic.Core.Translation;
@@ -54,19 +55,26 @@ builder.Services.AddScoped<SocialService>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<CurrentFan>();
 builder.Services.AddScoped<SocialBlockLoader>();
+builder.Services.AddSingleton<IFanConnectionStore, NpgsqlFanConnectionStore>();
+builder.Services.AddScoped<FanBell>();
 builder.Services.AddSingleton<PendingPosts>();
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<SiteRegistry>();
 builder.Services.AddSingleton<NewsCategories>();
 builder.Services.AddSingleton<ReleaseCatalog>();
 builder.Services.AddSingleton<SongCatalog>();
+builder.Services.AddSingleton<StoryCatalog>();
 builder.Services.AddSingleton<HomeStories>();
+builder.Services.AddSingleton<MoreLikeThis>();
 builder.Services.AddSingleton<IRadioShowRepository, NpgsqlRadioShowRepository>();
 builder.Services.AddSingleton<IAboutRepository, NpgsqlAboutRepository>();
 builder.Services.AddSingleton<IShowRepository, NpgsqlShowRepository>();
 builder.Services.AddSingleton<IContributorRepository, NpgsqlContributorRepository>();
 builder.Services.AddSingleton<ICultureRepository, NpgsqlCultureRepository>();
 builder.Services.AddSingleton<IStoreRepository, NpgsqlStoreRepository>();
+builder.Services.AddSingleton<ITrustStore, NpgsqlTrustStore>();
+builder.Services.AddScoped<TrustEmails>();
+builder.Services.AddScoped<TrustDesk>();
 builder.Services.AddSingleton<BusinessCatalog>();
 builder.Services.AddSingleton<KreyolMusic.Core.Follow.IFollowRepository, KreyolMusic.Core.Follow.NpgsqlFollowRepository>();
 builder.Services.AddSingleton<KreyolMusic.Core.Playlists.IPlaylistStore, KreyolMusic.Core.Playlists.NpgsqlPlaylistStore>();
@@ -122,6 +130,18 @@ builder.Services.AddAuthentication(FanAuthenticationHandler.SchemeName)
         o.LoginPath = "/admin/sign-in";
         o.AccessDeniedPath = "/admin";
         o.ReturnUrlParameter = "returnUrl";
+        o.Events.OnValidatePrincipal = AdminAuth.ValidateAsync;
+    })
+    // Between an admin's password and their authenticator code. It opens no admin page.
+    .AddCookie(AdminAuth.StepScheme, o =>
+    {
+        o.Cookie.Name = "km_admin_step";
+        o.Cookie.Path = "/admin";
+        o.Cookie.HttpOnly = true;
+        o.Cookie.SameSite = SameSiteMode.Strict;
+        o.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+        o.ExpireTimeSpan = TimeSpan.FromMinutes(10);
+        o.SlidingExpiration = false;
     });
 builder.Services.AddAuthorization(o => o.AddPolicy(AdminAuth.Policy, p => p
     .AddAuthenticationSchemes(AdminAuth.SchemeName).RequireAuthenticatedUser()));
@@ -131,10 +151,14 @@ builder.Services.AddAuthorization(o => o.AddPolicy(AdminAuth.Policy, p => p
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IAdminStore, KreyolMusic.Core.Admin.NpgsqlAdminStore>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IArticleViews, KreyolMusic.Core.Admin.NpgsqlArticleViews>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.AdminService>();
+builder.Services.AddSingleton<KreyolMusic.Core.Admin.IAdminSecurityStore, KreyolMusic.Core.Admin.NpgsqlAdminSecurityStore>();
+builder.Services.AddScoped<KreyolMusic.Core.Admin.AdminSecurityService>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.ICatalogAdminStore, KreyolMusic.Core.Admin.NpgsqlCatalogAdminStore>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IProfileAdminStore, KreyolMusic.Core.Admin.NpgsqlProfileAdminStore>();
 builder.Services.AddSingleton<KreyolMusic.Core.Admin.IModeratorStore, KreyolMusic.Core.Admin.NpgsqlModeratorStore>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.ModeratorService>();
+builder.Services.AddSingleton<KreyolMusic.Core.Admin.IFanAccountStore, KreyolMusic.Core.Admin.NpgsqlFanAccountStore>();
+builder.Services.AddScoped<FanDesk>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.CatalogAdminService>();
 builder.Services.AddScoped<KreyolMusic.Core.Admin.ProfileAdminService>();
 builder.Services.AddSingleton<KreyolMusic.Core.Fans.IMemberEventStore, KreyolMusic.Core.Fans.NpgsqlMemberEventStore>();
@@ -162,6 +186,24 @@ builder.Services.AddSingleton<KreyolMusic.Core.Links.IShortLinkStore, KreyolMusi
 builder.Services.AddScoped<KreyolMusic.Core.Links.ShortLinkService>();
 builder.Services.AddSingleton<ShortLinkPages>();
 builder.Services.AddScoped<CurrentAdmin>();
+builder.Services.AddScoped<AdminQueue>();
+
+// ---- Credits ------------------------------------------------------------------------------------
+// Off until an owner switches them on at /admin/credits. Packs are for sale once both Stripe keys are set.
+builder.Services.AddSingleton<KreyolMusic.Core.Credits.ICreditStore, KreyolMusic.Core.Credits.NpgsqlCreditStore>();
+builder.Services.AddScoped<CreditRounds>();
+if (config.GetValue("Credits:Enabled", !builder.Environment.IsDevelopment()))
+    builder.Services.AddHostedService<CreditWorker>();
+var stripe = config.GetSection(KreyolMusic.Core.Credits.StripeOptions.Section).Get<KreyolMusic.Core.Credits.StripeOptions>() ?? new();
+builder.Services.AddSingleton(stripe);
+if (stripe.IsSet)
+    builder.Services.AddHttpClient<KreyolMusic.Core.Credits.IPackPayments, KreyolMusic.Core.Credits.StripePayments>(c =>
+    {
+        c.BaseAddress = new Uri("https://api.stripe.com/");
+        c.Timeout = TimeSpan.FromSeconds(15);
+    });
+else
+    builder.Services.AddSingleton<KreyolMusic.Core.Credits.IPackPayments, KreyolMusic.Core.Credits.NoPackPayments>();
 
 // ---- Automatic translation --------------------------------------------------------------------
 // Texts without a translation are sent to DeepSeek every 2 minutes, within the monthly limit set at
@@ -169,15 +211,25 @@ builder.Services.AddScoped<CurrentAdmin>();
 builder.Services.AddSingleton<ITranslationStore, NpgsqlTranslationStore>();
 builder.Services.AddSingleton<TranslationRunner>();
 var deepSeek = config.GetSection(DeepSeekOptions.Section).Get<DeepSeekOptions>() ?? new DeepSeekOptions();
+// The daily quiz: questions are drafted by the same service, under the same switch and limit, and approved at /admin/quiz.
+builder.Services.AddSingleton<IQuizStore, NpgsqlQuizStore>();
+builder.Services.AddSingleton<QuizDrafter>();
+builder.Services.AddScoped<QuizDay>();
 if (string.IsNullOrWhiteSpace(deepSeek.ApiKey))
+{
     builder.Services.AddSingleton<ITranslator, NoTranslator>();
+    builder.Services.AddSingleton<IQuizWriter, NoQuizWriter>();
+}
 else
-    builder.Services.AddSingleton<ITranslator>(_ => new DeepSeekTranslator(new HttpClient(
-        new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(10), AllowAutoRedirect = false })
+{
+    var deepSeekHttp = new HttpClient(new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(10), AllowAutoRedirect = false })
     {
         BaseAddress = new Uri("https://api.deepseek.com/"),
         Timeout = TimeSpan.FromMinutes(4),
-    }, deepSeek));
+    };
+    builder.Services.AddSingleton<ITranslator>(_ => new DeepSeekTranslator(deepSeekHttp, deepSeek));
+    builder.Services.AddSingleton<IQuizWriter>(_ => new DeepSeekQuizWriter(deepSeekHttp, deepSeek));
+}
 if (config.GetValue("Translation:Enabled", !builder.Environment.IsDevelopment()))
     builder.Services.AddHostedService<TranslationWorker>();
 if (!string.IsNullOrWhiteSpace(config["Supabase:Url"]) && !string.IsNullOrWhiteSpace(config["Supabase:PublishableKey"]))
@@ -238,13 +290,15 @@ builder.Services.AddSingleton(HtmlEncoder.Create(UnicodeRanges.All));
 builder.Services.AddRazorPages(o =>
 {
     o.Conventions.AuthorizeFolder("/Admin", AdminAuth.Policy);
-    o.Conventions.AllowAnonymousToPage("/Admin/SignIn");
+    foreach (var open in new[] { "SignIn", "SignInCode", "TwoFactorSetUp", "ForgotPassword", "ResetPassword", "Invitation" })
+        o.Conventions.AllowAnonymousToPage("/Admin/" + open);
     o.Conventions.AddPageRoute("/Admin/ArticleEdit", "admin/articles/{id:long}");
     o.Conventions.AddPageRoute("/Admin/EventEdit", "admin/events/{id:long}");
     o.Conventions.AddPageRoute("/Admin/ContestEdit", "admin/contests/{id:long}/edit");
     o.Conventions.AddPageRoute("/Admin/QrCodeEdit", "admin/qr-codes/{code:regex(^[a-z0-9]{{4,20}}$)}/edit");
     o.Conventions.AddPageRoute("/Admin/ArtistEdit", "admin/artists/{id:int}");
     o.Conventions.AddPageRoute("/Admin/ReleaseEdit", "admin/music/{id:long}");
+    o.Conventions.AddPageRoute("/Admin/QuizEdit", "admin/quiz/{id:long}");
     // Legacy article links (/news/1372) land on the article page, which redirects to the canonical URL.
     o.Conventions.AddPageRoute("/News/Article", "news/{id:long}");
     o.Conventions.AddPageRoute("/Events/Event", "events/{id:long}");
@@ -278,8 +332,9 @@ builder.Services.AddRazorPages(o =>
     // The live site's About page is /connect.
     o.Conventions.AddPageRoute("/About/Index", "about");
     o.Conventions.AddPageRoute("/About/Index", "connect");
-    // Terms of use and user agreements share a page; without a language, the live site's addresses.
+    // Terms of use, user agreements and community guidelines share a page; without a language, the live site's addresses.
     o.Conventions.AddPageRoute("/Legal/Index", "{lang:lang}/user-agreements");
+    o.Conventions.AddPageRoute("/Legal/Index", "{lang:lang}/community-guidelines");
     o.Conventions.AddPageRoute("/Legal/Index", "terms-of-use");
     o.Conventions.AddPageRoute("/Legal/Index", "user-agreements");
     o.Conventions.AddPageRoute("/Links/Index", "links");
@@ -335,6 +390,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 app.UseMiddleware<SecurityHeadersMiddleware>();
+app.UseMiddleware<MainAddressMiddleware>();
 app.UseStatusCodePagesWithReExecute("/not-found");
 app.UseStaticFiles();
 app.UseMiddleware<UrlNormalizationMiddleware>();
@@ -342,6 +398,15 @@ app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+// The admin pages that open without a session (sign-in, emailed links) treat everyone as signed out. A form's anti-forgery
+// token names who was signed in when the page was shown, and browsers leave the admin's cookie out when a link is opened from
+// another site, such as a webmail, but send it with the form: the two would differ and the form be refused (error 400).
+app.Use((ctx, next) =>
+{
+    if (ctx.Request.Path.StartsWithSegments("/admin") && ctx.GetEndpoint()?.Metadata.GetMetadata<Microsoft.AspNetCore.Authorization.IAllowAnonymous>() is not null)
+        ctx.User = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity());
+    return next(ctx);
+});
 
 app.MapHealthChecks("/health");
 // Which commit is running, so a deployment can tell the new version from the old one, which answers until it is replaced.
@@ -353,7 +418,7 @@ app.MapGet("/version", (HttpContext ctx) =>
     return Results.Text(commit);
 });
 app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
-    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/email/\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\nDisallow: /go/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
+    $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/email/\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/report/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\nDisallow: /go/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
     "text/plain"));
 // Sitemaps: an index, section files (split every 10,000 URLs) and the Google News sitemap.
 const string XmlType = "application/xml; charset=utf-8";
@@ -365,9 +430,27 @@ app.MapGet("/news-sitemap.xml", async (Sitemaps maps, CancellationToken ct) =>
     Results.Text(await maps.NewsAsync(ct), XmlType));
 app.MapGet("/error", () => Results.Problem(statusCode: 500));
 
+// Stripe says a pack was paid. Anyone can call this address, so only messages signed with the secret count.
+app.MapPost("/api/stripe/webhook", async (HttpContext ctx, KreyolMusic.Core.Credits.IPackPayments payments,
+    KreyolMusic.Core.Credits.ICreditStore credits, TimeProvider time, ILogger<Program> log, CancellationToken ct) =>
+{
+    if (!payments.IsReady) return Results.NotFound();
+    if (ctx.Request.ContentLength is null or > 256 * 1024) return Results.BadRequest();
+    using var reader = new StreamReader(ctx.Request.Body);
+    var body = await reader.ReadToEndAsync(ct);
+    if (!payments.TryReadMessage(body, ctx.Request.Headers["Stripe-Signature"], time.GetUtcNow(), out var paid)) return Results.BadRequest();
+    if (paid is not null)
+    {
+        var outcome = await credits.OrderPaidAsync(paid.OrderId, paid.AmountCents, paid.Currency, paid.Reference, time.GetUtcNow(), ct);
+        if (outcome is not ("ok" or "already"))
+            log.LogError("Payment {Reference} for order {OrderId} gave no credits: {Outcome}", paid.Reference, paid.OrderId, outcome);
+    }
+    return Results.Ok();
+});
+
 // Live updates: approved comments and reaction counts for one article, event, thread or playlist.
 app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialStore store, SocialService social,
-    CurrentFan current, HttpContext ctx, CancellationToken ct) =>
+    IFanConnectionStore connections, CurrentFan current, HttpContext ctx, CancellationToken ct) =>
 {
     if (!TargetType.IsValid(type)) return Results.NotFound();
     var me = await current.GetAsync(ct);
@@ -375,10 +458,12 @@ app.MapGet("/api/social/{type}/{id:long}", async (string type, long id, ISocialS
     if (type == TargetType.Playlist && !await social.IsPlaylistOpenAsync(id, me, ct)) return Results.NotFound();
     var comments = await store.GetCommentsAsync(type, id, viewer: null, ct: ct); // active only
     var reactions = await store.GetReactionsAsync(type, id, me?.MemberId, ct);
+    var open = await connections.OpenPagesAsync(comments.Select(c => c.MemberId), ct);
     ctx.Response.Headers.CacheControl = "no-store";
     return Results.Json(new
     {
-        comments = comments.Select(c => new { id = c.CommentId, author = c.AuthorName, avatar = KreyolMusic.Core.Routing.SiteUrls.Avatar(c.MemberId), body = c.Body, createdAt = c.CreatedAt }),
+        comments = comments.Select(c => new { id = c.CommentId, author = c.AuthorName, fan = c.MemberId.ToString("N"), page = open.Contains(c.MemberId),
+            mine = c.MemberId == me?.MemberId, avatar = KreyolMusic.Core.Routing.SiteUrls.Avatar(c.MemberId), body = c.Body, createdAt = c.CreatedAt }),
         counts = reactions.Counts,
         mine = reactions.Mine,
     });
@@ -468,6 +553,15 @@ app.MapGet("/market/photo/{id:long}", async (long id, IStoreRepository stores, C
     ctx.Response.Headers.CacheControl = "private, max-age=3600";
     return Results.Bytes(photo.Bytes, photo.ContentType, lastModified: photo.UpdatedAt);
 });
+// The papers and photos members send about a business: only for admins with the Business section, never kept by the browser.
+app.MapGet("/admin/business/files/{id:guid}", async (Guid id, CurrentAdmin current, ITrustStore trust, HttpContext ctx, CancellationToken ct) =>
+{
+    ctx.Response.Headers.CacheControl = "no-store";
+    ctx.Response.Headers["X-Robots-Tag"] = "noindex";
+    if (await current.GetAsync(ct) is not { } admin || await trust.FileAsync(admin.UserId, id, ct) is not { } file) return Results.NotFound();
+    // A PDF is saved to the admin's computer, not opened on the site.
+    return Results.File(file.Content, file.FileType, file.FileType == "application/pdf" ? "document.pdf" : null);
+}).RequireAuthorization(AdminAuth.Policy);
 // A fan's avatar (comments, threads, account): their photo, or a coloured circle with their initial.
 app.MapGet("/fans/avatar/{id:guid}", async (Guid id, IFanStore fans, HttpContext ctx, CancellationToken ct) =>
 {

@@ -1,10 +1,18 @@
 @using KreyolMusic.Core.Admin
+@inject AdminQueue Queue
 @{
     var page = Model as AdminPageModel;
     var admin = page?.Admin;
-    var path = Context.Request.Path.Value ?? "/admin";
-    string? Current(string p) => path == p ? "page" : null;
+    var path = Context.Request.Path.Value?.TrimEnd('/') ?? "/admin";
+    if (path == "") { path = "/admin"; }
+    string? Current(bool on) => on ? "page" : null;
     var title = page?.Title ?? ViewData["Title"] as string ?? "Admin";
+    var waiting = admin is null ? new WaitingCounts() : await Queue.CountsAsync(admin, Context.RequestAborted);
+    var create = admin is null ? [] : AdminNav.Create(admin);
+    var hint = admin is null ? "" : AdminNav.SearchHint(admin);
+    var inSettings = AdminNav.Settings.Any(l => l.IsOn(path));
+    // On a phone these pages have their name in the top bar.
+    var phoneTitle = path is "/admin/todo" or "/admin/menu" ? title : null;
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -14,18 +22,42 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>@title · Kreyol Music admin</title>
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <script src="~/js/admin.js" asp-append-version="true" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
 </head>
-<body class="admin">
-    <header class="admin-top">
+<body class="admin @(admin is null ? "signed-out" : null)">
+    <a class="skip" href="#main">Skip to the page</a>
+    <header class="admin-top @(phoneTitle is null ? null : "named")">
         <a class="admin-brand" href="/admin">Kreyol Music <span>Admin</span></a>
+        @if (phoneTitle is not null) { <strong class="admin-phone-title">@phoneTitle</strong> }
         @if (admin is not null)
         {
-            <div class="admin-me">
-                <a href="/admin/profile" title="My profile">@admin.DisplayName@(admin.IsOwner ? " · Owner" : "")</a>
-                <form method="post" action="/admin/sign-out" asp-antiforgery="true">
-                    <button type="submit" class="link">Sign out</button>
+            @if (hint != "")
+            {
+                <form class="admin-search" method="get" action="/admin/search" role="search">
+                    <partial name="_Icon" model='"search"' />
+                    <input type="search" name="q" aria-label="Search the admin" placeholder="@hint" maxlength="100" value="@(path == "/admin/search" ? Context.Request.Query["q"].ToString() : null)" />
                 </form>
+                <a class="admin-search-link" href="/admin/search" aria-label="Search the admin"><partial name="_Icon" model='"search"' /></a>
+            }
+            <div class="admin-me">
+                @if (create.Count > 0)
+                {
+                    <details class="pop create">
+                        <summary><partial name="_Icon" model='"plus"' />Create<partial name="_Icon" model='"down"' /></summary>
+                        <div class="drop-list">@foreach (var l in create) { <a href="@l.Href">@l.Label</a> }</div>
+                    </details>
+                }
+                <a class="site" href="/">View the site</a>
+                <details class="pop">
+                    <summary>@admin.DisplayName<partial name="_Icon" model='"down"' /></summary>
+                    <div class="drop-list">
+                        @if (admin.IsOwner) { <p>Owner</p> }
+                        <a href="/admin/profile">My profile</a>
+                        <a href="/admin/two-factor">Two-factor sign-in</a>
+                        <form method="post" action="/admin/sign-out" asp-antiforgery="true"><button type="submit">Sign out</button></form>
+                    </div>
+                </details>
             </div>
         }
     </header>
@@ -33,31 +65,42 @@
         @if (admin is not null)
         {
             <nav class="admin-nav" aria-label="Admin">
-                <a href="/admin" aria-current="@Current("/admin")">Overview</a>
-                @if (admin.Can(AdminSections.News)) { <a href="/admin/articles" aria-current="@(path.StartsWith("/admin/articles") ? "page" : null)">Articles</a> }
-                @if (admin.Can(AdminSections.Events)) { <a href="/admin/events" aria-current="@(path.StartsWith("/admin/events") ? "page" : null)">Events</a> }
-                @if (admin.IsOwner) { <a href="/admin/contests" aria-current="@(path.StartsWith("/admin/contests") ? "page" : null)">Contests</a> }
-                @if (admin.IsOwner) { <a href="/admin/qr-codes" aria-current="@(path.StartsWith("/admin/qr-codes") ? "page" : null)">QR codes</a> }
-                @if (admin.Can(AdminSections.Music)) { <a href="/admin/music" aria-current="@(path.StartsWith("/admin/music") ? "page" : null)">Music</a> }
-                @if (admin.Can(AdminSections.Artists)) { <a href="/admin/artists" aria-current="@(path.StartsWith("/admin/artists") ? "page" : null)">Artists</a> }
-                @if (admin.Can(AdminSections.Community)) { <a href="/admin/community" aria-current="@(path.StartsWith("/admin/community") ? "page" : null)">Community</a> }
-                @if (admin.Can(AdminSections.Business)) { <a href="/admin/business" aria-current="@Current("/admin/business")">Business</a> }
+                <a href="/admin" aria-current="@Current(path is "/admin" or "/admin/figures")"><partial name="_Icon" model='"home"' />Home</a>
+                <a href="/admin/todo" aria-current="@Current(path == "/admin/todo")"><partial name="_Icon" model='"todo"' /><span>To do</span>@if (waiting.Total > 0) { <b>@waiting.Total</b> }</a>
+                @foreach (var g in AdminNav.Groups(admin, waiting))
+                {
+                    <p>@g.Label</p>
+                    @foreach (var l in g.Links)
+                    {
+                        <a href="@l.Href" aria-current="@Current(l.IsOn(path))">@l.Label@if (l.Count > 0) { <b>@l.Count</b> }</a>
+                    }
+                }
                 @if (admin.IsOwner)
                 {
-                    <a href="/admin/admins" aria-current="@Current("/admin/admins")">Admins</a>
-                    <a href="/admin/moderators" aria-current="@Current("/admin/moderators")">Moderators</a>
-                    <a href="/admin/emails" aria-current="@Current("/admin/emails")">Emails to fans</a>
-                    <a href="/admin/translations" aria-current="@Current("/admin/translations")">Translations</a>
-                    <a href="/admin/log" aria-current="@Current("/admin/log")">Activity log</a>
+                    <hr />
+                    <a href="/admin/admins" aria-current="@Current(inSettings)"><partial name="_Icon" model='"gear"' />Settings</a>
                 }
-                <a href="/admin/profile" aria-current="@Current("/admin/profile")">My profile</a>
-                <a href="/">View the site</a>
             </nav>
         }
-        <main class="admin-main">
-            @if (page?.Flash is { } flash) { <p class="admin-flash" role="status">@flash</p> }
+        <main class="admin-main" id="main">
+            @if ((page?.Flash ?? TempData["admin.flash"] as string) is { } flash) { <p class="admin-flash" role="status">@flash</p> }
             @RenderBody()
         </main>
     </div>
+    @if (admin is not null)
+    {
+        <nav class="admin-bar" aria-label="Admin, on a phone">
+            <a href="/admin" aria-current="@Current(path == "/admin")"><partial name="_Icon" model='"home"' />Home</a>
+            <a href="/admin/todo" aria-current="@Current(path == "/admin/todo")"><partial name="_Icon" model='"todo"' />To do@(waiting.Total > 0 ? $" ({waiting.Total})" : "")</a>
+            @if (create.Count > 0)
+            {
+                <details class="pop up">
+                    <summary><partial name="_Icon" model='"plus"' />Create</summary>
+                    <div class="drop-list">@foreach (var l in create) { <a href="@l.Href">@l.Label</a> }</div>
+                </details>
+            }
+            <a href="/admin/menu" aria-current="@Current(path == "/admin/menu")"><partial name="_Icon" model='"menu"' />Menu</a>
+        </nav>
+    }
 </body>
 </html>

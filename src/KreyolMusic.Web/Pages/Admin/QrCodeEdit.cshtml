@@ -1,7 +1,7 @@
 @page "/admin/qr-codes/new"
 @model KreyolMusic.Web.Pages.Admin.QrCodeEditModel
 @using KreyolMusic.Core.Links
-<p class="crumbs"><a href="/admin/qr-codes">QR codes</a> /@if (Model.Item is not null) { <text> <a href="/admin/qr-codes/@Model.Code">@Model.Item.Target.Title</a> /</text> }</p>
+<p class="crumbs">@if (Model.Item is null) { <a href="/admin/qr-codes"><partial name="_Icon" model='"back"' />QR codes</a> } else { <a href="/admin/qr-codes/@Model.Code"><partial name="_Icon" model='"back"' />@Model.Item.Target.Title</a> }</p>
 <h1>@(Model.Item is null ? "New QR code" : "Change where it opens")</h1>
 @if (Model.Problem is not null) { <p class="admin-error" role="alert">@Model.Problem</p> }
 <h2>What should it open?</h2>

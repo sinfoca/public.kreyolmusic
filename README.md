@@ -55,12 +55,18 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Article | `/{lang}/news/{id}/{slug}` e.g. `/fr/news/1538/makaya-le-pouvoir-sacre-des-feuilles` |
 | Fan sign-in | `/{lang}/sign-in`, then `/{lang}/sign-in/verify` |
 | Fan join / account | `/{lang}/join`, `/{lang}/account` |
-| Events | `/{lang}/events`, culture: `/{siteId}/{lang}/events` |
+| Events | `/{lang}/events`, culture: `/{siteId}/{lang}/events`, narrowed: `?kind=show&when=week` |
 | Follow a culture (form post) | `/{siteId}/{lang}/follow` |
-| Emails a fan gets | `/{lang}/account/emails`; unsubscribe: `/{lang}/email/stop/{key}/{alerts or weekly}` |
+| Emails a fan gets | `/{lang}/account/emails`; unsubscribe: `/{lang}/email/stop/{key}/{alerts, weekly or replies}` |
 | Event | `/{lang}/events/{id}/{slug}` e.g. `/en/events/67/kilti-lakay-show` |
 | "I'm going" (form post) | `/{lang}/events/{id}/going` |
 | Community (fan threads) | `/{lang}/community`, by topic and culture: `?topic=food&culture=1`, thread: `/{lang}/community/{id}/{slug}` |
+| Fan page | `/{lang}/fans/{id}/{slug}`, its settings: `/{lang}/account/page` |
+| Notifications | `/{lang}/account/notifications` |
+| Report a post or a fan | `/{lang}/report/{comment, thread or fan}/{id}` |
+| Daily culture quiz | `/{lang}/quiz` |
+| Review or report a business (signed in) | `/{lang}/marketplace/{id}/review/new`, `/{lang}/marketplace/{id}/report/new` |
+| Ask for the badge, answer reviews (owners) | `/{lang}/account/stores/{id}/verify`, `/{lang}/account/stores/{id}/reviews` |
 | Moderation (admins only) | `/{lang}/moderation` |
 | Search | `/{lang}/search?q=…` e.g. `/en/search?q=kompa` |
 | Radio | `/{lang}/radio`, pop-out player: `/{lang}/radio/player` |
@@ -88,6 +94,11 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - The Music, label and artist search boxes list artists, songs and albums while someone types (`/{lang}/music/suggest?q=`,
   answered from the `SongCatalog` cache of ten minutes). When nothing is written as typed they, and the results pages, show the
   closest spellings. For newcomers, Music offers songs to try and Artists a few artists to hear: another mix every day, `?mix=1`, `2`… for more.
+- The site, article and event search boxes work the same way (`/{lang}/search/suggest?q=&in=news|events&site=`, answered from the `StoryCatalog`
+  cache of ten minutes per language, so a new article can take that long to be suggested). Accents don't matter, words may be spread over title,
+  culture, topic and summary, and the closest spellings show when nothing is written as typed. An empty article or event box offers topics
+  (those with the most articles), coming events and cultures; the search page shows them on the page itself.
+- Events narrow by `?kind=show|event|cultural|historical` and `?when=week|month|past`, or search with `?q=`; those lists are not indexed.
 - Radio plays the station's Shoutcast stream (`Radio:StreamUrl`). "Now playing" comes from the stream
   server's status page (`Radio:StatusUrl`), read by the app and cached for 15 seconds at
   `/api/radio/now-playing`. Pages are server-rendered, so leaving a page stops the sound; the pop-out
@@ -131,6 +142,7 @@ Set them as environment variables (double underscore = section separator):
 | `Resend__ApiKey` | Resend API key (send-only is enough) for the sign-in emails |
 | `Supabase__PublishableKey` | Supabase publishable (anon) key, for the admin portal's password check. Without it, admin sign-in says it is unavailable |
 | `Ai__DeepSeek__ApiKey` | DeepSeek API key, for automatic translation. Without it nothing is translated |
+| `Stripe__SecretKey`, `Stripe__WebhookSecret` | Stripe keys, for buying credit packs. Without them packs are not offered |
 | `DataProtection__KeysPath` | Folder where ASP.NET keeps its anti-forgery keys, so they survive restarts |
 
 Changing `Fans__SigningKey` signs every fan out of their current 15-minute token (they are silently
@@ -140,14 +152,38 @@ renewed from their refresh token). Changing `Fans__CodePepper` only invalidates 
 
 Admins sign in with the email and password of their account on the current kreyolmusic.com admin
 (Supabase Auth, checked through `Supabase__Url` and `Supabase__PublishableKey`). Any profile whose
-`public.tprofile.role` is `admin` may sign in; the Supabase session is signed out right away and this site
-keeps its own 8-hour cookie (`km_admin`, path `/admin`, HttpOnly, SameSite=Strict).
+`public.tprofile.role` is `admin` may sign in; the Supabase session is signed out right away. The password alone opens
+nothing: every admin also enters a code from an authenticator app, and one who has none sets it up before any admin page
+opens. Then this site keeps its own 8-hour cookie (`km_admin`, path `/admin`, HttpOnly, SameSite=Strict).
 
 What each admin may manage (music, artists, events, news, community, business) and who is an owner lives in
-`fans.admin_access` (`database/fans/012_admin.sql`). Owners manage every section, the Admins page and the
+`fans.admin_access` (`database/fans/012_admin.sql`). Owners manage every section, the Team page and the
 activity log. Five wrong passwords lock an email for 15 minutes. Every sign-in and action is written to
 `fans.admin_log`. The role and access are read again on every page, so removing someone applies at once.
-Music, artists, events and news still link to the current admin for now.
+
+How the pages are arranged (`Infrastructure/AdminNav.cs` holds the menu, and shows each admin only their sections):
+
+- **Home** (`/admin`): what waits for an answer, this week's figures and what is coming up. Every count is at `/admin/figures`.
+- **To do** (`/admin/todo`): fan posts, events, articles, music, artists, business listings and contest winners that wait for a
+  decision, in one list (`Infrastructure/AdminQueue.cs`, at most 50 of each kind). Answering one opens the next.
+- **Content, Fans and Business**: the menu shows how many items wait in each section.
+- **Settings** (owners): Team (`/admin/admins`), moderators, emails to fans, credits, translations and the activity log.
+- **Search** (`/admin/search`): articles, events, releases, artists and fans, within the admin's sections.
+- On a phone, Home, To do, Create and Menu (`/admin/menu`) are in a bar at the bottom.
+
+Accounts and two-factor (`database/fans/037_admin_security.sql`, run it before deploying the site version that uses it):
+
+- **Add an admin**: an owner sends an invitation from `/admin/admins` with the sections to give. The link works once, for 7 days.
+  Accepting it makes a Supabase account, or makes an existing one an admin with the password it has.
+- **Forgot password**: `/admin/forgot-password` emails a link that works once, for 30 minutes. It ends the admin's sessions and
+  never removes the second step. The page answers the same whether or not the email is an admin's.
+- **Lost phone**: ten recovery codes, shown once at set-up, each sign in once. `/admin/two-factor` moves to a new phone. An owner can
+  reset another admin's two-factor at `/admin/admins`. For the only owner without a phone or codes, run in Supabase's SQL editor:
+  `delete from fans.admin_security where user_id = (select id from auth.users where email = '…');`
+- Authenticator secrets are encrypted with the keys in `DataProtection__KeysPath`. If those keys are lost, codes from the
+  app stop working for everyone; recovery codes and the SQL above still do.
+- Invitations and resets write the bcrypt hash straight to `auth.users`, so the site needs no Supabase secret key.
+- Five wrong codes lock an admin's second step for 15 minutes. A code can't be used twice.
 
 ## Moderators
 
@@ -155,6 +191,20 @@ A moderator is a fan account whose `fans.member.role` is `moderator`. They appro
 businesses and playlists on the site, and can't open the admin. Owners search for a fan by name or email and add or
 remove moderators at `/admin/moderators`; it applies at once and is written to `fans.admin_log`.
 Run `database/fans/028_admin_moderators.sql` before deploying the site version that uses it.
+
+## Regulating fans
+
+Admins with the Community section open `/admin/fans`: every fan with their posts, warnings and history. Each action needs a
+reason, which the fan gets by email in their language, and is written to `fans.member_action` and `fans.admin_log`.
+
+- **Warn**: nothing is blocked.
+- **Pause** for 7 or 30 days: the fan can sign in, but not comment, start a thread, react or vote. It ends by itself.
+- **Suspend**: the fan can't sign in, and every session ends (pages already open can last up to 15 minutes, without posting).
+- **Undo** ends a pause or a suspension. Pausing or suspending can also take down everything the fan posted.
+- A moderator can't be warned, paused or suspended until an owner removes them at `/admin/moderators`.
+
+The rules for fans are at `/{lang}/community-guidelines` (labels `legal.guidelines.*`).
+Run `database/fans/039_fan_moderation.sql` before deploying the site version that uses it.
 
 ## Home page hero
 
@@ -167,7 +217,8 @@ a show of an earlier year then says "On this day" with its date. Without a hero 
 - A day with many articles shows different ones every hour, from different sections and cultures. Breaking articles go first.
 - An event that is on, but outside its hero dates, is left to "This week" below.
 - They alternate with a coming event (30 days ahead at most), an open contest and one of the albums "now featuring", another every day.
-- Days with little fill up to five slides with stories from different cultures (`StoryMix`, below).
+- Days with little fill up to five slides with a second album and articles that have no hero date (`database/public/010_hero_filler.sql`,
+  run it before deploying), others each day. An article dated for another day waits for its day.
 - Pictures are shown whole and nothing is written on them, because event posters carry their own text. 16:9 fits best.
 
 ## Home page below the hero
@@ -199,7 +250,8 @@ for two emails at `/{lang}/account/emails` (also offered after a follow and when
 - Each email has a one-click unsubscribe link that needs no sign-in (`/{lang}/email/stop/{key}/{list}`, RFC 8058). Those links must
   keep working for at least 60 days after an email is sent.
 - Links in emails, event reminders included, open `Email__SiteUrl`; without it, the app's own Azure address. Set it to
-  `https://kreyolmusic.com` once that domain shows this site.
+  `https://kreyolmusic.com` once that domain shows this site, and not before: from then on the Azure address and
+  `www.kreyolmusic.com` also send visitors there (`MainAddressMiddleware`).
 
 A Development run sends real email if `Resend__ApiKey` is set: unset it to have emails written to the log.
 Run 029 before deploying the site version that uses it.
@@ -209,6 +261,24 @@ Run 029 before deploying the site version that uses it.
 `/{lang}/account` shows what is new from who the member follows, their artists, cultures, events and playlists, and an open contest.
 Empty parts offer something to start with: artists and cultures to follow in one press, coming events, and what is new on the
 site. The menu beside it, on every account page, is the list in `AccountMenu`: add an entry there for a new page.
+
+## Fans with each other
+
+Notifications, fan pages, following, blocking, reports, and replies that go live at once (`Core/Social/FanConnections.cs`,
+`Pages/Fans`). Run `database/fans/041_fan_connections.sql` before deploying the site version that uses it.
+
+- **Bell.** Database triggers write a notification when a reply goes live, someone reacts, a fan is followed, or a followed fan
+  starts a thread. Reactions to one post share one line. Notifications are kept 90 days. Without JavaScript, and on phones, the bell
+  is a link to the page.
+- **Email about replies** (`replies` in `fans.email_pref`, off until the fan says yes): once a day at most, between 9 am and 9 pm
+  where the fan lives, only for replies still unread after 10 minutes. It counts towards the daily cap on `/admin/emails`.
+- **Fan page.** Open by default with the name, photo and live posts. Culture, favourite music, artists and playlists show only when the
+  fan ticks them. Email, city and events never show. The pages are `noindex`.
+- **Trusted fans.** After 3 approved posts, with nothing refused and no warning in 90 days, replies appear right away. New threads,
+  polls, and replies with a link, phone number or email address still wait. A refused or taken-down post or a warning takes trust away.
+  Admins can decide otherwise on the fan's page in `/admin/fans`.
+- **To check.** Live replies nobody has read yet and everything fans reported, on `/admin/community?status=check`, in To do, and on
+  `/{lang}/moderation?status=check`. Reported ones come first.
 
 ## Community topics
 
@@ -239,6 +309,16 @@ thread names, else from its culture. The article is about that artist, else it f
 (`fans.topic.news_subcategories`; empty means any article) and shares words with the title. The song and article are
 kept for 10 minutes. Run 026 before deploying the site version that uses it.
 
+## Recipes and "More like this"
+
+An article with a heading "Ingredients" over a list and a heading "Preparation" over a numbered list, in any of the seven
+languages, gets the `Recipe` JSON-LD instead of `NewsArticle` (`RecipeReader`). Servings and times are read from the line
+that starts with "Servings", "Yield" or "Yield and time", and left out when they aren't there or aren't clear.
+
+Under each article (`MoreLikeThis`): articles on the same subject from the same culture, one from its Music & Dance articles
+and a song. Under each event: the next events, articles from its culture and the radio. The articles are the ones that follow
+in the list, going round at the end, so older ones are linked too. The lists are kept for 10 minutes.
+
 ## Automatic translation
 
 `TranslationWorker` runs every 2 minutes and translates up to 15 texts that have no translation yet: published articles,
@@ -251,6 +331,21 @@ starts switched off. Before each request the most it can cost is set aside in `f
 not sent if that could pass the limit. Costs are counted at DeepSeek's peak rate (`Ai:DeepSeek:InputPrice` and the
 others): update those when the model or the prices change. On Azure, turn on "Always On" so the timer keeps running.
 Run `database/fans/027_translation.sql` before deploying the site version that uses it.
+
+## Daily culture quiz
+
+One question a day with four answers, the same for everyone, at `/{lang}/quiz` and in "Today" on the home page. The day changes
+at midnight in Montréal. Anyone can answer once: a member's answer is kept in `fans.quiz_answer` and counts for their score and
+days in a row; a visitor's stays in the `km_quiz` cookie for two days and becomes theirs if they sign in the same day.
+
+`QuizDrafter` runs with `TranslationWorker` and asks DeepSeek for questions, each from one published article, historical event or
+artist biography. The draft must quote the sentence that proves its answer, and is refused if that sentence isn't in the source.
+It keeps up to 10 drafts waiting, until 30 days are filled, tries at most 40 texts a day, and never uses a text twice. It shares
+the switch and the monthly limit at `/admin/translations`.
+
+Nothing shows until an admin with the community section approves it at `/admin/quiz`, for a chosen day or the first free one.
+Approved questions are then translated before anything else (kind `quiz`); each translation can be corrected on the question's page.
+Run `database/fans/036_quiz.sql` before deploying the site version that uses it, and again if `027_translation.sql` is ever rerun.
 
 ## Fan playlists
 
@@ -280,10 +375,11 @@ Share links and `og:url` on playlists, artists and events use the address the vi
 ## Contests
 
 Owners create contests at `/admin/contests`; fans enter for free at `/{lang}/contests`, once per account
-(`database/fans/033_contests.sql`, run it before deploying).
+(`database/fans/033_contests.sql`, then `040_contest_extra_rules.sql`: run them before deploying).
 
 - **Rules** are written from the form, in English and French, and kept as they were when the contest was published. Have a
   lawyer read them before the first contest. Only Canada and the United States can be chosen (`ContestForm.AllowedCountries`).
+  The owner can add **extra rules** of their own, in both languages; the site shows them but doesn't check them.
 - **Prizes** can come from a business partner, with its name, logo and link. When the partner ships the prize, the rules and the
   winner's page say that it gets the winner's address.
 - **Draw**: at most 10 minutes after the closing (Montréal time) the site draws the winners at random, once, and notes it in the
@@ -310,8 +406,44 @@ of the site (`database/fans/035_short_links.sql`, run it before deploying).
 A business picks one or more ways to buy (`fans.store.ways`: in person, online shop, mobile app, booking, chat,
 delivery, video call, quote) and one of them for its main button, so an app or an online shop needs no address.
 `?way=` filters the directory. A country also finds the online shops, apps and video-call services that serve it.
-Listing is free for now: an approved business stays listed (`database/fans/021_ways_to_buy.sql`). The older free
-period and monthly price are still stored but not used or shown.
+An approved business stays listed. The older free period and monthly price are still stored but not used or shown.
+Until credits are switched on, everything in a listing is free.
+
+### Badge, reviews and reports
+
+- **Badge.** An owner asks for it for free. An admin with the Business section calls the phone number, confirms the place and
+  sees the business papers (`/admin/business/badges`); all three are needed. It lasts 12 months. A new name, phone, WhatsApp
+  number or address hides it until an admin checks the change. Owners are promised an answer within 5 working days
+  (`VerifyModel.AnswerDays`).
+- **Reviews.** A signed-in member gives 1 to 5 stars and a note, once per business. An admin reads each one before it appears
+  (`/admin/business/reviews`) and refuses it only when it breaks a rule. The average shows from 3 reviews. Owners reply, and can
+  ask once for a review to be checked.
+- **Reports.** Only the team sees them (`/admin/business/reports`). An admin asks the owner, puts an orange notice on the
+  listing, suspends it, or closes the reports. A business under a notice is not promoted on other pages.
+- Documents and receipts are kept in the database (`fans.store_private_file`), open only to admins with the Business section,
+  and are deleted once the team decides.
+
+Run `database/fans/038_business_trust.sql` before deploying the site version that uses it, and again if
+`010_member_profile.sql` is ever rerun (both define the member's data download).
+
+## Credits (/{lang}/account/credits, /admin/credits)
+
+Fans use credits to add more to a listing or to promote a business or an event. Prices, packs (US dollars) and the
+welcome credits are stored in the database and changed at `/admin/credits`, owners only.
+
+- **Off by default.** Run `database/fans/030_credits.sql` before deploying; nothing changes for anyone until an owner
+  switches credits on. Switching on gives businesses already listed 30 free days and every active fan the welcome credits.
+- One way to buy is free. Extra ways, photos and video are paid by the month, up to the price of a full listing, and
+  only once the business is approved. Without enough credits, a listing stays online with its main way to buy; nothing
+  is deleted, and the rest comes back when there are credits again.
+- Promotions (first in category, top of the events page, weekly email, homepage) have a limited number of places. The
+  weekly email mention is offered only while that email is switched on at `/admin/emails`.
+- Every movement is a row in `fans.credit_entry`. A background job renews listings every 15 minutes and emails a
+  reminder a week before credits run short. `Credits__Enabled=false` stops the job; it is off in Development.
+- Packs are paid on Stripe Checkout, so no card number reaches this site. Set `Stripe__SecretKey` and
+  `Stripe__WebhookSecret`; without them packs are not offered. In Stripe, send `checkout.session.completed` and
+  `checkout.session.async_payment_succeeded` to `/api/stripe/webhook`. A pack is credited once, however often Stripe calls.
+- A refund made in Stripe does not take the credits back: do that by hand at `/admin/credits`.
 
 ## Fan sign-in, how it works
 
@@ -327,7 +459,7 @@ No Supabase Auth is used. Everything lives in the `fans` schema (`database/fans/
 4. "Sign out everywhere" revokes every refresh token of the fan.
 
 `database/fans/maintenance.sql` schedules a daily job in the database (pg_cron, 07:10 UTC) that deletes sign-in codes after 7 days,
-expired sessions after 7 days, signed-out ones after 30 days and security log entries after 12 months. Run it once, as the database owner.
+expired sessions after 7 days, signed-out ones after 30 days and security log entries after 12 months and notifications after 90 days. Run it once, as the database owner.
 
 ## Events
 
@@ -356,10 +488,11 @@ Event links (`event_action_url`, social URLs) are shown only if they are http(s)
 Tables: `fans.comment`, `fans.reaction`, `fans.thread` (`database/fans/002_social.sql`).
 
 - Signed-in fans can comment on articles, events and shared playlists (`031_playlist_comments.sql`, run it before deploying) and react with 👍 ❤️ 🔥 👏 😂.
-- **Every comment, thread and reply is stored as `inactive`.** The public sees only `active` ones.
+- **Every comment, thread and reply is stored as `inactive`**, except plain replies of trusted fans (see Fans with each other). The public sees only `active` ones.
   The author sees their own inactive posts, marked "waiting for approval".
-- Admins and moderators open `/{lang}/moderation`, which lists inactive (or active) items with an
-  Activate / Deactivate button. They can switch an item either way at any time. Each change is logged
+- Admins and moderators open `/{lang}/moderation`, which lists waiting, active and refused items with
+  Activate, Refuse and Deactivate buttons. A refused post stays `inactive` with `refused_at` set: it leaves the waiting
+  list, and its author reads "Not approved". They can switch an item either way at any time. Each change is logged
   in `fans.audit_log`.
 - Reactions have no text, so they count immediately and need no approval.
 - Comments are plain text (no HTML). A fan can post 10 comments or threads per 10 minutes.
@@ -433,7 +566,7 @@ with an empty `search_path`, so the web role needs no rights on the tables thems
 3. Apply `database/public/001_public_functions.sql`, `database/public/002_search_functions.sql`,
    `database/public/003_radio_functions.sql`, `database/public/004_about_functions.sql`,
    `database/public/005_show_functions.sql`, `database/public/006_contributor_functions.sql`, `database/public/007_culture_functions.sql`,
-   `database/public/008_music_search_functions.sql`, `database/public/009_hero_functions.sql` and
+   `database/public/008_music_search_functions.sql`, `database/public/009_hero_functions.sql`, `database/public/010_hero_filler.sql` and
    `database/fans/003_functions.sql`. Each ends by
    revoking the functions from `public`, `anon` and `authenticated` (so they are not reachable through
    the Supabase REST API) and granting `execute` to `kreyol_web`. Safe to run again after any change.

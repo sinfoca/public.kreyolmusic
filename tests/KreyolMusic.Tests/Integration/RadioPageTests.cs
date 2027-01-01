@@ -35,6 +35,7 @@ public sealed class RadioPageTests : IAsyncLifetime
         Assert.Contains("<audio controls preload=\"none\" src=\"https://usa20.fastcast4u.com:2080/;\">", html);
         Assert.Contains("\"@type\":\"RadioStation\"", html);
         Assert.Contains("/js/radio.js", html);
+        Assert.Contains("data-label-connecting=\"Connecting", html);
         Assert.Contains("href=\"/en/radio/player\"", html);
         Assert.Contains("https://apps.apple.com/ca/app/kreyol-music/id6754980291", html);
     }

@@ -848,6 +848,10 @@
     <value>Koute an dirèk</value>
     <comment>Listen live</comment>
   </data>
+  <data name="radio.connecting" xml:space="preserve">
+    <value>N ap konekte…</value>
+    <comment>Connecting…</comment>
+  </data>
   <data name="radio.pause" xml:space="preserve">
     <value>Pran poz</value>
     <comment>Pause</comment>
@@ -2580,6 +2584,9 @@
   <data name="next.title" xml:space="preserve">
     <value>Yon lòt bagay pou li</value>
   </data>
+  <data name="next.more" xml:space="preserve">
+    <value>Lòt bagay pou dekouvri</value>
+  </data>
   <data name="next.song" xml:space="preserve">
     <value>Koute yon chante</value>
   </data>
@@ -2686,7 +2693,7 @@
     <value>Sispann imèl semèn Kreyol Music lan?</value>
   </data>
   <data name="emails.stopAll" xml:space="preserve">
-    <value>Sispann tou de imèl yo</value>
+    <value>Sispann tout imèl sa yo</value>
   </data>
   <data name="emails.stopped" xml:space="preserve">
     <value>Se fè. Ou p ap resevwa imèl sa a ankò.</value>
@@ -3161,5 +3168,1532 @@
   </data>
   <data name="bridge.links.site" xml:space="preserve">
     <value>Vizite tout sit la</value>
+  </data>
+  <data name="quiz.title" xml:space="preserve">
+    <value>Kesyon kilti jounen an</value>
+  </data>
+  <data name="quiz.lead" xml:space="preserve">
+    <value>Yon kesyon chak jou sou mizik ak kilti kreyòl. Tounen demen pou pwochen an.</value>
+  </data>
+  <data name="quiz.none" xml:space="preserve">
+    <value>Pa gen kesyon jodi a. Tounen demen.</value>
+  </data>
+  <data name="quiz.right" xml:space="preserve">
+    <value>Bravo, se bon repons lan!</value>
+  </data>
+  <data name="quiz.wrong" xml:space="preserve">
+    <value>Pa fwa sa a.</value>
+  </data>
+  <data name="quiz.rightAnswer" xml:space="preserve">
+    <value>Bon repons</value>
+  </data>
+  <data name="quiz.yourAnswer" xml:space="preserve">
+    <value>Repons ou</value>
+  </data>
+  <data name="quiz.more" xml:space="preserve">
+    <value>Li plis: {0}</value>
+  </data>
+  <data name="quiz.percent" xml:space="preserve">
+    <value>{0}% manm yo jwenn bon repons lan.</value>
+  </data>
+  <data name="quiz.streakOne" xml:space="preserve">
+    <value>1 jou youn dèyè lòt</value>
+  </data>
+  <data name="quiz.streak" xml:space="preserve">
+    <value>{0} jou youn dèyè lòt</value>
+  </data>
+  <data name="quiz.score" xml:space="preserve">
+    <value>{0} bon repons sou {1}</value>
+  </data>
+  <data name="quiz.join" xml:space="preserve">
+    <value>Enskri gratis pou kenbe nòt ou ak jou ou reponn youn dèyè lòt.</value>
+  </data>
+  <data name="quiz.tomorrow" xml:space="preserve">
+    <value>Pwochen kesyon an ap parèt a minwi, lè Monreyal.</value>
+  </data>
+  <data name="quiz.past" xml:space="preserve">
+    <value>Kesyon semèn pase a</value>
+  </data>
+  <data name="quiz.play" xml:space="preserve">
+    <value>Reponn</value>
+  </data>
+  <data name="quiz.done" xml:space="preserve">
+    <value>Ou reponn jodi a. Gade repons lan</value>
+  </data>
+  <data name="credits.title" xml:space="preserve">
+    <value>Kredi</value>
+  </data>
+  <data name="credits.balance" xml:space="preserve">
+    <value>kredi pou tout biznis ou yo</value>
+  </data>
+  <data name="credits.lead" xml:space="preserve">
+    <value>Sèvi ak yo pou ajoute plis bagay sou paj biznis ou yo epi fè piblisite pou biznis ak evènman ou yo.</value>
+  </data>
+  <data name="credits.buy" xml:space="preserve">
+    <value>Achte kredi</value>
+  </data>
+  <data name="credits.listings" xml:space="preserve">
+    <value>Biznis ou yo nan lis la</value>
+  </data>
+  <data name="credits.rule" xml:space="preserve">
+    <value>Yon fason pou achte gratis. Chak lòt fason se {0} kredi pa mwa, epi foto ak videyo se {1}. Ou pa janm peye plis pase {2} pa mwa pou yon biznis.</value>
+  </data>
+  <data name="credits.onceApproved" xml:space="preserve">
+    <value>Ap tann apwobasyon. Kredi yo sèvi sèlman lè biznis la apwouve.</value>
+  </data>
+  <data name="credits.waiting" xml:space="preserve">
+    <value>Gen yon pati ki poko parèt: ou bezwen plis kredi. L ap parèt poukont li lè ou gen ase.</value>
+  </data>
+  <data name="credits.paidUntil" xml:space="preserve">
+    <value>Peye jiska {0}, apre sa li gratis</value>
+  </data>
+  <data name="credits.renews" xml:space="preserve">
+    <value>Ap renouvle {0}</value>
+  </data>
+  <data name="credits.freeListing" xml:space="preserve">
+    <value>Sou sit la, gratis</value>
+  </data>
+  <data name="credits.free" xml:space="preserve">
+    <value>Gratis</value>
+  </data>
+  <data name="credits.perMonth" xml:space="preserve">
+    <value>{0} kredi pa mwa</value>
+  </data>
+  <data name="credits.runOut" xml:space="preserve">
+    <value>Si ou pa gen kredi ankò, biznis ou yo ap rete sou sit la ak yon sèl fason pou achte. Anyen p ap efase, epi rès la ap tounen lè ou gen kredi ankò.</value>
+  </data>
+  <data name="credits.promote" xml:space="preserve">
+    <value>Fè piblisite</value>
+  </data>
+  <data name="credits.service.featured" xml:space="preserve">
+    <value>Premye nan kategori li</value>
+  </data>
+  <data name="credits.service.event" xml:space="preserve">
+    <value>Anlè paj evènman yo</value>
+  </data>
+  <data name="credits.service.newsletter" xml:space="preserve">
+    <value>Mansyon nan imèl chak semèn nan</value>
+  </data>
+  <data name="credits.service.home" xml:space="preserve">
+    <value>Bànyè sou paj akèy la</value>
+  </data>
+  <data name="credits.about.featured" xml:space="preserve">
+    <value>Biznis ou ap parèt anvan lòt yo nan kategori li pandan {0} jou.</value>
+  </data>
+  <data name="credits.about.event" xml:space="preserve">
+    <value>Evènman ou ap parèt anlè lòt yo pandan {0} jou.</value>
+  </data>
+  <data name="credits.about.newsletter" xml:space="preserve">
+    <value>Yon mansyon nan pwochen imèl chak semèn pou fanatik yo.</value>
+  </data>
+  <data name="credits.about.home" xml:space="preserve">
+    <value>Biznis ou ap parèt anlè paj akèy la pandan {0} jou.</value>
+  </data>
+  <data name="credits.amount" xml:space="preserve">
+    <value>{0} kredi</value>
+  </data>
+  <data name="credits.needEvent" xml:space="preserve">
+    <value>Fòk ou gen yon evènman k ap vini sou sit la anvan.</value>
+  </data>
+  <data name="credits.needListing" xml:space="preserve">
+    <value>Fòk ou gen yon biznis ki apwouve anvan.</value>
+  </data>
+  <data name="credits.whichEvent" xml:space="preserve">
+    <value>Ki evènman?</value>
+  </data>
+  <data name="credits.whichListing" xml:space="preserve">
+    <value>Ki biznis?</value>
+  </data>
+  <data name="credits.use" xml:space="preserve">
+    <value>Sèvi ak {0} kredi</value>
+  </data>
+  <data name="credits.notEnough" xml:space="preserve">
+    <value>Ou pa gen ase kredi pou sa.</value>
+  </data>
+  <data name="credits.running" xml:space="preserve">
+    <value>K ap fèt kounye a ak sa k ap vini</value>
+  </data>
+  <data name="credits.packFor" xml:space="preserve">
+    <value>pou {0}</value>
+  </data>
+  <data name="credits.bonus" xml:space="preserve">
+    <value>{0} kredi anplis</value>
+  </data>
+  <data name="credits.packNote" xml:space="preserve">
+    <value>Ou peye ak kat sou yon paj ki an sekirite. Kredi ou achte pa janm ekspire. Yo sèvi sèlman pou sèvis Kreyol Music epi ou pa ka chanje yo pou lajan.</value>
+  </data>
+  <data name="credits.history" xml:space="preserve">
+    <value>Istwa kredi yo</value>
+  </data>
+  <data name="credits.noHistory" xml:space="preserve">
+    <value>Poko gen anyen.</value>
+  </data>
+  <data name="credits.date" xml:space="preserve">
+    <value>Dat</value>
+  </data>
+  <data name="credits.what" xml:space="preserve">
+    <value>Pou kisa</value>
+  </data>
+  <data name="credits.left" xml:space="preserve">
+    <value>Rès</value>
+  </data>
+  <data name="credits.kind.welcome" xml:space="preserve">
+    <value>Kredi byenvini</value>
+  </data>
+  <data name="credits.kind.purchase" xml:space="preserve">
+    <value>Kredi ou achte</value>
+  </data>
+  <data name="credits.kind.listing" xml:space="preserve">
+    <value>Biznis nan lis la</value>
+  </data>
+  <data name="credits.kind.admin" xml:space="preserve">
+    <value>Nan men Kreyol Music</value>
+  </data>
+  <data name="credits.offer" xml:space="preserve">
+    <value>Gratis ak yon fason pou achte. Sèvi ak kredi pou ajoute plis.</value>
+  </data>
+  <data name="credits.thisListing" xml:space="preserve">
+    <value>Biznis sa a:</value>
+  </data>
+  <data name="credits.formNote" xml:space="preserve">
+    <value>Ou gen {0} kredi. Yo sèvi sèlman lè biznis ou apwouve, epi chak mwa apre sa.</value>
+  </data>
+  <data name="credits.sponsored" xml:space="preserve">
+    <value>Esponsorize</value>
+  </data>
+  <data name="credits.topEvents" xml:space="preserve">
+    <value>Evènman an vedèt</value>
+  </data>
+  <data name="credits.deleteLoses" xml:space="preserve">
+    <value>W ap pèdi {0} kredi ou yo, epi yo pa ka remèt ou yo.</value>
+  </data>
+  <data name="credits.bought" xml:space="preserve">
+    <value>Mèsi! Kredi ou yo rive.</value>
+  </data>
+  <data name="credits.paymentWaits" xml:space="preserve">
+    <value>Peman ou poko konfime. Kredi ou yo ap parèt isit la kou li konfime.</value>
+  </data>
+  <data name="credits.paymentDown" xml:space="preserve">
+    <value>Paj peman an pa ka louvri kounye a. Nou pa pran okenn lajan. Tanpri eseye ankò nan kèk minit.</value>
+  </data>
+  <data name="credits.promoted" xml:space="preserve">
+    <value>Sa fèt! Soti {0} rive {1}.</value>
+  </data>
+  <data name="credits.promotedNews" xml:space="preserve">
+    <value>Sa fèt! L ap nan imèl semèn {0} la.</value>
+  </data>
+  <data name="credits.full" xml:space="preserve">
+    <value>Tout plas yo pran kounye a. Nou pa sèvi ak okenn kredi. Tanpri eseye ankò nan kèk jou.</value>
+  </data>
+  <data name="credits.noNewsletter" xml:space="preserve">
+    <value>Nou pa voye imèl chak semèn nan kounye a. Nou pa sèvi ak okenn kredi.</value>
+  </data>
+  <data name="credits.notReady" xml:space="preserve">
+    <value>Fòk li sou sit la anvan, epi yon evènman pa dwe fini deja. Nou pa sèvi ak okenn kredi.</value>
+  </data>
+  <data name="credits.pickOne" xml:space="preserve">
+    <value>Tanpri chwazi youn nan biznis oswa evènman ou yo.</value>
+  </data>
+  <data name="credits.mailSubject" xml:space="preserve">
+    <value>Kredi Kreyol Music ou yo prèske fini</value>
+  </data>
+  <data name="credits.mailText" xml:space="preserve">
+    <value>Biznis ou yo ap renouvle apati {0}. Yo bezwen {1} kredi, epi ou gen {2}.</value>
+  </data>
+  <data name="credits.mailOpen" xml:space="preserve">
+    <value>Gade kredi mwen yo</value>
+  </data>
+  <data name="search.start" xml:space="preserve">
+    <value>Ou pa konnen ki sa pou w chèche? Kòmanse isit la</value>
+  </data>
+  <data name="search.topics" xml:space="preserve">
+    <value>Sijè popilè</value>
+  </data>
+  <data name="search.coming" xml:space="preserve">
+    <value>Evènman k ap vini</value>
+  </data>
+  <data name="search.nothing" xml:space="preserve">
+    <value>Nou pa jwenn anyen pou “{0}”. Eseye yon lòt mo oswa yon lòt òtograf.</value>
+  </data>
+  <data name="news.searchEverywhere" xml:space="preserve">
+    <value>Chèche “{0}” nan tout atik yo</value>
+  </data>
+  <data name="events.search" xml:space="preserve">
+    <value>Chèche evènman</value>
+  </data>
+  <data name="events.all" xml:space="preserve">
+    <value>Gade tout evènman yo</value>
+  </data>
+  <data name="events.when" xml:space="preserve">
+    <value>Dat</value>
+  </data>
+  <data name="events.anytime" xml:space="preserve">
+    <value>Nenpòt dat</value>
+  </data>
+  <data name="events.when.week" xml:space="preserve">
+    <value>7 pwochen jou</value>
+  </data>
+  <data name="events.when.month" xml:space="preserve">
+    <value>30 pwochen jou</value>
+  </data>
+  <data name="events.when.past" xml:space="preserve">
+    <value>Evènman ki pase</value>
+  </data>
+  <data name="events.kinds" xml:space="preserve">
+    <value>Kalite</value>
+  </data>
+  <data name="events.allKinds" xml:space="preserve">
+    <value>Tout kalite</value>
+  </data>
+  <data name="events.noneHere" xml:space="preserve">
+    <value>Pa gen evènman ki koresponn. Eseye yon lòt dat oswa yon lòt kalite.</value>
+  </data>
+  <data name="trust.verified" xml:space="preserve">
+    <value>Verifye</value>
+    <comment>Verified</comment>
+  </data>
+  <data name="trust.notVerified" xml:space="preserve">
+    <value>Poko verifye</value>
+    <comment>Not verified yet</comment>
+  </data>
+  <data name="trust.notVerifiedText" xml:space="preserve">
+    <value>Kreyol Music poko tcheke biznis sa a.</value>
+    <comment>Kreyol Music hasn’t checked this business.</comment>
+  </data>
+  <data name="trust.rechecking" xml:space="preserve">
+    <value>Biznis sa a te verifye, epi li chanje enfòmasyon li. N ap tcheke nouvo yo.</value>
+    <comment>This business was verified, then changed its details. We are checking the new ones.</comment>
+  </data>
+  <data name="trust.verifiedBy" xml:space="preserve">
+    <value>Kreyol Music verifye l</value>
+    <comment>Verified by Kreyol Music</comment>
+  </data>
+  <data name="trust.checkedOn" xml:space="preserve">
+    <value>Tcheke {0}</value>
+    <comment>Checked on {0}</comment>
+  </data>
+  <data name="trust.check.phone" xml:space="preserve">
+    <value>Nou rele nimewo telefòn nan</value>
+    <comment>We called the phone number</comment>
+  </data>
+  <data name="trust.check.address" xml:space="preserve">
+    <value>Nou konfime adrès la</value>
+    <comment>We confirmed the address</comment>
+  </data>
+  <data name="trust.check.city" xml:space="preserve">
+    <value>Nou konfime vil la</value>
+    <comment>We confirmed the city</comment>
+  </data>
+  <data name="trust.check.registration" xml:space="preserve">
+    <value>Nou wè papye anrejistreman biznis la</value>
+    <comment>We saw the business registration</comment>
+  </data>
+  <data name="trust.check.id" xml:space="preserve">
+    <value>Nou wè pyès idantite pwopriyetè a</value>
+    <comment>We saw the owner’s ID</comment>
+  </data>
+  <data name="trust.check.video" xml:space="preserve">
+    <value>Nou rankontre pwopriyetè a nan yon apèl videyo</value>
+    <comment>We met the owner on a video call</comment>
+  </data>
+  <data name="trust.meaning" xml:space="preserve">
+    <value>« Verifye » vle di biznis la egziste vre epi ou ka jwenn li. Sa pa garanti kalite travay li.</value>
+    <comment>Verified means the business is real and can be reached. It doesn’t guarantee the quality of its work.</comment>
+  </data>
+  <data name="trust.since" xml:space="preserve">
+    <value>Sou Kreyol Music depi {0}</value>
+    <comment>On Kreyol Music since {0}</comment>
+  </data>
+  <data name="trust.none" xml:space="preserve">
+    <value>Poko gen avi</value>
+    <comment>No reviews yet</comment>
+  </data>
+  <data name="trust.new" xml:space="preserve">
+    <value>Nouvo: {0}</value>
+    <comment>New: {0}</comment>
+  </data>
+  <data name="trust.review1" xml:space="preserve">
+    <value>1 avi</value>
+    <comment>1 review</comment>
+  </data>
+  <data name="trust.reviews" xml:space="preserve">
+    <value>{0} avi</value>
+    <comment>{0} reviews</comment>
+  </data>
+  <data name="trust.outOf" xml:space="preserve">
+    <value>{0} zetwal sou 5</value>
+    <comment>{0} out of 5 stars</comment>
+  </data>
+  <data name="trust.star1" xml:space="preserve">
+    <value>1 zetwal</value>
+    <comment>1 star</comment>
+  </data>
+  <data name="trust.stars" xml:space="preserve">
+    <value>{0} zetwal</value>
+    <comment>{0} stars</comment>
+  </data>
+  <data name="trust.before" xml:space="preserve">
+    <value>Anvan ou peye yon moun ou pa konnen</value>
+    <comment>Before you pay anyone new</comment>
+  </data>
+  <data name="trust.before1" xml:space="preserve">
+    <value>Rele epi pale ak yon moun vre</value>
+    <comment>Call and talk to a real person</comment>
+  </data>
+  <data name="trust.before2" xml:space="preserve">
+    <value>Mande pri a ak dat la alekri</value>
+    <comment>Get the price and date in writing</comment>
+  </data>
+  <data name="trust.before3" xml:space="preserve">
+    <value>Pa peye tout lajan an davans</value>
+    <comment>Don’t pay the full amount up front</comment>
+  </data>
+  <data name="trust.report" xml:space="preserve">
+    <value>Siyale yon pwoblèm</value>
+    <comment>Report a problem</comment>
+  </data>
+  <data name="trust.reportReview" xml:space="preserve">
+    <value>Siyale avi sa a</value>
+    <comment>Report this review</comment>
+  </data>
+  <data name="trust.reviewsTitle" xml:space="preserve">
+    <value>Avi</value>
+    <comment>Reviews</comment>
+  </data>
+  <data name="trust.write" xml:space="preserve">
+    <value>Ekri yon avi</value>
+    <comment>Write a review</comment>
+  </data>
+  <data name="trust.edit" xml:space="preserve">
+    <value>Chanje avi mwen</value>
+    <comment>Change my review</comment>
+  </data>
+  <data name="trust.about" xml:space="preserve">
+    <value>Avi yo soti nan manm ki konekte. Kreyol Music pa resevwa peman, kidonk nou pa ka konfime chak acha. Lè yon manm montre nou yon resi, nou make sa sou avi a.</value>
+    <comment>Reviews come from signed-in members. Kreyol Music doesn’t take payments, so we can’t confirm every purchase. When a member shows us a receipt, we mark the review.</comment>
+  </data>
+  <data name="trust.boughtWhat" xml:space="preserve">
+    <value>Achte: {0}</value>
+    <comment>Bought: {0}</comment>
+  </data>
+  <data name="trust.receiptChecked" xml:space="preserve">
+    <value>Resi tcheke</value>
+    <comment>Receipt checked</comment>
+  </data>
+  <data name="trust.replyFrom" xml:space="preserve">
+    <value>Repons {0}</value>
+    <comment>Reply from {0}</comment>
+  </data>
+  <data name="trust.seeAll" xml:space="preserve">
+    <value>Wè tout {0} avi yo</value>
+    <comment>See all {0} reviews</comment>
+  </data>
+  <data name="trust.noticeTitle" xml:space="preserve">
+    <value>N ap gade yon pwoblèm</value>
+    <comment>We are looking into a problem</comment>
+  </data>
+  <data name="trust.noticeText" xml:space="preserve">
+    <value>Gen manm ki di nou gen yon pwoblèm ak biznis sa a. Toutotan nou poko fin tcheke, nou konseye w pa voye lajan ba li.</value>
+    <comment>Members told us about a problem with this business. Until we finish checking, we suggest you don’t send it money.</comment>
+  </data>
+  <data name="trust.noticeBy" xml:space="preserve">
+    <value>Kreyol Music pibliye sa {0}</value>
+    <comment>Posted by Kreyol Music on {0}</comment>
+  </data>
+  <data name="trust.noticeOwner" xml:space="preserve">
+    <value>Vizitè yo wè yon avètisman sou paj sa a pandan n ap gade yon pwoblèm. Ekri nou pou ban nou vèsyon pa w.</value>
+    <comment>Visitors see a notice on this listing while we look into a problem. Write to us with your side of the story.</comment>
+  </data>
+  <data name="trust.only" xml:space="preserve">
+    <value>Sèlman biznis ki verifye</value>
+    <comment>Verified businesses only</comment>
+  </data>
+  <data name="trust.sort" xml:space="preserve">
+    <value>Klase pa</value>
+    <comment>Sort by</comment>
+  </data>
+  <data name="trust.sortNew" xml:space="preserve">
+    <value>Pi nouvo</value>
+    <comment>Newest</comment>
+  </data>
+  <data name="trust.sortBest" xml:space="preserve">
+    <value>Pi bon nòt</value>
+    <comment>Best rated</comment>
+  </data>
+  <data name="trust.grade" xml:space="preserve">
+    <value>Nòt ou</value>
+    <comment>Your grade</comment>
+  </data>
+  <data name="trust.word1" xml:space="preserve">
+    <value>Trè move</value>
+    <comment>Very bad</comment>
+  </data>
+  <data name="trust.word2" xml:space="preserve">
+    <value>Pa bon</value>
+    <comment>Not good</comment>
+  </data>
+  <data name="trust.word3" xml:space="preserve">
+    <value>Li te pasab</value>
+    <comment>It was okay</comment>
+  </data>
+  <data name="trust.word4" xml:space="preserve">
+    <value>Bon</value>
+    <comment>Good</comment>
+  </data>
+  <data name="trust.word5" xml:space="preserve">
+    <value>Ekselan</value>
+    <comment>Excellent</comment>
+  </data>
+  <data name="trust.bought" xml:space="preserve">
+    <value>Kisa ou te achte?</value>
+    <comment>What did you buy?</comment>
+  </data>
+  <data name="trust.when" xml:space="preserve">
+    <value>Kilè?</value>
+    <comment>When?</comment>
+  </data>
+  <data name="trust.note" xml:space="preserve">
+    <value>Kòmantè w</value>
+    <comment>Your note</comment>
+  </data>
+  <data name="trust.noteHint" xml:space="preserve">
+    <value>Di sa ki te byen ak sa ki pa t byen. Pa mete nimewo telefòn ni detay prive.</value>
+    <comment>Say what went well and what didn’t. No phone numbers or private details.</comment>
+  </data>
+  <data name="trust.receipt" xml:space="preserve">
+    <value>Ajoute yon resi (si w vle)</value>
+    <comment>Add a receipt (optional)</comment>
+  </data>
+  <data name="trust.receiptHint" xml:space="preserve">
+    <value>Yon foto oswa yon kapti ekran, 8 MB oswa mwens. Se ekip nou an sèl ki wè l, epi nou efase l apre nou tcheke l. Avi w ap montre « Resi tcheke ».</value>
+    <comment>A photo or screenshot, 8 MB or less. Only our team sees it, and we delete it after checking. Your review will show “Receipt checked”.</comment>
+  </data>
+  <data name="trust.honest" xml:space="preserve">
+    <value>Mwen te achte nan biznis sa a tout bon. Se pa pou mwen l ye, mwen pa travay ladan l, ni mwen pa konkiran l.</value>
+    <comment>I really bought from this business. I don’t own it, work for it or compete with it.</comment>
+  </data>
+  <data name="trust.send" xml:space="preserve">
+    <value>Voye avi mwen</value>
+    <comment>Send my review</comment>
+  </data>
+  <data name="trust.readAll" xml:space="preserve">
+    <value>Nou li chak avi anvan li parèt. Nou pa janm refize youn paske li negatif.</value>
+    <comment>We read every review before it appears. We never refuse one for being negative.</comment>
+  </data>
+  <data name="trust.deleteMine" xml:space="preserve">
+    <value>Efase avi mwen</value>
+    <comment>Delete my review</comment>
+  </data>
+  <data name="trust.thanks" xml:space="preserve">
+    <value>Mèsi!</value>
+    <comment>Thank you!</comment>
+  </data>
+  <data name="trust.thanksText" xml:space="preserve">
+    <value>N ap li avi w anvan li parèt sou paj la. Biznis la ka reponn li.</value>
+    <comment>We’ll read your review before it appears on the page. The business can reply to it.</comment>
+  </data>
+  <data name="trust.receiptSent" xml:space="preserve">
+    <value>Avi w rete sou paj la, epi ekip nou an pral gade resi w.</value>
+    <comment>Your review stays on the page, and our team will look at your receipt.</comment>
+  </data>
+  <data name="trust.backTo" xml:space="preserve">
+    <value>Tounen sou {0}</value>
+    <comment>Back to {0}</comment>
+  </data>
+  <data name="trust.ownStore" xml:space="preserve">
+    <value>Ou pa ka bay avi sou pwòp biznis pa w.</value>
+    <comment>You can’t review your own business.</comment>
+  </data>
+  <data name="trust.mine.waiting" xml:space="preserve">
+    <value>Ekip nou an ap li avi w. Ou ka toujou chanje l.</value>
+    <comment>Our team is reading your review. You can still change it.</comment>
+  </data>
+  <data name="trust.mine.shown" xml:space="preserve">
+    <value>Avi w sou paj la. Si w chanje l, n ap li l ankò anvan li parèt.</value>
+    <comment>Your review is on the page. If you change it, we read it again before it appears.</comment>
+  </data>
+  <data name="trust.mine.refused" xml:space="preserve">
+    <value>Nou pa pibliye avi w paske li pa respekte yon règ. Ou ka korije l epi voye l ankò.</value>
+    <comment>We didn’t publish your review because it breaks a rule. You can correct it and send it again.</comment>
+  </data>
+  <data name="trust.mine.removed" xml:space="preserve">
+    <value>Nou retire avi w paske li pa respekte yon règ. Ou ka korije l epi voye l ankò.</value>
+    <comment>We removed your review because it breaks a rule. You can correct it and send it again.</comment>
+  </data>
+  <data name="trust.proofAsked" xml:space="preserve">
+    <value>Tanpri ajoute yon resi oswa yon lòt prèv acha w anba a.</value>
+    <comment>Please add a receipt or another proof of your purchase below.</comment>
+  </data>
+  <data name="trust.rule.customer" xml:space="preserve">
+    <value>Moun sa a pa t janm kliyan</value>
+    <comment>This person was never a customer</comment>
+  </data>
+  <data name="trust.rule.other_business" xml:space="preserve">
+    <value>Li pale de yon lòt biznis</value>
+    <comment>It is about another business</comment>
+  </data>
+  <data name="trust.rule.private" xml:space="preserve">
+    <value>Li gen jouman oswa detay prive</value>
+    <comment>It has insults or private details</comment>
+  </data>
+  <data name="trust.rule.competitor" xml:space="preserve">
+    <value>Li soti nan yon konkiran</value>
+    <comment>It comes from a competitor</comment>
+  </data>
+  <data name="trust.badStars" xml:space="preserve">
+    <value>Tanpri chwazi yon nòt ant 1 ak 5 zetwal.</value>
+    <comment>Please pick a grade from 1 to 5 stars.</comment>
+  </data>
+  <data name="trust.badReview" xml:space="preserve">
+    <value>Tanpri di kisa ou te achte, kilè, epi ekri yon ti kòmantè.</value>
+    <comment>Please say what you bought, when, and write a short note.</comment>
+  </data>
+  <data name="trust.badHonest" xml:space="preserve">
+    <value>Tanpri konfime ou te achte nan biznis sa a tout bon.</value>
+    <comment>Please confirm that you really bought from this business.</comment>
+  </data>
+  <data name="trust.badFile" xml:space="preserve">
+    <value>Chak foto dwe yon imaj PNG, JPEG oswa WebP ki 8 MB oswa mwens, 3 pou pi plis.</value>
+    <comment>Each photo must be a PNG, JPEG or WebP image of 8 MB or less, 3 at most.</comment>
+  </data>
+  <data name="trust.what" xml:space="preserve">
+    <value>Kisa ki rive?</value>
+    <comment>What happened?</comment>
+  </data>
+  <data name="trust.reportLead" xml:space="preserve">
+    <value>Se ekip Kreyol Music la sèl ki resevwa rapò w. Biznis la p ap wè non w.</value>
+    <comment>Your report goes only to the Kreyol Music team. The business won’t see your name.</comment>
+  </data>
+  <data name="trust.reason.paid" xml:space="preserve">
+    <value>Mwen peye epi mwen pa resevwa anyen</value>
+    <comment>I paid and got nothing</comment>
+  </data>
+  <data name="trust.reason.promised" xml:space="preserve">
+    <value>Se pa sa yo te pwomèt la</value>
+    <comment>It isn’t what was promised</comment>
+  </data>
+  <data name="trust.reason.fake" xml:space="preserve">
+    <value>Biznis sa a sanble fo, oswa li sèvi ak non oswa foto yon lòt moun</value>
+    <comment>This business looks fake, or uses someone else’s name or photos</comment>
+  </data>
+  <data name="trust.reason.contact" xml:space="preserve">
+    <value>Telefòn nan oswa adrès la pa bon</value>
+    <comment>The phone or address is wrong</comment>
+  </data>
+  <data name="trust.reason.review" xml:space="preserve">
+    <value>Yon avi pa respekte règ yo</value>
+    <comment>A review breaks the rules</comment>
+  </data>
+  <data name="trust.reason.other" xml:space="preserve">
+    <value>Yon lòt bagay</value>
+    <comment>Something else</comment>
+  </data>
+  <data name="trust.more" xml:space="preserve">
+    <value>Di nou plis</value>
+    <comment>Tell us more</comment>
+  </data>
+  <data name="trust.moreHint" xml:space="preserve">
+    <value>Dat yo, kantite lajan yo ak sa biznis la te di w ap ede nou.</value>
+    <comment>Dates, amounts and what the business told you help us.</comment>
+  </data>
+  <data name="trust.photos" xml:space="preserve">
+    <value>Foto oswa kapti ekran ({0} pou pi plis, si w vle)</value>
+    <comment>Photos or screenshots ({0} at most, optional)</comment>
+  </data>
+  <data name="trust.sendReport" xml:space="preserve">
+    <value>Voye rapò mwen</value>
+    <comment>Send my report</comment>
+  </data>
+  <data name="trust.lostMoney" xml:space="preserve">
+    <value>Si w pèdi lajan, kontakte bank ou oswa aplikasyon peman ou touswit tou. Nou pa ka ranbouse w.</value>
+    <comment>If you lost money, also contact your bank or payment app right away. We can’t refund you.</comment>
+  </data>
+  <data name="trust.reportDone" xml:space="preserve">
+    <value>Nou resevwa rapò w la</value>
+    <comment>We got your report</comment>
+  </data>
+  <data name="trust.reportDoneText" xml:space="preserve">
+    <value>Ekip nou an pral li l epi yo ka ekri w pou plis detay. Mèsi paske w pwoteje kominote a.</value>
+    <comment>Our team will read it and may write to you for more details. Thank you for protecting the community.</comment>
+  </data>
+  <data name="trust.badReason" xml:space="preserve">
+    <value>Tanpri chwazi sa ki pi bon an.</value>
+    <comment>Please pick what fits best.</comment>
+  </data>
+  <data name="trust.badDetails" xml:space="preserve">
+    <value>Tanpri di nou sa ki pase, nan 2 000 karaktè pou pi plis.</value>
+    <comment>Please tell us what happened, in 2,000 characters at most.</comment>
+  </data>
+  <data name="trust.tooManyReports" xml:space="preserve">
+    <value>Nou deja gen plizyè rapò w voye sou biznis sa a. Ekip nou an ap li yo.</value>
+    <comment>We already have several reports from you about this business. Our team is reading them.</comment>
+  </data>
+  <data name="trust.getVerified" xml:space="preserve">
+    <value>Jwenn badj la</value>
+    <comment>Get verified</comment>
+  </data>
+  <data name="trust.getLead" xml:space="preserve">
+    <value>Montre kliyan yo biznis ou se yon vrè biznis. Li gratis, epi ou pa ka achte badj la.</value>
+    <comment>Show customers that your business is real. It’s free, and you can’t buy the badge.</comment>
+  </data>
+  <data name="trust.waiting" xml:space="preserve">
+    <value>N ap gade demann ou pou badj la.</value>
+    <comment>We are checking your request for the badge.</comment>
+  </data>
+  <data name="trust.waitingText" xml:space="preserve">
+    <value>N ap reponn nan {0} jou travay. Kenbe telefòn ou toupre w: n ap rele.</value>
+    <comment>We answer within {0} working days. Keep your phone close: we will call.</comment>
+  </data>
+  <data name="trust.asked" xml:space="preserve">
+    <value>Nou bezwen yon lòt bagay pou badj la:</value>
+    <comment>We need something more for the badge:</comment>
+  </data>
+  <data name="trust.refused" xml:space="preserve">
+    <value>Nou pa t ka bay badj la:</value>
+    <comment>We couldn’t give the badge:</comment>
+  </data>
+  <data name="trust.verifiedUntil" xml:space="preserve">
+    <value>Biznis ou verifye jiska {0}.</value>
+    <comment>Your business is verified until {0}.</comment>
+  </data>
+  <data name="trust.pausedText" xml:space="preserve">
+    <value>Non w, telefòn ou oswa adrès ou chanje, kidonk badj la kache jiskaske nou tcheke nouvo enfòmasyon yo.</value>
+    <comment>Your name, phone or address changed, so the badge is hidden until we check the new details.</comment>
+  </data>
+  <data name="trust.editWarning" xml:space="preserve">
+    <value>Biznis ou verifye. Si w chanje non l, telefòn li oswa adrès li, badj la ap kache jiskaske nou tcheke nouvo enfòmasyon yo.</value>
+    <comment>Your business is verified. If you change its name, phone or address, the badge is hidden until we check the new details.</comment>
+  </data>
+  <data name="trust.stepPhone" xml:space="preserve">
+    <value>Telefòn ou</value>
+    <comment>Your phone</comment>
+  </data>
+  <data name="trust.stepPhoneText" xml:space="preserve">
+    <value>N ap rele nimewo sa a. Yon moun nan biznis la dwe reponn.</value>
+    <comment>We will call this number. Someone from the business must answer.</comment>
+  </data>
+  <data name="trust.bestTime" xml:space="preserve">
+    <value>Pi bon lè pou rele</value>
+    <comment>Best time to call</comment>
+  </data>
+  <data name="trust.stepPlace" xml:space="preserve">
+    <value>Adrès ou</value>
+    <comment>Your address</comment>
+  </data>
+  <data name="trust.placeShop" xml:space="preserve">
+    <value>Kliyan yo vini nan adrès mwen</value>
+    <comment>Customers come to my address</comment>
+  </data>
+  <data name="trust.placeShopText" xml:space="preserve">
+    <value>Voye yon foto devan boutik ou ak ansèy la, oswa yon bòdwo ki gen non ak adrès biznis la.</value>
+    <comment>Send a photo of your shop front with its sign, or a bill with the business name and address.</comment>
+  </data>
+  <data name="trust.placeCity" xml:space="preserve">
+    <value>Mwen travay sou entènèt oswa mwen al jwenn kliyan yo</value>
+    <comment>I work online or go to customers</comment>
+  </data>
+  <data name="trust.placeCityText" xml:space="preserve">
+    <value>Nou tcheke vil ou sèlman. Ou pa bezwen voye foto.</value>
+    <comment>We check your city only. No photo is needed.</comment>
+  </data>
+  <data name="trust.addPlace" xml:space="preserve">
+    <value>Foto oswa bòdwo (imaj oswa PDF, 8 MB oswa mwens)</value>
+    <comment>Photo or bill (picture or PDF, 8 MB or less)</comment>
+  </data>
+  <data name="trust.stepBusiness" xml:space="preserve">
+    <value>Biznis ou</value>
+    <comment>Your business</comment>
+  </data>
+  <data name="trust.kind.registration" xml:space="preserve">
+    <value>Mwen gen papye anrejistreman biznis</value>
+    <comment>I have a business registration</comment>
+  </data>
+  <data name="trust.kindText.registration" xml:space="preserve">
+    <value>Voye yon foto oswa yon PDF dokiman an.</value>
+    <comment>Send a photo or PDF of the document.</comment>
+  </data>
+  <data name="trust.kind.id" xml:space="preserve">
+    <value>Mwen travay pou tèt mwen</value>
+    <comment>I work for myself</comment>
+  </data>
+  <data name="trust.kindText.id" xml:space="preserve">
+    <value>Voye yon pyès idantite ki gen non w. Kache nimewo yo.</value>
+    <comment>Send an ID with your name. Hide the numbers.</comment>
+  </data>
+  <data name="trust.kind.video" xml:space="preserve">
+    <value>Mwen pa gen papye</value>
+    <comment>I don’t have papers</comment>
+  </data>
+  <data name="trust.kindText.video" xml:space="preserve">
+    <value>Machann nan mache ak ti vandè: n ap rankontre w nan yon ti apèl videyo devan etal ou oswa atelye w.</value>
+    <comment>Market vendors and small sellers: we meet you on a short video call at your stall or workshop.</comment>
+  </data>
+  <data name="trust.addPaper" xml:space="preserve">
+    <value>Dokiman (imaj oswa PDF, 8 MB oswa mwens)</value>
+    <comment>Document (picture or PDF, 8 MB or less)</comment>
+  </data>
+  <data name="trust.haveFile" xml:space="preserve">
+    <value>Nou toujou gen sa w te voye a. Ajoute yon lòt pou ranplase l.</value>
+    <comment>We still have the one you sent. Add a new one to replace it.</comment>
+  </data>
+  <data name="trust.askBadge" xml:space="preserve">
+    <value>Mande badj la</value>
+    <comment>Ask for the badge</comment>
+  </data>
+  <data name="trust.willSee" xml:space="preserve">
+    <value>Sa kliyan yo pral wè</value>
+    <comment>What customers will see</comment>
+  </data>
+  <data name="trust.neverSee" xml:space="preserve">
+    <value>Yo pa janm wè dokiman w yo.</value>
+    <comment>They never see your documents.</comment>
+  </data>
+  <data name="trust.goodToKnow" xml:space="preserve">
+    <value>Bon pou konnen</value>
+    <comment>Good to know</comment>
+  </data>
+  <data name="trust.know1" xml:space="preserve">
+    <value>N ap reponn nan {0} jou travay</value>
+    <comment>We answer within {0} working days</comment>
+  </data>
+  <data name="trust.know2" xml:space="preserve">
+    <value>Se ekip nou an sèl ki wè dokiman w yo, epi nou efase yo apre nou fin deside</value>
+    <comment>Only our team sees your documents, and we delete them after we decide</comment>
+  </data>
+  <data name="trust.know3" xml:space="preserve">
+    <value>Badj la dire 12 mwa, apre sa nou tcheke ankò</value>
+    <comment>The badge lasts 12 months, then we check again</comment>
+  </data>
+  <data name="trust.know4" xml:space="preserve">
+    <value>Si w chanje non, telefòn oswa adrès, badj la retire jiskaske nou tcheke nouvo a</value>
+    <comment>If you change your name, phone or address, the badge comes off until we check the new one</comment>
+  </data>
+  <data name="trust.badMissing" xml:space="preserve">
+    <value>Tanpri ajoute foto oswa dokiman ki mache ak chwa w yo.</value>
+    <comment>Please add the photo or document for the choices you made.</comment>
+  </data>
+  <data name="trust.badPaper" xml:space="preserve">
+    <value>Chak fichye dwe yon imaj PNG, JPEG oswa WebP, oswa yon PDF, 8 MB oswa mwens.</value>
+    <comment>Each file must be a PNG, JPEG or WebP picture or a PDF, 8 MB or less.</comment>
+  </data>
+  <data name="trust.yourReviews" xml:space="preserve">
+    <value>Avi ou yo</value>
+    <comment>Your reviews</comment>
+  </data>
+  <data name="trust.unanswered" xml:space="preserve">
+    <value>{0} san repons</value>
+    <comment>{0} without a reply</comment>
+  </data>
+  <data name="trust.fewHint" xml:space="preserve">
+    <value>Vizitè yo ap wè nòt mwayèn ou lè w gen {0} avi.</value>
+    <comment>Visitors see your average grade once you have {0} reviews.</comment>
+  </data>
+  <data name="trust.noReviewsOwner" xml:space="preserve">
+    <value>Poko gen avi. Voye lyen an bay kliyan w yo pou jwenn premye a.</value>
+    <comment>No reviews yet. Send the link to your customers to get the first one.</comment>
+  </data>
+  <data name="trust.checking" xml:space="preserve">
+    <value>N ap tcheke avi sa a. Li rete vizib pandan tan sa a.</value>
+    <comment>We are checking this review. It stays visible meanwhile.</comment>
+  </data>
+  <data name="trust.keptText" xml:space="preserve">
+    <value>Nou tcheke avi sa a, epi li rete.</value>
+    <comment>We checked this review, and it stays.</comment>
+  </data>
+  <data name="trust.reply" xml:space="preserve">
+    <value>Reponn</value>
+    <comment>Reply</comment>
+  </data>
+  <data name="trust.editReply" xml:space="preserve">
+    <value>Chanje repons mwen</value>
+    <comment>Change my reply</comment>
+  </data>
+  <data name="trust.yourReply" xml:space="preserve">
+    <value>Repons ou</value>
+    <comment>Your reply</comment>
+  </data>
+  <data name="trust.replyHint" xml:space="preserve">
+    <value>Tout moun ap wè l. Rete janti: nouvo kliyan yo li jan w reponn. Kite l vid pou retire l.</value>
+    <comment>Everyone will see it. Stay polite: new customers read how you answer. Leave it empty to take it away.</comment>
+  </data>
+  <data name="trust.sendReply" xml:space="preserve">
+    <value>Voye repons mwen</value>
+    <comment>Send my reply</comment>
+  </data>
+  <data name="trust.replySent" xml:space="preserve">
+    <value>Repons ou sou paj la.</value>
+    <comment>Your reply is on the page.</comment>
+  </data>
+  <data name="trust.replyGone" xml:space="preserve">
+    <value>Repons ou retire.</value>
+    <comment>Your reply is removed.</comment>
+  </data>
+  <data name="trust.badReply" xml:space="preserve">
+    <value>Yon repons gen {0} karaktè pou pi plis.</value>
+    <comment>A reply is {0} characters at most.</comment>
+  </data>
+  <data name="trust.dispute" xml:space="preserve">
+    <value>Gen yon bagay ki pa bon ak avi sa a</value>
+    <comment>Something is wrong with this review</comment>
+  </data>
+  <data name="trust.wrongWith" xml:space="preserve">
+    <value>Kisa ki pa bon ak avi sa a?</value>
+    <comment>What is wrong with this review?</comment>
+  </data>
+  <data name="trust.tellWhy" xml:space="preserve">
+    <value>Di nou poukisa</value>
+    <comment>Tell us why</comment>
+  </data>
+  <data name="trust.askCheck" xml:space="preserve">
+    <value>Mande Kreyol Music tcheke l</value>
+    <comment>Ask Kreyol Music to check</comment>
+  </data>
+  <data name="trust.staysVisible" xml:space="preserve">
+    <value>Avi a rete vizib pandan n ap tcheke l.</value>
+    <comment>The review stays visible while we check it.</comment>
+  </data>
+  <data name="trust.disputeSent" xml:space="preserve">
+    <value>Mèsi. Nou pral tcheke avi sa a epi n ap ekri w.</value>
+    <comment>Thank you. We will check this review and write to you.</comment>
+  </data>
+  <data name="trust.askCustomers" xml:space="preserve">
+    <value>Mande kliyan w yo</value>
+    <comment>Ask your customers</comment>
+  </data>
+  <data name="trust.askCustomersText" xml:space="preserve">
+    <value>Voye lyen sa a apre yon lavant. Mande tout moun, pa sèlman sa ki kontan yo.</value>
+    <comment>Send this link after a sale. Ask everyone, not only the happy ones.</comment>
+  </data>
+  <data name="trust.askMessage" xml:space="preserve">
+    <value>Mèsi paske w achte nan {0}! Di lòt moun kijan sa te pase:</value>
+    <comment>Thank you for buying from {0}! Tell others how it went:</comment>
+  </data>
+  <data name="trust.rules" xml:space="preserve">
+    <value>Règ yo</value>
+    <comment>The rules</comment>
+  </data>
+  <data name="trust.rules1" xml:space="preserve">
+    <value>Yon move avi ki onèt rete la</value>
+    <comment>An honest bad review stays up</comment>
+  </data>
+  <data name="trust.rules2" xml:space="preserve">
+    <value>Ou pa ka bay pwòp biznis ou avi, anplwaye w yo pa kapab tou</value>
+    <comment>You can’t review your own business, and neither can your staff</comment>
+  </data>
+  <data name="trust.rules3" xml:space="preserve">
+    <value>Pa ofri lajan ni kado pou jwenn bon avi</value>
+    <comment>Don’t offer money or gifts for good reviews</comment>
+  </data>
+  <data name="trust.mail.open" xml:space="preserve">
+    <value>Louvri paj la</value>
+    <comment>Open the page</comment>
+  </data>
+  <data name="trust.mail.write" xml:space="preserve">
+    <value>Ou gen kesyon, oswa yon bagay pou ajoute? Ekri {0}.</value>
+    <comment>Questions, or something to add? Write to {0}.</comment>
+  </data>
+  <data name="trust.mail.given.subject" xml:space="preserve">
+    <value>{0} verifye kounye a</value>
+    <comment>{0} is now verified</comment>
+  </data>
+  <data name="trust.mail.given.text" xml:space="preserve">
+    <value>Kliyan yo wè badj la kounye a sou paj ou ak nan anyè a.</value>
+    <comment>Customers now see the badge on your page and in the directory.</comment>
+  </data>
+  <data name="trust.mail.ask.subject" xml:space="preserve">
+    <value>Nou bezwen yon lòt bagay pou verifye {0}</value>
+    <comment>We need something more to verify {0}</comment>
+  </data>
+  <data name="trust.mail.ask.text" xml:space="preserve">
+    <value>Ekip nou an gade demann ou pou badj la epi li mande:</value>
+    <comment>Our team looked at your request for the badge and asks:</comment>
+  </data>
+  <data name="trust.mail.refused.subject" xml:space="preserve">
+    <value>Konsènan badj {0}</value>
+    <comment>About the badge for {0}</comment>
+  </data>
+  <data name="trust.mail.refused.text" xml:space="preserve">
+    <value>Nou pa t ka bay badj la fwa sa a. Ou ka mande l ankò lè pwoblèm sa a rezoud. Dokiman w yo efase.</value>
+    <comment>We couldn’t give the badge this time. You can ask again once this is solved. Your documents are deleted.</comment>
+  </data>
+  <data name="trust.mail.gone.subject" xml:space="preserve">
+    <value>Nou retire badj {0}</value>
+    <comment>The badge of {0} was removed</comment>
+  </data>
+  <data name="trust.mail.gone.text" xml:space="preserve">
+    <value>Kliyan yo pa wè badj la ankò. Ou ka mande l ankò.</value>
+    <comment>Customers no longer see the badge. You can ask for it again.</comment>
+  </data>
+  <data name="trust.mail.caseask.subject" xml:space="preserve">
+    <value>Yon kesyon sou {0}</value>
+    <comment>A question about {0}</comment>
+  </data>
+  <data name="trust.mail.caseask.text" xml:space="preserve">
+    <value>Ekip nou an ap veye pou moun ka fè anyè nou an konfyans, epi li gen yon kesyon pou ou:</value>
+    <comment>Our team looks after the trust in our directory and has a question for you:</comment>
+  </data>
+  <data name="trust.mail.notice.subject" xml:space="preserve">
+    <value>Nou mete yon avètisman sou {0}</value>
+    <comment>We put a notice on {0}</comment>
+  </data>
+  <data name="trust.mail.notice.text" xml:space="preserve">
+    <value>Gen manm ki pale nou de yon pwoblèm. Vizitè yo wè yon avètisman sou paj ou pandan n ap gade sa. Tanpri ekri nou pou ban nou vèsyon pa w.</value>
+    <comment>Members told us about a problem. Visitors see a notice on your page while we look into it. Please write to us with your side of the story.</comment>
+  </data>
+  <data name="trust.mail.suspended.subject" xml:space="preserve">
+    <value>{0} kache pou kounye a</value>
+    <comment>{0} is hidden for now</comment>
+  </data>
+  <data name="trust.mail.suspended.text" xml:space="preserve">
+    <value>Gen manm ki pale nou de yon pwoblèm, kidonk paj ou soti nan anyè a pandan n ap gade sa. Tanpri ekri nou pou ban nou vèsyon pa w.</value>
+    <comment>Members told us about a problem, so your listing left the directory while we look into it. Please write to us with your side of the story.</comment>
+  </data>
+  <data name="trust.mail.newreview.subject" xml:space="preserve">
+    <value>Yon nouvo avi pou {0}</value>
+    <comment>A new review for {0}</comment>
+  </data>
+  <data name="trust.mail.newreview.text" xml:space="preserve">
+    <value>Yon kliyan kite yon avi sou paj ou. Li l epi reponn: nouvo kliyan yo gade jan w reponn.</value>
+    <comment>A customer left a review on your page. Read it and answer: new customers look at how you reply.</comment>
+  </data>
+  <data name="trust.mail.kept.subject" xml:space="preserve">
+    <value>Avi sou {0} a rete</value>
+    <comment>The review of {0} stays</comment>
+  </data>
+  <data name="trust.mail.kept.text" xml:space="preserve">
+    <value>Nou tcheke avi ou te pale nou de li a. Li respekte règ nou yo, kidonk li rete sou paj la. Ou ka toujou reponn li.</value>
+    <comment>We checked the review you told us about. It follows our rules, so it stays on the page. You can still reply to it.</comment>
+  </data>
+  <data name="trust.mail.won.subject" xml:space="preserve">
+    <value>Nou retire yon avi sou {0}</value>
+    <comment>We removed a review of {0}</comment>
+  </data>
+  <data name="trust.mail.won.text" xml:space="preserve">
+    <value>Nou tcheke avi ou te pale nou de li a. Li pa t respekte règ nou yo, kidonk li pa sou paj la ankò.</value>
+    <comment>We checked the review you told us about. It broke our rules, so it is off the page.</comment>
+  </data>
+  <data name="trust.mail.shown.subject" xml:space="preserve">
+    <value>Avi w sou {0} sou paj la</value>
+    <comment>Your review of {0} is on the page</comment>
+  </data>
+  <data name="trust.mail.shown.text" xml:space="preserve">
+    <value>Mèsi paske w ede lòt moun chwazi. Biznis la ka reponn ou la.</value>
+    <comment>Thank you for helping others choose. The business can reply to you there.</comment>
+  </data>
+  <data name="trust.mail.reviewrefused.subject" xml:space="preserve">
+    <value>Avi w sou {0} pa pibliye</value>
+    <comment>Your review of {0} was not published</comment>
+  </data>
+  <data name="trust.mail.reviewrefused.text" xml:space="preserve">
+    <value>Li pa respekte youn nan règ nou yo, anba a. Nou pa janm refize yon avi paske li negatif. Ou ka korije l epi voye l ankò.</value>
+    <comment>It breaks one of our rules, below. We never refuse a review for being negative. You can correct it and send it again.</comment>
+  </data>
+  <data name="trust.mail.reviewremoved.subject" xml:space="preserve">
+    <value>Nou retire avi w sou {0}</value>
+    <comment>Your review of {0} was removed</comment>
+  </data>
+  <data name="trust.mail.reviewremoved.text" xml:space="preserve">
+    <value>Nou tcheke l, epi li pa respekte youn nan règ nou yo, anba a. Ou ka korije l epi voye l ankò.</value>
+    <comment>We checked it, and it breaks one of our rules, below. You can correct it and send it again.</comment>
+  </data>
+  <data name="trust.mail.proof.subject" xml:space="preserve">
+    <value>Èske w ka montre nou acha w te fè nan {0}?</value>
+    <comment>Can you show us your purchase from {0}?</comment>
+  </data>
+  <data name="trust.mail.proof.text" xml:space="preserve">
+    <value>Biznis la mande nou tcheke avi w la. Tanpri ajoute yon resi, yon peman oswa yon mesaj sou lavant lan. Se ekip nou an sèl ki wè l, epi avi w rete sou paj la pandan tan sa a.</value>
+    <comment>The business asked us to check your review. Please add a receipt, a payment or a message about the sale. Only our team sees it, and your review stays on the page meanwhile.</comment>
+  </data>
+  <data name="social.refused" xml:space="preserve">
+    <value>Yo pa apwouve l. Se ou sèl ki ka wè l. Tanpri li</value>
+    <comment>Not approved. Only you can see this. Please read the</comment>
+  </data>
+  <data name="social.paused" xml:space="preserve">
+    <value>Pou kounye a, ou pa ka ekri, reyaji ni vote. Sa ap fini</value>
+    <comment>You can't post, react or vote for now. This ends on</comment>
+  </data>
+  <data name="moderation.refused" xml:space="preserve">
+    <value>Refize</value>
+    <comment>Refused</comment>
+  </data>
+  <data name="moderation.refuse" xml:space="preserve">
+    <value>Refize</value>
+    <comment>Refuse</comment>
+  </data>
+  <data name="fan.mail.reason" xml:space="preserve">
+    <value>Men rezon an:</value>
+    <comment>The reason:</comment>
+  </data>
+  <data name="fan.mail.warn.subject" xml:space="preserve">
+    <value>Yon avètisman sou sa ou ekri sou Kreyol Music</value>
+    <comment>A warning about your posts on Kreyol Music</comment>
+  </data>
+  <data name="fan.mail.warn.text" xml:space="preserve">
+    <value>Ekip nou an gen yon pwoblèm ak sa ou te ekri. Ou ka toujou ekri, men tanpri swiv règ kominote a. Si sa rive ankò, nou ka anpeche w ekri pandan yon tan oswa sispann kont ou.</value>
+    <comment>Our team has a concern about what you posted. You can still post, but please follow the community guidelines. If it happens again, we may pause your posting or suspend your account.</comment>
+  </data>
+  <data name="fan.mail.pause.subject" xml:space="preserve">
+    <value>Ou pa ka ekri sou Kreyol Music pou kounye a</value>
+    <comment>Your posting on Kreyol Music is paused</comment>
+  </data>
+  <data name="fan.mail.pause.text" xml:space="preserve">
+    <value>Ou pa ka ekri, reyaji ni vote nan kominote a jiska {0}. Ou ka toujou konekte epi sèvi ak rès sit la.</value>
+    <comment>You can't post, react or vote in the community until {0}. You can still sign in and use the rest of the site.</comment>
+  </data>
+  <data name="fan.mail.suspend.subject" xml:space="preserve">
+    <value>Kont Kreyol Music ou sispann</value>
+    <comment>Your Kreyol Music account is suspended</comment>
+  </data>
+  <data name="fan.mail.suspend.text" xml:space="preserve">
+    <value>Ou pa ka konekte, ekri, reyaji ni vote ankò. Si ou panse se yon erè, ekri nou.</value>
+    <comment>You can't sign in, post, react or vote any more. If you think this is a mistake, write to us.</comment>
+  </data>
+  <data name="fan.mail.restore.subject" xml:space="preserve">
+    <value>Ou ka ekri sou Kreyol Music ankò</value>
+    <comment>You can post on Kreyol Music again</comment>
+  </data>
+  <data name="fan.mail.restore.text" xml:space="preserve">
+    <value>Ekip nou an pèmèt ou ekri ankò. Byenveni ankò nan kominote a.</value>
+    <comment>Our team has opened your account to posting again. Welcome back to the community.</comment>
+  </data>
+  <data name="legal.guidelines.title" xml:space="preserve">
+    <value>Règ kominote a</value>
+    <comment>Community guidelines</comment>
+  </data>
+  <data name="legal.guidelines.1.title" xml:space="preserve">
+    <value>Respekte lòt moun</value>
+    <comment>Be respectful</comment>
+  </data>
+  <data name="legal.guidelines.1.text" xml:space="preserve">
+    <value>Pale ak lòt fanatik yo jan ou vle yo pale avè w. Ou gen dwa pa dakò. Joure moun, menase moun ak pèsekite moun pa pèmèt.</value>
+    <comment>Talk to other fans the way you want them to talk to you. You can disagree. Insults, threats and harassment are not allowed.</comment>
+  </data>
+  <data name="legal.guidelines.2.title" xml:space="preserve">
+    <value>Pa gen rayisman</value>
+    <comment>No hate</comment>
+  </data>
+  <data name="legal.guidelines.2.text" xml:space="preserve">
+    <value>Pa atake pèsonn poutèt orijin li, koulè po li, relijyon li, sèks li, oryantasyon seksyèl li, yon andikap oswa lang li pale.</value>
+    <comment>Don't attack anyone for their origin, skin color, religion, gender, sexual orientation, disability or the language they speak.</comment>
+  </data>
+  <data name="legal.guidelines.3.title" xml:space="preserve">
+    <value>Pa gen spam</value>
+    <comment>No spam</comment>
+  </data>
+  <data name="legal.guidelines.3.text" xml:space="preserve">
+    <value>Pa ekri menm bagay la plizyè fwa, pa mete piblisite ni lyen ki twonpe moun. Si ou gen yon biznis, mete l nan anyè biznis nou an.</value>
+    <comment>Don't post the same thing again and again, advertising, or misleading links. If you have a business, list it in our business directory.</comment>
+  </data>
+  <data name="legal.guidelines.4.title" xml:space="preserve">
+    <value>Pwoteje vi prive moun</value>
+    <comment>Protect people's privacy</comment>
+  </data>
+  <data name="legal.guidelines.4.text" xml:space="preserve">
+    <value>Pa pataje nimewo telefòn, adrès, mesaj prive oswa foto yon moun san pèmisyon li. Pa fè tankou ou se yon lòt moun.</value>
+    <comment>Don't share someone's phone number, address, private messages or photos without their permission. Don't pretend to be someone else.</comment>
+  </data>
+  <data name="legal.guidelines.5.title" xml:space="preserve">
+    <value>Respekte lalwa epi panse ak tout moun</value>
+    <comment>Keep it legal and fit for everyone</comment>
+  </data>
+  <data name="legal.guidelines.5.text" xml:space="preserve">
+    <value>Pa gen kontni seksyèl ni anyen ki ilegal. Pa mete mizik, videyo oswa foto ou pa gen dwa pataje. Yon lyen ki mennen sou paj atis la toujou byenveni.</value>
+    <comment>No sexual content and nothing illegal. Don't post music, videos or photos that you don't have the right to share. A link to the artist's own page is always welcome.</comment>
+  </data>
+  <data name="legal.guidelines.6.title" xml:space="preserve">
+    <value>Sa k ap pase si ou pa respekte yon règ</value>
+    <comment>What happens if you break a rule</comment>
+  </data>
+  <data name="legal.guidelines.6.text" xml:space="preserve">
+    <value>Yon moderatè li chak piblikasyon, pifò ladan yo anvan yo parèt. Lè piblikasyon yon fanatik te bon, repons li yo parèt touswit epi nou li yo apre. Nou ka refize l oswa retire l. Nou ka avèti w tou, anpeche w ekri pandan yon tan, oswa sispann kont ou. Lè sa rive, n ap voye rezon an ba ou pa imèl. Si ou panse nou fè yon erè, ekri nou.</value>
+    <comment>A moderator reads every post, most of them before they appear. When a fan’s posts have been good, their replies appear right away and we read them afterwards. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</comment>
+  </data>
+  <data name="notify.title" xml:space="preserve">
+    <value>Notifikasyon</value>
+    <comment>Notifications</comment>
+  </data>
+  <data name="notify.bell" xml:space="preserve">
+    <value>Notifikasyon, {0} nouvo</value>
+    <comment>Notifications, {0} new</comment>
+  </data>
+  <data name="notify.none" xml:space="preserve">
+    <value>Poko gen anyen. Lè fanatik reponn ou, reyaji oswa swiv ou, w ap wè sa isit la.</value>
+    <comment>Nothing yet. When fans reply to you, react or follow you, you will see it here.</comment>
+  </data>
+  <data name="notify.markAll" xml:space="preserve">
+    <value>Make tout kòm li</value>
+    <comment>Mark all as read</comment>
+  </data>
+  <data name="notify.new" xml:space="preserve">
+    <value>Nouvo</value>
+    <comment>New</comment>
+  </data>
+  <data name="notify.followBack" xml:space="preserve">
+    <value>Swiv li tou</value>
+    <comment>Follow back</comment>
+  </data>
+  <data name="notify.reply" xml:space="preserve">
+    <value>{0} reponn nan diskisyon ou a {1}</value>
+    <comment>{0} replied to your thread {1}</comment>
+  </data>
+  <data name="notify.also" xml:space="preserve">
+    <value>{0} reponn nan diskisyon {1}</value>
+    <comment>{0} replied in the thread {1}</comment>
+  </data>
+  <data name="notify.playlist" xml:space="preserve">
+    <value>{0} fè yon kòmantè sou lis mizik ou a {1}</value>
+    <comment>{0} commented on your playlist {1}</comment>
+  </data>
+  <data name="notify.thread" xml:space="preserve">
+    <value>{0}, yon fanatik ou swiv, kòmanse yon diskisyon {1}</value>
+    <comment>{0}, who you follow, started a thread {1}</comment>
+  </data>
+  <data name="notify.follow" xml:space="preserve">
+    <value>{0} kòmanse swiv ou</value>
+    <comment>{0} started following you</comment>
+  </data>
+  <data name="notify.reacted.thread" xml:space="preserve">
+    <value>{0} reyaji sou diskisyon ou a</value>
+    <comment>{0} reacted to your thread</comment>
+  </data>
+  <data name="notify.reacted.thread.many" xml:space="preserve">
+    <value>{0} reyaji sou diskisyon ou a</value>
+    <comment>{0} reacted to your thread</comment>
+  </data>
+  <data name="notify.reacted.playlist" xml:space="preserve">
+    <value>{0} reyaji sou lis mizik ou a</value>
+    <comment>{0} reacted to your playlist</comment>
+  </data>
+  <data name="notify.reacted.playlist.many" xml:space="preserve">
+    <value>{0} reyaji sou lis mizik ou a</value>
+    <comment>{0} reacted to your playlist</comment>
+  </data>
+  <data name="notify.andOne" xml:space="preserve">
+    <value>{0} ak 1 lòt moun</value>
+    <comment>{0} and 1 other</comment>
+  </data>
+  <data name="notify.andMany" xml:space="preserve">
+    <value>{0} ak {1} lòt moun</value>
+    <comment>{0} and {1} others</comment>
+  </data>
+  <data name="notify.trusted" xml:space="preserve">
+    <value>Kounye a repons ou yo parèt touswit.</value>
+    <comment>Your replies now appear right away.</comment>
+  </data>
+  <data name="notify.trustedThanks" xml:space="preserve">
+    <value>Mèsi pou bon konvèsasyon yo.</value>
+    <comment>Thank you for the good conversations.</comment>
+  </data>
+  <data name="notify.now" xml:space="preserve">
+    <value>kounye a</value>
+    <comment>just now</comment>
+  </data>
+  <data name="notify.minutes" xml:space="preserve">
+    <value>sa gen {0} minit</value>
+    <comment>{0} min ago</comment>
+  </data>
+  <data name="notify.hours" xml:space="preserve">
+    <value>sa gen {0} èdtan</value>
+    <comment>{0} h ago</comment>
+  </data>
+  <data name="emails.repliesTitle" xml:space="preserve">
+    <value>Ou vle konnen lè yon moun reponn?</value>
+    <comment>Want to know when someone answers?</comment>
+  </data>
+  <data name="emails.askReplies" xml:space="preserve">
+    <value>Nou ka voye yon imèl ba ou lè fanatik reponn ou. Yon sèl imèl pa jou omaksimòm, epi ou ka sispann nenpòt lè.</value>
+    <comment>We can email you when fans reply to you. One email a day at most, and you can stop any time.</comment>
+  </data>
+  <data name="emails.noThanks" xml:space="preserve">
+    <value>Non mèsi</value>
+    <comment>No thanks</comment>
+  </data>
+  <data name="emails.repliesBell" xml:space="preserve">
+    <value>Nan tout ka, w ap wè repons yo anba klòch la.</value>
+    <comment>You will see replies under the bell either way.</comment>
+  </data>
+  <data name="emails.stopReplies" xml:space="preserve">
+    <value>Sispann imèl sou repons lòt fanatik yo?</value>
+    <comment>Stop the emails about replies from other fans?</comment>
+  </data>
+  <data name="emails.whyReplies" xml:space="preserve">
+    <value>Ou resevwa imèl sa a paske ou te mande pou w konnen lè fanatik reponn ou.</value>
+    <comment>You get this email because you asked to know when fans reply to you.</comment>
+  </data>
+  <data name="emails.repliesIntro" xml:space="preserve">
+    <value>Bonjou {0}, gen fanatik k ap pale avè w</value>
+    <comment>Hi {0}, fans are talking to you</comment>
+  </data>
+  <data name="emails.repliesAnswer" xml:space="preserve">
+    <value>Reponn yo</value>
+    <comment>Answer them</comment>
+  </data>
+  <data name="emails.repliesAlso" xml:space="preserve">
+    <value>Sa k nouvo tou:</value>
+    <comment>Also new:</comment>
+  </data>
+  <data name="emails.repliesSubject.reply" xml:space="preserve">
+    <value>{0} reponn nan diskisyon ou a</value>
+    <comment>{0} replied to your thread</comment>
+  </data>
+  <data name="emails.repliesSubject.also" xml:space="preserve">
+    <value>{0} reponn nan yon diskisyon kote ou te ekri</value>
+    <comment>{0} replied in a thread you joined</comment>
+  </data>
+  <data name="emails.repliesSubject.playlist" xml:space="preserve">
+    <value>{0} fè yon kòmantè sou lis mizik ou a</value>
+    <comment>{0} commented on your playlist</comment>
+  </data>
+  <data name="fans.since" xml:space="preserve">
+    <value>Manm depi {0}</value>
+    <comment>Member since {0}</comment>
+  </data>
+  <data name="fans.follower" xml:space="preserve">
+    <value>1 moun swiv li</value>
+    <comment>1 follower</comment>
+  </data>
+  <data name="fans.followers" xml:space="preserve">
+    <value>{0} moun swiv li</value>
+    <comment>{0} followers</comment>
+  </data>
+  <data name="fans.followsOne" xml:space="preserve">
+    <value>Swiv 1 fanatik</value>
+    <comment>Follows 1 fan</comment>
+  </data>
+  <data name="fans.follows" xml:space="preserve">
+    <value>Swiv {0} fanatik</value>
+    <comment>Follows {0} fans</comment>
+  </data>
+  <data name="fans.artists" xml:space="preserve">
+    <value>Atis {0} swiv</value>
+    <comment>Artists {0} follows</comment>
+  </data>
+  <data name="fans.posts" xml:space="preserve">
+    <value>Nan kominote a</value>
+    <comment>In the community</comment>
+  </data>
+  <data name="fans.noPosts" xml:space="preserve">
+    <value>Poko gen piblikasyon.</value>
+    <comment>No posts yet.</comment>
+  </data>
+  <data name="fans.started" xml:space="preserve">
+    <value>Kòmanse yon diskisyon</value>
+    <comment>Started a thread</comment>
+  </data>
+  <data name="fans.replied" xml:space="preserve">
+    <value>Reponn</value>
+    <comment>Replied</comment>
+  </data>
+  <data name="fans.mine" xml:space="preserve">
+    <value>Men paj ou, jan lòt fanatik wè l.</value>
+    <comment>This is your page, as other fans see it.</comment>
+  </data>
+  <data name="fans.mineClosed" xml:space="preserve">
+    <value>Paj ou a fèmen. Se ou sèl ki ka wè l.</value>
+    <comment>Your page is closed. Only you can see it.</comment>
+  </data>
+  <data name="fans.choose" xml:space="preserve">
+    <value>Chwazi sa li montre</value>
+    <comment>Choose what it shows</comment>
+  </data>
+  <data name="fans.more" xml:space="preserve">
+    <value>Plis sou {0}</value>
+    <comment>More about {0}</comment>
+  </data>
+  <data name="fans.report" xml:space="preserve">
+    <value>Siyale {0}</value>
+    <comment>Report {0}</comment>
+  </data>
+  <data name="fans.block" xml:space="preserve">
+    <value>Bloke {0}</value>
+    <comment>Block {0}</comment>
+  </data>
+  <data name="fans.unblock" xml:space="preserve">
+    <value>Debloke {0}</value>
+    <comment>Unblock {0}</comment>
+  </data>
+  <data name="fans.cantFollow" xml:space="preserve">
+    <value>Ou pa ka swiv fanatik sa a.</value>
+    <comment>You can’t follow this fan.</comment>
+  </data>
+  <data name="fans.needsProfile" xml:space="preserve">
+    <value>Fini pwofil fanatik ou anvan.</value>
+    <comment>Finish your fan profile first.</comment>
+  </data>
+  <data name="fans.blocked" xml:space="preserve">
+    <value>Bloke. Moun sa a pa ka swiv ou, epi ou p ap resevwa notifikasyon sou li.</value>
+    <comment>Blocked. They can’t follow you, and you won’t get notifications from them.</comment>
+  </data>
+  <data name="fans.unblocked" xml:space="preserve">
+    <value>Debloke.</value>
+    <comment>Unblocked.</comment>
+  </data>
+  <data name="social.reportReply" xml:space="preserve">
+    <value>Siyale repons sa a</value>
+    <comment>Report this reply</comment>
+  </data>
+  <data name="social.reportComment" xml:space="preserve">
+    <value>Siyale kòmantè sa a</value>
+    <comment>Report this comment</comment>
+  </data>
+  <data name="social.reportThread" xml:space="preserve">
+    <value>Siyale diskisyon sa a</value>
+    <comment>Report this thread</comment>
+  </data>
+  <data name="social.liveReply" xml:space="preserve">
+    <value>Repons ou a an liy. Tout moun ka wè l.</value>
+    <comment>Your reply is live. Everyone can see it.</comment>
+  </data>
+  <data name="social.liveComment" xml:space="preserve">
+    <value>Kòmantè ou a an liy. Tout moun ka wè l.</value>
+    <comment>Your comment is live. Everyone can see it.</comment>
+  </data>
+  <data name="report.title" xml:space="preserve">
+    <value>Siyale bay ekip nou an</value>
+    <comment>Report to our team</comment>
+  </data>
+  <data name="report.lead" xml:space="preserve">
+    <value>Se ekip Kreyol Music la sèl ki wè rapò ou a. Fanatik la p ap konnen se ou.</value>
+    <comment>Only the Kreyol Music team sees your report. The fan won’t know it was you.</comment>
+  </data>
+  <data name="report.why" xml:space="preserve">
+    <value>Ki pwoblèm ki genyen?</value>
+    <comment>What is wrong?</comment>
+  </data>
+  <data name="report.insult" xml:space="preserve">
+    <value>Ensilt oswa rayisman</value>
+    <comment>Insulting or hateful</comment>
+  </data>
+  <data name="report.spam" xml:space="preserve">
+    <value>Spam oswa piblisite</value>
+    <comment>Spam or advertising</comment>
+  </data>
+  <data name="report.scam" xml:space="preserve">
+    <value>Yon twonpri, oswa l ap mande lajan</value>
+    <comment>A scam, or asks for money</comment>
+  </data>
+  <data name="report.private" xml:space="preserve">
+    <value>Li pataje enfòmasyon prive yon moun</value>
+    <comment>Shares someone’s private details</comment>
+  </data>
+  <data name="report.other" xml:space="preserve">
+    <value>Yon lòt bagay</value>
+    <comment>Something else</comment>
+  </data>
+  <data name="report.send" xml:space="preserve">
+    <value>Voye rapò a</value>
+    <comment>Send report</comment>
+  </data>
+  <data name="report.cancel" xml:space="preserve">
+    <value>Anile</value>
+    <comment>Cancel</comment>
+  </data>
+  <data name="report.done" xml:space="preserve">
+    <value>Mèsi. Ekip nou an pral gade sa.</value>
+    <comment>Thank you. Our team will look at it.</comment>
+  </data>
+  <data name="fans.set.title" xml:space="preserve">
+    <value>Paj fanatik ou</value>
+    <comment>Your fan page</comment>
+  </data>
+  <data name="fans.set.lead" xml:space="preserve">
+    <value>Se ou ki deside sa lòt fanatik wè.</value>
+    <comment>You decide what other fans see.</comment>
+  </data>
+  <data name="fans.set.who" xml:space="preserve">
+    <value>Kiyès ki ka louvri l</value>
+    <comment>Who can open it</comment>
+  </data>
+  <data name="fans.set.open" xml:space="preserve">
+    <value>Fanatik ka louvri paj mwen</value>
+    <comment>Fans can open my page</comment>
+  </data>
+  <data name="fans.set.openText" xml:space="preserve">
+    <value>Lè sa a dezaktive, non ou nan kominote a pa mennen okenn kote.</value>
+    <comment>When this is off, your name in the community leads nowhere.</comment>
+  </data>
+  <data name="fans.set.follow" xml:space="preserve">
+    <value>Fanatik ka swiv mwen</value>
+    <comment>Fans can follow me</comment>
+  </data>
+  <data name="fans.set.followText" xml:space="preserve">
+    <value>Yo konn sa lè ou kòmanse yon diskisyon.</value>
+    <comment>They hear about it when you start a thread.</comment>
+  </data>
+  <data name="fans.set.also" xml:space="preserve">
+    <value>Montre tou</value>
+    <comment>Also show</comment>
+  </data>
+  <data name="fans.set.alsoText" xml:space="preserve">
+    <value>Anyen la a p ap parèt toutotan ou pa koche l.</value>
+    <comment>Nothing here shows until you tick it.</comment>
+  </data>
+  <data name="fans.set.culture" xml:space="preserve">
+    <value>Kilti mwen</value>
+    <comment>My culture</comment>
+  </data>
+  <data name="fans.set.genres" xml:space="preserve">
+    <value>Mizik mwen renmen</value>
+    <comment>My favourite music</comment>
+  </data>
+  <data name="fans.set.artists" xml:space="preserve">
+    <value>Atis mwen swiv</value>
+    <comment>Artists I follow</comment>
+  </data>
+  <data name="fans.set.playlists" xml:space="preserve">
+    <value>Lis mizik mwen pataje</value>
+    <comment>My shared playlists</comment>
+  </data>
+  <data name="fans.set.playlistsText" xml:space="preserve">
+    <value>Lis mizik prive pa janm parèt.</value>
+    <comment>Private playlists never appear.</comment>
+  </data>
+  <data name="fans.set.nothing" xml:space="preserve">
+    <value>Poko chwazi anyen.</value>
+    <comment>Nothing chosen yet.</comment>
+  </data>
+  <data name="fans.set.always" xml:space="preserve">
+    <value>Toujou parèt: non ou, foto ou, ak piblikasyon ki an liy.</value>
+    <comment>Always shown: your name, your photo, and posts that are live.</comment>
+  </data>
+  <data name="fans.set.never" xml:space="preserve">
+    <value>Pa janm parèt: imèl ou, vil ou ak evènman kote ou prale.</value>
+    <comment>Never shown: your email, your city and the events you are going to.</comment>
+  </data>
+  <data name="fans.set.save" xml:space="preserve">
+    <value>Anrejistre</value>
+    <comment>Save</comment>
+  </data>
+  <data name="fans.set.see" xml:space="preserve">
+    <value>Gade paj mwen</value>
+    <comment>See my page</comment>
+  </data>
+  <data name="fans.set.saved" xml:space="preserve">
+    <value>Anrejistre.</value>
+    <comment>Saved.</comment>
+  </data>
+  <data name="fans.set.blocked" xml:space="preserve">
+    <value>Fanatik ou bloke</value>
+    <comment>Fans you blocked</comment>
+  </data>
+  <data name="moderation.check" xml:space="preserve">
+    <value>Pou verifye</value>
+    <comment>To check</comment>
+  </data>
+  <data name="moderation.checkLead" xml:space="preserve">
+    <value>Repons fanatik nou fè konfyans yo deja an liy. Li yo lè ou gen tan. Sa yo siyale yo vini an premye.</value>
+    <comment>Replies from trusted fans are already live. Read them when you have time. Reported ones come first.</comment>
+  </data>
+  <data name="moderation.fan" xml:space="preserve">
+    <value>Fanatik</value>
+    <comment>Fan</comment>
+  </data>
+  <data name="moderation.reports" xml:space="preserve">
+    <value>Siyale ({0})</value>
+    <comment>Reported ({0})</comment>
+  </data>
+  <data name="moderation.keep" xml:space="preserve">
+    <value>Li bon</value>
+    <comment>Looks good</comment>
   </data>
 </root>

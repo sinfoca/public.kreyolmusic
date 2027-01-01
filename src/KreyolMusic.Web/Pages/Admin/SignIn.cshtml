@@ -3,7 +3,7 @@
 @{ ViewData["Title"] = "Sign in"; }
 <section class="admin-signin">
     <h1>Admin sign-in</h1>
-    <p class="hint">Use the email and password of your Kreyol Music admin account.</p>
+    <p class="hint">Use the email and password of your Kreyol Music admin account. You will then enter a code from your authenticator app.</p>
     @if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
     <form method="post">
         <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
@@ -11,5 +11,5 @@
         <label>Password <input type="password" name="password" autocomplete="current-password" required maxlength="200" /></label>
         <button type="submit">Sign in</button>
     </form>
-    <p class="hint">Forgot your password? Reset it on the <a href="https://www.kreyolmusic.com/admin/login">current admin's sign-in page</a>.</p>
+    <p><a href="/admin/forgot-password">Forgot your password?</a></p>
 </section>

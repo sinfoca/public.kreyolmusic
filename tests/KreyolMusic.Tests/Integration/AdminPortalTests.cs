@@ -19,7 +19,7 @@ public sealed class AdminPortalTests : IAsyncLifetime
     private async Task<HttpClient> SignInAsync(string email, string password)
     {
         var client = _factory.Browser();
-        var r = await client.SubmitFormAsync("/admin/sign-in", new() { ["email"] = email, ["password"] = password });
+        var r = await client.AdminSignInAsync(_factory, new() { ["email"] = email, ["password"] = password });
         Assert.Equal(HttpStatusCode.Redirect, r.StatusCode);
         Assert.Equal("/admin", r.Location());
         return client;
@@ -48,7 +48,7 @@ public sealed class AdminPortalTests : IAsyncLifetime
     public async Task Owner_signs_in_with_email_and_password_and_sees_every_section()
     {
         var client = _factory.Browser();
-        var r = await client.SubmitFormAsync("/admin/sign-in?returnUrl=%2Fadmin%2Flog",
+        var r = await client.AdminSignInAsync(_factory,
             new() { ["email"] = "Owner@Example.com ", ["password"] = "owner-pass-1", ["returnUrl"] = "/admin/log" });
         Assert.Equal("/admin/log", r.Location());
         var cookie = string.Join(";", r.Headers.GetValues("Set-Cookie")).ToLowerInvariant();
@@ -58,24 +58,25 @@ public sealed class AdminPortalTests : IAsyncLifetime
         Assert.Contains("samesite=strict", cookie);
 
         var home = await TextAsync(client, "/admin");
-        Assert.Contains("Welcome, Steeve M2", home);
-        foreach (var s in new[] { "Articles to review", "Comments waiting", "Businesses to approve", "Latest live articles", "Latest actions" })
-            Assert.Contains($"<h3>{s}</h3>", home);
-        foreach (var s in new[] { "Needs your attention", "Articles", "Events", "Music &amp; artists", "Community", "Businesses", "Fans", "Admin activity" })
-            Assert.Contains($">{s}</h2>", home);
-        Assert.Contains("href=\"#dash-music\"", home);
-        Assert.Contains("href=\"/admin/music\"", home);
-        Assert.DoesNotContain("Still on the current admin", home);
-        Assert.Contains("href=\"/admin/articles/new\"", home);
-        Assert.Contains("Signed in", home);
-        Assert.Contains("href=\"/admin/admins\"", home);
+        Assert.Contains("Good morning, Steeve", home);
+        // The menu: everything an owner manages, with Settings last.
+        foreach (var url in new[] { "/admin/todo", "/admin/articles", "/admin/events", "/admin/music", "/admin/artists", "/admin/community", "/admin/fans",
+                     "/admin/quiz", "/admin/contests", "/admin/business", "/admin/qr-codes", "/admin/admins", "/admin/articles/new", "/admin/figures" })
+            Assert.Contains($"href=\"{url}\"", home);
+        var figures = await TextAsync(client, "/admin/figures");
+        foreach (var s in new[] { "Articles to review", "Fan posts waiting", "Businesses to approve", "Latest live articles", "Latest actions" })
+            Assert.Contains($"<h3>{s}</h3>", figures);
+        foreach (var s in new[] { "Needs your attention", "Articles", "Events", "Music &amp; artists", "Fan posts", "Listings", "Fans", "Admin activity" })
+            Assert.Contains($">{s}</h2>", figures);
+        Assert.Contains("href=\"#dash-music\"", figures);
+        Assert.Contains("Signed in", figures);
         Assert.Contains("signin", await TextAsync(client, "/admin/log"));
     }
 
     [DbFact]
     public async Task Return_urls_outside_the_admin_are_ignored()
     {
-        var r = await _factory.Browser().SubmitFormAsync("/admin/sign-in",
+        var r = await _factory.Browser().AdminSignInAsync(_factory,
             new() { ["email"] = "owner@example.com", ["password"] = "owner-pass-1", ["returnUrl"] = "//evil.example.com/admin" });
         Assert.Equal("/admin", r.Location());
     }
@@ -116,13 +117,15 @@ public sealed class AdminPortalTests : IAsyncLifetime
     {
         var editor = await SignInAsync("editor@example.com", "editor-pass-1");
         var home = await TextAsync(editor, "/admin");
-        Assert.Contains("<h3>Articles to review</h3>", home);
-        Assert.Contains("<h3>Comments waiting</h3>", home);
-        Assert.DoesNotContain("<h3>Businesses to approve</h3>", home);
-        Assert.DoesNotContain(">Admin activity</h2>", home);
-        Assert.DoesNotContain("href=\"#dash-business\"", home);
-        Assert.DoesNotContain("Still on the current admin", home);
-        Assert.DoesNotContain("href=\"/admin/admins\"", home);
+        foreach (var url in new[] { "/admin/articles", "/admin/community", "/admin/fans", "/admin/quiz" }) Assert.Contains($"href=\"{url}\"", home);
+        foreach (var url in new[] { "/admin/events", "/admin/music", "/admin/artists", "/admin/business", "/admin/contests", "/admin/qr-codes", "/admin/admins" })
+            Assert.DoesNotContain($"href=\"{url}", home);
+        var figures = await TextAsync(editor, "/admin/figures");
+        Assert.Contains("<h3>Articles to review</h3>", figures);
+        Assert.Contains("<h3>Fan posts waiting</h3>", figures);
+        Assert.DoesNotContain("<h3>Businesses to approve</h3>", figures);
+        Assert.DoesNotContain(">Admin activity</h2>", figures);
+        Assert.DoesNotContain("href=\"#dash-business\"", figures);
 
         foreach (var url in new[] { "/admin/business", "/admin/admins", "/admin/log" })
         {
@@ -190,7 +193,7 @@ public sealed class AdminPortalTests : IAsyncLifetime
         await Fans.ExecAsync($"update public.tprofile set role = 'member' where id = '{EditorId}'");
         var r = await editor.GetAsync("/admin");
         Assert.Equal(HttpStatusCode.Redirect, r.StatusCode);
-        Assert.Equal("/admin/sign-in", r.Location());
+        Assert.Contains("/admin/sign-in", r.Location());
     }
 
     [DbFact]

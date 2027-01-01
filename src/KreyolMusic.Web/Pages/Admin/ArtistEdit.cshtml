@@ -10,37 +10,25 @@
     <script src="~/js/admin-editor.js" asp-append-version="true" defer></script>
     <script src="~/js/admin-image-crop.js" asp-append-version="true" defer></script>
 }
-<div class="admin-head">
-    <div>
-        <p class="crumbs"><a href="/admin/artists">Artists</a> /</p>
-        <h1>@(Model.IsNew ? "New artist" : a!.Name)</h1>
+<form method="post" action="@action" enctype="multipart/form-data" class="article-form" asp-antiforgery="true">
+    <div class="edit-head">
+        <div>
+            <p class="crumbs"><a href="/admin/artists"><partial name="_Icon" model='"back"' />Artists</a></p>
+            <div class="edit-title"><h1>@(Model.IsNew ? "New artist" : a!.Name)</h1>@if (a is not null) { <span class="state state-@a.State">@ArtistsModel.StateLabel(a.State)</span> }@if (a?.State == ArticleStates.Live) { <a href="@Model.PublicUrl" rel="noopener">View on the site</a> }</div>
+        </div>
+        <div class="edit-buttons">
+            <button type="submit">@(Model.IsNew ? "Add artist" : "Save")</button>
+        </div>
     </div>
+    @if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
     @if (a is not null)
     {
-        <p class="article-status">
-            <span class="state state-@a.State">@ArtistsModel.StateLabel(a.State)</span>
-            @if (a.State == ArticleStates.Live) { <a href="@Model.PublicUrl" rel="noopener">View on the site</a> }
-        </p>
-    }
-</div>
-@if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
-@if (a is not null)
-{
-    <nav class="admin-tabs" aria-label="Biography language">
-        @foreach (var l in Languages.All)
+        <input type="hidden" name="Language" value="@Model.Language" />
+        if (!Model.EditingOriginal)
         {
-            var has = a.Langs.Contains(l);
-            <a href="/admin/artists/@a.ArtistId?lang=@l" aria-current="@(Model.Language == l ? "page" : null)" class="@(has ? "" : "missing")">
-                @Languages.NativeName(l)@(a.OriginalLang == l ? " · original" : has ? "" : " · missing")
-            </a>
+            <p class="admin-flag">You're editing the @Languages.NativeName(Model.Language) biography. Everything else applies to every language.</p>
         }
-    </nav>
-    @if (!Model.EditingOriginal)
-    {
-        <p class="hint">You're editing the @Languages.NativeName(Model.Language) biography. Everything else applies to every language.</p>
     }
-}
-<form method="post" action="@action" enctype="multipart/form-data" class="article-form" asp-antiforgery="true">
     <div class="article-grid">
         <div class="article-text">
             <label>Name
@@ -63,10 +51,6 @@
                 <div class="editor short" contenteditable="true" hidden aria-labelledby="body-label" role="textbox" aria-multiline="true"></div>
                 <textarea name="Bio" rows="10" class="editor-source" aria-labelledby="body-label">@Model.Bio</textarea>
             </div>
-            @if (a is not null && Model.EditingOriginal && a.Langs.Count > 1)
-            {
-                <label class="check"><input type="checkbox" name="RefreshTranslations" value="true" /> Translate the other languages again from this biography</label>
-            }
             <fieldset class="event-links">
                 <legend>Links</legend>
                 <div class="two">
@@ -102,66 +86,89 @@
                 </section>
             }
         </div>
-        <aside class="article-side">
-            <label>Language
-                @if (a is null)
-                {
-                    <select name="Language">
-                        @foreach (var l in Languages.All) { <option value="@l" selected="@(Model.Language == l)">@Languages.NativeName(l)</option> }
-                    </select>
-                }
-                else
-                {
-                    <input type="hidden" name="Language" value="@Model.Language" />
-                    <input type="text" value="@Languages.NativeName(Model.Language)" readonly />
-                }
-            </label>
-            <label>Role
-                <select name="RoleId" required>
-                    <option value="">Choose a role</option>
-                    <optgroup label="Artists">
-                        @foreach (var r in Model.Roles.Where(r => !r.IsStaff)) { <option value="@r.RoleId" selected="@(Model.RoleId == r.RoleId)">@r.Title</option> }
-                    </optgroup>
-                    <optgroup label="Kreyol Music team">
-                        @foreach (var r in Model.Roles.Where(r => r.IsStaff)) { <option value="@r.RoleId" selected="@(Model.RoleId == r.RoleId)">@r.Title</option> }
-                    </optgroup>
-                </select>
-            </label>
-            <label>Culture
-                <select name="SiteId">
-                    <option value="0" selected="@(Model.SiteId == 0)">General</option>
-                    @foreach (var s in Model.Sites.OrderBy(s => s.Name)) { <option value="@s.SiteId" selected="@(Model.SiteId == s.SiteId)">@s.Name</option> }
-                </select>
-            </label>
-            <label>Status
-                <select name="Status">
-                    @foreach (var s in new[] { CatalogStatus.Live, CatalogStatus.Pending, CatalogStatus.Inactive, CatalogStatus.Removed })
-                    {
-                        <option value="@s" selected="@(Model.Status == s)">@CatalogStatus.Label(s)</option>
-                    }
-                </select>
-            </label>
-            <label class="check"><input type="checkbox" name="IsSolo" value="true" checked="@Model.IsSolo" /> Solo artist</label>
-            <label class="check"><input type="checkbox" name="Collaborating" value="true" checked="@Model.Collaborating" /> Collaborating with Kreyol Music <small>Shows a full profile page on the site.</small></label>
-            <fieldset class="image-field">
-                <legend>Photo</legend>
-                @if (Model.ImageUrl is { } img)
-                {
-                    <img src="@img" alt="" class="image-preview square" />
-                    <label class="check"><input type="checkbox" name="RemoveImage" value="true" /> Remove this photo</label>
-                }
-                <input type="file" name="Image" accept="image/jpeg,image/png,image/webp" />
-                <div class="cropper square" hidden data-width="1000" data-height="1000">
-                    <canvas tabindex="0" aria-label="Photo crop, square. Drag or use the arrow keys to move."></canvas>
-                    <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
-                    <small class="crop-note"></small>
+        <div class="article-side">
+            <details class="card side-card" open>
+                <summary>Role and status<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    <label>Role
+                        <select name="RoleId" required>
+                            <option value="">Choose a role</option>
+                            <optgroup label="Artists">
+                                @foreach (var r in Model.Roles.Where(r => !r.IsStaff)) { <option value="@r.RoleId" selected="@(Model.RoleId == r.RoleId)">@r.Title</option> }
+                            </optgroup>
+                            <optgroup label="Kreyol Music team">
+                                @foreach (var r in Model.Roles.Where(r => r.IsStaff)) { <option value="@r.RoleId" selected="@(Model.RoleId == r.RoleId)">@r.Title</option> }
+                            </optgroup>
+                        </select>
+                    </label>
+                    <label>Culture
+                        <select name="SiteId">
+                            <option value="0" selected="@(Model.SiteId == 0)">General</option>
+                            @foreach (var s in Model.Sites.OrderBy(s => s.Name)) { <option value="@s.SiteId" selected="@(Model.SiteId == s.SiteId)">@s.Name</option> }
+                        </select>
+                    </label>
+                    <label>Status
+                        <select name="Status">
+                            @foreach (var s in new[] { CatalogStatus.Live, CatalogStatus.Pending, CatalogStatus.Inactive, CatalogStatus.Removed })
+                            {
+                                <option value="@s" selected="@(Model.Status == s)">@CatalogStatus.Label(s)</option>
+                            }
+                        </select>
+                    </label>
+                    <label class="check"><input type="checkbox" name="IsSolo" value="true" checked="@Model.IsSolo" /> Solo artist</label>
+                    <label class="check"><input type="checkbox" name="Collaborating" value="true" checked="@Model.Collaborating" /> Collaborating with Kreyol Music <small>Shows a full profile page on the site.</small></label>
                 </div>
-                <small>JPEG, PNG or WebP, 5 MB at most. Cropped to a 1000 × 1000 square.</small>
-            </fieldset>
-            <div class="article-buttons">
-                <button type="submit">@(Model.IsNew ? "Add artist" : "Save")</button>
-            </div>
+            </details>
+            <details class="card side-card" open>
+                <summary>Photo<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    <fieldset class="image-field">
+                        <legend class="sr">Photo</legend>
+                        @if (Model.ImageUrl is { } img)
+                        {
+                            <img src="@img" alt="" class="image-preview square" />
+                            <label class="check"><input type="checkbox" name="RemoveImage" value="true" /> Remove this photo</label>
+                        }
+                        <input type="file" name="Image" accept="image/jpeg,image/png,image/webp" />
+                        <div class="cropper square" hidden data-width="1000" data-height="1000">
+                            <canvas tabindex="0" aria-label="Photo crop, square. Drag or use the arrow keys to move."></canvas>
+                            <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
+                            <small class="crop-note"></small>
+                        </div>
+                        <small>JPEG, PNG or WebP, 5 MB at most. Cropped to a 1000 × 1000 square.</small>
+                    </fieldset>
+                </div>
+            </details>
+            <details class="card side-card" open>
+                <summary>Languages<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    @if (a is not null)
+                    {
+                        <ul class="lang-list">
+                            @foreach (var l in Languages.All)
+                            {
+                                var has = a.Langs.Contains(l);
+                                var original = a.OriginalLang == l;
+                                <li><a href="/admin/artists/@a.ArtistId?lang=@l" aria-current="@(Model.Language == l ? "page" : null)">@Languages.NativeName(l) <span class="state @(original ? "state-offline" : has ? "state-live" : "state-pending")">@(original ? "Original" : has ? "Done" : "Missing")</span></a></li>
+                            }
+                        </ul>
+                        <p class="hint">These are the biography’s languages. Missing ones are translated automatically.</p>
+                        @if (Model.EditingOriginal && a.Langs.Count > 1)
+                        {
+                            <label class="check"><input type="checkbox" name="RefreshTranslations" value="true" /> Translate the other languages again from this biography</label>
+                        }
+                    }
+                    else
+                    {
+                        <label>Language of the biography
+                            <select name="Language">
+                                @foreach (var l in Languages.All) { <option value="@l" selected="@(Model.Language == l)">@Languages.NativeName(l)</option> }
+                            </select>
+                        </label>
+                    }
+                </div>
+            </details>
             @if (a is not null) { <p class="hint">#@a.ArtistId</p> }
-        </aside>
+        </div>
     </div>
 </form>

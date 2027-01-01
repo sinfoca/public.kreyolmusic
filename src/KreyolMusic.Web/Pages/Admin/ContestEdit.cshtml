@@ -7,7 +7,7 @@
 }
 <div class="admin-head">
     <div>
-        <p class="crumbs"><a href="/admin/contests">Contests</a> /@if (Model.Id is not null) { <a href="/admin/contests/@Model.Id"> @Model.TitleEn</a> <text>/</text> }</p>
+        <p class="crumbs">@if (Model.Id is null) { <a href="/admin/contests"><partial name="_Icon" model='"back"' />Contests</a> } else { <a href="/admin/contests/@Model.Id"><partial name="_Icon" model='"back"' />@Model.TitleEn</a> }</p>
         <h1>@Model.Title</h1>
     </div>
 </div>
@@ -63,6 +63,12 @@
             }
             <button type="button" class="plain" id="add-prize" hidden>Add a prize</button>
             <p class="hint">Choose “Something else” for a prize that isn't shipped, such as a ticket or a call with an artist: you then write to the winner yourself. To remove a prize, clear its fields.</p>
+            <h2>Extra rules</h2>
+            <p class="hint">Optional. The site already writes the rules from this form. Add your own here, one per line, such as “One prize per household.” Fans see them with the rest. The site can't check them for you: before you email a winner or send a prize, check that they followed them.</p>
+            <div class="two">
+                <label>Extra rules in English <textarea name="ExtraRulesEn" rows="6" maxlength="3000">@Model.ExtraRulesEn</textarea></label>
+                <label>Extra rules in French <textarea name="ExtraRulesFr" rows="6" maxlength="3000">@Model.ExtraRulesFr</textarea></label>
+            </div>
         </div>
         <aside class="article-side">
             <label>Opens <small>Montréal time.</small> <input type="datetime-local" name="Opens" value="@Model.Opens?.ToString("yyyy-MM-ddTHH:mm")" required /></label>

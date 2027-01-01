@@ -30,7 +30,8 @@ public enum ContestPhase { Draft, Upcoming, Open, Closed, Cancelled }
 
 public sealed record Contest(long ContestId, string TitleEn, string TitleFr, string? IntroEn, string? IntroFr, string Sponsor,
     DateTimeOffset OpensAt, DateTimeOffset ClosesAt, IReadOnlyList<string> Countries, string Status, string? RulesEn, string? RulesFr,
-    DateTimeOffset? DrawnAt, int? EntriesDrawn, DateTimeOffset UpdatedAt, Guid? ImageId, long Entries, IReadOnlyList<ContestPrize> Prizes)
+    DateTimeOffset? DrawnAt, int? EntriesDrawn, DateTimeOffset UpdatedAt, Guid? ImageId, long Entries, IReadOnlyList<ContestPrize> Prizes,
+    string? ExtraRulesEn = null, string? ExtraRulesFr = null)
 {
     public string Title(string lang) => ContestLang.For(lang) == "fr" ? TitleFr : TitleEn;
     public string? Intro(string lang) => ContestLang.For(lang) == "fr" ? IntroFr : IntroEn;
@@ -89,6 +90,9 @@ public sealed class ContestForm
     public string? TitleFr { get; init; }
     public string? IntroEn { get; init; }
     public string? IntroFr { get; init; }
+    /// <summary>The owner's own rules, added to those the site writes.</summary>
+    public string? ExtraRulesEn { get; init; }
+    public string? ExtraRulesFr { get; init; }
     public string? Sponsor { get; init; }
     public DateTimeOffset? OpensAt { get; init; }
     public DateTimeOffset? ClosesAt { get; init; }
@@ -102,6 +106,9 @@ public sealed class ContestForm
         static bool Between(string? s, int min, int max) => s?.Trim().Length is { } n && n >= min && n <= max;
         if (!Between(TitleEn, 3, 90) || !Between(TitleFr, 3, 90)) return "Give the contest a title in English and in French, 3 to 90 letters.";
         if (IntroEn?.Length > 1000 || IntroFr?.Length > 1000) return "The description can have 1,000 letters at most.";
+        if (ExtraRulesEn?.Length > 3000 || ExtraRulesFr?.Length > 3000) return "The extra rules can have 3,000 letters at most.";
+        if (string.IsNullOrWhiteSpace(ExtraRulesEn) != string.IsNullOrWhiteSpace(ExtraRulesFr))
+            return "Write the extra rules in English and in French, or leave both empty.";
         if (!Between(Sponsor, 5, 300)) return "Write who runs the contest, with a mailing address. The rules must say it.";
         if (OpensAt is not { } opens || ClosesAt is not { } closes) return "Choose when the contest opens and closes.";
         if (closes <= opens) return "The contest must close after it opens.";
@@ -201,7 +208,8 @@ public sealed class ContestService(IContestStore store, IAdminStore admins, Time
         admins.LogAsync(owner.UserId, owner.Email, action, detail, ip, time.GetUtcNow(), ct);
 }
 
-/// <summary>IContestStore over fans.fn_public_contest_* and fn_public_admin_contest_* (database/fans/033_contests.sql).</summary>
+/// <summary>IContestStore over fans.fn_public_contest_* and fn_public_admin_contest_* (database/fans/033_contests.sql,
+/// 040_contest_extra_rules.sql).</summary>
 public sealed class NpgsqlContestStore(NpgsqlDataSource db) : IContestStore
 {
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
@@ -266,7 +274,8 @@ public sealed class NpgsqlContestStore(NpgsqlDataSource db) : IContestStore
             P("p_title_en", f.TitleEn), P("p_title_fr", f.TitleFr), P("p_intro_en", NpgsqlDbType.Text, f.IntroEn), P("p_intro_fr", NpgsqlDbType.Text, f.IntroFr),
             P("p_sponsor", f.Sponsor), P("p_opens_at", f.OpensAt!.Value.ToUniversalTime()), P("p_closes_at", f.ClosesAt!.Value.ToUniversalTime()),
             P("p_countries", f.Countries.ToArray()), P("p_prizes", JsonSerializer.Serialize(f.Prizes, Json)),
-            P("p_image_id", NpgsqlDbType.Uuid, f.ImageId), P("p_now", now)),
+            P("p_image_id", NpgsqlDbType.Uuid, f.ImageId), P("p_now", now),
+            P("p_extra_rules_en", NpgsqlDbType.Text, f.ExtraRulesEn), P("p_extra_rules_fr", NpgsqlDbType.Text, f.ExtraRulesFr)),
             r => (r.IsDBNull(0) ? (long?)null : r.GetInt64(0), r.GetString(1)), ct))[0];
 
     public Task<string> PublishAsync(Guid actorId, long contestId, DateTimeOffset version, string rulesEn, string rulesFr, DateTimeOffset now, CancellationToken ct = default) =>
@@ -302,7 +311,7 @@ public sealed class NpgsqlContestStore(NpgsqlDataSource db) : IContestStore
     private static Contest ToContest(NpgsqlDataReader r) => new(r.GetInt64(0), r.GetString(1), r.GetString(2), Text(r, 3), Text(r, 4),
         r.GetString(5), Time(r, 6)!.Value, Time(r, 7)!.Value, r.GetFieldValue<string[]>(8), r.GetString(9), Text(r, 10), Text(r, 11), Time(r, 12),
         r.IsDBNull(13) ? null : r.GetInt32(13), Time(r, 14)!.Value, r.IsDBNull(15) ? null : r.GetGuid(15), r.GetInt64(16),
-        JsonSerializer.Deserialize<List<ContestPrize>>(r.GetString(17), Json)!);
+        JsonSerializer.Deserialize<List<ContestPrize>>(r.GetString(17), Json)!, Text(r, 18), Text(r, 19));
 
     private static string? Text(NpgsqlDataReader r, int i) => r.IsDBNull(i) ? null : r.GetString(i);
     private static DateTimeOffset? Time(NpgsqlDataReader r, int i) => r.IsDBNull(i) ? null : r.GetFieldValue<DateTimeOffset>(i);

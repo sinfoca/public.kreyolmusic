@@ -2,6 +2,7 @@
 @inject SiteRegistry Sites
 @inject RadioOptions Radio
 @inject AboutOptions About
+@inject FanBell Bell
 @{
     var meta = ViewData[PageMeta.ViewDataKey] as PageMeta;
     var lang = Context.CurrentLang();
@@ -11,6 +12,7 @@
     var image = meta?.ImageUrl ?? MediaUrls.Resolve(Storage, Storage.DefaultShareImage);
     var signedIn = User.Identity?.IsAuthenticated == true;
     var sites = await Sites.AllAsync();
+    int? news = User.MemberId() is { } fanId && signedIn ? await Bell.CountAsync(fanId, Context.RequestAborted) : null;
     var logo = MediaUrls.Resolve(Storage, Storage.DefaultShareImage);
     // Which main section this page belongs to, for aria-current in the nav.
     var pathSegs = (Context.Request.Path.Value ?? "/").Split('/', StringSplitOptions.RemoveEmptyEntries);
@@ -37,6 +39,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@title</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     @if (!string.IsNullOrWhiteSpace(meta?.Description))
     {
         <meta name="description" content="@meta.Description" />
@@ -115,6 +119,7 @@
                 @if (logo is not null) { <img src="@logo" alt="" width="52" height="40" /> }
                 <span class="wordmark">KREYOL <span>MUSIC</span></span>
             </a>
+            @if (news is { } n) { <partial name="_Bell" model='(lang, n, "bell-phone")' /> }
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="@T("nav.menu")">
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="bar1" d="M4 7h16" /><path class="bar2" d="M4 12h16" /><path class="bar3" d="M4 17h16" /></svg>
             </button>
@@ -155,6 +160,7 @@
                     <a href="@SiteUrls.Moderation(lang)" aria-current="@Current("moderation")">@T("nav.moderation")</a>
                 }
                 <a class="nav-radio" href="@SiteUrls.Radio(lang)" aria-current="@Current("radio")"><span class="live-dot" aria-hidden="true"></span>@T("radio.live") <span class="nav-radio-label">@T("nav.radio")</span></a>
+                @if (news is { } count) { <partial name="_Bell" model='(lang, count, "bell-wide")' /> }
                 @if (signedIn)
                 {
                     <a class="nav-cta" href="@SiteUrls.Account(lang)" aria-current="@Current("account")">@T("nav.account")</a>
@@ -237,6 +243,7 @@
                         <li><a href="@SiteUrls.NewsList(lang)">@T("nav.news")</a></li>
                         <li><a href="@SiteUrls.Events(lang)">@T("nav.events")</a></li>
                         <li><a href="@SiteUrls.Contests(lang)">@T("contests.title")</a></li>
+                        <li><a href="@SiteUrls.Quiz(lang)">@T("quiz.title")</a></li>
                         <li><a href="@SiteUrls.Marketplace(lang)">@T("nav.marketplace")</a></li>
                         <li><a href="@SiteUrls.Shop(lang)">@T("nav.store")</a></li>
                         <li><a href="@SiteUrls.Search(lang)">@T("nav.search")</a></li>
@@ -266,6 +273,7 @@
                         <li><a href="mailto:@About.ContactEmail">@T("footer.contact")</a></li>
                         <li><a href="@SiteUrls.TermsOfUse(lang)">@T("legal.terms.title")</a></li>
                         <li><a href="@SiteUrls.UserAgreements(lang)">@T("legal.agreements.title")</a></li>
+                        <li><a href="@SiteUrls.CommunityGuidelines(lang)">@T("legal.guidelines.title")</a></li>
                     </ul>
                     @if (Radio.AppleAppUrl is not null || Radio.GooglePlayUrl is not null)
                     {

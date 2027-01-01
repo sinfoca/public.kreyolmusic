@@ -1,0 +1,106 @@
+@page "/admin/fans/{id:guid}"
+@model KreyolMusic.Web.Pages.Admin.FanModel
+@using KreyolMusic.Core.Admin
+@using KreyolMusic.Core.Social
+@{
+    var f = Model.Fan;
+    var t = Model.Trust;
+    void Choice(string mode, string title, string detail)
+    {
+        <label><input type="radio" name="mode" value="@mode" checked="@(t.Mode == mode)" /> <span><strong>@title</strong> @detail</span></label>
+    }
+}
+<p class="crumbs"><a href="/admin/fans"><partial name="_Icon" model='"back"' />Fan accounts</a></p>
+<h1>@f.Name</h1>
+<div class="profile-card">
+    <div>
+        <p class="title">@f.Email <partial name="_FanState" model="f" /></p>
+        <p class="meta">Joined @f.CreatedAt.ToString("d MMM yyyy")@(f.LastLoginAt is { } last ? " · Last sign-in " + last.ToString("d MMM yyyy") : "") · @f.Posts @(f.Posts == 1 ? "post" : "posts"), @f.Refused refused · @f.Warnings @(f.Warnings == 1 ? "warning" : "warnings") · @Model.Trust.Followers @(Model.Trust.Followers == 1 ? "follower" : "followers")</p>
+    </div>
+</div>
+
+@if (f.IsLimited)
+{
+    <section class="admin-flag">
+        <p>@(f.IsSuspended ? "This fan can't sign in, post, react or vote." : $"This fan can sign in, but can't post, react or vote in the community until {f.PausedUntil:d MMM yyyy, HH:mm} UTC.")</p>
+        <form method="post" action="/admin/fans/@f.MemberId?handler=act" asp-antiforgery="true">
+            <button type="submit" name="act" value="restore">@(f.IsSuspended ? "Undo the suspension" : "End the pause now")</button>
+        </form>
+    </section>
+}
+@if (f.CanModerate)
+{
+    <p class="hint">@f.Name is a moderator, so you can't warn, pause or suspend them. An owner has to remove them under Settings, Moderators first.</p>
+}
+else if (!f.IsSuspended)
+{
+    <section class="admin-item">
+        <h2>Do something about this fan</h2>
+        <form method="post" action="/admin/fans/@f.MemberId?handler=act" asp-antiforgery="true" class="fan-act">
+            <fieldset>
+                <legend>What to do</legend>
+                <label><input type="radio" name="act" value="warn" required /> <span><strong>Warn</strong> They can still post.</span></label>
+                @foreach (var days in FanAction.PauseDays)
+                {
+                    <label><input type="radio" name="act" value="pause-@days" /> <span><strong>Pause for @days days</strong> They can sign in, but not post, react or vote.</span></label>
+                }
+                <label><input type="radio" name="act" value="suspend" /> <span><strong>Suspend</strong> They can't sign in any more, until you undo it.</span></label>
+            </fieldset>
+            <label class="reason">Reason <small>We email it to the fan as you write it. Their language: @KreyolMusic.Core.Routing.Languages.NativeName(f.Lang).</small>
+                <textarea name="reason" rows="4" minlength="@FanAction.MinReason" maxlength="@FanAction.MaxReason" required>@Model.Reason</textarea></label>
+            <label><input type="checkbox" name="takeDown" value="true" /> <span>Also take down everything they posted</span></label>
+            <button type="submit">Save and email the fan</button>
+        </form>
+    </section>
+}
+
+<section class="admin-item" id="trust">
+    <h2>Do their replies wait for approval?</h2>
+    <p class="@(t.IsLive ? "trust-on" : "hint")">
+        @if (t is { Mode: TrustMode.Auto, Earned: true }) { <strong>@(t.Since is { } since ? $"Trusted since {since:d MMM yyyy}." : "Trusted.")</strong> <text>Their replies appear right away.</text> }
+        else if (t.Mode == TrustMode.Never) { <text>An admin chose this: their replies appear right away.</text> }
+        else if (t.Mode == TrustMode.Always) { <text>An admin chose this: every reply waits.</text> }
+        else { <text>Not trusted yet: every reply waits. @t.Approved approved @(t.Approved == 1 ? "post" : "posts") so far.</text> }
+    </p>
+    <form method="post" action="/admin/fans/@f.MemberId?handler=trust" asp-antiforgery="true" class="fan-act">
+        <fieldset aria-label="Do their replies wait for approval?">
+            @{ Choice(TrustMode.Auto, "Decide automatically", "Trusted after 3 approved posts, with nothing refused and no warning in the last 90 days."); }
+            @{ Choice(TrustMode.Always, "Always wait", "Every reply needs your approval."); }
+            @{ Choice(TrustMode.Never, "Never wait", "Replies appear right away, whatever the count."); }
+        </fieldset>
+        <button type="submit">Save</button>
+    </form>
+    <h3>What still waits, even for trusted fans</h3>
+    <ul><li>New threads and polls</li><li>Replies with a link, a phone number or an email address</li></ul>
+    <h3>What takes trust away</h3>
+    <p>A refused or taken-down post, a warning, a pause or a suspension. They earn it back with time and good posts.</p>
+</section>
+
+<section class="admin-moderators">
+    <h2>History</h2>
+    @if (Model.History.Count == 0) { <p class="admin-empty">Nothing yet.</p> }
+    <ul class="admin-items" aria-label="History">
+        @foreach (var a in Model.History)
+        {
+            <li class="admin-item">
+                <p class="meta"><strong>@KreyolMusic.Web.Pages.Admin.FanModel.ActionText(a)</strong> · @a.At.ToString("d MMM yyyy, HH:mm") · by @a.By</p>
+                @if (a.Reason is not null) { <p class="text">@a.Reason</p> }
+            </li>
+        }
+    </ul>
+</section>
+
+<section class="admin-moderators" id="posts">
+    <h2>Posts (@f.Posts)</h2>
+    @if (Model.Posts.Count == 0) { <p class="admin-empty">No posts yet.</p> }
+    <ul class="admin-items" aria-label="Posts">
+        @foreach (var i in Model.Posts)
+        {
+            <li class="admin-item">
+                @{ var post = (i, i.Kind == "thread" ? Model.Polls.GetValueOrDefault(i.Id) : null, $"/admin/fans/{f.MemberId}?handler=set&was={i.Status}", false); }
+                <partial name="_FanPost" model="post" />
+            </li>
+        }
+    </ul>
+    @if (f.Posts > Model.Posts.Count) { <p class="hint">Only the latest @Model.Posts.Count are shown.</p> }
+</section>

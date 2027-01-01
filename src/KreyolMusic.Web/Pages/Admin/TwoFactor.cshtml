@@ -1,0 +1,14 @@
+@page "/admin/two-factor"
+@model KreyolMusic.Web.Pages.Admin.TwoFactorModel
+<h1>Two-factor sign-in</h1>
+<p>On since @Model.Security.EnrolledAt?.ToString("d MMM yyyy"). You have <strong>@Model.Security.RecoveryLeft</strong> recovery @(Model.Security.RecoveryLeft == 1 ? "code" : "codes") left.</p>
+<section class="admin-item">
+    <h2>Set it up again</h2>
+    <p class="hint">For a new phone, or for new recovery codes. The old phone and the old recovery codes stop working once the new set-up is done.</p>
+    @if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+    <form method="post" action="/admin/two-factor" asp-antiforgery="true">
+        <label>Code from your app, or a recovery code
+            <input type="text" name="code" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" required maxlength="40" /></label>
+        <button type="submit">Continue</button>
+    </form>
+</section>

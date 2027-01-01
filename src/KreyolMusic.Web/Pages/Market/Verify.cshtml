@@ -1,0 +1,71 @@
+@page "/{lang:lang}/account/stores/{id:long}/verify"
+@model KreyolMusic.Web.Pages.Market.VerifyModel
+@using KreyolMusic.Core.Market
+@{
+    var lang = Model.Lang;
+    var t = Model.Trust;
+}
+<section class="trust-page store-form">
+    <p class="crumbs"><a href="@SiteUrls.MyStores(lang)">@Model.T("market.mine")</a> <span>@Model.Store.Name</span></p>
+    <h1 class="page-title">@Model.T("trust.getVerified")</h1>
+    <p class="lead">@Model.T("trust.getLead")</p>
+    @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+    @if (t.IsWaiting) { <p class="notice" role="status"><strong>@Model.T("trust.waiting")</strong> @Model.T("trust.waitingText", KreyolMusic.Web.Pages.Market.VerifyModel.AnswerDays)</p> }
+    else if (t.IsAsked) { <p class="notice" role="status"><strong>@Model.T("trust.asked")</strong> <span class="pre">@t.RequestMessage</span></p> }
+    else if (t.Verified) { <p class="trust-ok" role="status">@TrustIcons.Shield(24) <span>@Model.T("trust.verifiedUntil", TrustText.Day(t.ExpiresAt!.Value, lang))</span></p> }
+    else if (t.PausedAt is not null) { <p class="notice" role="status">@Model.T("trust.pausedText")</p> }
+    else if (t.RequestStatus == "refused") { <p class="notice" role="status"><strong>@Model.T("trust.refused")</strong> <span class="pre">@t.RequestMessage</span></p> }
+    <div class="trust-cols">
+        <div>
+            @if (Model.CanAsk)
+            {
+                <form method="post" enctype="multipart/form-data" class="trust-steps">
+                    <fieldset>
+                        <legend>1. @Model.T("trust.stepPhone")</legend>
+                        <p class="hint">@Model.T("trust.stepPhoneText")</p>
+                        <label for="v-phone">@Model.T("market.phone")</label>
+                        <input id="v-phone" type="tel" name="Phone" value="@Model.Phone" maxlength="30" required />
+                        <label for="v-time">@Model.T("trust.bestTime")</label>
+                        <input id="v-time" type="text" name="BestTime" value="@Model.BestTime" maxlength="@TrustRules.MaxBestTime" />
+                    </fieldset>
+                    <fieldset>
+                        <legend>2. @Model.T("trust.stepPlace")</legend>
+                        <label class="check"><input type="radio" name="PlaceKind" value="address" checked="@(Model.PlaceKind == "address")" required /> <span><strong>@Model.T("trust.placeShop")</strong> @Model.T("trust.placeShopText")</span></label>
+                        <label class="check"><input type="radio" name="PlaceKind" value="city" checked="@(Model.PlaceKind == "city")" /> <span><strong>@Model.T("trust.placeCity")</strong> @Model.T("trust.placeCityText")</span></label>
+                        <label for="v-place">@Model.T("trust.addPlace")</label>
+                        @if (Model.HasFile("place")) { <p class="hint">@Model.T("trust.haveFile")</p> }
+                        <input id="v-place" type="file" name="Place" accept="@TrustUploads.Papers" />
+                    </fieldset>
+                    <fieldset>
+                        <legend>3. @Model.T("trust.stepBusiness")</legend>
+                        @foreach (var k in TrustCheck.Business)
+                        {
+                            <label class="check"><input type="radio" name="BusinessKind" value="@k" checked="@(Model.BusinessKind == k)" required /> <span><strong>@Model.T("trust.kind." + k)</strong> @Model.T("trust.kindText." + k)</span></label>
+                        }
+                        <label for="v-business">@Model.T("trust.addPaper")</label>
+                        @if (Model.HasFile("business")) { <p class="hint">@Model.T("trust.haveFile")</p> }
+                        <input id="v-business" type="file" name="Business" accept="@TrustUploads.Papers" />
+                    </fieldset>
+                    <button type="submit">@Model.T("trust.askBadge")</button>
+                </form>
+            }
+        </div>
+        <aside>
+            <div class="trust-card">
+                <h2>@Model.T("trust.willSee")</h2>
+                <p class="trust-title">@TrustIcons.Shield(32) <strong>@Model.T("trust.verifiedBy")</strong></p>
+                <ul class="ticks">
+                    @foreach (var c in new[] { TrustCheck.Phone, TrustCheck.Address, TrustCheck.Registration }) { <li>@TrustIcons.Line("check") <span>@Model.T("trust.check." + c)</span></li> }
+                </ul>
+                <p class="hint">@Model.T("trust.neverSee")</p>
+            </div>
+            <div class="trust-card">
+                <h2>@Model.T("trust.goodToKnow")</h2>
+                <ul class="ticks">
+                    <li>@TrustIcons.Line("check") <span>@Model.T("trust.know1", KreyolMusic.Web.Pages.Market.VerifyModel.AnswerDays)</span></li>
+                    @for (var i = 2; i <= 4; i++) { <li>@TrustIcons.Line("check") <span>@Model.T("trust.know" + i)</span></li> }
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>

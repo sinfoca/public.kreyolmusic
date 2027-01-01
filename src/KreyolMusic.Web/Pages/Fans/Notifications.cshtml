@@ -1,0 +1,10 @@
+@page "/{lang:lang}/account/notifications/{id:long?}"
+@model KreyolMusic.Web.Pages.Fans.NotificationsModel
+<section class="notifications-page">
+    <div class="notifications-head">
+        <h1 class="page-title">@Model.T("notify.title")</h1>
+        @if (Model.HasNew) { <partial name="_NotificationsRead" model="Model" /> }
+    </div>
+    <partial name="_NotificationList" model="Model" />
+    <p class="notifications-foot"><a href="@SiteUrls.AccountEmails(Model.Lang)">@Model.T("emails.manage")</a></p>
+</section>

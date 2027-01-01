@@ -12,6 +12,8 @@ public sealed record NewsListQuery(int SiteId, string Lang, int? CategoryId = nu
 {
     public const int DefaultPageSize = 24;
     public const int MaxSearchLength = 100;
+    /// <summary>Enough to read every article in a few queries (StoryCatalog). Pages of the site stay with their own small sizes.</summary>
+    public const int MaxPageSize = 2000;
 }
 
 public sealed record NewsPage(IReadOnlyList<ArticleSummary> Items, int Total, int Page, int PageSize)

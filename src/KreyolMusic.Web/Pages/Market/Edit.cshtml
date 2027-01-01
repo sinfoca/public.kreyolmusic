@@ -8,8 +8,9 @@
 <section class="auth store-form">
     <p class="crumbs"><a href="@SiteUrls.MyStores(lang)">@Model.T("market.mine")</a></p>
     <h1 class="page-title">@Model.T(e is null ? "market.open" : "market.edit")</h1>
-    @if (e is null) { <p class="lead">@Model.T("market.offer")</p> }
+    @if (e is null) { <p class="lead">@Model.T(Model.Balance is null ? "market.offer" : "credits.offer")</p> }
     @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+    @if (Model.HasBadge) { <p class="notice">@Model.T("trust.editWarning")</p> }
     <form method="post" enctype="multipart/form-data" class="biz-form">
         <fieldset class="biz-group">
             <legend>@Model.T("market.formWays")</legend>
@@ -215,6 +216,16 @@
             <input id="photos" name="Photos" type="file" multiple accept="image/png,image/jpeg,image/webp" />
             <p class="hint">@Model.T("market.photosHint", StoreRules.MaxPhotos)</p>
         </fieldset>
+        @if (Model.Balance is { } balance)
+        {
+            int Price(string code) => Model.Prices[code].Credits;
+            <div class="credit-cost" data-credit-cost data-way-price="@Price("way")" data-media-price="@Price("media")" data-full-price="@Price("full")"
+                 data-photos="@Model.ExistingPhotos.Count" data-free="@Model.T("credits.free")" data-month="@Model.T("credits.perMonth", "#")">
+                <p class="credit-cost-now" hidden aria-live="polite">@Model.T("credits.thisListing") <strong></strong></p>
+                <p>@Model.T("credits.rule", Price("way"), Price("media"), Price("full"))</p>
+                <p>@Model.T("credits.formNote", balance) <a href="@SiteUrls.Credits(lang)">@Model.T("credits.title")</a></p>
+            </div>
+        }
         <button type="submit">@Model.T(e is null ? "market.submit" : "market.save")</button>
     </form>
 </section>

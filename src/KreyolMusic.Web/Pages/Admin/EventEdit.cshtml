@@ -5,43 +5,34 @@
 @{
     var e = Model.Existing;
     var action = Model.IsNew ? "/admin/events/new" : $"/admin/events/{Model.Id}" + (Model.EditLang is { } el ? $"?lang={el}" : "");
+    var live = e?.State == ArticleStates.Live;
 }
 @section Scripts {
     <script src="~/js/admin-editor.js" asp-append-version="true" defer></script>
     <script src="~/js/admin-image-crop.js" asp-append-version="true" defer></script>
     <script src="~/js/admin-event.js" asp-append-version="true" defer></script>
 }
-<div class="admin-head">
-    <div>
-        <p class="crumbs"><a href="/admin/events">Events</a> /</p>
-        <h1>@(Model.IsNew ? "New event" : "Edit event")</h1>
+<form method="post" action="@action" enctype="multipart/form-data" class="article-form" asp-antiforgery="true">
+    <div class="edit-head">
+        <div>
+            <p class="crumbs"><a href="/admin/events"><partial name="_Icon" model='"back"' />Events</a></p>
+            <div class="edit-title"><h1>@(Model.IsNew ? "New event" : "Edit event")</h1>@if (e is not null) { <span class="state state-@e.State">@ArticleStates.Label(e.State)</span> }@if (live) { <a href="@Model.PublicUrl" rel="noopener">View on the site</a> }</div>
+        </div>
+        <div class="edit-buttons">
+            @if (e is null) { <button type="submit" name="intent" value="review" class="plain">Save for review</button> }
+            else { <button type="submit" name="intent" value="keep" class="@(live ? null : "plain")">Save</button> }
+            @if (!live) { <button type="submit" name="intent" value="publish">Publish</button> }
+        </div>
     </div>
+    @if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
     @if (e is not null)
     {
-        <p class="article-status">
-            <span class="state state-@e.State">@ArticleStates.Label(e.State)</span>
-            @if (e.State == ArticleStates.Live) { <a href="@Model.PublicUrl" rel="noopener">View on the site</a> }
-        </p>
-    }
-</div>
-@if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
-@if (e is not null)
-{
-    <nav class="admin-tabs" aria-label="Languages">
-        @foreach (var l in Languages.All)
+        <input type="hidden" name="Language" value="@Model.Language" />
+        if (!Model.EditingOriginal)
         {
-            var has = e.Langs.Contains(l);
-            <a href="/admin/events/@e.EventId?lang=@l" aria-current="@(Model.Language == l ? "page" : null)" class="@(has ? "" : "missing")">
-                @Languages.NativeName(l)@(e.OriginalLang == l ? " · original" : has ? "" : " · missing")
-            </a>
+            <p class="admin-flag">You're editing the @Languages.NativeName(Model.Language) translation. Dates, culture, category, links, picture and status apply to every language.</p>
         }
-    </nav>
-    @if (!Model.EditingOriginal)
-    {
-        <p class="hint">You're editing the @Languages.NativeName(Model.Language) translation. Dates, culture, category, links, image and status apply to every language.</p>
     }
-}
-<form method="post" action="@action" enctype="multipart/form-data" class="article-form" asp-antiforgery="true">
     <div class="article-grid">
         <div class="article-text">
             <label>Title
@@ -85,95 +76,135 @@
                 </div>
             </fieldset>
         </div>
-        <aside class="article-side">
-            <label>Language
-                @if (e is null)
-                {
-                    <select name="Language">
-                        @foreach (var l in Languages.All) { <option value="@l" selected="@(Model.Language == l)">@Languages.NativeName(l)</option> }
-                    </select>
-                }
-                else
-                {
-                    <input type="hidden" name="Language" value="@Model.Language" />
-                    <input type="text" value="@Languages.NativeName(Model.Language)" readonly />
-                }
-            </label>
-            <label>Category
-                <select name="Kind" id="event-kind">
-                    @foreach (var k in EventKinds.All) { <option value="@k" selected="@(Model.Kind == k)">@EventKinds.Label(k)</option> }
-                </select>
-            </label>
-            <label id="event-show">Show
-                <select name="ShowId">
-                    <option value="">Choose a show</option>
-                    @foreach (var s in Model.Shows) { <option value="@s.ShowId" selected="@(Model.ShowId == s.ShowId)">@s.Title</option> }
-                </select>
-            </label>
-            <label>Culture
-                <select name="SiteId">
-                    <option value="0" selected="@(Model.SiteId == 0)">General</option>
-                    @foreach (var s in Model.Sites.OrderBy(s => s.Name)) { <option value="@s.SiteId" selected="@(Model.SiteId == s.SiteId)">@s.Name</option> }
-                </select>
-            </label>
-            <div class="two">
-                <label>Event start date <input type="date" name="Start" value="@Model.Start?.ToString("yyyy-MM-dd")" required /></label>
-                <label>Event end date <input type="date" name="End" value="@Model.End?.ToString("yyyy-MM-dd")" aria-invalid="@(Model.EndError is null ? null : "true")" aria-describedby="@(Model.EndError is null ? null : "end-error")" />
-                    @if (Model.EndError is { } endError) { <small class="field-error" id="end-error">@endError</small> }
-                </label>
-            </div>
-            <fieldset class="event-place">
-                <legend>Place</legend>
-                <label class="check"><input type="checkbox" name="IsOnline" value="true" checked="@Model.IsOnline" /> Online event</label>
-                <label>Country
-                    <select name="CountryCode">
-                        <option value="">—</option>
-                        @foreach (var (code, name) in KreyolMusic.Core.Market.Countries.All("en")) { <option value="@code" selected="@(Model.CountryCode == code)">@name</option> }
-                    </select>
-                </label>
-                <label>City <input type="text" name="City" value="@Model.City" maxlength="80" /></label>
-                <label>Venue <input type="text" name="Venue" value="@Model.Venue" maxlength="120" /></label>
-                <label>Street address <small>Google shows events with a full address more readily.</small>
-                    <input type="text" name="Address" value="@Model.Address" maxlength="200" />
-                </label>
-            </fieldset>
-            <p class="hint" id="historical-hint">Historical events come back every year on their date, on the home page and in “Coming up”.</p>
-            <div class="two">
-                <label>Hero start date <input type="date" name="HeroDate" value="@Model.HeroDate?.ToString("yyyy-MM-dd")" /></label>
-                <label>Hero end date <input type="date" name="HeroEnd" value="@Model.HeroEnd?.ToString("yyyy-MM-dd")" aria-invalid="@(Model.HeroEndError is null ? null : "true")" aria-describedby="@(Model.HeroEndError is null ? null : "hero-end-error")" />
-                    @if (Model.HeroEndError is { } heroEndError) { <small class="field-error" id="hero-end-error">@heroEndError</small> }
-                </label>
-            </div>
-            <p class="hint">Featured on the home page from the start date through the end date (Montréal time). Leave the end date empty for one day only. Only the month and day count: the event comes back on these days every year.</p>
-            <fieldset class="image-field">
-                <legend>Image</legend>
-                @if (Model.ImageUrl is { } img)
-                {
-                    <img src="@img" alt="" class="image-preview" />
-                    <label class="check"><input type="checkbox" name="RemoveImage" value="true" /> Remove this image</label>
-                }
-                <input type="file" name="Image" accept="image/jpeg,image/png,image/webp" />
-                <div class="cropper" hidden>
-                    <canvas tabindex="0" aria-label="Image crop, 16:9. Drag or use the arrow keys to move."></canvas>
-                    <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
-                    <small class="crop-note"></small>
+        <div class="article-side">
+            <details class="card side-card" open>
+                <summary>When<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    <div class="two">
+                        <label>First day <input type="date" name="Start" value="@Model.Start?.ToString("yyyy-MM-dd")" required /></label>
+                        <label>Last day <input type="date" name="End" value="@Model.End?.ToString("yyyy-MM-dd")" aria-invalid="@(Model.EndError is null ? null : "true")" aria-describedby="@(Model.EndError is null ? null : "end-error")" />
+                            @if (Model.EndError is { } endError) { <small class="field-error" id="end-error">@endError</small> }
+                        </label>
+                    </div>
+                    <p class="hint" id="historical-hint">Historical events come back every year on their date, on the home page and in “Coming up”.</p>
                 </div>
-                <small>JPEG, PNG or WebP, 5 MB at most. Cropped to 1600 × 900.@(Model.ImageUrl is null ? "" : " A new file replaces the current image.")</small>
-            </fieldset>
-            @if (e is not null && Model.EditingOriginal && e.Langs.Count > 1)
-            {
-                <label class="check"><input type="checkbox" name="RefreshTranslations" value="true" /> Translate the other languages again from this text</label>
-            }
-            <div class="article-buttons">
-                <button type="submit" name="intent" value="publish">Publish</button>
-                @if (e is not null) { <button type="submit" name="intent" value="keep" class="plain">Save</button> }
-                <button type="submit" name="intent" value="review" class="plain">Save for review</button>
-                @if (e is not null && e.State == ArticleStates.Live) { <button type="submit" name="intent" value="offline" class="secondary">Take offline</button> }
-            </div>
+            </details>
+            <details class="card side-card" open>
+                <summary>Where it goes<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    <label>Category
+                        <select name="Kind" id="event-kind">
+                            @foreach (var k in EventKinds.All) { <option value="@k" selected="@(Model.Kind == k)">@EventKinds.Label(k)</option> }
+                        </select>
+                    </label>
+                    <label id="event-show">Show
+                        <select name="ShowId">
+                            <option value="">Choose a show</option>
+                            @foreach (var s in Model.Shows) { <option value="@s.ShowId" selected="@(Model.ShowId == s.ShowId)">@s.Title</option> }
+                        </select>
+                    </label>
+                    <label>Culture
+                        <select name="SiteId">
+                            <option value="0" selected="@(Model.SiteId == 0)">General</option>
+                            @foreach (var s in Model.Sites.OrderBy(s => s.Name)) { <option value="@s.SiteId" selected="@(Model.SiteId == s.SiteId)">@s.Name</option> }
+                        </select>
+                    </label>
+                </div>
+            </details>
+            <details class="card side-card" open>
+                <summary>Place<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    <fieldset class="event-place">
+                        <legend class="sr">Place</legend>
+                        <label class="check"><input type="checkbox" name="IsOnline" value="true" checked="@Model.IsOnline" /> Online event</label>
+                        <label>Country
+                            <select name="CountryCode">
+                                <option value="">—</option>
+                                @foreach (var (code, name) in KreyolMusic.Core.Market.Countries.All("en")) { <option value="@code" selected="@(Model.CountryCode == code)">@name</option> }
+                            </select>
+                        </label>
+                        <label>City <input type="text" name="City" value="@Model.City" maxlength="80" /></label>
+                        <label>Venue <input type="text" name="Venue" value="@Model.Venue" maxlength="120" /></label>
+                        <label>Street address <small>Google shows events with a full address more readily.</small>
+                            <input type="text" name="Address" value="@Model.Address" maxlength="200" />
+                        </label>
+                    </fieldset>
+                </div>
+            </details>
+            <details class="card side-card" open>
+                <summary>Picture<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    <fieldset class="image-field">
+                        <legend class="sr">Picture</legend>
+                        @if (Model.ImageUrl is { } img)
+                        {
+                            <img src="@img" alt="" class="image-preview" />
+                            <label class="check"><input type="checkbox" name="RemoveImage" value="true" /> Remove this picture</label>
+                        }
+                        <input type="file" name="Image" accept="image/jpeg,image/png,image/webp" />
+                        <div class="cropper" hidden>
+                            <canvas tabindex="0" aria-label="Image crop, 16:9. Drag or use the arrow keys to move."></canvas>
+                            <label class="zoom">Zoom <input type="range" min="1" max="3" step="0.01" value="1" /></label>
+                            <small class="crop-note"></small>
+                        </div>
+                        <small>JPEG, PNG or WebP, 5 MB at most. Cropped to 1600 × 900.@(Model.ImageUrl is null ? "" : " A new file replaces the current picture.")</small>
+                    </fieldset>
+                </div>
+            </details>
+            <details class="card side-card" open>
+                <summary>Languages<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    @if (e is not null)
+                    {
+                        <ul class="lang-list">
+                            @foreach (var l in Languages.All)
+                            {
+                                var has = e.Langs.Contains(l);
+                                var original = e.OriginalLang == l;
+                                <li><a href="/admin/events/@e.EventId?lang=@l" aria-current="@(Model.Language == l ? "page" : null)">@Languages.NativeName(l) <span class="state @(original ? "state-offline" : has ? "state-live" : "state-pending")">@(original ? "Original" : has ? "Done" : "Missing")</span></a></li>
+                            }
+                        </ul>
+                        <p class="hint">Missing languages are translated automatically once it is published.</p>
+                        @if (Model.EditingOriginal && e.Langs.Count > 1)
+                        {
+                            <label class="check"><input type="checkbox" name="RefreshTranslations" value="true" /> Translate the other languages again from this text</label>
+                        }
+                    }
+                    else
+                    {
+                        <label>Language you are writing in
+                            <select name="Language">
+                                @foreach (var l in Languages.All) { <option value="@l" selected="@(Model.Language == l)">@Languages.NativeName(l)</option> }
+                            </select>
+                        </label>
+                        <p class="hint">The other languages are translated automatically after you publish.</p>
+                    }
+                </div>
+            </details>
+            <details class="card side-card" open="@(Model.HeroEndError is not null)">
+                <summary>Show it on the home page @if (Model.HeroDate is { } heroDay) { <small>@heroDay.ToString("d MMM")</small> }<partial name="_Icon" model='"down"' /></summary>
+                <div>
+                    <div class="two">
+                        <label>First day <input type="date" name="HeroDate" value="@Model.HeroDate?.ToString("yyyy-MM-dd")" /></label>
+                        <label>Last day <input type="date" name="HeroEnd" value="@Model.HeroEnd?.ToString("yyyy-MM-dd")" aria-invalid="@(Model.HeroEndError is null ? null : "true")" aria-describedby="@(Model.HeroEndError is null ? null : "hero-end-error")" />
+                            @if (Model.HeroEndError is { } heroEndError) { <small class="field-error" id="hero-end-error">@heroEndError</small> }
+                        </label>
+                    </div>
+                    <p class="hint">Featured on the home page from the first day through the last day (Montréal time). Leave the last day empty for one day only. Only the month and day count: the event comes back on these days every year.</p>
+                </div>
+            </details>
             @if (e is not null)
             {
+                <details class="card side-card">
+                    <summary>Take offline or send to review<partial name="_Icon" model='"down"' /></summary>
+                    <div>
+                        @if (e.State != ArticleStates.Pending) { <button type="submit" name="intent" value="review" class="plain">Save and send to review</button> }
+                        @if (e.State is ArticleStates.Live or ArticleStates.Pending) { <button type="submit" name="intent" value="offline" class="secondary">Take offline</button> }
+                        <p class="hint">Offline means that only the team sees it. Nothing is deleted.</p>
+                    </div>
+                </details>
                 <p class="hint">#@e.EventId · @(e.AuthorName ?? "No author")@(e.CreatedAt is { } c ? " · created " + c.ToString("d MMM yyyy") : "")</p>
             }
-        </aside>
+        </div>
     </div>
 </form>

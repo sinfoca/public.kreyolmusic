@@ -1,0 +1,64 @@
+@page "/admin/credits"
+@model KreyolMusic.Web.Pages.Admin.CreditsModel
+@{ var s = Model.Summary; string Usd(long c) => "US$" + (c / 100m).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture); }
+<partial name="_SettingsTabs" />
+<h2 class="page-title">Credits</h2>
+<p class="hint">Fans use credits for extra ways to buy, photos and video on a listing, and for promotions. A listing with one way to buy is always free.</p>
+<section class="admin-item">
+    <h2>@(s.Enabled ? "On" : "Off")</h2>
+    <p>Credits fans hold: <strong>@s.Held</strong> · Used in the last 30 days: <strong>@s.Spent30</strong></p>
+    <p>Packs sold in the last 30 days: <strong>@Usd(s.SoldCents30)</strong> · In all: <strong>@Usd(s.SoldCents)</strong></p>
+    <p>Payments: <strong>@(Model.CanSell ? "ready" : "not connected, so packs are not for sale yet")</strong></p>
+    @if (!s.Enabled)
+    {
+        <p>When you switch credits on, every active fan gets @s.Welcome welcome credits, and businesses already listed keep everything free for 30 days.</p>
+    }
+    <form method="post" action="/admin/credits?handler=switch" asp-antiforgery="true">
+        <button type="submit" name="enabled" value="@(s.Enabled ? "false" : "true")">@(s.Enabled ? "Switch credits off" : "Switch credits on")</button>
+    </form>
+</section>
+<section class="admin-item">
+    <h2>Prices, in credits</h2>
+    @foreach (var p in Model.Prices.Values)
+    {
+        <form method="post" action="/admin/credits?handler=price" asp-antiforgery="true" class="email-settings price-row">
+            <input type="hidden" name="code" value="@p.Code" />
+            <label>@KreyolMusic.Web.Pages.Admin.CreditsModel.ServiceName(p.Code)
+                <input type="number" name="amount" value="@p.Credits" min="1" max="100000" required /></label>
+            <button type="submit" class="plain">Save</button>
+        </form>
+    }
+    <p class="hint">A new listing price counts from each listing's next month.</p>
+</section>
+<section class="admin-item">
+    <h2>Packs, in US dollars</h2>
+    @foreach (var p in Model.Packs)
+    {
+        <form method="post" action="/admin/credits?handler=pack" asp-antiforgery="true" class="email-settings pack-row">
+            <input type="hidden" name="id" value="@p.PackId" />
+            <label>US$ <input type="number" name="usd" value="@((p.UsdCents / 100m).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))" min="1" max="10000" step="0.01" required /></label>
+            <label>Credits <input type="number" name="amount" value="@p.Credits" min="1" max="1000000" required /></label>
+            <button type="submit" class="plain">Save</button>
+        </form>
+    }
+</section>
+<section class="admin-item">
+    <h2>Give or take credits</h2>
+    <p class="hint">Use a minus number to take credits back, for example after refunding a pack. The fan sees the reason.</p>
+    <form method="post" action="/admin/credits?handler=adjust" asp-antiforgery="true" class="email-settings">
+        <label>Fan's email <input type="email" name="email" required /></label>
+        <label>Credits <input type="number" name="amount" min="-100000" max="100000" required /></label>
+        <label>Reason <input type="text" name="note" maxlength="150" required /></label>
+        <button type="submit">Save</button>
+    </form>
+</section>
+<section class="admin-item">
+    <h2>Latest movements</h2>
+    @if (Model.Latest.Count == 0) { <p>None yet.</p> }
+    <ul>
+        @foreach (var e in Model.Latest)
+        {
+            <li>@e.At.UtcDateTime.ToString("d MMM HH:mm") · @e.Email · <strong>@(e.Delta > 0 ? "+" : "")@e.Delta</strong> · @(e.Service ?? e.Kind)@(e.Subject is null ? "" : ": " + e.Subject)</li>
+        }
+    </ul>
+</section>

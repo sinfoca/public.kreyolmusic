@@ -18,6 +18,18 @@
     <h1 class="page-title">@Model.DisplayHeading</h1>
     <p class="lead">@Model.T("news.lead")</p>
 
+    <form class="news-search" method="get" action="@Model.ListUrl(Model.Category?.Id, Model.Subcategory?.Id)" role="search"
+          data-suggest="@SiteUrls.SearchSuggest(lang, "news", Model.SiteId)" data-suggest-start>
+        <label class="visually-hidden" for="news-q">@Model.T("news.search")</label>
+        <input id="news-q" type="search" name="q" value="@Model.Search" maxlength="@NewsListQuery.MaxSearchLength" placeholder="@Model.T("news.search")" autocomplete="off" aria-describedby="news-q-hint" />
+        <button type="submit" class="secondary">@Model.T("news.searchButton")</button>
+        <p id="news-q-hint" class="hint">@Model.T("playlists.searchHint")</p>
+    </form>
+
+    @if (Model.Cultures.Count > 0)
+    {
+        <partial name="_CultureChips" model="(SiteUrls.NewsList(lang, SiteUrls.GlobalSiteId, Model.Category?.Id, Model.Subcategory?.Id), Model.SiteId, Model.Cultures)" />
+    }
     @if (categories.Count > 0)
     {
         <nav class="chips" aria-label="@Model.T("news.categories")">
@@ -38,16 +50,19 @@
         </nav>
     }
 
-    <form class="news-search" method="get" action="@Model.ListUrl(Model.Category?.Id, Model.Subcategory?.Id)" role="search">
-        <label class="visually-hidden" for="news-q">@Model.T("news.search")</label>
-        <input id="news-q" type="search" name="q" value="@Model.Search" maxlength="@NewsListQuery.MaxSearchLength" placeholder="@Model.T("news.search")" />
-        <button type="submit" class="secondary">@Model.T("news.searchButton")</button>
-    </form>
-
-    <p class="results-count">@Model.T("news.results", r.Total)</p>
+    @if (Model.Guessed) { <p class="hint" role="status">@Model.T("playlists.closest", Model.Search!)</p> }
+    else { <p class="results-count">@Model.T("news.results", r.Total)</p> }
     @if (r.Items.Count == 0)
     {
-        <p class="empty">@Model.T("news.empty")</p>
+        <p class="empty">@(Model.Search is null ? Model.T("news.empty") : Model.T("search.nothing", Model.Search))</p>
+        if (Model.Search is not null)
+        {
+            var narrowed = Model.Site is not null || Model.Category is not null;
+            <p class="search-browse">
+                @if (narrowed) { <a href="@SiteUrls.NewsList(lang)?q=@Uri.EscapeDataString(Model.Search)">@Model.T("news.searchEverywhere", Model.Search)</a> }
+                <a href="@SiteUrls.Search(lang)">@Model.T("search.start")</a>
+            </p>
+        }
     }
     else
     {
@@ -63,3 +78,6 @@
         </nav>
     }
 </section>
+@section Scripts {
+    <script src="~/js/suggest.js" asp-append-version="true" defer></script>
+}

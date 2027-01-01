@@ -70,9 +70,18 @@ create table if not exists public.tsite_localized (sl_id bigserial primary key, 
   sl_lang varchar, sl_title text, sl_description text, site_id integer, sl_food text, sl_music_type text,
   sl_population_total text, sl_sports text, sl_short_description text);
 
--- Supabase Auth's users table (only the columns the admin functions read).
+-- Supabase Auth's tables (only the columns the admin functions use).
 create schema if not exists auth;
 create table if not exists auth.users (id uuid primary key, email varchar(255));
+alter table auth.users add column if not exists instance_id uuid, add column if not exists aud varchar, add column if not exists role varchar,
+  add column if not exists encrypted_password varchar, add column if not exists email_confirmed_at timestamptz,
+  add column if not exists confirmation_token varchar, add column if not exists recovery_token varchar,
+  add column if not exists email_change_token_new varchar, add column if not exists email_change varchar,
+  add column if not exists raw_app_meta_data jsonb, add column if not exists raw_user_meta_data jsonb,
+  add column if not exists created_at timestamptz, add column if not exists updated_at timestamptz;
+create table if not exists auth.identities (id uuid primary key default gen_random_uuid(), provider_id text not null, user_id uuid not null,
+  identity_data jsonb not null, provider text not null, last_sign_in_at timestamptz, created_at timestamptz, updated_at timestamptz);
+create table if not exists auth.sessions (id uuid primary key default gen_random_uuid(), user_id uuid not null);
 alter table public.tnews add column if not exists created_at timestamptz default now();
 alter table public.tnews add column if not exists news_is_breaking boolean, add column if not exists object_category text,
   add column if not exists reviewed_by uuid, add column if not exists published_by uuid, add column if not exists hero_date date;

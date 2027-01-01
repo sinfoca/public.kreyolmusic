@@ -1,0 +1,16 @@
+@page "/{lang:lang}/report/{kind:regex(^(comment|thread|fan)$)}/{id}"
+@model KreyolMusic.Web.Pages.Fans.ReportModel
+@using KreyolMusic.Core.Social
+<section class="auth report-page">
+    <h1 class="page-title">@Model.T("report.title")</h1>
+    <p>@Model.T("report.lead")</p>
+    <blockquote><strong>@Model.Subject.Name</strong>@if (Model.Subject.Text is { } text) { <p lang="">@FanText.Short(text, 400)</p> }</blockquote>
+    <form method="post" action="@SiteUrls.Report(Model.Lang, Model.Kind, Model.Id, Model.Back)" asp-antiforgery="true">
+        <fieldset>
+            <legend>@Model.T("report.why")</legend>
+            @foreach (var r in ReportReason.All) { <label><input type="radio" name="reason" value="@r" required /> @Model.T("report." + r)</label> }
+        </fieldset>
+        <button type="submit">@Model.T("report.send")</button>
+        <a href="@(Model.Back ?? SiteUrls.Community(Model.Lang))">@Model.T("report.cancel")</a>
+    </form>
+</section>

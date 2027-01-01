@@ -1,0 +1,31 @@
+@using KreyolMusic.Core.Routing
+@using KreyolMusic.Core.Social
+@using KreyolMusic.Web.Pages.Admin
+@model ModerationItem
+@* A post that is already live, on the To check tab: it stays, or it is taken down. Or a report about a fan. *@
+@{
+    var i = Model;
+    var did = i.Kind == "thread" ? "started" : i.TargetType == TargetType.Thread ? "replied in" : "commented on";
+}
+<p class="meta">
+    <a href="/admin/fans/@i.AuthorId"><strong>@i.AuthorName</strong></a>
+    @if (i.Kind == "fan") { <text>was reported</text> }
+    else { <text>@did <a href="@CommunityModel.LinkFor(i)">@(i.Title ?? $"{(i.TargetType == TargetType.News ? "article" : i.TargetType)} #{i.TargetId}")</a></text> }
+    · <time datetime="@i.CreatedAt.ToString("O")">@i.CreatedAt.ToString("d MMM yyyy, HH:mm")</time>
+</p>
+@if (i.Reports > 0) { <p class="admin-error reported">@FanDesk.Reported(i)</p> }
+@if (i.Kind == "fan") { <p>This report is about the fan, not one post. Look at <a href="/admin/fans/@i.AuthorId">their posts and history</a> or <a href="@SiteUrls.Fan("en", i.AuthorId)">their page</a>.</p> }
+else { <p class="text">@i.Body</p> }
+<div class="check-answers">
+    <form method="post" action="/admin/community?handler=check" asp-antiforgery="true">
+        <input type="hidden" name="kind" value="@i.Kind" /><input type="hidden" name="id" value="@i.Id" /><input type="hidden" name="fan" value="@i.AuthorId" />
+        <button type="submit">@(i.Kind == "fan" ? "Nothing wrong" : i.Reports > 0 ? "Keep it" : "Looks good")</button>
+    </form>
+    @if (i.Kind != "fan")
+    {
+        <form method="post" action="/admin/community?handler=set&amp;tab=check" asp-antiforgery="true">
+            <input type="hidden" name="kind" value="@i.Kind" /><input type="hidden" name="id" value="@i.Id" />
+            <button type="submit" name="status" value="inactive" class="secondary">Take down</button>
+        </form>
+    }
+</div>

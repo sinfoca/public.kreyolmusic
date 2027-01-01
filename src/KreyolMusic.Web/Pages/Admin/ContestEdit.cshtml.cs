@@ -41,6 +41,8 @@ public sealed class ContestEditModel(CurrentAdmin current, IContestStore contest
     [BindProperty] public string? TitleFr { get; set; }
     [BindProperty] public string? IntroEn { get; set; }
     [BindProperty] public string? IntroFr { get; set; }
+    [BindProperty] public string? ExtraRulesEn { get; set; }
+    [BindProperty] public string? ExtraRulesFr { get; set; }
     [BindProperty] public string? Sponsor { get; set; }
     /// <summary>Montréal time.</summary>
     [BindProperty] public DateTime? Opens { get; set; }
@@ -61,6 +63,7 @@ public sealed class ContestEditModel(CurrentAdmin current, IContestStore contest
             if (await contests.AdminGetAsync(Admin.UserId, id, ct) is not { } c) return NotFound();
             if (c.Status != "draft") return Redirect($"/admin/contests/{id}");
             (TitleEn, TitleFr, IntroEn, IntroFr, Sponsor, ImageId) = (c.TitleEn, c.TitleFr, c.IntroEn, c.IntroFr, c.Sponsor, c.ImageId);
+            (ExtraRulesEn, ExtraRulesFr) = (c.ExtraRulesEn, c.ExtraRulesFr);
             (Opens, Closes, Countries) = (ContestText.Local(c.OpensAt), ContestText.Local(c.ClosesAt), [.. c.Countries]);
             Prizes = c.Prizes.Select(p => new PrizeRow
             {
@@ -108,6 +111,8 @@ public sealed class ContestEditModel(CurrentAdmin current, IContestStore contest
                 TitleEn = TitleEn, TitleFr = TitleFr, IntroEn = IntroEn, IntroFr = IntroFr, Sponsor = Sponsor,
                 OpensAt = Opens is { } o ? ContestText.FromLocal(o) : null, ClosesAt = Closes is { } c ? ContestText.FromLocal(c) : null,
                 Countries = Countries, Prizes = prizes, ImageId = ImageId,
+                // Browsers send line breaks as two characters, but count one.
+                ExtraRulesEn = ExtraRulesEn?.ReplaceLineEndings("\n"), ExtraRulesFr = ExtraRulesFr?.ReplaceLineEndings("\n"),
             }, HttpContext.ClientIp(), ct);
             if (outcome == "ok")
             {

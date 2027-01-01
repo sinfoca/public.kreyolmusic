@@ -1,0 +1,20 @@
+@page "/admin/menu"
+@model KreyolMusic.Web.Pages.Admin.MenuModel
+<h1 class="phone-hidden">Menu</h1>
+@foreach (var g in AdminNav.Groups(Model.Admin, Model.Waiting))
+{
+    <section class="menu-group">
+        <h2>@g.Label</h2>
+        <div class="tiles">@foreach (var l in g.Links) { <a class="tile" href="@l.Href">@l.Label@if (l.Count > 0) { <b>@l.Count</b> }</a> }</div>
+    </section>
+}
+<section class="menu-group">
+    <h2>You</h2>
+    <div class="tiles">
+        <a class="tile" href="/admin/profile">My profile</a>
+        <a class="tile" href="/admin/two-factor">Two-factor</a>
+        @if (Model.Admin.IsOwner) { <a class="tile" href="/admin/admins">Settings</a> }
+        <a class="tile" href="/">View the site</a>
+        <form method="post" action="/admin/sign-out" asp-antiforgery="true"><button type="submit" class="tile">Sign out</button></form>
+    </div>
+</section>

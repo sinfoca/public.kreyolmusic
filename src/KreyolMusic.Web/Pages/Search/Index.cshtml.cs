@@ -13,6 +13,9 @@ public sealed class IndexModel(
     IMusicRepository music,
     IEventRepository events,
     SiteRegistry sites,
+    StoryCatalog stories,
+    SongCatalog songs,
+    NewsCategories taxonomy,
     TimeProvider time) : SitePageModel
 {
     public const int MinLength = 2;
@@ -28,6 +31,11 @@ public sealed class IndexModel(
     public IReadOnlyList<ReleaseSummary> Releases { get; private set; } = [];
     public IReadOnlyList<EventSummary> Events { get; private set; } = [];
     public NewsPage? News { get; private set; }
+    /// <summary>Nothing is written as the visitor typed it; these are the closest.</summary>
+    public bool Guessed { get; private set; }
+    /// <summary>Before a search: what there is to open without typing.</summary>
+    public IReadOnlyList<StoryTopic> Topics { get; private set; } = [];
+    public List<(EventSummary Event, DateOnly? Anniversary)> Coming { get; private set; } = [];
 
     public bool HasResults =>
         Artists?.Items.Count > 0 || Releases.Count > 0 || Events.Count > 0 || News?.Items.Count > 0;
@@ -53,7 +61,13 @@ public sealed class IndexModel(
             NoIndex = true,
         };
 
-        if (Query is null) return Page();
+        if (Query is null)
+        {
+            Sites = await sites.AllAsync(ct);
+            Topics = StoryTopic.From(await taxonomy.ForAsync(SiteUrls.GlobalSiteId, Lang, ct));
+            Coming = await stories.ComingAsync(Lang, SiteUrls.GlobalSiteId, 3, ct);
+            return Page();
+        }
         if (Query.Length < MinLength)
         {
             TooShort = true;
@@ -75,7 +89,30 @@ public sealed class IndexModel(
         Releases = releasesTask.Result;
         Events = eventsTask.Result;
         News = newsTask.Result;
+        if (Events.Count == 0 || News.Items.Count == 0) await LookCloserAsync(ct);
         return Page();
+    }
+
+    /// <summary>The database looks for exactly these letters. Without accents, or with words from both the title and the culture,
+    /// stories and events can still be found; and when there is nothing at all, so can another spelling.</summary>
+    private async Task LookCloserAsync(CancellationToken ct)
+    {
+        var close = (await stories.GetAsync(Lang, ct)).Search(Query!, []);
+        var nothing = !HasResults;
+        if (nothing || !close.Guessed)
+        {
+            if (Events.Count == 0) Events = close.Events.Take(EventLimit).ToList();
+            if (News!.Items.Count == 0) News = new NewsPage(close.Articles.Take(NewsLimit).ToList(), close.Articles.Count, 1, NewsLimit);
+        }
+        if (!nothing) return;
+        var music = (await songs.GetAsync(ct)).Search(Query!, 0, songs: 0, ArtistLimit, ReleaseLimit);
+        if (!music.Guessed && close.Guessed) (Events, News) = ([], null);
+        if (!music.Guessed || close.Guessed)
+        {
+            Artists = new ArtistPage(music.Artists.Select(a => a.Artist).ToList(), music.Artists.Count, 1, ArtistLimit);
+            Releases = music.Albums;
+        }
+        Guessed = close.Guessed && music.Guessed;
     }
 
     /// <summary>Trimmed, inner whitespace collapsed, at most the list pages' search length; null when empty.</summary>

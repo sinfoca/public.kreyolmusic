@@ -638,6 +638,9 @@
   <data name="radio.play" xml:space="preserve">
     <value>Listen live</value>
   </data>
+  <data name="radio.connecting" xml:space="preserve">
+    <value>Connecting…</value>
+  </data>
   <data name="radio.pause" xml:space="preserve">
     <value>Pause</value>
   </data>
@@ -2129,6 +2132,9 @@
   <data name="next.title" xml:space="preserve">
     <value>Something to read next</value>
   </data>
+  <data name="next.more" xml:space="preserve">
+    <value>More like this</value>
+  </data>
   <data name="next.song" xml:space="preserve">
     <value>Listen to a song</value>
   </data>
@@ -2235,7 +2241,7 @@
     <value>Stop the weekly email from Kreyol Music?</value>
   </data>
   <data name="emails.stopAll" xml:space="preserve">
-    <value>Stop both emails</value>
+    <value>Stop all these emails</value>
   </data>
   <data name="emails.stopped" xml:space="preserve">
     <value>Done. You won’t get this email anymore.</value>
@@ -2710,5 +2716,1220 @@
   </data>
   <data name="bridge.links.site" xml:space="preserve">
     <value>Visit the whole site</value>
+  </data>
+  <data name="quiz.title" xml:space="preserve">
+    <value>Daily culture quiz</value>
+  </data>
+  <data name="quiz.lead" xml:space="preserve">
+    <value>One question a day about Creole music and culture. Come back tomorrow for the next one.</value>
+  </data>
+  <data name="quiz.none" xml:space="preserve">
+    <value>There is no question today. Come back tomorrow.</value>
+  </data>
+  <data name="quiz.right" xml:space="preserve">
+    <value>Well done, that's right!</value>
+  </data>
+  <data name="quiz.wrong" xml:space="preserve">
+    <value>Not this time.</value>
+  </data>
+  <data name="quiz.rightAnswer" xml:space="preserve">
+    <value>Right answer</value>
+  </data>
+  <data name="quiz.yourAnswer" xml:space="preserve">
+    <value>Your answer</value>
+  </data>
+  <data name="quiz.more" xml:space="preserve">
+    <value>Read more: {0}</value>
+  </data>
+  <data name="quiz.percent" xml:space="preserve">
+    <value>{0}% of members got it right.</value>
+  </data>
+  <data name="quiz.streakOne" xml:space="preserve">
+    <value>1 day in a row</value>
+  </data>
+  <data name="quiz.streak" xml:space="preserve">
+    <value>{0} days in a row</value>
+  </data>
+  <data name="quiz.score" xml:space="preserve">
+    <value>{0} right out of {1}</value>
+  </data>
+  <data name="quiz.join" xml:space="preserve">
+    <value>Join free to keep your score and your days in a row.</value>
+  </data>
+  <data name="quiz.tomorrow" xml:space="preserve">
+    <value>The next question arrives at midnight, Montréal time.</value>
+  </data>
+  <data name="quiz.past" xml:space="preserve">
+    <value>Last week's questions</value>
+  </data>
+  <data name="quiz.play" xml:space="preserve">
+    <value>Answer</value>
+  </data>
+  <data name="quiz.done" xml:space="preserve">
+    <value>You answered today. See the answer</value>
+  </data>
+  <data name="credits.title" xml:space="preserve">
+    <value>Credits</value>
+  </data>
+  <data name="credits.balance" xml:space="preserve">
+    <value>credits for all your businesses</value>
+  </data>
+  <data name="credits.lead" xml:space="preserve">
+    <value>Use them to add more to your listings and to promote your businesses and events.</value>
+  </data>
+  <data name="credits.buy" xml:space="preserve">
+    <value>Buy credits</value>
+  </data>
+  <data name="credits.listings" xml:space="preserve">
+    <value>Your listings</value>
+  </data>
+  <data name="credits.rule" xml:space="preserve">
+    <value>One way to buy is free. Each extra way is {0} credits a month, and photos and video are {1}. You never pay more than {2} a month for a business.</value>
+  </data>
+  <data name="credits.onceApproved" xml:space="preserve">
+    <value>Waiting for approval. Credits are used only once it is approved.</value>
+  </data>
+  <data name="credits.waiting" xml:space="preserve">
+    <value>Some of it isn’t shown yet: you need more credits. It appears by itself once you have enough.</value>
+  </data>
+  <data name="credits.paidUntil" xml:space="preserve">
+    <value>Paid until {0}, then free</value>
+  </data>
+  <data name="credits.renews" xml:space="preserve">
+    <value>Renews on {0}</value>
+  </data>
+  <data name="credits.freeListing" xml:space="preserve">
+    <value>On the site, for free</value>
+  </data>
+  <data name="credits.free" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="credits.perMonth" xml:space="preserve">
+    <value>{0} credits a month</value>
+  </data>
+  <data name="credits.runOut" xml:space="preserve">
+    <value>If your credits run out, your listings stay online with one way to buy. Nothing is deleted, and the rest comes back when you have credits again.</value>
+  </data>
+  <data name="credits.promote" xml:space="preserve">
+    <value>Promote</value>
+  </data>
+  <data name="credits.service.featured" xml:space="preserve">
+    <value>First in its category</value>
+  </data>
+  <data name="credits.service.event" xml:space="preserve">
+    <value>Top of the events page</value>
+  </data>
+  <data name="credits.service.newsletter" xml:space="preserve">
+    <value>Mention in the weekly email</value>
+  </data>
+  <data name="credits.service.home" xml:space="preserve">
+    <value>Homepage banner</value>
+  </data>
+  <data name="credits.about.featured" xml:space="preserve">
+    <value>Your business shows before the others in its category for {0} days.</value>
+  </data>
+  <data name="credits.about.event" xml:space="preserve">
+    <value>Your event shows above the others for {0} days.</value>
+  </data>
+  <data name="credits.about.newsletter" xml:space="preserve">
+    <value>One mention in the next weekly email to fans.</value>
+  </data>
+  <data name="credits.about.home" xml:space="preserve">
+    <value>Your business shows at the top of the homepage for {0} days.</value>
+  </data>
+  <data name="credits.amount" xml:space="preserve">
+    <value>{0} credits</value>
+  </data>
+  <data name="credits.needEvent" xml:space="preserve">
+    <value>You need an upcoming event on the site first.</value>
+  </data>
+  <data name="credits.needListing" xml:space="preserve">
+    <value>You need an approved business first.</value>
+  </data>
+  <data name="credits.whichEvent" xml:space="preserve">
+    <value>Which event?</value>
+  </data>
+  <data name="credits.whichListing" xml:space="preserve">
+    <value>Which business?</value>
+  </data>
+  <data name="credits.use" xml:space="preserve">
+    <value>Use {0} credits</value>
+  </data>
+  <data name="credits.notEnough" xml:space="preserve">
+    <value>You don’t have enough credits for this.</value>
+  </data>
+  <data name="credits.running" xml:space="preserve">
+    <value>Running and coming up</value>
+  </data>
+  <data name="credits.packFor" xml:space="preserve">
+    <value>for {0}</value>
+  </data>
+  <data name="credits.bonus" xml:space="preserve">
+    <value>{0} bonus credits</value>
+  </data>
+  <data name="credits.packNote" xml:space="preserve">
+    <value>You pay by card on a secure page. Credits you buy don’t expire. They pay for Kreyol Music services only and can’t be exchanged for cash.</value>
+  </data>
+  <data name="credits.history" xml:space="preserve">
+    <value>Credit history</value>
+  </data>
+  <data name="credits.noHistory" xml:space="preserve">
+    <value>Nothing yet.</value>
+  </data>
+  <data name="credits.date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="credits.what" xml:space="preserve">
+    <value>What for</value>
+  </data>
+  <data name="credits.left" xml:space="preserve">
+    <value>Balance</value>
+  </data>
+  <data name="credits.kind.welcome" xml:space="preserve">
+    <value>Welcome credits</value>
+  </data>
+  <data name="credits.kind.purchase" xml:space="preserve">
+    <value>Credits bought</value>
+  </data>
+  <data name="credits.kind.listing" xml:space="preserve">
+    <value>Listing</value>
+  </data>
+  <data name="credits.kind.admin" xml:space="preserve">
+    <value>From Kreyol Music</value>
+  </data>
+  <data name="credits.offer" xml:space="preserve">
+    <value>Free with one way to buy. Use credits to add more.</value>
+  </data>
+  <data name="credits.thisListing" xml:space="preserve">
+    <value>This listing:</value>
+  </data>
+  <data name="credits.formNote" xml:space="preserve">
+    <value>You have {0} credits. They are used only once your business is approved, then every month.</value>
+  </data>
+  <data name="credits.sponsored" xml:space="preserve">
+    <value>Sponsored</value>
+  </data>
+  <data name="credits.topEvents" xml:space="preserve">
+    <value>Featured events</value>
+  </data>
+  <data name="credits.deleteLoses" xml:space="preserve">
+    <value>Your {0} credits are lost and can’t be given back.</value>
+  </data>
+  <data name="credits.bought" xml:space="preserve">
+    <value>Thank you! Your credits are here.</value>
+  </data>
+  <data name="credits.paymentWaits" xml:space="preserve">
+    <value>Your payment isn’t confirmed yet. Your credits appear here as soon as it is.</value>
+  </data>
+  <data name="credits.paymentDown" xml:space="preserve">
+    <value>The payment page can’t be opened right now. Nothing was charged. Please try again in a few minutes.</value>
+  </data>
+  <data name="credits.promoted" xml:space="preserve">
+    <value>Done! It runs from {0} to {1}.</value>
+  </data>
+  <data name="credits.promotedNews" xml:space="preserve">
+    <value>Done! It will be in the weekly email of {0}.</value>
+  </data>
+  <data name="credits.full" xml:space="preserve">
+    <value>Every place is taken right now. No credits were used. Please try again in a few days.</value>
+  </data>
+  <data name="credits.noNewsletter" xml:space="preserve">
+    <value>The weekly email isn’t being sent right now. No credits were used.</value>
+  </data>
+  <data name="credits.notReady" xml:space="preserve">
+    <value>It must be on the site first, and an event must not be over. No credits were used.</value>
+  </data>
+  <data name="credits.pickOne" xml:space="preserve">
+    <value>Please pick one of your businesses or events.</value>
+  </data>
+  <data name="credits.mailSubject" xml:space="preserve">
+    <value>Your Kreyol Music credits are running low</value>
+  </data>
+  <data name="credits.mailText" xml:space="preserve">
+    <value>Your listings renew from {0}. They need {1} credits, and you have {2}.</value>
+  </data>
+  <data name="credits.mailOpen" xml:space="preserve">
+    <value>See my credits</value>
+  </data>
+  <data name="search.start" xml:space="preserve">
+    <value>Not sure what to search for? Start here</value>
+  </data>
+  <data name="search.topics" xml:space="preserve">
+    <value>Popular topics</value>
+  </data>
+  <data name="search.coming" xml:space="preserve">
+    <value>Coming events</value>
+  </data>
+  <data name="search.nothing" xml:space="preserve">
+    <value>Nothing found for “{0}”. Try another word or spelling.</value>
+  </data>
+  <data name="news.searchEverywhere" xml:space="preserve">
+    <value>Search all articles for “{0}”</value>
+  </data>
+  <data name="events.search" xml:space="preserve">
+    <value>Search events</value>
+  </data>
+  <data name="events.all" xml:space="preserve">
+    <value>See all events</value>
+  </data>
+  <data name="events.when" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="events.anytime" xml:space="preserve">
+    <value>Any date</value>
+  </data>
+  <data name="events.when.week" xml:space="preserve">
+    <value>Next 7 days</value>
+  </data>
+  <data name="events.when.month" xml:space="preserve">
+    <value>Next 30 days</value>
+  </data>
+  <data name="events.when.past" xml:space="preserve">
+    <value>Past events</value>
+  </data>
+  <data name="events.kinds" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="events.allKinds" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="events.noneHere" xml:space="preserve">
+    <value>No events match. Try another date or type.</value>
+  </data>
+  <data name="trust.verified" xml:space="preserve">
+    <value>Verified</value>
+  </data>
+  <data name="trust.notVerified" xml:space="preserve">
+    <value>Not verified yet</value>
+  </data>
+  <data name="trust.notVerifiedText" xml:space="preserve">
+    <value>Kreyol Music hasn’t checked this business.</value>
+  </data>
+  <data name="trust.rechecking" xml:space="preserve">
+    <value>This business was verified, then changed its details. We are checking the new ones.</value>
+  </data>
+  <data name="trust.verifiedBy" xml:space="preserve">
+    <value>Verified by Kreyol Music</value>
+  </data>
+  <data name="trust.checkedOn" xml:space="preserve">
+    <value>Checked on {0}</value>
+  </data>
+  <data name="trust.check.phone" xml:space="preserve">
+    <value>We called the phone number</value>
+  </data>
+  <data name="trust.check.address" xml:space="preserve">
+    <value>We confirmed the address</value>
+  </data>
+  <data name="trust.check.city" xml:space="preserve">
+    <value>We confirmed the city</value>
+  </data>
+  <data name="trust.check.registration" xml:space="preserve">
+    <value>We saw the business registration</value>
+  </data>
+  <data name="trust.check.id" xml:space="preserve">
+    <value>We saw the owner’s ID</value>
+  </data>
+  <data name="trust.check.video" xml:space="preserve">
+    <value>We met the owner on a video call</value>
+  </data>
+  <data name="trust.meaning" xml:space="preserve">
+    <value>Verified means the business is real and can be reached. It doesn’t guarantee the quality of its work.</value>
+  </data>
+  <data name="trust.since" xml:space="preserve">
+    <value>On Kreyol Music since {0}</value>
+  </data>
+  <data name="trust.none" xml:space="preserve">
+    <value>No reviews yet</value>
+  </data>
+  <data name="trust.new" xml:space="preserve">
+    <value>New: {0}</value>
+  </data>
+  <data name="trust.review1" xml:space="preserve">
+    <value>1 review</value>
+  </data>
+  <data name="trust.reviews" xml:space="preserve">
+    <value>{0} reviews</value>
+  </data>
+  <data name="trust.outOf" xml:space="preserve">
+    <value>{0} out of 5 stars</value>
+  </data>
+  <data name="trust.star1" xml:space="preserve">
+    <value>1 star</value>
+  </data>
+  <data name="trust.stars" xml:space="preserve">
+    <value>{0} stars</value>
+  </data>
+  <data name="trust.before" xml:space="preserve">
+    <value>Before you pay anyone new</value>
+  </data>
+  <data name="trust.before1" xml:space="preserve">
+    <value>Call and talk to a real person</value>
+  </data>
+  <data name="trust.before2" xml:space="preserve">
+    <value>Get the price and date in writing</value>
+  </data>
+  <data name="trust.before3" xml:space="preserve">
+    <value>Don’t pay the full amount up front</value>
+  </data>
+  <data name="trust.report" xml:space="preserve">
+    <value>Report a problem</value>
+  </data>
+  <data name="trust.reportReview" xml:space="preserve">
+    <value>Report this review</value>
+  </data>
+  <data name="trust.reviewsTitle" xml:space="preserve">
+    <value>Reviews</value>
+  </data>
+  <data name="trust.write" xml:space="preserve">
+    <value>Write a review</value>
+  </data>
+  <data name="trust.edit" xml:space="preserve">
+    <value>Change my review</value>
+  </data>
+  <data name="trust.about" xml:space="preserve">
+    <value>Reviews come from signed-in members. Kreyol Music doesn’t take payments, so we can’t confirm every purchase. When a member shows us a receipt, we mark the review.</value>
+  </data>
+  <data name="trust.boughtWhat" xml:space="preserve">
+    <value>Bought: {0}</value>
+  </data>
+  <data name="trust.receiptChecked" xml:space="preserve">
+    <value>Receipt checked</value>
+  </data>
+  <data name="trust.replyFrom" xml:space="preserve">
+    <value>Reply from {0}</value>
+  </data>
+  <data name="trust.seeAll" xml:space="preserve">
+    <value>See all {0} reviews</value>
+  </data>
+  <data name="trust.noticeTitle" xml:space="preserve">
+    <value>We are looking into a problem</value>
+  </data>
+  <data name="trust.noticeText" xml:space="preserve">
+    <value>Members told us about a problem with this business. Until we finish checking, we suggest you don’t send it money.</value>
+  </data>
+  <data name="trust.noticeBy" xml:space="preserve">
+    <value>Posted by Kreyol Music on {0}</value>
+  </data>
+  <data name="trust.noticeOwner" xml:space="preserve">
+    <value>Visitors see a notice on this listing while we look into a problem. Write to us with your side of the story.</value>
+  </data>
+  <data name="trust.only" xml:space="preserve">
+    <value>Verified businesses only</value>
+  </data>
+  <data name="trust.sort" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="trust.sortNew" xml:space="preserve">
+    <value>Newest</value>
+  </data>
+  <data name="trust.sortBest" xml:space="preserve">
+    <value>Best rated</value>
+  </data>
+  <data name="trust.grade" xml:space="preserve">
+    <value>Your grade</value>
+  </data>
+  <data name="trust.word1" xml:space="preserve">
+    <value>Very bad</value>
+  </data>
+  <data name="trust.word2" xml:space="preserve">
+    <value>Not good</value>
+  </data>
+  <data name="trust.word3" xml:space="preserve">
+    <value>It was okay</value>
+  </data>
+  <data name="trust.word4" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="trust.word5" xml:space="preserve">
+    <value>Excellent</value>
+  </data>
+  <data name="trust.bought" xml:space="preserve">
+    <value>What did you buy?</value>
+  </data>
+  <data name="trust.when" xml:space="preserve">
+    <value>When?</value>
+  </data>
+  <data name="trust.note" xml:space="preserve">
+    <value>Your note</value>
+  </data>
+  <data name="trust.noteHint" xml:space="preserve">
+    <value>Say what went well and what didn’t. No phone numbers or private details.</value>
+  </data>
+  <data name="trust.receipt" xml:space="preserve">
+    <value>Add a receipt (optional)</value>
+  </data>
+  <data name="trust.receiptHint" xml:space="preserve">
+    <value>A photo or screenshot, 8 MB or less. Only our team sees it, and we delete it after checking. Your review will show “Receipt checked”.</value>
+  </data>
+  <data name="trust.honest" xml:space="preserve">
+    <value>I really bought from this business. I don’t own it, work for it or compete with it.</value>
+  </data>
+  <data name="trust.send" xml:space="preserve">
+    <value>Send my review</value>
+  </data>
+  <data name="trust.readAll" xml:space="preserve">
+    <value>We read every review before it appears. We never refuse one for being negative.</value>
+  </data>
+  <data name="trust.deleteMine" xml:space="preserve">
+    <value>Delete my review</value>
+  </data>
+  <data name="trust.thanks" xml:space="preserve">
+    <value>Thank you!</value>
+  </data>
+  <data name="trust.thanksText" xml:space="preserve">
+    <value>We’ll read your review before it appears on the page. The business can reply to it.</value>
+  </data>
+  <data name="trust.receiptSent" xml:space="preserve">
+    <value>Your review stays on the page, and our team will look at your receipt.</value>
+  </data>
+  <data name="trust.backTo" xml:space="preserve">
+    <value>Back to {0}</value>
+  </data>
+  <data name="trust.ownStore" xml:space="preserve">
+    <value>You can’t review your own business.</value>
+  </data>
+  <data name="trust.mine.waiting" xml:space="preserve">
+    <value>Our team is reading your review. You can still change it.</value>
+  </data>
+  <data name="trust.mine.shown" xml:space="preserve">
+    <value>Your review is on the page. If you change it, we read it again before it appears.</value>
+  </data>
+  <data name="trust.mine.refused" xml:space="preserve">
+    <value>We didn’t publish your review because it breaks a rule. You can correct it and send it again.</value>
+  </data>
+  <data name="trust.mine.removed" xml:space="preserve">
+    <value>We removed your review because it breaks a rule. You can correct it and send it again.</value>
+  </data>
+  <data name="trust.proofAsked" xml:space="preserve">
+    <value>Please add a receipt or another proof of your purchase below.</value>
+  </data>
+  <data name="trust.rule.customer" xml:space="preserve">
+    <value>This person was never a customer</value>
+  </data>
+  <data name="trust.rule.other_business" xml:space="preserve">
+    <value>It is about another business</value>
+  </data>
+  <data name="trust.rule.private" xml:space="preserve">
+    <value>It has insults or private details</value>
+  </data>
+  <data name="trust.rule.competitor" xml:space="preserve">
+    <value>It comes from a competitor</value>
+  </data>
+  <data name="trust.badStars" xml:space="preserve">
+    <value>Please pick a grade from 1 to 5 stars.</value>
+  </data>
+  <data name="trust.badReview" xml:space="preserve">
+    <value>Please say what you bought, when, and write a short note.</value>
+  </data>
+  <data name="trust.badHonest" xml:space="preserve">
+    <value>Please confirm that you really bought from this business.</value>
+  </data>
+  <data name="trust.badFile" xml:space="preserve">
+    <value>Each photo must be a PNG, JPEG or WebP image of 8 MB or less, 3 at most.</value>
+  </data>
+  <data name="trust.what" xml:space="preserve">
+    <value>What happened?</value>
+  </data>
+  <data name="trust.reportLead" xml:space="preserve">
+    <value>Your report goes only to the Kreyol Music team. The business won’t see your name.</value>
+  </data>
+  <data name="trust.reason.paid" xml:space="preserve">
+    <value>I paid and got nothing</value>
+  </data>
+  <data name="trust.reason.promised" xml:space="preserve">
+    <value>It isn’t what was promised</value>
+  </data>
+  <data name="trust.reason.fake" xml:space="preserve">
+    <value>This business looks fake, or uses someone else’s name or photos</value>
+  </data>
+  <data name="trust.reason.contact" xml:space="preserve">
+    <value>The phone or address is wrong</value>
+  </data>
+  <data name="trust.reason.review" xml:space="preserve">
+    <value>A review breaks the rules</value>
+  </data>
+  <data name="trust.reason.other" xml:space="preserve">
+    <value>Something else</value>
+  </data>
+  <data name="trust.more" xml:space="preserve">
+    <value>Tell us more</value>
+  </data>
+  <data name="trust.moreHint" xml:space="preserve">
+    <value>Dates, amounts and what the business told you help us.</value>
+  </data>
+  <data name="trust.photos" xml:space="preserve">
+    <value>Photos or screenshots ({0} at most, optional)</value>
+  </data>
+  <data name="trust.sendReport" xml:space="preserve">
+    <value>Send my report</value>
+  </data>
+  <data name="trust.lostMoney" xml:space="preserve">
+    <value>If you lost money, also contact your bank or payment app right away. We can’t refund you.</value>
+  </data>
+  <data name="trust.reportDone" xml:space="preserve">
+    <value>We got your report</value>
+  </data>
+  <data name="trust.reportDoneText" xml:space="preserve">
+    <value>Our team will read it and may write to you for more details. Thank you for protecting the community.</value>
+  </data>
+  <data name="trust.badReason" xml:space="preserve">
+    <value>Please pick what fits best.</value>
+  </data>
+  <data name="trust.badDetails" xml:space="preserve">
+    <value>Please tell us what happened, in 2,000 characters at most.</value>
+  </data>
+  <data name="trust.tooManyReports" xml:space="preserve">
+    <value>We already have several reports from you about this business. Our team is reading them.</value>
+  </data>
+  <data name="trust.getVerified" xml:space="preserve">
+    <value>Get verified</value>
+  </data>
+  <data name="trust.getLead" xml:space="preserve">
+    <value>Show customers that your business is real. It’s free, and you can’t buy the badge.</value>
+  </data>
+  <data name="trust.waiting" xml:space="preserve">
+    <value>We are checking your request for the badge.</value>
+  </data>
+  <data name="trust.waitingText" xml:space="preserve">
+    <value>We answer within {0} working days. Keep your phone close: we will call.</value>
+  </data>
+  <data name="trust.asked" xml:space="preserve">
+    <value>We need something more for the badge:</value>
+  </data>
+  <data name="trust.refused" xml:space="preserve">
+    <value>We couldn’t give the badge:</value>
+  </data>
+  <data name="trust.verifiedUntil" xml:space="preserve">
+    <value>Your business is verified until {0}.</value>
+  </data>
+  <data name="trust.pausedText" xml:space="preserve">
+    <value>Your name, phone or address changed, so the badge is hidden until we check the new details.</value>
+  </data>
+  <data name="trust.editWarning" xml:space="preserve">
+    <value>Your business is verified. If you change its name, phone or address, the badge is hidden until we check the new details.</value>
+  </data>
+  <data name="trust.stepPhone" xml:space="preserve">
+    <value>Your phone</value>
+  </data>
+  <data name="trust.stepPhoneText" xml:space="preserve">
+    <value>We will call this number. Someone from the business must answer.</value>
+  </data>
+  <data name="trust.bestTime" xml:space="preserve">
+    <value>Best time to call</value>
+  </data>
+  <data name="trust.stepPlace" xml:space="preserve">
+    <value>Your address</value>
+  </data>
+  <data name="trust.placeShop" xml:space="preserve">
+    <value>Customers come to my address</value>
+  </data>
+  <data name="trust.placeShopText" xml:space="preserve">
+    <value>Send a photo of your shop front with its sign, or a bill with the business name and address.</value>
+  </data>
+  <data name="trust.placeCity" xml:space="preserve">
+    <value>I work online or go to customers</value>
+  </data>
+  <data name="trust.placeCityText" xml:space="preserve">
+    <value>We check your city only. No photo is needed.</value>
+  </data>
+  <data name="trust.addPlace" xml:space="preserve">
+    <value>Photo or bill (picture or PDF, 8 MB or less)</value>
+  </data>
+  <data name="trust.stepBusiness" xml:space="preserve">
+    <value>Your business</value>
+  </data>
+  <data name="trust.kind.registration" xml:space="preserve">
+    <value>I have a business registration</value>
+  </data>
+  <data name="trust.kindText.registration" xml:space="preserve">
+    <value>Send a photo or PDF of the document.</value>
+  </data>
+  <data name="trust.kind.id" xml:space="preserve">
+    <value>I work for myself</value>
+  </data>
+  <data name="trust.kindText.id" xml:space="preserve">
+    <value>Send an ID with your name. Hide the numbers.</value>
+  </data>
+  <data name="trust.kind.video" xml:space="preserve">
+    <value>I don’t have papers</value>
+  </data>
+  <data name="trust.kindText.video" xml:space="preserve">
+    <value>Market vendors and small sellers: we meet you on a short video call at your stall or workshop.</value>
+  </data>
+  <data name="trust.addPaper" xml:space="preserve">
+    <value>Document (picture or PDF, 8 MB or less)</value>
+  </data>
+  <data name="trust.haveFile" xml:space="preserve">
+    <value>We still have the one you sent. Add a new one to replace it.</value>
+  </data>
+  <data name="trust.askBadge" xml:space="preserve">
+    <value>Ask for the badge</value>
+  </data>
+  <data name="trust.willSee" xml:space="preserve">
+    <value>What customers will see</value>
+  </data>
+  <data name="trust.neverSee" xml:space="preserve">
+    <value>They never see your documents.</value>
+  </data>
+  <data name="trust.goodToKnow" xml:space="preserve">
+    <value>Good to know</value>
+  </data>
+  <data name="trust.know1" xml:space="preserve">
+    <value>We answer within {0} working days</value>
+  </data>
+  <data name="trust.know2" xml:space="preserve">
+    <value>Only our team sees your documents, and we delete them after we decide</value>
+  </data>
+  <data name="trust.know3" xml:space="preserve">
+    <value>The badge lasts 12 months, then we check again</value>
+  </data>
+  <data name="trust.know4" xml:space="preserve">
+    <value>If you change your name, phone or address, the badge comes off until we check the new one</value>
+  </data>
+  <data name="trust.badMissing" xml:space="preserve">
+    <value>Please add the photo or document for the choices you made.</value>
+  </data>
+  <data name="trust.badPaper" xml:space="preserve">
+    <value>Each file must be a PNG, JPEG or WebP picture or a PDF, 8 MB or less.</value>
+  </data>
+  <data name="trust.yourReviews" xml:space="preserve">
+    <value>Your reviews</value>
+  </data>
+  <data name="trust.unanswered" xml:space="preserve">
+    <value>{0} without a reply</value>
+  </data>
+  <data name="trust.fewHint" xml:space="preserve">
+    <value>Visitors see your average grade once you have {0} reviews.</value>
+  </data>
+  <data name="trust.noReviewsOwner" xml:space="preserve">
+    <value>No reviews yet. Send the link to your customers to get the first one.</value>
+  </data>
+  <data name="trust.checking" xml:space="preserve">
+    <value>We are checking this review. It stays visible meanwhile.</value>
+  </data>
+  <data name="trust.keptText" xml:space="preserve">
+    <value>We checked this review, and it stays.</value>
+  </data>
+  <data name="trust.reply" xml:space="preserve">
+    <value>Reply</value>
+  </data>
+  <data name="trust.editReply" xml:space="preserve">
+    <value>Change my reply</value>
+  </data>
+  <data name="trust.yourReply" xml:space="preserve">
+    <value>Your reply</value>
+  </data>
+  <data name="trust.replyHint" xml:space="preserve">
+    <value>Everyone will see it. Stay polite: new customers read how you answer. Leave it empty to take it away.</value>
+  </data>
+  <data name="trust.sendReply" xml:space="preserve">
+    <value>Send my reply</value>
+  </data>
+  <data name="trust.replySent" xml:space="preserve">
+    <value>Your reply is on the page.</value>
+  </data>
+  <data name="trust.replyGone" xml:space="preserve">
+    <value>Your reply is removed.</value>
+  </data>
+  <data name="trust.badReply" xml:space="preserve">
+    <value>A reply is {0} characters at most.</value>
+  </data>
+  <data name="trust.dispute" xml:space="preserve">
+    <value>Something is wrong with this review</value>
+  </data>
+  <data name="trust.wrongWith" xml:space="preserve">
+    <value>What is wrong with this review?</value>
+  </data>
+  <data name="trust.tellWhy" xml:space="preserve">
+    <value>Tell us why</value>
+  </data>
+  <data name="trust.askCheck" xml:space="preserve">
+    <value>Ask Kreyol Music to check</value>
+  </data>
+  <data name="trust.staysVisible" xml:space="preserve">
+    <value>The review stays visible while we check it.</value>
+  </data>
+  <data name="trust.disputeSent" xml:space="preserve">
+    <value>Thank you. We will check this review and write to you.</value>
+  </data>
+  <data name="trust.askCustomers" xml:space="preserve">
+    <value>Ask your customers</value>
+  </data>
+  <data name="trust.askCustomersText" xml:space="preserve">
+    <value>Send this link after a sale. Ask everyone, not only the happy ones.</value>
+  </data>
+  <data name="trust.askMessage" xml:space="preserve">
+    <value>Thank you for buying from {0}! Tell others how it went:</value>
+  </data>
+  <data name="trust.rules" xml:space="preserve">
+    <value>The rules</value>
+  </data>
+  <data name="trust.rules1" xml:space="preserve">
+    <value>An honest bad review stays up</value>
+  </data>
+  <data name="trust.rules2" xml:space="preserve">
+    <value>You can’t review your own business, and neither can your staff</value>
+  </data>
+  <data name="trust.rules3" xml:space="preserve">
+    <value>Don’t offer money or gifts for good reviews</value>
+  </data>
+  <data name="trust.mail.open" xml:space="preserve">
+    <value>Open the page</value>
+  </data>
+  <data name="trust.mail.write" xml:space="preserve">
+    <value>Questions, or something to add? Write to {0}.</value>
+  </data>
+  <data name="trust.mail.given.subject" xml:space="preserve">
+    <value>{0} is now verified</value>
+  </data>
+  <data name="trust.mail.given.text" xml:space="preserve">
+    <value>Customers now see the badge on your page and in the directory.</value>
+  </data>
+  <data name="trust.mail.ask.subject" xml:space="preserve">
+    <value>We need something more to verify {0}</value>
+  </data>
+  <data name="trust.mail.ask.text" xml:space="preserve">
+    <value>Our team looked at your request for the badge and asks:</value>
+  </data>
+  <data name="trust.mail.refused.subject" xml:space="preserve">
+    <value>About the badge for {0}</value>
+  </data>
+  <data name="trust.mail.refused.text" xml:space="preserve">
+    <value>We couldn’t give the badge this time. You can ask again once this is solved. Your documents are deleted.</value>
+  </data>
+  <data name="trust.mail.gone.subject" xml:space="preserve">
+    <value>The badge of {0} was removed</value>
+  </data>
+  <data name="trust.mail.gone.text" xml:space="preserve">
+    <value>Customers no longer see the badge. You can ask for it again.</value>
+  </data>
+  <data name="trust.mail.caseask.subject" xml:space="preserve">
+    <value>A question about {0}</value>
+  </data>
+  <data name="trust.mail.caseask.text" xml:space="preserve">
+    <value>Our team looks after the trust in our directory and has a question for you:</value>
+  </data>
+  <data name="trust.mail.notice.subject" xml:space="preserve">
+    <value>We put a notice on {0}</value>
+  </data>
+  <data name="trust.mail.notice.text" xml:space="preserve">
+    <value>Members told us about a problem. Visitors see a notice on your page while we look into it. Please write to us with your side of the story.</value>
+  </data>
+  <data name="trust.mail.suspended.subject" xml:space="preserve">
+    <value>{0} is hidden for now</value>
+  </data>
+  <data name="trust.mail.suspended.text" xml:space="preserve">
+    <value>Members told us about a problem, so your listing left the directory while we look into it. Please write to us with your side of the story.</value>
+  </data>
+  <data name="trust.mail.newreview.subject" xml:space="preserve">
+    <value>A new review for {0}</value>
+  </data>
+  <data name="trust.mail.newreview.text" xml:space="preserve">
+    <value>A customer left a review on your page. Read it and answer: new customers look at how you reply.</value>
+  </data>
+  <data name="trust.mail.kept.subject" xml:space="preserve">
+    <value>The review of {0} stays</value>
+  </data>
+  <data name="trust.mail.kept.text" xml:space="preserve">
+    <value>We checked the review you told us about. It follows our rules, so it stays on the page. You can still reply to it.</value>
+  </data>
+  <data name="trust.mail.won.subject" xml:space="preserve">
+    <value>We removed a review of {0}</value>
+  </data>
+  <data name="trust.mail.won.text" xml:space="preserve">
+    <value>We checked the review you told us about. It broke our rules, so it is off the page.</value>
+  </data>
+  <data name="trust.mail.shown.subject" xml:space="preserve">
+    <value>Your review of {0} is on the page</value>
+  </data>
+  <data name="trust.mail.shown.text" xml:space="preserve">
+    <value>Thank you for helping others choose. The business can reply to you there.</value>
+  </data>
+  <data name="trust.mail.reviewrefused.subject" xml:space="preserve">
+    <value>Your review of {0} was not published</value>
+  </data>
+  <data name="trust.mail.reviewrefused.text" xml:space="preserve">
+    <value>It breaks one of our rules, below. We never refuse a review for being negative. You can correct it and send it again.</value>
+  </data>
+  <data name="trust.mail.reviewremoved.subject" xml:space="preserve">
+    <value>Your review of {0} was removed</value>
+  </data>
+  <data name="trust.mail.reviewremoved.text" xml:space="preserve">
+    <value>We checked it, and it breaks one of our rules, below. You can correct it and send it again.</value>
+  </data>
+  <data name="trust.mail.proof.subject" xml:space="preserve">
+    <value>Can you show us your purchase from {0}?</value>
+  </data>
+  <data name="trust.mail.proof.text" xml:space="preserve">
+    <value>The business asked us to check your review. Please add a receipt, a payment or a message about the sale. Only our team sees it, and your review stays on the page meanwhile.</value>
+  </data>
+  <data name="social.refused" xml:space="preserve">
+    <value>Not approved. Only you can see this. Please read the</value>
+  </data>
+  <data name="social.paused" xml:space="preserve">
+    <value>You can't post, react or vote for now. This ends on</value>
+  </data>
+  <data name="moderation.refused" xml:space="preserve">
+    <value>Refused</value>
+  </data>
+  <data name="moderation.refuse" xml:space="preserve">
+    <value>Refuse</value>
+  </data>
+  <data name="fan.mail.reason" xml:space="preserve">
+    <value>The reason:</value>
+  </data>
+  <data name="fan.mail.warn.subject" xml:space="preserve">
+    <value>A warning about your posts on Kreyol Music</value>
+  </data>
+  <data name="fan.mail.warn.text" xml:space="preserve">
+    <value>Our team has a concern about what you posted. You can still post, but please follow the community guidelines. If it happens again, we may pause your posting or suspend your account.</value>
+  </data>
+  <data name="fan.mail.pause.subject" xml:space="preserve">
+    <value>Your posting on Kreyol Music is paused</value>
+  </data>
+  <data name="fan.mail.pause.text" xml:space="preserve">
+    <value>You can't post, react or vote in the community until {0}. You can still sign in and use the rest of the site.</value>
+  </data>
+  <data name="fan.mail.suspend.subject" xml:space="preserve">
+    <value>Your Kreyol Music account is suspended</value>
+  </data>
+  <data name="fan.mail.suspend.text" xml:space="preserve">
+    <value>You can't sign in, post, react or vote any more. If you think this is a mistake, write to us.</value>
+  </data>
+  <data name="fan.mail.restore.subject" xml:space="preserve">
+    <value>You can post on Kreyol Music again</value>
+  </data>
+  <data name="fan.mail.restore.text" xml:space="preserve">
+    <value>Our team has opened your account to posting again. Welcome back to the community.</value>
+  </data>
+  <data name="legal.guidelines.title" xml:space="preserve">
+    <value>Community guidelines</value>
+  </data>
+  <data name="legal.guidelines.1.title" xml:space="preserve">
+    <value>Be respectful</value>
+  </data>
+  <data name="legal.guidelines.1.text" xml:space="preserve">
+    <value>Talk to other fans the way you want them to talk to you. You can disagree. Insults, threats and harassment are not allowed.</value>
+  </data>
+  <data name="legal.guidelines.2.title" xml:space="preserve">
+    <value>No hate</value>
+  </data>
+  <data name="legal.guidelines.2.text" xml:space="preserve">
+    <value>Don't attack anyone for their origin, skin color, religion, gender, sexual orientation, disability or the language they speak.</value>
+  </data>
+  <data name="legal.guidelines.3.title" xml:space="preserve">
+    <value>No spam</value>
+  </data>
+  <data name="legal.guidelines.3.text" xml:space="preserve">
+    <value>Don't post the same thing again and again, advertising, or misleading links. If you have a business, list it in our business directory.</value>
+  </data>
+  <data name="legal.guidelines.4.title" xml:space="preserve">
+    <value>Protect people's privacy</value>
+  </data>
+  <data name="legal.guidelines.4.text" xml:space="preserve">
+    <value>Don't share someone's phone number, address, private messages or photos without their permission. Don't pretend to be someone else.</value>
+  </data>
+  <data name="legal.guidelines.5.title" xml:space="preserve">
+    <value>Keep it legal and fit for everyone</value>
+  </data>
+  <data name="legal.guidelines.5.text" xml:space="preserve">
+    <value>No sexual content and nothing illegal. Don't post music, videos or photos that you don't have the right to share. A link to the artist's own page is always welcome.</value>
+  </data>
+  <data name="legal.guidelines.6.title" xml:space="preserve">
+    <value>What happens if you break a rule</value>
+  </data>
+  <data name="legal.guidelines.6.text" xml:space="preserve">
+    <value>A moderator reads every post, most of them before they appear. When a fan’s posts have been good, their replies appear right away and we read them afterwards. We can refuse a post or take it down. We can also warn you, pause your posting for a while, or suspend your account. If we do, we email you the reason. If you think we made a mistake, write to us.</value>
+  </data>
+  <data name="notify.title" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="notify.bell" xml:space="preserve">
+    <value>Notifications, {0} new</value>
+  </data>
+  <data name="notify.none" xml:space="preserve">
+    <value>Nothing yet. When fans reply to you, react or follow you, you will see it here.</value>
+  </data>
+  <data name="notify.markAll" xml:space="preserve">
+    <value>Mark all as read</value>
+  </data>
+  <data name="notify.new" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="notify.followBack" xml:space="preserve">
+    <value>Follow back</value>
+  </data>
+  <data name="notify.reply" xml:space="preserve">
+    <value>{0} replied to your thread {1}</value>
+  </data>
+  <data name="notify.also" xml:space="preserve">
+    <value>{0} replied in the thread {1}</value>
+  </data>
+  <data name="notify.playlist" xml:space="preserve">
+    <value>{0} commented on your playlist {1}</value>
+  </data>
+  <data name="notify.thread" xml:space="preserve">
+    <value>{0}, who you follow, started a thread {1}</value>
+  </data>
+  <data name="notify.follow" xml:space="preserve">
+    <value>{0} started following you</value>
+  </data>
+  <data name="notify.reacted.thread" xml:space="preserve">
+    <value>{0} reacted to your thread</value>
+  </data>
+  <data name="notify.reacted.thread.many" xml:space="preserve">
+    <value>{0} reacted to your thread</value>
+  </data>
+  <data name="notify.reacted.playlist" xml:space="preserve">
+    <value>{0} reacted to your playlist</value>
+  </data>
+  <data name="notify.reacted.playlist.many" xml:space="preserve">
+    <value>{0} reacted to your playlist</value>
+  </data>
+  <data name="notify.andOne" xml:space="preserve">
+    <value>{0} and 1 other</value>
+  </data>
+  <data name="notify.andMany" xml:space="preserve">
+    <value>{0} and {1} others</value>
+  </data>
+  <data name="notify.trusted" xml:space="preserve">
+    <value>Your replies now appear right away.</value>
+  </data>
+  <data name="notify.trustedThanks" xml:space="preserve">
+    <value>Thank you for the good conversations.</value>
+  </data>
+  <data name="notify.now" xml:space="preserve">
+    <value>just now</value>
+  </data>
+  <data name="notify.minutes" xml:space="preserve">
+    <value>{0} min ago</value>
+  </data>
+  <data name="notify.hours" xml:space="preserve">
+    <value>{0} h ago</value>
+  </data>
+  <data name="emails.repliesTitle" xml:space="preserve">
+    <value>Want to know when someone answers?</value>
+  </data>
+  <data name="emails.askReplies" xml:space="preserve">
+    <value>We can email you when fans reply to you. One email a day at most, and you can stop any time.</value>
+  </data>
+  <data name="emails.noThanks" xml:space="preserve">
+    <value>No thanks</value>
+  </data>
+  <data name="emails.repliesBell" xml:space="preserve">
+    <value>You will see replies under the bell either way.</value>
+  </data>
+  <data name="emails.stopReplies" xml:space="preserve">
+    <value>Stop the emails about replies from other fans?</value>
+  </data>
+  <data name="emails.whyReplies" xml:space="preserve">
+    <value>You get this email because you asked to know when fans reply to you.</value>
+  </data>
+  <data name="emails.repliesIntro" xml:space="preserve">
+    <value>Hi {0}, fans are talking to you</value>
+  </data>
+  <data name="emails.repliesAnswer" xml:space="preserve">
+    <value>Answer them</value>
+  </data>
+  <data name="emails.repliesAlso" xml:space="preserve">
+    <value>Also new:</value>
+  </data>
+  <data name="emails.repliesSubject.reply" xml:space="preserve">
+    <value>{0} replied to your thread</value>
+  </data>
+  <data name="emails.repliesSubject.also" xml:space="preserve">
+    <value>{0} replied in a thread you joined</value>
+  </data>
+  <data name="emails.repliesSubject.playlist" xml:space="preserve">
+    <value>{0} commented on your playlist</value>
+  </data>
+  <data name="fans.since" xml:space="preserve">
+    <value>Member since {0}</value>
+  </data>
+  <data name="fans.follower" xml:space="preserve">
+    <value>1 follower</value>
+  </data>
+  <data name="fans.followers" xml:space="preserve">
+    <value>{0} followers</value>
+  </data>
+  <data name="fans.followsOne" xml:space="preserve">
+    <value>Follows 1 fan</value>
+  </data>
+  <data name="fans.follows" xml:space="preserve">
+    <value>Follows {0} fans</value>
+  </data>
+  <data name="fans.artists" xml:space="preserve">
+    <value>Artists {0} follows</value>
+  </data>
+  <data name="fans.posts" xml:space="preserve">
+    <value>In the community</value>
+  </data>
+  <data name="fans.noPosts" xml:space="preserve">
+    <value>No posts yet.</value>
+  </data>
+  <data name="fans.started" xml:space="preserve">
+    <value>Started a thread</value>
+  </data>
+  <data name="fans.replied" xml:space="preserve">
+    <value>Replied</value>
+  </data>
+  <data name="fans.mine" xml:space="preserve">
+    <value>This is your page, as other fans see it.</value>
+  </data>
+  <data name="fans.mineClosed" xml:space="preserve">
+    <value>Your page is closed. Only you can see it.</value>
+  </data>
+  <data name="fans.choose" xml:space="preserve">
+    <value>Choose what it shows</value>
+  </data>
+  <data name="fans.more" xml:space="preserve">
+    <value>More about {0}</value>
+  </data>
+  <data name="fans.report" xml:space="preserve">
+    <value>Report {0}</value>
+  </data>
+  <data name="fans.block" xml:space="preserve">
+    <value>Block {0}</value>
+  </data>
+  <data name="fans.unblock" xml:space="preserve">
+    <value>Unblock {0}</value>
+  </data>
+  <data name="fans.cantFollow" xml:space="preserve">
+    <value>You can’t follow this fan.</value>
+  </data>
+  <data name="fans.needsProfile" xml:space="preserve">
+    <value>Finish your fan profile first.</value>
+  </data>
+  <data name="fans.blocked" xml:space="preserve">
+    <value>Blocked. They can’t follow you, and you won’t get notifications from them.</value>
+  </data>
+  <data name="fans.unblocked" xml:space="preserve">
+    <value>Unblocked.</value>
+  </data>
+  <data name="social.reportReply" xml:space="preserve">
+    <value>Report this reply</value>
+  </data>
+  <data name="social.reportComment" xml:space="preserve">
+    <value>Report this comment</value>
+  </data>
+  <data name="social.reportThread" xml:space="preserve">
+    <value>Report this thread</value>
+  </data>
+  <data name="social.liveReply" xml:space="preserve">
+    <value>Your reply is live. Everyone can see it.</value>
+  </data>
+  <data name="social.liveComment" xml:space="preserve">
+    <value>Your comment is live. Everyone can see it.</value>
+  </data>
+  <data name="report.title" xml:space="preserve">
+    <value>Report to our team</value>
+  </data>
+  <data name="report.lead" xml:space="preserve">
+    <value>Only the Kreyol Music team sees your report. The fan won’t know it was you.</value>
+  </data>
+  <data name="report.why" xml:space="preserve">
+    <value>What is wrong?</value>
+  </data>
+  <data name="report.insult" xml:space="preserve">
+    <value>Insulting or hateful</value>
+  </data>
+  <data name="report.spam" xml:space="preserve">
+    <value>Spam or advertising</value>
+  </data>
+  <data name="report.scam" xml:space="preserve">
+    <value>A scam, or asks for money</value>
+  </data>
+  <data name="report.private" xml:space="preserve">
+    <value>Shares someone’s private details</value>
+  </data>
+  <data name="report.other" xml:space="preserve">
+    <value>Something else</value>
+  </data>
+  <data name="report.send" xml:space="preserve">
+    <value>Send report</value>
+  </data>
+  <data name="report.cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="report.done" xml:space="preserve">
+    <value>Thank you. Our team will look at it.</value>
+  </data>
+  <data name="fans.set.title" xml:space="preserve">
+    <value>Your fan page</value>
+  </data>
+  <data name="fans.set.lead" xml:space="preserve">
+    <value>You decide what other fans see.</value>
+  </data>
+  <data name="fans.set.who" xml:space="preserve">
+    <value>Who can open it</value>
+  </data>
+  <data name="fans.set.open" xml:space="preserve">
+    <value>Fans can open my page</value>
+  </data>
+  <data name="fans.set.openText" xml:space="preserve">
+    <value>When this is off, your name in the community leads nowhere.</value>
+  </data>
+  <data name="fans.set.follow" xml:space="preserve">
+    <value>Fans can follow me</value>
+  </data>
+  <data name="fans.set.followText" xml:space="preserve">
+    <value>They hear about it when you start a thread.</value>
+  </data>
+  <data name="fans.set.also" xml:space="preserve">
+    <value>Also show</value>
+  </data>
+  <data name="fans.set.alsoText" xml:space="preserve">
+    <value>Nothing here shows until you tick it.</value>
+  </data>
+  <data name="fans.set.culture" xml:space="preserve">
+    <value>My culture</value>
+  </data>
+  <data name="fans.set.genres" xml:space="preserve">
+    <value>My favourite music</value>
+  </data>
+  <data name="fans.set.artists" xml:space="preserve">
+    <value>Artists I follow</value>
+  </data>
+  <data name="fans.set.playlists" xml:space="preserve">
+    <value>My shared playlists</value>
+  </data>
+  <data name="fans.set.playlistsText" xml:space="preserve">
+    <value>Private playlists never appear.</value>
+  </data>
+  <data name="fans.set.nothing" xml:space="preserve">
+    <value>Nothing chosen yet.</value>
+  </data>
+  <data name="fans.set.always" xml:space="preserve">
+    <value>Always shown: your name, your photo, and posts that are live.</value>
+  </data>
+  <data name="fans.set.never" xml:space="preserve">
+    <value>Never shown: your email, your city and the events you are going to.</value>
+  </data>
+  <data name="fans.set.save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="fans.set.see" xml:space="preserve">
+    <value>See my page</value>
+  </data>
+  <data name="fans.set.saved" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="fans.set.blocked" xml:space="preserve">
+    <value>Fans you blocked</value>
+  </data>
+  <data name="moderation.check" xml:space="preserve">
+    <value>To check</value>
+  </data>
+  <data name="moderation.checkLead" xml:space="preserve">
+    <value>Replies from trusted fans are already live. Read them when you have time. Reported ones come first.</value>
+  </data>
+  <data name="moderation.fan" xml:space="preserve">
+    <value>Fan</value>
+  </data>
+  <data name="moderation.reports" xml:space="preserve">
+    <value>Reported ({0})</value>
+  </data>
+  <data name="moderation.keep" xml:space="preserve">
+    <value>Looks good</value>
   </data>
 </root>

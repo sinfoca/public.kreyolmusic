@@ -6,15 +6,23 @@
 </div>
 <p class="hint">Fans enter for free on the site. When a contest closes, the site draws the winners at random, and you check them before they get an email.</p>
 @if (Model.Items.Count == 0) { <p class="admin-empty">No contests yet.</p> }
-<ul class="admin-items">
-    @foreach (var c in Model.Items)
-    {
-        var (label, css) = KreyolMusic.Web.Pages.Admin.ContestsModel.State(c, Model.Now);
-        <li class="admin-item article">
-            <div class="article-main">
-                <p><a href="/admin/contests/@c.ContestId"><strong>@c.TitleEn</strong></a> <span class="state state-@css">@label</span></p>
-                <p class="meta">@ContestText.Day(c.OpensAt, "en") to @ContestText.Day(c.ClosesAt, "en") · @c.PrizeCount @(c.PrizeCount == 1 ? "prize" : "prizes") · @c.Entries @(c.Entries == 1 ? "entry" : "entries")@(c.Partners.Count > 0 ? " · with " + string.Join(", ", c.Partners.Select(p => p.PartnerName)) : "")</p>
-            </div>
-        </li>
-    }
-</ul>
+else
+{
+    <table class="list-table">
+        <thead><tr><th scope="col">Contest</th><th scope="col">Status</th><th scope="col">Dates</th><th scope="col">Prizes</th><th scope="col">Entries</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody>
+            @foreach (var c in Model.Items)
+            {
+                var (label, css) = KreyolMusic.Web.Pages.Admin.ContestsModel.State(c, Model.Now);
+                <tr>
+                    <th scope="row"><a class="name" href="/admin/contests/@c.ContestId">@c.TitleEn</a>@if (c.Partners.Count > 0) { <p class="meta">With @string.Join(", ", c.Partners.Select(p => p.PartnerName))</p> }</th>
+                    <td data-label="Status"><span class="state state-@css">@label</span></td>
+                    <td data-label="Dates">@ContestText.Day(c.OpensAt, "en") to @ContestText.Day(c.ClosesAt, "en")</td>
+                    <td data-label="Prizes">@c.PrizeCount</td>
+                    <td data-label="Entries">@c.Entries</td>
+                    <td class="actions"><a class="button plain small" href="/admin/contests/@c.ContestId">Open</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,16 @@
+@* "All cultures" and one button per culture, each with its flag. The chosen one comes first: phones show one row to swipe. *@
+@model (string AllUrl, int Current, IReadOnlyList<(Site Site, string Url)> Cultures)
+@inject StorageOptions Storage
+@{
+    var lang = Context.CurrentLang();
+}
+<nav class="chips cultures" aria-label="@UiText.Get(lang, "nav.cultures")">
+    <a href="@Model.AllUrl" aria-current="@(Model.Current == SiteUrls.GlobalSiteId ? "page" : null)">@UiText.Get(lang, "cultures.all")</a>
+    @foreach (var (site, url) in Model.Cultures.OrderBy(c => c.Site.SiteId != Model.Current))
+    {
+        <a href="@url" aria-current="@(Model.Current == site.SiteId ? "page" : null)">
+            @if (MediaUrls.Resolve(Storage, site.FlagPath) is { } flag) { <img src="@flag" alt="" width="20" height="20" loading="lazy" /> }
+            @site.Name.Trim()
+        </a>
+    }
+</nav>

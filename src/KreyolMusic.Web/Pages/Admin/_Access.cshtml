@@ -1,0 +1,5 @@
+@using KreyolMusic.Core.Admin
+@model (bool IsOwner, IReadOnlyList<string> Sections)
+@if (Model.IsOwner) { <span class="tag owner">Owner, everything</span> }
+else if (Model.Sections.Count == 0) { <span class="meta">Nothing yet</span> }
+else { <span class="tags">@foreach (var s in Model.Sections) { <span class="tag">@AdminSections.Label(s)</span> }</span> }

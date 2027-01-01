@@ -20,7 +20,7 @@ public sealed class AdminCatalogTests : IAsyncLifetime
     private async Task<HttpClient> SignInAsync(string email, string password)
     {
         var c = _factory.Browser();
-        var r = await c.SubmitFormAsync("/admin/sign-in", new() { ["email"] = email, ["password"] = password });
+        var r = await c.AdminSignInAsync(_factory, new() { ["email"] = email, ["password"] = password });
         Assert.Equal("/admin", r.Location());
         return c;
     }
@@ -31,7 +31,7 @@ public sealed class AdminCatalogTests : IAsyncLifetime
     public async Task Artists_and_releases_are_listed_with_filters_and_dashboard_figures()
     {
         var artists = await _owner.GetStringAsync("/admin/artists");
-        Assert.Contains("<strong>DUG G</strong>", artists);
+        Assert.Contains(">DUG G</a>", artists);
         Assert.Contains("href=\"/admin/artists/5\"", artists);
         Assert.Contains("6 tracks on 3 releases", artists);
         Assert.Contains("Inactive <span>1</span>", artists);
@@ -39,7 +39,7 @@ public sealed class AdminCatalogTests : IAsyncLifetime
         Assert.Contains("DIXIE BAND", await _owner.GetStringAsync("/admin/artists?role=5"));
         var noPhoto = await _owner.GetStringAsync("/admin/artists?flag=no_photo");
         Assert.Contains("No photo", noPhoto);
-        Assert.DoesNotContain("<strong>DUG G</strong>", noPhoto);
+        Assert.DoesNotContain(">DUG G</a>", noPhoto);
 
         var music = await _owner.GetStringAsync("/admin/music");
         Assert.Contains("Kreyol Music 25th Year Vol 2", music);
@@ -52,7 +52,7 @@ public sealed class AdminCatalogTests : IAsyncLifetime
         var featured = await _owner.GetStringAsync("/admin/music?flag=featured");
         Assert.DoesNotContain("POU 2022", featured);
 
-        var home = await _owner.GetStringAsync("/admin");
+        var home = await _owner.GetStringAsync("/admin/figures");
         Assert.Contains("Releases to review", home);
         Assert.Contains("<h3>Releases to complete</h3>", home);
         Assert.Contains("href=\"/admin/artists\"", home);
@@ -81,7 +81,7 @@ public sealed class AdminCatalogTests : IAsyncLifetime
 
         // An English biography, a new role and live: the photo stays.
         var page = await _owner.GetStringAsync($"/admin/artists/{id}?lang=en");
-        Assert.Contains("Français · original", page);
+        Assert.Matches("Français <span class=\"state state-offline\">Original", page);
         r = await _owner.SubmitMultipartAsync($"/admin/artists/{id}?lang=en", new()
         {
             ["Name"] = "TIFANE", ["SiteId"] = "5", ["RoleId"] = "6", ["Status"] = "ac", ["Language"] = "en", ["Bio"] = "<p>Singer from Dominica.</p>",
@@ -90,7 +90,7 @@ public sealed class AdminCatalogTests : IAsyncLifetime
         Assert.Equal("TIFANE|rapper|ac|f", await Q($"select concat_ws('|', artist_name, artist_type, artist_status, artist_img_url is null) from public.tartist where artist_id = {id}"));
         Assert.Equal("6", (await Q($"select ar_id from public.tartistrolelink where artist_id = {id}"))?.ToString());
         Assert.Equal("en,fr", await Q($"select string_agg(al_lang, ',' order by al_lang) from public.tartist_localized where artist_id = {id}"));
-        Assert.Contains("<strong>TIFANE</strong>", await _owner.GetStringAsync("/admin/artists?state=live&culture=5"));
+        Assert.Contains(">TIFANE</a>", await _owner.GetStringAsync("/admin/artists?state=live&culture=5"));
     }
 
     [DbFact]
@@ -154,7 +154,7 @@ public sealed class AdminCatalogTests : IAsyncLifetime
         var editor = await SignInAsync("editor@example.com", "editor-pass-1");
         Assert.Equal("/admin", (await editor.GetAsync("/admin/music")).Location());
         Assert.Equal("/admin", (await editor.GetAsync("/admin/artists/5")).Location());
-        Assert.DoesNotContain("Catalog to complete", await editor.GetStringAsync("/admin"));
+        Assert.DoesNotContain("Catalog to complete", await editor.GetStringAsync("/admin/figures"));
         Assert.Equal("not_allowed", await Q("select outcome from fans.fn_public_admin_release_save('00000000-0000-0000-0000-000000000006', null, 1, 't', 'album', null, null, null, 'ac', null, null, false, null, now())"));
         Assert.Equal("not_allowed", await Q("select fans.fn_public_admin_track_credit('00000000-0000-0000-0000-000000000006', 1160, 6, 'remove', now())"));
         Assert.Equal("not_allowed", await Q("select outcome from fans.fn_public_admin_artist_save('00000000-0000-0000-0000-000000000006', 5, 1, 'x', 1, 'ac', null, true, true, 'en', null, false, null, null, null, null, null, null, null, null, null, false, null, now())"));

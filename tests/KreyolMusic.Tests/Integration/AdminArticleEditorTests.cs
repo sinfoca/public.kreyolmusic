@@ -14,7 +14,7 @@ public sealed class AdminArticleEditorTests : IAsyncLifetime
         if (KreyolWebFactory.ConnectionString is null) return;
         await KreyolWebFactory.ResetDatabaseAsync();
         _editor = _factory.Browser();
-        var r = await _editor.SubmitFormAsync("/admin/sign-in", new() { ["email"] = "editor@example.com", ["password"] = "editor-pass-1" });
+        var r = await _editor.AdminSignInAsync(_factory, new() { ["email"] = "editor@example.com", ["password"] = "editor-pass-1" });
         Assert.Equal("/admin", r.Location());
     }
 

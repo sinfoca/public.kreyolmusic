@@ -1,0 +1,5 @@
+@model KreyolMusic.Core.Admin.FanAccount
+@if (Model.IsSuspended) { <span class="state state-removed">Suspended</span> }
+else if (Model.PausedUntil is { } until) { <span class="state state-pending">Paused until @until.ToString("d MMM yyyy")</span> }
+else if (Model.Status != KreyolMusic.Core.Fans.MemberStatus.Active) { <span class="state state-offline">Not finished joining</span> }
+@if (Model.CanModerate) { <span class="state state-live">Moderator</span> }

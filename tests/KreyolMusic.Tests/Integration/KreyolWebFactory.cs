@@ -110,6 +110,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
     public FakeArticleImages ArticleImages { get; } = new();
     public FakeRadioStatus Radio { get; } = new();
     public FakeTranslator Translator { get; } = new();
+    public FakeQuizWriter QuizWriter { get; } = new();
+    public FakeStripe Stripe { get; } = new();
     public FakeTimeProvider Time { get; } = new(new DateTimeOffset(2026, 12, 21, 12, 0, 0, TimeSpan.Zero));
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -128,6 +130,8 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             s.AddSingleton<TimeProvider>(Time);
             s.AddSingleton<IRadioStatusSource>(Radio);
             s.AddSingleton<KreyolMusic.Core.Translation.ITranslator>(Translator);
+            s.AddSingleton<KreyolMusic.Core.Quiz.IQuizWriter>(QuizWriter);
+            s.AddSingleton<KreyolMusic.Core.Credits.IPackPayments>(Stripe.Payments);
         });
     }
 
@@ -146,8 +150,15 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "007_culture_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "008_music_search_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "009_hero_functions.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "010_hero_filler.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "001_fans_schema.sql")),
+            // 039 gives this one more column, which 003 can't take back.
+            "drop function if exists fans.fn_public_social_moderation_list(text, integer); drop table if exists fans.member_action;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "002_social.sql")),
+            // 041 adds these, and gives the three functions one more column, which 029 can't take back.
+            "drop trigger if exists comment_changed on fans.comment; drop trigger if exists thread_changed on fans.thread; drop trigger if exists reaction_added on fans.reaction;",
+            "drop table if exists fans.fan_report, fans.notification, fans.fan_page, fans.fan_block, fans.fan_follow;",
+            "drop function if exists fans.fn_public_email_pref_get(uuid), fans.fn_public_email_pref_by_key(uuid), fans.fn_public_email_setting_get(timestamptz);",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "003_functions.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "004_market.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "005_follow.sql")),
@@ -174,8 +185,11 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "023_playlists.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "024_event_place_going.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "025_polls.sql")),
+            "drop table if exists fans.credit_promotion, fans.credit_plan, fans.credit_entry, fans.credit_order, fans.credit_account, fans.credit_pack, fans.credit_service, fans.credit_setting cascade;",
             "drop view if exists fans.contest_full cascade; drop table if exists fans.contest_delivery, fans.contest_winner, fans.contest_entry, fans.contest_prize, fans.contest, fans.contest_image cascade;",
             "drop table if exists fans.email_setting, fans.email_sent, fans.email_consent, fans.email_pref, fans.alert_item, fans.site_follow cascade;",
+            "drop table if exists fans.quiz_source, fans.quiz_answer, fans.quiz_question cascade;",
+            "drop table if exists fans.store_private_file, fans.store_trust_event, fans.store_notice, fans.store_report, fans.store_review, fans.store_badge_request, fans.store_badge cascade; drop trigger if exists store_badge_pause on fans.store;",
             "truncate fans.poll_vote, fans.poll_option, fans.playlist_track, fans.playlist, fans.event_going, fans.event_place, fans.member_event, fans.member_photo, fans.store_photo, fans.business_price, fans.artist_follow, fans.store_click, fans.store, fans.reaction, fans.comment, fans.thread, fans.audit_log, fans.refresh_token, fans.login_code, fans.member, fans.article_view restart identity;",
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "test_seed.sql")),
             // After the seed: it looks up the food articles' subcategories.
@@ -185,13 +199,21 @@ public sealed class KreyolWebFactory : WebApplicationFactory<Program>
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "028_admin_moderators.sql")),
             // After the seed: what is there already isn't new.
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "029_alerts.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "030_credits.sql")),
             // Comments and reactions on playlists.
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "031_playlist_comments.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "032_playlist_copy.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "033_contests.sql")),
             await File.ReadAllTextAsync(Path.Combine(root, "Database", "034_admin_hero_end.sql")),
             "drop table if exists fans.short_link_day, fans.short_link;",
-            await File.ReadAllTextAsync(Path.Combine(root, "Database", "035_short_links.sql")));
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "035_short_links.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "036_quiz.sql")),
+            "drop table if exists fans.admin_link, fans.admin_security;",
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "037_admin_security.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "038_business_trust.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "039_fan_moderation.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "040_contest_extra_rules.sql")),
+            await File.ReadAllTextAsync(Path.Combine(root, "Database", "041_fan_connections.sql")));
         await using var conn = new NpgsqlConnection(ConnectionString);
         await conn.OpenAsync();
         await using var cmd = new NpgsqlCommand(sql, conn);
@@ -216,5 +238,28 @@ public sealed class FakeRadioStatus : IRadioStatusSource
     {
         Calls++;
         return Task.FromResult(Status);
+    }
+}
+
+/// <summary>Stands in for Stripe's API (tests never reach the network): the real client, talking to this.</summary>
+public sealed class FakeStripe : HttpMessageHandler
+{
+    public const string WebhookSecret = "whsec_test";
+    public List<(string Path, string Body)> Asked { get; } = [];
+    public string CheckoutJson { get; set; } = "{}";
+    public bool Down { get; set; }
+    public KreyolMusic.Core.Credits.StripePayments Payments { get; }
+
+    public FakeStripe() => Payments = new(new HttpClient(this) { BaseAddress = new Uri("https://stripe.test/") },
+        new() { SecretKey = "sk_test_fake", WebhookSecret = WebhookSecret });
+
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+    {
+        Asked.Add((request.RequestUri!.AbsolutePath, request.Content is null ? "" : Uri.UnescapeDataString(await request.Content.ReadAsStringAsync(ct))));
+        if (Down) return new(System.Net.HttpStatusCode.InternalServerError) { Content = new StringContent("{\"error\":{\"type\":\"api_error\"}}") };
+        return new(System.Net.HttpStatusCode.OK)
+        {
+            Content = new StringContent(request.Method == HttpMethod.Post ? "{\"url\":\"https://checkout.stripe.com/c/pay/cs_test_1\"}" : CheckoutJson),
+        };
     }
 }

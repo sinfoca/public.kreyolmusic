@@ -1,0 +1,44 @@
+@page "/admin/fans"
+@model KreyolMusic.Web.Pages.Admin.FansModel
+@{ string? Current(string? show) => Model.Show == show ? "page" : null; }
+<h1>Fan accounts</h1>
+<p class="hint">Open a fan to read their posts, warn them, pause their posting, or suspend their account.</p>
+<nav class="admin-tabs" aria-label="Which fans">
+    <a href="@Model.Url(null)" aria-current="@Current(null)">All</a>
+    <a href="@Model.Url("limited")" aria-current="@Current("limited")">Paused or suspended</a>
+    <a href="@Model.Url("warned")" aria-current="@Current("warned")">With a history</a>
+</nav>
+<form method="get" action="/admin/fans" class="list-filters" role="search">
+    @if (Model.Show is not null) { <input type="hidden" name="show" value="@Model.Show" /> }
+    <input type="search" name="q" value="@Model.Query" maxlength="100" aria-label="Fan's name or email" placeholder="Search by name or email" />
+    <button type="submit">Search</button>
+    @if (Model.Query is not null) { <a href="/admin/fans@(Model.Show is null ? "" : "?show=" + Model.Show)">Clear</a> }
+</form>
+@if (Model.Fans.Count == 0) { <p class="admin-empty">No fans here.</p> }
+else
+{
+    <table class="list-table">
+        <thead><tr><th scope="col">Fan</th><th scope="col">Status</th><th scope="col">Posts</th><th scope="col">Warnings</th><th scope="col">Joined</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody>
+            @foreach (var f in Model.Fans)
+            {
+                <tr>
+                    <th scope="row"><a class="name" href="/admin/fans/@f.MemberId">@f.Name</a><p class="meta">@f.Email</p></th>
+                    <td data-label="Status">@if (!f.IsLimited && !f.CanModerate && f.Status == KreyolMusic.Core.Fans.MemberStatus.Active) { <span class="state state-live">Active</span> } else { <partial name="_FanState" model="f" /> }</td>
+                    <td data-label="Posts">@f.Posts@(f.Refused > 0 ? $", {f.Refused} refused" : "")</td>
+                    <td data-label="Warnings">@f.Warnings</td>
+                    <td data-label="Joined">@f.CreatedAt.ToString("d MMM yyyy")</td>
+                    <td class="actions"><a class="button plain small" href="/admin/fans/@f.MemberId">Open</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@if (Model.PageNumber > 1 || Model.HasMore)
+{
+    <nav class="admin-pager" aria-label="Pages">
+        @if (Model.PageNumber > 1) { <a href="@Model.Url(Model.Show, Model.PageNumber - 1)">← Previous</a> }
+        <span>Page @Model.PageNumber</span>
+        @if (Model.HasMore) { <a href="@Model.Url(Model.Show, Model.PageNumber + 1)">Next →</a> }
+    </nav>
+}

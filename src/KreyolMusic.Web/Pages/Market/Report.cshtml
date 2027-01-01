@@ -1,0 +1,41 @@
+@page "/{lang:lang}/marketplace/{id:long}/report/new"
+@model KreyolMusic.Web.Pages.Market.ReportModel
+@using KreyolMusic.Core.Market
+<section class="auth store-form trust-form">
+    <p class="crumbs"><a href="@Model.StoreUrl">@Model.Store.Name</a></p>
+    @if (Model.Sent)
+    {
+        <div class="trust-done">
+            @TrustIcons.Shield(52)
+            <h1 class="page-title">@Model.T("trust.reportDone")</h1>
+            <p>@Model.T("trust.reportDoneText")</p>
+            <a class="button" href="@Model.StoreUrl">@Model.T("trust.backTo", Model.Store.Name)</a>
+        </div>
+    }
+    else
+    {
+        <h1 class="page-title">@Model.T(Model.Review is null ? "trust.report" : "trust.reportReview")</h1>
+        <p>@Model.T("trust.reportLead")</p>
+        @if (Model.Error is not null) { <p class="error" role="alert">@Model.Error</p> }
+        <form method="post" enctype="multipart/form-data">
+            @if (Model.Review is { } review) { <input type="hidden" name="Review" value="@review" /> }
+            else
+            {
+                <fieldset class="pick">
+                    <legend>@Model.T("trust.what")</legend>
+                    @foreach (var r in ReportReason.ForBusiness)
+                    {
+                        <label class="check"><input type="radio" name="Reason" value="@r" checked="@(Model.Reason == r)" required /> <span>@Model.T("trust.reason." + r)</span></label>
+                    }
+                </fieldset>
+            }
+            <label for="p-details">@Model.T("trust.more")</label>
+            <p class="hint">@Model.T("trust.moreHint")</p>
+            <textarea id="p-details" name="Details" rows="6" maxlength="@TrustRules.MaxDetails" required>@Model.Details</textarea>
+            <label for="p-photos">@Model.T("trust.photos", TrustRules.MaxReportFiles)</label>
+            <input id="p-photos" type="file" name="Photos" accept="@TrustUploads.Images" multiple />
+            <button type="submit">@Model.T("trust.sendReport")</button>
+            @if (Model.Review is null) { <p class="hint">@Model.T("trust.lostMoney")</p> }
+        </form>
+    }
+</section>

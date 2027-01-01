@@ -10,13 +10,18 @@ namespace KreyolMusic.Web.Pages.Market;
 /// <summary>/{lang}/account/stores: the signed-in member's businesses, with their status, ways to buy and visits.</summary>
 [Authorize]
 public sealed class MineModel(IStoreRepository stores, SiteRegistry sites, CurrentFan current, TimeProvider time,
-    BusinessCatalog catalog) : SitePageModel
+    BusinessCatalog catalog, KreyolMusic.Core.Credits.ICreditStore credits, ITrustStore trust) : SitePageModel
 {
     public IReadOnlyList<BusinessCategory> Categories { get; private set; } = [];
     public IReadOnlyList<Store> Items { get; private set; } = [];
     public IReadOnlyList<Site> Sites { get; private set; } = [];
     public DateTimeOffset Now { get; private set; }
     public string? Flash { get; private set; }
+    /// <summary>What each business costs, by its id; null while credits are switched off.</summary>
+    public IReadOnlyDictionary<long, KreyolMusic.Core.Credits.CreditListing>? Costs { get; private set; }
+    /// <summary>The badge, requests and reviews of each business, by its id.</summary>
+    public IReadOnlyDictionary<long, OwnerTrust> Trust { get; private set; } = new Dictionary<long, OwnerTrust>();
+    public int? Balance { get; private set; }
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
@@ -25,6 +30,9 @@ public sealed class MineModel(IStoreRepository stores, SiteRegistry sites, Curre
         if (me.Status == Core.Fans.MemberStatus.Pending) return Redirect(SiteUrls.Join(Lang));
         Now = time.GetUtcNow();
         Items = await stores.MineAsync(me.MemberId, Now, ct);
+        Trust = await trust.MineAsync(me.MemberId, Now, ct);
+        Balance = await credits.BalanceAsync(me.MemberId, Now, ct);
+        if (Balance is not null) Costs = (await credits.ListingsAsync(me.MemberId, Now, ct)).ToDictionary(l => l.StoreId);
         Sites = await sites.AllAsync(ct);
         Categories = await catalog.AllAsync(ct);
         Flash = TempData["market.flash"] as string;

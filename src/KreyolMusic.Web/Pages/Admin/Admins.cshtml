@@ -1,28 +1,115 @@
 @page "/admin/admins"
 @model KreyolMusic.Web.Pages.Admin.AdminsModel
 @using KreyolMusic.Core.Admin
-<h1>Admins</h1>
-<p class="hint">Everyone whose role is admin on the current kreyolmusic.com admin is listed here. Choose what each one can manage.
-    Owners can manage every section and the admins. To add an admin, change their role to admin on the current admin's People page.</p>
-<ul class="admin-items">
-    @foreach (var a in Model.Admins)
-    {
-        var self = a.UserId == Model.Admin.UserId;
-        <li class="admin-item" id="admin-@a.UserId">
-            <p class="title"><strong>@a.DisplayName</strong> &lt;@a.Email&gt;@(a.IsOwner ? " · Owner" : "")@(self ? " · you" : "")</p>
-            <form method="post" action="/admin/admins" class="admin-access" asp-antiforgery="true">
-                <input type="hidden" name="userId" value="@a.UserId" />
-                <fieldset>
-                    <legend>Sections</legend>
-                    @foreach (var s in AdminSections.All)
-                    {
-                        <label><input type="checkbox" name="sections" value="@s" checked="@a.Sections.Contains(s)" /> @AdminSections.Label(s)</label>
-                    }
-                </fieldset>
-                <label class="owner"><input type="checkbox" name="isOwner" value="true" checked="@a.IsOwner" disabled="@self" /> Owner</label>
-                @if (self) { <input type="hidden" name="isOwner" value="true" /> }
-                <button type="submit">Save</button>
-            </form>
-        </li>
-    }
-</ul>
+<partial name="_SettingsTabs" />
+<div class="admin-head">
+    <div>
+        <h2 class="page-title">People who can open this admin</h2>
+        <p class="hint">Each person sees only the sections you give them. Everyone signs in with a password and a code from their phone.</p>
+    </div>
+    @if (!Model.Inviting) { <a class="admin-button" href="/admin/admins?invite=true#invite"><partial name="_Icon" model='"plus"' />Invite someone</a> }
+</div>
+@if (Model.Inviting)
+{
+    <section class="card panel" id="invite">
+        <h2>Invite someone</h2>
+        @if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+        <form method="post" action="/admin/admins?handler=invite" asp-antiforgery="true">
+            <div class="two">
+                <label>Name <input type="text" name="name" value="@Model.InviteName" required maxlength="@ProfileAdminService.MaxNameLength" autocomplete="off" /></label>
+                <label>Email <input type="email" name="email" value="@Model.InviteEmail" required maxlength="254" autocomplete="off" /></label>
+            </div>
+            <fieldset class="picks">
+                <legend>What they can manage</legend>
+                @foreach (var s in AdminSections.All)
+                {
+                    <label><input type="checkbox" name="sections" value="@s" checked="@Model.InviteSections.Contains(s)" /> <span>@AdminSections.Label(s)<small>@AdminsModel.SectionHint(s)</small></span></label>
+                }
+                <label><input type="checkbox" name="isOwner" value="true" checked="@Model.InviteOwner" /> <span>Owner<small>Everything, including Settings and the team</small></span></label>
+            </fieldset>
+            <div class="panel-buttons"><button type="submit">Send the invitation</button><a class="button plain" href="/admin/admins">Cancel</a></div>
+            <p class="hint">They get an email with a link that works for 7 days. Admins with a name also show on the public Contributors page.</p>
+        </form>
+    </section>
+}
+@if (Model.Changing is { } c)
+{
+    <section class="card panel" id="change">
+        <div>
+            <h2>Change what @c.DisplayName can manage</h2>
+            <p class="hint">@(c.IsOwner ? "They are an owner, so they can open everything." : "They see the change on their next page.")</p>
+        </div>
+        <form method="post" action="/admin/admins" asp-antiforgery="true">
+            <input type="hidden" name="userId" value="@c.UserId" />
+            <fieldset class="picks">
+                <legend class="sr">What they can manage</legend>
+                @foreach (var s in AdminSections.All)
+                {
+                    <label><input type="checkbox" name="sections" value="@s" checked="@c.Sections.Contains(s)" /> <span>@AdminSections.Label(s)<small>@AdminsModel.SectionHint(s)</small></span></label>
+                }
+            </fieldset>
+            <div class="panel-buttons">
+                @if (c.IsOwner)
+                {
+                    <button type="submit">Remove as owner, keep the ticked sections</button>
+                    <a class="button plain" href="/admin/admins">Cancel</a>
+                }
+                else
+                {
+                    <button type="submit">Save</button>
+                    <a class="button plain" href="/admin/admins">Cancel</a>
+                    <details class="confirm"><summary class="button plain">Make owner</summary>
+                        <p>Owners manage everything, including Settings and who is on the team.</p>
+                        <button type="submit" name="isOwner" value="true">Yes, make @c.DisplayName an owner</button></details>
+                }
+            </div>
+        </form>
+        @if (Model.Enrolled.ContainsKey(c.UserId))
+        {
+            <details class="lost-phone">
+                <summary>Lost their phone and recovery codes?</summary>
+                <form method="post" action="/admin/admins?handler=resetTwoFactor" asp-antiforgery="true">
+                    <input type="hidden" name="userId" value="@c.UserId" />
+                    <p class="hint">First make sure that it is really them asking, by phone for example. They are signed out and set up a new phone at their next sign-in.</p>
+                    <button type="submit" class="secondary" aria-label="Reset two-factor for @c.DisplayName">Reset two-factor</button>
+                </form>
+            </details>
+        }
+    </section>
+}
+<table class="list-table team">
+    <thead><tr><th scope="col">Person</th><th scope="col">Can manage</th><th scope="col">Sign-in</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+    <tbody>
+        @foreach (var a in Model.Admins)
+        {
+            var self = a.UserId == Model.Admin.UserId;
+            <tr id="admin-@a.UserId">
+                <th scope="row"><strong>@a.DisplayName@(self ? " (you)" : "")</strong><p class="meta">@a.Email</p></th>
+                <td data-label="Can manage"><partial name="_Access" model="@(a.IsOwner, a.Sections)" /></td>
+                <td data-label="Sign-in">@(Model.Enrolled.TryGetValue(a.UserId, out var since) ? $"Code from phone since {since:d MMM yyyy}" : "Two-factor not set up yet")</td>
+                <td class="actions">@if (!self) { <a class="button plain small" href="/admin/admins?change=@a.UserId#change" aria-label="Change what @a.DisplayName can manage">Change</a> }</td>
+            </tr>
+        }
+        @foreach (var i in Model.Invites)
+        {
+            <tr>
+                <th scope="row"><strong>@i.DisplayName</strong><p class="meta">@i.Email</p></th>
+                <td data-label="Can manage"><partial name="_Access" model="@(i.IsOwner, i.Sections)" /></td>
+                <td data-label="Sign-in">@(i.ExpiresAt > Model.Now ? $"Invited, works until {i.ExpiresAt:d MMM}" : $"Invitation expired {i.ExpiresAt:d MMM}")</td>
+                <td class="actions">
+                    <form method="post" action="/admin/admins?handler=invite" asp-antiforgery="true">
+                        <input type="hidden" name="name" value="@i.DisplayName" />
+                        <input type="hidden" name="email" value="@i.Email" />
+                        @foreach (var s in i.Sections) { <input type="hidden" name="sections" value="@s" /> }
+                        <input type="hidden" name="isOwner" value="@(i.IsOwner ? "true" : "false")" />
+                        <button type="submit" class="plain small" aria-label="Send the invitation to @i.Email again">Send again</button>
+                    </form>
+                    <form method="post" action="/admin/admins?handler=cancel" asp-antiforgery="true">
+                        <input type="hidden" name="linkId" value="@i.LinkId" />
+                        <button type="submit" class="secondary small" aria-label="Cancel the invitation to @i.Email">Cancel</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

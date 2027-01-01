@@ -5,7 +5,7 @@
 }
 <article class="article legal">
     <h1>@Model.T(Model.Key + ".title")</h1>
-    <p class="hint">@Model.T("legal.updated")</p>
+    @if (!Model.IsGuidelines) { <p class="hint">@Model.T("legal.updated")</p> }
     @for (var i = 1; i <= Model.Sections; i++)
     {
         <h2>@i. @Model.T($"{Model.Key}.{i}.title")</h2>
@@ -15,5 +15,6 @@
     <p class="legal-other">
         @if (Model.IsTerms) { <a href="@SiteUrls.UserAgreements(lang)">@Model.T("legal.agreements.title") →</a> }
         else { <a href="@SiteUrls.TermsOfUse(lang)">@Model.T("legal.terms.title") →</a> }
+        @if (!Model.IsGuidelines) { <br /><a href="@SiteUrls.CommunityGuidelines(lang)">@Model.T("legal.guidelines.title") →</a> }
     </p>
 </article>

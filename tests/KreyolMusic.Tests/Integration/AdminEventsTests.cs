@@ -21,7 +21,7 @@ public sealed class AdminEventsTests : IAsyncLifetime
     private async Task<HttpClient> SignInAsync(string email, string password)
     {
         var c = _factory.Browser();
-        var r = await c.SubmitFormAsync("/admin/sign-in", new() { ["email"] = email, ["password"] = password });
+        var r = await c.AdminSignInAsync(_factory, new() { ["email"] = email, ["password"] = password });
         Assert.Equal("/admin", r.Location());
         return c;
     }
@@ -47,7 +47,7 @@ public sealed class AdminEventsTests : IAsyncLifetime
         var shows = await _owner.GetStringAsync("/admin/events?kind=historical");
         Assert.DoesNotContain("Kilti Lakay Show", shows);
         Assert.Contains("href=\"/admin/events\"", await _owner.GetStringAsync("/admin"));
-        Assert.Contains("<h3>Events to review</h3>", await _owner.GetStringAsync("/admin"));
+        Assert.Contains("<h3>Events to review</h3>", await _owner.GetStringAsync("/admin/figures"));
     }
 
     [DbFact]
@@ -170,7 +170,7 @@ public sealed class AdminEventsTests : IAsyncLifetime
             update public.tevent set hero_date = '2026-12-27' where event_id = 70;
             select 1
             """);
-        var html = await _owner.GetStringAsync("/admin");
+        var html = await _owner.GetStringAsync("/admin/figures");
         Assert.Contains("1 past event is still awaiting review.", html);
         Assert.Contains("1 historical event has its anniversary in the next 30 days but still awaits review.", html);
         Assert.DoesNotContain("No live events or anniversaries", html);
@@ -205,7 +205,7 @@ public sealed class AdminEventsTests : IAsyncLifetime
         Assert.Equal("unpublished_by_admin|unpublished_by_admin", await Q("select event_status || '|' || review_status from public.tevent where event_id = 80"));
         Assert.Equal("pending", await Q("select review_status from public.tevent where event_id = 3"));
         Assert.Equal("1 events", await Q("select detail from fans.admin_log where action = 'event.offline_stale'"));
-        Assert.DoesNotContain("past event is still awaiting review", await _owner.GetStringAsync("/admin"));
+        Assert.DoesNotContain("past event is still awaiting review", await _owner.GetStringAsync("/admin/figures"));
     }
 
     [DbFact]

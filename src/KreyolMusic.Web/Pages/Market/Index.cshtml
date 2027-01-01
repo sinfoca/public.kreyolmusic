@@ -8,7 +8,7 @@
 <section class="marketplace">
     <h1 class="page-title">@Model.Heading()</h1>
     <p class="lead">@Model.T("market.lead")</p>
-    <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T("market.offer")</span></p>
+    <p class="market-cta"><a class="button" href="@SiteUrls.StoreEdit(lang)">@Model.T("market.open")</a> <span>@Model.T(Model.CreditsOn ? "credits.offer" : "market.offer")</span></p>
 
     <nav class="ways" aria-labelledby="ways-title">
         <h2 id="ways-title">@Model.T("market.howBuy")</h2>
@@ -54,6 +54,13 @@
         @if (Model.Way is not null) { <input type="hidden" name="way" value="@Model.Way" /> }
         @if (Model.MapView) { <input type="hidden" name="view" value="map" /> }
         <button type="submit">@Model.T("market.searchButton")</button>
+        <span class="biz-trust">
+            <label><input type="checkbox" name="verified" value="true" checked="@Model.Verified" /> @TrustIcons.Shield(20) @Model.T("trust.only")</label>
+            @if (!Model.MapView)
+            {
+                <label>@Model.T("trust.sort") <select name="sort"><option value="">@Model.T("trust.sortNew")</option><option value="rated" selected="@Model.BestRated">@Model.T("trust.sortBest")</option></select></label>
+            }
+        </span>
     </form>
 
     <nav class="chips" aria-label="@Model.T("market.category")">
@@ -109,10 +116,12 @@
                         <partial name="_StoreLogo" model="(s.StoreId, s.Name, s.HasLogo, s.UpdatedAt, 72)" />
                         <span class="who">
                             <strong>@s.Name</strong>
+                            @if (Model.Featured.Contains(s.StoreId)) { <span class="sponsored">@Model.T("credits.sponsored")</span> }
                             <span class="biz-kind">@(Model.SubcategoryName(s.SubcategoryId) ?? Model.CategoryName(s.CategoryId))</span>
                             @if (where.Length > 0) { <span class="biz-where">@where</span> }
                             @if (s.Hours is not null) { <span class="biz-where">@s.Hours</span> }
                         </span>
+                        @if (Model.Trust.GetValueOrDefault(s.StoreId) is { } trust) { <partial name="_TrustLine" model="(trust, lang, true)" /> }
                         @if (s.Tagline is not null) { <span class="tagline">@s.Tagline</span> }
                     </a>
                     <ul class="way-list" aria-label="@Model.T("market.waysTitle")">

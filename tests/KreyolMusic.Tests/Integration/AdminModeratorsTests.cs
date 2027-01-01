@@ -20,7 +20,7 @@ public sealed class AdminModeratorsTests : IAsyncLifetime
     private async Task<HttpClient> AdminAsync(string who)
     {
         var client = _factory.Browser();
-        var r = await client.SubmitFormAsync("/admin/sign-in", new() { ["email"] = $"{who}@example.com", ["password"] = $"{who}-pass-1" });
+        var r = await client.AdminSignInAsync(_factory, new() { ["email"] = $"{who}@example.com", ["password"] = $"{who}-pass-1" });
         Assert.Equal("/admin", r.Location());
         return client;
     }
@@ -46,7 +46,7 @@ public sealed class AdminModeratorsTests : IAsyncLifetime
         Assert.NotEqual(HttpStatusCode.OK, (await fan.GetAsync("/en/moderation")).StatusCode);
 
         var owner = await AdminAsync("owner");
-        Assert.Contains("href=\"/admin/moderators\"", await TextAsync(owner, "/admin"));
+        Assert.Contains("href=\"/admin/moderators\"", await TextAsync(owner, "/admin/admins"));
         var page = await TextAsync(owner, Page);
         Assert.Contains("No moderators yet.", page);
         Assert.DoesNotContain("helper@example.com", page);

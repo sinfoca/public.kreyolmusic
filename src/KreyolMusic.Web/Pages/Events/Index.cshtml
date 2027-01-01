@@ -8,12 +8,62 @@
     <p class="lead">@Model.T("events.lead")</p>
     <p class="market-cta"><a class="button secondary" href="@SiteUrls.MyEventEdit(lang)">@Model.T("events.addYours")</a></p>
 
+    <form class="news-search" method="get" action="@SiteUrls.Events(lang, Model.SiteId)" role="search"
+          data-suggest="@SiteUrls.SearchSuggest(lang, "events", Model.SiteId)" data-suggest-start>
+        <label class="visually-hidden" for="event-q">@Model.T("events.search")</label>
+        <input id="event-q" type="search" name="q" value="@Model.Search" maxlength="@NewsListQuery.MaxSearchLength" placeholder="@Model.T("events.search")" autocomplete="off" aria-describedby="event-q-hint" />
+        <button type="submit" class="secondary">@Model.T("news.searchButton")</button>
+        <p id="event-q-hint" class="hint">@Model.T("playlists.searchHint")</p>
+    </form>
+
+    @if (Model.Cultures.Count > 0)
+    {
+        <partial name="_CultureChips" model="(SiteUrls.Events(lang), Model.SiteId, Model.Cultures)" />
+    }
+    <div class="chip-rows">
+        @if (Model.Whens.Count > 0)
+        {
+            <nav class="chips sub" aria-label="@Model.T("events.when")">
+                <a href="@Model.FilterUrl(Model.Kind, null)" aria-current="@(Model.When is null ? "page" : null)">@Model.T("events.anytime")</a>
+                @foreach (var (when, count) in Model.Whens)
+                {
+                    <a href="@Model.FilterUrl(Model.Kind, when)" rel="nofollow" aria-current="@(Model.When == when ? "page" : null)">@Model.T("events.when." + when) <span class="count">@count</span></a>
+                }
+            </nav>
+        }
+        @if (Model.Kinds.Count > 1 || Model.Kind is not null)
+        {
+            <nav class="chips sub" aria-label="@Model.T("events.kinds")">
+                <a href="@Model.FilterUrl(null, Model.When)" aria-current="@(Model.Kind is null ? "page" : null)">@Model.T("events.allKinds")</a>
+                @foreach (var (kind, count) in Model.Kinds)
+                {
+                    <a href="@Model.FilterUrl(kind, Model.When)" rel="nofollow" aria-current="@(Model.Kind == kind ? "page" : null)">@Model.T("kind." + kind) <span class="count">@count</span></a>
+                }
+            </nav>
+        }
+    </div>
+
+    @if (Model.Shown is { } shown)
+    {
+        if (Model.Guessed && shown.Count > 0) { <p class="hint" role="status">@Model.T("playlists.closest", Model.Search!)</p> }
+        if (shown.Count == 0) { <p class="empty">@(Model.Search is null ? Model.T("events.noneHere") : Model.T("search.nothing", Model.Search))</p> }
+        else { <partial name="_EventList" model="(shown, lang, Model.Sites)" /> }
+        <p class="more"><a href="@SiteUrls.Events(lang, Model.SiteId)">@Model.T("events.all")</a></p>
+    }
+    else
+    {
+    @if (Model.Promoted.Count > 0)
+    {
+        <h2>@Model.T("credits.topEvents")</h2>
+        <p class="hint">@Model.T("credits.sponsored")</p>
+        <partial name="_EventList" model="(Model.Promoted.Select(e => (e, (DateOnly?)null)).ToList(), lang, Model.Sites)" />
+    }
     <h2>@Model.T("events.upcoming")</h2>
-    @if (Model.Groups.Upcoming.Count == 0)
+    @if (Model.Groups.Upcoming.Count + Model.Promoted.Count == 0)
     {
         <p class="empty">@Model.T("events.noUpcoming")</p>
     }
-    else
+    else if (Model.Groups.Upcoming.Count > 0)
     {
         <partial name="_EventList" model="(Model.Groups.Upcoming.Select(e => (e, (DateOnly?)null)).ToList(), lang, Model.Sites)" />
     }
@@ -33,4 +83,8 @@
         <h2>@Model.T("events.history")</h2>
         <partial name="_EventList" model="(Model.Groups.History.Select(e => (e, (DateOnly?)null)).ToList(), lang, Model.Sites)" />
     }
+    }
 </section>
+@section Scripts {
+    <script src="~/js/suggest.js" asp-append-version="true" defer></script>
+}

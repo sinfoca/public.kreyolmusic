@@ -43,6 +43,25 @@ public enum AdminOutcome { Ok, NotAllowed, NotFound, Invalid, LastOwner }
 /// <summary>A Supabase Auth account whose email and password matched.</summary>
 public sealed record AuthAccount(Guid UserId, string Email);
 
+/// <summary>An admin's two-factor set-up. SessionStamp changes when every session of theirs must end.</summary>
+public sealed record AdminSecurity(string? TotpSecret, DateTimeOffset? EnrolledAt, int RecoveryLeft, Guid SessionStamp)
+{
+    public bool IsEnrolled => TotpSecret is not null;
+}
+
+/// <summary>What an emailed link is for: 'reset' (a new password) or 'invite' (become an admin).</summary>
+public sealed record AdminLink(string Kind, string Email, string? DisplayName, bool HasAccount)
+{
+    public const string Reset = "reset";
+    public const string Invite = "invite";
+}
+
+/// <summary>An invitation that hasn't been accepted yet.</summary>
+public sealed record AdminInvite(long LinkId, string Email, string? DisplayName, IReadOnlyList<string> Sections, bool IsOwner,
+    DateTimeOffset CreatedAt, DateTimeOffset ExpiresAt);
+
+public enum AdminCode { Ok, Wrong, Locked }
+
 public enum AdminSignIn { Ok, WrongPassword, Locked, NotAdmin, Unavailable }
 
 /// <summary>An article's state, worked out from its two status columns. Only 'live' shows on the public site.</summary>
@@ -60,7 +79,7 @@ public static class ArticleStates
     public static string Label(string s) => s switch
     {
         Live => "Live",
-        Pending => "Awaiting review",
+        Pending => "To review",
         Offline => "Offline",
         Removed => "Removed",
         _ => s,

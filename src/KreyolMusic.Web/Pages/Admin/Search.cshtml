@@ -1,0 +1,26 @@
+@page "/admin/search"
+@model KreyolMusic.Web.Pages.Admin.SearchModel
+@{ var hint = AdminNav.SearchHint(Model.Admin); }
+<h1>Search</h1>
+@if (hint != "")
+{
+    <form method="get" action="/admin/search" class="list-filters phone-only" role="search">
+        <input type="search" name="q" value="@Model.Query" aria-label="Search" placeholder="@hint" maxlength="100" />
+        <button type="submit">Search</button>
+    </form>
+}
+@if (Model.Query is null) { <p class="admin-empty">@(hint == "" ? "There is nothing to search in your sections." : hint + " by its name.")</p> }
+else if (Model.Groups.Count == 0) { <p class="admin-empty">Nothing found for “@Model.Query”.</p> }
+@if (Model.Problems.Count > 0) { <p class="admin-error" role="alert">Could not search: @string.Join(", ", Model.Problems).</p> }
+@foreach (var g in Model.Groups)
+{
+    <section class="card">
+        <div class="card-head"><h2>@g.Label</h2>@if (g.Total is null || g.Total > g.Hits.Count) { <a href="@g.AllUrl">@(g.Total is { } n ? $"See all {n:N0}" : "See all")</a> }</div>
+        <ul class="rows">
+            @foreach (var h in g.Hits)
+            {
+                <li><div class="grow"><a class="name" href="@h.Url">@h.Title</a><p class="meta">@h.Meta</p></div>@if (h.State is { } s) { <span class="state state-@s.Css">@s.Label</span> }</li>
+            }
+        </ul>
+    </section>
+}

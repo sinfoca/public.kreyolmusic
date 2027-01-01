@@ -17,13 +17,17 @@ public sealed class EmailLinks(IConfiguration config, StorageOptions storage)
         : storage.SiteBaseUrl).TrimEnd('/');
 }
 
-/// <summary>Finds what is new, then emails the fans who asked: alerts once a day at most, the weekly email from Friday.
+/// <summary>Finds what is new, then emails the fans who asked: replies and alerts once a day at most each, the weekly email from Friday.
 /// Nothing is sent until an owner switches emails on at /admin/emails.</summary>
 public sealed class FanEmails(IAlertStore store, IEventRepository events, IContentRepository content, ISocialStore social,
-    ITranslationStore translations, SiteRegistry sites, IEmailSender email, EmailLinks links, StorageOptions storage, TimeProvider time, ILogger<FanEmails> log)
+    ITranslationStore translations, SiteRegistry sites, IEmailSender email, EmailLinks links, StorageOptions storage, TimeProvider time, ILogger<FanEmails> log,
+    KreyolMusic.Core.Credits.ICreditStore credits, KreyolMusic.Core.Market.IStoreRepository stores,
+    KreyolMusic.Core.Market.ITrustStore trust, IFanConnectionStore connections, KreyolMusic.Core.Fans.IFanStore fans)
 {
     private const int MaxFailures = 5;
     private const int AlertItems = 5;
+    /// <summary>The most replies shown per thread.</summary>
+    private const int ReplyItems = 5;
 
     /// <summary>The email service allows a few messages a second, and sign-in codes share that limit.</summary>
     private static readonly TimeSpan Pause = TimeSpan.FromMilliseconds(500);
@@ -42,7 +46,7 @@ public sealed class FanEmails(IAlertStore store, IEventRepository events, IConte
         string? error = null;
         try
         {
-            foreach (var list in new[] { EmailList.Weekly, EmailList.Alerts })
+            foreach (var list in new[] { EmailList.Replies, EmailList.Weekly, EmailList.Alerts })
             {
                 while (failed.Count < MaxFailures && await store.ClaimAsync(list, time.GetUtcNow(), ct) is { } due)
                 {
@@ -83,13 +87,73 @@ public sealed class FanEmails(IAlertStore store, IEventRepository events, IConte
 
     /// <summary>The email a due fan should get, or null when there is nothing to tell them.</summary>
     public async Task<EmailMessage?> BuildAsync(DueEmail due, string mailingAddress, CancellationToken ct = default) =>
-        due.List == EmailList.Weekly
-            ? await WeeklyAsync(due, mailingAddress, ct)
+        due.List == EmailList.Weekly ? await WeeklyAsync(due, mailingAddress, ct)
+            : due.List == EmailList.Replies ? await RepliesAsync(due, mailingAddress, ct)
             : Alert(due, await store.ListNewAsync(Fan(due), due.Lang, due.Since, time.GetUtcNow(), AlertItems, true, ct), mailingAddress);
 
     /// <summary>A sample for an owner: written as if for a fan who follows everything. Its unsubscribe link does nothing.</summary>
     public Task<EmailMessage?> SampleAsync(string list, string to, string mailingAddress, CancellationToken ct = default) =>
         BuildAsync(new DueEmail(list, Guid.Empty, to, "en", Guid.Empty, time.GetUtcNow().AddDays(-7), null), mailingAddress, ct);
+
+    /// <summary>Who replied to the fan, thread by thread, with what else is new in one line at the end.</summary>
+    private async Task<EmailMessage?> RepliesAsync(DueEmail due, string mailingAddress, CancellationToken ct)
+    {
+        var lang = due.Lang;
+        var lines = Fan(due) is { } fan ? await connections.NotificationsAsync(fan, 50, due.Since, ct) : Samples(time.GetUtcNow());
+        var replies = lines.Where(n => NotificationKind.IsReply(n.Kind)).ToList();
+        if (replies.Count == 0) return null;
+        var name = Fan(due) is { } id ? (await fans.GetMemberByIdAsync(id, ct))?.DisplayName : "Nadège";
+        static string H(string s) => WebUtility.HtmlEncode(s);
+        var intro = UiText.Format(lang, "emails.repliesIntro", name ?? "");
+        var answer = UiText.Get(lang, "emails.repliesAnswer");
+        var text = new System.Text.StringBuilder(intro).Append("\n\n");
+        var html = new System.Text.StringBuilder();
+        foreach (var g in replies.GroupBy(n => (n.TargetType, n.TargetId)))
+        {
+            var url = Url(FanText.Target(lang, g.Last()));
+            text.Append((g.First().Title ?? "").ToUpperInvariant()).Append('\n');
+            html.Append($"""<h2 style="font-size:18px;line-height:1.35;color:#101a59;margin:26px 0 12px">{H(g.First().Title ?? "")}</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">""");
+            foreach (var n in g.Reverse().Take(ReplyItems))
+            {
+                var quote = FanText.Short(n.Quote ?? "", 300);
+                text.Append("- ").Append(n.ActorName).Append(": ").Append(quote).Append('\n');
+                html.Append($"""<tr><td width="52" valign="top" style="padding:12px 0;border-top:1px solid #dfe2ec"><div style="width:40px;height:40px;border-radius:50%;background:#101a59;color:#ffffff;font-size:17px;font-weight:bold;line-height:40px;text-align:center">{H(Artists.Initials(n.ActorName))}</div></td><td valign="top" style="padding:12px 0;border-top:1px solid #dfe2ec;font-size:16px;line-height:1.5"><strong>{H(n.ActorName)}</strong><br>{H(quote)}</td></tr>""");
+            }
+            html.Append("</table>");
+            if (g.Count() > ReplyItems)
+            {
+                var more = UiText.Format(lang, "emails.more", g.Count() - ReplyItems);
+                text.Append(more).Append('\n');
+                html.Append($"""<p style="margin:6px 0;font-size:14px">{H(more)}</p>""");
+            }
+            text.Append(answer).Append(": ").Append(url).Append("\n\n");
+            html.Append($"""<p style="margin:16px 0 0"><a href="{H(url)}" style="display:inline-block;background:#101a59;color:#ffffff;text-decoration:none;font-weight:bold;border-radius:8px;padding:13px 24px">{H(answer)}</a></p>""");
+        }
+        var also = lines.Where(n => !NotificationKind.IsReply(n.Kind) && n.Kind != NotificationKind.Trusted).Take(5).Select(n => FanText.Plain(lang, n)).ToList();
+        if (also.Count > 0)
+        {
+            var line = UiText.Get(lang, "emails.repliesAlso") + " " + string.Join(" · ", also);
+            text.Append(line).Append("\n\n");
+            html.Append($"""<p style="margin:24px 0 0;font-size:15px;line-height:1.5">{H(line)}</p>""");
+        }
+        var latest = replies[0];
+        return Wrap(due, UiText.Format(lang, "emails.repliesSubject." + latest.Kind, latest.ActorName),
+            $"""<h1 style="margin:0;font-size:24px;line-height:1.3;color:#101a59">{H(intro)}</h1>{html}""", text, mailingAddress);
+    }
+
+    /// <summary>What the sample for an owner shows.</summary>
+    private static IReadOnlyList<Notification> Samples(DateTimeOffset now)
+    {
+        Notification Line(string kind, string name, string? quote, int others = 0) => new(0, kind, Guid.Empty, name, others,
+            kind == NotificationKind.Follow ? null : TargetType.Thread, kind == NotificationKind.Follow ? null : 0,
+            "Which konpa album got you into the genre?", quote, null, now, false, false);
+        return
+        [
+            Line(NotificationKind.Reply, "Marie-Claire", "The one my uncle played every Christmas. We knew every word before we could read."),
+            Line(NotificationKind.Reply, "Kenny", "Same here, but at my aunt’s wedding!"),
+            Line(NotificationKind.Reaction, "Ti Jo", null, 2), Line(NotificationKind.Follow, "Wilner", null),
+        ];
+    }
 
     private static Guid? Fan(DueEmail due) => due.MemberId == Guid.Empty ? null : due.MemberId;
 
@@ -142,6 +206,13 @@ public sealed class FanEmails(IAlertStore store, IEventRepository events, IConte
             .ToList();
         if (upcoming.Count > 0) sections.Add(new(UiText.Get(lang, "emails.comingUp"), upcoming));
 
+        // Businesses that paid for a mention, always marked as sponsored.
+        var sponsors = new List<Line>();
+        foreach (var id in await credits.PromotedAsync(KreyolMusic.Core.Credits.CreditService.Newsletter, now, ct))
+            if (await stores.GetAsync(id, now, ct) is { IsListed: true } s && !(await trust.DetailAsync(id, now, ct)).HasNotice)
+                sponsors.Add(new(s.Name, s.Tagline, Url(SiteUrls.Store(lang, s.StoreId, Slug.From(s.Name, "store"))), null));
+        if (sponsors.Count > 0) sections.Add(new(UiText.Get(lang, "credits.sponsored"), sponsors));
+
         // The question alone stays pinned for weeks: not worth an email.
         return mine.Count + songs.Count + stories.Count + upcoming.Count == 0 ? null
             : Compose(due, UiText.Get(lang, "emails.weeklySubject"), UiText.Get(lang, "emails.weeklyIntro"), sections, mailingAddress);
@@ -161,16 +232,8 @@ public sealed class FanEmails(IAlertStore store, IEventRepository events, IConte
     private EmailMessage Compose(DueEmail due, string subject, string intro, IReadOnlyList<Section> sections, string mailingAddress)
     {
         var lang = due.Lang;
-        string T(string key) => UiText.Get(lang, key);
         static string H(string s) => WebUtility.HtmlEncode(s);
-        var stop = Url(SiteUrls.EmailStop(lang, due.Key, due.List));
-        var manage = Url(SiteUrls.AccountEmails(lang));
         var account = Url(SiteUrls.Account(lang) + "#new");
-        var why = T(due.List == EmailList.Weekly ? "emails.whyWeekly" : "emails.whyAlerts");
-        var address = string.Join(", ", mailingAddress.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
-        // A title can't add a line to the subject.
-        subject = string.Join(' ', subject.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-
         var text = new System.Text.StringBuilder(intro).Append("\n\n");
         var html = new System.Text.StringBuilder();
         foreach (var s in sections)
@@ -193,6 +256,22 @@ public sealed class FanEmails(IAlertStore store, IEventRepository events, IConte
             }
             text.Append('\n');
         }
+        return Wrap(due, subject, $"""<p style="font-size:16px;line-height:1.5;margin:0">{H(intro)}</p>{html}""", text, mailingAddress);
+    }
+
+    /// <summary>Puts the site's name above the content, and below it why the fan gets this email, how to stop it, and our address.</summary>
+    private EmailMessage Wrap(DueEmail due, string subject, string content, System.Text.StringBuilder text, string mailingAddress)
+    {
+        var lang = due.Lang;
+        string T(string key) => UiText.Get(lang, key);
+        static string H(string s) => WebUtility.HtmlEncode(s);
+        var stop = Url(SiteUrls.EmailStop(lang, due.Key, due.List));
+        var manage = Url(SiteUrls.AccountEmails(lang));
+        var why = T(due.List switch { EmailList.Weekly => "emails.whyWeekly", EmailList.Replies => "emails.whyReplies", _ => "emails.whyAlerts" });
+        var address = string.Join(", ", mailingAddress.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+        // A title can't add a line to the subject.
+        subject = string.Join(' ', subject.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
         text.Append($"--\n{why}\n{T("emails.stop")}: {stop}\n{T("emails.manage")}: {manage}\nKreyol Music, {address}");
         var body = $"""
             <!DOCTYPE html>
@@ -200,8 +279,7 @@ public sealed class FanEmails(IAlertStore store, IEventRepository events, IConte
             <body style="margin:0;padding:0;background:#f7f8fc">
             <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:24px 20px;background:#ffffff;color:#101426">
               <p style="font-size:20px;font-weight:bold;color:#101a59;margin:0 0 12px"><a href="{H(Url(SiteUrls.Home(lang)))}" style="color:#101a59;text-decoration:none">Kreyol Music</a></p>
-              <p style="font-size:16px;line-height:1.5;margin:0">{H(intro)}</p>
-              {html}
+              {content}
               <div style="margin-top:32px;padding-top:16px;border-top:1px solid #dfe2ee;font-size:13px;line-height:1.6;color:#5b6278">
                 <p style="margin:0 0 8px">{H(why)}</p>
                 <p style="margin:0 0 8px"><a href="{H(stop)}" style="color:#101a59">{H(T("emails.stop"))}</a> · <a href="{H(manage)}" style="color:#101a59">{H(T("emails.manage"))}</a></p>

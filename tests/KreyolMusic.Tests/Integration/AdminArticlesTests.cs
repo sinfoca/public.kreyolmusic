@@ -12,7 +12,7 @@ public sealed class AdminArticlesTests : IAsyncLifetime
         if (KreyolWebFactory.ConnectionString is null) return;
         await KreyolWebFactory.ResetDatabaseAsync();
         _editor = _factory.Browser();
-        var r = await _editor.SubmitFormAsync("/admin/sign-in", new() { ["email"] = "editor@example.com", ["password"] = "editor-pass-1" });
+        var r = await _editor.AdminSignInAsync(_factory, new() { ["email"] = "editor@example.com", ["password"] = "editor-pass-1" });
         Assert.Equal("/admin", r.Location());
     }
 
@@ -28,16 +28,17 @@ public sealed class AdminArticlesTests : IAsyncLifetime
     [DbFact]
     public async Task News_admins_see_every_article_with_its_state_and_translations()
     {
-        var home = await PageAsync("/admin");
+        var home = await PageAsync("/admin/figures");
         Assert.Contains("href=\"/admin/articles?state=pending\"", home);
         Assert.Contains("<strong>4</strong><span>Live articles</span>", home);
         var html = await PageAsync("/admin/articles");
         Assert.Contains("Makaya: The Sacred Power of Leaves", html);
         Assert.Contains("All <span>5</span>", html);
         Assert.Contains("Live <span>4</span>", html);
-        Assert.Contains("Awaiting review <span>1</span>", html);
+        Assert.Contains("To review <span>1</span>", html);
         Assert.Contains("class=\"state state-live\"", html);
-        Assert.Contains("lang has original", html);
+        Assert.Contains("title=\"Written in English\"", html);
+        Assert.Matches(@"[1-7] of 7</span>", html);
         Assert.Contains("href=\"/admin/articles/1538\"", html);
         Assert.Contains("href=\"/admin/articles/new\"", html);
         Assert.Contains("href=\"/en/news/1538/", html);

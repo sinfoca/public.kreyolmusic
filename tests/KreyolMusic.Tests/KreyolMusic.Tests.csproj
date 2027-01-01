@@ -55,11 +55,21 @@
     <None Include="..\..\database\fans\027_translation.sql" Link="Database\027_translation.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\028_admin_moderators.sql" Link="Database\028_admin_moderators.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\029_alerts.sql" Link="Database\029_alerts.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\030_credits.sql" Link="Database\030_credits.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\030_credits.down.sql" Link="Database\030_credits.down.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\031_playlist_comments.sql" Link="Database\031_playlist_comments.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\032_playlist_copy.sql" Link="Database\032_playlist_copy.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\033_contests.sql" Link="Database\033_contests.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\034_admin_hero_end.sql" Link="Database\034_admin_hero_end.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\035_short_links.sql" Link="Database\035_short_links.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\036_quiz.sql" Link="Database\036_quiz.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\037_admin_security.sql" Link="Database\037_admin_security.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\038_business_trust.sql" Link="Database\038_business_trust.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\039_fan_moderation.sql" Link="Database\039_fan_moderation.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\039_fan_moderation.down.sql" Link="Database\039_fan_moderation.down.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\040_contest_extra_rules.sql" Link="Database\040_contest_extra_rules.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\041_fan_connections.sql" Link="Database\041_fan_connections.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\fans\041_fan_connections.down.sql" Link="Database\041_fan_connections.down.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\fans\023_playlists.sql" Link="Database\023_playlists.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\001_public_functions.sql" Link="Database\001_public_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\002_search_functions.sql" Link="Database\002_search_functions.sql" CopyToOutputDirectory="PreserveNewest" />
@@ -70,6 +80,7 @@
     <None Include="..\..\database\public\007_culture_functions.sql" Link="Database\007_culture_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\008_music_search_functions.sql" Link="Database\008_music_search_functions.sql" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\database\public\009_hero_functions.sql" Link="Database\009_hero_functions.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\public\010_hero_filler.sql" Link="Database\010_hero_filler.sql" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- MSBuild doesn't treat "ht" (Haitian Creole) as a culture, so it doesn't copy the web project's

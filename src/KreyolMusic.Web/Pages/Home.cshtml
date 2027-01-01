@@ -13,6 +13,22 @@
     <p>@Model.T("home.description")</p>
 </div>
 
+@if (Model.Banners.Count > 0)
+{
+    <section class="home-banners" aria-label="@Model.T("credits.sponsored")">
+        @foreach (var b in Model.Banners)
+        {
+            <a href="@SiteUrls.Store(lang, b.StoreId, Slug.From(b.Name, "store"))">
+                <partial name="_StoreLogo" model="(b.StoreId, b.Name, b.HasLogo, b.UpdatedAt, 72)" />
+                <span>
+                    <span class="sponsored">@Model.T("credits.sponsored")</span>
+                    <strong>@b.Name</strong>
+                    @if (b.Tagline is not null) { <span>@b.Tagline</span> }
+                </span>
+            </a>
+        }
+    </section>
+}
 <div class="home-top">
     @if (Model.Slides.Count > 0) { <partial name="_HomeHero" model="(Model.Slides, lang, Model.Sites)" /> }
 
@@ -36,6 +52,15 @@
                 </li>
             </ul>
         }
+        @if (Model.Quiz is { } quiz)
+        {
+            <article class="home-quiz">
+                <p class="quiz-label">@Model.T("quiz.title")</p>
+                <h3><a href="@SiteUrls.Quiz(lang)" lang="@quiz.Question.Lang">@quiz.Question.Text.Question</a></h3>
+                @if (quiz.Choice is null) { <a class="button" href="@SiteUrls.Quiz(lang)#quiz">@Model.T("quiz.play")</a> }
+                else { <p><a href="@SiteUrls.Quiz(lang)#quiz">✓ @Model.T("quiz.done") →</a></p> }
+            </article>
+        }
         @if (Model.Question is { } q)
         {
             var link = SiteUrls.Thread(lang, q.ThreadId, Slug.From(q.Title, "thread"));
@@ -56,10 +81,14 @@
                 <span>@Model.T("home.involved.talkText")</span>
             </a>
         }
+        @* The quiz takes its place, so that the column stays about as tall as the hero. *@
+        @if (Model.Quiz is null)
+        {
         <a class="home-card card-join" href="@(signedIn ? SiteUrls.Account(lang) : SiteUrls.SignIn(lang))">
             <strong>@Model.T(signedIn ? "nav.account" : "home.join") →</strong>
             <span>@Model.T("home.joinText")</span>
         </a>
+        }
     </section>
 </div>
 

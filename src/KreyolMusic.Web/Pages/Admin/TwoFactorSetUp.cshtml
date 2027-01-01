@@ -1,0 +1,33 @@
+@page "/admin/two-factor/set-up"
+@model KreyolMusic.Web.Pages.Admin.TwoFactorSetUpModel
+@using KreyolMusic.Web.Infrastructure
+@{ ViewData["Title"] = "Set up two-factor sign-in"; }
+<section class="admin-signin">
+    @if (Model.RecoveryCodes is { } codes)
+    {
+        <h1>Save your recovery codes</h1>
+        <p>Two-factor sign-in is on. If you lose your phone, each of these codes signs you in once. Print them or keep them in a
+            password manager: <strong>they are shown only now</strong>.</p>
+        <ul class="recovery-codes">@foreach (var c in codes) { <li>@c</li> }</ul>
+        <p><a class="admin-button" href="@Model.Continue">I saved them, continue</a></p>
+    }
+    else
+    {
+        <h1>Set up two-factor sign-in</h1>
+        <p class="hint">Every admin needs it: after your password, you enter a code from your phone.</p>
+        @if (Model.Error is { } error) { <p class="admin-error" role="alert">@error</p> }
+        <ol>
+            <li>Install an authenticator app on your phone, such as Google Authenticator or Microsoft Authenticator.</li>
+            <li>In the app, add an account and scan this picture.</li>
+            <li>Type the 6-digit code that the app shows.</li>
+        </ol>
+        <div class="admin-qr" role="img" aria-label="QR code for your authenticator app">@Html.Raw(QrCode.Svg(Model.Uri))</div>
+        <p class="hint">On this phone already? <a href="@Model.Uri">Open your authenticator app</a>, or type this key in it:
+            <span class="admin-secret">@Model.SecretText</span></p>
+        <form method="post">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+            <label>Code <input type="text" name="code" class="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="10" /></label>
+            <button type="submit">Turn it on</button>
+        </form>
+    }
+</section>

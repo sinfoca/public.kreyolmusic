@@ -8,7 +8,7 @@ using Microsoft.Extensions.Options;
 
 namespace KreyolMusic.Core.Social;
 
-public enum SocialOutcome { Ok, NotAllowed, Suspended, NotFound, Invalid, TooMany, NoTopic, BadPoll, PollHasVotes }
+public enum SocialOutcome { Ok, NotAllowed, Suspended, Paused, NotFound, Invalid, TooMany, NoTopic, BadPoll, PollHasVotes }
 
 public sealed record SocialResult<T>(SocialOutcome Outcome, T? Value = default)
 {
@@ -27,14 +27,16 @@ public sealed class SocialOptions
     public int ThreadBodyMaxLength { get; set; } = 5000;
 }
 
-/// <summary>The rules for fan comments, reactions and threads. Everything a fan writes is stored
-/// Inactive; only a moderator or admin can make it Active, and can switch it back at any time.</summary>
+/// <summary>The rules for fan comments, reactions and threads. What a fan writes waits (Inactive) until a moderator or admin
+/// makes it Active, and they can switch it back at any time. Only a trusted fan's comments go live at once, unless they hold
+/// a link, a phone number or an email address; the team reads those afterwards (database/fans/041_fan_connections.sql).</summary>
 public sealed partial class SocialService(
     ISocialStore social,
     IFanStore fans,
     IContentRepository content,
     IEventRepository events,
     IPlaylistStore playlists,
+    IFanConnectionStore connections,
     IOptions<SocialOptions> options,
     TimeProvider time)
 {
@@ -51,7 +53,7 @@ public sealed partial class SocialService(
         if (text is null) return new(SocialOutcome.Invalid);
         if (await OverPostLimitAsync(memberId, ct)) return new(SocialOutcome.TooMany);
 
-        return new(SocialOutcome.Ok, await social.AddCommentAsync(targetType, targetId, memberId, text, time.GetUtcNow(), ct));
+        return new(SocialOutcome.Ok, await social.AddCommentAsync(targetType, targetId, memberId, text, IsPlain(text), time.GetUtcNow(), ct));
     }
 
     public async Task<SocialResult<bool>> ToggleReactionAsync(Guid memberId, string targetType, long targetId,
@@ -92,6 +94,8 @@ public sealed partial class SocialService(
         var (author, problem) = await AuthorAsync(memberId, ct);
         if (author is null) return problem;
         if (CleanPoll(options) is not { Count: > 0 } poll) return SocialOutcome.BadPoll;
+        // A refused thread doesn't go back to the waiting list because its author changes the poll.
+        if (!author.CanModerate && await social.GetThreadAsync(threadId, ct) is { IsRefused: true }) return SocialOutcome.NotAllowed;
         return await social.SavePollAsync(threadId, memberId, poll, time.GetUtcNow(), ct) switch
         {
             "ok" => SocialOutcome.Ok,
@@ -150,11 +154,32 @@ public sealed partial class SocialService(
         return SocialOutcome.Ok;
     }
 
+    /// <summary>A moderator read a live post, or a report about a fan, and it stays.</summary>
+    public async Task<SocialOutcome> CheckedAsync(Guid moderatorId, string kind, long id, Guid? fanId, IPAddress? ip, string? userAgent,
+        CancellationToken ct = default)
+    {
+        if (await fans.GetMemberByIdAsync(moderatorId, ct) is not { CanModerate: true, Status: MemberStatus.Active } moderator) return SocialOutcome.NotAllowed;
+        var now = time.GetUtcNow();
+        switch (await connections.CheckedAsync(moderatorId, kind, id, fanId, now, ct))
+        {
+            case "ok": break;
+            case "not_allowed": return SocialOutcome.NotAllowed;
+            default: return SocialOutcome.Ok; // someone else was first
+        }
+        await fans.AuditAsync(new AuditEntry("moderation.checked", moderatorId, moderator.Email, ip, userAgent, kind == "fan" ? $"fan:{fanId}" : $"{kind}:{id}"), now, ct);
+        return SocialOutcome.Ok;
+    }
+
+    /// <summary>When an admin's pause on this fan's posting ends; null when they may post.</summary>
+    public Task<DateTimeOffset?> PausedUntilAsync(Guid memberId, CancellationToken ct = default) =>
+        social.GetPausedUntilAsync(memberId, time.GetUtcNow(), ct);
+
     private async Task<(Member? Member, SocialOutcome Problem)> AuthorAsync(Guid memberId, CancellationToken ct)
     {
         var m = await fans.GetMemberByIdAsync(memberId, ct);
         return m?.Status switch
         {
+            MemberStatus.Active when await PausedUntilAsync(memberId, ct) is not null => (null, SocialOutcome.Paused),
             MemberStatus.Active => (m, SocialOutcome.Ok),
             MemberStatus.Suspended => (null, SocialOutcome.Suspended),
             _ => (null, SocialOutcome.NotAllowed), // unknown member, or profile not completed
@@ -192,6 +217,17 @@ public sealed partial class SocialService(
         if (s.Length == 0 || s.Length > maxLength) return null;
         return s;
     }
+
+    /// <summary>False when the text holds a link, a phone number or an email address: those always wait for approval.</summary>
+    internal static bool IsPlain(string text) =>
+        !Links().IsMatch(text) && !Phone().IsMatch(Years().Replace(text, ""));
+
+    // An address with or without https://, an email address, or a name of an app that is followed by a handle.
+    [GeneratedRegex(@"https?:|www\.|[^\s@]+@[^\s@]+\.\p{L}{2,}|(^|[^\p{L}\d])@[\w.]{3,}|[\p{L}\d-]+\.(com|net|org|info|biz|ca|fr|ht|io|co|me|tv|gg|ly|us|uk|eu|link|app|xyz|shop|online|site|store|club|live|page|dev|top|ru|cn|br|mx|es|pt|jp|be|ch|de|gp|mq|re|mu|sc|dm|lc|tt)(?![\p{L}\d])|[\p{L}\d-]+\.\p{L}{2,}/", RegexOptions.IgnoreCase)]
+    private static partial Regex Links();
+    [GeneratedRegex(@"\d(?:[\s().\-–+/]{0,3}\d){6,}")] private static partial Regex Phone();
+    /// <summary>"1998-2004" is a time, not a phone number.</summary>
+    [GeneratedRegex(@"(?<!\d)(19|20)\d\d\s?[-–/]\s?(19|20)\d\d(?!\d)")] private static partial Regex Years();
 
     [GeneratedRegex(@"\n[ \t]*\n(?:[ \t]*\n)+")] private static partial Regex ManyBlankLines();
     [GeneratedRegex(@"\s{2,}")] private static partial Regex Spaces();
