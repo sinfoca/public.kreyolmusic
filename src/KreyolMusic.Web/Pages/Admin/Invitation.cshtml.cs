@@ -41,6 +41,8 @@ public sealed class InvitationModel(AdminSecurityService security) : PageModel
             Link = null;
             return Page();
         }
+        // Someone else may be signed in to the admin in this browser, such as the owner who sent the invitation.
+        await AdminAuth.SignOutAsync(HttpContext);
         TempData["admin.flash"] = "You're in. Sign in with your email and password, then set up your authenticator app.";
         return Redirect("/admin/sign-in");
     }

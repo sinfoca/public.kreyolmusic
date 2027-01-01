@@ -395,6 +395,15 @@ app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+// The admin pages that open without a session (sign-in, emailed links) treat everyone as signed out. A form's anti-forgery
+// token names who was signed in when the page was shown, and browsers leave the admin's cookie out when a link is opened from
+// another site, such as a webmail, but send it with the form: the two would differ and the form be refused (error 400).
+app.Use((ctx, next) =>
+{
+    if (ctx.Request.Path.StartsWithSegments("/admin") && ctx.GetEndpoint()?.Metadata.GetMetadata<Microsoft.AspNetCore.Authorization.IAllowAnonymous>() is not null)
+        ctx.User = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity());
+    return next(ctx);
+});
 
 app.MapHealthChecks("/health");
 // Which commit is running, so a deployment can tell the new version from the old one, which answers until it is replaced.
