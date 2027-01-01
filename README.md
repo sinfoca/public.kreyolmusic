@@ -528,6 +528,9 @@ One-time setup:
    Secrets live only there (or in Key Vault references), never in the repository.
    - Use Supabase's **Session pooler** connection string. The direct `db.<ref>.supabase.co` address is
      IPv6-only and App Service can't reach it. The user name is `kreyol_web.<project-ref>`.
+     The pooler accepts 15 connections by default (*Database > Settings > Connection pooling* in Supabase). The site uses
+     at most 7 (`DatabasePool`), so that the old and the new version both fit during a deploy. After raising the pooler's limit,
+     add `Maximum Pool Size=<a little under half of it>` to the connection string.
 4. Link GitHub: in the Web App, *Deployment Center* > Source **GitHub** > `sinfoca` / `public.kreyolmusic` /
    `main`, authentication **User-assigned identity**, Save. Azure creates an identity trusted for this
    repository's `main` branch and stores its IDs as `AZUREAPPSERVICE_*` secrets in GitHub (no password).

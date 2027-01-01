@@ -40,7 +40,7 @@ builder.Services.AddSingleton(_ =>
 {
     var cs = config.GetConnectionString("Kreyol")
              ?? throw new InvalidOperationException("ConnectionStrings:Kreyol is not set.");
-    return new NpgsqlDataSourceBuilder(cs) { Name = "kreyolmusic-web" }.Build();
+    return new NpgsqlDataSourceBuilder(KreyolMusic.Core.Data.DatabasePool.Limit(cs)) { Name = "kreyolmusic-web" }.Build();
 });
 builder.Services.AddSingleton<IContentRepository, NpgsqlContentRepository>();
 builder.Services.AddSingleton<IEventRepository, NpgsqlEventRepository>();
