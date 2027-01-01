@@ -1,7 +1,9 @@
+using KreyolMusic.Core.Radio;
+
 namespace KreyolMusic.Web.Infrastructure;
 
 /// <summary>Security headers on every response (the live Next.js site sends none).</summary>
-public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptions storage)
+public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptions storage, RadioOptions radio)
 {
     /// <summary>Set in HttpContext.Items by the store page: Ecwid's product browser and checkout load scripts,
     /// styles, images, fonts and payment frames from Ecwid and its payment providers, and set inline styles.</summary>
@@ -35,9 +37,10 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
         "style-src 'self'",
         "script-src 'self'",
         "font-src 'self'",
-        "connect-src 'self'",
+        // radio.js fetches the radio stream itself in browsers that can't play it directly, and plays it from a blob: address.
+        $"connect-src 'self' {new Uri(radio.StreamUrl).GetLeftPart(UriPartial.Authority)}",
         // The radio stream and show episodes are hosted elsewhere (Fastcast4u, podcast hosts).
-        "media-src 'self' https:",
+        "media-src 'self' blob: https:",
         "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com",
         "object-src 'none'",
         "base-uri 'self'",

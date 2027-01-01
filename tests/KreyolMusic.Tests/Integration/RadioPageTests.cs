@@ -82,7 +82,8 @@ public sealed class RadioPageTests : IAsyncLifetime
     {
         var r = await _client.GetAsync("/en/radio");
         var csp = string.Join(";", r.Headers.GetValues("Content-Security-Policy"));
-        Assert.Contains("media-src 'self' https:", csp);
+        Assert.Contains("media-src 'self' blob: https:", csp);
+        Assert.Contains("connect-src 'self' https://usa20.fastcast4u.com:2080;", csp);
     }
 
     [DbFact]
