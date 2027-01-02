@@ -53,7 +53,7 @@ public sealed class AdTests : IAsyncLifetime
         var r = await _factory.CreateClient().GetAsync("/en" + Makaya);
         var html = await r.Content.ReadAsStringAsync();
         Assert.Equal(0, Ads(html));
-        Assert.DoesNotContain("googlesyndication", html);
+        Assert.DoesNotContain("ads.js", html);
         Assert.DoesNotContain("nonce", html);
         Assert.Contains("script-src 'self';", Csp(r));
     }
@@ -66,7 +66,8 @@ public sealed class AdTests : IAsyncLifetime
         var html = System.Net.WebUtility.HtmlDecode(await r.Content.ReadAsStringAsync());
         Assert.Equal(2, Ads(html));
         Assert.Equal(2, Regex.Count(html, "<p class=\"ad-label\">Publicités</p>"));
-        Assert.Contains("requestNonPersonalizedAds = 1", html);
+        Assert.Contains("data-client=\"ca-pub-8788007656423428\" data-personalized=\"0\"", html);
+        Assert.DoesNotContain("googlesyndication", html); // ads.js asks for it, except in Quebec
         Assert.Contains("data-adtest=\"on\"", html); // never real ads in tests
         var nonce = Regex.Match(Csp(r), "'nonce-([^']+)' 'strict-dynamic'").Groups[1].Value;
         Assert.NotEmpty(nonce);
@@ -87,7 +88,7 @@ public sealed class AdTests : IAsyncLifetime
         foreach (var url in new[] { "/ht" + Makaya, "/fr" + Makaya, "/en/news/1372/", "/en", "/en/news", "/en/events", "/en/community", "/en/radio", "/en/sign-in" })
         {
             var html = await client.GetStringAsync(url);
-            Assert.True(Ads(html) == 0 && !html.Contains("googlesyndication"), url);
+            Assert.True(Ads(html) == 0 && !html.Contains("ads.js"), url);
         }
         Assert.Equal(2, Ads(await client.GetStringAsync("/en" + Makaya)));
     }
