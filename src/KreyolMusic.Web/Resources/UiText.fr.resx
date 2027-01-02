@@ -4170,4 +4170,8 @@
   <data name="moderation.keep" xml:space="preserve">
     <value>C’est bon</value>
   </data>
+  <data name="ads.label" xml:space="preserve">
+    <value>Publicités</value>
+    <comment>Advertisements</comment>
+  </data>
 </root>

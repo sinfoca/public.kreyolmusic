@@ -30,6 +30,7 @@ var storage = config.GetSection(StorageOptions.Section).Get<StorageOptions>() ??
 builder.Services.AddSingleton(storage);
 var radio = config.GetSection(RadioOptions.Section).Get<RadioOptions>() ?? new RadioOptions();
 builder.Services.AddSingleton(radio);
+builder.Services.AddSingleton(config.GetSection(AdsOptions.Section).Get<AdsOptions>() ?? new AdsOptions());
 builder.Services.AddSingleton(config.GetSection(ShopOptions.Section).Get<ShopOptions>() ?? new ShopOptions());
 builder.Services.AddSingleton(config.GetSection(AboutOptions.Section).Get<AboutOptions>() ?? new AboutOptions());
 builder.Services.AddSingleton(TimeProvider.System);
@@ -420,6 +421,9 @@ app.MapGet("/version", (HttpContext ctx) =>
 app.MapGet("/robots.txt", (StorageOptions s) => Results.Text(
     $"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /*/account\nDisallow: /*/join\nDisallow: /*/sign-in\nDisallow: /*/email/\nDisallow: /*/moderation\nDisallow: /*/social/\nDisallow: /*/report/\nDisallow: /*/marketplace/*/visit\nDisallow: /api/\nDisallow: /go/\n\nSitemap: {s.SiteBaseUrl.TrimEnd('/')}/sitemap.xml\n",
     "text/plain"));
+// Says that Google may sell ads here for our AdSense account, and proves to AdSense that the site is ours.
+app.MapMethods("/ads.txt", ["GET", "HEAD"], (AdsOptions ads) => ads.PublisherId.Length == 0 ? Results.NotFound()
+    : Results.Text($"google.com, {ads.PublisherId}, DIRECT, f08c47fec0942fa0\n", "text/plain"));
 // Sitemaps: an index, section files (split every 10,000 URLs) and the Google News sitemap.
 const string XmlType = "application/xml; charset=utf-8";
 app.MapGet("/sitemap.xml", async (Sitemaps maps, CancellationToken ct) =>

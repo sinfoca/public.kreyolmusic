@@ -4696,4 +4696,8 @@
     <value>Li bon</value>
     <comment>Looks good</comment>
   </data>
+  <data name="ads.label" xml:space="preserve">
+    <value>Piblisite</value>
+    <comment>Advertisements</comment>
+  </data>
 </root>

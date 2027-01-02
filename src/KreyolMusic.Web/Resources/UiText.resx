@@ -3932,4 +3932,7 @@
   <data name="moderation.keep" xml:space="preserve">
     <value>Looks good</value>
   </data>
+  <data name="ads.label" xml:space="preserve">
+    <value>Advertisements</value>
+  </data>
 </root>

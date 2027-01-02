@@ -1,0 +1,9 @@
+@model (string Slot, string Lang)
+@inject AdsOptions Ads
+@inject IWebHostEnvironment Env
+@* Google allows only "Advertisements" or "Sponsored links" as the label. Outside production the ads are tests, which earn nothing. *@
+<aside class="ad" lang="@Model.Lang" aria-label="@UiText.Get(Model.Lang, "ads.label")">
+    <p class="ad-label">@UiText.Get(Model.Lang, "ads.label")</p>
+    <ins class="adsbygoogle" data-ad-client="@Ads.ClientId" data-ad-slot="@Model.Slot" data-ad-format="rectangle, horizontal"
+         data-full-width-responsive="false" data-adtest="@(Env.IsProduction() ? null : "on")"></ins>
+</aside>

@@ -4696,4 +4696,8 @@
     <value>Está bien</value>
     <comment>Looks good</comment>
   </data>
+  <data name="ads.label" xml:space="preserve">
+    <value>Anuncios</value>
+    <comment>Advertisements</comment>
+  </data>
 </root>

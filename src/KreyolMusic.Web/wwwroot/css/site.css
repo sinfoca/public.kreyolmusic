@@ -281,6 +281,12 @@ main { padding: var(--space-6) 0 var(--space-8); }
 .hero { width: 100%; margin: var(--space-4) 0 var(--space-5); aspect-ratio: 16 / 9; object-fit: cover; box-shadow: var(--shadow-strong); background: var(--color-surface-soft); }
 .body { font-size: 1.1rem; line-height: 1.7; overflow-wrap: break-word; }
 .body h2, .body h3 { margin-top: var(--space-6); }
+/* Ads: room is kept so the text doesn't jump when one loads, and space and lines set them apart from links and buttons. */
+.ad { width: var(--container-reading); max-width: 100%; margin: var(--space-7) auto; padding: var(--space-3) 0 var(--space-5);
+  border: solid var(--color-border); border-width: 1px 0; text-align: center; }
+.ad-label { margin: 0 0 var(--space-2); font-size: var(--text-xs); line-height: 1.5; color: var(--color-text-muted); }
+.ad ins { display: block; min-height: 280px; text-decoration: none; }
+.ad[hidden], .ad:has(ins[data-ad-status="unfilled"]) { display: none; }
 .notice { background: #fdf3e5; border: 1px solid var(--color-accent); padding: 10px 14px; }
 .event-date { font-family: var(--font-display); font-weight: 700; color: var(--color-secondary); font-size: var(--text-lg); }
 .social-links a { margin-left: 8px; }

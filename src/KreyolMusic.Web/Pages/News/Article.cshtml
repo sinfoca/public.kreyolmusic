@@ -1,6 +1,7 @@
 @page "/{lang:lang}/news/{id:long}/{slug?}"
 @model KreyolMusic.Web.Pages.News.ArticleModel
 @inject StorageOptions Storage
+@inject AdsOptions AdUnits
 @{
     var a = Model.Article;
     var hero = MediaUrls.Resolve(Storage, a.HeroImagePath);
@@ -48,9 +49,20 @@
     {
         <img class="hero" src="@hero" alt="" width="1200" height="675" fetchpriority="high" />
     }
-    <div class="body">@Html.Raw(Model.SafeBody)</div>
+    <div class="body">
+        @Html.Raw(Model.Ads.BodyStart)
+        @if (Model.Ads.BodyEnd is not null)
+        {
+            <partial name="_Ad" model="(AdUnits.MiddleSlot, Model.Lang)" />
+            @Html.Raw(Model.Ads.BodyEnd)
+        }
+    </div>
     <div lang="@Model.Lang"><partial name="_Share" model="(Model.ShareUrl, a.Title, Model.Lang)" /></div>
 </article>
+@if (Model.Ads.AtEnd) { <partial name="_Ad" model="(AdUnits.EndSlot, Model.Lang)" /> }
 <partial name="_MoreLikeThis" model="(Model.More, Model.Lang)" />
 <partial name="_Social" model="Model.Social" />
 <p><a href="@(Model.SubcategoryUrl ?? SiteUrls.NewsList(Model.Lang))">← @Model.T("article.back")</a></p>
+@section Scripts {
+    @if (Model.Ads.Any) { <partial name="_AdScripts" /> }
+}
