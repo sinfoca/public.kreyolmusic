@@ -2599,6 +2599,15 @@
   <data name="legal.updated" xml:space="preserve">
     <value>Dernière mise à jour : 1er janvier 2026</value>
   </data>
+  <data name="legal.privacy.title" xml:space="preserve">
+    <value>Politique de confidentialité</value>
+  </data>
+  <data name="legal.privacy.updated" xml:space="preserve">
+    <value>Dernière mise à jour : 2 janvier 2027</value>
+  </data>
+  <data name="legal.terms.updated" xml:space="preserve">
+    <value>Dernière mise à jour : 2 janvier 2027</value>
+  </data>
   <data name="legal.terms.title" xml:space="preserve">
     <value>Conditions d’utilisation</value>
   </data>
@@ -2639,9 +2648,15 @@
     <value>Nous pouvons mettre à jour ces conditions de temps à autre. L’utilisation continue du service après la publication des modifications constitue une acceptation des conditions révisées.</value>
   </data>
   <data name="legal.terms.7.title" xml:space="preserve">
-    <value>Contact</value>
+    <value>Droit applicable et litiges</value>
   </data>
   <data name="legal.terms.7.text" xml:space="preserve">
+    <value>Ces conditions sont régies par les lois de l’État de Floride, aux États-Unis. Tout litige concernant ces conditions ou ce site doit être porté devant les tribunaux de l’État ou les tribunaux fédéraux situés dans le comté de Broward, en Floride. Si la loi de l’endroit où vous habitez vous donne des droits auxquels on ne peut pas renoncer, vous les gardez.</value>
+  </data>
+  <data name="legal.terms.8.title" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="legal.terms.8.text" xml:space="preserve">
     <value>Toute question concernant ces conditions peut être adressée à l’équipe Kreyol Music via les options de contact disponibles sur le site.</value>
   </data>
   <data name="legal.agreements.title" xml:space="preserve">

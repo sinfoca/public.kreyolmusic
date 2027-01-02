@@ -3028,6 +3028,15 @@
   <data name="legal.updated" xml:space="preserve">
     <value>最后更新：2026年1月1日</value>
   </data>
+  <data name="legal.privacy.title" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="legal.privacy.updated" xml:space="preserve">
+    <value>最后更新：2027年1月2日</value>
+  </data>
+  <data name="legal.terms.updated" xml:space="preserve">
+    <value>最后更新：2027年1月2日</value>
+  </data>
   <data name="legal.terms.title" xml:space="preserve">
     <value>使用条款</value>
   </data>
@@ -3068,9 +3077,15 @@
     <value>我们可能会不时更新本条款。变更发布后继续使用服务即表示接受修订后的条款。</value>
   </data>
   <data name="legal.terms.7.title" xml:space="preserve">
-    <value>联系方式</value>
+    <value>适用法律与争议</value>
   </data>
   <data name="legal.terms.7.text" xml:space="preserve">
+    <value>本条款受美国佛罗里达州法律管辖。任何有关本条款或本网站的争议，必须提交位于佛罗里达州布劳沃德县的州法院或联邦法院。如果你居住地的法律赋予你不可放弃的权利，你仍享有这些权利。</value>
+  </data>
+  <data name="legal.terms.8.title" xml:space="preserve">
+    <value>联系方式</value>
+  </data>
+  <data name="legal.terms.8.text" xml:space="preserve">
     <value>关于本条款的问题可通过网站上提供的联系渠道发送给 Kreyol Music 团队。</value>
   </data>
   <data name="legal.agreements.title" xml:space="preserve">

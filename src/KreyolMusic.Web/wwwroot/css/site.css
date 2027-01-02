@@ -258,6 +258,16 @@ main { padding: var(--space-6) 0 var(--space-8); }
 .article h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem); line-height: .95; letter-spacing: -.045em; font-weight: 700; margin: var(--space-4) 0; }
 .legal h2 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-lg); line-height: 1.25; }
 .legal p { margin: 0 0 var(--space-3); }
+.legal ul { margin: 0 0 var(--space-3); padding-left: 1.25em; }
+.legal li { margin-bottom: var(--space-2); }
+.legal table { width: 100%; margin: var(--space-3) 0; border-collapse: collapse; font-size: var(--text-sm); }
+.legal th, .legal td { padding: var(--space-2); border-bottom: 1px solid var(--color-border); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+@media (max-width: 600px) { /* one block per row: three columns of text don't fit */
+  .legal thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .legal tr { display: block; padding: var(--space-2) 0; border-bottom: 1px solid var(--color-border); }
+  .legal td { display: block; padding: 2px 0; border: 0; }
+  .legal td:first-child { font-weight: 700; }
+}
 .legal .legal-other { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .crumbs { display: flex; gap: 8px; flex-wrap: wrap; font-size: var(--text-sm); margin: 0; }
 .crumbs > * + *::before { content: "›"; content: "›" / ""; display: inline-block; margin-right: 8px; color: var(--color-text-muted); }

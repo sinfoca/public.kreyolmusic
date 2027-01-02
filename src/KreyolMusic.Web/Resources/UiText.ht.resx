@@ -3028,6 +3028,15 @@
   <data name="legal.updated" xml:space="preserve">
     <value>Dènye mizajou: 1 janvye 2026</value>
   </data>
+  <data name="legal.privacy.title" xml:space="preserve">
+    <value>Règleman sou vi prive</value>
+  </data>
+  <data name="legal.privacy.updated" xml:space="preserve">
+    <value>Dènye mizajou: 2 janvye 2027</value>
+  </data>
+  <data name="legal.terms.updated" xml:space="preserve">
+    <value>Dènye mizajou: 2 janvye 2027</value>
+  </data>
   <data name="legal.terms.title" xml:space="preserve">
     <value>Kondisyon itilizasyon</value>
   </data>
@@ -3068,9 +3077,15 @@
     <value>Nou ka mete kondisyon sa yo ajou detanzantan. Lè ou kontinye itilize sèvis la apre chanjman yo pibliye, sa vle di ou aksepte kondisyon revize yo.</value>
   </data>
   <data name="legal.terms.7.title" xml:space="preserve">
-    <value>Kontak</value>
+    <value>Lwa ki aplike ak konfli</value>
   </data>
   <data name="legal.terms.7.text" xml:space="preserve">
+    <value>Se lwa Eta Florid, Ozetazini, ki gouvène kondisyon sa yo. Nenpòt konfli sou kondisyon sa yo oswa sou sit sa a dwe ale devan tribinal eta a oswa tribinal federal ki nan Konte Broward, Florid. Si lwa kote ou rete a ba ou dwa ou pa ka renonse, ou kenbe yo.</value>
+  </data>
+  <data name="legal.terms.8.title" xml:space="preserve">
+    <value>Kontak</value>
+  </data>
+  <data name="legal.terms.8.text" xml:space="preserve">
     <value>Ou ka voye kesyon sou kondisyon sa yo bay ekip Kreyol Music la atravè opsyon kontak ki disponib sou sit la.</value>
   </data>
   <data name="legal.agreements.title" xml:space="preserve">

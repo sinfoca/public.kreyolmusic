@@ -123,6 +123,7 @@ public static class SiteUrls
     /// <summary>The one link for the social profiles.</summary>
     public static string Links(string lang) => $"/{lang}/links";
     public static string TermsOfUse(string lang) => $"/{lang}/terms-of-use";
+    public static string PrivacyPolicy(string lang) => $"/{lang}/privacy-policy";
     public static string UserAgreements(string lang) => $"/{lang}/user-agreements";
     public static string CommunityGuidelines(string lang) => $"/{lang}/community-guidelines";
 

@@ -73,6 +73,7 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 | Links for the social profiles | `/{lang}/links` (`/links` picks the visitor's language) |
 | Radio app | `/app`: opens the App Store or Google Play depending on the phone, or the radio page |
 | About | `/{lang}/about` (old `/connect`) |
+| Privacy policy | `/{lang}/privacy-policy` (also `/privacy-policy`); one file per language in `Pages/Legal/Privacy`. A lawyer approved the English and French. When the site collects something new, update all seven and `legal.privacy.updated` |
 | Terms of use, user agreements | `/{lang}/terms-of-use`, `/{lang}/user-agreements` (old `/terms-of-use`, `/user-agreements`); the texts are the `legal.*` labels |
 | Shows | `/{lang}/shows`, culture: `/{siteId}/{lang}/shows`, one show: `/{lang}/shows/{id}/{slug}` (old `/show`, `/podcasters`, `/show/{id}`) |
 | Cultures | `/{lang}/cultures`, every culture with its description, languages and counts (old `/cultures`) |

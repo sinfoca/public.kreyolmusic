@@ -3028,6 +3028,15 @@
   <data name="legal.updated" xml:space="preserve">
     <value>Última atualização: 1 de janeiro de 2026</value>
   </data>
+  <data name="legal.privacy.title" xml:space="preserve">
+    <value>Política de privacidade</value>
+  </data>
+  <data name="legal.privacy.updated" xml:space="preserve">
+    <value>Última atualização: 2 de janeiro de 2027</value>
+  </data>
+  <data name="legal.terms.updated" xml:space="preserve">
+    <value>Última atualização: 2 de janeiro de 2027</value>
+  </data>
   <data name="legal.terms.title" xml:space="preserve">
     <value>Termos de uso</value>
   </data>
@@ -3068,9 +3077,15 @@
     <value>Podemos atualizar estes termos periodicamente. O uso continuado do serviço após a publicação das alterações constitui aceitação dos termos revisados.</value>
   </data>
   <data name="legal.terms.7.title" xml:space="preserve">
-    <value>Contato</value>
+    <value>Lei aplicável e disputas</value>
   </data>
   <data name="legal.terms.7.text" xml:space="preserve">
+    <value>Estes termos são regidos pelas leis do estado da Flórida, Estados Unidos. Qualquer disputa sobre estes termos ou este site deve ser levada aos tribunais estaduais ou federais localizados no condado de Broward, Flórida. Se a lei do lugar onde você mora lhe dá direitos irrenunciáveis, você os mantém.</value>
+  </data>
+  <data name="legal.terms.8.title" xml:space="preserve">
+    <value>Contato</value>
+  </data>
+  <data name="legal.terms.8.text" xml:space="preserve">
     <value>Dúvidas sobre estes termos podem ser enviadas à equipe de Kreyol Music por meio das opções de contato disponíveis no site.</value>
   </data>
   <data name="legal.agreements.title" xml:space="preserve">
