@@ -5,7 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace KreyolMusic.Web.Pages.Legal;
 
 /// <summary>/{lang}/terms-of-use and /{lang}/user-agreements: the texts of the live site, kept with the labels
-/// (legal.terms.* and legal.agreements.*). When a text changes, change legal.updated too, in every language.
+/// (legal.terms.* and legal.agreements.*). When a text changes, change its date too, in every language: legal.terms.updated, or
+/// legal.updated for the agreements.
 /// Also /{lang}/community-guidelines (legal.guidelines.*), which has no date.</summary>
 public sealed class IndexModel(AboutOptions about) : SitePageModel
 {
@@ -13,7 +14,7 @@ public sealed class IndexModel(AboutOptions about) : SitePageModel
     public bool IsGuidelines { get; private set; }
     public string ContactEmail => about.ContactEmail;
     public string Key => IsTerms ? "legal.terms" : IsGuidelines ? "legal.guidelines" : "legal.agreements";
-    public int Sections => IsTerms ? 7 : 6;
+    public int Sections => IsTerms ? 8 : 6;
 
     public IActionResult OnGet()
     {

@@ -2576,6 +2576,15 @@
   <data name="legal.updated" xml:space="preserve">
     <value>Last updated: January 1, 2026</value>
   </data>
+  <data name="legal.privacy.title" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="legal.privacy.updated" xml:space="preserve">
+    <value>Last updated: January 2, 2027</value>
+  </data>
+  <data name="legal.terms.updated" xml:space="preserve">
+    <value>Last updated: January 2, 2027</value>
+  </data>
   <data name="legal.terms.title" xml:space="preserve">
     <value>Terms of use</value>
   </data>
@@ -2616,9 +2625,15 @@
     <value>We may update these terms from time to time. Continued use of the service after changes are posted constitutes acceptance of the revised terms.</value>
   </data>
   <data name="legal.terms.7.title" xml:space="preserve">
-    <value>Contact</value>
+    <value>Governing law and disputes</value>
   </data>
   <data name="legal.terms.7.text" xml:space="preserve">
+    <value>These terms are governed by the laws of the State of Florida, United States. Any dispute about these terms or this site must be brought before the state or federal courts located in Broward County, Florida. If the law where you live gives you rights that cannot be waived, you keep them.</value>
+  </data>
+  <data name="legal.terms.8.title" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="legal.terms.8.text" xml:space="preserve">
     <value>Questions about these terms can be sent to the Kreyol Music team through the contact options available on the site.</value>
   </data>
   <data name="legal.agreements.title" xml:space="preserve">

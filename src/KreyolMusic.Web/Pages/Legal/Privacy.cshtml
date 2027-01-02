@@ -1,0 +1,11 @@
+@page "/{lang:lang}/privacy-policy"
+@model KreyolMusic.Web.Pages.Legal.PrivacyModel
+<article class="article legal">
+    <h1>@Model.T("legal.privacy.title")</h1>
+    <p class="hint">@Model.T("legal.privacy.updated")</p>
+    <partial name="Privacy/_@(Model.Lang)" />
+    <p class="legal-other">
+        <a href="@SiteUrls.TermsOfUse(Model.Lang)">@Model.T("legal.terms.title") →</a>
+        <br /><a href="@SiteUrls.UserAgreements(Model.Lang)">@Model.T("legal.agreements.title") →</a>
+    </p>
+</article>

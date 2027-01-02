@@ -217,6 +217,7 @@
                 </dl>
                 <div class="account-privacy">
                     <h3>@Model.T("account.privacy")</h3>
+                    <p><a href="@SiteUrls.PrivacyPolicy(Model.Lang)">@Model.T("legal.privacy.title")</a></p>
                     <p><a href="@SiteUrls.AccountData(lang)">@Model.T("account.download")</a></p>
                     <p><a href="@SiteUrls.AccountDelete(lang)">@Model.T("account.delete")</a></p>
                     <form method="post" action="@(SiteUrls.SignOut(lang))?everywhere=true" asp-antiforgery="true">

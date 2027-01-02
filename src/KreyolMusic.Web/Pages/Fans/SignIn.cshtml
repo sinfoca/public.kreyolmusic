@@ -12,5 +12,6 @@
         <label for="email">@Model.T("signin.email")</label>
         <input id="email" name="Email" type="email" autocomplete="email" inputmode="email" required maxlength="254" value="@Model.Email" autofocus />
         <button type="submit">@Model.T("signin.submit")</button>
+        <p class="hint"><a href="@SiteUrls.PrivacyPolicy(Model.Lang)" target="_blank">@Model.T("legal.privacy.title")</a></p>
     </form>
 </section>

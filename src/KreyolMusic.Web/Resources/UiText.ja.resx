@@ -3028,6 +3028,15 @@
   <data name="legal.updated" xml:space="preserve">
     <value>最終更新日：2026年1月1日</value>
   </data>
+  <data name="legal.privacy.title" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="legal.privacy.updated" xml:space="preserve">
+    <value>最終更新日：2027年1月2日</value>
+  </data>
+  <data name="legal.terms.updated" xml:space="preserve">
+    <value>最終更新日：2027年1月2日</value>
+  </data>
   <data name="legal.terms.title" xml:space="preserve">
     <value>利用規約</value>
   </data>
@@ -3068,9 +3077,15 @@
     <value>当社は随時本規約を更新することがあります。変更掲載後もサービスを利用し続けることは、改訂後の規約に同意したものとみなされます。</value>
   </data>
   <data name="legal.terms.7.title" xml:space="preserve">
-    <value>お問い合わせ</value>
+    <value>準拠法と紛争</value>
   </data>
   <data name="legal.terms.7.text" xml:space="preserve">
+    <value>本規約は、アメリカ合衆国フロリダ州の法律に準拠します。本規約または本サイトに関する紛争は、フロリダ州ブロワード郡にある州裁判所または連邦裁判所に提起しなければなりません。お住まいの地域の法律が放棄できない権利を認めている場合、その権利は維持されます。</value>
+  </data>
+  <data name="legal.terms.8.title" xml:space="preserve">
+    <value>お問い合わせ</value>
+  </data>
+  <data name="legal.terms.8.text" xml:space="preserve">
     <value>本規約に関するご質問は、サイト上の連絡手段を通じて Kreyol Music チームへお送りいただけます。</value>
   </data>
   <data name="legal.agreements.title" xml:space="preserve">

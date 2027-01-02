@@ -333,6 +333,7 @@ builder.Services.AddRazorPages(o =>
     // The live site's About page is /connect.
     o.Conventions.AddPageRoute("/About/Index", "about");
     o.Conventions.AddPageRoute("/About/Index", "connect");
+    o.Conventions.AddPageRoute("/Legal/Privacy", "privacy-policy"); // without a language, to the visitor's
     // Terms of use, user agreements and community guidelines share a page; without a language, the live site's addresses.
     o.Conventions.AddPageRoute("/Legal/Index", "{lang:lang}/user-agreements");
     o.Conventions.AddPageRoute("/Legal/Index", "{lang:lang}/community-guidelines");
