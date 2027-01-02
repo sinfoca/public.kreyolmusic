@@ -117,6 +117,21 @@ The main site is the global site (site_id 0) and has no number in its URLs. Each
 - `zh` and `ja` article URLs use the English slug.
 - A missing translation shows the original text with a notice; its canonical URL points to the original language.
 
+## Ads (Google AdSense)
+
+Ads show only on article pages: one after an article of about 200 words (1,200 characters) or more, and a second in the middle
+of one of about 600 words (3,500). `AdPlanner` decides; every other page has none. Leave **Auto ads off** in AdSense, or
+Google adds its own on top of these.
+
+- Never on Kreyòl pages: [AdSense doesn't support Haitian Creole](https://support.google.com/adsense/answer/9727), and ads beside
+  an unsupported language break its policies. Never on an automatic translation either.
+- `/ads.txt` is always served, for `Ads:PublisherId`. To show ads, set `Ads__Enabled=true` and the ids of two *display* ad units in
+  `Ads__EndSlot` and `Ads__MiddleSlot` (no id, no ad there). Setting `Ads__Enabled=false` takes every ad away at once.
+- Ads are not personalized unless `Ads__Personalized=true`. They still use cookies, so before switching ads on: publish the
+  privacy policy, and turn on Google's consent message for Europe, the UK and Switzerland in AdSense (Privacy & messaging).
+- A page with ads has its own Content-Security-Policy, with a one-time code that `ScriptNonceTagHelper` puts on our script tags.
+- Outside production the ads are tests (`data-adtest`). Never click real ads on the site: Google closes accounts for it.
+
 ## Running locally
 
 Requires the .NET 10 SDK and PostgreSQL.

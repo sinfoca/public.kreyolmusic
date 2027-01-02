@@ -16,6 +16,25 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
     /// tells another page where it came from.</summary>
     public const string SecretAddressPage = "referrer.none";
 
+    /// <summary>Set in HttpContext.Items by a page with ads, to a random code made for that one response. Google's ads load
+    /// scripts from addresses that change, so it supports only a policy that trusts scripts by this code, not by address.
+    /// https://support.google.com/adsense/answer/16283098</summary>
+    public const string AdPage = "csp.ads";
+
+    private readonly string _adCsp = string.Join("; ",
+        "default-src 'self'",
+        "img-src 'self' data: https:",
+        "style-src 'self' 'unsafe-inline' https:",
+        "script-src 'nonce-{0}' 'strict-dynamic' 'unsafe-eval'",
+        "font-src 'self' data: https:",
+        "connect-src 'self' https:",
+        "media-src 'self' blob: https:",
+        "frame-src https:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self' https://checkout.stripe.com",
+        "frame-ancestors 'none'");
+
     private readonly string _ecwidCsp = string.Join("; ",
         "default-src 'self'",
         "img-src 'self' data: blob: https:",
@@ -54,6 +73,7 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate next, StorageOptio
             var h = ctx.Response.Headers;
             var ecwid = ctx.Items.ContainsKey(EcwidPage);
             h.ContentSecurityPolicy = ecwid ? _ecwidCsp
+                : ctx.Items[AdPage] is string nonce ? _adCsp.Replace("{0}", nonce)
                 : ctx.Items.ContainsKey(YouTubePlayerPage) ? _csp.Replace("script-src 'self'", "script-src 'self' https://www.youtube.com") : _csp;
             h.XContentTypeOptions = "nosniff";
             h.XFrameOptions = "DENY";

@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Ganss.Xss;
 using KreyolMusic.Core.Admin;
 using KreyolMusic.Core.Content;
@@ -22,6 +23,7 @@ public sealed class ArticleModel(
     IArticleViews views,
     MoreLikeThis moreLikeThis,
     ITranslationStore translations,
+    AdsOptions ads,
     TimeProvider time,
     ILogger<ArticleModel> log) : SitePageModel
 {
@@ -31,6 +33,9 @@ public sealed class ArticleModel(
     public Article Article { get; private set; } = null!;
     public Site? Site { get; private set; }
     public string SafeBody { get; private set; } = "";
+
+    /// <summary>The body, cut where an ad goes, and whether one follows the article.</summary>
+    public AdPlan Ads { get; private set; } = null!;
 
     /// <summary>The short description's sanitized HTML, or null when it has no text.</summary>
     public string? SafeSummary { get; private set; }
@@ -84,6 +89,9 @@ public sealed class ArticleModel(
         var originalPath = SiteUrls.Article(article.OriginalLang, article.NewsId, article.SlugFor(article.OriginalLang));
         if (article.Lang != article.OriginalLang && await translations.IsAutomaticAsync(TranslationKind.News, article.NewsId, article.Lang, ct))
             TranslatedFrom = originalPath;
+        // No ads beside Haitian Creole, which AdSense doesn't support, or a translation nobody has read.
+        Ads = AdPlanner.Allowed(urlLang, article.Lang) && TranslatedFrom is null ? AdPlanner.Plan(SafeBody, ads) : new AdPlan(SafeBody, null, false);
+        if (Ads.Any) HttpContext.Items[SecurityHeadersMiddleware.AdPage] = Convert.ToBase64String(RandomNumberGenerator.GetBytes(16));
         var description = Describe(article);
         var image = MediaUrls.Resolve(storage, article.HeroImagePath);
         ShareUrl = HttpContext.Origin() + canonicalPath;

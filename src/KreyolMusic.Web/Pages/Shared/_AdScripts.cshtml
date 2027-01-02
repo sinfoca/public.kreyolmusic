@@ -1,0 +1,5 @@
+@inject AdsOptions Ads
+@* The choice of ads comes before Google's script, so that no request leaves without it. *@
+<script>(window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = @(Ads.Personalized ? 0 : 1);</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=@Ads.ClientId" crossorigin="anonymous"></script>
+<script src="~/js/ads.js" asp-append-version="true" defer></script>
